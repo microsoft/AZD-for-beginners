@@ -1,120 +1,122 @@
-# AZD आधारभूत - Azure Developer CLI बुझ्न
+# AZD का आधारभूत कुराहरू - मुख्य अवधारणा र आधारहरू
 
-# AZD आधारभूत - मुख्य अवधारणाहरू र आधारभूत सिद्धान्तहरू
-
-**Chapter Navigation:**
-- **📚 Course Home**: [शुरुआतीका लागि AZD](../../README.md)
-- **📖 Current Chapter**: अध्याय 1 - आधार र छिटो सुरु
-- **⬅️ Previous**: [पाठ्यक्रम अवलोकन](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ Next**: [इन्स्टलेशन र सेटअप](installation.md)
-- **🚀 Next Chapter**: [अध्याय २: एआई-प्राथमिक विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**अध्याय नेभिगेसन:**
+- **📚 पाठ्यक्रमको गृहपृष्ठ**: [सुरुआतीहरूका लागि AZD](../../README.md)
+- **📖 हालको अध्याय**: अध्याय १ - आधार र द्रुत सुरुआत
+- **⬅️ अघिल्लो**: [पाठ्यक्रमको अवलोकन](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ अर्को**: [स्थापना र सेटअप](installation.md)
+- **🚀 अर्को अध्याय**: [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## परिचय
 
-यस पाठले तपाईंलाई Azure Developer CLI (azd) सँग परिचित गराउँछ, जुन एक शक्तिशाली कमान्ड-लाइन उपकरण हो जसले स्थानीय विकासबाट Azure तैनाथीकरणसम्मको यात्रा तीव्र बनाउँछ। तपाईंले आधारभूत अवधारणाहरू, मुख्य सुविधाहरू सिक्नुहुनेछ र azd ले कसरी क्लाउड-नेटिभ अनुप्रयोग तैनाथीकरण सजिलो बनाउँछ भन्ने बुझ्नुहुनेछ।
+> यस मितिमा समीक्षा गरिएको `azd 1.37.2` (नोभेम्बर २०२६). Bash आदेशहरूमा उद्धरणचिह्नभित्रका प्लेसहोल्डरहरू हुन्छन्, जसलाई तपाईंले बदल्नुपर्छ। टेम्प्लेट कार्यप्रवाहहरूले हालको डाइरेक्टरी सुरु गर्न `.` प्रयोग गर्छन्; डाइरेक्टरीको तर्क नदिँदा, टेम्प्लेटको प्रारम्भले उपडाइरेक्टरी सिर्जना गर्छ र तपाईंको शेलको हालको कार्यशील डाइरेक्टरी परिवर्तन गर्दैन। उन्नत कोड उदाहरणहरू केवल बुझाउनका लागि हुन्, पूर्ण परियोजना होइनन्।
 
-## सिकाइ लक्ष्यहरू
+यस पाठले तपाईंलाई Azure Developer CLI (azd)सँग परिचित गराउँछ, जुन स्थानीय विकासदेखि Azure मा परिनियोजनसम्मको तपाईंको यात्रा तीव्र बनाउने शक्तिशाली कमान्ड-लाइन उपकरण हो। तपाईंले आधारभूत अवधारणा र मुख्य सुविधाहरू सिक्नुहुनेछ र azd ले क्लाउड-नेटिभ अनुप्रयोगहरूको परिनियोजन कसरी सरल बनाउँछ भन्ने बुझ्नुहुनेछ।
 
-यस पाठको अन्त्यसम्म, तपाईंले:
+## सिकाइका लक्ष्यहरू
+
+यो पाठको अन्त्यसम्ममा तपाईंले:
 - Azure Developer CLI के हो र यसको प्राथमिक उद्देश्य के हो भनेर बुझ्नुहुनेछ
-- टेम्पलेटहरू, वातावरणहरू, र सेवाहरूका मुख्य अवधारणाहरू सिक्नुहुनेछ
-- टेम्पलेट-चालित विकास र Infrastructure as Code सहितका मुख्य सुविधाहरू अन्वेषण गर्नुहुनेछ
-- azd प्रोजेक्ट संरचना र वर्कफ्लो बुझ्नुहुनेछ
-- विकास वातावरणका लागि azd स्थापना र कन्फिगर गर्न तयार हुनुहुनेछ
+- टेम्प्लेट, वातावरण र सेवाका मुख्य अवधारणाहरू सिक्नुहुनेछ
+- टेम्प्लेटमा आधारित विकास र कोडका रूपमा पूर्वाधारलगायतका प्रमुख सुविधाहरू अन्वेषण गर्नुहुनेछ
+- azd परियोजनाको संरचना र कार्यप्रवाह बुझ्नुहुनेछ
+- आफ्नो विकास वातावरणका लागि azd स्थापना र कन्फिगर गर्न तयार हुनुहुनेछ
 
-## सिकाइ परिणामहरू
+## सिकाइका उपलब्धिहरू
 
-यस पाठ पूरा गरेपछि, तपाईं सक्षम हुनुहुनेछ:
-- आधुनिक क्लाउड विकास वर्कफ्लोहरूमा azd को भूमिका व्याख्या गर्ने
-- azd प्रोजेक्ट संरचनाका कम्पोनेन्टहरू छुट्याउने
-- टेम्पलेटहरू, वातावरणहरू, र सेवाहरू कसरी सँगै काम गर्छन् भनेर वर्णन गर्ने
-- azd सँग Infrastructure as Code का फाइदाहरू बुझ्ने
-- फरक-फरक azd कमाण्डहरू र तिनका उद्देश्यहरू चिन्ने
+यो पाठ पूरा गरेपछि, तपाईं सक्षम हुनुहुनेछ:
+- आधुनिक क्लाउड विकास कार्यप्रवाहमा azd को भूमिका व्याख्या गर्न
+- azd परियोजना संरचनाका अवयवहरू पहिचान गर्न
+- टेम्प्लेट, वातावरण र सेवाहरूले कसरी मिलेर काम गर्छन् भनेर वर्णन गर्न
+- azd मार्फत कोडका रूपमा पूर्वाधारको फाइदा बुझ्न
+- विभिन्न azd आदेश र तिनका प्रयोजनहरू पहिचान गर्न
 
-## Azure Developer CLI (azd) के हो?
+## Azure Developer CLI के हो (azd)?
 
-Azure Developer CLI (azd) एक कमान्ड-लाइन उपकरण हो जसले स्थानीय विकासबाट Azure तैनाथीकरणसम्मको तपाईंको यात्रा तीव्र बनाउँछ। यसले Azure मा क्लाउड-नेटिभ अनुप्रयोग बनाउने, तैनाथ गर्ने, र व्यवस्थापन गर्ने प्रक्रियालाई सरल बनाउँछ।
+Azure Developer CLI (azd) स्थानीय विकासदेखि Azure मा परिनियोजनसम्मको तपाईंको यात्रा तीव्र बनाउन बनाइएको कमान्ड-लाइन उपकरण हो। यसले Azure मा क्लाउड-नेटिभ अनुप्रयोगहरू निर्माण, परिनियोजन र व्यवस्थापन गर्ने प्रक्रिया सरल बनाउँछ।
 
-### azd ले तपाईंले के के तैनाथ गर्न सक्नुहुन्छ?
+### azd मार्फत के परिनियोजन गर्न सकिन्छ?
 
-azd ले विस्तृत प्रकारका वर्कलोडहरू समर्थन गर्छ—र सूची बढ्दै जान्छ। आज, तपाईं azd प्रयोग गरेर तैनाथ गर्न सक्नुहुन्छ:
+azd ले विभिन्न प्रकारका कार्यभारलाई समर्थन गर्छ—र यो सूची निरन्तर बढिरहेको छ। अहिले तपाईं azd प्रयोग गरेर यी परिनियोजन गर्न सक्नुहुन्छ:
 
-| Workload Type | Examples | Same Workflow? |
+| कार्यभारको प्रकार | उदाहरणहरू | एउटै कार्यप्रवाह? |
 |---------------|----------|----------------|
-| **परम्परागत अनुप्रयोगहरू** | Web apps, REST APIs, static sites | ✅ `azd up` |
-| **सेवाहरू र माइक्रोसर्भिसहरू** | Container Apps, Function Apps, multi-service backends | ✅ `azd up` |
-| **एआई-संचालित अनुप्रयोगहरू** | Chat apps with Microsoft Foundry Models, RAG solutions with AI Search | ✅ `azd up` |
-| **बुद्धिमान एजेन्टहरू** | Foundry-hosted agents, multi-agent orchestrations | ✅ `azd up` |
+| **परम्परागत अनुप्रयोगहरू** | वेब एप, REST API, स्थिर साइटहरू | ✅ `azd up` |
+| **सेवा र माइक्रोसर्भिसहरू** | Container Apps, Function Apps, बहु-सेवा ब्याकएन्डहरू | ✅ `azd up` |
+| **AI-सञ्चालित अनुप्रयोगहरू** | Microsoft Foundry Models भएका च्याट एप, AI Search भएका RAG समाधानहरू | ✅ `azd up` |
+| **बुद्धिमान एजेन्टहरू** | Foundry मा होस्ट गरिएका एजेन्ट, बहु-एजेन्ट संयोजनहरू | ✅ `azd up` |
 
-मुख्य अन्तर्दृष्टि भनेको कि **तपाईं जे तैनाथ गर्दै हुनुहुन्छ भन्ने कुराबाट स्वतन्त्र रूपमा azd लाइफसाइकल उस्तै रहन्छ**। तपाईं प्रोजेक्ट इनिसियलाइज गर्नुहुन्छ, इन्फ्रास्ट्रक्चर प्रोभिजन गर्नुहुन्छ, कोड तैनाथ गर्नुहुन्छ, आफ्नो एप मनिटर गर्नुहुन्छ, र क्लिनअप गर्नुहुन्छ—यो सानो वेबसाइट होस् वा जटिल एआई एजेन्ट।
+मुख्य कुरा के हो भने **तपाईंले जे परिनियोजन गरे पनि azd को जीवनचक्र उस्तै रहन्छ**. तपाईंले परियोजना सुरु गर्नुहुन्छ, पूर्वाधार उपलब्ध गराउनुहुन्छ, आफ्नो कोड परिनियोजन गर्नुहुन्छ, एप अनुगमन गर्नुहुन्छ र सफा गर्नुहुन्छ—चाहे त्यो साधारण वेबसाइट होस् वा जटिल AI एजेन्ट।
 
-यो निरन्तरता डिजाइन अनुरूप हो। azd ले एआई क्षमताहरूलाई तपाईंको एप्लिकेशनले प्रयोग गर्न सक्ने अर्को प्रकारको सेवा रूपमा व्यवहार गर्छ, कुनै मौलिक रूपमा फरक कुरा जस्तो नभएको। Microsoft Foundry Models द्वारा समर्थित एक च्याट एन्डपॉइन्ट azd का दृष्टिले केवल कन्फिगर र तैनाथ गर्नुपर्ने अर्को सेवा हो।
+यो निरन्तरता योजनाबद्ध रूपमा राखिएको हो। azd ले AI क्षमताहरूलाई तपाईंको अनुप्रयोगले प्रयोग गर्न सक्ने अर्को प्रकारको सेवाका रूपमा लिन्छ, पूर्णतः फरक कुराका रूपमा होइन। azd को दृष्टिकोणबाट, Microsoft Foundry Models द्वारा सञ्चालित च्याट एन्डपोइन्ट पनि कन्फिगर र परिनियोजन गर्नुपर्ने अर्को सेवा मात्रै हो।
 
-### 🎯 किन AZD प्रयोग गर्ने? वास्तविक संसारको तुलना
+### 🎯 AZD किन प्रयोग गर्ने? वास्तविक जीवनको तुलना
 
-साधारण वेब एप र डेटाबेस तैनाथीकरण तुलना गरौँ:
+डेटाबेससहितको साधारण वेब एप परिनियोजन गर्ने तुलना गरौँ:
 
-#### ❌ WITHOUT AZD: Manual Azure Deployment (30+ minutes)
+#### ❌ AZD बिना: Azure मा म्यानुअल परिनियोजन (३० मिनेटभन्दा बढी)
+
+**चलाउन मिल्ने अनुप्रयोग सुरुआती नमुना होइन, उदाहरणका लागि देखाइएको Bash तुलना.** यसमा पहिलेबाटै अनुप्रयोग कोड, अद्वितीय स्रोत नाम, Azure CLI प्रमाणीकरण र आवश्यक CLI एक्सटेन्सनहरू भएको मानिएको छ। समर्थित सुरुदेखि अन्त्यसम्मको प्रक्रियाका लागि तलको टेम्प्लेट अभ्यास प्रयोग गर्नुहोस्।
 
 ```bash
-# चरण 1: रिसोर्स समूह सिर्जना गर्नुहोस्
+# Step 1: Create resource group
 az group create --name myapp-rg --location eastus
 
-# चरण 2: एप सर्भिस योजना सिर्जना गर्नुहोस्
+# Step 2: Create App Service Plan
 az appservice plan create --name myapp-plan \
   --resource-group myapp-rg \
   --sku B1 --is-linux
 
-# चरण 3: वेब एप सिर्जना गर्नुहोस्
+# Step 3: Create Web App
 az webapp create --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --plan myapp-plan \
-  --runtime "NODE:18-lts"
+  --runtime "NODE:22-lts"
 
-# चरण 4: Cosmos DB खाता सिर्जना गर्नुहोस् (10-15 मिनेट)
+# Step 4: Create Cosmos DB account (10-15 minutes)
 az cosmosdb create --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --kind MongoDB
 
-# चरण 5: डेटाबेस सिर्जना गर्नुहोस्
+# Step 5: Create database
 az cosmosdb mongodb database create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --name tododb
 
-# चरण 6: कलेक्शन सिर्जना गर्नुहोस्
+# Step 6: Create collection
 az cosmosdb mongodb collection create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --database-name tododb \
   --name todos
 
-# चरण 7: कनेक्शन स्ट्रिङ प्राप्त गर्नुहोस्
+# Step 7: Get connection string
 CONN_STR=$(az cosmosdb keys list \
   --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --type connection-strings \
   --query "connectionStrings[0].connectionString" -o tsv)
 
-# चरण 8: एप सेटिङहरू कन्फिगर गर्नुहोस्
+# Step 8: Configure app settings
 az webapp config appsettings set \
   --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --settings MONGODB_URI="$CONN_STR"
 
-# चरण 9: लगिङ सक्षम गर्नुहोस्
+# Step 9: Enable logging
 az webapp log config --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --application-logging filesystem \
   --detailed-error-messages true
 
-# चरण 10: Application Insights सेटअप गर्नुहोस्
+# Step 10: Set up Application Insights
 az monitor app-insights component create \
   --app myapp-insights \
   --location eastus \
   --resource-group myapp-rg
 
-# चरण 11: App Insights लाई वेब एपसँग जडान गर्नुहोस्
+# Step 11: Link App Insights to Web App
 INSTRUMENTATION_KEY=$(az monitor app-insights component show \
   --app myapp-insights \
   --resource-group myapp-rg \
@@ -125,230 +127,240 @@ az webapp config appsettings set \
   --resource-group myapp-rg \
   --settings APPINSIGHTS_INSTRUMENTATIONKEY="$INSTRUMENTATION_KEY"
 
-# चरण 12: स्थानीय रूपमा एप्लिकेशन निर्माण गर्नुहोस्
+# Step 12: Build application locally
 npm install
 npm run build
 
-# चरण 13: डिप्लोयमेन्ट प्याकेज सिर्जना गर्नुहोस्
+# Step 13: Create deployment package
 zip -r app.zip . -x "*.git*" "node_modules/*"
 
-# चरण 14: एप्लिकेशन परिनियोजन गर्नुहोस्
+# Step 14: Deploy application
 az webapp deployment source config-zip \
   --resource-group myapp-rg \
   --name myapp-web-unique123 \
   --src app.zip
 
-# चरण 15: पर्खनुहोस् र यो काम होस् भनेर प्रार्थना गर्नुहोस् 🙏
-# (स्वचालित मान्यकरण छैन, म्यानुअल परीक्षण आवश्यक)
+# Step 15: Wait and pray it works 🙏
+# (No automated validation, manual testing required)
 ```
 
 **समस्याहरू:**
-- ❌ 15+ कमाण्डहरू याद गर्न र क्रमशः कार्यान्वयन गर्नुपर्ने
-- ❌ 30-45 minutes को म्यानुअल काम
-- ❌ गल्ती गर्न सजिलो (टाइपो, गलत प्यारामिटर)
-- ❌ कनेक्सन स्ट्रिङहरू टर्मिनल इतिहासमा प्रकट हुन्छन्
-- ❌ केहि असफल भएमा स्वचालित रोलब्याक हुँदैन
-- ❌ टिम सदस्यहरूले दोहोर्याउन गाह्रो
-- ❌ हरेक पटक फरक (पुनरुत्पादनयोग्य छैन)
+- ❌ क्रम मिलाएर सम्झनुपर्ने र चलाउनुपर्ने १५ भन्दा बढी आदेश
+- ❌ ३०–४५ मिनेटको म्यानुअल काम
+- ❌ गल्ती गर्न सजिलो (टाइपो, गलत प्यारामिटरहरू)
+- ❌ प्रमाणपत्रहरू स्पष्ट रूपमा व्यवस्थापन गर्नुपर्छ; डिबग लग र शेल ट्रेसिङबाट ती खुल्न सक्छन्
+- ❌ केही असफल भएमा स्वचालित रूपमा अघिल्लो अवस्थामा फर्काउने सुविधा छैन
+- ❌ टोलीका सदस्यहरूका लागि दोहोर्‍याउन कठिन
+- ❌ हरेक पटक फरक (पुनरुत्पादन गर्न नसकिने)
 
-#### ✅ WITH AZD: Automated Deployment (5 commands, 10-15 minutes)
+#### ✅ AZD सहित: स्वचालित परिनियोजन (५ आदेश, १०–१५ मिनेट)
 
 ```bash
-# चरण 1: टेम्पलेटबाट आरम्भ गर्नुहोस्
-azd init --template todo-nodejs-mongo
+# Step 1: Initialize from template
+azd init --template todo-nodejs-mongo .
 
-# चरण 2: प्रमाणिकरण गर्नुहोस्
+# Step 2: Authenticate
 azd auth login
 
-# चरण 3: वातावरण सिर्जना गर्नुहोस्
-azd env new dev
+# Step 3: Select the environment created during init
+azd env select dev
 
-# चरण 4: परिवर्तनहरू पूर्वावलोकन गर्नुहोस् (वैकल्पिक तर सिफारिश गरिन्छ)
+# Step 4: Preview changes (optional but recommended)
 azd provision --preview
 
-# चरण 5: सबै कुरा तैनाथ गर्नुहोस्
+# Step 5: Deploy everything
 azd up
 
-# ✨ सम्पन्न! सबै कुरा तैनाथ, कन्फिगर गरिएको र अनुगमन गरिएको छ
+# ✨ Done! Everything is deployed, configured, and monitored
 ```
 
 **फाइदाहरू:**
-- ✅ **5 commands** बनाम 15+ म्यानुअल चरणहरू
-- ✅ **10-15 minutes** कुल समय (प्रमुखतः Azure को प्रतीक्षा)
-- ✅ **कम म्यानुअल त्रुटिहरू** - निरन्तर, टेम्पलेट-चालित वर्कफ्लो
-- ✅ **सुरक्षित सिक्रेट ह्यान्डलिंग** - धेरै टेम्पलेटहरूले Azure-प्रबंधित सिक्रेट स्टोरेज प्रयोग गर्छन्
-- ✅ **दोहर्याउन मिल्ने तैनाथीकरणहरू** - हरेकपटक एकै वर्कफ्लो
-- ✅ **पूर्ण रूपमा पुनरुत्पादनयोग्य** - हरेकपटक उस्तै नतिजा
-- ✅ **टिम-तयार** - कुनै पनि व्यक्ति उस्तै कमाण्डहरूसँग तैनाथीकरण गर्न सक्छ
-- ✅ **Infrastructure as Code** - संस्करण नियन्त्रण गरिएको Bicep टेम्पलेटहरू
-- ✅ **बिल्ट-इन मोनिटरिङ** - Application Insights स्वचालित रूपमा कन्फिगर हुन्छ
+- ✅ **५ आदेश** १५ भन्दा बढी म्यानुअल चरणको सट्टा
+- ✅ **१०–१५ मिनेट** कुल समय (धेरैजसो Azure को प्रतीक्षामा)
+- ✅ **कम म्यानुअल गल्तीहरू** - एकरूप, टेम्प्लेटमा आधारित कार्यप्रवाह
+- ✅ **सुरक्षित गोप्य जानकारी व्यवस्थापन** - धेरै टेम्प्लेटले Azure-व्यवस्थित गोप्य भण्डारण प्रयोग गर्छन्
+- ✅ **दोहोर्‍याउन मिल्ने परिनियोजनहरू** - हरेक पटक उही कार्यप्रवाह
+- ✅ **दोहोर्‍याउन मिल्ने पूर्वाधार परिभाषाहरू** - कोटा, क्षेत्र उपलब्धता र टेम्प्लेट संस्करणमा निर्भर
+- ✅ **टोलीका लागि तयार** - जोसुकैले उही आदेशहरू प्रयोग गरेर परिनियोजन गर्न सक्छ
+- ✅ **कोडका रूपमा पूर्वाधार** - संस्करण नियन्त्रणमा राखिएका Bicep टेम्प्लेटहरू
+- ✅ **टेम्प्लेटद्वारा परिभाषित अनुगमन** - टेम्प्लेटमा समावेश भएमा Application Insights
 
-### 📊 Time & Error Reduction
+### समय र विश्वसनीयता
 
-| Metric | Manual Deployment | AZD Deployment | Improvement |
-|:-------|:------------------|:---------------|:------------|
-| **Commands** | 15+ | 5 | 67% fewer |
-| **Time** | 30-45 min | 10-15 min | 60% faster |
-| **Error Rate** | ~40% | <5% | 88% reduction |
-| **Consistency** | Low (manual) | 100% (automated) | Perfect |
-| **Team Onboarding** | 2-4 hours | 30 minutes | 75% faster |
-| **Rollback Time** | 30+ min (manual) | 2 min (automated) | 93% faster |
+माथिका समयहरू अनुमान हुन्, बेन्चमार्क होइनन्। azd ले समन्वय गर्नुपर्ने आदेशहरूको संख्या घटाउँछ, तर परिनियोजनको अवधि सुनिश्चित गर्दैन, त्रुटिहरू हटाउँदैन वा अनुप्रयोग र/डेटाबेसलाई स्वचालित रूपमा अघिल्लो अवस्थामा फर्काउँदैन। काम गरिरहेका संस्करणहरू स्रोत नियन्त्रणमा राख्नुहोस् र पुनर्प्राप्ति प्रक्रिया परीक्षण गर्नुहोस्।
 
 ## मुख्य अवधारणाहरू
 
-### टेम्पलेटहरू
-टेम्पलेटहरू azd को आधार हुन्। तिनीहरूले समावेश गर्दछन्:
-- **Application code** - तपाईंको स्रोत कोड र निर्भरताहरू
-- **Infrastructure definitions** - Bicep वा Terraform मा परिभाषित Azure स्रोतहरू
-- **Configuration files** - सेटिङहरू र वातावरण भेरिएबलहरू
-- **Deployment scripts** - स्वचालित तैनाथीकरण वर्कफ्लोहरू
+### टेम्प्लेटहरू
+टेम्प्लेटहरू azd का आधार हुन्। तिनमा यी कुरा समावेश हुन्छन्:
+- **अनुप्रयोग कोड** - तपाईंको स्रोत कोड र निर्भरताहरू
+- **पूर्वाधार परिभाषाहरू** - Bicep वा Terraform मा परिभाषित Azure स्रोतहरू
+- **कन्फिगरेसन फाइलहरू** - सेटिङहरू र वातावरणीय चरहरू
+- **परिनियोजन स्क्रिप्टहरू** - स्वचालित परिनियोजन कार्यप्रवाहहरू
 
 ### वातावरणहरू
-वातावरणहरूले विभिन्न तैनाथि लक्ष्यहरू प्रतिनिधित्व गर्छन्:
-- **Development** - परीक्षण र विकासका लागि
-- **Staging** - पूर्व-प्रोडक्सन वातावरण
-- **Production** - प्रत्यक्ष उत्पादन वातावरण
+वातावरणहरूले विभिन्न परिनियोजन लक्ष्य जनाउँछन्:
+- **विकास** - परीक्षण र विकासका लागि
+- **स्टेजिङ** - उत्पादनपूर्व वातावरण
+- **उत्पादन** - प्रत्यक्ष उत्पादन वातावरण
 
-हरेक वातावरणले आफ्नो निम्न भूमिका राख्छ:
-- Azure resource group
-- Configuration settings
-- Deployment state
+प्रत्येक वातावरणले आफ्नै यी कुरा राख्छ:
+- वातावरणको नाम र मानहरू; स्रोतहरूको पृथकीकरण पूर्वाधार टेम्प्लेटमा निर्भर हुन्छ
+- कन्फिगरेसन सेटिङहरू
+- परिनियोजन अवस्था
 
 ### सेवाहरू
-सेवाहरू तपाईंको अनुप्रयोगका बनोट ब्लकहरू हुन्:
-- **Frontend** - वेब अनुप्रयोगहरू, SPAs
-- **Backend** - APIs, माइक्रोसर्भिसहरू
-- **Database** - डेटा भण्डारण समाधानहरू
-- **Storage** - फाइल र ब्लब स्टोरेज
+सेवाहरूले `azure.yaml` परिनियोजन गर्न सकिने अनुप्रयोगका अवयवहरू जनाउँछन्:
+- **फ्रन्टएन्ड** - वेब अनुप्रयोगहरू, SPAहरू
+- **ब्याकएन्ड** - APIहरू, माइक्रोसर्भिसहरू
+
+डेटाबेस र भण्डारण सामान्यतया पूर्वाधार स्रोतका रूपमा उपलब्ध गराइन्छन्, `host: postgres`.
 
 ## मुख्य सुविधाहरू
 
-### 1. टेम्पलेट-चालित विकास
+### १. टेम्प्लेटमा आधारित विकास
 ```bash
-# उपलब्ध टेम्पलेटहरू ब्राउज गर्नुहोस्
+# Browse available templates
 azd template list
 
-# टेम्पलेटबाट आरम्भ गर्नुहोस्
-azd init --template <template-name>
+# Initialize from a template
+azd init --template "<template-name>" .
 ```
 
-### 2. Infrastructure as Code
-- **Bicep** - Azure को डोमेन-विशेष भाषा
-- **Terraform** - मल्टि-क्लाउड इन्फ्रास्ट्रक्चर उपकरण
-- **ARM Templates** - Azure Resource Manager टेम्पलेटहरू
+### २. कोडका रूपमा पूर्वाधार
+- **Bicep** - Azure को डोमेन-विशिष्ट भाषा
+- **Terraform** - बहु-क्लाउड पूर्वाधार उपकरण
+- Bicep ले ARM टेम्प्लेटमा कम्पाइल गर्छ; कच्चा ARM JSON छुट्टै अन्तर्निर्मित `infra.provider`.
 
-### 3. एकीकृत वर्कफ्लोहरू
+### ३. एकीकृत कार्यप्रवाहहरू
 ```bash
-# पूर्ण परिनियोजन कार्यप्रवाह
-azd up            # प्रावधान + परिनियोजन: पहिलो पटक सेटअपका लागि हात-रहित
+# Complete deployment workflow
+azd up            # Provision + Deploy this is hands off for first time setup
 
-# 🧪 नयाँ: परिनियोजन अघि पूर्वाधार परिवर्तनहरूको पूर्वावलोकन (सुरक्षित)
-azd provision --preview    # परिवर्तन नगरी पूर्वाधार परिनियोजन अनुकरण गर्नुहोस्
+# 🧪 NEW: Preview infrastructure changes before deployment (SAFE)
+azd provision --preview    # Simulate infrastructure deployment without making changes
 
-azd provision     # पूर्वाधार अपडेट गर्दा Azure स्रोतहरू सिर्जना गर्न यसलाई प्रयोग गर्नुहोस्
-azd deploy        # अनुप्रयोग कोड परिनियोजन गर्नुहोस् वा अपडेट भएपछि पुन: परिनियोजन गर्नुहोस्
-azd down          # स्रोतहरू सफा गर्नुहोस्
+azd provision     # Create Azure resources if you update the infrastructure use this
+azd deploy        # Deploy application code or redeploy application code once update
+azd down          # Clean up resources
 ```
 
-#### 🛡️ पूर्वावलोकनसहित सुरक्षित इन्फ्रास्ट्रक्चर योजना
-The `azd provision --preview` command is a game-changer for safe deployments:
-- **Dry-run analysis** - के के सिर्जना, परिमार्जन, वा मेटिनेछ देखाउँछ
-- **Zero risk** - तपाईंको Azure वातावरणमा कुनै वास्तविक परिवर्तन हुँदैन
-- **Team collaboration** - तैनाथीकरण अघि पूर्वावलोकन नतिजाहरू साझा गर्नुहोस्
-- **Cost estimation** - प्रतिबद्धता अघि स्रोतहरूको लागत बुझ्नुहोस्
+#### 🛡️ पूर्वावलोकनमार्फत सुरक्षित पूर्वाधार योजना
+यो `azd provision --preview` आदेशले सुरक्षित परिनियोजनलाई निकै सहज बनाउँछ:
+- **ड्राइ-रन विश्लेषण** - के सिर्जना, परिमार्जन वा मेटिनेछ भनेर देखाउँछ
+- **पूर्वाधार लागू हुँदैन** - प्रदायकका परिवर्तनहरूको समीक्षा गर्छ; पहिले परियोजनाका हुकहरू जाँच्नुहोस्, किनकि हुकहरूले असर पार्ने आदेश चलाउन सक्छन्
+- **टोलीको सहकार्य** - परिनियोजनअघि पूर्वावलोकनका नतिजा साझा गर्नुहोस्
+- **लागत योजनाका लागि आधार** - प्रस्तावित SKUहरू जाँच्नुहोस्, त्यसपछि Azure Pricing Calculator बाट तिनको मूल्य निकाल्नुहोस्; पूर्वावलोकनले मूल्य गणना गर्दैन
 
 ```bash
-# उदाहरण पूर्वावलोकन कार्यप्रवाह
-azd provision --preview           # के परिवर्तन हुने छ हेर्नुहोस्
-# आउटपुट समीक्षा गर्नुहोस्, टोलीसँग छलफल गर्नुहोस्
-azd provision                     # विश्वासका साथ परिवर्तन लागू गर्नुहोस्
+# Example preview workflow
+azd provision --preview           # See what will change
+# Review the output, discuss with team
+azd provision                     # Apply changes with confidence
 ```
 
-### 📊 Visual: AZD Development Workflow
+### 📊 दृश्य: AZD विकास कार्यप्रवाह
 
 ```mermaid
 graph LR
-    A[azd init] -->|परियोजना आरम्भ गर्नुहोस्| B[azd auth login]
-    B -->|प्रमाणिकरण गर्नुहोस्| C[azd env new]
-    C -->|पर्यावरण सिर्जना गर्नुहोस्| D{पहिलो तैनाती?}
-    D -->|हो| E[azd up]
-    D -->|होइन| F[azd provision --preview]
-    F -->|परिवर्तनहरू समीक्षा गर्नुहोस्| G[azd provision]
-    E -->|प्रावधान र तैनात गर्छ| H[संसाधनहरू चलिरहेका छन्]
-    G -->|पूर्वाधार अद्यावधिक गर्छ| H
-    H -->|निगरानी गर्नुहोस्| I[azd monitor]
-    I -->|कोड परिवर्तन गर्नुहोस्| J[azd deploy]
-    J -->|सिर्फ कोड पुनःतैनाती| H
-    H -->|सफा गर्नुहोस्| K[azd down]
+    %% Initialization Phase
+    subgraph Setup & Init
+        A[azd init] -->|Initialize project| B[azd auth login]
+        B -->|Authenticate| C[azd env new]
+        C -->|Create environment| D{First deployment?}
+    end
+
+    %% Deployment Phase
+    D -->|Yes| E[azd up]
+    D -->|No| F[azd provision --preview]
     
-    style A fill:#e1f5fe
-    style E fill:#c8e6c9
-    style F fill:#fff9c4
-    style H fill:#c5e1a5
-    style K fill:#ffcdd2
+    F -->|Review changes| G[azd provision]
+    
+    %% Operational Phase
+    E -->|Provisions & deploys| H((Resources running))
+    G -->|Updates infrastructure| H
+    
+    H -->|Monitor logs/metrics| I[azd monitor]
+    
+    %% Daily Dev Loop
+    J[azd deploy] -->|Redeploy code only| H
+    H -->|Make code changes| J
+    
+    %% Cleanup
+    H -->|Teardown resources| K[azd down]
+
+    %% Styling
+    style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style F fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    style H fill:#d1c4e9,stroke:#512da8,stroke-width:2px
+    style J fill:#e1f5fe,stroke:#01579b,stroke-width:1px
+    style K fill:#ffcdd2,stroke:#c62828,stroke-width:2px
 ```
 
-**वर्कफ्लो व्याख्या:**
-1. **Init** - टेम्पलेट वा नयाँ प्रोजेक्टबाट सुरु गर्नुहोस्
-2. **Auth** - Azure सँग प्रमाणित गर्नुहोस्
-3. **Environment** - अलग्गै तैनाथि वातावरण सिर्जना गर्नुहोस्
-4. **Preview** - 🆕 सधैं पहिले इन्फ्रास्ट्रक्चर परिवर्तनहरू पूर्वावलोकन गर्नुहोस् (सुरक्षित अभ्यास)
-5. **Provision** - Azure स्रोतहरू सिर्जना/अपडेट गर्नुहोस्
-6. **Deploy** - तपाईंको एप्लिकेशन कोड पुश गर्नुहोस्
-7. **Monitor** - एप्लिकेशन प्रदर्शन अवलोकन गर्नुहोस्
-8. **Iterate** - परिवर्तनहरू गर्नुहोस् र कोड पुन: तैनाथ गर्नुहोस्
-9. **Cleanup** - समाप्त भएपछि स्रोतहरू हटाउनुहोस्
+**कार्यप्रवाहको व्याख्या:**
+1. **प्रारम्भ** - टेम्प्लेट वा नयाँ परियोजनाबाट सुरु गर्नुहोस्
+2. **प्रमाणीकरण** - Azure मा प्रमाणीकरण गर्नुहोस्
+3. **वातावरण** - पृथक परिनियोजन वातावरण सिर्जना गर्नुहोस्
+4. **पूर्वावलोकन** - 🆕 पूर्वाधार परिवर्तनहरू सधैँ पहिले पूर्वावलोकन गर्नुहोस् (सुरक्षित अभ्यास)
+5. **स्रोत उपलब्ध गराउनुहोस्** - Azure स्रोतहरू सिर्जना/वा अद्यावधिक गर्नुहोस्
+6. **परिनियोजन** - आफ्नो अनुप्रयोग कोड पठाउनुहोस्
+7. **अनुगमन** - अनुप्रयोगको कार्यसम्पादन अवलोकन गर्नुहोस्
+8. **पुनरावृत्ति** - परिवर्तन गरेर कोड पुनः परिनियोजन गर्नुहोस्
+9. **सफाइ** - काम सकिएपछि स्रोतहरू हटाउनुहोस्
 
-### 4. वातावरण व्यवस्थापन
+### ४. वातावरण व्यवस्थापन
 ```bash
-# वातावरणहरू सिर्जना गर्नुहोस् र व्यवस्थापन गर्नुहोस्
-azd env new <environment-name>
-azd env select <environment-name>
+# Create and manage environments
+azd env new "<environment-name>"
+azd env select "<environment-name>"
 azd env list
 ```
 
-### 5. एक्सटेन्सन र एआई कमाण्डहरू
+### ५. एक्सटेन्सन र AI आदेशहरू
 
-azd ले कोर CLI भन्दा बाहिर क्षमताहरू थप्न एक्सटेन्सन प्रणाली प्रयोग गर्छ। यो विशेष गरी एआई वर्कलोडहरूका लागि उपयोगी छ:
+मुख्य CLI भन्दा बढी क्षमता थप्न azd ले एक्सटेन्सन प्रणाली प्रयोग गर्छ। यो AI कार्यभारका लागि विशेष उपयोगी हुन्छ:
 
 ```bash
-# उपलब्ध एक्सटेन्सनहरू सूचीबद्ध गर्नुहोस्
+# List available extensions
 azd extension list
 
-# Foundry एजेन्टहरू एक्सटेन्सन स्थापना गर्नुहोस्
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# म्यानिफेस्टबाट AI एजेन्ट परियोजना आरम्भ गर्नुहोस्
-azd ai agent init -m agent-manifest.yaml
+# Initialize an AI agent project interactively
+azd ai agent init
 
-# डिप्लोय गरिएको एजेन्ट परीक्षण गर्नुहोस् (लेटेन्सी र टाइम-टु-फर्स्ट-बाइट देखाउँछ)
+# Test a deployed agent (shows latency and time-to-first-byte)
 azd ai agent invoke
 
-# AI-सहायता प्राप्त विकासका लागि MCP सर्भर सुरु गर्नुहोस् (अल्फा)
+# Start the MCP server for AI-assisted development (Alpha)
 azd mcp start
 ```
 
-**एजेन्ट लाइफसाइकल, सुरु देखि अन्तसम्म।** एक पटक तपाईंले `azure.ai.agents` इन्स्टल गर्नुभयो भने, एकल वर्कफ्लोले तपाईंलाई विचारबाट चलिरहेको, अनुगमन गरिएको एजेन्टमा पुर्‍याउँछ। यी सबैलाई पहिलो दिनमा आवश्यक छैन—तर जान्नुस् कि यी उपलब्ध छन्:
+**एन्डपोइन्टसम्मको एजेन्ट जीवनचक्र.** GA `microsoft.foundry` बन्डलमा `azure.ai.agents` र अन्य छ वटा मुख्य एक्सटेन्सन समावेश छन्। मूल्याङ्कनका लागि `azure.ai.evaluations` छुट्टै स्थापना गर्नुहोस्। यस कार्यप्रवाहका लागि `azd >= 1.37.0` प्रयोग गर्नुहोस्। सुरुको दिनमै यी सबै आवश्यक पर्दैनन्:
 
-| Stage | Command | What it does |
+| चरण | आदेश | यसले गर्ने काम |
 |-------|---------|--------------|
-| **Scaffold** | `azd ai agent init -m <manifest>` | म्यानिफेस्टबाट एजेन्ट प्रोजेक्ट जेनेरेट गर्छ |
-| **Test** | `azd ai agent invoke` | एजेन्टलाई कल गर्छ र प्रतिक्रिया समय देख्छ |
-| **Measure** | `azd ai agent eval generate` | एजेन्टको लागि मूल्याङ्कन डेटासेट सिर्जना गर्छ |
-| **Improve** | `azd ai agent optimize` | तपाईंको डाटाका विरुद्ध एजेन्ट निर्देशहरू अनुकूलित गर्छ |
-| **Inspect** | `azd ai agent endpoint show` | लाइभ एन्डपॉइन्ट कन्फिगरेसन देख्छ |
-| **Clean up** | `azd ai agent delete` | होस्ट गरिएको एजेन्ट र यसको सबै भर्सनहरू मेटाउँछ |
+| **ढाँचा तयार गर्नुहोस्** | `azd ai agent init --template <path-to-azure.yaml>` | हालको एजेन्ट परियोजना टेम्प्लेट अपनाउनुहोस् |
+| **स्थानीय रूपमा चलाउनुहोस्** | `azd ai agent run`, त्यसपछि अर्को टर्मिनलमा `azd ai agent invoke --local "Test prompt"` चलाउनुहोस् | Agent Inspector मा स्थानीय गतिविधि जाँच्नुहोस्; मोडेल कलहरू अझै पनि Azure प्रयोग गर्छन् |
+| **परिनियोजन गर्नुहोस्** | `azd deploy` | कोड-मोडमा होस्ट गरिएका एजेन्टका लागि, टाढाको Foundry बिल्डमा स्रोत अपलोड गर्नुहोस् |
+| **परीक्षण गर्नुहोस्** | `azd ai agent invoke` | एजेन्टलाई कल गरेर प्रतिक्रियाको समय हेर्नुहोस् |
+| **मापन गर्नुहोस्** | `azd ai eval init`, `generate`, `run start` | अलग एक्सटेन्सन प्रयोग गरेर मूल्याङ्कनहरू कन्फिगर, परिनियोजन र चलाउनुहोस् |
+| **सुधार गर्नुहोस्** | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | एजेन्टलाई अनुकूलन गर्न मिल्दो मूल्याङ्कन पुनः प्रयोग गर्नुहोस् |
+| **निरीक्षण गर्नुहोस्** | `azd ai agent endpoint show` | प्रत्यक्ष एन्डपोइन्टको कन्फिगरेसन हेर्नुहोस् |
+| **सफा गर्नुहोस्** | `azd ai agent delete` | होस्ट गरिएको एजेन्ट र यसका सबै संस्करण मेटाउनुहोस् |
 
-> एक्सटेन्सनहरू [अध्याय 2: एआई-प्राथमिक विकास](../chapter-02-ai-development/agents.md) र [AZD एआई CLI कमाण्डहरू](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) सन्दर्भमा विस्तृत रूपमा समावेश गरिएका छन्।
+> सुरुमा [GA होस्ट गरिएको एजेन्टसम्बन्धी मार्गनिर्देशन](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)प्रयोग गर्नुहोस्, जसमा पूर्वआवश्यकता, स्रोत उपलब्ध गराउने प्रक्रिया र सुरक्षित सफाइ समेटिएका छन्। एक्सटेन्सनबारे थप जानकारी [AZD AI CLI आदेशहरू](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) सन्दर्भमा पाइन्छ।
 
-## 📁 प्रोजेक्ट संरचना
+## 📁 परियोजना संरचना
 
-एक सामान्य azd प्रोजेक्ट संरचना:
+सामान्य azd परियोजनाको संरचना:
 ```
 my-app/
-├── .azd/                    # azd configuration
-│   └── config.json
-├── .azure/                  # Azure deployment artifacts
+├── .azure/                  # Local environments and selected-environment config
+│   ├── config.json
+│   └── dev/.env
 ├── .devcontainer/          # Development container config
 ├── .github/workflows/      # GitHub Actions
 ├── .vscode/               # VS Code settings
@@ -366,7 +378,7 @@ my-app/
 ## 🔧 कन्फिगरेसन फाइलहरू
 
 ### azure.yaml
-मुख्य प्रोजेक्ट कन्फिगरेसन फाइल:
+मुख्य परियोजना कन्फिगरेसन फाइल:
 ```yaml
 name: my-awesome-app
 metadata:
@@ -389,306 +401,298 @@ hooks:
 ```
 
 ### .azure/config.json
-वातावरण-विशिष्ट कन्फिगरेसन:
+पूर्वनिर्धारित वातावरणको स्थानीय परियोजना छनोट (उदाहरणका लागि; azd द्वारा व्यवस्थापन गरिन्छ):
 ```json
 {
-  "version": 1,
-  "defaultEnvironment": "dev",
-  "environments": {
-    "dev": {
-      "subscriptionId": "your-subscription-id",
-      "location": "eastus"
-    }
-  }
+  "defaultEnvironment": "dev"
 }
 ```
 
-## 🎪 सामान्य वर्कफ्लोहरू र प्रयोगात्मक अभ्यासहरू
+## 🎪 अभ्याससहितका सामान्य कार्यप्रवाहहरू
 
-> **💡 सिकाइ सुझाव:** यी अभ्यासहरू क्रमशः पालना गर्नुहोस् ताकि तपाइँले AZD कौशलहरु क्रमिक रूपमा विकास गर्न सक्नुहोस्।
+> **💡 सिकाइ सुझाव:** आफ्नो AZD सीप क्रमशः विकास गर्न यी अभ्यासहरू यही क्रममा गर्नुहोस्।
 
-### 🎯 Exercise 1: Initialize Your First Project
+### 🎯 अभ्यास १: आफ्नो पहिलो परियोजना सुरु गर्नुहोस्
 
-**लक्ष्य:** AZD प्रोजेक्ट सिर्जना गर्नुहोस् र यसको संरचना अन्वेषण गर्नुहोस्
+**लक्ष्य:** AZD परियोजना सिर्जना गरेर यसको संरचना अन्वेषण गर्नुहोस्
 
 **चरणहरू:**
 ```bash
-# प्रमाणित टेम्पलेट प्रयोग गर्नुहोस्
-azd init --template todo-nodejs-mongo
+# Use a proven template
+mkdir azd-basics-practice
+cd azd-basics-practice
+# Choose "dev" for the environment name when prompted
+azd init --template todo-nodejs-mongo .
 
-# सिर्जना भएका फाइलहरू अन्वेषण गर्नुहोस्
-ls -la  # लुकेका फाइलहरू समेत सबै फाइलहरू हेर्नुहोस्
+# Explore the generated files
+ls -la  # View all files including hidden ones
 
-# मुख्य सिर्जना गरिएका फाइलहरू:
-# - azure.yaml (मुख्य कन्फिग)
-# - infra/ (पूर्वाधार कोड)
-# - src/ (अनुप्रयोग कोड)
+# Key files created:
+# - azure.yaml (main config)
+# - infra/ (infrastructure code)
+# - src/ (application code)
 ```
 
-**✅ सफलता:** तपाईंसँग azure.yaml, infra/, र src/ डाइरेक्टरीहरू छन्
+**✅ सफलताको मापदण्ड:** तपाईंसँग azure.yaml, infra/र src/ डाइरेक्टरीहरू छन्
 
 ---
 
-### 🎯 Exercise 2: Deploy to Azure
+### 🎯 अभ्यास २: Azure मा परिनियोजन गर्नुहोस्
 
-**लक्ष्य:** अन्त्यदेखि अन्त्यसम्म तैनाथीकरण पूरा गर्नुहोस्
+**लक्ष्य:** सुरुदेखि अन्त्यसम्मको परिनियोजन पूरा गर्नुहोस्
 
 **चरणहरू:**
 ```bash
-# 1. प्रमाणिकरण गर्नुहोस्
-az login && azd auth login
+# 1. Authenticate
+azd auth login
 
-# 2. वातावरण सिर्जना गर्नुहोस्
-azd env new dev
+# 2. Select the dev environment created in Exercise 1
+azd env select dev
 azd env set AZURE_LOCATION eastus
 
-# 3. परिवर्तनहरूको पूर्वावलोकन गर्नुहोस् (सिफारिस गरिएको)
+# 3. Preview changes (RECOMMENDED)
 azd provision --preview
 
-# 4. सबै परिनियोजन गर्नुहोस्
+# 4. Deploy everything
 azd up
 
-# 5. परिनियोजनको पुष्टि गर्नुहोस्
-azd show    # आफ्नो एपको URL हेर्नुहोस्
+# 5. Verify deployment
+azd show    # View your app URL
 ```
 
-**अपेक्षित समय:** 10-15 minutes  
-**✅ सफलता:** एप्लिकेशन URL ब्राउजरमा खुलेको छ
+**अपेक्षित समय:** १०–१५ मिनेट  
+**✅ सफलताको मापदण्ड:** अनुप्रयोगको URL ब्राउजरमा खुल्छ
 
 ---
 
-### 🎯 Exercise 3: Multiple Environments
+### 🎯 अभ्यास ३: बहुविध वातावरणहरू
 
-**लक्ष्य:** dev र staging मा तैनाथ गर्नुहोस्
+**लक्ष्य:** dev र staging मा परिनियोजन गर्नुहोस्
 
 **चरणहरू:**
 ```bash
-# पहिले नै dev छ, staging सिर्जना गर्नुहोस्
+# Already have dev, create staging
 azd env new staging
 azd env set AZURE_LOCATION westus2
 azd up
 
-# तिनीहरूबीच स्विच गर्नुहोस्
+# Switch between them
 azd env list
 azd env select dev
 ```
 
-**✅ सफलता:** Azure Portal मा दुई अलग्गा स्रोत समूहहरू
+**✅ सफलताको मापदण्ड:** Azure Portal मा दुईवटा छुट्टाछुट्टै स्रोत समूह
+
+**सफाइ:** अभ्यास ३ ले बिल लाग्ने दोस्रो परिनियोजन सिर्जना गर्छ। काम सकिएपछि दुवै मेटाउनुहोस्:
+
+```bash
+azd down --environment dev
+azd down --environment staging
+```
 
 ---
 
-### 🛡️ Clean Slate: `azd down --force --purge`
+### 🛡️ विनाशकारी सफाइ: `azd down --force --purge`
 
-जब तपाईंलाई पूर्ण रूपमा रिसेट गर्न आवश्यक हुन्छ:
+छानिएको वातावरणका Azure स्रोतहरू मेटाउन चाहनुहुँदा:
 
 ```bash
 azd down --force --purge
 ```
 
-**यसले के गर्छ:**
-- `--force`: कुनै पुष्टिकरण संकेतहरू हुँदैन
-- `--purge`: सबै स्थानीय स्टेट र Azure स्रोतहरू मेटाउँछ
+**यसले गर्ने काम:**
+- `--force`: पुष्टि माग्ने संवाद देखाउँदैन
+- `--purge`: समर्थित सफ्ट-डिलिट गरिएका स्रोतहरू पनि स्थायी रूपमा मेटाउँछ (उदाहरणका लागि, Key Vault); पर्ज सुरक्षा अनुमति भएमा। यसले स्थानीय `.azure/` डाइरेक्टरी भने मेटाउँदैन।
 
-**कहिले प्रयोग गर्ने:**
-- Deployment failed mid-way
-- Switching projects
-- Need fresh start
+**कहिले प्रयोग गर्ने:** खर्चयोग्य वातावरणको काम सकिएपछि। प्रमाणीकरण, कोटा वा कन्फिगरेसन त्रुटि आएमा विनाशकारी सफाइलाई पहिलो उपाय नमान्नुहोस्।
 
 ---
 
-## 🎪 मूल वर्कफ्लो सन्दर्भ
+## 🎪 मूल कार्यप्रवाह सन्दर्भ
 
-### नयाँ प्रोजेक्ट सुरु गर्दै
+### नयाँ परियोजना सुरु गर्ने
 ```bash
-# विधि 1: अवस्थित टेम्पलेट प्रयोग गर्नुहोस्
-azd init --template todo-nodejs-mongo
+# Method 1: Use existing template
+azd init --template todo-nodejs-mongo .
 
-# विधि 2: शून्यबाट सुरु गर्नुहोस्
+# Method 2: Start from scratch
 azd init
 
-# विधि 3: हालको निर्देशिका प्रयोग गर्नुहोस्
+# Method 3: Use current directory
 azd init .
 ```
 
 ### विकास चक्र
 ```bash
-# विकास वातावरण सेटअप गर्नुहोस्
+# Set up development environment
 azd auth login
 azd env new dev
 azd env select dev
 
-# सबै तैनाथ गर्नुहोस्
+# Deploy everything
 azd up
 
-# परिवर्तनहरू गर्नुहोस् र पुन: तैनाथ गर्नुहोस्
+# Make changes and redeploy
 azd deploy
 
-# समाप्त भएपछि सफा गर्नुहोस्
-azd down --force --purge # Azure Developer CLI मा आदेशले तपाईंको वातावरणको लागि **कठोर रिसेट** हो—विशेष गरी जब तपाईं असफल परिनियोजनहरू समस्या समाधान गर्दै हुनुहुन्छ, अनाथ स्रोतहरू सफा गर्दै हुनुहुन्छ, वा नयाँ पुनः तैनातीको तयारी गर्दै हुनुहुन्छ।
+# Clean up when done
+azd down --force --purge # Deletes this environment's discovered Azure resources; review before forcing deletion.
 ```
 
-## `azd down --force --purge` बुझ्न
-`azd down --force --purge` कमाण्ड तपाईंको azd वातावरण र सम्बन्धित सबै स्रोतहरू पूर्ण रूपमा teardown गर्नको लागि शक्तिशाली तरिका हो। यहाँ प्रत्येक फ्ल्यागले के गर्छ भन्ने विश्लेषण छ:
+## बुझ्नुहोस् `azd down --force --purge`
+यो `azd down --force --purge` आदेश तपाईंको azd वातावरण र यससँग सम्बन्धित सबै स्रोत पूर्ण रूपमा हटाउने शक्तिशाली तरिका हो। प्रत्येक फ्ल्यागले गर्ने काम यसप्रकार छ:
 ```
 --force
 ```
-
-- पुष्टिकरण संकेतहरू छोड्छ।
-- स्वचालन वा स्क्रिप्टिङका लागि उपयोगी जहाँ म्यानुअल इनपुट सम्भव हुँदैन।
-- CLI ले असंगतिहरू पत्ता लगाए पनि teardown रुकावट बिना अघि बढोस् भनेर सुनिश्चित गर्छ।
+- पुष्टि माग्ने संवाद छोड्छ।
+- म्यानुअल इनपुट सम्भव नहुने स्वचालन वा स्क्रिप्टिङका लागि उपयोगी।
+- यसले अनुमति, पर्ज सुरक्षा वा मेटाउने क्रममा हुने असफलताहरूलाई छल्दैन।
 
 ```
 --purge
 ```
-**सबै सम्बन्धित मेटाडाटा** मेटाउँछ, जसमा समावेश छन्:
-वातावरण स्थिति
-स्थानीय `.azure` फोल्डर
-क्याच गरिएको तैनाथि जानकारी
-azd लाई अघिल्ला तैनाथीकरणहरू 'स्मरण' नगर्नबाट रोक्छ, जसले मिसम्याच गरिएको स्रोत समूहहरू वा स्टेल रजिस्ट्री सन्दर्भहरू जस्ता समस्याहरू निम्त्याउन सक्छ।
+थप पुष्टि नलिई समर्थित सफ्ट-डिलिट गरिएका Azure स्रोतहरू स्थायी रूपमा मेटाउँछ। पर्ज सुरक्षा र अनुमतिहरू अझै लागू हुन्छन्। यसले **मेटाउँदैन** स्थानीय वातावरणहरू वा `.azure/` फोल्डरलाई।
 
-### किन दुवै प्रयोग गर्ने?
-जब lingering state वा आंशिक तैनाथीकरणका कारण `azd up` ले तपाईंलाई ब्लक गरेको छ भने, यो संयोजनले **सफा सुरुवात** सुनिश्चित गर्छ।
 
-यो विशेष गरी Azure पोर्टलमा म्यानुअल रूपमा स्रोतहरू मेटाएपछि वा टेम्पलेट, वातावरण, वा स्रोत समूह नामकरण कन्वेन्सन परिवर्तन गर्दा उपयोगी हुन्छ।
+### दुवै किन प्रयोग गर्ने?
+छानिएको वातावरणका Azure स्रोतहरू मेटाएर पुनःप्राप्त गर्न सकिने स्रोतहरू पर्ज गर्ने मनसाय हुँदा मात्र दुवै प्रयोग गर्नुहोस्। यो विनाशकारी सफाइ हो, सामान्य मर्मत वा स्थानीय अवस्थालाई रिसेट गर्ने उपाय होइन।
 
-### बहु वातावरणहरूको व्यवस्थापन
+Azure portal मा स्रोतहरू म्यानुअल रूपमा मेटाएपछि वा टेम्प्लेट, वातावरण अथवा स्रोत समूहको नामकरण परम्परा बदल्दा यो विशेष उपयोगी हुन्छ।
+
+
+### बहुविध वातावरण व्यवस्थापन
 ```bash
-# स्टेजिङ वातावरण सिर्जना गर्नुहोस्
+# Create staging environment
 azd env new staging
 azd env select staging
 azd up
 
-# फेरि dev मा फर्कनुहोस्
+# Switch back to dev
 azd env select dev
 
-# वातावरणहरू तुलना गर्नुहोस्
+# Compare environments
 azd env list
 ```
 
-## 🔐 प्रमाणिकरण र क्रेडेन्सियलहरू
+## 🔐 प्रमाणीकरण र प्रमाणपत्रहरू
 
-प्रमाणीकरण बुझ्नु azd तैनाथीकरणका लागि अत्यावश्यक छ। Azure ले धेरै प्रमाणीकरण विधिहरू प्रयोग गर्छ, र azd ले अन्य Azure उपकरणहरूले प्रयोग गर्ने सोही क्रेडेन्सियल चेन प्रयोग गर्छ।
+परिनियोजन प्रमाणीकरणलाई (`azd auth login`) अनुप्रयोग SDK प्रमाणीकरणबाट छुट्याउनुहोस् (`DefaultAzureCredential`). यी अलग-अलग हुन्। azd ले पूर्वनिर्धारित रूपमा Azure CLI का प्रमाणपत्र प्रयोग गर्दैन।
 
-### Azure CLI प्रमाणिकरण (`az login`)
+### Azure CLI प्रमाणीकरण (`az login`)
 
-azd प्रयोग गर्नु अघि, तपाईंले Azure सँग प्रमाणित हुनुपर्छ। सबैभन्दा सामान्य विधि Azure CLI प्रयोग गर्नु हो:
+चलाउनुहोस् `azd auth login` azd का लागि। निम्न Azure CLI आदेशहरू वैकल्पिक हुन् र `az` आदेशहरूलाई छुट्टै प्रमाणीकरण गर्छन्:
 
 ```bash
-# इन्टरएक्टिभ लगइन (ब्राउजर खोल्छ)
+# Interactive login (opens browser)
 az login
 
-# विशिष्ट टेनेंटसँग लगइन
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# सर्भिस प्रिन्सिपलसँग लगइन
-az login --service-principal -u <app-id> -p <password> --tenant <tenant-id>
+# Login with service principal
+az login --service-principal -u "<app-id>" -p "<password>" --tenant "<tenant-id>"
 
-# हालको लगइन स्थिति जाँच्नुहोस्
+# Check current login status
 az account show
 
-# उपलब्ध सदस्यताहरू सूचीबद्ध गर्नुहोस्
+# List available subscriptions
 az account list --output table
 
-# पूर्वनिर्धारित सदस्यता सेट गर्नुहोस्
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### प्रमाणिकरण प्रवाह
-1. **Interactive Login**: प्रमाणिकरणका लागि तपाईंको डिफल्ट ब्राउजर खोल्छ
-2. **Device Code Flow**: ब्राउजर पहुँच नभएका वातावरणहरूका लागि
-3. **Service Principal**: स्वचालन र CI/CD परिदृश्यहरूका लागि
-4. **Managed Identity**: Azure-होस्ट गरिएका अनुप्रयोगहरूको लागि
+### प्रमाणीकरण प्रवाह
+1. **अन्तरक्रियात्मक लगइन**: प्रमाणीकरणका लागि तपाईंको पूर्वनिर्धारित ब्राउजर खोल्छ
+2. **डिभाइस कोड प्रवाह**: ब्राउजर पहुँच नभएका वातावरणका लागि
+3. **सेवा प्रिन्सिपल**: स्वचालन र CI/CD परिदृश्यहरूका लागि
+4. **व्यवस्थित पहिचान**: Azure मा होस्ट गरिएका अनुप्रयोगका लागि
 
-### DefaultAzureCredential चेन
+### DefaultAzureCredential शृङ्खला
 
-`DefaultAzureCredential` एक प्रकारको क्रेडेन्सियल हो जसले विशेष क्रममा स्वचालित रूपमा बहु क्रेडेन्सियल स्रोतहरूको प्रयास गरेर सरल प्रमाणीकरण अनुभव प्रदान गर्छ:
+`DefaultAzureCredential` यो एउटा प्रमाणपत्र प्रकार हो जसले निश्चित क्रममा प्रमाणपत्रका विभिन्न स्रोतहरू स्वतः प्रयास गरेर प्रमाणीकरणलाई सरल बनाउँछ:
 
-#### क्रेडेन्सियल चेन क्रम
+#### एप्लिकेसन SDK प्रमाणपत्र शृङ्खला
+
+ठ्याक्कै प्रयोग हुने शृङ्खला Azure Identity SDK को भाषा, संस्करण, स्थापना गरिएका प्लगइन र विकल्पहरूमा निर्भर गर्छ। यो चित्र अवधारणात्मक हो, निश्चित azd प्रमाणीकरण क्रम होइन; हालका SDK मा Azure Developer CLI प्रमाणपत्र पनि समावेश हुन सक्छ।
 ```mermaid
 graph TD
-    A[पूर्वनिर्धारित Azure क्रेडेन्सियल] --> B[पर्यावरण भेरिएबलहरू]
-    B --> C[वर्कलोड पहिचान]
-    C --> D[प्रबन्धित पहिचान]
-    D --> E[भिजुअल स्टुडियो]
-    E --> F[भिजुअल स्टुडियो कोड]
-    F --> G[Azure कमाण्ड लाइन इन्टरफेस (CLI)]
-    G --> H[Azure पावरशेल]
-    H --> I[इन्टरएक्टिव ब्राउजर]
+    A[DefaultAzureCredential] --> B[Environment Variables]
+    B --> C[Workload Identity]
+    C --> D[Managed Identity]
+    D --> E[Visual Studio]
+    E --> F[Visual Studio Code]
+    F --> G[Azure CLI]
+    G --> H[Azure PowerShell]
+    H --> I[Interactive Browser]
 ```
 
-#### 1. वातावरण भेरिएबलहरू
+#### १. वातावरणीय चलहरू
 ```bash
-# सर्भिस प्रिन्सिपलका लागि वातावरण चरहरू सेट गर्नुहोस्
+# Set environment variables for service principal
 export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
 
-#### 2. Workload Identity (Kubernetes/GitHub Actions)
-स्वतः प्रयोग गरिन्छ:
-- Workload Identity सहित Azure Kubernetes Service (AKS)
-- OIDC फेडरेशन सहित GitHub Actions
+#### २. वर्कलोड पहिचान (Kubernetes/GitHub Actions)
+स्वतः निम्नमा प्रयोग हुन्छ:
+- Azure Kubernetes Service (AKS) वर्कलोड पहिचानसहित
+- OIDC फेडरेसनसहित GitHub Actions
 - अन्य फेडरेटेड पहिचान परिदृश्यहरू
 
-#### 3. Managed Identity
-जस्ता Azure स्रोतहरूको लागि:
-- Virtual Machines
+#### ३. व्यवस्थित पहिचान
+यस्ता Azure स्रोतहरूका लागि:
+- भर्चुअल मेसिनहरू
 - App Service
 - Azure Functions
 - Container Instances
 
 ```bash
-# म्यानेज्ड आइडेन्टिटी भएको Azure स्रोतमा चलिरहेको हो कि छैन जाँच गर्नुहोस्
-az account show --query "user.type" --output tsv
-# फिर्ता गर्छ: "servicePrincipal" यदि म्यानेज्ड आइडेन्टिटी प्रयोग गरिएको छ
+# Inspect a deployed Container App's configured identity (requires az login)
+az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
 
-#### 4. डेवलपर उपकरण एकीकरण
-- **Visual Studio**: स्वचालित रूपमा साइन-इन गरिएको खाता प्रयोग गर्छ
-- **VS Code**: Azure Account एक्सटेन्सन क्रेडेन्सियलहरू प्रयोग गर्छ
-- **Azure CLI**: `az login` क्रेडेन्सियलहरू प्रयोग गर्छ (स्थानीय विकासका लागि सबैभन्दा सामान्य)
+#### ४. विकासकर्ता उपकरण एकीकरण
+- **Visual Studio**: साइन इन गरिएको खाता स्वतः प्रयोग गर्छ
+- **VS Code**: समर्थन SDK र त्यसले समर्थन गर्ने ब्रोकरमा निर्भर गर्छ/प्लगइन सेटअप
+- **Azure CLI**: प्रयोग गर्छ `az login` प्रमाणपत्रहरू (स्थानीय विकासमा सबैभन्दा सामान्य)
 
-### AZD प्रमाणिकरण सेटअप
+### AZD प्रमाणीकरण सेटअप
 
 ```bash
-# विधि 1: Azure CLI प्रयोग गर्नुहोस् (विकासका लागि सिफारिस गरिन्छ)
-az login
-azd auth login  # अवस्थित Azure CLI प्रमाणपत्रहरू प्रयोग गर्दछ
+# Method 1: Direct azd authentication (recommended)
+azd auth login
 
-# विधि 2: प्रत्यक्ष azd प्रमाणीकरण
-azd auth login --use-device-code  # हेडलेस वातावरणका लागि
+# Method 2: Direct azd authentication
+azd auth login --use-device-code  # For headless environments
 
-# विधि 3: प्रमाणीकरण स्थिति जाँच्नुहोस्
+# Method 3: Check authentication status
 azd auth login --check-status
 
-# विधि 4: लगआउट गर्नुहोस् र पुनः प्रमाणीकरण गर्नुहोस्
+# Method 4: Logout and re-authenticate
 azd auth logout
 azd auth login
 ```
 
-### प्रमाणिकरणका उत्तम अभ्यासहरू
+### प्रमाणीकरणका उत्तम अभ्यासहरू
 
 #### स्थानीय विकासका लागि
 ```bash
-# 1. Azure CLI मार्फत लगइन गर्नुहोस्
-az login
-
-# 2. सही सदस्यता प्रमाणित गर्नुहोस्
-az account show
-az account set --subscription "Your Subscription Name"
-
-# 3. अवस्थित प्रमाण-पत्रहरूसँग azd चलाउनुहोस्
+# 1. Log in to azd
 azd auth login
+
+# 2. Select the subscription for this initialized environment
+azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
+
+# 3. Check azd sign-in details (read the status message)
+azd auth login --check-status
 ```
 
-#### CI/CD पाइपलाइनहरूका लागि
+#### CI का लागि/CD पाइपलाइनहरू
 ```yaml
-# GitHub Actions example
-- name: Azure Login
-  uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-
+# Partial GitHub Actions steps: assumes checkout, azd installation,
+# required AZURE_* environment values, and pipeline secret configuration.
 - name: Deploy with azd
   run: |
     azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
@@ -698,177 +702,182 @@ azd auth login
 ```
 
 #### उत्पादन वातावरणका लागि
-- Azure स्रोतहरूमा चलाउँदा **Managed Identity** प्रयोग गर्नुहोस्
-- अटोमेशन परिदृश्यहरूको लागि **Service Principal** प्रयोग गर्नुहोस्
-- कोड वा कन्फिगरेसन फाइलहरूमा प्रमाणिकरण जानकारी भण्डारण नगर्नुहोस्
-- संवेदनशील कन्फिगरेसनका लागि **Azure Key Vault** प्रयोग गर्नुहोस्
+- प्रयोग गर्नुहोस् **व्यवस्थित पहिचान** Azure स्रोतहरूमा चलाउँदा
+- प्रयोग गर्नुहोस् **सेवा प्रिन्सिपल** स्वचालनका परिदृश्यहरूका लागि
+- प्रमाणपत्रहरू कोड वा कन्फिगरेसन फाइलहरूमा नराख्नुहोस्
+- प्रयोग गर्नुहोस् **Azure Key Vault** संवेदनशील कन्फिगरेसनका लागि
 
-### सामान्य प्रमाणीकरण सम्बन्धी समस्याहरू र समाधानहरू
+### प्रमाणीकरणका सामान्य समस्या र समाधानहरू
 
-#### समस्या: "No subscription found"
+#### समस्या: "कुनै सदस्यता फेला परेन"
 ```bash
-# समाधान: पूर्वनिर्धारित सदस्यता सेट गर्नुहोस्
+# Solution: Set default subscription
 az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
 
-#### समस्या: "Insufficient permissions"
+#### समस्या: "अपर्याप्त अनुमति"
 ```bash
-# समाधान: आवश्यक भूमिकाहरू जाँच्नुहोस् र तोक्नुहोस्
+# Solution: Check and assign required roles
 az role assignment list --assignee $(az account show --query user.name --output tsv)
 
-# सामान्य आवश्यक भूमिकाहरू:
-# - Contributor (संसाधन व्यवस्थापनका लागि)
-# - User Access Administrator (भूमिका तोक्नका लागि)
+# Common required roles:
+# - Contributor (for resource management)
+# - User Access Administrator (for role assignments)
 ```
 
-#### समस्या: "Token expired"
+#### समस्या: "टोकनको म्याद सकियो"
 ```bash
-# समाधान: पुनः प्रमाणीकरण गर्नुहोस्
+# Solution: Re-authenticate
 az logout
 az login
 azd auth logout
 azd auth login
 ```
 
-### फरक परिदृश्यहरूमा प्रमाणीकरण
+### विभिन्न परिदृश्यहरूमा प्रमाणीकरण
 
 #### स्थानीय विकास
 ```bash
-# व्यक्तिगत विकास खाता
+# Personal development account
 az login
 azd auth login
 ```
 
 #### टोली विकास
 ```bash
-# संगठनका लागि विशिष्ट टेनन्ट प्रयोग गर्नुहोस्
+# Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
-azd auth login
+azd auth login --tenant-id "<tenant-id>"
 ```
 
-#### बहु-टेनेन्ट परिदृश्यहरू
+#### बहु-टेन्यान्ट परिदृश्यहरू
 ```bash
-# टेनेन्टहरू बीच स्विच गर्नुहोस्
+# Switch between tenants
 az login --tenant tenant1.onmicrosoft.com
-# टेनेन्ट 1 मा तैनाथ गर्नुहोस्
+azd auth login --tenant-id "<tenant-1-id>"
+# Select an environment configured with tenant 1's subscription
+azd env select tenant1-dev
+# Deploy to tenant 1
 azd up
 
 az login --tenant tenant2.onmicrosoft.com  
-# टेनेन्ट 2 मा तैनाथ गर्नुहोस्
+azd auth login --tenant-id "<tenant-2-id>"
+azd env select tenant2-dev
+# Deploy to tenant 2
 azd up
 ```
 
-### सुरक्षा सम्बन्धी विचारहरू
+### सुरक्षासम्बन्धी विचारहरू
 
-1. **क्रेडेन्सियल भण्डारण**: स्रोत कोडमा कहिल्यै प्रमाणिकरण जानकारी भण्डारण नगर्नुहोस्
-2. **सीमित दायरा**: Service Principal हरूका लागि न्यूनतम अनुमति सिद्धान्त प्रयोग गर्नुहोस्
-3. **टोकन रोटेसन**: Service Principal का गोप्य कुञ्जीहरू नियमित रूपमा परिवर्तन गर्नुहोस्
-4. **अडिट ट्रेल**: प्रमाणीकरण र डिप्लोयमेन्ट गतिविधिहरू अनुगमन गर्नुहोस्
-5. **नेटवर्क सुरक्षा**: सम्भव भएमा निजी endpoints प्रयोग गर्नुहोस्
+1. **प्रमाणपत्र भण्डारण**: स्रोत कोडमा प्रमाणपत्रहरू कहिल्यै नराख्नुहोस्
+2. **दायराको सीमा**: सेवा प्रिन्सिपलका लागि न्यूनतम विशेषाधिकारको सिद्धान्त अपनाउनुहोस्
+3. **टोकन परिवर्तन**: सेवा प्रिन्सिपलका गोप्य मानहरू नियमित रूपमा परिवर्तन गर्नुहोस्
+4. **अडिट ट्रेल**: प्रमाणीकरण र परिनियोजन गतिविधिहरू अनुगमन गर्नुहोस्
+5. **नेटवर्क सुरक्षा**: सम्भव भएसम्म निजी एन्डपोइन्टहरू प्रयोग गर्नुहोस्
 
-### प्रमाणीकरण समस्याहरू समाधान
+### प्रमाणीकरण समस्या निवारण
 
 ```bash
-# प्रमाणीकरण समस्याहरू डिबग गर्नुहोस्
+# Debug authentication issues
 azd auth login --check-status
 az account show
 az account get-access-token
 
-# सामान्य डायग्नोस्टिक आदेशहरू
-whoami                          # हालको प्रयोगकर्ता सन्दर्भ
-az ad signed-in-user show      # Microsoft Entra ID प्रयोगकर्ता विवरण
-az group list                  # संसाधन पहुँच परीक्षण गर्नुहोस्
+# Common diagnostic commands
+whoami                          # Current user context
+az ad signed-in-user show      # Microsoft Entra ID user details
+az group list                  # Test resource access
 ```
 
-## `azd down --force --purge` को बुझाइ
+## आदेश खोज
 
-### पत्ता लगाउने
+### खोज
 ```bash
-azd template list              # टेम्पलेटहरू ब्राउज़ गर्नुहोस्
-azd template show <template>   # टेम्पलेट विवरण
-azd init --help               # प्रारम्भिक विकल्पहरू
+azd template list              # Browse templates
+azd template list --help       # Template discovery options
+azd init --help               # Initialization options
 ```
 
 ### परियोजना व्यवस्थापन
 ```bash
-azd show                     # परियोजना अवलोकन
-azd env list                # उपलब्ध वातावरणहरू र चयन गरिएको पूर्वनिर्धारित
-azd config show            # कन्फिगरेसन सेटिङहरू
+azd show                     # Project overview
+azd env list                # Available environments and selected default
+azd config show            # Configuration settings
 ```
 
-### निगरानी
+### अनुगमन
 ```bash
-azd monitor                  # Azure पोर्टलको अनुगमन खोल्नुहोस्
-azd monitor --logs           # अनुप्रयोग लगहरू हेर्नुहोस्
-azd monitor --live           # प्रत्यक्ष मेट्रिकहरू हेर्नुहोस्
-azd pipeline config          # CI/CD सेट अप गर्नुहोस्
+azd monitor                  # Open Azure portal monitoring
+azd monitor --logs           # View application logs
+azd monitor --live           # View live metrics
+azd pipeline config          # Set up CI/CD
 ```
 
 ## उत्तम अभ्यासहरू
 
-### 1. अर्थपूर्ण नामहरू प्रयोग गर्नुहोस्
+### १. अर्थपूर्ण नामहरू प्रयोग गर्नुहोस्
 ```bash
-# राम्रो
+# Good
 azd env new production-east
-azd init --template web-app-secure
+azd init --template todo-nodejs-mongo .
 
-# टार्नुहोस्
+# Avoid
 azd env new env1
-azd init --template template1
+azd init --template template1 .
 ```
 
-### 2. टेम्पलेटहरू प्रयोग गर्नुहोस्
-- विद्यमान टेम्पलेटबाट सुरु गर्नुहोस्
-- आफ्नो आवश्यकताअनुसार अनुकूलन गर्नुहोस्
-- आफ्नो संगठनका लागि पुन: प्रयोग योग्य टेम्पलेटहरू बनाउनुहोस्
+### २. टेम्प्लेटहरूको उपयोग गर्नुहोस्
+- पहिल्यै भएका टेम्प्लेटबाट सुरु गर्नुहोस्
+- आफ्नो आवश्यकताअनुसार अनुकूलित गर्नुहोस्
+- आफ्नो संस्थाका लागि पुनःप्रयोग गर्न मिल्ने टेम्प्लेटहरू बनाउनुहोस्
 
-### 3. वातावरण अलग्गै राख्नुहोस्
-- dev/staging/prod का लागि अलग वातावरणहरू प्रयोग गर्नुहोस्
-- स्थानीय मेसिनबाट सिधै उत्पादनमा कहिल्यै डिप्लोय नगर्नुहोस्
-- उत्पादन डिप्लोयमेन्टका लागि CI/CD पाइपलाइन्स प्रयोग गर्नुहोस्
+### ३. वातावरण पृथकीकरण
+- विकासका लागि छुट्टै वातावरण प्रयोग गर्नुहोस्/स्टेजिङ/उत्पादन
+- स्थानीय मेसिनबाट सिधै उत्पादनमा कहिल्यै परिनियोजन नगर्नुहोस्
+- CI/उत्पादन परिनियोजनका लागि CD पाइपलाइनहरू प्रयोग गर्नुहोस्
 
-### 4. कन्फिगरेसन व्यवस्थापन
-- संवेदनशील डेटा का लागि वातावरणीय भेरिएबलहरू प्रयोग गर्नुहोस्
-- कन्फिगरेसन भर्सन कन्ट्रोलमा राख्नुहोस्
-- वातावरण-विशिष्ट सेटिङहरू कागजात गर्नुहोस्
+### ४. कन्फिगरेसन व्यवस्थापन
+- गोप्य मानहरूका लागि व्यवस्थित पहिचान र Key Vault प्रयोग गर्नुहोस्; सामान्य `azd env set` मानहरू स्थानीय फाइलमा सादा पाठका रूपमा हुन्छन्
+- कन्फिगरेसनलाई संस्करण नियन्त्रणमा राख्नुहोस्
+- वातावरणअनुसारका सेटिङहरू दस्तावेजीकरण गर्नुहोस्
 
-## सिकाइ प्रगति
+## सिकाइको क्रमिक प्रगति
 
-### प्रारम्भिक (सप्ताह 1-2)
-1. azd इन्स्टल गरी प्रमाणिकरण गर्नुहोस्
-2. साधारण टेम्पलेट डिप्लोय गर्नुहोस्
-3. परियोजना संरचनालाई बुझ्नुहोस्
-4. आधारभूत कमान्डहरू सिक्नुहोस् (up, down, deploy)
+### शुरुआती (हप्ता १–२)
+1. azd स्थापना गरी प्रमाणीकरण गर्नुहोस्
+2. सरल टेम्प्लेट परिनियोजन गर्नुहोस्
+3. परियोजनाको संरचना बुझ्नुहोस्
+4. आधारभूत आदेशहरू सिक्नुहोस् (up, down, deploy)
 
-### मध्यवर्ती (सप्ताह 3-4)
-1. टेम्पलेटहरू अनुकूलन गर्नुहोस्
-2. बहु वातावरणहरू व्यवस्थापन गर्नुहोस्
-3. इन्फ्रास्ट्रक्चर कोडलाई बुझ्नुहोस्
-4. CI/CD पाइपलाइन्स सेटअप गर्नुहोस्
+### मध्यम स्तर (हप्ता ३–४)
+1. टेम्प्लेटहरू अनुकूलित गर्नुहोस्
+2. धेरै वातावरण व्यवस्थापन गर्नुहोस्
+3. पूर्वाधार कोड बुझ्नुहोस्
+4. CI सेटअप गर्नुहोस्/CD पाइपलाइनहरू
 
-### उन्नत (सप्ताह 5+)
-1. अनुकूलित टेम्पलेटहरू सिर्जना गर्नुहोस्
-2. उन्नत इन्फ्रास्ट्रक्चर ढाँचाहरू
-3. बहु-क्षेत्र डिप्लोयमेन्टहरू
-4. एण्टरप्राइज-स्तर कन्फिगरेसनहरू
+### उन्नत (हप्ता ५+)
+1. आफ्नै टेम्प्लेट बनाउनुहोस्
+2. उन्नत पूर्वाधार ढाँचाहरू
+3. बहु-क्षेत्रीय परिनियोजनहरू
+4. इन्टरप्राइज-स्तरका कन्फिगरेसनहरू
 
-## आगामी कदमहरू
+## अर्का चरणहरू
 
-**📖 अध्याय १ सिकाइ जारी राख्नुहोस्:**
-- [इन्स्टलेशन र सेटअप](installation.md) - azd इन्स्टल गरेर कन्फिगर गर्नुहोस्
-- [तपाईंको पहिलो परियोजना](first-project.md) - व्यावहारिक ट्युटोरियल पूरा गर्नुहोस्
-- [कन्फिगरेसन गाइड](configuration.md) - उन्नत कन्फिगरेसन विकल्पहरू
+**📖 अध्याय १ को सिकाइ जारी राख्नुहोस्:**
+- [स्थापना र सेटअप](installation.md) - azd स्थापना गरी कन्फिगर गर्नुहोस्
+- [तपाईंको पहिलो परियोजना](first-project.md) - प्रयोगात्मक ट्युटोरियल पूरा गर्नुहोस्
+- [कन्फिगरेसन मार्गदर्शिका](../chapter-03-configuration/configuration.md) - उन्नत कन्फिगरेसन विकल्पहरू
 
-**🎯 अर्को अध्यायको लागि तयार?**
-- [अध्याय 2: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI अनुप्रयोगहरू विकास गर्न सुरु गर्नुहोस्
+**🎯 अर्को अध्यायका लागि तयार हुनुहुन्छ?**
+- [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI अनुप्रयोगहरू बनाउन सुरु गर्नुहोस्
 
-## अतिरिक्त स्रोतहरू
+## थप स्रोतहरू
 
-- [Azure Developer CLI अवलोकन](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [टेम्पलेट ग्यालरी](https://azure.github.io/awesome-azd/)
-- [समुदाय नमूनाहरू](https://github.com/Azure-Samples)
+- [Azure Developer CLI को परिचय](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [टेम्प्लेट ग्यालरी](https://azure.github.io/awesome-azd/)
+- [समुदायका नमुनाहरू](https://github.com/Azure-Samples)
 
 ---
 
@@ -876,157 +885,164 @@ azd init --template template1
 
 ### सामान्य प्रश्नहरू
 
-**Q: AZD र Azure CLI बीच के फरक छ?**
+**प्रश्न: AZD र Azure CLI बीच के भिन्नता छ?**
 
-A: Azure CLI (`az`) व्यक्तिगत Azure स्रोतहरू व्यवस्थापन गर्नको लागि हो। AZD (`azd`) पूरै अनुप्रयोगहरू व्यवस्थापन गर्नको लागि हो:
+उत्तर: Azure CLI (`az`) व्यक्तिगत Azure स्रोतहरू व्यवस्थापन गर्नका लागि हो। AZD (`azd`) सम्पूर्ण अनुप्रयोगहरू व्यवस्थापन गर्नका लागि हो:
 
 ```bash
-# Azure CLI - तल्लो-स्तरीय स्रोत व्यवस्थापन
+# Azure CLI - Low-level resource management
 az webapp create --name myapp --resource-group rg
 az sql server create --name myserver --resource-group rg
-# ...थप धेरै आदेशहरू आवश्यक छन्
+# ...many more commands needed
 
-# AZD - अनुप्रयोग-स्तरीय व्यवस्थापन
-azd up  # सबै स्रोतहरू सहित सम्पूर्ण अनुप्रयोग तैनाथ गर्छ
+# AZD - Application-level management
+azd up  # Deploys entire app with all resources
 ```
 
-**यसरी सोच्नुहोस्:**
-- `az` = व्यक्तिगत लेगो ईंटहरूमा काम गर्ने
-- `azd` = पूर्ण लेगो सेटहरूसँग काम गर्ने
+**यसलाई यसरी बुझ्नुहोस्:**
+- `az` = छुट्टाछुट्टै Lego इँटाहरूमा काम गर्नु
+- `azd` = पूरा Lego सेटहरूसँग काम गर्नु
 
 ---
 
-**Q: AZD प्रयोग गर्न Bicep वा Terraform जान्न आवश्यक छ?**
+**प्रश्न: AZD प्रयोग गर्न Bicep वा Terraform जान्नुपर्छ?**
 
-A: होइन! टेम्पलेटहरूबाट सुरु गर्नुहोस्:
+उत्तर: पर्दैन! टेम्प्लेटबाट सुरु गर्नुहोस्:
 ```bash
-# अवस्थित टेम्प्लेट प्रयोग गर्नुहोस् - IaC ज्ञान आवश्यक छैन
-azd init --template todo-nodejs-mongo
+# Use existing template - no IaC knowledge needed
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-तपाईं पछि इन्फ्रास्ट्रक्चर अनुकूलन गर्न Bicep सिक्न सक्नुहुन्छ। टेम्पलेटहरूले सिक्नका लागि कार्यरत उदाहरणहरू प्रदान गर्दछन्।
+पूर्वाधार अनुकूलित गर्न पछि Bicep सिक्न सक्नुहुन्छ। टेम्प्लेटहरूले सिक्नका लागि काम गर्ने उदाहरणहरू दिन्छन्।
 
 ---
 
-**Q: AZD टेम्पलेट चलाउन कति खर्च लाग्छ?**
+**प्रश्न: AZD टेम्प्लेट चलाउन कति खर्च लाग्छ?**
 
-A: लागत टेम्पलेट अनुसार फरक पर्छ। अधिकांश विकास टेम्पलेटहरू $50-150/महिना पर्छन्:
+उत्तर: लागत क्षेत्र, SKU, अपटाइम, डेटाबेस मोड र मोडेलको प्रयोगअनुसार फरक हुन्छ। विकास वातावरण निष्क्रिय हुँदा पनि मासिक रूपमा उल्लेखनीय शुल्क लाग्न सक्छ; सबै ठाउँमा लागू हुने $५०–१५० को दायरा:
 
 ```bash
-# डिप्लोय गर्नुअघि लागतहरू पूर्वावलोकन गर्नुहोस्
+# Preview resource changes (not prices)
 azd provision --preview
 
-# प्रयोगमा नभएको बेला सधैं सफा गर्नुहोस्
-azd down --force --purge  # सबै स्रोतहरू हटाउँछ
+# Always cleanup when not using
+azd down --force --purge  # Removes all resources
 ```
 
-**सुझाव:** जहाँ उपलब्ध छ त्यहाँ निःशुल्क टियरहरू प्रयोग गर्नुहोस्:
-- App Service: F1 (Free) टियर
-- Microsoft Foundry मोडेलहरू: Azure OpenAI 50,000 टोकन्स/महिनामा निःशुल्क
-- Cosmos DB: 1000 RU/s निःशुल्क टियर
+**उपयोगी सुझाव:** उपलब्ध भएमा निःशुल्क तहहरू प्रयोग गर्नुहोस्:
+- App Service: F1 (निःशुल्क) तह
+- Azure OpenAI: सबैका लागि प्रत्याभूत सामान्य मासिक निःशुल्क टोकन सुविधा छैन; हालको मोडेल र अफरको मूल्य जाँच गर्नुहोस्
+- Cosmos DB: योग्य प्रोभिजन गरिएको थ्रुपुट खाताहरूले निःशुल्क तह रोज्न सक्छन्; सर्भरलेस टेम्प्लेटहरू स्वतः योग्य हुँदैनन्
 
 ---
 
-**Q: के म AZD लाई अवस्थित Azure स्रोतहरूसँग प्रयोग गर्न सक्छु?**
+**प्रश्न: विद्यमान Azure स्रोतहरूसँग AZD प्रयोग गर्न सक्छु?**
 
-A: हुनछ, तर नयाँबाट सुरु गर्नु सजिलो हुन्छ। AZD तब राम्रोसँग काम गर्छ जब यसले पूर्ण लाइफसाइकल व्यवस्थापन गर्छ। अवस्थित स्रोतहरूको लागि:
+उत्तर: सक्छु, तर नयाँबाट सुरु गर्न सजिलो हुन्छ। AZD ले सम्पूर्ण जीवनचक्र व्यवस्थापन गर्दा सबैभन्दा राम्रो काम गर्छ। विद्यमान स्रोतहरूका लागि:
+
 ```bash
-# विकल्प 1: अवस्थित स्रोतहरू आयात गर्नुहोस् (उन्नत)
+# Option 1: Import existing resources (advanced)
 azd init
-# त्यसपछि infra/ लाई परिमार्जन गरी अवस्थित स्रोतहरूलाई सन्दर्भ गर्नुहोस्
+# Then modify infra/ to reference existing resources
 
-# विकल्प 2: नयाँबाट सुरु गर्नुहोस् (सिफारिस गरिएको)
-azd init --template matching-your-stack
-azd up  # नयाँ वातावरण सिर्जना गर्छ
+# Option 2: Start fresh (recommended)
+azd init --template "<verified-template-name>" .
+azd up  # Creates new environment
 ```
 
 ---
 
-**Q: मैले मेरो परियोजना कसरी टोलीका सदस्यहरूसँग साझा गर्ने?**
+**प्रश्न: टोलीका सदस्यहरूसँग परियोजना कसरी साझा गर्ने?**
 
-A: AZD परियोजनालाई Git मा कमिट गर्नुहोस् (तर .azure फोल्डरलाई होइन):
+उत्तर: AZD परियोजनालाई Git मा कमिट गर्नुहोस् (तर .azure फोल्डरलाई होइन):
+
 ```bash
-# पहिले नै .gitignore मा पूर्वनिर्धारित रूपमा समावेश छ
-.azure/        # गोप्य जानकारी र वातावरण सम्बन्धी डेटा समावेश गर्दछ
-*.env          # वातावरण चरहरू
+# Already in .gitignore by default
+.azure/        # Contains secrets and environment data
+*.env          # Environment variables
 
-# त्यसपछि टोलीका सदस्यहरू:
-git clone <your-repo>
+# Team members then:
+git clone "<your-repo>"
+# Change into the cloned repository before running the remaining commands.
 azd auth login
-azd env new <their-name>-dev
+azd env new "<their-name>-dev"
 azd up
 ```
 
-सबैले एउटै टेम्पलेटबाट उस्तै इन्फ्रास्ट्रक्चर प्राप्त गर्छन्।
+सबैले उही टेम्प्लेटबाट समान पूर्वाधार पाउँछन्।
 
 ---
 
-### समस्यासम्माधान सम्बन्धी प्रश्नहरू
+### समस्या निवारणसम्बन्धी प्रश्नहरू
 
-**Q: "azd up" बीचमै विफल भयो। म के गर्न सक्छु?**
+**प्रश्न: "azd up" बीचमै असफल भयो। अब के गर्ने?**
 
-A: त्रुटि जाँच गर्नुहोस्, समाधान गर्नुहोस्, र फेरि प्रयास गर्नुहोस्:
+उत्तर: त्रुटि जाँच्नुहोस्, समाधान गर्नुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्:
+
 ```bash
-# विस्तृत लगहरू हेर्नुहोस्
-azd show
+# Capture detailed diagnostics (redact sensitive values before sharing)
+azd up --debug
 
-# सामान्य समाधानहरू:
+# Common fixes:
 
-# 1. यदि कोटा पार भयो भने:
-azd env set AZURE_LOCATION "westus2"  # अर्को क्षेत्र प्रयोग गर्नुहोस्
+# 1. If quota exceeded:
+azd env set AZURE_LOCATION "westus2"  # Try different region
 
-# 2. यदि स्रोत नाम टकराव छ भने:
-azd down --force --purge  # सुरुबाट सफा गर्नुहोस्
-azd up  # फेरि प्रयास गर्नुहोस्
+# 2. If resource name conflict:
+azd down --force --purge  # Clean slate
+azd up  # Retry
 
-# 3. यदि प्रमाणीकरण म्याद सकिएको छ भने:
+# 3. If auth expired:
 az login
 azd auth login
 azd up
 ```
 
-**सबैभन्दा सामान्य समस्या:** गलत Azure subscription चयन गरिएको छ
+**सबैभन्दा सामान्य समस्या:** गलत Azure सदस्यता चयन गरिएको
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
+azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
 
 ---
 
-**Q: पुन:प्रोभिजन नगरी केवल कोड परिवर्तनहरू कसरी डिप्लोय गर्ने?**
+**प्रश्न: फेरि प्रोभिजन नगरी कोडका परिवर्तनहरू मात्र कसरी परिनियोजन गर्ने?**
 
-A: `azd up` को सट्टा `azd deploy` प्रयोग गर्नुहोस्:
+उत्तर: प्रयोग गर्नुहोस् `azd deploy` को सट्टा `azd up`:
+
 ```bash
-azd up          # पहिलो पटक: पूर्वतयारी + परिनियोजन (धिमा)
+azd up          # First time: provision + deploy (slow)
 
-# कोड परिवर्तन गर्नुहोस्...
+# Make code changes...
 
-azd deploy      # पछिल्ला पटकहरू: केवल परिनियोजन (छिटो)
+azd deploy      # Subsequent times: deploy only (fast)
 ```
 
-गति तुलना:
-- `azd up`: 10-15 मिनेट (इन्फ्रास्ट्रक्चर प्रोभिजन गर्छ)
-- `azd deploy`: 2-5 मिनेट (केवल कोड)
+गतिको तुलना:
+- `azd up`: १०–१५ मिनेट (पूर्वाधार प्रोभिजन गर्छ)
+- `azd deploy`: २–५ मिनेट (कोड मात्र)
 
 ---
 
-**Q: के म इन्फ्रास्ट्रक्चर टेम्पलेटहरू अनुकूलन गर्न सक्छु?**
+**प्रश्न: पूर्वाधारका टेम्प्लेटहरू अनुकूलित गर्न सक्छु?**
 
-A: हुनछ! `infra/` भित्रका Bicep फाइलहरू सम्पादन गर्नुहोस्:
+उत्तर: सक्छु! भित्रका Bicep फाइलहरू सम्पादन गर्नुहोस् `infra/`:
+
 ```bash
-# azd init पछि
+# After azd init
 cd infra/
-code main.bicep  # VS Code मा सम्पादन गर्नुहोस्
+code main.bicep  # Edit in VS Code
 
-# परिवर्तनहरू पूर्वावलोकन गर्नुहोस्
+# Preview changes
 azd provision --preview
 
-# परिवर्तनहरू लागू गर्नुहोस्
+# Apply changes
 azd provision
 ```
 
-**टिप:** सानोबाट सुरु गर्नुहोस् - पहिले SKUs बदल्नुहोस्:
+**सुझाव:** सानोबाट सुरु गर्नुहोस् — पहिले SKU परिवर्तन गर्नुहोस्:
 ```bicep
 // infra/main.bicep
 sku: {
@@ -1036,49 +1052,51 @@ sku: {
 
 ---
 
-**Q: AZD ले बनाएको सबै कुरा कसरी मेटाउने?**
+**प्रश्न: AZD ले सिर्जना गरेका सबै कुरा कसरी मेटाउने?**
 
-A: एक कमाण्डले सबै स्रोतहरू हटाउँछ:
+उत्तर: एउटा आदेशले सबै स्रोतहरू हटाउँछ:
+
 ```bash
 azd down --force --purge
 
-# यसले मेटाउँछ:
-# - सबै Azure स्रोतहरू
-# - स्रोत समूह
-# - स्थानीय वातावरणको अवस्था
-# - क्यास गरिएको परिनियोजन डेटा
+# This deletes:
+# - Azure resources/resource groups discovered for the selected environment
+# - Supported soft-deleted resources, if purge protection allows
+# Local .azure files remain; shared/external resources may remain too.
 ```
 
-**यसलाई सधैं चलाउनुहोस् जब:**
-- टेम्पलेट परीक्षण समाप्त भएको छ
-- फरक परियोजनामा सरेपछि
-- नयाँ सुरुवात चाहनुहुन्छ
+**यो सधैँ चलाउनुहोस् जब:**
+- टेम्प्लेट परीक्षण सकियो
+- अर्को परियोजनामा जाँदै हुनुहुन्छ
+- नयाँबाट सुरु गर्न चाहनुहुन्छ
 
-**खर्च कटौती:** अप्रयुक्त स्रोतहरू मेटाउँदा = $0 चार्ज
+**लागत जाँच:** Azure मा मेटाउने कार्य पुष्टि गर्नुहोस् र बाँकी रहेका/साझा स्रोतहरू जाँच्नुहोस्। पहिले नै लागेको शुल्क भने लागू रहन्छ।
 
 ---
 
-**Q: यदि मैले गल्तीले Azure Portal मा स्रोतहरू मेटाएँ भने के हुन्छ?**
+**प्रश्न: Azure Portal मा गल्तीले स्रोतहरू मेटाएमा के हुन्छ?**
 
-A: AZD को अवस्था असिङ्क हुन सक्छ। सफा सुरुवात गर्ने तरिका:
+उत्तर: AZD को स्थिति र स्रोतहरूबीच तालमेल बिग्रन सक्छ। सबै सफा गरेर फेरि सुरु गर्ने तरिका:
+
 ```bash
-# 1. स्थानीय स्थिति हटाउनुहोस्
+# 1. Delete remaining resources only if that is your intent
 azd down --force --purge
 
-# 2. नयाँबाट सुरु गर्नुहोस्
+# 2. Start fresh
 azd up
 
-# विकल्प: AZD लाई पत्ता लगाउन र ठीक गर्न दिनुहोस्
-azd provision  # अनुपस्थित स्रोतहरू सिर्जना गर्नेछ
+# Alternative: Let AZD detect and fix
+azd provision  # Will create missing resources
 ```
 
 ---
 
 ### उन्नत प्रश्नहरू
 
-**Q: के म CI/CD पाइपलाइन्समा AZD प्रयोग गर्न सक्छु?**
+**प्रश्न: CI/CD पाइपलाइनहरूमा AZD प्रयोग गर्न सक्छु?**
 
-A: हुनछ! GitHub Actions को उदाहरण:
+उत्तर: सक्छु! GitHub Actions को उदाहरण:
+
 ```yaml
 # .github/workflows/deploy.yml
 name: Deploy with AZD
@@ -1091,7 +1109,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Install azd
         run: curl -fsSL https://aka.ms/install-azd.sh | bash
@@ -1104,98 +1122,100 @@ jobs:
             --tenant-id ${{ secrets.AZURE_TENANT_ID }}
       
       - name: Deploy
+        env:
+          AZURE_ENV_NAME: dev
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
 
 ---
 
-**Q: म गोप्य र संवेदनशील डाटालाई कसरी व्यवस्थापन गर्ने?**
+**प्रश्न: गोप्य र संवेदनशील डाटा कसरी व्यवस्थापन गर्ने?**
 
-A: AZD स्वचालित रूपमा Azure Key Vault सँग एकीकृत हुन्छ:
+उत्तर: Key Vault स्पष्ट रूपमा प्रयोग गर्नुहोस्। `azd env set` ले सामान्य मानहरू स्थानीय वातावरण फाइलमा लेख्छ; यसले स्वतः भल्ट सिर्जना गर्दैन, भूमिका तोक्दैन वा तपाईंको अनुप्रयोगमा गोप्य मानहरू उपलब्ध गराउँदैन।
+
 ```bash
-# सिक्रेटहरू Key Vault मा भण्डारण गरिन्छ, कोडमा होइन
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)"
-
-# AZD स्वचालित रूपमा:
-# 1. Key Vault सिर्जना गर्छ
-# 2. सिक्रेट भण्डारण गर्छ
-# 3. Managed Identity मार्फत एप्लिकेशनलाई पहुँच प्रदान गर्छ
-# 4. रनटाइममा इन्जेक्ट गर्छ
+# Interactive: create/select a Key Vault secret and save its reference
+azd env set-secret DATABASE_PASSWORD
 ```
 
+तपाईंलाई उपयुक्त भल्ट अनुमति चाहिन्छ। तपाईंको पूर्वाधारले/अनुप्रयोगले अझै पनि उपभोक्तासँग गोप्य मान जोड्नुपर्छ र रनटाइम पहिचानलाई पहुँच दिनुपर्छ। समाधान गरिएका गोप्य मानहरू लगमा नदेखाउनुहोस्।
+
 **कहिल्यै कमिट नगर्नुहोस्:**
-- `.azure/` फोल्डर (वातावरण डेटा समावेश गर्दछ)
-- `.env` फाइला (स्थानीय गोप्य विवरण)
-- कनेक्शन स्ट्रिंगहरू
+- `.azure/` फोल्डर (मा वातावरणीय डाटा हुन्छ)
+- `.env` फाइलहरू (स्थानीय गोप्य मानहरू)
+- जडान स्ट्रिङहरू
 
 ---
 
-**Q: के म बहु-क्षेत्रहरूमा डिप्लोय गर्न सक्छु?**
+**प्रश्न: धेरै क्षेत्रमा परिनियोजन गर्न सक्छु?**
 
-A: हुनछ, प्रत्येक क्षेत्रमा फरक वातावरण बनाउनुहोस्:
+उत्तर: सक्छु, प्रत्येक क्षेत्रका लागि वातावरण बनाउनुहोस्:
+
 ```bash
-# संयुक्त राज्य अमेरिकाको पूर्वी वातावरण
+# East US environment
 azd env new prod-eastus
 azd env set AZURE_LOCATION eastus
 azd up
 
-# युरोपको पश्चिमी वातावरण
+# West Europe environment
 azd env new prod-westeurope
 azd env set AZURE_LOCATION westeurope
 azd up
 
-# प्रत्येक वातावरण स्वतन्त्र छ
+# Each environment is independent
 azd env list
 ```
 
-साँचो बहु-क्षेत्र एपहरूका लागि, एकै समयमा धेरै क्षेत्रमा डिप्लोय गर्न Bicep टेम्पलेटहरू अनुकूलन गर्नुहोस्।
+वास्तविक बहु-क्षेत्रीय अनुप्रयोगका लागि धेरै क्षेत्रमा एकैसाथ परिनियोजन गर्न Bicep टेम्प्लेटहरू अनुकूलित गर्नुहोस्।
 
 ---
 
-**Q: यदि म अल्झिएँ भने कहाँ सहयोग प्राप्त गर्न सक्छु?**
+**प्रश्न: समस्या आएमा कहाँबाट सहयोग पाउन सक्छु?**
 
 1. **AZD दस्तावेज:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
 2. **GitHub Issues:** https://github.com/Azure/azure-dev/issues
 3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli च्यानल
 4. **Stack Overflow:** ट्याग `azure-developer-cli`
-5. **यो कोर्स:** [समस्यासम्माधान गाइड](../chapter-07-troubleshooting/common-issues.md)
+5. **यो पाठ्यक्रम:** [समस्या निवारण मार्गदर्शिका](../chapter-07-troubleshooting/common-issues.md)
 
-**सुझाव:** सोध्नुअघि, चलाउनुहोस्:
+**उपयोगी सुझाव:** सोध्नुअघि चलाउनुहोस्:
 ```bash
-azd show       # हालको स्थिति देखाउँछ
-azd version    # तपाईंको संस्करण देखाउँछ
+azd show       # Shows current state
+azd version    # Shows your version
 ```
-छिटो सहायता पाउनका लागि आफ्नो प्रश्नमा यी जानकारीहरू समावेश गर्नुहोस्।
+छिटो सहयोग पाउन आफ्नो प्रश्नमा यो जानकारी समावेश गर्नुहोस्।
 
 ---
 
-## 🎓 अब के?
+## 🎓 अब के गर्ने?
 
-अब तपाईं AZD का आधारहरू बुझिसक्नुभयो। आफ्नो मार्ग चयन गर्नुहोस्:
+अब तपाईंले AZD का आधारभूत कुरा बुझ्नुभएको छ। आफ्नो बाटो छान्नुहोस्:
 
-### 🎯 शुरुवातीहरूका लागि:
-1. **अर्को:** [इन्स्टलेशन र सेटअप](installation.md) - AZD आफ्नो मेसिनमा इन्स्टल गर्नुहोस्
-2. **त्यसपछि:** [तपाईंको पहिलो परियोजना](first-project.md) - आफ्नो पहिलो एप डिप्लोय गर्नुहोस्
-3. **अभ्यास:** यस पाठका सबै 3 अभ्यासहरू पूरा गर्नुहोस्
+### 🎯 शुरुआतीहरूका लागि:
+1. **अर्को:** [स्थापना र सेटअप](installation.md) - आफ्नो मेसिनमा AZD स्थापना गर्नुहोस्
+2. **त्यसपछि:** [तपाईंको पहिलो परियोजना](first-project.md) - आफ्नो पहिलो एप परिनियोजन गर्नुहोस्
+3. **अभ्यास:** यस पाठका सबै ३ अभ्यास पूरा गर्नुहोस्
 
 ### 🚀 AI विकासकर्ताहरूका लागि:
-1. **सरक्नुहोस्:** [अध्याय 2: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
-2. **डिप्लोय:** `azd init --template get-started-with-ai-chat` बाट सुरु गर्नुहोस्
-3. **सिक्नुहोस्:** डिप्लोय गर्दा निर्माण गर्नुहोस्
+1. **सीधै जानुहोस्:** [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
+2. **परिनियोजन गर्नुहोस्:** खाली परियोजना डाइरेक्टरीमा सुरु गर्नुहोस् `azd init --template get-started-with-ai-chat .`
+3. **सिक्नुहोस्:** परिनियोजन गर्दै निर्माण गर्नुहोस्
 
 ### 🏗️ अनुभवी विकासकर्ताहरूका लागि:
-1. **समिक्षा गर्नुहोस्:** [कन्फिगरेसन गाइड](configuration.md) - उन्नत सेटिङहरू
-2. **अनुसन्धान गर्नुहोस्:** [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md) - Bicep को गहिरो अन्वेषण
-3. **निर्माण गर्नुहोस्:** आफ्नो स्ट्याकका लागि अनुकूलित टेम्पलेटहरू सिर्जना गर्नुहोस्
+1. **पुनरावलोकन गर्नुहोस्:** [कन्फिगरेसन मार्गदर्शिका](../chapter-03-configuration/configuration.md) - उन्नत सेटिङहरू
+2. **अन्वेषण गर्नुहोस्:** [कोडका रूपमा पूर्वाधार](../chapter-04-infrastructure/provisioning.md) - Bicep को विस्तृत अध्ययन
+3. **निर्माण गर्नुहोस्:** आफ्नो स्ट्याकका लागि अनुकूलित टेम्प्लेटहरू बनाउनुहोस्
 
 ---
 
 **अध्याय नेभिगेसन:**
-- **📚 पाठ्यक्रम गृह**: [AZD For Beginners](../../README.md)
-- **📖 वर्तमान अध्याय**: Chapter 1 - Foundation & Quick Start  
-- **⬅️ अघिल्लो**: [Course Overview](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ अर्को**: [इन्स्टलेशन र सेटअप](installation.md)
-- **🚀 अर्को अध्याय**: [अध्याय 2: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 पाठ्यक्रमको गृहपृष्ठ**: [शुरुआतीहरूका लागि AZD](../../README.md)
+- **📖 हालको अध्याय**: अध्याय १ - आधार र छिटो सुरुआत  
+- **⬅️ अघिल्लो**: [पाठ्यक्रमको अवलोकन](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ अर्को**: [स्थापना र सेटअप](installation.md)
+- **🚀 अर्को अध्याय**: [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

@@ -28,12 +28,12 @@ flowchart LR
 ## पूर्व आवश्यकताहरू
 
 - [हालको स्थिर azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (समिक्षा समयमा प्रकाशित संस्करण: 1.37.2)।
-- परीक्षणका लागि [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)।
-- Docker र यसको डिमन चलिरहेको हुनुपर्छ; यो डिफ़ल्ट स्थानीय छवि निर्माणको लागि आवश्यक छ।
-- Azure सदस्यता, स्रोत सिर्जना अनुमति, र Container Apps क्षेत्रीय कोटा।
-- तलका कमाण्डहरूका लागि Bash (वा समान PowerShell)।
-- वैकल्पिक स्थानीय विकासका लागि Python 3.11।
+  (समीक्षा गर्दाको प्रमाणित रिलिज, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) प्रमाणीकरणका लागि।
+- Docker र यसको चलिरहेको डेमन; पूर्वनिर्धारित स्थानीय इमेज निर्माणका लागि यो आवश्यक छ।
+- Azure सदस्यता, स्रोतहरू सिर्जना गर्ने र भूमिका तोक्ने अनुमतिहरू, अनि Container Apps को क्षेत्रीय कोटा।
+- तलका आदेशहरूका लागि Bash (वा सो सरहको PowerShell).
+- वैकल्पिक स्थानीय विकासका लागि Python 3.15।
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 जसले छवि, इनग्रेश, र प्रोबहरू पोर्ट ८००० मा स्विच गर्छ।
 ती डिप्लोयमेन्ट प्यारामिटरहरू नहटाउनुहोस्।
 
+एकीकरणका लागि, मुख्य Bicep इनपुटहरू यथावत् रहन्छन् `environmentName`, `location`,
+र वैकल्पिक `apiImage`. `main.parameters.json` तिनलाई ... सँग जोड्छ `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, र `SERVICE_API_IMAGE_NAME` (बुटस्ट्र्याप fallback सहित).
+सेवा परिनियोजनले मुख्य आउटपुटहरू प्रयोग गर्छ `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, र `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+प्रयोग गर्नुहोस् `API_NAME`, `API_ENDPOINT`, र `AZURE_RESOURCE_GROUP` प्रमाणीकरणका लागि।
+प्रयोगकर्ताले उपलब्ध गराउने कुनै नयाँ क्रेडेन्शियल वा प्रावधानसम्बन्धी प्यारामिटरहरू छैनन्।
+
 ## CRUD जाँच गर्नुहोस्
 
 त्यहि रप्लिका सक्रिय रहेको बेला तल क्रमबद्ध रूपमा चलाउनुहोस्:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-सफलताको सर्त: POST 201, पढाइ/PUT 200, DELETE 204 बिना बडी, त्यसपछि हराएको वस्तु 404।
-बिग्रिएको/गैर-वस्तु JSON वा खाली नामले 400 फर्काउँछ।
-यदि वस्तु अनुरोध बीच हरायो भने, रिस्टार्ट वा स्केल-टू-जीरो जाँच गर्नुहोस्;
-यो जानाजानी इन-मेमोरी सिमितता हो, स्थायीत्व होइन।
+सफलता: POST 201, पढ्ने अनुरोधहरू/PUT 200, DELETE 204 बिना कुनै सामग्री, त्यसपछि नभेटिएको वस्तु 404।
+विकृत/गैर-वस्तु JSON, खाली/गैर-स्ट्रिङ नाम, वा गैर-स्ट्रिङ विवरण
+ले 400 फर्काउँछ। अमान्य अनुरोधहरूले वस्तुहरू सिर्जना वा परिवर्तन गर्दैनन्।
+यदि अनुरोधहरूबीच कुनै वस्तु हरायो भने, पुनःसुरु भएको वा scale-to-zero भएको छ कि जाँच्नुहोस्;
+यो स्थायी भण्डारण होइन, जानाजानी राखिएको मेमोरीभित्रको सीमा हो।
 
 | अन्तिम बिन्दु | विधिहरू |
 |---|---|
@@ -115,6 +124,12 @@ stdout लगहरूको लागि Container Apps/Log Analytics प्र
 CPU/मेमोरी, रप्लिका सीमा, वा स्केल नियमहरूका लागि `infra/app/api.bicep` सम्पादन गर्नुहोस्, त्यसपछि
 `azd up` चलाउनुहोस्। डिफ़ल्टहरू ०.५ vCPU, १ GiB, न्यूनतम ० / अधिकतम १ रप्लिका, र
 HTTP थ्रेसहोल्ड ५० समकालीन अनुरोध। स्केल-टू-जीरोले चिसो-सुरुवात ढिलाइ थप्न सक्छ।
+
+रजिस्ट्रीका admin पासवर्डहरू निष्क्रिय छन्। एपले यसको
+आफ्नै व्यवस्थापित पहिचान र रजिस्ट्री-दायराभित्रको `AcrPull` असाइनमेन्ट प्रयोग गरेर निजी छविहरू तान्छ। पहिचान
+र भूमिका असाइनमेन्टलाई यो उदाहरण अनुकूलन गर्दा एप मोड्युलसँगै राख्नुहोस्।
+उत्पन्न एपको नाम
+Container Apps को 32-अक्षरको सीमाभित्र अटाउन वातावरणका नामहरू 25 वर्णभन्दा लामो हुन पाउँदैनन्।
 
 मनमाफिक `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, वा
 `SCALE_TO_ZERO_TIMEOUT` मानहरू **यो टेम्प्लेट वा एप्लिकेसनमा जडित छैनन्**।
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+अपेक्षित source-test नतिजा: पाँचवटा परीक्षण पास हुन्छन्। तिनले CRUD, बिग्रिएको JSON,
+परिवर्तन नगरी अमान्य इनपुट, health र नभेटिएका routes समेट्छन्। image ले non-root प्रयोगकर्ताका रूपमा एउटा Gunicorn worker चलाउँछ; प्रतिस्थापन नगरी workers नबढाउनुहोस्
+process-local dictionary लाई। हेर्नुहोस्
+को [संस्करण र HTTP परीक्षण मार्गदर्शिका](../README.md#versions-and-local-regression-checks)
+pin गरिएका releases, आधिकारिक सन्दर्भहरू, mirror कन्फिगरेसन र वास्तविक-container परीक्षणहरूका लागि।
 
 पहिलो डिप्लोयमेन्ट पछि केवल कोड परिवर्तनका लागि `azd deploy api` चलाउनुहोस्।
 Bicep परिवर्तनका लागि पुनः प्रावधान र डिप्लोय गर्न `azd up` चलाउनुहोस्।

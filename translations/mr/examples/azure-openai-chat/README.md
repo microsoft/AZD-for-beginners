@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — स्थानिक CLI आणि AZD पायाभूत सुविधा
+# पासवर्डविरहित Azure OpenAI चॅट
 
-**स्तर:** मध्यम · **वेळ:** सेटअपसह 35–60 मिनिटे
+हा मध्यम-स्तराचा नमुना तयार करतो **समर्पित Microsoft Foundry खाते, प्रकल्प,
+आणि मॉडेल डिप्लॉयमेंट**, आणि नंतर आपल्या मशीनवर Python चॅट CLI चालवतो. यासाठी वापरतो
+Microsoft Entra साइन-इन आणि OpenAI **v1 Responses API**. API की, पासवर्ड,
+Key Vault सिक्रेट किंवा होस्ट केलेले चॅट ॲप्लिकेशन आवश्यक नाही.
 
-हा नमुना तयार करतो **Azure OpenAI संसाधन आणि Key Vault**, आणि नंतर चालवतो
-परस्परसंवादी Python chat CLI **तुमच्या मशीनवर**. तो वेब अनुप्रयोग होस्ट करत नाही
-किंवा Container App होस्ट करत नाही. डीफॉल्ट मॉडेल आहे `gpt-4.1`, आवृत्ती `2025-04-14`, क्षमता
-`GlobalStandard` २०. तरतूद करण्यापूर्वी
-तुम्ही निवडलेल्या प्रदेशातील सध्याची उपलब्धता आणि कोटा तपासा; मॉडेलच्या जीवनचक्राच्या तारखा बदलू शकतात.
+डीफॉल्ट आहे `gpt-6.1-sol`ही आवृत्ती `2026-09-29`, `GlobalStandard`क्षमता 10.
+Azure मॉडेल कॅटलॉगमध्ये ही आवृत्ती `GenerallyAvailable` East US 2 मध्ये
+10 डिसेंबर 2026 रोजी उपलब्ध असल्याचे दाखवले होते. उपलब्धता आणि कोटा तुमच्या सबस्क्रिप्शनवर अवलंबून असतात. डिप्लॉयमेंट करण्यापूर्वी
+सध्याचा कॅटलॉग आणि [मॉडेलच्या जीवनचक्रासंबंधी मार्गदर्शन](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+तपासा; बहिष्कृत किंवा निवृत्त आवृत्त्या निवडू नका.
 
-## शिकण्याची उद्दिष्टे
+## तुम्ही काय शिकाल
 
-- Bicep आणि azd वापरून मॉडेलची पायाभूत सुविधा तयार करा.
-- तैनातीच्या आउटपुटमध्ये API की न ठेवता Key Vault मधून ती मिळवा.
-- Chat Completions विनंत्या पाठवा आणि संभाषणाचा इतिहास राखा.
-- टोकनची संख्या आणि खर्चाच्या अंदाजांच्या मर्यादा समजून घ्या.
+- azd वापरून स्वतंत्र Foundry प्रकल्प आणि मॉडेलची तरतूद करा/Bicep.
+- साइन-इन केलेल्या ओळखीला द्या `Cognitive Services OpenAI User` प्रवेश.
+- ॲप्लिकेशनमध्ये क्रेडेन्शियल्स जतन न करता टोकन आपोआप रिफ्रेश करा.
+- संभाषणाचा इतिहास स्थानिक पातळीवर ठेवा आणि खर्चाचा अंदाज न बनवता वापराचा अर्थ लावा.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-या नमुन्यात managed-identity runtime integration, बहुप्रादेशिक failover, सानुकूल
-rate limiter, streaming mode किंवा होस्ट केलेली compute सुविधा नाही. OpenAI SDK
-पुन्हा प्रयत्न करता येण्याजोग्या अपयशांसाठी दोन वेळांपर्यंत पुन्हा प्रयत्न करते; उरलेल्या त्रुटी CLI दाखवते.
 
 ## पूर्वतयारी
 
-- सध्याचे स्थिर [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (पुनरावलोकनाच्या वेळी प्रकाशित झालेले प्रकाशन: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (3.11 ची शिफारस) आणि virtual environment.
-- Cognitive Services आणि Key Vault संसाधने तयार करण्याची, मॉडेल तैनात करण्याची आणि vault मधील secrets वाचण्याची परवानगी असलेली Azure subscription
-  संसाधने, मॉडेल तैनात करणे आणि vault मधील secrets वाचणे.
-- प्रादेशिक उपलब्धता आणि `GlobalStandard` यासाठीचा कोटा `gpt-4.1`. प्रवेशाच्या आवश्यकता
-  subscription आणि वैशिष्ट्यानुसार बदलतात; मंजुरीसाठी निश्चित कालमर्यादा नाही.
+सध्याची स्थिर [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(तपासलेली आवृत्ती: **1.40.2**), Azure CLI आणि Python **3.11+**. डिप्लॉयमेंट करणाऱ्या खात्याला
+Foundry संसाधने, मॉडेल डिप्लॉयमेंट आणि भूमिका
+नियुक्त्या तयार करण्याची परवानगी असणे आवश्यक आहे. इन्फरन्ससाठी साइन-इन केलेली ओळख वापरली जाते; केवळ संसाधन व्यवस्थापनाच्या
+परवानग्या पुरेशा नाहीत.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-ही स्वतंत्र प्रमाणीकरण सत्रे आहेत. खालील कमांड चालवण्यापूर्वी दोन्ही
-साधनांमध्ये एकच subscription निवडा.
+प्रत्येक टूलसाठी अपेक्षित सबस्क्रिप्शन निवडा. टोकन किंवा खात्याचे
+तपशील सोर्स कोड, स्क्रीनशॉट, इश्यू अहवाल किंवा PR वर्णनांमध्ये कॉपी करू नका.
 
-## जलद सुरुवात (Bash)
+## तरतूद करा आणि चालवा
 
-रिपॉझिटरीच्या मूळ निर्देशिकेतून चालवा:
+रिपॉझिटरीच्या मूळ फोल्डरमधून नमुन्याचे वातावरण सुरू करा:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-समर्थित प्रदेश निवडा. यामुळे resource group, OpenAI खाते,
-मॉडेल deployment, Key Vault आणि `openai-endpoint`/`openai-api-key` secrets तयार होतील.
-तैनात करण्यासाठी **कोणत्याही सेवा नाहीत** मध्ये `azure.yaml`.
+संसाधने आणि भूमिका-नियुक्त्यांमधील बदल स्वीकारण्यापूर्वी त्यांचे पुनरावलोकन करा. येथे कोणत्याही
+मध्ये ॲप्लिकेशन सेवा नाहीत `azure.yaml`; `azd provision` पायाभूत सुविधा तयार करते.
+प्रकल्पाचे नाव `chat-learning` नव्याने तयार केलेल्या खात्यामध्ये.
 
-गुपित नसलेले आउटपुट लोड करा आणि secret सध्याच्या shell मध्ये मिळवा:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-PowerShell मध्ये सक्रिय करण्यासाठी `.\.venv\Scripts\Activate.ps1` आणि environment
-चल सेट करण्यासाठी `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(आणि मॉडेलसाठीही त्याचप्रमाणे). API की मिळवण्यासाठी वापरा
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-प्रथम `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` सेट करा.
+**PowerShell:**
 
-API की छापू नका, commit करू नका किंवा issue अहवालात पेस्ट करू नका. CLI process
-environment variables वाचते; ती **स्वतः** Key Vault secrets मिळवत नाही किंवा `.env` फाइल लोड करत नाही.
-`config.py` सुरुवातीला endpoint, token limit आणि temperature यांची पडताळणी करते.
-
-अपेक्षित आउटपुट (मजकूर आणि वापर बदलू शकतात):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-कमांड: `stats` एकूण दाखवते, `clear` संभाषणाचा इतिहास पुसते आणि
-`quit`/`exit` सत्र संपवते. येथे `--stream`, `--show-tokens`, `tokens`,
-किंवा `cost` कमांड नाहीत.
+अपेक्षित: मॉडेलचे नाव आणि टोकन मर्यादा दिसतात, त्यानंतर `You:`दिसते. एक
+लहान अभिवादन विचारा. यशस्वी प्रतिसादामध्ये मजकूर आणि शून्यापेक्षा अधिक टोकन संख्या असते.
+SDK वापरते `DefaultAzureCredential` आणि टोकन आपोआप रिफ्रेश करते.
+खात्यावर स्थानिक की-आधारित प्रमाणीकरण अक्षम केलेले आहे.
 
-## deployment ची पडताळणी करा
+आदेश: `stats`, `clear`आणि `quit`/`exit`. `clear` संभाषणाचा इतिहास काढून टाकते
+पण सत्रातील वापराची एकूण संख्या कायम ठेवते. विनंत्यांमध्ये `store=False`सेट केले जाते; ॲप्लिकेशन
+इतिहास फक्त मेमरीमध्ये ठेवते. यामुळे सेवा बाजूला शून्य लॉगिंग
+किंवा जतन होण्याची हमी मिळत नाही: तुमच्या सेवेच्या डेटा हाताळणी धोरणांचे पुनरावलोकन करा.
 
-वरील shell variables लोड केल्यानंतर:
+## कॉन्फिगरेशन आणि खर्च
+
+| रनटाइम व्हेरिएबल | अर्थ |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | API पथ नसलेला आवश्यक HTTPS संसाधन एंडपॉइंट |
+| `AZURE_OPENAI_MODEL` | डिप्लॉयमेंटचे नाव; डीफॉल्ट `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | विचारप्रक्रियेसह आउटपुटची मर्यादा; डीफॉल्ट 4096, श्रेणी 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | प्रति 1,000 इनपुट टोकनसाठी पर्यायी USD दर |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | प्रति 1,000 आउटपुट टोकनसाठी पर्यायी USD दर |
+
+सेट करा **दोन्ही** किंमती किंवा दोन्हीही नाही. त्या दिल्या नसल्यास CLI दाखवते `not configured`,
+शून्य डॉलरचा दिशाभूल करणारा अंदाज नव्हे.
+डिप्लॉयमेंटच्या नावावरून दरांचा अंदाज लावला जात नाही. कॉन्फिगर केलेले अंदाज कॅश केलेल्या इनपुटवरील सवलती, SKU/प्रदेशातील
+फरक, पुन्हा केलेले प्रयत्न किंवा कर विचारात घेत नाहीत; तपासा [सध्याचे दर](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+दुसरे सध्याचे मॉडेल निवडण्यासाठी, बदला `openAIModelName`, `openAIModelVersion`,
+आणि `openAICapacity` मधील `infra/main.bicep`आणि कॅटलॉगमधील जीवनचक्र तपासा/SKU/कोटा, आणि
+पुन्हा तरतूद करा. रनटाइम मॉडेल व्हेरिएबल फक्त आधीपासून अस्तित्वात असलेले डिप्लॉयमेंट निवडते.
+या नमुन्यात तापमानाचा पर्याय जाणीवपूर्वक वगळला आहे, कारण तो प्रत्येक
+विचारप्रक्रिया मॉडेलमध्ये समर्थित नसतो. हा नमुना वापरतो `max_output_tokens` जुन्या आवृत्तीऐवजी `max_tokens`.
+
+## पडताळणी आणि समस्यानिवारण
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-यशस्वी: API HTTP 200 परत करते आणि त्यात `choices[0].message.content` आणि `usage`;
-vault मध्ये `openai-api-key` आणि `openai-endpoint`यांची नोंद दिसते. यशस्वी ARM deployment
-एवढ्यानेच inference ची पडताळणी होत नाही.
+या मॉक केलेल्या रिग्रेशन चाचण्या आहेत; क्लाउड इन्फरन्सचा पुरावा नाहीत. लाइव्ह इन्फरन्सची पडताळणी
+तरतूद केल्यानंतर CLI चालवून करा. संदर्भाची चाचणी घेण्यासाठी त्याला एखादा शब्द लक्षात ठेवायला सांगा
+`cedar`, आणि मग तुम्ही दिलेला शब्द कोणता ते विचारा. मॉडेलनुसार नेमके शब्द वेगळे असू शकतात.
 
-## फाइल्स आणि कॉन्फिगरेशन
+- **403:** साइन-इन केलेला टेनंट आणि `Cognitive Services OpenAI User` भूमिका तपासा;
+  नवीन भूमिका-नियुक्त्या लागू होण्यासाठी काही मिनिटे लागू शकतात.
+- **404:** एंडपॉइंट, डिप्लॉयमेंटचे नाव, मॉडेलची स्थिती आणि निवडलेले वातावरण तपासा.
+- **429:** थांबा आणि प्रादेशिक कोटा तपासा. अयशस्वी झालेल्या फेऱ्या स्थानिक इतिहासात जोडल्या जात नाहीत.
+- **अपूर्ण प्रतिसाद:** आउटपुट टोकनची मर्यादा वाढवा किंवा कंटेंट फिल्टर्स तपासा.
+- **मोठे संभाषण:** वापरा `clear`; हा नमुना संदर्भ कमी करत नाही.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+शिकण्यासाठी सार्वजनिक एंडपॉइंट्स सक्षम केलेले आहेत. होस्ट केलेली सेवा तयार करण्यापूर्वी ॲप्लिकेशन प्रमाणीकरण, नेटवर्क
+नियंत्रणे, मूल्यमापन, देखरेख आणि पर्सिस्टन्स जोडा.
+हा प्रकल्प एजंट्स, स्वयंचलित फेलओव्हर किंवा उत्पादनासाठी आवश्यक मजबुतीकरण डिप्लॉय करत नाही.
 
-तरतूद केलेले मॉडेल बदलण्यासाठी/आवृत्ती/क्षमता, मधील डीफॉल्ट मूल्ये संपादित करा
-`infra/main.bicep` आणि चालवा `azd provision`सेट केल्याने `AZURE_OPENAI_MODEL` तुमच्या
-shell मध्ये फक्त एखादे **अस्तित्वात असलेले deployment नाव**; निवडले जाते; त्यामुळे दुसरे मॉडेल तैनात होत नाही.
+## साफसफाई
 
-| रनटाइम व्हेरिएबल | डीफॉल्ट / स्रोत |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | आवश्यक; azd मधील गुपित नसलेले आउटपुट |
-| `AZURE_OPENAI_API_KEY` | आवश्यक; Key Vault मधून मिळवा |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure deployment नाव |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (पडताळणीची मर्यादा 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (मर्यादा 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; उदाहरणार्थ, cache न केलेल्या इनपुटचा दर |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; उदाहरणार्थ, आउटपुटचा दर |
-
-## खर्च आणि सुरक्षिततेच्या मर्यादा
-
-खर्चाचे प्रदर्शन हा **अंदाज**, आहे, Azure बिलिंग नाही. ते API टोकन
-वापराला कॉन्फिगर केलेल्या दरांनी गुणते; cache केलेल्या इनपुटवरील सवलत,
-प्रादेशिक/SKU मधील फरक, कर, किंमतीतील बदल किंवा अयशस्वी/पुन्हा प्रयत्न केलेल्या कॉल्सचा विचार करत नाही.
-दुसरे मॉडेल किंवा SKU वापरताना **दोन्ही दर** बदला आणि सध्याची किंमत तपासा
-[Azure OpenAI किंमत](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-उदाहरणार्थ, प्रत्येकी 500 cache न केलेले इनपुट टोकन आणि 200 आउटपुट टोकन असलेल्या 100 विनंत्यांचा खर्च
-डीफॉल्ट दरांनुसार `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault ऑपरेशन्स आणि/साठवणुकीचे वेगळे शुल्क असते. यासाठी ठरावीक $50/महिन्याचे
-शुल्क नाही आणि टेम्पलेटमध्ये होस्ट केलेली compute सुविधाही नाही.
-
-vault मध्ये deployment करणाऱ्या principal साठी access policy वापरली आहे; हे RBAC किंवा
-managed-identity application चे उदाहरण नाही. शिकवण्यासाठी public endpoints आणि API-key authentication
-वापरले आहेत. उत्पादनासाठी रूपांतर करण्यापूर्वी परवानग्या मर्यादित करा आणि योग्य identity/नेटवर्क
-नियंत्रणे जोडा.
-
-## प्रात्यक्षिक सराव
-
-### १. संदर्भ तपासा आणि तो रीसेट करा
-
-**सुरू करा:** CLI चालू असताना. **उद्दिष्ट:** इतिहास पाहणे.
-“Cedar हा शब्द लक्षात ठेव,” असे सांगा; मग “मी तुला कोणता शब्द लक्षात ठेवायला सांगितला?” असे विचारा.
-चालवा `stats`; दोन यशस्वी फेऱ्यांमध्ये देवाणघेवाण झालेले संदेश दोन मोजले गेले पाहिजेत.
-चालवा `clear` आणि `stats`; देवाणघेवाण झालेले संदेश शून्य असले पाहिजेत (टोकनची एकूण संख्या मात्र तशीच राहते).
-मॉडेल नेमके कोणते शब्द वापरेल हे निश्चित नसते.
-
-### २. प्रतिसादाची मर्यादा बदला
-
-**सुरू करा:** CLI मधून बाहेर पडा; तोच shell उघडा ठेवा.
-चालवा `export AZURE_OPENAI_MAX_TOKENS=100`, पुन्हा सुरू करा `python src/chat.py`, आणि विचारा
-azd चे थोडक्यात स्पष्टीकरण द्या. बॅनरमध्ये 100 दिसते का ते तपासा.
-पुन्हा पूर्ववत करण्यासाठी वापरा `unset AZURE_OPENAI_MAX_TOKENS`. प्रतिसादाची मर्यादा कमी केल्याने आधीच पाठवलेल्या
-इतिहासातील टोकनची संख्या कमी होत नाही.
-
-### सामान्य समस्या
-
-- **Environment variables गहाळ आहेत:** तरतूद प्रक्रियेमुळे shell मूल्ये निर्यात होत नाहीत;
-  निर्यात करण्याच्या पायऱ्या पुन्हा करा. नवीन terminal उघडल्यावर ती पुन्हा सेट करावी लागतील.
-- **Key Vault वाचताना 403 त्रुटी:** Azure CLI मधील subscription आणि/लॉगिन तसेच principal ची
-  vault access policy मधील नोंद तपासा. policy मधील बदल लागू होण्यासाठी वेळ लागू शकतो.
-- **inference मध्ये 404 त्रुटी:** deployment नाव, endpoint आणि deployment स्थिती तपासा.
-- **inference मध्ये 429 त्रुटी:** rate limit रीसेट होईपर्यंत थांबा; प्रादेशिक मॉडेल कोटा तपासा.
-  पुन्हा प्रयत्न करताना त्यांची पुनरावृत्ती होऊ नये म्हणून CLI अयशस्वी फेऱ्या इतिहासातून काढून टाकते.
-- **संदर्भाची लांबी:** हा नमुना लांब संभाषणे कमी करत नाही; वापरा `clear`.
-- **मॉडेल अनुपलब्ध/निवृत्त:** सध्याची मॉडेल उपलब्धता तपासा आणि
-  मॉडेल/आवृत्ती/आणि SKU एकत्र अद्ययावत करा; API आवृत्ती आणि मॉडेल आवृत्ती या वेगळ्या सेटिंग्ज आहेत.
-
-## साफसफाई आणि पुढील पावले
+या नमुन्याच्या फोल्डरमधून, पुष्टी करण्यापूर्वी नेमक्या संसाधनांचे पुनरावलोकन करा:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vault मधील soft-delete retention कालावधी सात दिवसांचा असतो; purge करण्यासाठी स्वतंत्र परवानग्या आवश्यक आहेत.
-commit केलेला test suite नाही; अस्तित्वात नसलेली `pytest tests/` कमांड चालवू नका.
-कोडचा विस्तार करण्यापूर्वी mock केलेल्या API चाचण्या जोडा.
+**स्थलांतर:** जुन्या आवृत्त्यांमध्ये API की-आधारित OpenAI खाते आणि Key
+Vault तयार केले जात होते. या आवृत्तीत वेगळे, पासवर्डविरहित खाते/आणि प्रकल्पाची रचना तयार केली जाते.
+वापरा **नवीन वातावरण**, त्यानंतर कोणतेही जुने वातावरण स्वतंत्रपणे तपासून काढून टाका;
+क्रमिक री-डिप्लॉयमेंटमुळे जुना व्हॉल्ट/मधील सिक्रेट्स आपोआप हटत नाहीत.
 
-[Container उदाहरणे](../../../../examples/container-app) · [Retail architecture blueprint](../retail-scenario.md) ·
-[अभ्यासक्रमाचे मुख्य पान](../../README.md) · [समस्या नोंदवा](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API आणि प्रमाणीकरण](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [उदाहरणांची सूची](../README.md) · [अभ्यासक्रमाचे मुख्यपृष्ठ](../../README.md)
 
 ---
 

@@ -1,38 +1,38 @@
-# দুই-সেবা মাইক্রোসার্ভিস — অ্যাজিউর কন্টেইনার অ্যাপস
+# 双服务微服务 — Azure Container Apps
 
-**স্তর:** মধ্যবর্তী · **সময়:** সেটআপসহ ৪৫–৬০ মিনিট
+**级别:** 中级 · **时间:** 包含设置时间在内 45–60 分钟
 
-এই শেখার স্যাম্পলটি একটি **Node.js API গেটওয়ে** এবং একটি **শুধুমাত্র-পঠিত Python
-প্রোডাক্ট সার্ভিস** বাস্তবায়ন করে। সোর্স, ডকারফাইলস, বিসেপ, এবং azd কনফিগারেশন অন্তর্ভুক্ত।
-এটি একটি প্রোডাকশন-হার্ডেন্ড সিস্টেম নয়।
+此学习示例实现了一个 **Node.js API Gateway** 和一个 **只读 Python
+Product Service**. 包含源代码、Dockerfiles、Bicep 和 azd 配置。
+这不是经过生产环境强化的系统。
 
-## আপনি কী শিখবেন
+## 你将学到什么
 
-- দুটি সেবা স্বতন্ত্রভাবে মোতায়েন করুন।
-- একটি অভ্যন্তরীণ ব্যাকএন্ড FQDN এর মাধ্যমে HTTPS ব্যবহার করুন।
-- সফলতা, খুঁজে পাওয়া যায় নি, এবং অনুপলব্ধ-সেবা প্রতিক্রিয়া যাচাই করুন।
-- টেলিমেট্রি এবং স্বতন্ত্র স্কেলিং সীমারেখা বুঝুন।
+- 独立部署两个服务。
+- 通过 HTTPS 使用内部后端 FQDN。
+- 验证成功、未找到和服务不可用时的响应。
+- 了解遥测和独立扩缩边界。
 
 ```mermaid
 flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
-প্রোডাক্ট ক্যাটালগে স্মৃতিতে পাঁচটি স্থায়ী পণ্য রয়েছে। এখানে **POST,
-PUT, বা DELETE হ্যান্ডলার নেই**, ডেটাবেস, সার্ভিস বাস, অর্ডার/ব্যবহারকারী/নোটিফিকেশন সার্ভিস,
-C#, বা Go কোড নেই। এগুলি ভবিষ্যতের উন্নয়ন ধারণা, অন্তর্ভুক্ত বৈশিষ্ট্য নয়।
-গেটওয়ে ব্যবহারকারীদের প্রমাণীকরণ করেনা; অভ্যন্তরীণ ইনগ্রেস অ্যাপ্লিকেশন অনুমোদনের বিকল্প নয়।
+产品目录在内存中包含五个固定产品。这里 **没有 POST、
+PUT 或 DELETE 处理程序**, 数据库、Service Bus、订单/用户/通知服务、
+C#或 Go 代码。这些是未来的开发设想，并非已包含的功能。
+网关不会验证用户身份；内部入口并不能取代
+应用授权。
 
+## 先决条件
 
-## পূর্বশর্তসমূহ
-
-প্রথমে [একক Flask API](../../../../../examples/container-app/simple-flask-api) সম্পন্ন করুন।
-একটি বর্তমান স্থিতিশীল azd ইন্সটল করুন (সমীক্ষার সময় প্রকাশিত সংস্করণ: 1.37.2), Azure CLI,
-এবং ডকার ডেমন চালু অবস্থায় থাকতে হবে। আপনার একটি Azure সাবস্ক্রিপশন, রিসোর্স
-তৈরি করার অনুমতি, এবং কন্টেইনার অ্যাপস এর আঞ্চলিক কোটা প্রয়োজন।
+请先完成 [单一 Flask API](../../../../../examples/container-app/simple-flask-api) 示例。
+安装当前稳定版 azd (经验证的版本（2026-12-10）：1.40.1)、Azure CLI，
+以及已启动守护进程的 Docker。你需要 Azure 订阅、创建资源
+和分配角色的权限，以及 Container Apps 区域配额。
 
 ```bash
 azd version
@@ -42,11 +42,11 @@ azd auth login
 az login
 ```
 
-উভয় CLI টুলেই একই সাবস্ক্রিপশন ব্যবহার করুন। নিচের কমান্ডগুলি Bash ব্যবহার করে।
+在两个 CLI 工具中使用同一订阅。以下命令使用 Bash。
 
-## মোতায়েন এবং যাচাই করুন
+## 部署和验证
 
-রিপোজিটরি রুট থেকে:
+在仓库根目录中运行：
 
 ```bash
 cd examples/container-app/microservices
@@ -63,33 +63,45 @@ curl --fail-with-body "${GATEWAY_URL}/api/products/1"
 curl -i "${GATEWAY_URL}/api/products/999"
 ```
 
-**সফল:** হেলথ ২০০; তালিকা ২০০ সহ **পাঁচটি** পণ্য; পণ্য ১ একটি ল্যাপটপ
-যার দাম ৯৯৯.৯৯ এবং স্টক ৫০; অজানা পণ্য ৪০৪ রিটার্ন করে।
-বর্ণনাগুলি প্রতিক্রিয়ায় অন্তর্ভুক্ত; টাইমস্টাম্প পরিবর্তিত হয়।
+**成功:** 健康检查返回 200；列表返回 200，包含 **五个** 产品；产品 1 是一台笔记本电脑
+价格为 999.99，库存为 50；未知产品返回 404。
+响应中包含描述；时间戳会有所不同。
 
-প্রাথমিক প্রোভিশনিং পোর্ট ৮০ এ পাবলিক হেলো-ওয়ার্ল্ড ইমেজগুলি ব্যবহার করে যাতে এটি
-একটি ফাঁকা রেজিস্ট্রি থেকে অস্তিত্বহীন ইমেজ টেনে আনতে না চায়। সার্ভিস-নির্দিষ্ট বিসেপ মডিউল
-এবং প্যারামিটার ফাইলগুলি বিল্ট ইমেজ এবং অ্যাপ পোর্ট/প্রোব দ্বারা প্রতিস্থাপিত হয়
-`azd deploy` এর সময়। প্রধান প্যারামিটারগুলি পরে প্রোভিশনিংয়ের জন্য প্রকাশিত ইমেজ নাম রক্ষা করে।
+初次配置使用公开的 hello-world 镜像，端口为 80，因此不会尝试
+从空仓库拉取不存在的镜像。服务专用的 Bicep 模块
+和参数文件会将其替换为构建好的镜像和应用端口，/探测配置则在
+`azd deploy`期间生效。主参数会保留已发布的镜像名称，供后续配置使用。
 
-## সার্ভিস এবং নেটওয়ার্কিং
+用于集成时，主输入仍为 `environmentName`, `location`,
+`apiGatewayImage`，以及 `productServiceImage`。镜像值会绑定到
+`SERVICE_API_GATEWAY_IMAGE_NAME` 和 `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+服务参数会使用 `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`，以及 `PRODUCT_SERVICE_HOST` 输出。仓库端点
+是 `AZURE_CONTAINER_REGISTRY_ENDPOINT`；公开验证端点
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` 是一个内部 HTTPS URL。
+没有新增用户提供的凭据或配置参数。
 
-| সার্ভিস | প্রকাশিত এন্ডপয়েন্টগুলি | ডিফল্ট রিসোর্সস |
+## 服务和网络
+
+| 服务 | 公开的端点 | 默认资源 |
 |---|---|---|
-| গেটওয়ে | GET `/`, `/health`, `/api/products`, `/api/products/:id` | ১ vCPU, ২ GiB, ২–২০ রেপ্লিকা |
-| প্রোডাক্ট | GET `/`, `/health`, `/products`, `/products/<id>` | ০.৫ vCPU, ১ GiB, ১–১০ রেপ্লিকা |
+| 网关 | GET `/`, `/health`, `/api/products`, `/api/products/:id` | 1 vCPU、2 GiB、2–20 个副本 |
+| 产品 | GET `/`, `/health`, `/products`, `/products/<id>` | 0.5 vCPU、1 GiB、1–10 个副本 |
 
-প্রোডাক্ট ইঙ্গ্রেসে `external: false` এবং `allowInsecure: false` রয়েছে। বাইসেপ যুক্ত করে
-গেটওয়েতে `PRODUCT_SERVICE_URL=https://<actual-internal-fqdn>`। HTTP হবে
-পুনঃনির্দেশনাঃ HTTPS কনফিগার করা ইনগ্রেসের সাথে মেলে। একটি সংক্ষিপ্ত DNS নাম অবশ্যই মেলাতে হবে
-**বাস্তব কন্টেইনার অ্যাপ নামের সাথে**, লজিক্যাল সার্ভিস কী `product-service` নয়।
-আপনার ল্যাপটপ থেকে সরাসরি অভ্যন্তরীণ URL কল করার চেষ্টা করবেন না।
+产品入口使用 `external: false` 和 `allowInsecure: false`。Bicep 会将
+`PRODUCT_SERVICE_URL=https://<actual-internal-fqdn>` 注入网关。HTTP 会
+重定向；HTTPS 与配置的入口相符。短 DNS 名称必须与
+**实际的 Container App 名称**, 相匹配，而不是逻辑服务键 `product-service`.
+请勿尝试直接从笔记本电脑调用内部 URL。
 
-গেটওয়ে প্রোডাক্ট কলের জন্য পাঁচ সেকেন্ডের টাইমআউট দেয়। অনুপস্থিত প্রোডাক্ট আইডি
-404 হিসেবে প্রেরণ করে; পরিবহন ব্যর্থতা/অন্যান্য ব্যাকএন্ড ব্যর্থতা 503 ফেরত দেয়। গেটওয়ে
-`/health` শুধুমাত্র গেটওয়েটি পরীক্ষা করে, ব্যাকএন্ড উপলব্ধতা নয়।
+网关调用产品服务时的超时时间为五秒。缺失的产品 ID
+会作为 404 传递；传输故障/以及其他后端故障会返回 503。网关
+`/health` 只检查网关本身，不检查后端是否可用。
+响应不会公开后端地址或异常详情。格式错误的 JSON
+会返回 400，过大的 JSON 请求正文会返回 413，未知路由会返回 JSON 404。
 
-## ফাইল এবং কনফিগারেশন
+## 文件和配置
 
 ```text
 azure.yaml
@@ -102,40 +114,64 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
-স্কেলিং, CPU/মেমরি, পোর্ট এবং প্রোবগুলো `infra/app/*.bicep` এ সেট করা হয়। এই
-ফাইলগুলো পরিবর্তন করুন এবং ইনফ্রাস্ট্রাকচার প্রয়োগ এবং পুনরায় ডিপ্লয়ের জন্য `azd up` চালান। এখানে
-`GATEWAY_MAX_REPLICAS` পরিবেশ-পরিবর্তক প্যারামিটার নেই এই নমুনায়।
+扩缩、CPU、/内存、端口和探测配置在 `infra/app/*.bicep`中设置。修改这些
+文件并运行 `azd up` 以应用基础设施变更并重新部署。本示例没有
+`GATEWAY_MAX_REPLICAS` 环境变量参数。
 
-শুধু কোড পরিবর্তনের জন্য:
+仅针对代码变更：
 
 ```bash
 azd deploy product-service
 azd deploy api-gateway
 ```
 
-নোড ইমেজ Node 22 ব্যবহার করে; পাইথন ইমেজ Python 3.11 ব্যবহার করে। উভয়ই
-`0.0.0.0` এ বাইন্ড করে। ইনগ্রেস/প্রোব  যথাক্রমে 8080 (গেটওয়ে) এবং 8000 (প্রোডাক্ট) পোর্ট ব্যবহার করে।
+Node 镜像使用 Node 26 LTS；Python 镜像使用 Python 3.15，满足
+Microsoft OpenTelemetry 1.6.0 的 `Python >=3.10` 要求。两者均以非 root 用户运行，并绑定到
+`0.0.0.0`。入口/探测使用端口 8080 (（网关）) 和 8000 (（产品）)。
+私有镜像拉取使用单独的托管身份，并将权限限定到仓库范围， `AcrPull`,
+而非仓库管理员密码。仓库管理员帐户已禁用。
 
-## ডকারের মাধ্যমে লোকাল ডেভেলপমেন্ট
+运行源代码回归测试时，本地请使用 Python 3.15 和 Node.js 26.12.1 或更高版本的 26.x：
 
-এই উদাহরণ ডিরেক্টরি থেকে চালান। একটি ব্যবহারকারী-সংজ্ঞায়িত নেটওয়ার্ক ব্যবহার করুন, **একটি কন্টেইনার থেকে অন্যটিতে পৌঁছাতে `localhost` নয়
-**:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+预期结果：六项产品测试和八项 Node 测试均通过。网关测试
+会测试本地测试后端，包括超时、断连、后端 500、
+404、无效 ID、格式错误的 JSON 和过大的输入。测试不需要 Azure
+凭据。启用遥测的回归测试还会在全新
+进程中测试真实 SDK，并在本地捕获跨度，而不将其发送到 Azure。
+请参阅 [版本和 HTTP 测试指南](../README.md#versions-and-local-regression-checks)
+，了解确切的稳定版本、官方来源，以及可选的软件包镜像构建参数。
+
+## 使用 Docker 进行本地开发
+
+在此示例目录中运行。请使用用户定义的网络， **不要 `localhost`
+从一个容器访问另一个容器**:
 
 ```bash
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-প্রত্যাশিত: পাঁচটি পণ্য। HTTP শুধুমাত্র এই স্থানীয় Docker নেটওয়ার্কের জন্য ব্যবহৃত হয়।
+预期结果：五个产品。HTTP 仅用于此本地 Docker 网络。
 
 ```bash
 docker stop azd-product azd-gateway
@@ -143,7 +179,7 @@ docker rm azd-product azd-gateway
 docker network rm azd-microservices-demo
 ```
 
-## মনিটরিং
+## 监控
 
 ```bash
 az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --follow
@@ -151,13 +187,45 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` একটি পোর্টাল ভিউ খুলে; এটি টার্মিনাল লগ স্ট্রিম করে না।
-নোড SDK গেটওয়ে অনুরোধ/নির্ভরতা সংগ্রহ করে। পাইথনের `AzureLogHandler`
-**লগ ট্রেস** রপ্তানি করে, স্বয়ংক্রিয় Flask অনুরোধ, SQL নির্ভরতা, বা পূর্ণ
-বিতরণকৃত ট্রেস নয়। OpenCensus একটি পুরানো SDK; এই স্যাম্পলটি বর্ধিত করার সময় Azure Monitor OpenTelemetry পছন্দ করুন।
+`azd monitor --logs` 会打开门户视图；不会持续输出终端日志。
+Node SDK 必须在 **加载 Express 和 Axios 之前启动**. Application
+Insights 3.17.1 支持经过测试的 Node.js 26.15.0 运行时 (其 Node 26 引擎
+范围为 `^26.12.1`)。npm overrides 有意将其导出器固定在
+`1.0.0-beta.47`，以匹配 Azure Monitor 1.21.0 的依赖项；并将 OpenTelemetry API 固定
+为 `1.9.1`，处于 SDK 2.x 的对等依赖范围内。导出器 `beta.48` 会引入 SDK 3.x
+依赖项；允许此依赖关系图中同时存在两代 API，会导致注册
+错误和无操作的 tracer provider。在
+启用遥测的回归测试通过之前，请保持这些兼容性限制。
+HTTP instrumentation override 将 `@opentelemetry/instrumentation-http` 固定
+`0.222.0` 为 [，以修复 CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+此版本会从传入请求的跨度中清除已知的敏感查询参数，例如已签名 URL
+凭据。遥测回归测试会检查此清除操作，
+同时确保非敏感查询参数仍然保留。
 
+Node SDK 会收集网关请求/依赖项。Python 使用受支持的
+`microsoft-opentelemetry` 发行版，而非已停用的 OpenCensus。在创建 Flask 之前，
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+会配置 Flask 请求自动检测、受支持的依赖项
+检测和应用程序日志。调用该函数后再导入 `Flask` **，** 因为该
+instrumentor 会替换 `flask.Flask`；因此若提前导入， `from flask import Flask`
+即使日志记录和 HTTP 依赖项正常工作，仍会保留未检测的类。
+该发行版会从环境中读取
+`APPLICATIONINSIGHTS_CONNECTION_STRING` ，Bicep 会将其作为
+Container Apps 密钥注入。若该值缺失，则不会启动遥测导出器，
+因此本地测试可离线运行。Node 和 Python 检测应
+传播标准跟踪上下文；仍需通过部署验证 Azure 数据引入和跨服务关联。
+。
 
+传入的 HTTP SERVER 跨度应填入 `requests`；传出的 HTTP CLIENT
+跨度应填入 `dependencies`。Python `logger.info` 消息会填入 `traces`,
+而非 `requests`，即使消息文本中写着“Request”也是如此。网关 `console.log`
+消息仍会作为 stdout 日志输出；未启用控制台遥测。采样和
+数据引入延迟意味着这些表的行数不一定相同。
+未设置运行时 `OTEL_SERVICE_NAME` 时，会产生类似
+`unknown_service:python3.15`的备用角色；这本身并不表示请求跟踪已损坏。
+目前 Bicep 不会注入该运行时变量，azd env 也不会映射该变量。
 
+在 Application Insights Logs 中生成请求并检查：
 
 ```kusto
 requests
@@ -166,7 +234,7 @@ requests
 | summarize RequestCount=count(), AvgDuration=avg(duration) by bin(timestamp, 5m)
 ```
 
-পাইথন অ্যাপ্লিকেশন বার্তাগুলির জন্য:
+查看 Python 应用程序消息：
 
 ```kusto
 traces
@@ -175,44 +243,44 @@ traces
 | project timestamp, message, severityLevel
 ```
 
-ইনজেশন বিলম্ব এবং স্যাম্পলিং অনুমোদন করুন; নির্দিষ্ট অনুরোধের সংখ্যা বা গ্যারান্টিযুক্ত অতিক্রান্ত সময় প্রত্যাশা করবেন না।
-কোনো কাস্টম সতর্কতা বা ড্যাশবোর্ড কনফিগার করা হয়নি।
+请考虑数据引入延迟和采样；不要期待精确的请求数量或
+有保证的延迟。未配置自定义警报或仪表板。
 
-## ব্যবহারিক অনুশীলন
+## 实用练习
 
-### অনুশীলন ১: ক্যাটালগ পরিবর্তন করুন
+### 练习 1：修改目录
 
-**শুরু করার স্থান:** `src/product-service/main.py`.
-**লক্ষ্য:** স্বাধীন পরিষেবা মোতায়েন যাচাই করা।
-স্থির `products` তালিকায় ল্যাপটপের স্টক ৫০ থেকে ৪৯ এ পরিবর্তন করুন,
-`azd deploy product-service` চালান, তারপর `${GATEWAY_URL}/api/products/1` অনুরোধ করুন।
+**起点:** `src/product-service/main.py`.
+**目标:** 验证服务的独立部署。
+将固定 `products` 列表中 Laptop 的库存从 50 改为 49，运行
+`azd deploy product-service`，然后请求 `${GATEWAY_URL}/api/products/1`.
 
-**সাফল্যের মানদণ্ড / সমাধান:** `"stock":49` সহ HTTP 200। ৫০ পুনঃস্থাপন করুন এবং পুনরায় ডিপ্লয় করুন।
-**সাধারণ সমস্যা:** ক্যাটালগের মালিক সেবাটির পরিবর্তে গেটওয়ে সম্পাদনা করা।
-এটি উৎস ডেটা পরিবর্তন করে, একটি স্থায়ী ইনভেন্টরি ডেটাবেস নয়।
+**成功标准 / 结果为 HTTP 200，且包含:** 。将库存恢复为 50 并重新部署。 `"stock":49`常见问题
+**修改了网关，而不是拥有目录数据的服务。:** 这会更改源数据，而不是持久化库存数据库。
+。
 
-### ব্যায়াম ২: রেপ্লিকা কনফিগারেশন যাচাই করুন
+### 练习 2：验证副本配置
 
-**শুরু করার পয়েন্ট:** `infra/app/product-service.bicep`।
-**লক্ষ্য:** অটোস্কেলিং অনুমান না করে অবকাঠামো পরিবর্তন পর্যবেক্ষণ করা।
-`minReplicas: 1` থেকে `minReplicas: 2` এ পরিবর্তন করুন, `azd up` চালান, তারপর:
+**起点:** `infra/app/product-service.bicep`.
+**目标:** 观察基础设施变更，而非猜测自动扩缩行为。
+将 `minReplicas: 1` 改为 `minReplicas: 2`，运行 `azd up`，然后：
 
 ```bash
 az containerapp show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" \
   --query properties.template.scale -o json
 ```
 
-**সফলতার মাপকাঠি:** কনফিগারকৃত সর্বনিম্ন হল ২ এবং সর্বোচ্চ একই থাকে ১০।
-সর্বনিম্ন ১ পুনরুদ্ধার করুন এবং `azd up` চালান।
-**সাধারণ সমস্যা:** শুধুমাত্র `azd deploy` সম্পর্কহীন শেয়ার করা অবকাঠামোতে পরিবর্তন প্রয়োগ করে না।
-ব্যর্থতা সিমুলেশনের জন্য `maxReplicas` শূন্যে সেট করবেন না।
-এটি কনফিগারেশন যাচাই করে, লোড-টেস্ট বা নিশ্চিতক্ষণিক প্রতিলিপি গণনা নয়।
+**成功标准:** 配置的最小值为 2，最大值仍为 10。
+将最小值恢复为 1 并运行 `azd up`.
+**常见问题:** `azd deploy` 单独运行
+不会应用到其他共享 `maxReplicas` 基础设施的变更。请勿将
+设为零来模拟故障。这验证的是配置，不是负载测试或对副本数量即时变化的保证。
 
-### অনুশীলন ৩: লোকালভাবে অনুপলব্ধ-সার্ভিস পরিচালনা পরীক্ষা করুন
+### 练习 3：在本地测试服务不可用时的处理
 
-**শুরু করার পয়েন্ট:** উভয় লোকাল Docker কন্টেইনার উপরের দিকের চলছে।
-**লক্ষ্য:** ব্যাকএন্ড ব্যর্থতা এবং মিসিং প্রোডাক্টের মধ্যে পার্থক্য করা।
-শুধুমাত্র প্রোডাক্ট কন্টেইনার বন্ধ করুন:
+**起点:** 上文的两个本地 Docker 容器都正在运行。
+**目标:** 区分后端故障和缺失的产品。
+只停止产品容器：
 
 ```bash
 docker stop azd-product
@@ -221,45 +289,49 @@ docker start azd-product
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-**সফলতার মাপকাঠি:** বন্ধ থাকাকালে, গেটওয়ে 503 সহ ফেরত দেয়
-`"error":"Product service unavailable"`; পুনরায় চালু হওয়ার পর, তালিকা ২০০ ফেরত দেয়।
-প্রয়োজন হলে সংক্ষিপ্ত স্টার্টআপ বিলম্বের পর পুনরায় চেষ্টা করুন।
-**সাধারণ সমস্যা:** গেটওয়ে বন্ধ করা ভিন্ন ব্যর্থতা পরীক্ষা করে (কোনও HTTP প্রতিক্রিয়া নেই)।
+**成功标准:** 停止期间，网关返回 503，并包含
+`"error":"Product service unavailable"`；重启后，列表返回 200。
+如有需要，请在短暂的启动延迟后重试。
+**常见问题:** 停止网关会测试另一种故障； (不会收到 HTTP 响应).
 
-## খরচ এবং উৎপাদন ফাঁক
+## 成本和生产环境差距
 
-ডিফল্ট সর্বনিম্ন প্রতিলিপি কম্পিউট চালু রাখে। রেজিস্ট্রি এবং মনিটরিং তুলনায় চার্জ হয়।
-মোট $৫০/মাস নিশ্চিতকৃত নয়: আঞ্চলিক CPU/মেমরি,
-প্রতিলিপি ঘণ্টা, অনুরোধ, রেজিস্ট্রি এবং লগ সংরক্ষণ মূল্যায়ন করুন
-[Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) এ।
-শিক্ষামূলক সম্পদ দ্রুত মুছে ফেলুন।
+默认的最小副本数会让计算资源持续运行。仓库和监控也会产生
+费用。没有经过验证的固定 $50/月度总费用：请估算所在区域的 CPU/、内存、
+副本小时数、请求数、仓库和日志保留费用，使用
+[Azure 定价计算器](https://azure.microsoft.com/pricing/calculator/).
+。请及时删除学习资源。
 
-উৎপাদন কাজের মধ্যে অন্তর্ভুক্ত রয়েছে Authentication/Authorization, Scoped Managed Identities,
-স্থায়ী ডেটা, ইনপুট/প্রতিক্রিয়া যাচাই, সমর্থিত পর্যবেক্ষণ সরঞ্জামাদি,
-লোড/ব্যর্থতা পরীক্ষা, CI/CD, সতর্কতা, এবং পুনরুদ্ধার পদ্ধতি। অর্ডার
-সার্ভিস, কিউ, বা ডাটাবেস যোগ করা একটি আলাদা বাস্তবায়ন কাজ; এটি সম্পন্ন
-অনুশীলন বা এখানে ইতিমধ্যেই উপলব্ধ ফিচার নয়।
+生产环境还需实现身份验证、/授权、限定范围的托管身份、
+持久化数据、输入/和响应验证、可观测性验证、
+负载/与故障测试、CI/和 CD、警报及恢复流程。添加订单
+服务、队列或数据库属于单独的实现任务，并非已完成的
+练习，也不是此处已有的功能。
 
-## সমস্যা সমাধান এবং পরিষ্কার
+## 故障排除和清理
 
-- **প্রথম প্রভিশনিং সময় 이미지 পাওয়া যায়নি:** বুটস্ট্র্যাপ পাবলিক ইমেজ ব্যবহার করা উচিত;
-  প্রধান ইমেজ প্যারামিটার ডিফল্ট এবং ডেপ্লয়মেন্ট মডিউল ম্যাপিং যাচাই করুন।
-- **503 পণ্য:** পণ্যের লগ, ইমেজ সংস্করণ, এবং ইনজেক্টেড অভ্যন্তরীণ HTTPS URL পরীক্ষা করুন।
-- **404 অপ্রত্যাশিত পথ:** পণ্য API শুধুমাত্র-পঠনযোগ্য; রুট যাচাই করুন, অব্যাহত CRUD হ্যান্ডলার নয়।
-- **কোনও টেলিমেট্রি নেই:** রানটাইম সংযোগ স্ট্রিংগুলি নিরীক্ষণ করুন তাদের প্রকাশ না করে এবং
-  ইনজেস্টশন বিলম্ব অনুমতি দিন। পাইথন রিকোয়েস্ট টেবিলগুলি এর লগ হ্যান্ডলার দ্বারা পূরণ হয় না।
+- **初次配置时找不到镜像:** 引导阶段应使用公开镜像；
+  请检查主镜像参数的默认值和部署模块映射。
+- **产品请求返回 503:** 请检查产品日志、镜像修订版本和注入的内部 HTTPS URL。
+- **意外的 404 路径:** 产品 API 为只读；请检查路由，而非不存在的 CRUD 处理程序。
+- **没有遥测数据:** 检查运行时连接字符串，但不要将其公开；并
+  等待数据引入。确认连接字符串环境变量在启动前
+  已存在；本地运行会有意禁用遥测。
+  保持 SDK 在框架导入之前启动，并使用已提交的锁定文件安装
+  ， `npm ci`；混用不同代的 OpenTelemetry API 可能会悄然禁用
+  Node provider。仅记录跟踪信息并不能证明 Flask 请求检测正常。
 
-এই নমুনা ডিরেক্টরি থেকে:
+在此示例目录中运行：
 
 ```bash
 azd down
 ```
 
-মুছে ফেলার প্রম্পট পর্যালোচনা করুন এবং নির্দিষ্ট রিসোর্স গ্রুপ মুছে ফেলা হয়েছে নিশ্চিত করুন।
+检查删除提示，并确认专用资源组已移除。
 
-[আগের: Flask API](../../../../../examples/container-app/simple-flask-api) · [পরবর্তী: ডাটাবেস অ্যাপ](../../../../../examples/database-app) ·
-[AI development](../../../docs/chapter-02-ai-development/README.md) ·
-[কোর্স হোম](../../../README.md) · [একটি সমস্যা রিপোর্ট করুন](https://github.com/microsoft/AZD-for-beginners/issues)
+[上一页：Flask API](../../../../../examples/container-app/simple-flask-api) · [下一页：数据库应用](../../../../../examples/database-app) ·
+[AI 开发](../../../docs/chapter-02-ai-development/README.md) ·
+[课程主页](../../../README.md) · [报告问题](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
