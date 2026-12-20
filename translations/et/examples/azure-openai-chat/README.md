@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — Kohalik CLI ja AZD infrastruktuur
+# Paroolivaba Azure OpenAI vestlus
 
-**Tase:** Kesktase · **Aeg:** 35–60 minutit, sealhulgas seadistamine
+See kesktaseme näidis loob **eraldi Microsoft Foundry konto, projekti,
+ning mudelijuurutuse**, seejärel käivitab sinu arvutis Pythoni vestluse CLI. See kasutab
+Microsoft Entra sisselogimist ja OpenAI **v1 Responses API-t**. API-võtit, parooli,
+Key Vaulti saladust ega hostitud vestlusrakendust pole vaja.
 
-See näidis loob **Azure OpenAI ressursi ja Key Vaulti**, seejärel käivitab
-interaktiivse Python vestluse CLI **sinu masinas**. See ei hosti veebirakendust
-ega konteinerirakendust. Vaikimisi mudel on `gpt-4.1`, versioon `2025-04-14`, koos
-`GlobalStandard` juurutusmahtuvusega 20. Kontrolli valitud piirkonna praegust saadavust ja limiiti enne juurutamist;
-mudeli elutsükli kuupäevad võivad muutuda.
+Vaikimisi on `gpt-6.1-sol`, versioon `2026-09-29`, `GlobalStandard`, mahutavusega 10.
+Azure'i mudelikataloogi andmetel oli see versioon `GenerallyAvailable` piirkonnas East US 2
+10. detsembril 2026. Saadavus ja kvoodid sõltuvad teie tellimusest. Kontrollige
+kehtivat kataloogi ja [mudeli elutsükli juhiseid](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+enne juurutamist; ärge valige aegunud või kasutuselt kõrvaldatud versioone.
 
-## Õpieesmärgid
+## Mida õpid
 
-- Mudeli infrastruktuuri juurutamine Bicep ja azd abil.
-- API-võtme hankimine Key Vaultist ilma selle lisamiseta juurutuse väljunditesse.
-- Chat Completions päringute saatmine ja vestluse ajaloo säilitamine.
-- Sõnumite arvu tõlgendamine ja kuluhindade piirangud.
+- Loo azd abil eraldatud Foundry projekt ja mudel/Bicep.
+- Anna sisselogitud identiteedile `Cognitive Services OpenAI User` juurdepääs.
+- Kasuta automaatset tokenite värskendamist ilma rakenduses mandaate salvestamata.
+- Hoia vestluste ajalugu kohalikuna ja tõlgenda kasutust ilma kulusid välja mõtlemata.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-Selles näites ei ole hallatava identiteedi käitusaegset integratsiooni, mitme piirkonna
-varukoopiat, kohandatud kiirusepiirajat, voogedastusrežiimi ega hostitud arvutusvõimsust.
-OpenAI SDK proovib korduvate vigade korral kuni kahte taasalustamist; CLI teatab ülejäänud vigadest.
 
 ## Eeltingimused
 
-- Värske stabiilne [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (vabastamise ajal versioon 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (soovitatav 3.11) ja virtuaalne keskkond.
-- Azure tellimus, millel on õigus luua Cognitive Services ja Key Vaulti
-  ressursse, juurutada mudeleid ja lugeda voltme saladusi.
-- Piirkondlik saadavus ja `GlobalStandard` limiit `gpt-4.1` jaoks. Juurdepääsunõuded
-  sõltuvad tellimusest ja funktsioonist; heakskiituks ei ole garantii kohta kindlat aega.
+Kasuta uusimat stabiilset [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(kontrollitud versioon: **1.40.2**), Azure CLI ja Python **3.11+**. Juurutust teostav konto
+peab saama luua Foundry ressursse, mudelijuurutusi ja
+rollimääranguid. Järelduste tegemisel kasutatakse sisselogitud identiteeti, mitte ainult ressursihalduse
+õigusi.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Need on erinevad autentimisseansid. Valige mõlemas tööriistas enne allolevate käskude käivitamist sama tellimus.
-tööriistas enne allolevate käskude käivitamist.
+Vali iga tööriista jaoks sobiv tellimus. Ära kopeeri tokeneid ega konto
+andmeid lähtekoodi, ekraanipiltidesse, probleemiraportitesse ega PR-i kirjeldustesse.
 
-## Kiire alustamine (Bash)
+## Varusta ja käivita
 
-Käivitage hoiukohana juurest:
+Lähtestage näidise keskkond hoidla juurkataloogist:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Valige toetatud piirkond. Provisioning loob ressursigrupi, OpenAI konto,
-mudeli juurutuse, Key Vaulti ja `openai-endpoint`/`openai-api-key` saladused.
-'Sellel pole **ühtegi teenust, mida juurutada**' aadressil `azure.yaml`.
+Vaadake enne nõustumist üle ressursi- ja rollimäärangute muudatused. Puuduvad
+rakendusteenused asukohas `azure.yaml`; `azd provision` loob taristu.
+Projekti nimi on `chat-learning` äsja loodud konto piires.
 
-Laadige mitteesituslikud väljundid ja hankige saladus oma praegusesse shelli:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-PowerShellis aktiveerige `.\.venv\Scripts\Activate.ps1` ja määrake keskkonnamuutujad
-`$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT` abil
-(ja sarnaselt mudelile). API võtme hankimiseks kasutage
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Määrake esmalt `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME`.
+**PowerShell:**
 
-Ärge trükkige, komiteerige ega kleepige API võtit probleemiaruannetesse. CLI loeb protsessi
-keskkonnamuutujaid; see **ei** kogu Key Vault saladusi ega laadi `.env` faile.
-`config.py` kontrollib käivitamisel lõpp-punkti, tokeni piiri ja temperatuuri.
-
-Oodatav väljund (sisu ja kasutus võivad erineda):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Käsklused: `stats` näitab kokkuvõtteid, `clear` kustutab vestluseajaloo ning
-`quit`/`exit` lõpetab sessiooni. Pole olemas `--stream`, `--show-tokens`, `tokens`,
-ega `cost` käske.
+Oodatud: kuvatakse mudeli nimi ja tokenite limiit, millele järgneb `You:`. Paluge
+lühikest tervitust. Edukas vastus sisaldab teksti ja nullist suuremat tokenite arvu.
+SDK kasutab `DefaultAzureCredential` ning värskendab tokenid automaatselt.
+Kontol on kohaliku võtmega autentimine keelatud.
 
-## Kontrolli juurutust
+Käsud: `stats`, `clear`, ja `quit`/`exit`. `clear` eemaldab vestluse ajaloo
+kuid säilitab seansi kasutuse koondandmed. Päringud määravad `store=False`; rakendus
+säilitab oma ajalugu ainult mälus. See ei taga, et teenuse poolel ei toimu
+logimist ega säilitamist: vaadake üle oma teenuse andmekäitluspõhimõtted.
 
-Pärast ülaltoodud shelli muutujate laadimist:
+## Konfiguratsioon ja kulud
+
+| Käitusaegne muutuja | Tähendus |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | Nõutav HTTPS-i ressursi lõpp-punkt ilma API-teeta |
+| `AZURE_OPENAI_MODEL` | Juurutuse nimi; vaikeväärtus `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Väljundi eelarve koos arutluskäiguga; vaikeväärtus 4096, vahemik 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | Valikuline USD-hind 1000 sisendtokeni kohta |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | Valikuline USD-hind 1000 väljundtokeni kohta |
+
+Määra **mõlemad** hinnad või ära määra kumbagi. Ilma nendeta teatab CLI `not configured`,
+mitte eksitavat null dollarit maksvat hinnangut. Hinnamäärasid ei tuletata kunagi juurutuse
+nimest. Konfigureeritud hinnangutes ei arvestata vahemällu salvestatud sisendi allahindlusi ega SKU/piirkondade
+erinevusi, korduskatseid ega makse; kontrolli [kehtivaid hindu](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+Teise praeguse mudeli valimiseks muutke `openAIModelName`, `openAIModelVersion`,
+ja `openAICapacity` failis `infra/main.bicep`, kontrollige kataloogi elutsüklit/SKU/kvooti ning
+juurutage mudel uuesti. Käitusaja mudelimuutuja valib ainult olemasoleva juurutuse.
+Näidis jätab temperatuuri teadlikult välja, kuna kõik
+arutlusmudelid seda ei toeta. See kasutab `max_output_tokens` mitte pärand- `max_tokens`.
+
+## Kontrollimine ja tõrkeotsing
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Edukas: API tagastab HTTP 200 koos `choices[0].message.content` ja `usage`;
-vault kuvab `openai-api-key` ja `openai-endpoint`. Üks ARM-i edukas juurutamine
-ise ei kinnita järeldust.
+Need on simuleeritud regressioonitestid, mitte tõend pilves toimuva inferentsi kohta. Kontrolli reaalset inferentsi
+käivitades CLI pärast ettevalmistamist. Testi konteksti, paludes sellel meelde jätta
+`cedar`, seejärel küsi, millise sõna sa sellele andsid. Mudeli täpne sõnastus varieerub.
 
-## Failid ja konfiguratsioon
+- **403:** kontrolli sisselogitud rentnikku ja `Cognitive Services OpenAI User` rolli;
+  uute rollimäärangute jõustumine võib võtta mitu minutit.
+- **404:** kontrolli lõpp-punkti, juurutuse nime, mudeli olekut ja valitud keskkonda.
+- **429:** oota ja kontrolli piirkondlikku kvooti. Ebaõnnestunud voorud ei jõua kohalikku ajalukku.
+- **Mittetäielik vastus:** suurenda väljundtokenite eelarvet või kontrolli sisufiltreid.
+- **Pikk vestlus:** kasuta `clear`; näidis ei kärbi konteksti.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Õppimiseks on avalikud lõpp-punktid lubatud. Enne majutatud teenuse loomist lisage rakenduse autentimine ja võrgu
+kontrollid, hindamine, jälgimine ning püsisalvestus.
+See projekt ei juuruta agente, automaatset tõrkesiiret ega tootmiskeskkonna turvatugevdamist.
 
-Muutmaks etteantud mudelit/versiooni/mahtu, redigeeri vaikimisi seadeid failis
-`infra/main.bicep` ja käivita `azd provision`. Sätte `AZURE_OPENAI_MODEL` määramine oma
-terminalis valib ainult **olemasoleva juurutamise nime**; see ei juuruta uut mudelit.
+## Puhastamine
 
-| Käitumismuutuja | Vaikimisi / allikas |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Nõutav; azd mitte-salajane väljund |
-| `AZURE_OPENAI_API_KEY` | Nõutav; toob välja Key Vault-ist |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure juurutamise nimi |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (valideerimisvahemik 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (vahemik 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; illustratiivne vahemäluta sissepääsu hind |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; illustratiivne väljundi hind |
-
-## Kulud ja turvapiirangud
-
-Kulunäidik on **hinnanguline**, mitte Azure arvelduse alus. See korrutab API tegevuse tokeni
-kasutamise määratud hindadega ja ei arvesta vahemälus oleva sisendi allahindlusi,
-piirkondlikke/SKU erinevusi, makse, hinnamuutusi või ebaõnnestunud/korratud kõnesid.
-Üle kirjuta **mõlemad hinnad**, kui kasutad teist mudelit või SKU-d, ja kontrolli värsket
-[Azure OpenAI hinnastust](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-Näitena maksavad 100 päringut, millest igaühes on 500 vahemäluta sisenditokenit ja 200 väljundtokenit
-vaikimisi hindadel kokku `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault toimingute/halduse eest võetakse eraldi tasu. Selle kohaliku CLI kasutamine ei maksa fikseeritud 50 $/kuus
-ega käivitata malli kaudu hostitud arvutusressursse.
-
-Vault kasutab juurutava isiku pääsupoliitikat; see ei ole RBAC või
-hallatava identiteediga rakenduse näide. Õpetamise eesmärgil kasutatakse avalikke otspunktide ja API-võtme autentimist.
-Piira õigusi ja lisa sobivad identiteedi/võrgu kontrollid enne tootmiskeskkonda kohandamist.
-
-
-## Praktilised harjutused
-
-### 1. Kinnita kontekst ja lähtesta see
-
-**Alusta:** käivita CLI. **Eesmärk:** vaata ajalugu.
-Ütle "Mäleta sõna seedripuu," siis küsi "Mis sõna palusin sul meelde jätta?"
-Käivita `stats`; kaks edukat sammu peaksid kokku käivitama kaks sõnumit.
-Käivita `clear` ja `stats`; vahetatud sõnumeid peaks olema null (tokenite arv jääb samaks).
-Mudeli täpne väljend ei ole deterministlik.
-
-### 2. Muuda vastuse limiiti
-
-**Alusta:** sulge CLI, jätkates samas terminalis.
-Käivita `export AZURE_OPENAI_MAX_TOKENS=100`, taaskäivita `python src/chat.py` ja küsi
-lühikest selgitust azd kohta. Kontrolli, et päis näitab 100.
-Taasta käivitades `unset AZURE_OPENAI_MAX_TOKENS`. Väiksem vastuse limiit ei
-vähenda juba saadetud ajaloo tokeneid.
-
-### Levinud probleemid
-
-- **Keskkonnamuutujad puuduvad:** juurutamine ei ekspordi keskkonna muutujaid;
-  korda ekspordimeetmeid. Uues terminalis tuleb neid taas määrata.
-- **403 tõrge Key Vault lugemisel:** kontrolli Azure CLI tellimust/sisselogimist ja juurdepääsu poliitikasse
-  lisatud isikut. Poliitika muudatuste jõustumiseks võib kuluda aega.
-- **404 tõlgendus:** kontrolli juurutuse nime, otsapunkti ja juurutuse olekut.
-- **429 tõlgendus:** oota, kuni kiirusepiirangud lähtestatakse; kontrolli piirkondlikku mudeli kvooti.
-  CLI eemaldab ebaõnnestunud pöörded ajaloost, nii et kordamine ei dubleeri neid.
-- **Konteksti pikkus:** näidis ei lühenda pikki vestlusi; kasuta `clear`.
-- **Mudelit pole saadaval/pensionil:** vaata jooksvat mudeli kättesaadavust ja uuenda
-  mudel/versioon/SKU koos; API versioon ja mudeli versioon on erinevad seaded.
-
-## Puhastamine ja järgmised sammud
+Vaadake enne kinnitamist sellest näidiskataloogist pärit täpsed ressursid üle:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vaulti pehme kustutamise säilitusaeg on seitse päeva; puhastamine nõuab eraldi õigusi.
-Püsivat testikomplekti pole; ära käivita mitteolemasolevat `pytest tests/` käsku.
-Lisa simuleeritud API testid enne koodi laiendamist.
+**Migratsioon:** varasemad versioonid lõid API-võtmepõhise OpenAI konto ja Key
+Vaulti. See versioon loob teistsuguse, paroolivaba konto/projektitopoloogia.
+Kasuta **uut keskkonda**, seejärel vaata kõik vanad keskkonnad eraldi üle ja eemalda need;
+astmeline kordusjuurutus ei kustuta vana hoidla/saladusi.
 
-[Konteineri näited](../../../../examples/container-app) · [Jaemüügi arhitektuuri juhend](../retail-scenario.md) ·
-[Kursuse avaleht](../../README.md) · [Teata probleemist](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API ja autentimine](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Näidete register](../README.md) · [Kursuse avaleht](../../README.md)
 
 ---
 

@@ -1,8 +1,8 @@
-# AZD For Beginners: A Structured Learning Journey
+# AZD Fọ Beginners: Journey Weh Get Clear Learning Steps
 
-![AZD-for-beginners](../../translated_images/pcm/azdbeginners.5527441dd9f74068.webp) 
+![AZD-fọ-beginners](../../translated_images/pcm/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub people wey dey watch am](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
 [![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
@@ -11,14 +11,14 @@
 
 ---
 
-### Automated Translations (Always Up-to-Date)
+### Translations Wey Dey Happen Automatically (E Dey Always Up-to-Date)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](./README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
 
-> **Prefer to Clone Locally?**
+> **You Fit Clone Am Locally?**
 >
-> This repository includes 50+ language translations which significantly increases the download size. To clone without translations, use sparse checkout:
+> Dis repository get more than 50 language translations, and dis dey make the download size much bigger. To clone am without translations, use sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> This gives you everything you need to complete the course with a much faster download.
+> Dis go give you everything wey you need to finish the course, and the download go much faster.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 What's New in azd Today
+## 🆕 Wetin New for azd Today
 
-> 📌 **Foundry GA update (2026-11-09):** The **`microsoft.foundry` 1.0 bundle is generally available**, announced on [November 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Use **`azd >= 1.37.0`** and install it with `azd ext install microsoft.foundry`. Follow the [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for setup, local testing, and deployment. This update is based on published guidance, not a live Azure deployment; bundle GA does not make every optional feature, extension, or SDK generally available.
+> **Sample validation baseline (2026-12-10):** The latest stable core release na
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Dis release don change environment substitution so e go preserve quotes, backslashes,
+> and newlines for Bicep/Terraform parameters. Make existing pipelines run again
+> `azd pipeline config` and check the changes wey e generate. The new
+> `azd infra generate` extension-provider support still dey **preview**.
+> See the [sample validation record](examples/VALIDATION.md) to know wetin dem really
+> check; release review no be proof say cloud deployment succeed.
 
-Azure Developer CLI supports many application types, including web apps, APIs, and AI agents, through supported hosts, templates, and extensions.
+### Wetin the December sample checks mean for your learning
 
-Here's what that means for you:
+Start with the [four local application samples](examples/README.md), wey get
+dated verification evidence wey Azure support. Retail inventory and embedding calls
+pass too, but the full multi-region retail deployment still dey blocked;
+the containers na placeholders, no be working multi-agent application.
 
-- **A GA bundle for Foundry development.** `microsoft.foundry` installs seven core extensions, including agents, projects, and Agent Inspector. Agent code and deployment settings stay together in `azure.yaml`.
-- **Test locally, then deploy your code.** Use `azd ai agent init --deploy-mode code`, `azd provision`, and `azd ai agent run` to inspect local requests and responses. Then use `azd deploy` for a remote build in Foundry, without a local container build.
-- **Measure quality separately.** Install **`azure.ai.evaluations`** for `azd ai eval generate`, `init`, and `run start`; it is not included in the bundle. Keep reviewed datasets and rubrics with your code. Older projects should follow the [evaluation and optimization migration guide](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Reuse configuration in CI/CD.** After a successful `azd up`, configure a pipeline with `azd pipeline config`. Install the bundle on the runner and retain the generated authentication and environment settings.
-- **Smoother day-to-day basics.** Recent releases made `azd init` idempotent (safe to re-run), made `azd auth login` clear stale tokens automatically, and added a friendly `azd tool` first-run setup prompt.
-- **The core workflow hasn't changed.** Whether you're deploying a todo app, a microservice, or a multi-agent AI solution, the commands are the same.
+The full Bookworm [dev-container image](docs/chapter-01-foundation/dev-containers.md)
+build. Default post-create hit public PyPI TLS failures for the validation network;
+one mirror wey check certificate clearly finish setup. Across ten pinned
+external repositories, 11 out of 20 component build/test checks don finish and nine
+still dey blocked. Dis results no certify external Azure deployments.
+Use the [study guide](resources/study-guide.md) for practice path and the
+[validation record](examples/VALIDATION.md) for exact evidence and limits.
 
-> **Note for Aspire users:** Microsoft now refers to the product simply as **Aspire** (formerly ".NET Aspire"). azd's Aspire support is unchanged—only the name was updated.
+> 📌 **Foundry GA update (2026-11-09):** The **`microsoft.foundry` 1.0 bundle don generally become available**, as dem announce am on [November 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Use **`azd >= 1.37.0`** and install am with `azd ext install microsoft.foundry`. Follow the [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for setup, local testing, and deployment. Dis update dey based on published guidance, no be live Azure deployment; bundle GA no mean say every optional feature, extension, or SDK don generally become available.
 
-If you've used azd before, AI support is a natural extension—not a separate tool or an advanced track. If you're starting fresh, you'll learn one workflow that works for everything.
+Azure Developer CLI fit support plenty app types, including web apps, APIs, and AI agents, through supported hosts, templates, and extensions.
+
+Na dis e mean for you:
+
+- **One GA bundle for Foundry development.** `microsoft.foundry` install seven core extensions, including agents, projects, and Agent Inspector. Agent code and deployment settings dey together inside `azure.yaml`.
+- **Test your code locally, then deploy am.** Use `azd ai agent init --deploy-mode code`, `azd provision`, and `azd ai agent run` to inspect local requests and responses. Then use `azd deploy` for remote build inside Foundry, without local container build.
+- **Measure quality separately.** Install **`azure.ai.evaluations`** for `azd ai eval generate`, `init`, and `run start`; e no dey inside the bundle. Keep datasets and rubrics wey dem don review together with your code. Older projects suppose follow the [evaluation and optimization migration guide](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Reuse configuration for CI/CD.** After successful `azd up`, configure pipeline with `azd pipeline config`. Install the bundle for the runner and keep the authentication and environment settings wey e generate.
+- **Everyday basics wey dey smoother.** Recent releases don make `azd init` safe to run again (without causing problem), make `azd auth login` automatically clear old tokens, and add friendly `azd tool` first-run setup prompt.
+- **The main workflow no change.** Whether you dey deploy todo app, microservice, or multi-agent AI solution, na the same commands you go use.
+
+> **Note for Aspire users:** Microsoft now dey call the product simply **Aspire** (wey dem bin call ".NET Aspire" before). azd support for Aspire no change—na only the name dem update.
+
+If you don use azd before, AI support na natural extension—no be another tool or advanced track. If na fresh start for you, you go learn one workflow wey work for everything.
 
 ---
 
-## 🚀 What is Azure Developer CLI (azd)?
+## 🚀 Wetin Be Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** na command-line tool wey good for developers wey dey make e easy to deploy applications go Azure. Instead of to dey manually create and connect plenty Azure resources, you fit deploy whole applications wit just one command.
+**Azure Developer CLI (azd)** na command-line tool wey developer fit use easily, and e dey make am simple to deploy applications to Azure. Instead make you create and connect plenty Azure resources by hand, you fit deploy whole applications with one command.
 
-### The Magic of `azd up`
+### The Magic Wey `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ If you've used azd before, AI support is a natural extension—not a separate to
 azd up
 ```
 
-Di template dey provide di application and infrastructure configuration. To deploy well, you still need correct services/models, enough quota and permissions, correct inputs, and to verify the deployed app. `azd up` no go automatically make di template secure, compliant, or production-ready.
+The template get the application and infrastructure configuration. To deploy am successfully, you still need supported services,/models, enough quota and permissions, correct inputs, and to verify the deployed application. `azd up` no dey automatically make template secure, compliant, or ready for production.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Wetin be Di Difference?
+## ❓ Azure Developer CLI vs Azure CLI: Wetin Be the Difference?
 
-Na di question wey beginners dey ask pass. Dis na di simple answer:
+Na dis be the question wey beginners dey ask pass. Na the simple answer be dis:
 
 | Feature | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
 | **Purpose** | Manage individual Azure resources | Deploy complete applications |
-| **Mindset** | Infrastructure-focused | Application-focused |
+| **Mindset** | Focus na infrastructure | Focus na application |
 | **Example** | `az webapp create --name myapp...` | `azd up` |
-| **Learning Curve** | Must know Azure services | Just know your app |
-| **Best For** | DevOps, Infrastructure | Developers, Prototyping |
+| **How E Be to Learn** | You must sabi Azure services | You just need sabi your app |
+| **E Best for** | DevOps, Infrastructure | Developers, Prototyping |
 
-### Simple Analogy
+### Simple Example
 
-- **Azure CLI** be like say you get all di tools to build house - hammers, saws, nails. You fit build anything but you gats sabi construction.
-- **Azure Developer CLI** be like you hire contractor - you talk wetin you want, dem go handle di building.
+- **Azure CLI** be like having all the tools to build house—hammers, saws, nails. You fit build anything, but you need sabi construction.
+- **Azure Developer CLI** be like hiring contractor—you describe wetin you want, and dem handle the building work.
 
-### When to Use Each
+### When You Go Use Each One
 
-| Scenario | Use This |
+| Situation | Use Dis |
 |----------|----------|
-| "I wan deploy my web app quick quick" | `azd up` |
+| "I want deploy my web app sharp sharp" | `azd up` |
 | "I need create only storage account" | `az storage account create` |
-| "I dey build full AI application" | `azd init --template azure-search-openai-demo` |
+| "I dey build complete AI application" | `azd init --template azure-search-openai-demo` |
 | "I need debug one particular Azure resource" | `az resource show` |
-| "I wan deploy for my configured production environment" | Check configuration, access, cost, and operational things well before `azd up --environment production` |
+| "I want deploy to the production environment wey I don configure" | Review configuration, access, cost, and operational gates before `azd up --environment production` |
 
 ### Dem Dey Work Together!
 
-AZD and Azure CLI get separate authentication and configuration. Use `azd auth login` for AZD, and `az login` if some kommand or diagnostic work especially need Azure CLI. You fit use both:
+AZD and Azure CLI get separate authentication and configuration. Use `azd auth login` for AZD, and `az login` when hook or diagnostic command clearly need Azure CLI. You fit use both:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -120,17 +144,17 @@ az webapp config set --name myapp --always-on true
 
 ## 🌟 Find Templates for Awesome AZD
 
-No start from zero! **Awesome AZD** na di community collection of ready-to-deploy templates:
+No start from scratch! **Awesome AZD** na collection of templates wey community don prepare and ready to deploy:
 
 | Resource | Description |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Browse 200+ templates with one-click deploy |
-| 🔗 [**Submit a Template**](https://github.com/Azure/awesome-azd/issues) | Contribute your own template give community |
-| 🔗 [**GitHub Repository**](https://github.com/Azure/awesome-azd) | Star and explore di source |
+| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Browse more than 200 templates wey you fit deploy with one click |
+| 🔗 [**Submit Template**](https://github.com/Azure/awesome-azd/issues) | Contribute your own template to the community |
+| 🔗 [**GitHub Repository**](https://github.com/Azure/awesome-azd) | Star am and explore the source |
 
 ### Popular AI Templates from Awesome AZD
 
-Choose one template inside empty directory; di commands below na alternatives. Di trailing `.` na to initialize dat directory.
+Choose one template inside its own empty directory; the commands below na different options. The one wey dey at the end `.` go initialize that directory.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Getting Started Inside 3 Steps
+## 🎯 Start in 3 Steps
 
-Before you start, make sure your machine dey ready for di template wey you wan deploy:
+Before you start, make sure say your machine ready for the template wey you wan deploy:
 
 **Windows:**
 ```powershell
@@ -159,7 +183,7 @@ Before you start, make sure your machine dey ready for di template wey you wan d
 bash ./validate-setup.sh
 ```
 
-If any check fail, fix am first before you continue wit di quick start.
+If any required check no pass, fix am first, then continue with the quick start.
 
 ### Step 1: Install AZD (2 minutes)
 
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Step 2: Authenticate for AZD
+### Step 2: Sign In for AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,136 +212,149 @@ az login
 azd auth login
 ```
 
-If you no sure which one you need, follow di full setup flow inside [Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+If you no sure which one you need, follow the full setup steps inside [Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Step 3: Deploy Your First App
+### Step 3: Deploy Yuh First App
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Na im be dat!** Your app dey live now for Azure.
+Wetin to expect: HTTP 200 wit `"status": "healthy"`. Message say deployment don complete
+by itself no prove say di application dey work. Di old `todo-nodejs-mongo`
+template don archive; use di local sample wey dem dey maintain for dis quick start.
 
-### Clean Up (No forget dis!)
+### Clean Up (No Forget!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Run cleanup from di sample directory wey dem select, and check di exact environment
+and resource group before you confirm. Verify say dem don remove am for Azure; submission of
+deletion no mean say dem don finish delete am. Reused Foundry resources and retail ARM
+deployments need their own [cleanup review](examples/README.md#cleanup).
+No put credentials, private account/resource identifiers, and environment dumps
+inside commits, issues, and pull requests.
 
 ---
 
-## 📚 How You Go Take Use Dis Course
+## 📚 How to Use Dis Course
 
-Dis course e designed for **progressive learning** - start from di level wey you dey comfortable and work your way up:
+Dem design dis course for **learning wey dey progress step by step** - start from where you dey comfortable, then move forward:
 
-| Your Experience | Start Here |
+| Yuh Experience | Start Here |
 |-----------------|------------|
-| **Brand new for Azure** | [Chapter 1: Foundation](#-chapter-1-foundation--quick-start) |
-| **Know Azure, new to AZD** | [Chapter 1: Foundation](#-chapter-1-foundation--quick-start) |
-| **Wey wan deploy AI apps** | [Chapter 2: AI-First Development](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Wey wan hands-on practice** | [🎓 Interactive Workshop](workshop/README.md) - 3-4 hour guided lab |
-| **Need production patterns** | [Chapter 8: Production & Enterprise](#-chapter-8-production--enterprise-patterns) |
+| **You just dey start with Azure** | [Chapter 1: Foundation](#-chapter-1-foundation--quick-start) |
+| **You sabi Azure, but AZD na new to you** | [Chapter 1: Foundation](#-chapter-1-foundation--quick-start) |
+| **You wan deploy AI apps** | [Chapter 2: AI-First Development](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **You wan do practical work** | [🎓 Interactive Workshop](workshop/README.md) - 3-4 hour lab wey dem go guide you through |
+| **You need production patterns** | [Chapter 8: Production & Enterprise](#-chapter-8-production--enterprise-patterns) |
 
 ### Quick Setup
 
-1. **Fork This Repository**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Clone am**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+1. **Fork Dis Repository**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Clone Am**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
 3. **Get Help**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
 
-> **Prefer to Clone Locally?**
+> **You Prefer to Clone Am for Your Computer?**
 
-> Dis repository get over 50 language translations wey dey increase di download size well well. If you wan clone without translations, use sparse checkout:
+> Dis repository get more than 50 language translations, wey dey make di download size big well-well. To clone am without translations, use sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Dis one go give you everytin wey you need to complete di course with beta download speed.
+> Dis go give you everything wey you need to finish di course, and di download go much faster.
 
 
 ## Course Overview
 
-Master Azure Developer CLI (azd) through structured chapters wey dey designed to help learning progress well. **Special focus na AI app deployment wit Microsoft Foundry integration.**
+Master Azure Developer CLI (azd) through structured chapters wey dem design for learning wey dey progress step by step. **E focus specially on deploying AI applications wit Microsoft Foundry integration.**
 
-### Why Dis Course Na Must for Modern Developers
+### Why Dis Course Matter for Modern Developers
 
-Developers wey dey deploy AI workloads dey usually need guide on:
-- Complex AI architectures wey get plenty service dem
-- Better way to do AI production deployment  
-- Azure AI service integration and configuration
-- How to save money for AI workloads
-- Fixing AI deployment wahala dem
+Developers wey dey deploy AI workloads often need guidance about:
+- Complex AI architectures wey use plenty services
+- Best practices for production AI deployment  
+- How to integrate and configure Azure AI services
+- How to optimize cost for AI workloads
+- How to troubleshoot deployment problems wey concern AI
 
 ### Wetin You Go Learn
 
-If you complete dis structured course, you go:
-- **Master AZD Fundamentals**: Core concepts, installation, and configuration
+When you finish dis course wey dem arrange step by step, you go fit:
+- **Master AZD Fundamentals**: Main concepts, installation, and configuration
 - **Deploy AI Applications**: Use AZD wit Microsoft Foundry services
-- **Implement Infrastructure as Code**: Manage Azure resources wit Bicep templates
-- **Troubleshoot Deployments**: Solve common problems and debug issues
+- **Use Infrastructure as Code**: Manage Azure resources wit Bicep templates
+- **Troubleshoot Deployments**: Fix common issues and debug problems
 - **Optimize for Production**: Security, scaling, monitoring, and cost management
 - **Build Multi-Agent Solutions**: Deploy complex AI architectures
 
 ## Before You Start: Accounts, Access, and Assumptions
 
-Before you begin Chapter 1, make sure sey you get dis tin dem ready. Di installation steps for dis guide di assume sey you don already handle dis basics.
+Before you start Chapter 1, make sure say you don arrange di things wey dey below. Di installation steps wey come later for dis guide assume say you don handle these basics already.
 
-- **An Azure subscription**: You fit use subscription wey already dey from work or your own account, or create [free trial](https://aka.ms/azurefreetrial) to begin.
-- **Permission to create Azure resources**: For most exercises, you suppose get at least **Contributor** access for di subscription or resource group wey you wan use. Some chapters fit also assume sey you fit create resource groups, managed identities, and RBAC assignments.
-- [**A GitHub account**](https://github.com): Dis one go help you fork di repository, track your own changes, and use GitHub Codespaces for di workshop.
-- **Template runtime prerequisites**: Some templates need local tools like Node.js, Python, Java, or Docker. Run di setup validator before you start make you sabi wetin dey miss early.
-- **Basic terminal familiarity**: You no need be expert, but you suppose sabi run commands like `git clone`, `azd auth login`, and `azd up`.
+- **One Azure subscription**: You fit use subscription wey you already get from work or your own account, or create [free trial](https://aka.ms/azurefreetrial) to start.
+- **Permission to create Azure resources**: For most exercises, you suppose get at least **Contributor** access for di target subscription or resource group. Some chapters fit also assume say you fit create resource groups, managed identities, and RBAC assignments.
+- [**One GitHub account**](https://github.com): Dis one go help you fork di repository, track your own changes, and use GitHub Codespaces for di workshop.
+- **Things wey templates need to run**: Some templates need local tools like Node.js, Python, Java, or Docker. Run di setup validator before you start so you go notice missing tools early.
+- **Basic knowledge of terminal**: You no need be expert, but you suppose dey comfortable to run commands like `git clone`, `azd auth login`, and `azd up`.
 
-> **You dey work for enterprise subscription?**
-> If your Azure environment dey managed by administrator, confirm upfront sey you fit deploy resources inside di subscription or resource group wey you plan to use. If e no possible, ask for sandbox subscription or Contributor access before you start.
+> **If You Dey Work with Enterprise Subscription?**
+> If administrator dey manage your Azure environment, confirm before time say you fit deploy resources inside di subscription or resource group wey you plan to use. If you no fit, ask for sandbox subscription or Contributor access before you start.
 
-> **You never sabi Azure before?**
-> Start with your own Azure trial or pay-as-you-go subscription for https://aka.ms/azurefreetrial so you fit complete di exercises finish finish without dey wait for tenant-level approvals.
+> **You New to Azure?**
+> Start wit your own Azure trial or pay-as-you-go subscription for https://aka.ms/azurefreetrial so you fit finish all di exercises from beginning to end without waiting for approval at tenant level.
 
-## 🗺️ Course Map: Quick Navigation by Chapter
+## 🗺️ Course Map: Find Chapter Quick-Quick
 
-Each chapter get separate README wit learning objectives, quick starts, and exercises:
+Each chapter get im own README wit learning objectives, quick starts, and exercises:
 
-| Chapter | Topic | Lessons | Duration | Complexity |
+| Chapter | Topic | Lessons | Time | Level of Complexity |
 |---------|-------|---------|----------|------------|
-| **[Ch 1: Foundation](docs/chapter-01-foundation/README.md)** | Getting Started | [AZD Basics](docs/chapter-01-foundation/azd-basics.md) &#124; [Installation](docs/chapter-01-foundation/installation.md) &#124; [First Project](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Ch 2: AI Development](docs/chapter-02-ai-development/README.md)** | AI-First Apps | [Foundry Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI Agents](docs/chapter-02-ai-development/agents.md) &#124; [Model Deployment](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 hrs | ⭐⭐ |
-| **[Ch 3: Configuration](docs/chapter-03-configuration/README.md)** | Auth & Security | [Configuration](docs/chapter-03-configuration/configuration.md) &#124; [Auth & Security](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Ch 4: Infrastructure](docs/chapter-04-infrastructure/README.md)** | IaC & Deployment | [Deployment Guide](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 hrs | ⭐⭐⭐ |
-| **[Ch 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | AI Agent Solutions | [Retail Scenario](examples/retail-scenario.md) &#124; [Coordination Patterns](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 hrs | ⭐⭐⭐⭐ |
-| **[Ch 6: Pre-Deployment](docs/chapter-06-pre-deployment/README.md)** | Planning & Validation | [Preflight Checks](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Capacity Planning](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 hr | ⭐⭐ |
-| **[Ch 7: Troubleshooting](docs/chapter-07-troubleshooting/README.md)** | Debug & Fix | [Common Issues](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI Issues](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 hrs | ⭐⭐ |
-| **[Ch 8: Production](docs/chapter-08-production/README.md)** | Enterprise Patterns | [Production Practices](docs/chapter-08-production/production-ai-practices.md) | 2-3 hrs | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Hands-On Lab | [Introduction](workshop/docs/instructions/0-Introduction.md) &#124; [Selection](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validation](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Deconstruction](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configuration](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Customization](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Teardown](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Wrap-up](workshop/docs/instructions/7-Wrap-up.md) | 3-4 hrs | ⭐⭐ |
+| **[Ch 1: Foundation](docs/chapter-01-foundation/README.md)** | How to Start | [AZD Basics](docs/chapter-01-foundation/azd-basics.md) &#124; [Installation](docs/chapter-01-foundation/installation.md) &#124; [First Project](docs/chapter-01-foundation/first-project.md) | 30-45 minutes | ⭐ |
+| **[Ch 2: AI Development](docs/chapter-02-ai-development/README.md)** | AI-First Apps | [Foundry Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI Agents](docs/chapter-02-ai-development/agents.md) &#124; [Model Deployment](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 hours | ⭐⭐ |
+| **[Ch 3: Configuration](docs/chapter-03-configuration/README.md)** | Auth & Security | [Configuration](docs/chapter-03-configuration/configuration.md) &#124; [Auth & Security](docs/chapter-03-configuration/authsecurity.md) | 45-60 minutes | ⭐⭐ |
+| **[Ch 4: Infrastructure](docs/chapter-04-infrastructure/README.md)** | IaC & Deployment | [Deployment Guide](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 hours | ⭐⭐⭐ |
+| **[Ch 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | AI Agent Solutions | [Retail Scenario](examples/retail-scenario.md) &#124; [Coordination Patterns](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 hours | ⭐⭐⭐⭐ |
+| **[Ch 6: Pre-Deployment](docs/chapter-06-pre-deployment/README.md)** | Planning & Validation | [Preflight Checks](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Capacity Planning](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 hour | ⭐⭐ |
+| **[Ch 7: Troubleshooting](docs/chapter-07-troubleshooting/README.md)** | Debug & Fix | [Common Issues](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI Issues](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 hours | ⭐⭐ |
+| **[Ch 8: Production](docs/chapter-08-production/README.md)** | Enterprise Patterns | [Production Practices](docs/chapter-08-production/production-ai-practices.md) | 2-3 hours | ⭐⭐⭐⭐ |
+| **[🎓 Workshop](workshop/README.md)** | Practical Lab | [Introduction](workshop/docs/instructions/0-Introduction.md) &#124; [Selection](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validation](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Deconstruction](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configuration](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Customization](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Teardown](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Wrap-up](workshop/docs/instructions/7-Wrap-up.md) | 3-4 hours | ⭐⭐ |
 
-**Total Course Duration:** ~10-14 hours | **Skill Progression:** Beginner → Production-Ready
+**Total Course Time:** ~10-14 hours | **Skill Progression:** Beginner → Ready for Production
 
 ---
 
 ## 📚 Learning Chapters
 
-*Choose your learning path based on how you sabi and your goals*
+*Choose your learning path based on your experience level and goals*
 
 ### 🚀 Chapter 1: Foundation & Quick Start
-**Prerequisites**: Azure subscription, basic command line knowledge  
-**Duration**: 30-45 minutes  
-**Complexity**: ⭐
+**Wetin You Need Before You Start**: Azure subscription, basic knowledge of command line  
+**Time**: 30-45 minutes  
+**Level of Complexity**: ⭐
 
 #### Wetin You Go Learn
-- Understanding Azure Developer CLI fundamentals
-- Installing AZD on your platform
-- Your first successful deployment
+- Understand di basic things about Azure Developer CLI
+- Install AZD for your platform
+- Your first deployment wey succeed
 
 #### Learning Resources
-- **🎯 Start Here**: [Wet n be Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Theory**: [AZD Basics](docs/chapter-01-foundation/azd-basics.md) - Core concepts and main talkings
-- **⚙️ Setup**: [Installation & Setup](docs/chapter-01-foundation/installation.md) - Guides for each platform
-- **🛠️ Hands-On**: [Your First Project](docs/chapter-01-foundation/first-project.md) - Step-by-step tutorial
+- **🎯 Start Here**: [Wetin Be Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
+- **📖 Theory**: [AZD Basics](docs/chapter-01-foundation/azd-basics.md) - Main concepts and terminology
+- **⚙️ Setup**: [Installation & Setup](docs/chapter-01-foundation/installation.md) - Guides for different platforms
+- **🛠️ Practical Work**: [Your First Project](docs/chapter-01-foundation/first-project.md) - Tutorial wey show each step
 - **📋 Quick Reference**: [Command Cheat Sheet](resources/cheat-sheet.md)
 
 #### Practical Exercises
@@ -325,45 +362,45 @@ Each chapter get separate README wit learning objectives, quick starts, and exer
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Chapter Outcome**: Fit deploy simple web app for Azure using AZD well well
+**💡 Wetin You Go Achieve for Dis Chapter**: Successfully deploy one simple web application to Azure wit AZD
 
-**✅ Success Validation:**
+**✅ How to Confirm Say E Succeed:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Time Investment:** 30-45 minutes  
-**📈 Skill Level After:** Fit deploy basic apps by yourself
+**📊 Time You Go Spend:** 30-45 minutes  
+**📈 Your Skill Level After:** You fit deploy basic applications by yourself
 
 ---
 
-### 🤖 Chapter 2: AI-First Development (Recommended for AI Developers)
-**Prerequisites**: Chapter 1 done  
-**Duration**: 1-2 hours  
-**Complexity**: ⭐⭐
+### 🤖 Chapter 2: AI-First Development (Dem Recommend Am for AI Developers)
+**Wetin You Need Before You Start**: You don finish Chapter 1  
+**Time**: 1-2 hours  
+**Level of Complexity**: ⭐⭐
 
 #### Wetin You Go Learn
-- Microsoft Foundry integration wit AZD
-- Deploy AI-powered apps
+- How Microsoft Foundry integrate wit AZD
+- How to deploy applications wey AI dey power
 - Understand AI service configurations
 
 #### Learning Resources
 - **🎯 Start Here**: [Microsoft Foundry Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI Agents**: [AI Agents Guide](docs/chapter-02-ai-development/agents.md) - Deploy smart agents using AZD
+- **🤖 AI Agents**: [AI Agents Guide](docs/chapter-02-ai-development/agents.md) - Deploy intelligent agents wit AZD
 - **📖 Patterns**: [AI Model Deployment](docs/chapter-02-ai-development/ai-model-deployment.md) - Deploy and manage AI models
-- **🛠️ Workshop**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Prepare your AI solutions for AZD
-- **🎥 Interactive Guide**: [Workshop Materials](workshop/README.md) - Browser-based learning wit MkDocs * DevContainer Environment
+- **🛠️ Workshop**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Make your AI solutions ready for AZD
+- **🎥 Interactive Guide**: [Workshop Materials](workshop/README.md) - Learn for browser wit MkDocs * DevContainer Environment
 - **📋 Templates**: [Microsoft Foundry Templates](#featured-microsoft-foundry-templates)
 - **📝 Examples**: [AZD Deployment Examples](examples/README.md)
 
@@ -378,9 +415,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Chapter Outcome**: Deploy and configure AI-powered chat app wey get RAG capabilities
+**💡 Wetin You Go Achieve for Dis Chapter**: Deploy and configure one chat application wey AI dey power, wit RAG capabilities
 
-**✅ Success Validation:**
+**✅ How to Confirm Say E Succeed:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Time Investment:** 1-2 hours  
-**📈 Skill Level After:** Fit deploy AI learning apps and sabi additional production readiness needs
-**💰 Cost Awareness:** Know sey dev costs fit reach $80-150/month, production costs fit range $300-3500/month
+**📊 Time You Go Spend:** 1-2 hours  
+**📈 Your Skill Level After:** You fit deploy AI learning applications and identify extra things wey dem need to make am ready for production
+**💰 Know About Cost:** Understand $80-150/month dev cost, $300-3500/month production cost
 
-#### 💰 Cost Weys for AI Deployments
+#### 💰 Cost Things to Consider for AI Deployments
 
 **Development Environment (Estimated $80-150/month):**
-- Microsoft Foundry Models (Pay-as-you-go): $0-50/month (based on token usage)
+- Microsoft Foundry Models (Pay-as-you-go): $0-50/month (based on how many tokens you use)
 - AI Search (Basic tier): $75/month
 - Container Apps (Consumption): $0-20/month
 - Storage (Standard): $1-5/month
 
 **Production Environment (Estimated $300-3,500+/month):**
-- Microsoft Foundry Models (PTU for good performance): $3,000+/month OR Pay-as-you-go wit high volume
+- Microsoft Foundry Models (PTU for performance wey dey steady): $3,000+/month OR Pay-as-go if you use am plenty
 - AI Search (Standard tier): $250/month
 - Container Apps (Dedicated): $50-100/month
 - Application Insights: $5-50/month
 - Storage (Premium): $10-50/month
 
-**💡 Cost Optimization Tips:**
-- Check model inference pricing and account-specific credits; Azure OpenAI no get universal 50,000-token monthly free allowance
-- Run `azd down` to delete resources wen you no need dem again, after you don check di environment wey you select
-- Start with consumption billing, upgrade to PTU only for production
-- Use `azd provision --preview` to inspect planned infrastructure, then price di resources wit Azure Pricing Calculator
-- Enable auto-scaling so you go pay only for wetin you actually use
+**💡 Tips to Reduce Cost:**
+- Check model inference prices and credits for your account; Azure OpenAI no get one free monthly allowance of 50,000 tokens wey apply to everybody
+- Run `azd down` to delete resources wey you no need again, after you check di environment wey you select
+- Start wit consumption-based billing; upgrade to PTU only for production
+- Use `azd provision --preview` to check planned infrastructure, then calculate di price of di resources wey come out wit Azure Pricing Calculator
+- Turn on auto-scaling: pay only for di usage wey really happen
 
 **Cost Monitoring:**
 ```bash
@@ -430,67 +467,67 @@ az consumption budget list --resource-group <your-rg>
 ---
 
 ### ⚙️ Chapter 3: Configuration & Authentication
-**Prerequisites**: Chapter 1 done  
-**Duration**: 45-60 minutes  
-**Complexity**: ⭐⭐
+**Wetin You Need Before You Start**: You don finish Chapter 1  
+**Time**: 45-60 minutes  
+**Wahala level**: ⭐⭐
 
 #### Wetin You Go Learn
-- Environment configuration and management
-- Authentication and security beta ways
-- Resource naming and organization
+- Set up and manage environment
+- Best way to handle authentication and security
+- Name and arrange resources
 
 #### Learning Resources
-- **📖 Configuration**: [Configuration Guide](docs/chapter-03-configuration/configuration.md) - Environment setup
-- **🔐 Security**: [Authentication patterns and managed identity](docs/chapter-03-configuration/authsecurity.md) - Authentication patterns
+- **📖 Configuration**: [Configuration Guide](docs/chapter-03-configuration/configuration.md) - Set up environment
+- **🔐 Security**: [Authentication methods and managed identity](docs/chapter-03-configuration/authsecurity.md) - Authentication methods
 - **📝 Examples**: [Database App Example](examples/database-app/README.md) - AZD Database Examples
 
 #### Practical Exercises
-- Configure multiple environments (dev, staging, prod)
+- Set up plenty environments (dev, staging, prod)
 - Set up managed identity authentication
-- Implement environment-specific configurations
+- Set different configuration for each environment
 
-**💡 Chapter Outcome**: Manage multiple environments wit correct authentication and security ways
+**💡 Wetin You Go Achieve for This Chapter**: Manage plenty environments with correct authentication and security
 
 ---
 
 ### 🏗️ Chapter 4: Infrastructure as Code & Deployment
-**Prerequisites**: Chapters 1-3 done  
-**Duration**: 1-1.5 hours  
-**Complexity**: ⭐⭐⭐
+**Wetin You Need Before You Start**: You don finish Chapters 1-3  
+**Time**: 1-1.5 hours  
+**Wahala level**: ⭐⭐⭐
 
 #### Wetin You Go Learn
-- Advanced deployment ways
-- Infrastructure as Code wit Bicep
-- Resource provisioning methods
+- Advanced deployment methods
+- Infrastructure as Code with Bicep
+- Ways to provide resources
 
 #### Learning Resources
 - **📖 Deployment**: [Deployment Guide](docs/chapter-04-infrastructure/deployment-guide.md) - Complete workflows
-- **🏗️ Provisioning**: [Provisioning Resources](docs/chapter-04-infrastructure/provisioning.md) - Azure resource management
+- **🏗️ Resource Provisioning**: [Provisioning Resources](docs/chapter-04-infrastructure/provisioning.md) - Azure resource management
 - **📝 Examples**: [Container App Example](../../examples/container-app) - Containerized deployments
 
 #### Practical Exercises
-- Create custom Bicep templates
-- Deploy multi-service apps
-- Implement blue-green deployment ways
+- Create your own Bicep templates
+- Deploy apps wey get plenty services
+- Use blue-green deployment methods
 
-**💡 Chapter Outcome**: Deploy complex multi-service apps using custom infrastructure templates
+**💡 Wetin You Go Achieve for This Chapter**: Deploy complex apps wey get plenty services with custom infrastructure templates
 
 ---
 
 ### 🎯 Chapter 5: Multi-Agent AI Solutions (Advanced)
-**Prerequisites**: Chapters 1-2 done  
-**Duration**: 2-3 hours  
-**Complexity**: ⭐⭐⭐⭐
+**Wetin You Need Before You Start**: You don finish Chapters 1-2  
+**Time**: 2-3 hours  
+**Wahala level**: ⭐⭐⭐⭐
 
 #### Wetin You Go Learn
-- Multi-agent architecture patterns
-- Agent orchestration and coordination
-- Production-ready AI deployments
+- Multi-agent architecture methods
+- How to coordinate and manage agents
+- AI deployments wey ready for production
 
 #### Learning Resources
-- **🤖 Featured Design**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Architech blue print, no be complete application
-- **🛠️ ARM Templates**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastructure scaffold; check prerequisites and missing application parts
-- **📖 Architecture**: [Multi-agent coordination patterns](docs/chapter-06-pre-deployment/coordination-patterns.md) - Patterns
+- **🤖 Featured Design**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Architecture blueprint, no be complete application
+- **🛠️ ARM Templates**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastructure scaffold; check wetin you need first and the application parts wey dey miss
+- **📖 Architecture**: [Multi-agent coordination methods](docs/chapter-06-pre-deployment/coordination-patterns.md) - Methods
 
 #### Practical Exercises
 ```bash
@@ -502,112 +539,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Chapter Outcome**: Understand multi-agent design and sabi wetin implementation, validation, and operational work epp for pass infrastructure scaffold
+**💡 Wetin You Go Achieve for This Chapter**: Understand multi-agent design and know the implementation, validation, and operations work wey you still need apart from infrastructure scaffold
 
 ---
 
 ### 🔍 Chapter 6: Pre-Deployment Validation & Planning
-**Prerequisites**: Finish Chapter 4  
-**Duration**: 1 hour  
-**Complexity**: ⭐⭐
+**Wetin You Need Before You Start**: You don finish Chapter 4  
+**Time**: 1 hour  
+**Wahala level**: ⭐⭐
 
 #### Wetin You Go Learn
-- Capacity planning and resource validation
-- SKU selection strategies
+- Plan capacity and check resources
+- Ways to choose SKU
 - Pre-flight checks and automation
 
 #### Learning Resources
 - **📊 Planning**: [Capacity Planning](docs/chapter-06-pre-deployment/capacity-planning.md) - Resource validation
-- **💰 Selection**: [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) - Cost-effective choices
+- **💰 Selection**: [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) - Choices wey save money
 - **✅ Validation**: [Pre-flight Checks](docs/chapter-06-pre-deployment/preflight-checks.md) - Automated scripts
 
 #### Practical Exercises
-- Run capacity validation scripts
-- Optimize SKU selections for cost
-- Implement automated pre-deployment checks
+- Run scripts to check capacity
+- Choose SKUs wey go reduce cost
+- Set up automated checks before deployment
 
-**💡 Chapter Outcome**: Validate and optimize deployments before you execute am
+**💡 Wetin You Go Achieve for This Chapter**: Check and improve deployments before you run dem
 
 ---
 
 ### 🚨 Chapter 7: Troubleshooting & Debugging
-**Prerequisites**: Any deployment chapter wey you don finish  
-**Duration**: 1-1.5 hours  
-**Complexity**: ⭐⭐
+**Wetin You Need Before You Start**: You don finish any deployment chapter  
+**Time**: 1-1.5 hours  
+**Wahala level**: ⭐⭐
 
 #### Wetin You Go Learn
-- Systematic debugging approaches
-- Common issues and solutions
-- AI-specific troubleshooting
+- Systematic ways to find and fix wahala
+- Common wahala and solutions
+- How to troubleshoot AI wahala
 
 #### Learning Resources
-- **🔧 Common Issues**: [Common Issues](docs/chapter-07-troubleshooting/common-issues.md) - FAQ and solutions
-- **🕵️ Debugging**: [Debugging Guide](docs/chapter-07-troubleshooting/debugging.md) - Step-by-step strategies
-- **🤖 AI Issues**: [AI-Specific Troubleshooting](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - AI service problems
+- **🔧 Common Wahala**: [Common Wahala](docs/chapter-07-troubleshooting/common-issues.md) - FAQ and solutions
+- **🕵️ Debugging**: [Debugging Guide](docs/chapter-07-troubleshooting/debugging.md) - Step-by-step methods
+- **🤖 AI Wahala**: [AI-Specific Troubleshooting](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - AI service wahala
 
 #### Practical Exercises
-- Diagnose deployment failures
-- Resolve authentication issues
-- Debug AI service connectivity
+- Find wetin cause deployment failures
+- Fix authentication wahala
+- Find and fix AI service connection wahala
 
-**💡 Chapter Outcome**: You go fit independently diagnose and fix common deployment wahala dem
+**💡 Wetin You Go Achieve for This Chapter**: Find and fix common deployment wahala by yourself
 
 ---
 
 ### 🏢 Chapter 8: Production & Enterprise Patterns
-**Prerequisites**: Finish Chapters 1-4  
-**Duration**: 2-3 hours  
-**Complexity**: ⭐⭐⭐⭐
+**Wetin You Need Before You Start**: You don finish Chapters 1-4  
+**Time**: 2-3 hours  
+**Wahala level**: ⭐⭐⭐⭐
 
 #### Wetin You Go Learn
-- Production deployment strategies
-- Enterprise security patterns
+- Production deployment methods
+- Enterprise security methods
 - Monitoring and cost optimization
 
 #### Learning Resources
-- **🏭 Production**: [Production AI Best Practices](docs/chapter-08-production/production-ai-practices.md) - Enterprise patterns
+- **🏭 Production**: [Production AI Best Practices](docs/chapter-08-production/production-ai-practices.md) - Enterprise methods
 - **📝 Examples**: [Microservices Example](../../examples/microservices) - Complex architectures
 - **📊 Monitoring**: [Application Insights integration](docs/chapter-06-pre-deployment/application-insights.md) - Monitoring
 
 #### Practical Exercises
-- Implement enterprise security patterns
-- Set up comprehensive monitoring
+- Use enterprise security methods
+- Set up full monitoring
 - Deploy to production with proper governance
 
-**💡 Chapter Outcome**: Deploy enterprise-ready applications wey get full production capabilities
+**💡 Wetin You Go Achieve for This Chapter**: Deploy applications wey ready for enterprise, with all the production features
 
 ---
 
 ## 🎓 Workshop Overview: Hands-On Learning Experience
 
-> **⚠️ WORKSHOP STATUS: Active Development**  
-> The workshop materials dey currently dey develop and refine. Core modules dey work, but some advanced parts never finish yet. We dey work wella to complete all di content. [Track progress →](workshop/README.md)
+> **⚠️ WORKSHOP STATUS: Dem Still Dey Develop Am**  
+> Dem still dey develop and improve the workshop materials. The main modules dey work, but some advanced sections never complete. We dey work hard to finish all the content. [Check progress →](workshop/README.md)
 
 ### Interactive Workshop Materials
-**Complete hands-on experience with browser tools and guided exercises**
+**Full hands-on learning with browser-based tools and guided exercises**
 
-Our workshop materials get structured, interactive learning wey go match di chapter-based curriculum wey dey up. Di workshop na for self-paced learning and instructor-led sessions.
+Our workshop materials give structured, interactive learning wey add to the chapter-based curriculum above. Dem design am for self-paced learning and sessions wey instructor dey lead.
 
 #### 🛠️ Workshop Features
-- **Browser-Based Interface**: Full MkDocs-powered workshop wey get search, copy, and theme features
-- **GitHub Codespaces Integration**: One-click setup for development environment
-- **Structured Learning Path**: 8-module guided exercises (3-4 hours total)
+- **Browser-Based Interface**: Complete MkDocs-powered workshop with search, copy, and theme features
+- **GitHub Codespaces Integration**: Set up development environment with one click
+- **Structured Learning Path**: 8 guided exercise modules (3-4 hours altogether)
 - **Progressive Methodology**: Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
-- **Interactive DevContainer Environment**: Pre-configured tools and dependencies
+- **Interactive DevContainer Environment**: Tools and dependencies wey dem don set up already
 
 #### 📚 Workshop Module Structure
-The workshop dey follow **8-module progressive methodology** wey go carry you from discovery to deployment mastery:
+The workshop dey follow **8-module progressive method** wey go take you from discovery reach deployment mastery:
 
-| Module | Topic | Wetin You Go Do | Duration |
+| Module | Topic | Wetin You Go Do | Time |
 |--------|-------|----------------|----------|
-| **0. Introduction** | Workshop Overview | Understand learning objectives, prerequisites, and workshop structure | 15 min |
-| **1. Selection** | Template Discovery | Explore AZD templates and select the correct AI template for your scenario | 20 min |
-| **2. Validation** | Deploy & Verify | Deploy di template wit `azd up` and validate say infrastructure dey work | 30 min |
-| **3. Deconstruction** | Understand Structure | Use GitHub Copilot to explore template architecture, Bicep files, and code organization | 30 min |
-| **4. Configuration** | azure.yaml Deep Dive | Master `azure.yaml` configuration, lifecycle hooks, and environment variables | 30 min |
-| **5. Customization** | Make Am Your Own | Enable AI Search, tracing, evaluation, and customize am for your scenario | 45 min |
-| **6. Teardown** | Clean Up | Safely deprovision resources wit `azd down --purge` | 15 min |
-| **7. Wrap-up** | Next Steps | Review accomplishments, key concepts, and continue your learning journey | 15 min |
+| **0. Introduction** | Workshop Overview | Understand learning objectives, wetin you need before you start, and workshop structure | 15 min |
+| **1. Selection** | Template Discovery | Explore AZD templates and choose the correct AI template for your situation | 20 min |
+| **2. Validation** | Deploy & Check | Deploy the template with `azd up` and check say the infrastructure dey work | 30 min |
+| **3. Deconstruction** | Understand the Structure | Use GitHub Copilot to explore template architecture, Bicep files, and how the code arrange | 30 min |
+| **4. Configuration** | Deep Dive into azure.yaml | Master `azure.yaml` configuration, lifecycle hooks, and environment variables | 30 min |
+| **5. Customization** | Make Am Your Own | Enable AI Search, tracing, evaluation, and customize am for your situation | 45 min |
+| **6. Teardown** | Clean Up | Safely remove resources with `azd down --purge` | 15 min |
+| **7. Wrap-up** | Wetin to Do Next | Review wetin you don achieve and the main ideas, then continue your learning journey | 15 min |
 
 **Workshop Flow:**
 ```
@@ -629,50 +666,50 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Workshop Learning Outcomes
-If you finish the workshop, these na wetin you go sabi:
+#### 🎯 Wetin You Go Learn for the Workshop
+When dem finish the workshop, participants go fit:
 - **Deploy Production AI Applications**: Use AZD with Microsoft Foundry services
-- **Master Multi-Agent Architectures**: Implement coordinated AI agent solutions
-- **Use Security Best Practices**: Configure authentication and access control
-- **Optimize for Scale**: Design cost-effective, performant deployments
-- **Troubleshoot Deployments**: Resolve common issues on your own
+- **Master Multi-Agent Architectures**: Build coordinated AI agent solutions
+- **Use Best Security Practices**: Set up authentication and access control
+- **Optimize for Scale**: Design deployments wey no cost too much and perform well
+- **Troubleshoot Deployments**: Fix common wahala by yourself
 
 #### 📖 Workshop Resources
-- **🎥 Interactive Guide**: [Workshop Materials](workshop/README.md) - Browser-based learning interface
-- **📋 Module-by-Module Instructions**:
+- **🎥 Interactive Guide**: [Workshop Materials](workshop/README.md) - Browser-based learning environment
+- **📋 Instructions for Each Module**:
   - [0. Introduction](workshop/docs/instructions/0-Introduction.md) - Workshop overview and objectives
-  - [1. Selection](workshop/docs/instructions/1-Select-AI-Template.md) - Find and select AI templates
+  - [1. Selection](workshop/docs/instructions/1-Select-AI-Template.md) - Find and choose AI templates
   - [2. Validation](workshop/docs/instructions/2-Validate-AI-Template.md) - Deploy and check templates
   - [3. Deconstruction](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Explore template architecture
   - [4. Configuration](workshop/docs/instructions/4-Configure-AI-Template.md) - Master azure.yaml
-  - [5. Customization](workshop/docs/instructions/5-Customize-AI-Template.md) - Customize for your scenario
+  - [5. Customization](workshop/docs/instructions/5-Customize-AI-Template.md) - Customize am for your situation
   - [6. Teardown](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Clean up resources
   - [7. Wrap-up](workshop/docs/instructions/7-Wrap-up.md) - Review and next steps
 - **🛠️ AI Workshop Lab**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI-focused exercises
-- **💡 Quick Start**: [Workshop Setup Guide](workshop/README.md#browser-based-guide) - Environment configuration
+- **💡 Quick Start**: [Workshop Setup Guide](workshop/README.md#browser-based-guide) - Set up environment
 
-**Perfect for**: Corporate training, university courses, self-paced learning, and developer bootcamps.
+**E good for**: Company training, university courses, self-paced learning, and developer bootcamps.
 
 ---
 
 ## 📖 Deep Dive: AZD Capabilities
 
-Pass the basics, AZD get powerful features for production deployments:
+Apart from the basics, AZD get powerful features for production deployments:
 
-- **Template-based deployments** - Use pre-built templates for common application patterns
-- **Infrastructure as Code** - Manage Azure resources using Bicep or Terraform  
-- **Integrated workflows** - Smoothly provision, deploy, and monitor applications
-- **Developer-friendly** - Optimized for developer productivity and experience
+- **Template-based deployments** - Use ready-made templates for common application patterns
+- **Infrastructure as Code** - Manage Azure resources with Bicep or Terraform  
+- **Integrated workflows** - Easily provide, deploy, and monitor applications
+- **Developer-friendly** - Dem optimize am for developer productivity and experience
 
 ### **AZD + Microsoft Foundry: Perfect for AI Deployments**
 
-**Why AZD for AI Solutions?** AZD dey solve the main challenges wey AI developers dey face:
+**Why You Go Use AZD for AI Solutions?** AZD dey solve the main wahala wey AI developers dey face:
 
-- **AI-Ready Templates** - Pre-configured templates for Microsoft Foundry Models, Azure AI Services, and ML workloads
-- **Secure AI Deployments** - Built-in security patterns for AI services, API keys, and model endpoints  
-- **Production AI Patterns** - Best practices for scalable, cost-effective AI application deployments
-- **End-to-End AI Workflows** - From model development to production deployment with correct monitoring
-- **Cost Optimization** - Smart resource allocation and scaling strategies for AI workloads
+- **Templates Ready for AI** - Templates wey dem don configure for Microsoft Foundry Models, Azure AI Services, and ML workloads
+- **Secure AI Deployments** - Security patterns wey dey inside for AI services, API keys, and model endpoints  
+- **Production AI Patterns** - Best practices for AI application deployments wey fit grow and no cost too much
+- **AI Workflows from Start to Finish** - From model development reach production deployment with proper monitoring
+- **Cost Optimization** - Smart ways to allocate resources and scale AI workloads
 - **Microsoft Foundry Integration** - Easy connection to Microsoft Foundry model catalog and endpoints
 
 ---
@@ -680,54 +717,61 @@ Pass the basics, AZD get powerful features for production deployments:
 ## 🎯 Templates & Examples Library
 
 ### Featured: Microsoft Foundry Templates
-**Start here if na AI applications you dey deploy!**
+**Start here if you dey deploy AI applications!**
 
-> **Note:** These templates show different AI patterns. Some na external Azure Samples, others na local implementations.
+> **Note:** These templates show different AI patterns. Some na external Azure Samples, while others na local implementations.
 
-| Template | Chapter | Complexity | Services | Type |
+| Template | Chapter | Wahala level | Services | Type |
 |----------|---------|------------|----------|------|
-| [**Get started with AI chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Chapter 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | External |
-| [**Get started with AI agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Chapter 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| External |
+| [**Start with AI chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Chapter 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | External |
+| [**Start with AI agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Chapter 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| External |
 | [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Chapter 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (default) + Storage | External |
 | [**OpenAI Chat App Quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chapter 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | External |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Chapter 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | External |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Chapter 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | External |
-| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Chapter 5 | ⭐⭐⭐⭐ | Proposed architecture and infrastructure scaffold; application implementation needed | **Local blueprint** |
+| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Chapter 5 | ⭐⭐⭐⭐ | Architecture proposal and infrastructure scaffold; dem need to build the application | **Local blueprint** |
 
 ### Featured: Complete Learning Scenarios
-**Production-ready application templates tied to learning chapters**
+**Learning templates wey dem connect to chapters; check the status of each upstream project**
 
-| Template | Learning Chapter | Complexity | Key Learning |
+The `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, and `contoso-chat` repositories **don archive**
+when we check am on December 10, 2026. The links below na references to old information,
+no be deployment recommendations wey dem still maintain. Use the
+[local applications](examples/README.md) or an active template wey you don check wetin e need
+. No external template for here get certification say e ready for production.
+
+| Template | Learning Chapter | Wahala level | Main Thing You Go Learn |
 |----------|------------------|------------|--------------|
 | [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chapter 2 | ⭐ | Basic AI deployment patterns |
 | [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Chapter 2 | ⭐⭐ | RAG implementation with Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Chapter 2 | ⭐⭐ | Agent-backed chat and specific evaluation tests |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Chapter 2 | ⭐⭐ | Chat wey agents dey power and sample-specific evaluation tests |
 | [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Chapter 5 | ⭐⭐⭐ | Agent framework and function calling |
 | [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Chapter 8 | ⭐⭐⭐ | Enterprise AI orchestration |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Chapter 5 | ⭐⭐⭐⭐ | Multi-agent architecture with Customer and Inventory agents |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Chapter 5 | ⭐⭐⭐⭐ | Multi-agent architecture wit Customer and Inventory agents |
 
 ### Learning by Example Type
 
 > **📌 Local vs. External Examples:**  
-> **Local Examples** (inside this repo) = Check di example README for implementation status and prerequisites
-> **External Examples** (Azure Samples) = Clone from di linked repositories
+> **Local Examples** (inside dis repo) = Check the example README to see implementation status and wetin you need before you start
+> **External Examples** (Azure Samples) = Clone from the repositories we link
 
 #### Local Examples (Ready to Use)
 - [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Architecture blueprint wit ARM infrastructure scaffold
-  - Proposed Customer and Inventory agent roles
-  - Monitoring, evaluation, and application code need to be implemented and verified
-  - Just provisioning resources no go produce working retail application
+  - Proposed roles for Customer and Inventory agents
+  - You still need to implement and verify monitoring, evaluation, and application code
+  - Just provision resources no go create working retail application
 
 #### Local Examples - Container Applications (Chapters 2-5)
-**Complete container deployment examples inside this repository:**
+**Full container deployment examples wey dey dis repository:**
 - [**Container App Examples**](examples/container-app/README.md) - Full guide to containerized deployments
-  - [Simple Flask API](../../examples/container-app/simple-flask-api) - Basic REST API with scale-to-zero
-  - [Microservices Architecture](../../examples/container-app/microservices) - Two-service learning sample; production hardening na additional work
+  - [Simple Flask API](../../examples/container-app/simple-flask-api) - Basic REST API wey fit scale down to zero
+  - [Microservices Architecture](../../examples/container-app/microservices) - Two-service learning sample; you still need extra work to make am production-ready
   - Quick Start, Production, and Advanced deployment patterns
-  - Monitoring, security, and cost optimization guidance
+  - Guidance for monitoring, security, and cost optimization
 
 #### External Examples - Simple Applications (Chapters 1-2)
-**Clone these Azure Samples repositories to begin:**
+**Old references and one active container example (check the status before you use am):**
 - [Simple Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Basic deployment patterns
 - [Static Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Static content deployment
 - [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API deployment
@@ -739,27 +783,27 @@ Pass the basics, AZD get powerful features for production deployments:
 #### External Examples - Advanced Patterns (Chapters 4-8)
 - [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Multi-service architectures
 - [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Background processing  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps reference patterns; not a drop-in AZD template
+- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps reference patterns; no be AZD template wey you fit use straight away
 
 ### External Template Collections
-- [**Official AZD Template Gallery**](https://azure.github.io/awesome-azd/) - Curated collection of official and community templates
+- [**Official AZD Template Gallery**](https://azure.github.io/awesome-azd/) - Collection of official and community templates wey dem don select
 - [**Azure Developer CLI Templates**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn template documentation
-- [**Examples Directory**](examples/README.md) - Local learning examples with detailed explanations
+- [**Examples Directory**](examples/README.md) - Local learning examples wit detailed explanations
 
 ---
 
 ## 📚 Learning Resources & References
 
 ### Quick References
-- [**Command Cheat Sheet**](resources/cheat-sheet.md) - Essential azd commands organized by chapter
-- [**Glossary**](resources/glossary.md) - Azure and azd terminology  
-- [**FAQ**](resources/faq.md) - Common questions organized by learning chapter
-- [**Study Guide**](resources/study-guide.md) - Comprehensive practice exercises
+- [**Command Cheat Sheet**](resources/cheat-sheet.md) - Important azd commands arranged by chapter
+- [**Glossary**](resources/glossary.md) - Azure and azd terms  
+- [**FAQ**](resources/faq.md) - Common questions arranged by learning chapter
+- [**Study Guide**](resources/study-guide.md) - Full practice exercises
 
 ### Hands-On Workshops
-- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Make your AI solutions AZD-deployable (2-3 hours)
-- [**Interactive Workshop**](workshop/README.md) - 8-module guided exercises with MkDocs and GitHub Codespaces
-  - Follows: Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
+- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Make your AI solutions ready for AZD deployment (2-3 hours)
+- [**Interactive Workshop**](workshop/README.md) - Guided exercises wit 8 modules, MkDocs, and GitHub Codespaces
+  - E follow: Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
 
 ### External Learning Resources
 - [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
@@ -768,7 +812,7 @@ Pass the basics, AZD get powerful features for production deployments:
 - [Azure Status](https://status.azure.com/)
 
 ### AI Agent Skills for Your Editor
-- [**Microsoft Azure Skills on skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 open agent skills for Azure AI, Foundry, deployment, diagnostics, cost optimization, and more. Install them in GitHub Copilot, Cursor, Claude Code, or any supported agent:
+- [**Microsoft Azure Skills on skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 open agent skills for Azure AI, Foundry, deployment, diagnostics, cost optimization, and more. Install dem inside GitHub Copilot, Cursor, Claude Code, or any agent wey dem support:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
@@ -777,7 +821,7 @@ Pass the basics, AZD get powerful features for production deployments:
 
 ## 🔧 Quick Troubleshooting Guide
 
-**Common issues beginners face and immediate solutions:**
+**Common problems wey beginners dey face and quick solutions:**
 
 <details>
 <summary><strong>❌ "azd: command not found"</strong></summary>
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Template deployment taking too long</strong></summary>
+<summary><strong>❌ Template deployment dey take too long</strong></summary>
 
-**Normal wait times:**
+**Normal waiting times:**
 - Simple web app: 5-10 minutes
-- App with database: 10-15 minutes
-- AI applications: 15-25 minutes (OpenAI provisioning is slow)
+- App wit database: 10-15 minutes
+- AI applications: 15-25 minutes (OpenAI provisioning dey slow)
 
 ```bash
 # Check progress
@@ -938,8 +982,8 @@ azd env get-values
 
 ## 🎓 Course Completion & Certification
 
-### Progress Tracking
-Track your learning progress through each chapter:
+### Track Your Progress
+Track how you dey learn through each chapter:
 
 - [ ] **Chapter 1**: Foundation & Quick Start ✅
 - [ ] **Chapter 2**: AI-First Development ✅  
@@ -950,19 +994,19 @@ Track your learning progress through each chapter:
 - [ ] **Chapter 7**: Troubleshooting & Debugging ✅
 - [ ] **Chapter 8**: Production & Enterprise Patterns ✅
 
-### Learning Verification
-After completing each chapter, verify your knowledge by:
-1. **Practical Exercise**: Complete the chapter's hands-on deployment
-2. **Knowledge Check**: Review the FAQ section for your chapter
-3. **Community Discussion**: Share your experience in Azure Discord
-4. **Next Chapter**: Move to the next complexity level
+### Check Wetin You Learn
+After you finish each chapter, check wetin you know by:
+1. **Practical Exercise**: Complete the hands-on deployment for the chapter
+2. **Knowledge Check**: Read the FAQ section for your chapter
+3. **Community Discussion**: Share your experience for Azure Discord
+4. **Next Chapter**: Move go the next level of complexity
 
-### Course Completion Benefits
-Upon completing all chapters, you will have:
-- **Production Experience**: Deployed real AI applications to Azure
-- **Professional Skills**: Enterprise-ready deployment capabilities  
-- **Community Recognition**: Active member of Azure developer community
-- **Career Advancement**: In-demand AZD and AI deployment expertise
+### Benefits of Completing the Course
+After you finish all the chapters, you go get:
+- **Production Experience**: You don deploy real AI applications to Azure
+- **Professional Skills**: Deployment skills wey ready for enterprise  
+- **Community Recognition**: Active member of the Azure developer community
+- **Career Advancement**: AZD and AI deployment expertise wey people dey look for
 
 ---
 
@@ -976,34 +1020,34 @@ Upon completing all chapters, you will have:
 
 ### Community Insights from Microsoft Foundry Discord
 
-**Topics discussed by the community:**
+**Topics wey the community dey discuss:**
 - Multi-service deployments, credential management, and production readiness
 - AI-specific templates, troubleshooting guides, and best practices
 
 **Join our community to:**
-- Share your AZD + AI experiences and get help
-- Access early previews of new AI templates
-- Contribute to AI deployment best practices
-- Influence future AI + AZD feature development
+- Share your AZD + AI experience and get help
+- See new AI templates early before others
+- Contribute to best practices for AI deployment
+- Influence how dem go develop future AI + AZD features
 
-### Contributing to the Course
-We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) for details on:
-- **Content Improvements**: Enhance existing chapters and examples
-- **New Examples**: Add real-world scenarios and templates  
-- **Translation**: Help maintain multi-language support
-- **Bug Reports**: Improve accuracy and clarity
-- **Community Standards**: Follow our inclusive community guidelines
+### Contribute to the Course
+We welcome contributions! Abeg read our [Contributing Guide](CONTRIBUTING.md) to see details about:
+- **Content Improvements**: Improve existing chapters and examples
+- **New Examples**: Add real-life scenarios and templates  
+- **Translation**: Help us maintain support for multiple languages
+- **Bug Reports**: Make things more accurate and clear
+- **Community Standards**: Follow our guidelines for an inclusive community
 
 ---
 
 ## 📄 Course Information
 
 ### License
-This project is licensed under the MIT License - see the [LICENSE](../../LICENSE) file for details.
+Dem license dis project under the MIT License - check the [LICENSE](../../LICENSE) file for details.
 
 ### Related Microsoft Learning Resources
 
-Our team produces other comprehensive learning courses:
+Our team dey create other full learning courses:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1047,15 +1091,15 @@ Our team produces other comprehensive learning courses:
 
 ---
 
-## 🗺️ Course Navigation
+## 🗺️ How to Waka Through Di Course
 
-**🚀 Ready to Start Learning?**
+**🚀 You Ready to Start Learning??**
 
 **Beginners**: Start with [Chapter 1: Foundation & Quick Start](#-chapter-1-foundation--quick-start)  
-**AI Developers**: Jump to [Chapter 2: AI-First Development](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Experienced Developers**: Begin with [Chapter 3: Configuration & Authentication](#️-chapter-3-configuration--authentication)
+**AI Developers**: Jump go [Chapter 2: AI-First Development](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Experienced Developers**: Start with [Chapter 3: Configuration & Authentication](#️-chapter-3-configuration--authentication)
 
-**Next Steps**: [Begin Chapter 1 - AZD Basics](docs/chapter-01-foundation/azd-basics.md) →
+**Next Steps**: [Start Chapter 1 - AZD Basics](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

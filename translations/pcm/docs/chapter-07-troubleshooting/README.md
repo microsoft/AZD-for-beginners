@@ -1,22 +1,25 @@
-# Chapter 7: Troubleshooting & Debugging
+# Chapter 7: How to Find and Fix Problems
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 1-1.5 hours | **⭐ Complexity**: Intermediate
+**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Taim**: 1-1.5 hours | **⭐ How e hard**: Intermediate
 
 ---
 
-## Overview
+## Wetin dis chapter cover
 
-Dis chapter dey help you sabi and solve common wahala wen you dey use Azure Developer CLI. From deployment failure dem go AI-specific problem dem.
+Dis chapter go help you find and fix common problems wen you dey use Azure Developer CLI. E cover deployment wahala and problems wey concern AI.
 
-> Command guidance wey dem check well well with the released `azd 1.37.2` reference. Dem no run cloud deployments. Before you run command, change example resource names and IDs.
+> **Wetin we check:** We check the command guidance for dis chapter against `azd 1.37.2`
+> for November. The separate [December sample check](../../examples/VALIDATION.md)
+> dey use `azd 1.40.2` and e record real service failures and limits.
+> Change example resource names and IDs; no ever publish raw private diagnostics.
 
-## Learning Objectives
+## Wetin You Go Learn
 
-If you finish dis chapter, you go fit:
-- Diagnose common AZD deployment failures
-- Debug authentication and permission issues
-- Resolve AI service connectivity problems
-- Use Azure Portal and CLI for troubleshooting
+Wen you finish dis chapter, you go fit:
+- Find common AZD deployment failures
+- Debug authentication and permission problems
+- Fix AI service connection problems
+- Use Azure Portal and CLI to find and fix problems
 
 ---
 
@@ -24,15 +27,15 @@ If you finish dis chapter, you go fit:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [Common Issues](common-issues.md) | Problems wey dey happen often | 30 min |
-| 2 | [Debugging Guide](debugging.md) | Step-by-step way to debug | 45 min |
-| 3 | [AI Troubleshooting](ai-troubleshooting.md) | AI specific problem dem | 30 min |
+| 1 | [Common Problems](common-issues.md) | Problems wey people dey meet often | 30 min |
+| 2 | [Debugging Guide](debugging.md) | Step-by-step ways to debug | 45 min |
+| 3 | [AI Troubleshooting](ai-troubleshooting.md) | Problems wey concern AI | 30 min |
 
 ---
 
 ## 🚨 Quick Fixes
 
-### Authentication Issues
+### Authentication Problems
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -50,22 +53,22 @@ azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Resource Conflicts
-First, look the resource wey dey and the deployment wahala dem. No delete shared or production environment to fix naming wahala. If na **new disposable environment**, give am unique name:
+### Resource Wahala
+Check the resource wey dey there and deployment errors first. No delete shared or production environment to fix name conflict. For one **new environment wey you fit throway**, use one unique name:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Quota Exceeded
+### Quota Don Finish
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Changing `AZURE_LOCATION` no go carry the current resource dem, e fit cause location wahala when you redeploy.
+Change `AZURE_LOCATION` no go move resources wey don dey there, and e fit cause location conflicts wen you redeploy.
 
 ---
 
@@ -73,12 +76,12 @@ Changing `AZURE_LOCATION` no go carry the current resource dem, e fit cause loca
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `AuthenticationError` | No log in | `azd auth login` |
+| `AuthenticationError` | You never log in | `azd auth login` |
 | `ResourceNotFound` | Resource no dey | Check resource names |
-| `QuotaExceeded` | Subscription limits reach | Request for quota increase |
+| `QuotaExceeded` | Subscription limits | Ask dem to increase quota |
 | `InvalidTemplate` | Bicep syntax error | `az bicep build` |
 | `Conflict` | Resource don dey | Use new name or delete am |
-| `Forbidden` | No get enough permission | Check RBAC roles |
+| `Forbidden` | Permission no reach | Check RBAC roles |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Hard reset go delete data and e fit change endpoints. Make you back up before and check the interactive deletion prompts. `--force --purge` good pass for disposable environment wen you want delete things wey no fit bring back.
+Hard reset dey delete data and e fit change endpoints. Back up your data first, then check the deletion prompts wey go show you. `--force --purge` Na only for environments wey you fit throway, and wen you really want make deletion no fit undo, you suppose use am.
 
 ---
 
@@ -101,14 +104,14 @@ Hard reset go delete data and e fit change endpoints. Make you back up before an
 
 | Direction | Chapter |
 |-----------|---------|
-| **Previous** | [Chapter 6: Pre-Deployment](../chapter-06-pre-deployment/README.md) |
+| **Previous** | [Chapter 6: Checks Before Deployment](../chapter-06-pre-deployment/README.md) |
 | **Next** | [Chapter 8: Production](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Related Resources
+## 📖 Other Resources
 
-- [Pre-Deployment Checks](../chapter-06-pre-deployment/preflight-checks.md)
+- [Checks Before Deployment](../chapter-06-pre-deployment/preflight-checks.md)
 - [Configuration Guide](../chapter-03-configuration/configuration.md)
 - [AZD GitHub Issues](https://github.com/Azure/azure-dev/issues)
 

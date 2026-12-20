@@ -11,18 +11,18 @@
 Dis directory get ARM template, parameters, plus Bash deployment script.
 E no get **`azure.yaml` or retail application source**.
 
-| Resource | Actual state after provisioning |
+| Resource | Wetin dey in place afta provisioning |
 |---|---|
-| Primary Azure OpenAI account | `gpt-4.1-chat` deployment using `gpt-4.1` version `2025-04-14`, `GlobalStandard` |
-| Secondary OpenAI account (optional) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` version `2025-04-14`, `GlobalStandard` |
-| Embeddings account (optional) | `text-embedding-ada-002` version `2`, `Standard`; no indexing pipeline |
-| Grader OpenAI account | `gpt-4.1-grader`, model `gpt-4.1` version `2025-04-14`, `GlobalStandard`; no evaluator |
-| AI Search | Empty service; no index or documents |
-| Storage | Empty `documents` and `uploads` blob containers |
-| Cosmos DB | Serverless account, `chathistory` database, `conversations` container partitioned by `/userId`, 30-day item TTL |
-| Container Apps | Router and frontend both run `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` on port 80 |
-| Key Vault (optional) | Empty RBAC-enabled vault; **no secrets or role assignments** |
-| Application Insights / Log Analytics (optional) | Resources and environment log collection; no custom app instrumentation, alerts, or dashboards |
+| Main Azure OpenAI account | `chat` deployment wey dey use `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard` |
+| Second OpenAI account (optional) | `inventory` deployment, model `gpt-5.4-mini` version `2026-03-17`, `GlobalStandard` |
+| Account for embeddings (optional) | `embedding` deployment, `text-embedding-3-small` version `1`, `GlobalStandard`; no indexing pipeline |
+| OpenAI account for grader | `grader` deployment, model `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard`; no evaluator |
+| AI Search | Service wey empty; no index or documents |
+| Storage | E empty `documents` and `uploads` blob containers |
+| Cosmos DB | Serverless account, `chathistory` database, `conversations` container wey dem partition according to `/userId`, TTL for item na 30 days |
+| Container Apps | Router and frontend both dey run `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` for port 80 |
+| Key Vault (optional) | Vault wey RBAC don enable, e empty; **no secrets or role assignments** |
+| Application Insights / Log Analytics (optional) | Log collection for resources and environment; no custom app instrumentation, alerts, or dashboards |
 | Document Intelligence | S0 account; no document processing workflow |
 
 Legacy Bing Search v7 retire for August 11, 2025 and e **no provision**.
@@ -38,13 +38,15 @@ application dey work well, secure, available, or ready for production.
 
 ## Wetin you need and costs
 
-- Bash (Git Bash/WSL for Windows) plus
+- Bash (Git Bash/WSL for Windows) and
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Subscription wey get permission to create all resources wey dey list.
-- Check availability of **every model/version/SKU for every region wey you pick** plus
-  quota for your subscription. Dem defaults na examples, no be guarantee.
-  Check [model availability](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Choose resource group wey you fit delete after you don test.
+- Python **3.11+**, available as `python3`, for read-only model lifecycle/SKU/quota
+  preflight. E dey use Python standard library only.
+- One subscription wey get permission to create all the resources wey dem list.
+- Check whether **each model/version/SKU for each region wey you select** and
+  quota for your subscription. The default settings na examples, no be guarantee.
+  Consult [model availability](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Choose one dedicated resource group wey you fit delete after testing.
 
 ```bash
 az version
@@ -53,9 +55,9 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Default locations: primary `eastus2`, secondary `westus2`, embeddings `francecentral`;
-the grader dey use primary region unless `graderLocation` dey.
-`--no-multi-region` no go create secondary and embeddings accounts; e no go skip
+Default place dem: primary `eastus2`, secondary `westus3`, embeddings `francecentral`;
+grader dey use primary region by default unless `graderLocation` dem provide am.
+`--no-multi-region` e dey skip secondary and embeddings accounts; e no skip the
 grader account.
 
 Search go dey charge as e dey provision even if e empty. Container minimum replicas,
@@ -80,6 +82,10 @@ guarantee. Premium no enable zone-redundant Container Apps: dat one need
 extra network design. Basic Search fit support vector search, check
 service limits; e no dey clash with vectors as e be.
 
+`GlobalStandard` processing no dey limited to the account's region. If you get
+data-residency requirements, choose one supported regional/data-zone SKU and update
+both the deployment and its matching preflight checks before you use am.
+
 ## 🚀 Quick Deployment
 
 First make you review `azuredeploy.json` and `azuredeploy.parameters.json`. The commands
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-The script dey use paths relative to im own directory, check login/tools/arguments,
-create resource group if e no dey, validate deployment, provision, then
-show non-secret output. No `jq`, data population, secret fetching, or
-post-deployment application setup dey required or dey done.
+Di script dey use paths wey dey relative to im own directory, e dey check login/tools/arguments,
+e no gree models wey no dey listed as generally available for their region/SKU, e dey check
+total model capacity against quota wey dey available, e create resource group if
+e no dey, e validate the deployment, provision am, and
+e show outputs wey no be secret. No `jq`, data population, retrieval of secrets, or
+setup for application after deployment no be something wey dem require or do am.
+
+Use `--subscription "$SUBSCRIPTION_ID"` to target one subscription without changing
+the shared Azure CLI defaults. To check the model without making changes, run
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Run its offline regression tests with
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Default command-line values for script dey override corresponding values for the
 parameters file. Edit parameters file for settings like secondary/tertiary
@@ -118,18 +132,18 @@ model lifecycle rules. No dey retry anyhow; first check operation wey fail.
 
 ## Configuration options
 
-| Parameter | Default for template | Meaning |
+| Parameter | Default wey template get | Meaning |
 |---|---|---|
-| `projectName` | Required (`retail` for parameters file) | 3–10 lowercase letters/digits |
-| `location` | Resource group location | Primary region (`eastus2` for parameters file) |
-| `secondaryLocation` | `westus2` | Mini model account region |
-| `tertiaryLocation` | `francecentral` | Embeddings account region |
-| `graderLocation` | Primary region | Independent grader account region |
-| `environmentName` | `dev` | `dev`, `staging`, or `prod`; name only, no be hardening toggle |
-| `deploymentMode` | `standard` | SKU/capacity selection |
+| `projectName` | Must provide (`retail` for parameters file) | 3–10 small letters/digits |
+| `location` | Location of resource group | Main region (`eastus2` for parameters file) |
+| `secondaryLocation` | `westus3` | Region of mini model account |
+| `tertiaryLocation` | `francecentral` | Region of embeddings account |
+| `graderLocation` | Main region | Region of independent grader account |
+| `environmentName` | `dev` | `dev`, `staging`, or `prod`; na the name only, e no turn hardening on or off |
+| `deploymentMode` | `standard` | SKU/capacity choice |
 | `enableMultiRegion` | `true` | Add secondary and embeddings accounts |
-| `enableMonitoring` | `true` | Add Insights/workspace and environment log collection |
-| `enableSecurity` | `true` | Create empty RBAC-enabled vault only |
+| `enableMonitoring` | `true` | Add Insights/workspace and collection of environment logs |
+| `enableSecurity` | `true` | Create only an empty vault wey RBAC don enable |
 
 Confusing `openAiApiVersion` parameter don comot: data-plane API version
 no dey control ARM resource versions or model versions. Model name/version pairs
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Expected: HTTP 200 hello-world page, **no be chat response**. HTTP error no
 mean say e verify finish well.
 
-To test real primary model inference (wey go charge):
+Make you test all four model deployments with **na synthetic inputs only** (wey cost money),
+use di passwordless smoke checker. Di identity wey don sign in need inference
+role like **Cognitive Services OpenAI User**, wey get scope for di new accounts or
+dia dedicated group. Permission for management plane by itself no give model
+inference. Di template no assign dat role for you.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Wetin dem expect: JSON wit `choices` and `usage`. Di deployment name na
-`gpt-4.1-chat`, no be di model name wey under am `gpt-4.1`.
+Run am from this sample directory after one **multi-region** deployment. Di
+single-region quick start purposely dey skip inventory and embeddings, so e
+no fit pass this four-deployment check. Set `SUBSCRIPTION_ID` and `RG` as secret;
+no commit dia values or deployment output.
+
+Wetin dem expect: chat wey don complete/stock/grader checks wey get positive token usage and
+two finite, nonzero embedding vectors wey get 1,536 dimensions. The inventory check dey use
+one product wey dem make up and e verify im SKU. The checker dey use Entra wey no dey last long
+tokens for memory, e no ever retrieve API keys, e no gree redirects, and e no
+print endpoints, resource identifiers, model text, or embedding values.
+
+Responses requests dey set `store: false`; dis no dey disable Azure wey dey apply
+service logging or abuse-monitoring policies. Azure go receive synthetic test
+requests, and `GlobalStandard` processing fit happen outside account region.
+Reasoning tokens dey count toward output limit; incomplete response na
+failed check, no be successful HTTP-only test. Dem na deployment smoke tests,
+no be evidence say dem don implement agent, inventory integration, retrieval pipeline,
+or cross-region failover.
 
 ## 🔧 After Deployment: Next Steps
 
@@ -202,16 +228,21 @@ Check [architecture blueprint](../retail-scenario.md) for design boundaries.
 
 ## Troubleshooting and security boundaries
 
-- **Model no dey:** make you check model/version/SKU, region, and subscription quota;
-  di script no go preflight model catalogs.
-- **Monitoring no dey:** environment log destination na `none`, no be
-  empty Log Analytics configuration wey no pure.
-- **Na placeholders only:** `/chat`, agent evaluation, and file ingestion no dey.
+- **Model no dey available:** update di model/version/SKU and region together. Di script
+  go stop before e create resources if dem no fit confirm lifecycle, SKU, or quota.
+  Direct `az deployment` commands dey bypass di script model preflight.
+- **Search regional capacity:** `InsufficientResourcesAvailable` fit happen even
+  after ARM validation don succeed. Check di failed deployment operation; model
+  quota checks no dey reserve Search capacity. Use approved region wey dem support
+  or try again only after capacity change, and remove partial test resources.
+- **Monitoring off:** di environment log destination na `none`, no be an
+  invalid, empty Log Analytics configuration.
+- **Na placeholders only:** `/chat`, agent evaluation, and file ingestion no dey exist.
 - **Network/identity:** public endpoints and local authentication dey enabled.
-  Just enabling Key Vault RBAC no go create role assignments or identities.
-- **Production:** add authentication, scoped identities, secret management,
-  private networking where e fit, availability design, and operational tests.
-  Multi-region model accounts alone no fit provide failover.
+  To only enable Key Vault RBAC no mean say e don create role assignments or identities.
+- **Production:** add authentication, identities wey get limited scope, secret management,
+  private networking where e make sense, availability design, and operational tests.
+  Multi-region model accounts by demself no dey provide failover.
 
 ## Cleanup
 

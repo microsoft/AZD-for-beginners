@@ -626,7 +626,7 @@ graph TD
     G --> H[Azure PowerShell]
     H --> I[Interactive Browser]
 ```
-  
+
 #### 1. சூழல் மாறிலிகள்  
 ```bash
 # Set environment variables for service principal
@@ -634,7 +634,7 @@ export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
-  
+
 #### 2. பணி அடையாளம் (Kubernetes/GitHub நடவடிக்கைகள்)  
 தானாக பயன்படும்:  
 - Azure Kubernetes சேவை (AKS) பணி அடையாளத்துடன்  
@@ -652,7 +652,7 @@ Azure வளங்களுக்கு உதாரணமாக:
 # Inspect a deployed Container App's configured identity (requires az login)
 az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
-  
+
 #### 4. அபிவிருத்தி கருவி ஒருங்கிணைப்பு  
 - **Visual Studio**: தானாக உள்நுழைந்த கணக்கை பயன்படுத்தும்  
 - **VS Code**: ஆதரவு SDK மற்றும் அதன் ஆதரவு சரவந்திருப்பு/பிளகின் அமைப்புகளின் மீது சார்ந்தது  
@@ -674,7 +674,7 @@ azd auth login --check-status
 azd auth logout
 azd auth login
 ```
-  
+
 ### அங்கீகார சிறந்த நடைமுறைகள்  
 
 #### உள்ளூர் மேம்பாட்டிற்கு  
@@ -688,7 +688,7 @@ azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 # 3. Check azd sign-in details (read the status message)
 azd auth login --check-status
 ```
-  
+
 #### CI/CD குழாய்களுக்காக  
 ```yaml
 # Partial GitHub Actions steps: assumes checkout, azd installation,
@@ -700,7 +700,7 @@ azd auth login --check-status
                     --tenant-id ${{ secrets.AZURE_TENANT_ID }}
     azd up --no-prompt
 ```
-  
+
 #### உற்பத்தி சூழல்களுக்கு  
 - Azure வளங்களில் இயக்கும்போது **மேலாண்மை அடையாளம்** பயன்படுத்தவும்  
 - தானியக்கம் பரபரப்புகளுக்கு **சேவை பிரதிநிதி** பயன்படுத்தவும்  
@@ -716,7 +716,7 @@ az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
-  
+
 #### பிரச்சனை: "புரிந்து கொள்ள போதாத அனுமதிகள்"  
 ```bash
 # Solution: Check and assign required roles
@@ -726,7 +726,7 @@ az role assignment list --assignee $(az account show --query user.name --output 
 # - Contributor (for resource management)
 # - User Access Administrator (for role assignments)
 ```
-  
+
 #### பிரச்சனை: "டோக்கன் காலாவதி"  
 ```bash
 # Solution: Re-authenticate
@@ -735,7 +735,7 @@ az login
 azd auth logout
 azd auth login
 ```
-  
+
 ### வேறுபட்ட சூழல்களில் அங்கீகாரம்  
 
 #### உள்ளூர் மேம்பாடு  
@@ -744,14 +744,14 @@ azd auth login
 az login
 azd auth login
 ```
-  
+
 #### குழு மேம்பாடு  
 ```bash
 # Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
 azd auth login --tenant-id "<tenant-id>"
 ```
-  
+
 #### பன்முக வாடிக்கையாளர்கள் சூழல்கள்  
 ```bash
 # Switch between tenants
@@ -768,7 +768,7 @@ azd env select tenant2-dev
 # Deploy to tenant 2
 azd up
 ```
-  
+
 ### பாதுகாப்பு கருதி  
 
 1. **அங்கீகார் சேமிப்பு**: ஒருபோதும் மூலக் குறியீட்டில் அங்கீகாரங்களை சேமிக்க வேண்டாம்  
@@ -790,7 +790,7 @@ whoami                          # Current user context
 az ad signed-in-user show      # Microsoft Entra ID user details
 az group list                  # Test resource access
 ```
-  
+
 ## கட்டளை கண்டுபிடிப்பு  
 
 ### கண்டுபிடிப்பு  
@@ -799,14 +799,14 @@ azd template list              # Browse templates
 azd template list --help       # Template discovery options
 azd init --help               # Initialization options
 ```
-  
+
 ### திட்ட மேலாண்மை  
 ```bash
 azd show                     # Project overview
 azd env list                # Available environments and selected default
 azd config show            # Configuration settings
 ```
-  
+
 ### கண்காணிப்பு  
 ```bash
 azd monitor                  # Open Azure portal monitoring
@@ -814,7 +814,7 @@ azd monitor --logs           # View application logs
 azd monitor --live           # View live metrics
 azd pipeline config          # Set up CI/CD
 ```
-  
+
 ## சிறந்த நடைமுறைகள்  
 
 ### 1. பொருத்தமான பெயர்களைப் பயன்படுத்தவும்  
@@ -827,7 +827,7 @@ azd init --template todo-nodejs-mongo .
 azd env new env1
 azd init --template template1 .
 ```
-  
+
 ### 2. மாதிரிகள் பயன்படுத்தவும்  
 - உள்ளமைந்த மாதிரிகளைத் தொடங்கவும்  
 - உங்கள் தேவைக்கு ஏற்ப தனிப்பயனாக்கவும்  
@@ -898,7 +898,7 @@ az sql server create --name myserver --resource-group rg
 # AZD - Application-level management
 azd up  # Deploys entire app with all resources
 ```
-  
+
 **இந்தப் போல சிந்தியுங்கள்:**  
 - `az` = தனிப்பட்ட Lego கற்கள் மீது செயல்படுதல்  
 - `azd` = முழு Lego செட்டுகளுடன் பணியாற்றுதல்  
@@ -913,7 +913,7 @@ azd up  # Deploys entire app with all resources
 azd init --template todo-nodejs-mongo .
 azd up
 ```
-  
+
 நீங்கள் பின்னர் உட்கட்டமைப்பிற்கு Bicep கற்றுக்கொள்ளலாம். மாதிரிகள் கற்றலுக்கான வேலை செய்யும் உதாரணங்களை வழங்குகின்றன.  
 
 ---
@@ -929,7 +929,7 @@ azd provision --preview
 # Always cleanup when not using
 azd down --force --purge  # Removes all resources
 ```
-  
+
 **நுணுக்கமான குறிப்புகள்:** இலவச நிலைகளை பயன்படுத்துங்கள்:  
 - செயலி சேவை: F1 (இலவச) நிலை  
 - Azure OpenAI: பொதுவாக மாதாந்திரத் இலவச டோக்கன் அளவினை உறுதிப்படுத்தாது; தற்போதைய மாடல் மற்றும் விலை பரிசீலனை செய்யவும்  
@@ -950,7 +950,7 @@ azd init
 azd init --template "<verified-template-name>" .
 azd up  # Creates new environment
 ```
-  
+
 ---
 
 **Q: என் திட்டத்தை குழுவினருடன் எவ்வாறு பகிர்வேன்?**  
@@ -969,7 +969,7 @@ azd auth login
 azd env new "<their-name>-dev"
 azd up
 ```
-  
+
 அனைவர்க்கும் அதே மாதிரியின் அடிப்படையில் ஒரே கட்டமைப்பு கிடைக்கும்.  
 
 ---
@@ -998,14 +998,14 @@ az login
 azd auth login
 azd up
 ```
-  
+
 **காணப்படும் பொதுவான பிரச்சனை:** தவறான Azure சப்ஸ்கிரிப்ஷன் தேர்வு  
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
 azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
-  
+
 ---
 
 **Q: மறுபொறுப்பான provisioning இல்லாமல் குறியீட்டு மாற்றங்களை மட்டும் deployment செய்ய எவ்வாறு?**  
@@ -1019,7 +1019,7 @@ azd up          # First time: provision + deploy (slow)
 
 azd deploy      # Subsequent times: deploy only (fast)
 ```
-  
+
 வேகம் ஒப்பீடு:  
 - `azd up`: 10-15 நிமிடங்கள் (கட்டமைப்பை provision செய்கிறது)  
 - `azd deploy`: 2-5 நிமிடங்கள் (குறியீடு மட்டுமே)  
@@ -1041,7 +1041,7 @@ azd provision --preview
 # Apply changes
 azd provision
 ```
-  
+
 **குறிப்பு:** சிறியதிலிருந்து தொடங்கவும் - முதலில் SKU-களை மாற்றவும்:  
 ```bicep
 // infra/main.bicep
@@ -1049,7 +1049,7 @@ sku: {
   name: 'B1'  // Change to 'P1V2' for production
 }
 ```
-  
+
 ---
 
 **Q: AZD உருவாக்கிய அனைத்தையும் எப்படி அழிப்பது?**  
@@ -1064,7 +1064,7 @@ azd down --force --purge
 # - Supported soft-deleted resources, if purge protection allows
 # Local .azure files remain; shared/external resources may remain too.
 ```
-  
+
 **இதை எப்பொழுது இயக்க வேண்டும்:**  
 - ஒரு மாதிரி சோதனை முடிந்த பிறகு  
 - வேறு திட்டத்திற்கு மாறும் போது  
@@ -1088,7 +1088,7 @@ azd up
 # Alternative: Let AZD detect and fix
 azd provision  # Will create missing resources
 ```
-  
+
 ---
 
 ### மேம்பட்ட கேள்விகள்  
@@ -1128,7 +1128,7 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
-  
+
 ---
 
 **Q: இரகசியங்கள் மற்றும் நுணுக்கமான தரவுகளை எப்படி கையாள்வது?**  
@@ -1139,7 +1139,7 @@ jobs:
 # Interactive: create/select a Key Vault secret and save its reference
 azd env set-secret DATABASE_PASSWORD
 ```
-  
+
 உங்களுக்கு பொருத்தமான வேல்ட் அனுமதிகள் தேவை. உங்கள் கட்டமைப்பு/பயன்பாடு இன்னும் அந்த இரகசியத்தை அதன் பயனாளிக்கு இணைக்க வேண்டும் மற்றும் இயக்க நேர அடையாளத்திற்கு அணுகலை வழங்க வேண்டும். தீர்வு செய்யப்பட்ட இரகசிய மதிப்புகளை பதிவுகளில் அச்சிட கூடாது.  
 
 **ஒருபோதும் commit செய்யக்கூடாது:**  
@@ -1167,7 +1167,7 @@ azd up
 # Each environment is independent
 azd env list
 ```
-  
+
 உண்மையான பன்முக-பிராந்திய பயன்பாடுகளுக்கு, பைசெப் மாதிரிகளை தனிப்பயனாக்கி பல பிராந்தியங்களுக்கு ஒரே நேரத்தில் deployment செய்யவும்.  
 
 ---
@@ -1215,7 +1215,7 @@ azd version    # Shows your version
 - **📖 நடப்பு அத்தியாயம்**: அத்தியாயம் 1 - அடித்தளம் & விரைவு தொடக்கம்  
 - **⬅️ முந்தைய**: [பாடநெறி கண்ணோட்டம்](../../README.md#-chapter-1-foundation--quick-start)  
 - **➡️ அடுத்து**: [நிறுவல் மற்றும் அமைப்பு](installation.md)  
-- **🚀 அடுத்த அத்தியாயம்**: [அத்தியாயம் 2: AI-முதன்மை மேம்பாடு](../chapter-02-ai-development/microsoft-foundry-integration.md)  
+- **🚀 அடுத்த அத்தியாயம்**: [அத்தியாயம் 2: AI-முதன்மை மேம்பாடு](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

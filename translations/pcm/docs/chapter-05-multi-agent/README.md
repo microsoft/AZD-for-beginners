@@ -1,22 +1,24 @@
 # Chapter 5: Multi-Agent AI Solutions
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 2-3 hours | **⭐ Complexity**: Advanced
+**📚 Course**: [AZD For Beginners](../../README.md) | **⏱⏱ Wetaim go take**: 2-3 hours | **⭐ How e hard**: Advanced
 
 ---
 
 ## Overview
 
-Dis chapter dey cover advanced multi-agent architecture patterns, agent orchestration, and production-ready AI deployments for complex scenarios.
+Dis chapter dey cover advanced multi-agent architecture patterns, how to coordinate agents, and the design work wey production deployment need.
 
-> Command guidance reviewed against the released `azd 1.37.2` reference. Cloud deployments were not executed.
+> **Wetin dem review:** Dem check the command guidance for dis chapter against `azd 1.37.2`
+> for November. The [December sample validation](../../examples/VALIDATION.md)
+> dey use `azd 1.40.2`; calls to the retail model no dey confirm say multi-agent application dey work.
 
-## Learning Objectives
+## Wetin You Go Learn
 
-By completing dis chapter, you go:
+When you finish dis chapter, you go fit:
 - Understand multi-agent architecture patterns
-- Deploy coordinated AI agent systems
-- Implement agent-to-agent communication
-- Build production-ready multi-agent solutions
+- Deploy AI agent systems wey dey work together
+- Set up communication between agents
+- Know wetin implementation and operation need before production
 
 ---
 
@@ -24,11 +26,11 @@ By completing dis chapter, you go:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [Multi-Agent Basics](multi-agent-basics.md) | Hands-on: deploy a working multi-agent app with `azd up` | 45 min |
-| 2 | [Coordination Patterns](../chapter-06-pre-deployment/coordination-patterns.md) | Agent orchestration strategies (continues in Chapter 6) | 30 min |
-| 3 | [ARM Template Deployment](../../examples/retail-multiagent-arm-template/README.md) | One-click deployment example | 30 min |
+| 1 | [Multi-Agent Basics](multi-agent-basics.md) | Hands-on: deploy one working multi-agent app with `azd up` | 45 minutes |
+| 2 | [Coordination Patterns](../chapter-06-pre-deployment/coordination-patterns.md) | Strategies to coordinate agents (dey continue for Chapter 6) | 30 minutes |
+| 3 | [ARM Template Deployment](../../examples/retail-multiagent-arm-template/README.md) | Infrastructure scaffold and synthetic model checks; no agent application | E depend on plan |
 
-> **Start with Lesson 1.** Na di only fully hands-on, deployable lesson for dis chapter. Lesson 2 dey for Chapter 6 (e share wit pre-deployment planning), and the [Retail Multi-Agent Solution](../../examples/retail-scenario.md) na architecture blueprint—design reference, no be one-command template.
+> **Start with Lesson 1.** Na the only lesson for dis chapter wey you fit do hands-on and deploy. Lesson 2 dey for Chapter 6 (e dey shared with planning before deployment), and the [Retail Multi-Agent Solution](../../examples/retail-scenario.md) na architecture blueprint—a design reference, no be template wey one command fit run.
 
 ---
 
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **Which approach?** Use `azd init --template` to start from a working sample. Use `azd ai agent init` interactively, or `azd ai agent init --template <path-to-azure.yaml>` to adopt a current agent project. See the [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for version requirements and evaluation migration.
+> **Which approach?** Use `azd init --template` to start from one working sample. Use `azd ai agent init` to run am interactively, or `azd ai agent init --template <path-to-azure.yaml>` to adopt one current agent project. Check the [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for version requirements and migration of evaluation.
 
-Run these alternatives in separate empty folders. The GA Foundry workflow requires `azd >= 1.37.0`; im interactive flow no dey generate the custom Service Bus pipeline for the coordination lesson. For local testing, code deployment, and new-versus-reused-project cleanup, follow the [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Run these options inside separate empty folders. The GA Foundry workflow need `azd >= 1.37.0`; the interactive flow e no dey generate the custom Service Bus pipeline for the coordination lesson. For local testing, code deployment, and cleanup for new and reused projects, follow the [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -63,21 +65,23 @@ graph TD
 
 ## 🎯 Featured Solution: Retail Multi-Agent
 
-The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) dey show:
+The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) dey propose
+the architecture wey dey below; the placeholder
+containers no implement these agents:
 
-- **Customer Agent**: Handles user interactions and preferences
-- **Inventory Agent**: Manages stock and order processing
-- **Orchestrator**: Coordinates between agents
-- **Shared Memory**: Cross-agent context management
+- **Customer Agent**: E handle user interactions and preferences
+- **Inventory Agent**: E manage stock and order processing
+- **Orchestrator**: E coordinate between agents
+- **Shared Memory**: Management of context across agents
 
-### Services Used
+### Services Wey Dem Use
 
-| Service | Purpose |
+| Service | Wetin E Do |
 |---------|---------|
-| Microsoft Foundry Models | Language understanding |
+| Microsoft Foundry Models | Understanding of language |
 | Azure AI Search | Product catalog |
 | Cosmos DB | Agent state and memory |
-| Container Apps | Agent hosting |
+| Container Apps | Hosting for agents |
 | Application Insights | Monitoring |
 
 ---
@@ -93,9 +97,9 @@ The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) dey show:
 
 ## 📖 Related Resources
 
-- [AI Agents Guide](../chapter-02-ai-development/agents.md)
-- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
-- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Guide to AI Agents](../chapter-02-ai-development/agents.md)
+- [Good Practices for Production AI](../chapter-08-production/production-ai-practices.md)
+- [How to Troubleshoot AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

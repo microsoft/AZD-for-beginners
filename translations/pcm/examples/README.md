@@ -12,13 +12,13 @@ you run commands. You gats check Azure availability and quotas for your subscrip
 
 E get **four application samples** and **one infrastructure scaffold**:
 
-| Example | Local implementation | Learning focus | Level |
+| Example | Local implementation | Wetin you go learn | Level |
 |---|---|---|---|
 | [Simple Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Container deployment, probes, logs | Beginner |
-| [Two-service microservices](../../../examples/container-app/microservices) | Node.js gateway and read-only Python product service, Dockerfiles, Bicep, `azure.yaml` | Internal HTTPS communication, independent scaling | Intermediate |
-| [Database app](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL connectivity, initialization, logs | Intermediate |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Local Python CLI, Azure OpenAI and Key Vault Bicep, infrastructure-only `azure.yaml` | Model provisioning, chat history, token estimates | Intermediate |
-| [Retail infrastructure](../../../examples/retail-multiagent-arm-template) | ARM template, parameters, Bash deployment script; **hello-world containers only** | Infrastructure for a future multi-agent application | Advanced |
+| [Microservices wey get two services](../../../examples/container-app/microservices) | Node.js gateway and Python product service wey only dey read, Dockerfiles, Bicep, `azure.yaml` | Internal HTTPS communication, each one fit scale on im own | Intermediate |
+| [Database app](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL connection, initialization, logs | Intermediate |
+| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Local Python CLI, Foundry account wey no need password/project/model Bicep, na infrastructure only `azure.yaml` | Entra authentication, v1 Responses, chat history | Intermediate |
+| [Retail infrastructure](../../../examples/retail-multiagent-arm-template) | ARM template, parameters, Bash deployment script; **na hello-world containers only** | Infrastructure for one future multi-agent application | Advanced |
 
 The [retail scenario](retail-scenario.md) na **architecture blueprint**, no be
 complete multi-agent implementation. No retail agent code, chat frontend, router
@@ -27,6 +27,20 @@ hardening dey inside. Dem must design, build, and test separate separate.
 
 The [microservices overview](microservices/README.md) dey point to the runnable
 two-service sample; e no be another deployment folder.
+
+## Wetin dem don confirm
+
+Di [record of validation for December 10, 2026](VALIDATION.md) dey list the exact checks
+for each local application wey dey use azd 1.40.2. Dem include real HTTP checks,
+model calls wey no need password, SQL persistence and managed-identity checks, and
+telemetry between services where dem don implement am. The chat application still be a
+local CLI wey dey call Azure, no be web application wey dem host.
+
+Retail get evidence say inventory and embedding inference don succeed, but e
+complete multi-region scaffold still dey blocked and dem no provide any working agent application.
+Full dev-container image build too pass, with documented
+default post-create package-network limitation. Treat source build, image
+build, live service check, and complete Azure deployment as different results.
 
 ## Recommended learning path
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Wetin you expect: HTTP 200 and JSON wey get `"status": "healthy"`.
 You gats make Docker dey run for the local container build.
 
-For chat, follow the [chat README](azure-openai-chat/README.md): use
-`azd provision`, load the API key from Key Vault inside the current shell, install
-`src/requirements.txt`, and run `python src/chat.py`. No hosting chat service dey.
+For chat, follow di [chat README](azure-openai-chat/README.md): use
+`azd provision`, load di endpoint wey no be secret/deployment outputs, sign in wit
+Azure CLI, install `src/requirements.txt`, and run `python src/chat.py`.
+No hosted chat service dey, and no API key dey wey you fit retrieve.
 
 For retail, use the [ARM guide](retail-multiagent-arm-template/README.md).
 E no get `azure.yaml` and e **no** dey deployed or removed by `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Their maintainers get full control of setup instructions, implementation, depend
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Conversational AI sample |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java microservices |
 
+**Dem check upstream status on December 10, 2026:** di four `todo-*` repositories
+and `contoso-chat` wey dey inside dis table don **archive**. Make una keep dem only as historical
+references, no be current deployment starting points. Di oda five repositories
+no be archived. Di [follow-up wey dem pin](VALIDATION.md#external-source-pins-and-validation-scope)
+record say 11 component build/and test checks don complete out of 20, including alternate
+public package transports. Nine units still dey blocked; no one among these external
+applications get new Azure deployment during dis audit.
+
 Find more projects for the [AZD template gallery](https://azure.github.io/awesome-azd/).
 No assume say external project de support `azd` without you check the current README.
 
@@ -127,9 +150,11 @@ For the four AZD samples, run dis **from the selected sample directory**:
 azd down
 ```
 
-Look the deletion prompt well well. For retail, delete only the dedicated resource group
-wey you create, using the instructions wey dey inside the ARM guide. Check Azure Cost Management
-after cleanup; billing data fit still reach later.
+Check the deletion prompt. For retail, delete only the dedicated resource group
+wey you create, using the instructions for am wey dey inside im ARM guide. Check Azure Cost Management
+after cleanup; billing data fit show later. Confirm say deletion don complete,
+no be say dem only submit am. No remove Foundry projects wey dem reuse or purge
+soft-deleted items without separate ownership review and clear approval.
 
 ## Contributing
 

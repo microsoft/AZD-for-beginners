@@ -13,17 +13,17 @@ Siin **ei ole `azure.yaml` ega jaemüügi rakenduse lähtekoodi**.
 
 | Ressurss | Tegelik olek pärast juurutamist |
 |---|---|
-| Esmane Azure OpenAI konto | `gpt-4.1-chat` juurutamine kasutades `gpt-4.1` versiooni `2025-04-14`, `GlobalStandard` |
-| Sekundaarne OpenAI konto (valikuline) | `gpt-4.1-mini-inventory`, mudel `gpt-4.1-mini` versioon `2025-04-14`, `GlobalStandard` |
-| Põimimis-konto (valikuline) | `text-embedding-ada-002` versioon `2`, `Standard`; pole indekseerimise torujuhet |
-| Hinnangu andja OpenAI konto | `gpt-4.1-grader`, mudel `gpt-4.1` versioon `2025-04-14`, `GlobalStandard`; pole hindajat |
-| AI Otsing | Tühi teenus; pole indeksit ega dokumente |
-| Salvestus | Tühjad `documents` ja `uploads` mootoribittennärid |
-| Cosmos DB | Serverivaba konto, `chathistory` andmebaas, `conversations` mootor, partitsioneeritud `/userId` järgi, 30-päevane üksuse TTL |
-| Container Apps | Ruuderi ja esipaneeli teenused jooksevad mõlemad `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` pordil 80 |
-| Võtmeklambri (Key Vault) (valikuline) | Tühi RBAC lubatud võtmeklambri vignett; **pole saladusi ega rollide määramisi** |
-| Application Insights / Log Analytics (valikuline) | Ressursside ja keskkonna logide kogumine; puudub kohandatud rakenduse instrumentatsioon, hoiatused või juhtpaneelid |
-| Dokumendi intelligentsus | S0 konto; puudub dokumenditöötlusvoog |
+| Azure OpenAI põhikonto | `chat` juurutus, kasutades `gpt-6.1-sol` versiooni `2026-09-29`, `GlobalStandard` |
+| Teisene OpenAI konto (valikuline) | `inventory` juurutus, mudel `gpt-5.4-mini` versioon `2026-03-17`, `GlobalStandard` |
+| Embeddingute konto (valikuline) | `embedding` juurutus, `text-embedding-3-small` versioon `1`, `GlobalStandard`; indekseerimistoru puudub |
+| Hindaja OpenAI konto | `grader` juurutus, mudel `gpt-6.1-sol` versioon `2026-09-29`, `GlobalStandard`; hindaja puudub |
+| AI Search | Tühi teenus; indeksit ega dokumente pole |
+| Salvestusruum | Tühi `documents` ja `uploads` bloobikonteinerid |
+| Cosmos DB | Serverless-konto, `chathistory` andmebaas, `conversations` partitsioneeritud võtme järgi `/userId`, üksuste TTL 30 päeva |
+| Container Apps | Nii ruuter kui ka kasutajaliides töötavad `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` pordil 80 |
+| Key Vault (valikuline) | Tühi RBAC-i toega varahoidla; **saladusi ega rollimääranguid pole** |
+| Application Insights / Log Analytics (valikuline) | Ressursside ja keskkonna logide kogumine; rakenduse kohandatud instrumentatsiooni, hoiatusi ega armatuurlaudu pole |
+| Document Intelligence | S0 konto; dokumentide töötlemise töövoogu pole |
 
 Legacy Bing Search v7 pensionitati 11. augustil 2025 ja seda **ei juurutata**.
 Asendavat veebipõhist ühendust pole rakendatud.
@@ -38,13 +38,15 @@ rakenduse funktsionaalsust, turvalisust, kättesaadavust ega tootmisvalmidust.
 
 ## Eeltingimused ja kulud
 
-- Bash (Git Bash/WSL Windowsil) ja
+- Bash (Git Bash/Windowsi WSL) ja
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Tellimus õigustega luua kõik loetletud ressursid.
-- Kontrolli **iga mudeli/versiooni/SKU saadavust igas valitud piirkonnas** ja
-  kvotaasi sinu tellimusele. Vaikeväärtused on näited, mitte garantiid.
-  Vaata [mudeli saadavust](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Vali pühendatud ressursside grupp, mille saad pärast testimist kustutada.
+- Python **3.11+**, saadaval kujul `python3`, kirjutuskaitstud mudeli elutsükli/SKU/kvoodi
+  eelkontroll. See kasutab ainult Pythoni standardteeki.
+- Tellimus, millel on õigused kõigi loetletud ressursside loomiseks.
+- Kontrollige saadavust **iga mudeli/versiooni/SKU kohta igas valitud piirkonnas** ja
+  teie tellimuse kvooti. Vaikeväärtused on näited, mitte garantiid.
+  Tutvuge [mudelite saadavusega](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Valige eraldi ressursirühm, mille saate pärast testimist kustutada.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Vaikimisi asukohad: esmane `eastus2`, sekundaarne `westus2`, põimikud `francecentral`;
-hindeandja kasutab vaikimisi esmast piirkonda, v.a kui on edastatud `graderLocation`.
-`--no-multi-region` väldib sekundaarset ja põimimis-kontosid; see ei väldi
-hindeandja kontot.
+Vaikekohad: esmane `eastus2`, teisene `westus3`, embeddingud `francecentral`;
+hindaja kasutab vaikimisi esmast piirkonda, välja arvatud juhul, kui `graderLocation` on määratud.
+`--no-multi-region` jätab vahele teisesed ja embeddingute kontod; see ei jäta vahele
+hindaja kontot.
 
 Otsingut arvestatakse, kui see on juurutatud, isegi kui see on tühi. Konteineri miinimum koopiad,
 salvestuse mitmekordistamine, Cosmos DB päringud/salvestus, mudeli tokenid, Dokumendi intelligentsuse
@@ -80,6 +82,10 @@ garantiiks. Premium ei võimalda tsoonide ülekatteta Container Apps-i: see nõu
 täiendavat võrgu projekteerimist. Põhiosing toetab vektorotsingut, tingimusel et
 teenuse piirangud seda lubavad; see ei ole vektorsõbralik.
 
+`GlobalStandard` töötlemine ei piirdu konto piirkonnaga. Kui teil on
+andmete asukohanõuded, valige toetatud piirkondlik/data-zone SKU ja värskendage
+enne kasutamist nii juurutust kui ka sellele vastavaid eelkontrolle.
+
 ## 🚀 Kiirjuurutus
 
 Vaadake esmalt üle `azuredeploy.json` ja `azuredeploy.parameters.json`. Alljärgnevad käsud
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skript kasutab oma kaustale suhtelisi teid, kontrollib sisselogimist/ tööriistu/parameetreid,
-loob vajadusel ressursigrupi, valideerib juurutuse, paigaldab ning
-kuvab saladusteta väljundid. Ei nõuta ega teostata `jq`, andmete
-täitmist, saladuste päringut ega rakenduse käivituse seadistust pärast juurutust.
+Skript kasutab oma kataloogi suhtes suhtelisi teid, kontrollib sisselogimist,/tööriistu/argumente,
+lükkab tagasi mudelid, mida pole nende piirkonna jaoks üldiselt kättesaadavaks loetletud/SKU puhul kontrollib
+mudelite kogumahtu võrreldes saadaoleva kvoodiga, loob ressursirühma, kui seda
+pole, valideerib juurutuse, loob ressursid ja
+kuvab mittesalajasi väljundeid. Ei nõuta ega tehta `jq`, andmete sisestamist, saladuste hankimist ega
+rakenduse seadistamist pärast juurutamist.
+
+Kasuta `--subscription "$SUBSCRIPTION_ID"` tellimuse määramiseks, muutmata
+Azure CLI ühiseid vaikesätteid. Ainult lugemiseks mõeldud mudelikontrolli jaoks käivita
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Käivita selle võrguühenduseta regressioonitestid käsuga
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Skripti vaikeväärtused käsureal kirjutavad üle vastavad väärtused
 parameetrite failis. Redigeerige parameetrite faili selliseid seadeid nagu teise/kolmanda
@@ -120,16 +134,16 @@ mudeli elutsükli piirangute tõttu. Ära proovi pimesi uuesti: loe esmalt ebaõ
 
 | Parameeter | Vaikimisi mallis | Tähendus |
 |---|---|---|
-| `projectName` | Nõutud (`retail` parameetrite failis) | 3–10 väikese tähega tähte/numbrit |
-| `location` | Ressursigrupi asukoht | Põhiala (`eastus2` parameetrite failis) |
-| `secondaryLocation` | `westus2` | Mini mudeli konto asukoht |
-| `tertiaryLocation` | `francecentral` | Embeddingute konto asukoht |
-| `graderLocation` | Põhiala | Sõltumatu hindaja konto asukoht |
-| `environmentName` | `dev` | `dev`, `staging` või `prod`; ainult nimi, mitte tugevdamise lüliti |
-| `deploymentMode` | `standard` | SKU/kapasiteedi valik |
-| `enableMultiRegion` | `true` | Lisa teisene ja embeddingute kontod |
-| `enableMonitoring` | `true` | Lisa Insights/tööruumi ja keskkonna logikogumine |
-| `enableSecurity` | `true` | Loo ainult tühi RBAC-i lubatud varamu |
+| `projectName` | Kohustuslik (`retail` parameetrite failis) | 3–10 väiketähte/numbrit |
+| `location` | Ressursirühma asukoht | Esmane piirkond (`eastus2` parameetrite failis) |
+| `secondaryLocation` | `westus3` | Minimudeli konto piirkond |
+| `tertiaryLocation` | `francecentral` | Manustuste konto piirkond |
+| `graderLocation` | Esmane piirkond | Sõltumatu hindaja konto piirkond |
+| `environmentName` | `dev` | `dev`, `staging`, või `prod`; ainult nimi, mitte turbetugevdamise lüliti |
+| `deploymentMode` | `standard` | SKU/võimsuse valik |
+| `enableMultiRegion` | `true` | Lisa teisesed ja manustuste kontod |
+| `enableMonitoring` | `true` | Lisa Insights/tööruumi ja keskkonna logide kogumine |
+| `enableSecurity` | `true` | Loo ainult tühi RBAC-toega võtmehoidla |
 
 Eksitav `openAiApiVersion` parameeter eemaldati: andmetasandi API versioon
 ei juhi ARM-i ressursside versioone ega mudelite versioone. Mudeli nimi/versiooni paarid
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Oodata: HTTP 200 tere-maailma lehekülg, **mitte vestluse vastus**. HTTP viga
 ei loeta edukaks kontrolliks.
 
-Tegeliku põhimudeli järelduse testimiseks (tasuline):
+Kõigi nelja mudelijuurutuse testimiseks **ainult sünteetiliste sisenditega** (tasuline),
+kasutage paroolivaba suitsutesti kontrollijat. Teie sisselogitud identiteedil peab olema mudeli järelduste tegemise
+roll, näiteks **Cognitive Services OpenAI User**, mis on määratud uutele kontodele või
+nende jaoks loodud rühmale. Juhtimistasandi õigused üksi ei anna mudeli
+järelduste tegemise õigust. Mall ei määra seda rolli teie eest.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Oodata: JSON koos `choices` ja `usage`. Juurutamise nimi on
-`gpt-4.1-chat`, mitte aluseks oleva mudeli nimi `gpt-4.1`.
+Käivitage see sellest näidiskataloogist pärast **mitme piirkonna** juurutamist. Ühe
+piirkonna kiirkäivitus jätab inventari ja vektorrepresentatsioonid tahtlikult vahele, mistõttu see
+ei läbi seda nelja juurutuse kontrolli. Seadistage `SUBSCRIPTION_ID` ja `RG` privaatselt;
+ärge lisage nende väärtusi ega juurutamise väljundit versioonihaldusse.
+
+Oodatud: lõpetatud vestlus/inventar/hindaja kontrollid positiivse tokenikasutuse ning
+kaks lõplikku, nullist erinevat, 1536-mõõtmelist manustusvektorit. Inventari kontroll kasutab
+väljamõeldud toodet ja kontrollib selle SKU-d. Kontrollija kasutab lühiajalisi Entra
+tokeneid mälus, ei hangi kunagi API võtmeid, keeldub ümbersuunamistest ega
+prindi lõpp-punkte, ressursiidentifikaatoreid, mudeli teksti ega manustusvektorite väärtusi.
+
+Responsesi päringud seavad `store: false`; see ei keela Azure'i suhtes kehtivaid
+teenuse logimise ega väärkasutuse jälgimise eeskirju. Azure saab sünteetilised test
+päringud ning `GlobalStandard` töötlemine võib toimuda väljaspool konto piirkonda.
+Arutlustokenid lähevad väljundipiirangu arvestusse; mittetäielik vastus on
+ebaõnnestunud kontroll, mitte ainult HTTP-d kontrolliva testi edukas tulemus. Need on juurutamise suitsutestid,
+mitte tõendid toimiva agendi, varude integratsiooni, otsingutorustiku
+ega piirkondadevahelise tõrkesiirde kohta.
 
 ## 🔧 Pärast juurutamist: järgmised sammud
 
@@ -202,16 +228,21 @@ Vaata [arhitektuuri mustrit](../retail-scenario.md) disaini piiride kohta.
 
 ## Tõrkeotsing ja turvapiirid
 
-- **Mudelit pole saadaval:** kontrolli mudelit/versiooni/SKU-d, piirkonda ja tellimuse limiiti;
-  skript ei tee mudelikalendrite eelkontrolli.
-- **Jälgimine keelatud:** keskkonna logi sihtkoht on `none`, mitte een
-  vale tühi Log Analytics konfiguratsioon.
-- **Ainult kohatäited:** `/chat`, agendi hindamine ja faili töötlus puuduvad.
-- **Võrk/identiteet:** avalikud otsapunktid ja kohalik autentimine on lubatud.
-  Ainult Key Vault RBAC aktiveerimine ei loo rolli määramisi ega identiteete.
-- **Tootmine:** lisa autentimine, piiratud identiteedid, saladuste haldamine,
-  vajadusel privaatvõrk, saadavuse disain ja tegevustestid.
-  Mitme regiooni mudeli kontod üksi ei taga rikke korral üleminemist.
+- **Mudel pole saadaval:** uuenda mudelit/versiooni/SKU-d ja regiooni koos. Skript
+  peatub enne ressursside loomist, kui elutsüklit, SKU-d või kvooti ei saa kinnitada.
+  Otsesed `az deployment` käsud jätavad skripti mudeli eelkontrolli vahele.
+- **Searchi piirkondlik võimsus:** `InsufficientResourcesAvailable` võib esineda isegi
+  ARM-i valideerimise õnnestumise järel. Uuri nurjunud juurutustoimingut; mudeli
+  kvoodikontrollid ei taga Searchi võimsust. Kasuta heakskiidetud ja toetatud regiooni
+  või proovi uuesti alles pärast võimsuse muutumist ning eemalda osaliselt loodud testressursid.
+- **Jälgimine on keelatud:** keskkonna logisihtkoht on `none`, mitte
+  vigane tühi Log Analyticsi konfiguratsioon.
+- **Ainult kohatäited:** `/chat`, agendi hindamist ega failide sissevõttu pole olemas.
+- **Võrk/identiteet:** avalikud lõpp-punktid ja kohalik autentimine on lubatud.
+  Ainuüksi Key Vault RBAC-i lubamine ei loo rollimääranguid ega identiteete.
+- **Tootmiskeskkond:** lisa autentimine, piiratud ulatusega identiteedid, saladuste haldus,
+  vajaduse korral privaatvõrgundus, käideldavuse kavandamine ja käitustestid.
+  Mitme regiooniga mudelikontod üksi ei taga tõrkesiiret.
 
 ## Puhastamine
 

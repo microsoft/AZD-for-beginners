@@ -1,22 +1,24 @@
 # Chapter 1: Foundation & Quick Start
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 75-120 minutes including di first deployment; additional exercises go take more time | **⭐ Complexity**: Beginner
+**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 75-120 minutes, count di first deployment; extra exercises go take more time | **⭐ Complexity**: Beginner
 
 ---
 
 ## Overview
 
-Dis chapter go introduce Azure Developer CLI (azd) basics. You go learn core concepts, how to install di tools, and deploy your first app for Azure.
+Dis chapter go introduce you to Azure Developer CLI (azd) fundamentals. You go learn di main concepts, install di tools, and deploy your first application to Azure.
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Dem never run live Azure provisioning during di review.
+> **Review scope:** Dem check di chapter commands against `azd 1.37.2` for November.
+> Di separate [December sample validation](../../examples/VALIDATION.md) dey use
+> `azd 1.40.2` and e include some live Azure checks, no be every lesson fragment.
 
 ## Learning Objectives
 
-After you don finish dis chapter, you go sabi:
-- Wetin Azure Developer CLI be and how e different from Azure CLI
-- How to install and configure AZD for your platform
-- How to deploy your first app to Azure with `azd up`
-- How to clean up resources with `azd down`
+When you finish dis chapter, you go fit:
+- Understand wetin Azure Developer CLI be and how e different from Azure CLI
+- Install and configure AZD for your platform
+- Deploy your first application to Azure with `azd up`
+- Clean up resources with `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ After you don finish dis chapter, you go sabi:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [AZD Basics](azd-basics.md) | Core concepts, terminology, and how project dey structured | 15 min |
-| 2 | [Installation & Setup](installation.md) | Platform-specific installation guides | 10 min |
-| 3 | [Your First Project](first-project.md) | Hands-on: Deploy web app to Azure | 20 min |
-| 4 | [Bring Your Own App](bring-your-own-app.md) | How to add azd to project wey you don get before | 15 min |
-| 5 | [Dev Containers & Codespaces](dev-containers.md) | How to get reproducible azd environments wit dev containers | 15 min |
+| 1 | [AZD Basics](azd-basics.md) | Main concepts, terms, and project structure | 15 min |
+| 2 | [Installation & Setup](installation.md) | Installation guides for different platforms | 10 min |
+| 3 | [Your First Project](first-project.md) | Practical work: Deploy one web app to Azure | 20 min |
+| 4 | [Bring Your Own App](bring-your-own-app.md) | Add azd to one existing project wey you already get | 15 min |
+| 5 | [Dev Containers & Codespaces](dev-containers.md) | Repeatable azd environments with dev containers | 15 min |
 
 ---
 
-## ✅ Start Here: Validate Your Setup
+## ✅ Start Here: Check Say Your Setup Ready
 
-Before you start, make sure your local machine ready for di Chapter 1 template:
+Before you start, make sure say your local machine dey ready for di Chapter 1 template:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Before you start, make sure your local machine ready for di Chapter 1 template:
 bash ./validate-setup.sh
 ```
 
-If di script talk say some tools dey miss, fix am first before you continue with di chapter.
+If di script report say some tools dey miss, fix dem first, then continue with di chapter.
 
 ---
 
 ## 🚀 Quick Start
+
+Run dese Bash commands from di repository root while Docker dey run. Use di
+maintained local Flask sample; dem don archive di older todo templates.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Di health response wey you suppose see na: HTTP 200 wit `"status": "healthy"`. Follow di
+[sample guide](../../../../examples/container-app/simple-flask-api) for CRUD checks.
+Confirm say dem don remove di resources for Azure; no use force or purge as di default.
 
 ---
 
 ## ✅ Success Criteria
 
-After you don finish dis chapter, you suppose fit:
+After you finish dis chapter, you suppose fit:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -91,7 +102,7 @@ azd down --force --purge # Cleans up resources
 | Direction | Chapter |
 |-----------|---------|
 | **Next** | [Chapter 2: AI-First Development](../chapter-02-ai-development/README.md) |
-| **Skip to** | [Chapter 3: Configuration](../chapter-03-configuration/README.md) |
+| **Skip go** | [Chapter 3: Configuration](../chapter-03-configuration/README.md) |
 
 ---
 

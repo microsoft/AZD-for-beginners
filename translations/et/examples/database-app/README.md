@@ -1,284 +1,308 @@
 # Flask ja Azure SQL App Services
 
-**Tase:** Kesktase · **Aeg:** 30–60 minutit, kaasa arvatud eeldused
+**Tase:** Kesktase · **Aeg:** 30–60 minutit pärast eelduste täitmist
 
-See näidis paigaldab Python Flask lugemis-API **Linux App Service**-ile ja Basic
-Azure SQL andmebaasi. Sisaldab lähtekoodi, Bicep-i ja azd konfiguratsiooni. Tegemist on
-õppesuunaga, mitte tootmises kasutamiseks valmis andmebaasi arhitektuuriga.
+Juuruta Azure Developer CLI abil kirjutuskaitstud Flaski API (`azd`). See näidis kasutab
+Microsoft Entra tokeneid SQL-i paroolide asemel. Hallatav identiteet on teie rakendusele määratud Azure'i
+identiteet; Azure annab sellele mandaadid.
+
+Sama **Dockerfile töötab nii kohalikus keskkonnas kui ka Linux App Service'is**. Erinevalt lähtekoodi/ZIP
+juurutusest installib see tegeliku Microsoft SQL-i ODBC-süsteemidraiveri ning ka
+Pythoni paketid. Paroole, API-võtmeid ega registri administraatori mandaate pole
+vaja.
 
 ## Mida sa õpid
 
-- Provisioneerida App Service, SQL ja monitoorimise ressursid Bicep-iga.
-- Konfigureerida krüpteeritud SQL ühenduvus ilma volitusi koodis talletamata.
-- Algatada skeem enne Gunicorn töötajate käivitamist.
-- Kontrollida idandatud andmeid, mitte-leitud vastuseid ja andmebaasi tervist.
+Seadistate taristu, lähtestate andmebaasi juurutamise
+administraatorina ning seejärel käivitate API eraldi kirjutuskaitstud identiteedina.
+
+Samuti eristad puuduvat toodet (404) andmebaasi katkestusest (503 vastust
+valmisoleku lõpp-punktis), ja käivitad kohalikke teste ilma Azure'i tellimuseta.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Ressursid: pühendatud ressursirühm, B1 Linux App Service plaan, Python 3.11 veebirakendus,
-SQL server ja Basic 2-GB andmebaas, Application Insights ja Log Analytics.
-Veebiapp kasutab **lähttekoodi/ZIP paigaldust ja Oryx sõltuvuste installeerimist**;
-`azd deploy` ei ehita ega paigalda valikulist Dockerfaili.
+Ressursid: spetsiaalne ressursirühm, B1 Linux App Service’i plaan, konteineriga veebirakendus,
+Basic-taseme Azure Container Registry, kasutajale määratud hallatav identiteet, ainult Entra ID-d kasutav SQL
+server, Basic-taseme 2 GB SQL-andmebaas, Application Insights ja Log Analytics.
 
 ## Eeldused
 
-- Praegune stabiilne [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (vaatlusajal avaldatud versioon: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) kontrollimiseks.
-- Azure tellimus, õigused nimetatud ressursside loomiseks ja piirkondlik kvoot.
-- Python **3.11** kohalikuks arenduseks; pühendatud `pyodbc==5.0.1` võib vajada
-  natiivseid ehitusvahendeid uuematelt Python versioonidelt.
-- Microsoft ODBC Driver 18 (või 17) SQL Serverile kohalikus masinas. `pip install
-  pyodbc` ei paigalda süsteemi draiverit. Vaata
-  [ODBC paigaldust](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker ainult, kui testid valikulist konteinerit lokaalselt.
+Juurutamiseks installige allpool loetletud tööriistad. Docker peab käitama Linuxi konteinereid.
+Hosti Python käitab ainult standardteegi juurutuskonkse; see ei vaja
+Flaski, pyodbc teeki ega kohalikult installitud ODBC draiverit.
 
-```bash
+Kasuta **sama Azure'i kontot, rentnikku ja tellimust** jaoks `az` ja `azd`.
+Vaikemall eeldab juurutamiseks inimkasutaja kontot, mitte CI-teenuse teenusepõhist identiteeti.
+
+• **Azure Developer CLI:** Stabiilne `azd` **1.40.1 või uuem**, App Service'i konteinerjuurutuse toega.
+• **Azure CLI:** Logi sisse identiteediga, mille saab määrata SQL Entra administraatoriks.
+• **Docker:** Ehitada ja käitada Linuxi `amd64` konteinereid, sealhulgas ARM-i arendusmasinates.
+• **Python:** Konksude jaoks on hostis vaja Python 3.10+; rakenduse konteineripilt kasutab **3.15.3**, 2026-12-10 seisuga kontrollitud uusimat stabiilset väljalaset.
+• **PowerShell 7:** Vajalik Windowsi azd-konksude jaoks. POSIX-konksud kasutavad `sh` ja `python3`.
+• **Azure'i õigused:** Ressursside loomise õigused ning `Microsoft.Authorization/roleAssignments/write`, näiteks Contributor ja Role Based Access Control Administrator juurutuse ulatuses. Ettevalmistamine määrab rakendusele ACR-i ulatusega AcrPull-i ja juurutajale AcrPush-i.
+• **Võrgundus:** Tea oma arvuti avalikku väljaminevat IPv4-aadressi. VPN või ettevõtte puhverserver võib muuta SQL-i nähtavat aadressi.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Kasuta mõlemas tööriistas sama tellimust. Alltoodud käsud on Bash-is.
+Pythoni sõltuvused on fikseeritud stabiilsetele versioonidele, mida kontrolliti 2026-12-10:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 ja
+microsoft-opentelemetry 1.6.0. Konteineripilt kasutab Debian 13 (Trixie), mida toetab
+Microsoft ODBC Driver 18 ning installib uusima `msodbcsql18` paketi
+Microsofti Debian 13 hoidlast. Ehitamisel nõustutakse selle draiveri EULA-ga.
+Dockeri järk kasutab vaikimisi avalikku PyPI registrit; `PYTHON_PACKAGE_INDEX` on
+organisatsiooni usaldusväärse HTTPS-i paketipeegli valikuline järguargument.
+Ära kunagi lisa peegli mandaate järguargumentidesse.
 
-## Paigalda
+## Juuruta ja lähtesta
 
-Hoidla juurkataloogist:
+Järgmiste käskude käivitamiseks kasutage hoidla juurkaustas PowerShelli. Kasutage oma
+avalikku IPv4-aadressi privaatselt; ärge kleepige kontoteavet ega tokeneid
+Giti, probleemikirjeldustesse ega logidesse. `azd` salvestab keskkonnaväärtused ignoreeritud `.azure`
+kataloogi.
 
-```bash
-cd examples/database-app
+Provisionimine muudab Azure’i ressursse ja loob dokumenteeritud rollimäärangud.
+Vaadake mall ja kulumõjud enne käivitamist üle.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Vali toetatud piirkond. `sqlAdminLogin` vaikimisi on `sqladmin`; nõutav
-`sqlAdminPassword` on turvaline parameeter. Sisesta tugev parool vastamisel.
-Hoidu paigaldusvolituste talletamisest Git-is ja probleemide raportites. Praegune ühendus
-stringi interpolatsioon eeldab parooli ilma ühendusstringi eraldajateta, näiteks
-`;`; kohanda escapimist enne selliste väärtuste kasutamist.
+Kui seda küsitakse, vali toetatud piirkond. `AZURE_PRINCIPAL_ID`, mille pakub azd,
+saab SQL-i Entra administraatoriks. SQL-i paroolautentimine on keelatud.
+Taristu loomisel jääb konteineripildi viide ootele; veebisait hakkab pakkuma
+rakendust alles pärast `azd deploy` ehitab, laadib üles ja valib konteineripildi.
 
-Bicep määrab käivituskäsu, mis käitab `init_database()` **enne** Gunicorn
-töötajad alustavad. See on vajalik, sest `app:app` importimine ei täida
-Pythoni `if __name__ == '__main__'` plokki. Uuel andmebaasil loob algus
-`products` ja lisab viis rida. See on lihtne õpetamise seeme, mitte
-samaaegne migratsiooniraamistik; kasutage instantside laiendamisel korralikke migratsioone.
+See `postprovision` konks:
 
-Rakendus valib installitud Microsoft ODBC Driver 18, siis 17, kui ühendus
-string ei nimeta otseselt draiverit. Kui kumbki puudub, ebaõnnestub käivitamine
-toimimist lubava installimisveaga. Kontrollige draiveri olemasolu teie valitud
-App Service'i käituskeskkonnas, mitte ära eelda selle olemasolu.
+1. Ehitab rakenduse kujutisest kordumatu sildiga kohaliku koopia.
+2. Hangib teie Azure CLI seansist SQL-i jaoks piiratud juurdepääsutõendi, kasutades
+   ettevalmistatud tellimust.
+3. Edastab selle tõendi lühiajaliselt töötavale konteinerile, kasutades kanalit **stdin**, mitte käsuargumentidena,
+   keskkonnafailina, pildikihina ega juurutusväljunditena.
+4. Loob `dbo.products` ning lisab algandmetena viis rida ainult siis, kui tabel on tühi.
+5. Loob rakenduse hallatava identiteedi jaoks andmebaasi piires kasutaja ning annab
+   **SELECT-õiguse tabelile `dbo.products` ainult**. Selgesõnaline SID-põhine loomine väldib vajadust nõuda
+   SQL-serveri identiteedilt kataloogi lugemise õigusi. Hallatavate `TYPE = E`
+   identiteetide puhul kodeerib see SID identiteedi **client ID-d,**, mitte selle
+   object/principal ID-d. Hook loeb `WEB_IDENTITY_CLIENT_ID`; rakendus valib
+   sama identiteedi järgmise kaudu: `AZURE_CLIENT_ID`. Principal ID-d sobivad endiselt
+   Azure’i rollimäärangute jaoks, kuid neid ei tohi selle SQL-i SID-na kasutada.
+6. Kinnitab tehingu aatomiliselt või tõrke korral tühistab selle ning eemaldab seejärel oma konteineri ja
+   kordumatu sildiga kujutise. Tehinguline rakenduslukk järjestab algkäivituse käivitused.
+   Tehingu omandiõigus jääb ODBC-le (`autocommit=False` ja
+   `commit()`/`rollback()`); selgesõnalist SQL-i `BEGIN TRANSACTION` ei lisata lisaks.
+   Edu logitakse alles pärast tehingu kinnitamist ja ühenduse sulgemist.
 
-## Kontrolli
+Rakendus ei loo käivitamisel kunagi skeemi ega lisa algandmeid ning sellel puuduvad DDL-i/kirjutus
+õigused. Gunicorn teenindab lihtsalt päringuid. Käivitusprotsess proovib lühidalt SQL-i
+valmisolekut. Kui see ebaõnnestub, kontrollige oma CLI-identiteeti, SQL-i Entra administraatorit ja
+tulemüüri aadressi ning proovige siis uuesti:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Oodatud:
+Kustutamine/rakenduse identiteedi asendamine ei kaardista vaikselt olemasolevat
+SQL-kasutajat: alglaadimine nurjub, et administraator saaks selle kasutaja esmalt üle vaadata.
+Selle näidise vanemalt paroolipõhiselt versioonilt üleminekul tuleks kasutada
+**uut azd-keskkonda**; olemasoleva serveri autentimise ja kasutajate teisendamine
+on eraldi halduslik migratsioon.
 
-- `/` tagastab lõpp-punkti teabe.
-- `/health` tagastab 200 koos `{"status":"healthy","database":"connected"}`.
-- `/products` tagastab viis eelsätitud toodet uuelt andmebaasilt.
-- `/products/1` tagastab sülearvuti hinnaga 1299,99.
-- Olemasolematu toode tagastab 404 koos `{"error":"Product not found"}`.
+## Kontrolli juurutatud API-t
 
-API on ainult lugemiseks. POST/PUT/DELETE marsruuti ega brauseri kasutajaliidest ei ole.
-Andmebaasi ühenduse tõrge tagastab 503 `/health`; see ei ole edu.
+Pärast juurutamist kutsuge allpool toodud API otspunkte. API-l pole brauseriliidest ega kirjutamiseks mõeldud
+marsruute. Tühi tabel on lubatud; muutmata andmebaasis peaks olema viis
+toodet.
 
-## Failid ja konfiguratsioon
+`/health` kontrollib, kas rakendus saab päringuid teha **tegelikust products-tabelist**, mitte ainult
+ühendust avada. Seetõttu tuvastab see puuduva skeemi ja SELECT-õiguse puudumise
+ning ka ühenduse loomise tõrked.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` antakse turvalise Bicep parameetrina Web App moodulile
-ja salvestatakse App Service seadistustesse, mitte juurutamise väljunditesse.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` seadistab logi ekspordi.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` lubab serveripoolse sõltuvuste paigaldamise.
-Suvaliste `azd env` väärtuste määramine ei muuda automaatselt rakenduse seadistusi.
+Oodatud: home 200; health 200 koos `status: healthy`; viis toodet; sülearvuti hinnaga
+1299.99; puuduv ID 404. Andmebaasi tõrke korral tagastatakse health 503 ja query 500,
+üldiste veateadetega, mis ei avalda ühenduse/kontoandmeid.
 
-SQL tulemüüri `0.0.0.0` reegel lubab ühendusi **Azure teenustest,
-kaasa arvatud teiste klientide tellimustest**, SQL autentimise alusel. See ei ole
-piiratud ainult selle rakenduse või tellimusega. SQL avaliku võrgu juurdepääs on lubatud.
-Kasuta tootmises hargnenud võrgustikku ja mitte-admin-rakenduse identiteeti.
+## Kohalik valideerimine ilma Azure’ita
 
-## Kohalik arendus
+Need käsud koostavad tegeliku käituskeskkonna ja käivitavad standardteegi ühiktestid.
+Testides simuleeritakse SQL-ühendusi ja autentimisandmeid, **mitte** Flaski marsruutimist ega vastuse
+serialiseerimist. Azure’i sisselogimist, SQL-teenust, saladust ega telemeetriasihtkohta ei ole
+vaja.
 
-Kasuta Python 3.11 ja paigaldatud Microsoft SQL ODBC draiverit:
+Allolev HTTP-fixture kasutab sõnaselgelt **matkitud SQL-i**: see kontrollib Gunicorni ja
+HTTP-lepingut, mitte Azure SQL-i autentimist ega SQL-i süntaksit. Testifailid jäetakse
+rakenduse tõmmisest välja.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+Töötava kohaliku HTTP-teenuse kiirkontrolliks vali kordumatu konteineri nimi ja kasutamata port:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Oodake enne päringute tegemist hetk, kuni Gunicorn käivitub. Tõrgete kontrollimiseks,
+käivitage pilt tavapäraselt **ilma SQL-i seadeteta**: `/` on endiselt 200 ja `/health`
+tagastab 503. Tahtlikult puudub käitusaegne lüliti, mis lubaks võltsandmebaasi.
+
+Koosta taristu ilma ettevalmistamiseta:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Kohalik arendus päris SQL-iga
+
+Kasuta natiivseks arenduseks installitud Python 3.15 ja Microsoft ODBC Driver 18.
+Rakendus kasutab sinu Azure CLI identiteeti, kui `AZURE_CLIENT_ID` pole määratud. Azure määrab
+selle muutuja väärtuseks juurutatud konteinerile määratud hallatud identiteedi.
+
+Logige sisse ettevalmistatud SQL-i Entra administraatorina või paluge administraatoril
+luua eraldi arendajakonto sobivate andmebaasiõigustega. Veenduge,
+et arendaja tulemüürireegel vastab teie praegusele väljaminevale aadressile.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Asenda kohakohtade väärtused turvaliselt. Kopeeritud `.env` faili **ei laadita automaatselt**
-selle rakenduse poolt. Ekspordi muutujad oma hetke kestasse.
-Azure SQL kasutamisel sülearvutist lubage ajutiselt ainult oma avalik IP:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Eemalda reegel pärast testimist:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Valikuline konteineri test sellest näitedirektoriumist:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-See pilt paigaldab Draiver 18, kasutades Debian 12 pakettide hoidlat, mis sobib selle
-Bookworm baasiga, initsialiseerib andmebaasi ühe korra ja käivitab seejärel Gunicorni.
+`.env.sample` on viide, **mida ei laadita automaatselt**. Rakendus koostab
+krüptitud ühendusstringi eraldi hostinimest ja/andmebaasi sätetest ning annab
+iga ühenduse jaoks uue Entra juurdepääsutõendi. ODBC-ühenduste puhverdamine on keelatud, et
+suletud tõendiga autentitud ühendusi ei kasutataks ootamatult uuesti.
 
 ## Jälgimine ja tõrkeotsing
 
-Lülita sisse/kuula App Service failisüsteemi rakenduse logisid käivitamise diagnoosimisel:
+Rakendus kasutab **Microsoft OpenTelemetry Distro**, mida nüüd soovitab
+Microsoft Learn uue Pythoni instrumenteerimiseks ja OpenCensuse migratsioonide jaoks.
+See lähtestatakse enne Flaski ja valib ainult nimega `database_app` logija.
+Application Insightsi sätted antakse taristu kaudu; ühendusstringe ei salvestata
+versioonihaldusesse ega kuvata juurutamise väljundites.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Automaatne Flaski päringute telemeetria ja nimega rakenduselogid on lubatud, kui
+`APPLICATIONINSIGHTS_CONNECTION_STRING` on olemas. See **ei** konfigureeri
+SQL-i auditeerimist, SQL-i sõltuvusspane, hoiatusi ega privaatvõrku. Kohalikud testid
+jätavad telemeetria keelatuks. Ärge lähtestage samas protsessis nii Microsofti kui ka Azure Monitori
+distributsioone ega lubage App Service’i dubleeritud automaatinstrumentimist.
 
-See kood ekspordib rakenduse **logi jälgi** läbi pärandatud OpenCensus käsitleja.
-See ei seadista automaatset Flask päringu/sõltuvuste jälgimist, Live Metrics,
-SQL auditeerimist, diagnostika seadeid ega hoiatusi. Need nõuavad eraldi seadistust.
-Uue instrumentatsiooni jaoks eelista Azure Monitor OpenTelemetryd.
-
-Application Insights Logsis pärast API-päringute tegemist:
+Pärast päringute tegemist vaadake Application Insightsi logisid, arvestades andmete sisselugemise viivitusega:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Võta arvesse tarne viivitust. Päringu tabeli või Live Metrics aktiivsus ei ole lõpetamise
-kriteerium selle logipõhise instrumentatsiooni jaoks.
+• **Pildi juurutamine nurjub:** Kontrollige azd versiooni, Dockerit, ACR-i lõpp-punkti väljundit ja registri rollimäärangu levikut. Proovige uuesti `azd deploy` pärast levikut; ärge lubage registri administraatoriparoole.
+• **ODBC vead:** Pilt installib Driver 18 ja `libgssapi-krb5-2`. Natiivseks arenduseks on vaja sama toetatud draiverit; ainult pyodbc installimisest ei piisa.
+• **Alglaadimine nurjub:** Veenduge, et CLI identiteet ja tellimus vastavad azd-le, ning kontrollige `SQL_CLIENT_IP`, seejärel käivitage hook uuesti. Hook peidab tahtlikult toormandaadi- ja draiverierandid/draiveri erandid.
+  Tõrgete korral kuvatakse ainult SQLSTATE ja numbrilised SQL-i veakoodid, mitte draiveri
+  teade. SQLSTATE `42000` koos SQL-koodiga `40615` viitab SQL-i tulemüüri tõkkele.
+  Puhverserveri kaudu kasutatav HTTPS-i echo-IP-teenus võib näidata teistsugust avalikku
+  IP-aadressi kui SQL-i/TDS-ühenduse väljaminev aadress. Kontrollige tegelikku
+  SQL-kliendi väljaminevat aadressi privaatselt ja lubage ainult see täpne IPv4-aadress;
+  ärge kunagi laiendage tõrkeotsingu ajaks tulemüüri kõigile klientide aadressidele.
+• **Tervisekontrolli 503:** Kontrollige skeemi, contained user SID-d, SELECT-õigust ja SQL-i tulemüüri. Ärge kunagi lülitage ühenduse vea vältimiseks TLS-i kontrollimist välja.
+  Käitusaja logid sisaldavad ainult SQLSTATE-t ja numbrilisi SQL-koode. Sisselogimistõrgete korral
+  veenduge, et SQL-i SID kodeerib valitud hallatava identiteedi **kliendi ID.**.
+  Alglaadimine lükkab tahtlikult tagasi olemasoleva kasutaja, kelle SID on erinev;
+  administraator peab selle näidiskasutaja üle vaatama ja uuesti looma, mitte seda vaikselt
+  ümber siduma.
+• **Skeemimuudatused:** Uuendage administraatori alglaadimise/migratsioone ja käivitage hook uuesti. `azd deploy` üksi ei saa tahtlikult skeemi muuta.
 
-- **Draiver puudub:** kontrolli `pyodbc.drivers()` käitusaegset ja paigalda toetatud Microsoft ODBC draiver.
-  Puhas Python pakett ei ole piisav.
-- **Ühenduse tõrge:** kontrolli SQL seadeid, mandaatide, tulemüüri ja valitud
-  tellimust. Ei tohi keelata krüpteerimist vea möödahiilimiseks.
-- **Puuduv toodete tabel:** veendu, et Bicep käivituskäsk oli juurutatud;
-  ainult `gunicorn app:app` käivitamine vahele jätab initsialiseerimise.
-- **Paketi ehituse tõrge:** kasuta Python 3.11 või paku natiivset ehitusnõudeid.
-- **Nullhinnaga andmed:** null on kehtiv kümnendväärtus; see peab seriaalima kui 0.0,
-  mitte `null`.
+## Harjutused, kulud ja koristamine
 
-## Praktikaülesanded
+Proovi puuduva toote ID-d, seejärel määra SQL Query
+Editoris administraatorina toote hinnaks null. `/products/1` peaks tagastama `0.0`, mitte `null`.
+Taasta pärast seda algne hind. Ära harjuta tootmisandmetega.
 
-### Ülesanne 1: Kontrolli puuduva toote käitumist
+B1 App Service, Basic SQL ja Basic ACR toovad kaasa jooksvaid tasusid; Log Analyticsi
+andmete sissevõtt ja salvestamine võivad kulusid lisada. Veebirakenduse peatamine ei peata App Service’i
+plaani tasusid. Vaadake [hinnakalkulaatorit](https://azure.microsoft.com/pricing/calculator/).
 
-**Alguspunkt:** juurutatud API ja `WEB_URL` eespool.
-**Eesmärk:** eristada puuduolevat rida katkises andmebaasis.
-Tee päringud `/health` ja `/products/999` kasutades ülaltoodud käske.
-**Edu kriteeriumid / vastus:** olek 200, olemasolemata toode 404 (mitte 500 ega 503).
-**Tavaline probleem:** eeldada, et mitteleidmine tõestab SQL ühenduse katkemist.
+**Õpetamise otseteed:** SQL-i avalik võrgundus on lubatud. `AllowAzureServices`
+lubab Azure'ist lähtuvat liiklust teiste klientide tellimustest ning
+see rakendus, millele kehtib endiselt Entra autoriseerimine. `DeveloperBootstrap` lubab teie
+üks antud IP-aadress ja jääb püsima, nii et alglaadimise uuesti käivitamisel/kohalik arendus toimib.
+Eemaldage see reegel, kui seda enam vaja pole, või eemaldage kogu näidis käsuga azd.
+Tootmiskeskkonnas on vaja ka API autentimist, privaatset/ulatuselt piiratud võrgundust, ametlikke
+migratsioone, vaadeldavuse ülevaatust, varundamise/ja taastamise testimist ning sõltuvuste uuendamist.
 
-### Ülesanne 2: Muuda eelsätitud väärtust
-
-**Alguspunkt:** Azure SQL Query Editor, ühendatud näidandmebaasiga.
-**Eesmärk:** näidata, et API andmed salvestatakse SQL-s, mitte protsessi mällu.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Tee päring `${WEB_URL}/products/1`. **Edu kriteeriumid:** hind on `0.0`, mitte `null`.
-Taasta väärtus:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Tavaline probleem:** Python seemne nimekirja muutmine ei uuenda juba SQL-s olevaid ridu.
-Ära käivita skeemi/andmeülesandeid tootmisandmebaasi vastu.
-
-### Ülesanne 3: Lisa ainult lugemiseks loendamise lõpp-punkt
-
-**Alguspunkt:** `src/web/app.py`.
-**Eesmärk:** laiendada API-d parameetrita agregaatpäringuga.
-Lisa see enne `if __name__ == '__main__':` plokki:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Käivita `azd deploy web`, seejärel tee päring `${WEB_URL}/product-count`.
-**Edu kriteeriumid:** 200 koos `{"count":5}` puutumata eelsätitud andmebaasil.
-**Tavaline probleem:** marsruudi muutmine, aga ununeb uuesti juurutada.
-Tootmises lisa vea käitlemine/testid; see lühike ülesanne keskendub päringule.
-
-## Kulud, tootmislüngad ja puhastus
-
-B1 App Service ja Basic andmebaas arveldatakse dokumendi olemasolu ajal. Veebirakenduse
-peatamine EI peata App Service plaani arveldamist. Logid ja salvestus võivad lisakulusid lisada.
-Kasuta [Azure hinnakalkulaatorit](https://azure.microsoft.com/pricing/calculator/)
-kehtiva piirkondliku hinnastamise jaoks. Vahetus F1 vastu nõuab ka `alwaysOn` keelamist;
-see ei ole ühe reale sobiv asendus. SQL serverless pole automaatselt tasuta.
-
-Tootmine hõlmab minimaalsete õigustega rakenduse identiteeti (mitte SQL administraator),
-autentimist/autorisatsiooni, privaatvõrku, turvalisi migratsioone, ühenduse
-haldust, telemeetriat, auditeerimist, hoiatusi, teste ja taastamisprotseduure.
-Redis vahemälu ja täiendavad tabelid on arendusideed, mitte rakendatud ülesanded.
-
-Selle näitedirektoriumi juurest:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Vaata kustutamise päring üle ja veendu, et pühendatud ressursirühm on eemaldatud.
-Ära kustuta gruppe, mis sisaldavad mitteseotud andmeid.
+Vaadake kustutamise viip üle ja eemaldage ainult näidise jaoks eraldatud ressursid.
+Eemaldage oma kohalik testpilt käsuga `docker image rm database-app:local`.
 
-[Konteineri näited](../../../../examples/container-app) ·
-[AI arendus](../../docs/chapter-02-ai-development/README.md) ·
-[Kursuse avaleht](../../README.md) · [Teata probleemist](https://github.com/microsoft/AZD-for-beginners/issues)
+## Ametlikud viited
+
+Teostust hinnati nende allikate põhjal kuupäeval **2026-12-10**.
+Pilve juurutamine, Entra autentimine/õigused ja telemeetria vastuvõtt vajavad endiselt
+kontrollimiseks päris tellimust; kohalikud maketid ei tõesta neid.
+
+• [Pythoni stabiilsed väljalasked](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: Pythoni seadistamine](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Microsoft OpenTelemetry Distro lähtekood](https://github.com/microsoft/opentelemetry-distro-python)
+• [App Service’i konteinerid azd-ga](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [azd konksud](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [ODBC Driver 18 Linuxis](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [ODBC Entra juurdepääsutõendid](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER koos SID-i ja TYPE-iga](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Azure SQL Entra konfiguratsioon](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Konteinerite näited](../../../../examples/container-app) · [Kursuse avaleht](../../README.md)
 
 ---
 

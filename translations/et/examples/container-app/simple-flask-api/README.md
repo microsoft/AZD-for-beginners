@@ -28,12 +28,12 @@ nõuab jagatud püsivat salvestust. API-l puudub autentimine ja autoriseerimine.
 ## Eeldused
 
 - [Praegune stabiilne azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (vabastusaegne versioon: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) kontrolliks.
-- Docker koos tema daemoniga töös; see on vajalik vaikimisi kohalikuks pildi koostamiseks.
-- Azure'i tellimus, ressursi loomise õigused ja Container Apps piirkondlik limiit.
-- Bash neid käske jooksutamiseks (või oma ekvivalentne PowerShell).
-- Python 3.11 valikulise kohaliku arenduse jaoks.
+  (ülevaatuse ajal kinnitatud väljalase, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) kontrollimiseks.
+- Docker koos töötava deemoniga; see on vajalik vaikimisi kohaliku konteineripildi koostamiseks.
+- Azure'i tellimus, ressursside loomise ja rollide määramise õigused ning Container Appsi piirkondlik kvoot.
+- Bash alltoodud käskude jaoks (või samaväärne PowerShell).
+- Python 3.15 valikuliseks kohalikuks arenduseks.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Algne loomine kasutab avalikku hello-world pilti, mis kuulab pordil 80.
 mis vahetab pildi, sisenemise ja kontrollid pordi 8000 vastu.
 Ära kustuta neid juurutamisparameetreid.
 
+Integreerimiseks jäävad peamisteks Bicepi sisenditeks `environmentName`, `location`,
+ja valikuline `apiImage`. `main.parameters.json` seob need `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, ja `SERVICE_API_IMAGE_NAME` (algkäivituse varuvariandiga).
+Teenuse juurutamisel kasutatakse peamisi väljundeid `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, ja `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Kasuta `API_NAME`, `API_ENDPOINT`, ja `AZURE_RESOURCE_GROUP` kontrollimiseks.
+Uusi kasutaja esitatud mandaate ega provisioneerimisparameetreid pole.
+
 ## Kontrolli CRUD-i
 
 Käivita järgnevad käsud järjest, kui sama koopia on aktiivne:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Edu: POST 201, lugemine/PUT 200, DELETE 204 ilma sisuta, seejärel puuduv ese 404.
-Vigane/mitteobjektiline JSON või tühi nimi tagastab 400.
-Kui ese kaob päringute vahel, kontrolli taaskäivitust või nullini skaleerimist;
-see on tahtlik sisemälu piirang, mitte püsivus.
+Edu: POST 201, lugemispäringud/PUT 200, DELETE 204 ilma kehata, seejärel puuduva üksuse korral 404.
+Vigased/mitteobjektne JSON, tühi/stringitüübita nimi või stringitüübita kirjeldus
+tagastab 400. Vigased päringud ei loo üksusi ega muuda neid.
+Kui üksus kaob päringute vahel, kontrollige taaskäivitust või nullini skaleerimist;
+see on tahtlik mälusisene piirang, mitte püsisalvestus.
 
 | Lõpp-punkt | Meetodid |
 |---|---|
@@ -115,6 +124,12 @@ kasuta Container Apps/Log Analytics-i standartväljundi logide jaoks.
 Muuda `infra/app/api.bicep` CPU/mälu, koopiate limiite või skaleerimisreegleid, seejärel
 käivita `azd up`. Vaikesätted on 0.5 vCPU, 1 GiB, miinimum 0 / maksimum 1 koopia ja
 50 samaaegset HTTP päringut. Nullini skaleerimine võib lisada külma käivituse latentsust.
+
+Registri administraatori paroolid on keelatud. Rakendus hangib privaatsed konteineritõmmised, kasutades selle
+enda hallatavat identiteeti ja registri ulatusega `AcrPull` määrangut. Säilitage identiteet
+ja rollimäärang koos rakenduse mooduliga selle näite kohandamisel.
+Keskkonnanimed on piiratud 25 tähemärgiga, et genereeritud rakenduse nimi mahuks
+Container Appsi 32 tähemärgi piirangu sisse.
 
 Suvalised `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` või
 `SCALE_TO_ZERO_TIMEOUT` väärtused ei ole **kaardistatud sellele mallile ega rakendusele**.
@@ -144,6 +159,7 @@ Sellest näidiskataloogist:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Või koosta ja käivita tegelik pilt:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Eeldatav lähtekoodi testimise tulemus: viis testi läbivad. Need hõlmavad CRUD-i, vigast JSON-i,
+vigaseid sisendeid ilma muudatusteta, tervisekontrolli ja puuduvaid marsruute. Konteineripilt töötab mittejuurkasutajana ühe Gunicorni tööprotsessiga; ära suurenda töötajate arvu ilma
+protsessisisest sõnastikku välja vahetamata. Vaata
+versiooni- ja HTTP-testimise juhendist [versiooni- ja HTTP-testimise juhend](../README.md#versions-and-local-regression-checks)
+fikseeritud väljalasete, ametlike viidete, peegli seadistamise ja päris konteineritega tehtavate testide kohta.
 
 Kui teed pärast esmast juurutamist ainult koodimuudatusi, käivita `azd deploy api`.
 Bicep muudatuste korral käivita `azd up`, et uuesti luua ja juurutada.

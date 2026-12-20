@@ -1,156 +1,172 @@
-# Study Guide - Comprehensive Learning Objectives
+# Study Guide - Complete Learning Objectives
 
-**Learning Path Navigation**
+**How to Navigate Learning Path**
 - **📚 Course Home**: [AZD For Beginners](../README.md)
 - **📖 Start Learning**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Progress Tracking**: [Course Completion](../README.md#-course-completion--certification)
+- **🎯 Track Progress**: [Course Completion](../README.md#-course-completion--certification)
 
 ## Introduction
 
-Dis kain study guide get all di important learning goals, key ideas dem, practice exercises, and assessment materials wey go help you sabi Azure Developer CLI (azd) well well. Use dis guide to dey track how far you don go and make sure say you don cover all di important tori dem.
+This complete study guide get structured learning objectives, key concepts, practice exercises, and assessment materials wey go help you master Azure Developer CLI (azd). Use this guide to track your progress and make sure say you don cover all the important topics.
 
 ## Learning Goals
 
-If you finish dis study guide, you go:
-- Sabi all di basic and advanced tori dem of Azure Developer CLI
-- Develop practical skills for deploying and managing Azure apps
-- Build confidence to troubleshoot and make deployments beta
-- Understand how to deploy production-ready apps and security matter them
+When you complete this study guide, you go:
+- Master all basic and advanced concepts of Azure Developer CLI
+- Build practical skills to deploy and manage Azure applications
+- Get confidence to troubleshoot and improve deployments
+- Understand production-ready deployment practices and security matters
 
 ## Learning Outcomes
 
-After you complete all di sections inside dis guide, you go fit:
-- Design, deploy, and manage full app architectures using azd
-- Implement complete monitoring, security, and ways to reduce cost
-- Troubleshoot difficult deployment wahala by yourself
-- Create custom templates and join azd community work
+After you complete every section of this study guide, you go fit:
+- Design, deploy, and manage complete application architectures with azd
+- Use complete monitoring, security, and cost-optimization strategies
+- Troubleshoot complex deployment problems by yourself
+- Create custom templates and contribute to the azd community
 
-## 8-Chapter Learning Structure
+## Learning Structure for 8 Chapters
+
+Use the [dated sample validation record](../examples/VALIDATION.md) together with
+this guide. The December baseline na **azd 1.40.2**; the Foundry bundle
+**1.37.0 minimum** no be claim say na the latest version. Smoke test na small check
+of real service wey dey run, like the health response. Build wey succeed
+by itself no prove say the service don deploy or dey work.
+
+Start with the [local application learning path](../examples/README.md#recommended-learning-path).
+Use generated inputs and Microsoft Entra identity authentication, no be saved API
+keys or real customer data. The retail scaffold and external projects get
+different implementation, package-network, and deployment limits; use their
+recorded evidence to choose exercise, no be to assume every example fit
+run as e be without changes.
 
 ### Chapter 1: Foundation & Quick Start (Week 1)
-**Duration**: 30-45 minutes | **Complexity**: ⭐
+**Duration**: 75-120 minutes, including the first deployment | **Complexity**: ⭐
 
 #### Learning Objectives
-- Understand Azure Developer CLI main concepts and word dem
-- Successfully install and set up AZD for your development machine
-- Deploy your first app using template wey dey
-- Use the AZD CLI command line interface well well
+- Understand the main concepts and terms for Azure Developer CLI
+- Install and configure AZD well for your development platform
+- Deploy your first application with an existing template
+- Use the AZD command-line interface well
 
 #### Key Concepts to Master
 - AZD project structure and components (azure.yaml, infra/, src/)
 - Template-based deployment workflows
-- Basic environment settings
-- Managing resource group and subscription
+- Basic environment configuration
+- Resource group and subscription management
 
 #### Practical Exercises
-1. **Installation Verification**: Install AZD and check am with `azd version`
-2. **First Deployment**: Deploy todo-nodejs-mongo template well
-3. **Environment Setup**: Set your first environment variables
-4. **Resource Exploration**: Use Azure Portal to navigate deployed resources
+1. **Confirm Installation**: Install AZD and confirm am with `azd version`
+2. **First Deployment**: Deploy the [local Flask API](../../../examples/container-app/simple-flask-api) and confirm say e health and CRUD responses dey work; no start from the archived todo templates
+3. **Set Up Environment**: Configure your first environment variables
+4. **Explore Resources**: Check the deployed resources for Azure Portal
+5. **Development Environment**: Check `azd version` inside the [dev container](../docs/chapter-01-foundation/dev-containers.md); tell the difference between image-build success, post-create setup, and interactive startup
+6. **Confirm Cleanup**: Review `azd down` for the environment wey you choose and confirm say the resources don disappear; no automatically purge or delete projects wey people don reuse
 
 #### Assessment Questions
-- Wetin be di main parts of AZD project?
-- How you go start new project from template?
-- Wetin make `azd up` and `azd deploy` different?
-- How you fit manage many environments inside AZD?
+- Wetin be the main components of an AZD project?
+- How you go start new project from a template?
+- Wetin be the difference between `azd up` and `azd deploy`?
+- How you dey manage plenty environments with AZD?
 
 ---
 
 ### Chapter 2: AI-First Development (Week 2)
-**Duration**: 4-5 hours including workshop | **Complexity**: ⭐⭐
+**Duration**: 4-5 hours, including the workshop | **Complexity**: ⭐⭐
 
 #### Learning Objectives
-- Join Microsoft Foundry services with AZD workflow dem
+- Connect Microsoft Foundry services with AZD workflows
 - Use the GA `microsoft.foundry` bundle with AZD 1.37.0+ for hosted-agent development
-- Deploy and set AI-powered applications
-- Sabi how RAG (Retrieval-Augmented Generation) dey work
-- Manage AI model deployment and scaling
+- Deploy and configure AI-powered applications
+- Understand RAG (Retrieval-Augmented Generation) implementation patterns
+- Manage AI model deployments and scaling
 
 #### Key Concepts to Master
-- Microsoft Foundry Models service join and API management
-- AI Search setup and vector indexing
-- Model deployment plans and capacity planning
-- AI app monitoring and make performance beta
-- Local Agent Inspector vs cloud traces, source-code deployment, and evaluation assets inside version control
+- Microsoft Foundry Models service integration and API management
+- AI Search configuration and vector indexing
+- Model deployment strategies and capacity planning
+- AI application monitoring and performance improvement
+- Local Agent Inspector versus cloud traces, source-code deployment, and evaluation assets for version control
 
 #### Practical Exercises
-1. **AI Chat Deployment**: Deploy azure-search-openai-demo template
-2. **RAG Implementation**: Configure document indexing and retrieval
-3. **Model Configuration**: Set up different AI models wey get different purposes
-4. **AI Monitoring**: Use Application Insights for AI workloads
-5. **GA Hosted Agent**: Follow the [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); compare local and cloud responses, review evaluation result, and confirm who clean am up
+1. **Passwordless Chat**: Follow the [local chat CLI](../../../examples/azure-openai-chat) to create its dedicated resources and confirm synthetic response and conversation history
+2. **Optional RAG Project**: Review the [Search + OpenAI deployment plan](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) before you index generated documents; its backend image build no confirm say the whole application dey work
+3. **Model Configuration**: Set up plenty AI models for different purposes
+4. **AI Monitoring**: Set up Application Insights for AI workloads
+5. **GA Hosted Agent**: Follow the [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); compare local and cloud responses, check one evaluation result, and confirm who dey responsible for cleanup
 
 #### Assessment Questions
-- How you fit configure Microsoft Foundry Models service inside AZD template?
-- Wetin be di important parts for RAG architecture?
+- How you go configure Microsoft Foundry Models services inside an AZD template?
+- Wetin be the main parts of RAG architecture?
 - How you dey manage AI model capacity and scaling?
-- Wetin monitoring metrics dey important for AI app dem?
-- Which extensions dey inside `microsoft.foundry`, and why dem dey install evaluation apart?
-- Why local agent tests still dey cause Azure model charges?
-- Wetin `azd down` dey leave behind when you reuse existing Foundry project?
+- Which monitoring metrics matter for AI applications?
+- Which extensions dey inside `microsoft.foundry`, and why dem dey install evaluations separately?
+- Why local agent tests still dey cost Azure model charges?
+- Wetin `azd down` leave behind when you reuse existing Foundry project?
+- Why local chat CLI wey dey work no prove say dem don deploy hosted-agent or RAG application?
 
 ---
 
 ### Chapter 3: Configuration & Authentication (Week 3)
-**Duration**: 45-60 minutes | **Complexity**: ⭐⭐
+**Duration**: 90-150 minutes, including integration practice | **Complexity**: ⭐⭐
 
 #### Learning Objectives
-- Master environment configuration and how to manage am well
-- Use secure authentication ways and managed identity
-- Arrange resources with correct naming system
-- Set multi-environment deployments (dev, staging, prod)
+- Master environment configuration and management strategies
+- Use secure authentication patterns and managed identity
+- Arrange resources with correct naming conventions
+- Configure deployments for multiple environments (dev, staging, prod)
 
 #### Key Concepts to Master
-- Environment hierarchy and configuration order
-- Managed identity and service principal for authentication
-- Use Key Vault for secrets management
-- Parameter management for each environment
+- Environment hierarchy and configuration precedence
+- Managed identity and service principal authentication
+- Key Vault integration for secrets management
+- Manage parameters for each environment
 
 #### Practical Exercises
-1. **Multi-Environment Setup**: Set up dev, staging, and prod environments
+1. **Set Up Multiple Environments**: Configure dev, staging, and prod environments
 2. **Security Configuration**: Use managed identity authentication
-3. **Secrets Management**: Connect Azure Key Vault for sensitive info
-4. **Parameter Management**: Create environment-specific configs
+3. **Secrets Management**: Connect Azure Key Vault for sensitive data
+4. **Parameter Management**: Create configurations for each environment
 
 #### Assessment Questions
-- How you fit configure different environments for AZD?
-- Wetin be benefit of managed identity over service principals?
-- How you dey keep app secrets safely?
-- How configuration hierarchy dey inside AZD?
+- How you go configure different environments with AZD?
+- Wetin be the benefits of managed identity compared to service principals?
+- How you go manage application secrets securely?
+- Wetin be the configuration hierarchy for AZD?
 
 ---
 
 ### Chapter 4: Infrastructure as Code & Deployment (Week 4-5)
-**Duration**: 1-1.5 hours | **Complexity**: ⭐⭐⭐
+**Duration**: 2-3 hours to read; give yourself extra time for deployment | **Complexity**: ⭐⭐⭐
 
 #### Learning Objectives
-- Create and customize Bicep templates for infrastructure
+- Create and customize Bicep infrastructure templates
 - Use advanced deployment patterns and workflows
-- Understand how to provision resources well well
-- Design scalable architectures with many services
+- Understand strategies for provisioning resources
+- Design scalable architectures with multiple services
 
-- Deploy containerized apps wit Azure Container Apps and AZD
+- Deploy containerized applications with Azure Container Apps and AZD
 
 
 #### Key Concepts to Master
-- Bicep template structure and beta practice dem
-- Resource dependencies and order for deployment
+- Bicep template structure and best practices
+- Resource dependencies and deployment order
 - Parameter files and template modularity
 - Custom hooks and deployment automation
-- Container app deployment styles (quick start, production, microservices)
+- Container app deployment patterns (quick start, production, microservices)
 
 #### Practical Exercises
-1. **Custom Template Creation**: Build multi-service app template
-2. **Bicep Mastery**: Create modular, reusable infrastructure parts
-3. **Deployment Automation**: Use pre/post deployment hooks
+1. **Create Custom Template**: Build template for application with multiple services
+2. **Master Bicep**: Create modular infrastructure components wey you fit reuse
+3. **Deployment Automation**: Use pre/and post-deployment hooks
 4. **Architecture Design**: Deploy complex microservices architecture
-5. **Container App Deployment**: Deploy [Simple Flask API](../../../examples/container-app/simple-flask-api) and [Microservices Architecture](../../../examples/container-app/microservices) using AZD
+5. **Container App Deployment**: Deploy the [Simple Flask API](../../../examples/container-app/simple-flask-api) and [Microservices Architecture](../../../examples/container-app/microservices) examples with AZD
 
 #### Assessment Questions
-- How you create custom Bicep templates for AZD?
-- Wetin be best practice for organizing infrastructure code?
-- How you fit manage resource dependencies for templates?
-- Wetin kind deployment patterns dey support zero-downtime updates?
+- How you go create custom Bicep templates for AZD?
+- Wetin be the best ways to arrange infrastructure code?
+- How you dey handle resource dependencies inside templates?
+- Which deployment patterns fit support updates without downtime?
 
 ---
 
@@ -159,59 +175,62 @@ After you complete all di sections inside dis guide, you go fit:
 
 #### Learning Objectives
 - Design and build multi-agent AI architectures
-- Orchestrate agent coordination and their communication
-- Deploy production-ready AI solutions with monitoring
+- Coordinate how agents work and communicate
+- Identify the implementation and monitoring work wey you need before production
 - Understand agent specialization and workflow patterns
-- Combine containerized microservices as part of multi-agent solutions
+- Connect containerized microservices as part of multi-agent solutions
 
 #### Key Concepts to Master
 - Multi-agent architecture patterns and design principles
 - Agent communication protocols and data flow
 - Load balancing and scaling strategies for AI agents
 - Production monitoring for multi-agent systems
-- Service-to-service communication in container environments
+- Communication between services in containerized environments
 
 #### Practical Exercises
-1. **Retail Architecture Review**: Check retail blueprint and find which app parts must dey work before deployment
-2. **Agent Customization**: Change how Customer and Inventory agents dey behave
-3. **Architecture Scaling**: Implement load balancing and auto-scaling
-4. **Production Monitoring**: Set up full monitoring and alerting system
-5. **Microservices Integration**: Add [Microservices Architecture](../../../examples/container-app/microservices) example to support agent-based workflows
+1. **Review Retail Architecture**: Study the retail blueprint and identify the application components wey need implementation before deployment
+2. **Agent Design**: Write down the Customer and Inventory agent behavior as implementation work; the retail containers no get agent code
+3. **Scale Architecture**: Draft load-balancing and failover tests instead of assuming say dem don provide am
+4. **Production Monitoring**: Define monitoring and alerting needs; provisioning Application Insights no automatically instrument an application
+5. **Microservices Integration**: Extend the [Microservices Architecture](../../../examples/container-app/microservices) example to support agent-based workflows
+6. **Optional Model Smoke Test**: Review the retail [synthetic inference checker](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) after provisioning wey get separate approval; all four deployments dey required, and model inference no be end-to-end agent test
 
 #### Assessment Questions
-- How you go design better multi-agent communication ways?
-- Wetin be key points to think about when scaling AI agent workload?
-- How you go monitor and debug multi-agent AI systems?
-- Which production patterns fit to make AI agents reliable?
+- How you go design effective communication patterns between multiple agents?
+- Wetin be the main things to consider when scaling AI agent workloads?
+- How you dey monitor and debug multi-agent AI systems?
+- Which production patterns dey make AI agents reliable?
 
 ---
 
 ### Chapter 6: Pre-Deployment Validation & Planning (Week 8)
-**Duration**: 1 hour | **Complexity**: ⭐⭐
+**Duration**: 2-4 hours to read; give extra time for adapted lab | **Complexity**: ⭐⭐
 
 #### Learning Objectives
-- Do thorough capacity planning and resource checks
-- Pick correct Azure SKUs to reduce cost
-- Use automated pre-deployment checks and validation
-- Plan deployment with cost-saving steps
+- Do full capacity planning and validate resources
+- Choose the best Azure SKUs to save cost
+- Set up automated pre-flight checks and validation
+- Plan deployments with cost-saving strategies
 
 #### Key Concepts to Master
 - Azure resource quotas and capacity limits
-- How to pick SKU and optimize cost
+- SKU selection criteria and cost optimization
 - Automated validation scripts and testing
-- Deployment plan and risk check
+- Deployment planning and risk assessment
 
 #### Practical Exercises
-1. **Capacity Analysis**: Check resource needs for your apps
-2. **SKU Optimization**: Compare and select cost-saving service tiers
-3. **Validation Automation**: Use pre-deployment check scripts
-4. **Cost Planning**: Make deployment cost estimate and budget
+1. **Capacity Analysis**: Analyze resource needs for your applications
+2. **Improve SKU Choice**: Compare and choose service tiers wey cost less
+3. **Automate Validation**: Set up pre-deployment check scripts
+4. **Plan Cost**: Estimate deployment costs and create budgets
 
 #### Assessment Questions
-- How you fit check Azure capacity before deployment?
-- Wetin dey affect SKU choice decisions?
-- How you fit automate pre-deployment validation?
-- Which kind strategies fit help save deployment cost?
+- How you go confirm Azure capacity before deployment?
+- Wetin dey affect decisions about SKU selection?
+- How you go automate pre-deployment validation?
+- Which strategies fit help reduce deployment costs?
+- Why ARM validation and available model quota fit pass, while service still reject provisioning?
+- Wetin you suppose do when Azure report account-level provisioning restriction instead of capacity shortage?
 
 ---
 
@@ -219,28 +238,29 @@ After you complete all di sections inside dis guide, you go fit:
 **Duration**: 1-1.5 hours | **Complexity**: ⭐⭐
 
 #### Learning Objectives
-- Develop step-by-step debugging methods for AZD deployments
-- Solve common deployment and configuration problems
-- Debug AI-specific wahala and performance issues
-- Use monitoring and alerting to catch problems early
+- Build systematic ways to debug AZD deployments
+- Fix common deployment and configuration problems
+- Debug AI-specific problems and performance issues
+- Set up monitoring and alerts to find problems early
 
 #### Key Concepts to Master
-- Diagnostic ways and logging methods
-- Common failures and how to solve dem
-- Performance monitoring and ways to improve
-- Incident response and recovery steps
+- Diagnostic techniques and logging strategies
+- Common failure patterns and how to fix dem
+- Performance monitoring and improvement
+- Incident response and recovery procedures
 
 #### Practical Exercises
-1. **Diagnostic Skills**: Practice with purposely broken deployments
-2. **Log Analysis**: Use Azure Monitor and Application Insights well
-3. **Performance Tuning**: Make slow apps faster
-4. **Recovery Procedures**: Do backup and disaster recovery plan
+1. **Diagnostic Skills**: Practice with deployments wey get problems on purpose
+2. **Analyze Logs**: Use Azure Monitor and Application Insights well
+3. **Improve Performance**: Make applications wey dey slow work better
+4. **Recovery Procedures**: Set up backup and disaster recovery
+5. **Handle Failures Safely**: Hide private diagnostic details; stop and contact Azure support for service-side provisioning restriction instead of changing identities, regions, or APIs to bypass am
 
 #### Assessment Questions
-- Wetin be di commonest AZD deployment failure?
-- How you fit debug authentication and permission wahala?
-- Which monitoring plans fit stop production problems?
-- How you fit make app performance beta for Azure?
+- Wetin be the commonest AZD deployment failures?
+- How you go debug authentication and permission problems?
+- Which monitoring strategies fit help prevent production problems?
+- How you go improve application performance for Azure?
 
 ---
 
@@ -248,44 +268,44 @@ After you complete all di sections inside dis guide, you go fit:
 **Duration**: 2-3 hours | **Complexity**: ⭐⭐⭐⭐
 
 #### Learning Objectives
-- Use top enterprise-grade deployment ways
-- Design security patterns and compliance structure dem
-- Set monitoring, governance, and cost management
-- Build scalable CI/CD pipelines wey fit connect AZD
-- Use best practice for production container app deployments (security, monitoring, cost, CI/CD)
+- Use deployment strategies for enterprise workloads
+- Design security patterns and compliance frameworks
+- Set up monitoring, governance, and cost management
+- Create scalable CI/CD pipelines wey connect with AZD
+- Use best practices to deploy production container apps (security, monitoring, cost, CI/CD)
 
 #### Key Concepts to Master
-- Enterprise security and compliance rules
-- Governance framework and policy setup
-- Advanced monitoring and cost control
-- CI/CD connection and automated deployment pipelines
-- Blue-green and canary deployment styles for container workloads
+- Enterprise security and compliance requirements
+- Governance frameworks and policy implementation
+- Advanced monitoring and cost management
+- CI/CD integration and automated deployment pipelines
+- Blue-green and canary deployment strategies for containerized workloads
 
 #### Practical Exercises
-1. **Enterprise Security**: Use full security patterns
-2. **Governance Framework**: Set Azure Policy and resource management
-3. **Advanced Monitoring**: Make dashboards and automatic alerting
-4. **CI/CD Integration**: Build automated deployment pipeline
-5. **Production Container Apps**: Use security, monitoring, and cost savings for [Microservices Architecture](../../../examples/container-app/microservices) example
+1. **Enterprise Security**: Use complete security patterns
+2. **Governance Framework**: Set up Azure Policy and resource management
+3. **Advanced Monitoring**: Create dashboards and automated alerts
+4. **CI/CD Integration**: Build automated deployment pipelines
+5. **Production Container Apps**: Apply security, monitoring, and cost optimization to the [Microservices Architecture](../../../examples/container-app/microservices) example
 
 #### Assessment Questions
 - How you go implement enterprise security for AZD deployments?
-- Which governance patterns fit to ensure compliance and cost control?
-- How you go design scalable monitoring for production?
-- Wetin CI/CD patterns dey work best for AZD workflows?
+- Which governance patterns go make sure say compliance and cost dey under control?
+- How you go design monitoring wey fit scale for production systems?
+- Which CI/CD patterns dey work best with AZD workflows?
 
 #### Learning Objectives
-- Understand Azure Developer CLI basics and main concepts
-- Successfully install and configure azd for your development setup
-- Do your first deployment using template wey dey
-- Know azd project structure and main parts
+- Understand Azure Developer CLI fundamentals and core concepts
+- Install and configure azd well for your development environment
+- Complete your first deployment with an existing template
+- Move around the azd project structure and understand the main parts
 
 #### Key Concepts to Master
 - Templates, environments, and services
-- azure.yaml config structure
+- azure.yaml configuration structure
 - Basic azd commands (init, up, down, deploy)
-- Infrastructure as Code rule dem
-- Azure authentication and permission
+- Infrastructure as Code principles
+- Azure authentication and authorization
 
 #### Practice Exercises
 
@@ -301,12 +321,12 @@ After you complete all di sections inside dis guide, you go fit:
 
 **Exercise 1.2: First Deployment**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Exercise 1.3: Project Structure Analysis**
@@ -319,11 +339,11 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. Wetin be di three main concepts of azd architecture?
-2. Wetin be purpose of azure.yaml file?
-3. How environments dey help manage different deployment target dem?
-4. Which authentication methods you fit use with azd?
-5. Wetin happen if you run `azd up` first time?
+1. Wetin be the three main concepts for azd architecture?
+2. Wetin be the purpose of the azure.yaml file?
+3. How environments dey help manage different deployment targets?
+4. Which authentication methods person fit use with azd?
+5. Wetin dey happen when you run `azd up` for the first time?
 
 ---
 
@@ -356,25 +376,25 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. How azd dey take handle environment variable priority?
-2. Wetin be deployment hooks and when you suppose use dem?
-3. How you go configure different SKUs for different environment dem?
-4. Wetin be security issues for different authentication ways?
-5. How you go manage secrets and sensitive config data?
+1. How azd dey handle environment variable precedence?
+2. Wetin be deployment hooks, and when you suppose use dem?
+3. How you go configure different SKUs for different environments?
+4. Wetin be the security implications of different authentication methods?
+5. How you go manage secrets and sensitive configuration data?
 
 ### Module 3: Deployment and Provisioning (Week 4)
 
 #### Learning Objectives
-- Master deployment workflows and beta practices
+- Master deployment workflows and best practices
 - Understand Infrastructure as Code with Bicep templates
-- Build complex multi-service architectures
-- Make deployment fast and reliable
+- Implement complex multi-service architectures
+- Improve deployment performance and reliability
 
 #### Key Concepts to Master
 - Bicep template structure and modules
 - Resource dependencies and ordering
 - Deployment strategies (blue-green, rolling updates)
-- Deploy to many regions
+- Multi-region deployments
 - Database migrations and data management
 
 #### Practice Exercises
@@ -410,16 +430,16 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. Wetin be di advantages of using Bicep pass ARM templates?
-2. How you dey handle database migrations for azd deployments?
-3. Wetin be di strategies wey dey for zero-downtime deployments?
-4. How you dey manage dependencies between services?
-5. Wetin be di considerations for multi-region deployments?
+1. Wetin be the advantages of using Bicep instead of ARM templates?
+2. How you go handle database migrations for azd deployments?
+3. Which strategies dey available for zero-downtime deployments?
+4. How you go manage dependencies between services?
+5. Wetin you need consider for multi-region deployments?
 
 ### Module 4: Pre-Deployment Validation (Week 5)
 
 #### Learning Objectives
-- Implement comprehensive pre-deployment checks
+- Implement complete pre-deployment checks
 - Master capacity planning and resource validation
 - Understand SKU selection and cost optimization
 - Build automated validation pipelines
@@ -464,18 +484,18 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. Wetin be di factors wey suppose influence SKU selection decisions?
-2. How you dey validate Azure resource availability before deployment?
-3. Wetin be di key components of pre-flight check system?
-4. How you dey estimate and control deployment costs?
-5. Wetin monitoring dey essential for capacity planning?
+1. Which factors suppose influence SKU selection decisions?
+2. How you go validate Azure resource availability before deployment?
+3. Wetin be the main parts of a pre-flight check system?
+4. How you go estimate and control deployment costs?
+5. Which monitoring dey important for capacity planning?
 
 ### Module 5: Troubleshooting and Debugging (Week 6)
 
 #### Learning Objectives
-- Master systematic troubleshooting methodologies
-- Develop expertise for debugging complex deployment issues
-- Implement comprehensive monitoring and alerting
+- Master systematic troubleshooting methods
+- Build expertise for debugging complex deployment problems
+- Implement complete monitoring and alerting
 - Build incident response and recovery procedures
 
 #### Key Concepts to Master
@@ -518,18 +538,18 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. Wetin be di systematic approach to troubleshooting azd deployments?
-2. How you dey correlate logs across multiple services and resources?
-3. Wetin monitoring metrics be di most critical for early problem detection?
-4. How you dey implement effective disaster recovery procedures?
-5. Wetin be di key components of incident response plan?
+1. Wetin be the systematic way to troubleshoot azd deployments?
+2. How you go connect logs across plenty services and resources?
+3. Which monitoring metrics dey most important to detect problems early?
+4. How you go implement effective disaster recovery procedures?
+5. Wetin be the main parts of an incident response plan?
 
 ### Module 6: Advanced Topics and Best Practices (Week 7-8)
 
 #### Learning Objectives
 - Implement enterprise-grade deployment patterns
 - Master CI/CD integration and automation
-- Develop custom templates and contribute to di community
+- Develop custom templates and contribute to the community
 - Understand advanced security and compliance requirements
 
 #### Key Concepts to Master
@@ -572,11 +592,11 @@ Analyze the following components:
 ```
 
 #### Self-Assessment Questions
-1. How you dey integrate azd into existing CI/CD workflows?
-2. Wetin be di key considerations for custom template development?
-3. How you dey implement governance and compliance for azd deployments?
-4. Wetin be di best practices for enterprise-scale deployments?
-5. How you fit contribute effectively to di azd community?
+1. How you go integrate azd into existing CI/CD workflows?
+2. Wetin be the main things to consider when developing custom templates?
+3. How you go implement governance and compliance for azd deployments?
+4. Wetin be the best practices for enterprise-scale deployments?
+5. How you fit contribute well to the azd community?
 
 ## Practical Projects
 
@@ -585,15 +605,15 @@ Analyze the following components:
 **Duration**: 1-2 weeks
 
 Build and deploy personal portfolio website using:
-- Static website hosting for Azure Storage
+- Static website hosting on Azure Storage
 - Custom domain configuration
 - CDN integration for global performance
 - Automated deployment pipeline
 
 **Deliverables**:
-- Working website wey dey deployed for Azure
+- Working website deployed on Azure
 - Custom azd template for portfolio deployments
-- Documentation of deployment process
+- Documentation for deployment process
 - Cost analysis and optimization recommendations
 
 ### Project 2: Task Management Application
@@ -601,7 +621,7 @@ Build and deploy personal portfolio website using:
 **Duration**: 2-3 weeks
 
 Create full-stack task management application with:
-- React frontend wey dey deployed to App Service
+- React frontend deployed to App Service
 - Node.js API backend with authentication
 - PostgreSQL database with migrations
 - Application Insights monitoring
@@ -617,12 +637,12 @@ Create full-stack task management application with:
 **Duration**: 4-6 weeks
 
 Design and implement microservices-based e-commerce platform:
-- Multiple API services (catalog, orders, payments, users)
+- Plenty API services (catalog, orders, payments, users)
 - Message queue integration with Service Bus
-- Redis cache for performance optimization
-- Comprehensive logging and monitoring
+- Redis cache for better performance
+- Complete logging and monitoring
 
-**Reference Example**: See [Microservices Architecture](../../../examples/container-app/microservices) for two-service learning sample and deployment guide. Queues, persistence, authentication, payment processing, and production hardening na separate project work.
+**Reference Example**: See [Microservices Architecture](../../../examples/container-app/microservices) for learning sample and deployment guide wey get two services. Queues, persistence, authentication, payment processing, and production hardening na separate project work.
 
 **Deliverables**:
 - Complete microservices architecture
@@ -637,7 +657,7 @@ Design and implement microservices-based e-commerce platform:
 Complete these assessments after each module:
 
 **Module 1 Assessment**: Basic concepts and installation
-- Multiple choice questions on core concepts
+- Multiple choice questions about core concepts
 - Practical installation and configuration tasks
 - Simple deployment exercise
 
@@ -668,22 +688,22 @@ Complete these assessments after each module:
 
 ### Final Capstone Project
 
-Design and implement complete solution wey show mastery of all concepts:
+Design and implement complete solution wey show say you master all the concepts:
 
 **Requirements**:
 - Multi-tier application architecture
 - Multiple deployment environments
-- Comprehensive monitoring and alerting
+- Complete monitoring and alerting
 - Security and compliance implementation
 - Cost optimization and performance tuning
 - Complete documentation and runbooks
 
 **Evaluation Criteria**:
-- Technical implementation quality
-- Documentation completeness
-- Security and best practices adherence
+- Quality of technical implementation
+- How complete the documentation be
+- Following security and best practices
 - Performance and cost optimization
-- Troubleshooting and monitoring effectiveness
+- How effective the troubleshooting and monitoring be
 
 ## Study Resources and References
 
@@ -729,137 +749,137 @@ Design and implement complete solution wey show mastery of all concepts:
 
 ### Chapter Completion Checklist
 
-Track your progress through each chapter wit these measurable outcomes:
+Track your progress for each chapter with these outcomes wey you fit measure:
 
 #### 📚 Chapter 1: Foundation & Quick Start
-- [ ] **Installation Complete**: AZD don install and you don verify for your platform
-- [ ] **First Deployment**: You don successfully deploy todo-nodejs-mongo template
-- [ ] **Environment Setup**: Configured first environment variables
-- [ ] **Resource Navigation**: You don explore deployed resources for Azure Portal
-- [ ] **Command Mastery**: You dey comfortable wit basic AZD commands
+- [ ] **Installation Complete**: AZD don install and verify for your platform
+- [ ] **First Deployment**: Successfully deploy todo-nodejs-mongo template
+- [ ] **Environment Setup**: Configure the first environment variables
+- [ ] **Resource Navigation**: Explore deployed resources for Azure Portal
+- [ ] **Command Mastery**: Dey comfortable with basic AZD commands
 
 #### 🤖 Chapter 2: AI-First Development  
-- [ ] **AI Template Deployment**: You don deploy azure-search-openai-demo successfully
-- [ ] **RAG Implementation**: Configured document indexing and retrieval
-- [ ] **Model Configuration**: You don set up multiple AI models wit different purposes
-- [ ] **AI Monitoring**: You don implement Application Insights for AI workloads
-- [ ] **Performance Optimization**: You don tune AI application performance
+- [ ] **AI Template Deployment**: Successfully deploy azure-search-openai-demo
+- [ ] **RAG Implementation**: Configure document indexing and retrieval
+- [ ] **Model Configuration**: Set up plenty AI models for different purposes
+- [ ] **AI Monitoring**: Implement Application Insights for AI workloads
+- [ ] **Performance Optimization**: Tune AI application performance
 
 #### ⚙️ Chapter 3: Configuration & Authentication
-- [ ] **Multi-Environment Setup**: You don configure dev, staging, and prod environments
-- [ ] **Security Implementation**: You don set up managed identity authentication
-- [ ] **Secrets Management**: You integrate Azure Key Vault for sensitive data
-- [ ] **Parameter Management**: You don create environment-specific configurations
-- [ ] **Authentication Mastery**: You don implement secure access patterns
+- [ ] **Multi-Environment Setup**: Configure dev, staging, and prod environments
+- [ ] **Security Implementation**: Set up managed identity authentication
+- [ ] **Secrets Management**: Connect Azure Key Vault for sensitive data
+- [ ] **Parameter Management**: Create environment-specific configurations
+- [ ] **Authentication Mastery**: Implement secure access patterns
 
 #### 🏗️ Chapter 4: Infrastructure as Code & Deployment
-- [ ] **Custom Template Creation**: You build multi-service application template
-- [ ] **Bicep Mastery**: You create modular, reusable infrastructure components
-- [ ] **Deployment Automation**: You implement pre/post deployment hooks
-- [ ] **Architecture Design**: You deploy complex microservices architecture
-- [ ] **Template Optimization**: You optimize templates for performance and cost
+- [ ] **Custom Template Creation**: Build multi-service application template
+- [ ] **Bicep Mastery**: Create modular, reusable infrastructure components
+- [ ] **Deployment Automation**: Implement pre/post deployment hooks
+- [ ] **Architecture Design**: Deploy complex microservices architecture
+- [ ] **Template Optimization**: Optimize templates for performance and cost
 
 #### 🎯 Chapter 5: Multi-Agent AI Solutions
-- [ ] **Retail Architecture Review**: You identify missing application components and plan di implementation and validation
-- [ ] **Agent Customization**: You modify Customer and Inventory agent behaviors
-- [ ] **Architecture Scaling**: You implement load balancing and auto-scaling
-- [ ] **Production Monitoring**: You set up comprehensive monitoring and alerting
-- [ ] **Performance Tuning**: You optimize multi-agent system performance
+- [ ] **Retail Architecture Review**: Identify missing application components and plan how to implement and validate dem
+- [ ] **Agent Customization**: Change Customer and Inventory agent behaviors
+- [ ] **Architecture Scaling**: Implement load balancing and auto-scaling
+- [ ] **Production Monitoring**: Set up complete monitoring and alerting
+- [ ] **Performance Tuning**: Improve multi-agent system performance
 
 #### 🔍 Chapter 6: Pre-Deployment Validation & Planning
-- [ ] **Capacity Analysis**: You analyze resource requirements for applications
-- [ ] **SKU Optimization**: You select cost-effective service tiers
-- [ ] **Validation Automation**: You implement pre-deployment check scripts
-- [ ] **Cost Planning**: You create deployment cost estimates and budgets
-- [ ] **Risk Assessment**: You identify and mitigate deployment risks
+- [ ] **Analisis Capacity**: Analyzis resource wetin applications need
+- [ ] **SKU Optimization**: Choose service tiers wey cost no too high
+- [ ] **Automation for Validation**: Put check scripts wey go run before deployment
+- [ ] **Cost Planning**: Make deployment cost estimates and budgets
+- [ ] **Risk Assessment**: Find and reduce deployment risks
 
-#### 🚨 Chapter 7: Troubleshooting & Debugging
-- [ ] **Diagnostic Skills**: You don successfully debug intentionally broken deployments
-- [ ] **Log Analysis**: You use Azure Monitor and Application Insights effectively
-- [ ] **Performance Tuning**: You optimize slow-performing applications
-- [ ] **Recovery Procedures**: You implement backup and disaster recovery
-- [ ] **Monitoring Setup**: You create proactive monitoring and alerting
+#### 🚨 Chapter 7: How to Find and Fix Problems
+- [ ] **Diagnostic Skills**: Successfully find and fix deployments wey dem break on purpose
+- [ ] **Log Analysis**: Use Azure Monitor and Application Insights well
+- [ ] **Performance Tuning**: Make applications wey dey slow perform better
+- [ ] **Recovery Procedures**: Set up backup and disaster recovery
+- [ ] **Monitoring Setup**: Set up monitoring and alerts wey go warn early
 
-#### 🏢 Chapter 8: Production & Enterprise Patterns
-- [ ] **Enterprise Security**: You implement comprehensive security patterns
-- [ ] **Governance Framework**: You set up Azure Policy and resource management
-- [ ] **Advanced Monitoring**: You create dashboards and automated alerting
-- [ ] **CI/CD Integration**: You build automated deployment pipelines
-- [ ] **Compliance Implementation**: You meet enterprise compliance requirements
+#### 🏢 Chapter 8: Production and Enterprise Patterns
+- [ ] **Enterprise Security**: Set up complete security patterns
+- [ ] **Governance Framework**: Set up Azure Policy and resource management
+- [ ] **Advanced Monitoring**: Make dashboards and automated alerts
+- [ ] **CI/CD Integration**: Build automated deployment pipelines
+- [ ] **Compliance Implementation**: Meet enterprise compliance requirements
 
 ### Learning Timeline and Milestones
 
-#### Week 1-2: Foundation Building
-- **Milestone**: Deploy first AI application using AZD
-- **Validation**: Working application wey people fit access via public URL
-- **Skills**: Basic AZD workflows and AI service integration
+#### Week 1-2: Build Your Foundation
+- **Milestone**: Deploy your first AI application with AZD
+- **Validation**: Application dey work and people fit access am through public URL
+- **Skills**: Basic AZD workflows and how to connect AI services
 
-#### Week 3-4: Configuration Mastery
-- **Milestone**: Multi-environment deployment wit secure authentication
-- **Validation**: Same application deployed to dev/staging/prod
-- **Skills**: Environment management and security implementation
+#### Week 3-4: Master Configuration
+- **Milestone**: Deploy to plenty environments with secure authentication
+- **Validation**: Deploy the same application to dev/staging/prod
+- **Skills**: Manage environments and set up security
 
 #### Week 5-6: Infrastructure Expertise
-- **Milestone**: Custom template for complex multi-service application
-- **Validation**: Reusable template wey another team member deploy
-- **Skills**: Bicep mastery and infrastructure automation
+- **Milestone**: Custom template for application wey get complex, plenty services
+- **Validation**: Another team member deploy reusable template
+- **Skills**: Master Bicep and automate infrastructure
 
 #### Week 7-8: Advanced AI Implementation
-- **Milestone**: Production-ready multi-agent AI solution
-- **Validation**: System wey fit handle real-world load wit monitoring
-- **Skills**: Multi-agent orchestration and performance optimization
+- **Milestone**: Production-ready AI solution wey get plenty agents
+- **Validation**: System dey handle real-world load and monitoring dey on
+- **Skills**: Coordinate plenty agents and optimize performance
 
-#### Week 9-10: Production Readiness
-- **Milestone**: Enterprise-grade deployment wit full compliance
-- **Validation**: Passes security review and cost optimization audit
+#### Week 9-10: Get Ready for Production
+- **Milestone**: Enterprise-grade deployment wey meet all compliance requirements
+- **Validation**: Pass security review and cost optimization audit
 - **Skills**: Governance, monitoring, and CI/CD integration
 
 ### Assessment and Certification
 
-#### Knowledge Validation Methods
-1. **Practical Deployments**: Wok pan dem applications for each chapter
-2. **Code Reviews**: Template an configuration quality check
-3. **Problem Solving**: Troubleshooting tins and solution dem
-4. **Peer Teaching**: Explain tins to oda learners
-5. **Community Contribution**: Share templates or better tins
+#### Ways to Check Wetin You Know
+1. **Practical Deployments**: Applications wey dey work for each chapter
+2. **Code Reviews**: Check the quality of templates and configuration
+3. **Problem Solving**: Troubleshooting examples and solutions
+4. **Teach Other Learners**: Explain concepts to other learners
+5. **Community Contribution**: Share templates or improvements
 
-#### Professional Development Outcomes
-- **Portfolio Projects**: Learning deployments an architecture exercises; production readiness need separate implementation and review
-- **Technical Skills**: Industry-standard AZD an AI deployment skills
-- **Problem-Solving Abilities**: Independent troubleshooting an optimization
-- **Community Recognition**: Active participation for Azure developer community
-- **Career Advancement**: Skills wey fit cloud an AI work direct
+#### Wetin You Go Gain for Your Career
+- **Portfolio Projects**: Learning deployments and architecture exercises; you need separate implementation and review to make am ready for production
+- **Technical Skills**: Expertise for AZD and AI deployment wey meet industry standards
+- **Problem-Solving Abilities**: Find problems and optimize things by yourself
+- **Community Recognition**: Take active part for Azure developer community
+- **Career Advancement**: Skills wey fit apply directly to cloud and AI roles
 
 #### Success Metrics
-- **Deployment Success Rate**: >95% successful deployments
-- **Troubleshooting Time**: <30 minutes for normal issues
-- **Performance Optimization**: Show clear improvements for cost an performance
-- **Security Review**: Document controls an remaining gaps against your organization's requirements; course completion no mean say compliance don finish
-- **Knowledge Transfer**: Fit teach oda developers
+- **Deployment Success Rate**: >95% of deployments dey succeed
+- **Time to Troubleshoot**: <30 minutes for common problems
+- **Performance Optimization**: Clear improvements for cost and performance
+- **Security Review**: Write down the controls and remaining gaps against wetin your organization need; finishing this course no mean say you get compliance certification
+- **Knowledge Transfer**: Ability to mentor other developers
 
-### Continuous Learning and Community Engagement
+### Keep Learning and Engage with Community
 
-#### Stay Current
-- **Azure Updates**: Follow Azure Developer CLI release notes
-- **Community Events**: Join Azure an AI developer events
-- **Documentation**: Contribute to community documentation an examples
-- **Feedback Loop**: Give feedback on course content an Azure services
+#### Stay Up to Date
+- **Azure Updates**: Follow release notes for Azure Developer CLI
+- **Community Events**: Join Azure and AI developer events
+- **Documentation**: Contribute to community documentation and examples
+- **Feedback Loop**: Give feedback about course content and Azure services
 
 #### Career Development
-- **Professional Network**: Connect with Azure an AI experts dem
-- **Speaking Opportunities**: Talk about wetin you learn for conferences or meetups
-- **Open Source Contribution**: Help work on AZD templates an tools
-- **Mentorship**: Guide oda developers for their AZD learning waka
+- **Professional Network**: Connect with Azure and AI experts
+- **Speaking Opportunities**: Present wetin you learn for conferences or meetups
+- **Open Source Contribution**: Contribute to AZD templates and tools
+- **Mentorship**: Guide other developers as dem dey learn AZD
 
 ---
 
 **Chapter Navigation:**
 - **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Start Learning**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Progress Tracking**: Track your progress through the full 8-chapter learning system
-- **🤝 Community**: [Azure Discord](https://discord.gg/microsoft-azure) for support and talk
+- **📖 Start Learning**: [Chapter 1: Foundation and Quick Start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Progress Tracking**: Track how you dey progress through the complete 8-chapter learning system
+- **🤝 Community**: [Azure Discord](https://discord.gg/microsoft-azure) for support and discussion
 
-**Study Progress Tracking**: Use dis structured guide to sabi Azure Developer CLI through steady, practical learning wey get measurable results an professional development benefits.
+**Track Your Study Progress**: Use this structured guide to master Azure Developer CLI through learning wey dey build step by step, practical work, results wey you fit measure, and benefits for your professional development.
 
 ---
 

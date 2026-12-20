@@ -9,40 +9,47 @@
 
 ## Introduction
 
-Welcome to your first Azure Developer CLI project! You go deploy todo application wey get React frontend, Node.js API, plus Azure Cosmos DB. Di template still get di old name `todo-nodejs-mongo`; di infrastructure wey e dey use now na Cosmos DB for NoSQL, so make you check di README wey you download plus `infra/`, no base database API for di name alone.
+Welcome to your first Azure Developer CLI project! You go deploy one todo application wey get React frontend, Node.js API, and Azure Cosmos DB. The template still get the old name `todo-nodejs-mongo`; e current infrastructure dey use Cosmos DB for NoSQL, so check the README wey you download and `infra/` instead of guessing the database API from the name.
 
-> Dem review am based on `azd 1.37.2` plus di public template for November 2026. Di examples below dey use Bash; JSON extraction still need `jq`. Azure deployments go charge and dem no really run am during dis review.
+> We don review am against `azd 1.37.2` and the public template for November 2026. The examples wey dey below use Bash; JSON extraction still need `jq`. Azure deployment fit cost money, and dem no run am during this review.
+
+> **Notice about archived template (2026-12-10):** The external `todo-*` repositories
+> wey dem use for this historical walkthrough don archive now. Dem dependency/runtime
+> compatibility no dey verified by the current sample tests for this course. For one
+> maintained first deployment, follow the
+> [local Flask API walkthrough](../../examples/container-app/simple-flask-api/README.md).
+> No treat the older template commands below as the current recommended way.
 
 ## Learning Goals
 
-If you finish dis tutorial, you go:
-- Master azd project initialization workflow using templates
+When you finish this tutorial, you go fit:
+- Master how to initialize azd project with templates
 - Understand Azure Developer CLI project structure and configuration files
-- Run full application deployment to Azure with infrastructure setup
-- Apply application update and redeployment methods
-- Manage multiple environments for development and staging
-- Carry resource cleanup plus cost management for road
+- Deploy complete application to Azure, including infrastructure provisioning
+- Make application updates and deploy am again
+- Manage different environments for development and staging
+- Use resource cleanup and cost management practices
 
 ## Learning Outcomes
 
-After you don finish, you go fit:
-- Start and configure azd projects from templates by yourself
-- Navigate and change azd project structure well well
+When you finish, you go fit:
+- Initialize and configure azd projects from templates by yourself
+- Navigate and change azd project structures well
 - Deploy full-stack applications to Azure with single commands
-- Solve common deployment problems and authentication wahala
-- Manage different Azure environments for different deployment levels
-- Run continuous deployment workflow for application updates
+- Troubleshoot common deployment issues and authentication problems
+- Manage different Azure environments for different deployment stages
+- Set up continuous deployment workflows for application updates
 
 ## Getting Started
 
 ### Prerequisites Checklist
-- ✅ Azure Developer CLI installed ([Installation Guide](installation.md))
-- ✅ AZD authentication don finish using `azd auth login`
+- ✅ Azure Developer CLI don install ([Installation Guide](installation.md))
+- ✅ You don complete AZD authentication with `azd auth login`
 - ✅ Git don install for your system
-- ✅ Node.js 22 LTS (or version wey di downloaded template need)
-- ✅ Visual Studio Code (we recommend)
+- ✅ Node.js 22 LTS (or one version wey the template wey you download support)
+- ✅ Visual Studio Code (na recommendation)
 
-Before you continue, run setup checker from top of di repository:
+Before you continue, run the setup validator from the repository root:
 
 **Windows:** `./validate-setup.ps1`
 
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Check if you do optional Azure CLI authentication
+### Check optional Azure CLI authentication
 
 ```bash
 az account show
@@ -70,7 +77,7 @@ node --version
 
 ## Step 1: Choose and Initialize a Template
 
-Make we start with one popular todo application template wey get React frontend plus Node.js API backend.
+Make we start with one popular todo application template wey get React frontend and Node.js API backend.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Wetin Just Happen?
-- The template code don download go your local directory
-- `azure.yaml` file plus service definitions don create
-- Infrastructure code don set for `infra/` directory
-- Environment configuration don create
+- E download the template code go your local directory
+- E create one `azure.yaml` file wey get service definitions
+- E set up infrastructure code for the `infra/` directory
+- E create environment configuration
 
 ## Step 2: Explore the Project Structure
 
-Make we see wetin azd take create for us:
+Make we check wetin azd create for us:
 
 ```bash
 # View the project structure
@@ -130,7 +137,7 @@ my-first-azd-app/
 
 ### Important Files to Understand
 
-**azure.yaml** - Na di heart of your azd project be dis:
+**azure.yaml** - The main part of your azd project:
 ```bash
 # View the project configuration
 cat azure.yaml
@@ -144,7 +151,7 @@ head -30 infra/main.bicep
 
 ## Step 3: Customize Your Project (Optional)
 
-Before you deploy, you fit try customize the application:
+Before you deploy, you fit customize the application:
 
 ### Change the Frontend
 ```bash
@@ -158,7 +165,7 @@ Make one simple change:
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Set Environment Variables
+### Configure Environment Variables
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-These two custom values na local storage only. Di normal template no dey use `WEBSITE_TITLE` or `API_VERSION`, dem no go change the app. Di explicit source edit wey dey above don change di title wey e dey show.
+These two custom values show local storage only. The original template no dey use `WEBSITE_TITLE` or `API_VERSION`, so dem no change the app. The direct change to the source above dey change the title wey display.
 
 ## Step 4: Deploy to Azure
 
-Now na di beta part - deploy everything go Azure!
+Now na the exciting part - deploy everything go Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,9 +193,9 @@ azd up
 
 ### Wetin Dey Happen During Deployment?
 
-Di workflow go set up infrastructure and package/deploy code. You fit arrange am through `workflows.up` for `azure.yaml`; dis template talk say make provision first then deploy. No use one style for every template like dat.
+The workflow set up infrastructure and package/dey deploy code. You fit customize the exact order through `workflows.up` for `azure.yaml`; this template dey specify provision first, then deploy. No expect say every template go use one universal phase order.
 
-### Wetin You Fit Expect As Output
+### Expected Output
 ```
 Packaging services (azd package)
 
@@ -204,7 +211,7 @@ https://app-web-abc123def.azurewebsites.net
 ## Step 5: Test Your Application
 
 ### Open Your Application
-Click di URL wey dey di deployment output, or find am anytime:
+Click the URL wey dey the deployment output, or get am anytime:
 ```bash
 # Get application endpoints
 azd show
@@ -214,11 +221,11 @@ azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
 ### Test the Todo App
-1. **Add todo item** - Click "Add Todo" then enter task
-2. **Mark as complete** - Check completed items
-3. **Delete items** - Remove todos wey you no need again
+1. **Add one todo item** - Click "Add Todo" and enter one task
+2. **Mark am as complete** - Tick the completed items
+3. **Delete items** - Remove todo items wey you no need again
 
-### Watch Over Your Application
+### Monitor Your Application
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Confirm Your Deployment
+### ✅ Check Your Deployment
 
-Before you move on, run dis quick checklist to make sure everything really work—no just think "deploy succeed" mean say "app dey work":
+Before you continue, run through this quick checklist to confirm say everything really dey work—no just assume say "deploy succeeded" mean say "app dey work":
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,17 +254,17 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Deployment dey confirmed when:**
-- ✅ `azd show` get reachable endpoint URL
-- ✅ URL open well for your browser, no wahala
-- ✅ Main features dey work (add/complete/delete todo)
-- ✅ `azd monitor --logs` dey show requests wey no get unexpected error
+**Deployment don confirm when:**
+- ✅ `azd show` show one endpoint URL wey dey reachable
+- ✅ The URL open for your browser without errors
+- ✅ The main features dey work (add/complete/delete one todo)
+- ✅ `azd monitor --logs` show say requests dey arrive without unexpected errors
 
-If any check fail, go [Chapter 7: Troubleshooting](../chapter-07-troubleshooting/README.md).
+If any check no pass, go straight to [Chapter 7: Troubleshooting](../chapter-07-troubleshooting/README.md).
 
-## Step 6: Make Changes and Redeploy
+## Step 6: Make Changes and Deploy Again
 
-Make we change small and see how e easy to update:
+Make we change something and see how easy e be to update am:
 
 ### Change the API
 ```bash
@@ -271,7 +278,7 @@ Add one custom response header:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Deploy Only di Code Changes
+### Deploy Only the Code Changes
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Step 7: Manage Multiple Environments
+## Step 7: Manage Different Environments
 
-Create staging environment to test changes before production:
+Create one staging environment to test changes before production:
 
 ```bash
 # Create a new staging environment
@@ -310,7 +317,7 @@ azd show
 
 ## Step 8: Clean Up Resources
 
-When you don finish dey try, clean am so that dem no go continue charge you:
+When you don finish experimenting, clean up to avoid ongoing charges:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,11 +329,11 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Classic App vs. AI-Powered App: The Same Workflow
+## Classic App vs. AI-Powered App: Na the Same Workflow
 
-You don deploy normal web application. But if you wan deploy AI-powered app—for example chat app wey Microsoft Foundry Models dey back am?
+You just deploy one traditional web application. But wetin if you wan deploy AI-powered app instead—like chat application wey Microsoft Foundry Models dey power?
 
-Good news be say: **di workflow na e same.**
+The good news be say: **the workflow dey the same.**
 
 | Step | Classic Todo App | AI Chat App |
 |------|-----------------|-------------|
@@ -336,26 +343,26 @@ Good news be say: **di workflow na e same.**
 | Monitor | `azd monitor` | `azd monitor` |
 | Clean up | `azd down --force --purge` | `azd down --force --purge` |
 
-Di lifecycle commands na di same, but prerequisites dey differ. AI template fit need model access, regional quota, data ingestion, plus extra setup. Read di README before deployment; `azd up` no fit provide missing permissions or quota.
+The lifecycle commands dey the same, but the prerequisites dey different. AI template fit need model access, regional quota, data ingestion, and extra configuration. Read the README before deployment; `azd up` no fit provide permissions or quota wey dey missing.
 
-Dis na di main idea of azd: **one workflow, any workload.** Di skills wey you practice for dis tutorial—starting, deploying, monitoring, redeploying, plus cleanup—dem go work well for AI applications and agents.
+Na this be the main principle of azd: **one workflow, any workload.** The skills wey you practice for this tutorial—initializing, deploying, monitoring, deploying again, and cleaning up—apply to AI applications and agents too.
 
 ---
 
 ## Wetin You Don Learn
 
-Congrats! You:
-- ✅ Don start azd project from template
-- ✅ Don explore project structure plus important files
-- ✅ Don deploy full-stack application to Azure
-- ✅ Don change code and redeploy am
-- ✅ Don manage multiple environments
-- ✅ Don clean up resources
+Congratulations! You don successfully:
+- ✅ Initialize one azd project from a template
+- ✅ Explore the project structure and important files
+- ✅ Deploy one full-stack application to Azure
+- ✅ Make code changes and deploy again
+- ✅ Manage different environments
+- ✅ Clean up resources
 
 ## 🎯 Skill Validation Exercises
 
-### Exercise 1: Deploy Different Template (15 minutes)
-**Goal**: Show say you sabi azd init and deployment workflow
+### Exercise 1: Deploy Another Template (15 minutes)
+**Goal**: Show say you sabi azd init and deployment workflow well
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Success Criteria:**
-- [ ] Application go deploy no error
-- [ ] You fit reach application URL for browser
-- [ ] Application go work well (add/remove todos)
-- [ ] You go clean all resources well well
+- [ ] Application deploy without errors
+- [ ] You fit open application URL for browser
+- [ ] Application dey work correctly (add/remove todo items)
+- [ ] You don successfully clean up all resources
 
 ### Exercise 2: Customize Configuration (20 minutes)
-**Goal**: Practice local environment value storage no confuse am with runtime configuration
+**Goal**: Practice how to store local environment values without mistaking am for runtime configuration
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -399,13 +406,13 @@ azd env get-value APP_TITLE
 ```
 
 **Success Criteria:**
-- [ ] Custom environment create well well
-- [ ] Environment variables set and fit get dem back
-- [ ] `azd env get-value APP_TITLE` go print `My Custom Todo App`
-- [ ] You fit explain why dis values no go change di stock app unless code/infrastructure dey use am
+- [ ] Custom environment don create successfully
+- [ ] Environment variables don set and you fit retrieve dem
+- [ ] `azd env get-value APP_TITLE` dey print `My Custom Todo App`
+- [ ] You fit explain why these values no change the original app unless the code/or infrastructure dey use dem
 
 ### Exercise 3: Multi-Environment Workflow (25 minutes)
-**Goal**: Master environment management and deployment methods
+**Goal**: Master environment management and deployment strategies
 
 ```bash
 # Create dev environment
@@ -441,26 +448,26 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Success Criteria:**
-- [ ] Two environments don create with different settings
-- [ ] Both environments don deploy well well
-- [ ] You fit switch between environments using `azd env select`
-- [ ] Environment variables different for each environment
-- [ ] You don clean both environments well well
+- [ ] Two environments don create with different configurations
+- [ ] Both environments don deploy successfully
+- [ ] You fit switch between environments with `azd env select`
+- [ ] Environment variables dey different across environments
+- [ ] You don successfully clean up both environments
 
 ## 📊 Your Progress
 
 **Time Invested**: ~60-90 minutes  
 **Skills Acquired**:
-- ✅ Template-based project start
-- ✅ Azure resource provisioning
-- ✅ Application deployment workflow
+- ✅ Initialize project with template
+- ✅ Provision Azure resources
+- ✅ Application deployment workflows
 - ✅ Environment management
 - ✅ Configuration management
 - ✅ Resource cleanup and cost management
 
-**Next Level**: You ready for [Configuration Guide](../chapter-03-configuration/configuration.md) to learn advanced configuration patterns!
+**Next Level**: You don ready for [Configuration Guide](../chapter-03-configuration/configuration.md) to learn advanced configuration patterns!
 
-## Troubleshooting Common Issues
+## Troubleshoot Common Issues
 
 ### Authentication Errors
 ```bash
@@ -498,7 +505,7 @@ netstat -an | grep :3100
 
 ## Next Steps
 
-Now wey you don finish your first project, try these advanced topics:
+Now wey you don complete your first project, explore these advanced topics:
 
 ### 1. Customize Infrastructure
 - [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
@@ -508,8 +515,8 @@ Now wey you don finish your first project, try these advanced topics:
 - [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Complete CI/CD workflows
 - [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipeline configuration
 
-### 3. Production Best Practices
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Security, performance, plus monitoring
+### 3. Best Practices for Production
+- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Security, performance, and monitoring
 
 ### 4. Explore More Templates
 ```bash
@@ -525,7 +532,7 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Additional Resources
+## More Resources
 
 ### Learning Materials
 - [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
@@ -544,7 +551,7 @@ azd init --template todo-python-mongo .
 
 ---
 
-**Congrats as you finish your first azd project!** You ready now to build and deploy better applications for Azure with confidence.
+**Congratulations say you don complete your first azd project!** You don ready to build and deploy amazing applications on Azure with confidence.
 
 ---
 

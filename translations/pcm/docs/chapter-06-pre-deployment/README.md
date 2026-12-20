@@ -1,23 +1,26 @@
-# Chapter 6: Pre-Deployment Planning & Validation
+# Chapter 6: Planning and Validation Bifo Deployment
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 2-4 hours reading; additional time for adapted labs | **⭐ Complexity**: Intermediate–Advanced
+**📚 Course**: [AZD For Beginners](../../README.md) | **⏱Duration**: 2–4 hours to read; additonal time for adapted labs | **⭐ Complexity**: Intermediate–Advanced
 
 ---
 
 ## Overview
 
-Dis chapter dey cover di important planning an validation steps wey you for do before you deploy your application. Learn how to sidon avoid costly mistakes wit proper capacity planning, SKU selection, an preflight checks.
+Dis chapter cover important planning and validation steps wey you need to do before you deploy your application. Learn how to avoid costly mistakes with correct capacity planning, SKU selection, and preflight checks.
 
-> Command guidance wey dem review against di released `azd 1.37.2` reference. Dem no run cloud deployments. Di longer lessons get example fragments, no be complete local deployment projects.
+> **Review scope:** Dem review the command guidance for dis chapter against `azd 1.37.2`
+> for November. The separate [December sample validation](../../examples/VALIDATION.md)
+> dey use `azd 1.40.2` and show say previews and quota no be capacity
+> reservations. Longer lesson fragments no be complete deployment projects.
 
 ## Learning Objectives
 
-If you finish dis chapter, you go fit:
+When you finish dis chapter, you go fit:
 - Run preflight checks before deployment
-- Plan capacity and estimate resource requirements
-- Select appropriate SKUs for cost optimization
-- Configure Application Insights for monitoring
-- Understand multi-agent coordination patterns and their deployment requirements
+- Plan capacity and estimate the resources wey you need
+- Choose correct SKUs to optimize cost
+- Set up Application Insights for monitoring
+- Understand multi-agent coordination patterns and wetin dem need for deployment
 
 ---
 
@@ -25,11 +28,11 @@ If you finish dis chapter, you go fit:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [Preflight Checks](preflight-checks.md) | Validate configuration before deployment | 15 min |
-| 2 | [Capacity Planning](capacity-planning.md) | Estimate resource requirements | 20 min |
-| 3 | [SKU Selection](sku-selection.md) | Choose appropriate pricing tiers | 15 min |
-| 4 | [Application Insights](application-insights.md) | Configure monitoring | 20 min |
-| 5 | [Coordination Patterns](coordination-patterns.md) | Advanced multi-agent orchestration design | 60-75 min |
+| 1 | [Preflight Checks](preflight-checks.md) | Check say configuration correct before deployment | 15 min |
+| 2 | [Capacity Planning](capacity-planning.md) | Estimate the resources wey you need | 20 min |
+| 3 | [SKU Selection](sku-selection.md) | Choose correct pricing tiers | 15 min |
+| 4 | [Application Insights](application-insights.md) | Set up monitoring | 20 min |
+| 5 | [Coordination Patterns](coordination-patterns.md) | Advanced multi-agent orchestration design | 60–75 min |
 
 ---
 
@@ -53,20 +56,20 @@ azd env get-values
 
 ## ☑️ Pre-Deployment Checklist
 
-### Before `azd provision`
+### Bifo `azd provision`
 
-- [ ] Quota verified for region
-- [ ] SKUs selected appropriately
-- [ ] Cost estimate reviewed
-- [ ] Naming convention consistent
-- [ ] Security/RBAC configured
+- [ ] Confirm say quota don dey verified for the region
+- [ ] Choose SKUs wey fit well
+- [ ] Review cost estimate
+- [ ] Use consistent naming convention
+- [ ] Security/Set up RBAC
 
-### Before `azd deploy`
+### Bifo `azd deploy`
 
-- [ ] Environment variables set
-- [ ] Secrets in Key Vault
-- [ ] Connection strings verified
-- [ ] Health checks configured
+- [ ] Set environment variables
+- [ ] Put secrets for Key Vault
+- [ ] Verify connection strings
+- [ ] Set up health checks
 
 ---
 
@@ -76,8 +79,8 @@ azd env get-values
 |----------|-------------|------------|
 | Container Apps | Consumption | Consumption or dedicated workload profile, based on measured load |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI models | Supported pay-as-you-go deployment type | Pay-as-you-go or provisioned throughput; model/region dependent |
-| AI Search | Free/Basic within limits | Basic or Standard tier sized for index, replicas, and query load |
+| Azure OpenAI models | Supported pay-as-you-go deployment type | Pay-as-you-go or provisioned throughput; model/depend on region |
+| AI Search | Free/Basic if e remain within limits | Basic or Standard tier wey fit the index, replicas, and query load |
 
 ---
 
