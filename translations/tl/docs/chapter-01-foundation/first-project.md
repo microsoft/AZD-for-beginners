@@ -1,54 +1,61 @@
-# Ang Iyong Unang Proyekto - Hands-On Tutorial
+# Ang Iyong Unang Proyekto - Gabay na May Aktuwal na Pagsasanay
 
-**Navigation ng Kabanata:**
-- **📚 Home ng Kurso**: [AZD Para sa Mga Nagsisimula](../../README.md)
-- **📖 Kasalukuyang Kabanata**: Kabanata 1 - Pundasyon at Mabilis na Pagsisimula
-- **⬅️ Nakaraan**: [Pag-install at Setup](installation.md)
-- **➡️ Susunod**: [Dalhin ang Iyong Sariling App](bring-your-own-app.md)
-- **🚀 Susunod na Kabanata**: [Kabanata 2: AI-Unang Pag-unlad](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Pag-navigate sa Kabanata:**
+- **📚 Pangunahing Pahina ng Kurso**: [AZD para sa mga Nagsisimula](../../README.md)
+- **📖 Kasalukuyang Kabanata**: Kabanata 1 - Mga Pundasyon at Mabilisang Pagsisimula
+- **⬅️ Nakaraan**: [Pag-install at Pag-setup](installation.md)
+- **➡️ Susunod**: [Gamitin ang Sarili Mong App](bring-your-own-app.md)
+- **🚀 Susunod na Kabanata**: [Kabanata 2: Pag-develop na Nakatuon sa AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Panimula
 
-Maligayang pagdating sa iyong unang Azure Developer CLI na proyekto! Magde-deploy ka ng isang todo application na may React frontend, Node.js API, at Azure Cosmos DB. Pinananatili ng template ang makasaysayang pangalan na `todo-nodejs-mongo`; ang kasalukuyang imprastruktura nito ay gumagamit ng Cosmos DB para sa NoSQL, kaya inspeksiyunin ang na-download na README at `infra/` sa halip na hulaan ang database API mula sa pangalan.
+Maligayang pagdating sa una mong proyekto gamit ang Azure Developer CLI! Magde-deploy ka ng todo application na may React frontend, Node.js API, at Azure Cosmos DB. Napanatili sa template ang makasaysayang pangalan nitong `todo-nodejs-mongo`; gumagamit ang kasalukuyang imprastraktura nito ng Cosmos DB for NoSQL, kaya suriin ang na-download na README at `infra/` sa halip na ipagpalagay ang database API batay sa pangalan.
 
-> Sinuri laban sa `azd 1.37.2` at ang pampublikong template noong Nobyembre 2026. Ang mga halimbawa sa ibaba ay gumagamit ng Bash; ang pagkuha ng JSON ay nangangailangan din ng `jq`. May mga singil ang mga deployment sa Azure at hindi isinagawa sa panahon ng pagsusuring ito.
+> Sinuri batay sa `azd 1.37.2` at sa pampublikong template noong Nobyembre 2026. Bash ang ginagamit sa mga halimbawa sa ibaba; kailangan din ng `jq`para sa pagkuha ng JSON. May mga singil ang mga deployment sa Azure at hindi ito isinagawa sa pagsusuring ito.
 
-## Mga Layunin sa Pag-aaral
+> **Paunawa tungkol sa naka-archive na template (2026-12-10):** Ang mga panlabas na `todo-*` repository
+> na ginamit sa makasaysayang gabay na ito ay naka-archive na ngayon. Hindi napatunayan ng mga kasalukuyang sample test ng kursong ito ang pagiging tugma ng kanilang/runtime
+> . Para sa unang deployment na pinananatili at sinusuportahan, sundin ang
+> lokal na gabay sa Flask API
+> [Huwag ituring na kasalukuyang inirerekomendang paraan ang mga mas lumang command ng template sa ibaba.](../../examples/container-app/simple-flask-api/README.md).
+> Mga Layunin sa Pagkatuto
 
-Sa pagtapos ng tutorial na ito, magagawa mo:
-- Maging bihasa sa azd project initialization workflow gamit ang mga template
-- Maunawaan ang estruktura ng Azure Developer CLI project at mga configuration file
-- Isagawa ang kumpletong deployment ng aplikasyon sa Azure kasama ang pagpro-provision ng imprastruktura
-- Magpatupad ng mga update sa aplikasyon at mga estratehiya sa muling pag-deploy
-- Pamahalaan ang maramihang environment para sa development at staging
-- Mag-apply ng resource cleanup at mga kasanayan sa pamamahala ng gastos
+## Sa pagtatapos ng tutorial na ito, magagawa mong:
 
-## Mga Kinalabasan ng Pagkatuto
+Matutunan nang lubusan ang daloy ng pagsisimula ng proyekto sa azd gamit ang mga template
+- Maunawaan ang istruktura ng proyekto ng Azure Developer CLI at ang mga configuration file nito
+- Isagawa ang kumpletong pag-deploy ng application sa Azure kasama ang paglalaan ng imprastraktura
+- Magpatupad ng mga estratehiya para sa pag-update at muling pag-deploy ng application
+- Mamahala ng maraming environment para sa development at staging
+- Magsanay sa paglilinis ng mga resource at pamamahala ng gastos
+- Mga Kinalabasan ng Pagkatuto
 
-Sa pagtatapos, magagawa mo:
-- Mag-initialize at mag-configure ng azd projects mula sa mga template nang mag-isa
-- Mag-navigate at mag-modify ng mga estruktura ng azd project nang epektibo
-- Mag-deploy ng full-stack applications sa Azure gamit ang isang command lang
-- Mag-troubleshoot ng mga karaniwang isyu sa deployment at problema sa authentication
-- Pamahalaan ang maramihang Azure environment para sa iba't ibang yugto ng deployment
-- Magpatupad ng continuous deployment workflows para sa mga update ng aplikasyon
+## Pagkatapos nito, magagawa mong:
 
-## Pagsisimula
+Magpasimula at mag-configure nang mag-isa ng mga proyekto sa azd mula sa mga template
+- Mabisang mag-navigate at magbago ng mga istruktura ng proyekto sa azd
+- Mag-deploy ng mga full-stack na application sa Azure gamit ang iisang command
+- Mag-troubleshoot ng mga karaniwang problema sa deployment at authentication
+- Mamahala ng maraming Azure environment para sa iba’t ibang yugto ng deployment
+- Magpatupad ng mga tuloy-tuloy na daloy ng deployment para sa mga update ng application
+- Pagsisimula
 
-### Checklist ng Mga Kinakailangan
-- ✅ Nakainstall ang Azure Developer CLI ([Installation Guide](installation.md))
-- ✅ Nakumpleto ang AZD authentication gamit ang `azd auth login`
-- ✅ Nakainstall ang Git sa iyong sistema
-- ✅ Node.js 22 LTS (o suportadong bersyon na kinakailangan ng na-download na template)
-- ✅ Visual Studio Code (inirerekomenda)
+## Checklist ng mga Kinakailangan
 
-Bago magpatuloy, patakbuhin ang setup validator mula sa root ng repository:
+### ✅ Naka-install ang Azure Developer CLI
+- Gabay sa Pag-install ([✅ Nakumpleto ang authentication sa AZD gamit ang](installation.md))
+- ✅ Naka-install ang Git sa iyong system `azd auth login`
+- ✅ Node.js 22 LTS
+- o isang sinusuportahang bersyon na kailangan ng na-download na template (✅ Visual Studio Code)
+- inirerekomenda (Bago magpatuloy, patakbuhin ang validator ng setup mula sa ugat ng repository:)
 
-**Windows:** `./validate-setup.ps1`
+Windows
 
-**macOS / Linux:** `bash ./validate-setup.sh`
+**macOS:** `./validate-setup.ps1`
 
-### Beripikahin ang Iyong Setup
+**Linux / Suriin ang Iyong Setup:** `bash ./validate-setup.sh`
+
+### Suriin ang opsyonal na authentication sa Azure CLI
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Beripikahin ang opsyonal na Azure CLI authentication
+### Suriin ang bersyon ng Node.js
 
 ```bash
 az account show
 ```
 
-### Tingnan ang bersyon ng Node.js
+### Hakbang 1: Pumili at Magpasimula ng Template
 ```bash
 node --version
 ```
 
-## Hakbang 1: Pumili at Mag-initialize ng Template
+## Magsimula tayo sa isang sikat na template ng todo application na may React frontend at Node.js API backend.
 
-Magsimula tayo sa isang popular na todo application template na may React frontend at Node.js API backend.
+Ano ang Nangyari?
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Ano ang Nangyari?
-- Na-download ang code ng template sa iyong lokal na direktoryo
-- Nilikha ang isang `azure.yaml` file na may mga serbisyo na naka-declare
-- Nai-set up ang infrastructure code sa `infra/` na direktoryo
-- Nilikha ang environment configuration
+### Na-download ang code ng template sa iyong lokal na direktoryo
+- Nagawa ang isang
+- file na naglalaman ng mga depinisyon ng serbisyo `azure.yaml` Na-set up ang code ng imprastraktura sa direktoryong
+- Nagawa ang configuration ng environment `infra/` Hakbang 2: Suriin ang Istruktura ng Proyekto
+- Tingnan natin kung ano ang ginawa ng azd para sa atin:
 
-## Hakbang 2: Siyasatin ang Estruktura ng Proyekto
+## Dapat mong makita ang:
 
-Tingnan natin kung ano ang nilikha ng azd para sa atin:
+Mahahalagang File na Dapat Maunawaan
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Makikita mo ang:
+azure.yaml
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Mga Key File na Dapat Maunawaan
+### - Pinakasentro ng iyong proyekto sa azd:
 
-**azure.yaml** - Puso ng iyong azd project:
+**infra** main.bicep
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Pagpapakahulugan ng imprastruktura:
+**- Depinisyon ng imprastraktura:/Hakbang 3: I-customize ang Iyong Proyekto** Opsyonal
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Hakbang 3: I-customize ang Iyong Proyekto (Opsyonal)
+## Bago mag-deploy, maaari mong i-customize ang application: (Baguhin ang Frontend)
 
-Bago mag-deploy, maaari mong i-customize ang aplikasyon:
+Gumawa ng simpleng pagbabago:
 
-### Baguhin ang Frontend
+### I-configure ang mga Environment Variable
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Gawa ng simpleng pagbabago:
+Ipinapakita ng dalawang custom value na ito ang lokal na pag-iimbak lamang. Hindi ginagamit ng karaniwang template ang
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### I-configure ang Environment Variables
+### o
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Ang dalawang custom na halagang ito ay nagpapakita lamang ng lokal na imbakan. Hindi kinokonsumo ng stock template ang `WEBSITE_TITLE` o `API_VERSION`, kaya hindi nito binabago ang app. Ang tahasang pag-edit sa pinagmulan sa itaas ay nagbabago ng ipinapakitang pamagat.
+, kaya hindi nagbabago ang app dahil dito. Ang tahasang pag-edit sa source sa itaas ang nagpapabago sa ipinapakitang pamagat. `WEBSITE_TITLE` Hakbang 4: Mag-deploy sa Azure `API_VERSION`Narito na ang kapana-panabik na bahagi - i-deploy ang lahat sa Azure
 
-## Hakbang 4: Mag-deploy sa Azure
+## Ano ang Nangyayari Habang Nagde-deploy?
 
-Ngayon ang kapana-panabik na bahagi - i-deploy ang lahat sa Azure!
+Naglalaan ng imprastraktura at nagpa-package ang daloy ng trabaho!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Ano ang Nangyayari Habang Nagde-deploy?
+### ng code para i-deploy. Maaaring i-customize ang eksaktong pagkakasunod-sunod sa pamamagitan ng
 
-Ang workflow ay nagpo-provision ng imprastruktura at nagpa-package/nagde-deploy ng code. Ang eksaktong pagkakasunod-sunod ay maaaring i-customize sa pamamagitan ng `workflows.up` sa `azure.yaml`; tinutukoy ng template na ito ang provision bago ang deploy. Huwag umasa sa iisang pangkalahatang ayos ng mga yugto para sa bawat template.
+sa/; tinutukoy ng template na ito ang paglalaan bago ang deployment. Huwag ipagpalagay na iisa ang pagkakasunod-sunod ng mga yugto para sa lahat ng template. `workflows.up` Inaasahang Output `azure.yaml`Hakbang 5: Subukan ang Iyong Application
 
-### Inaasahang Output
+### Buksan ang Iyong Application
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Hakbang 5: Subukan ang Iyong Aplikasyon
+## Pindutin ang URL na nasa output ng deployment, o kunin ito anumang oras:
 
-### I-access ang Iyong Aplikasyon
-I-click ang URL na ibinigay sa deployment output, o kunin ito anumang oras:
+### Subukan ang Todo App
+Magdagdag ng todo item
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Subukan ang Todo App
-1. **Magdagdag ng todo item** - I-click ang "Add Todo" at maglagay ng gawain
-2. **Markahan bilang kumpleto** - Tiyakin ang mga tapos na item
-3. **Tanggalin ang mga item** - Alisin ang mga todo na hindi na kailangan
+### - Pindutin ang "Add Todo" at maglagay ng gawain
+1. **Markahang kumpleto** - Lagyan ng tsek ang mga nakumpletong gawain
+2. **Magtanggal ng mga item** - Alisin ang mga todo na hindi mo na kailangan
+3. **Subaybayan ang Iyong Application** ✅ Tiyakin ang Iyong Deployment
 
-### Subaybayan ang Iyong Aplikasyon
+### Bago magpatuloy, sundin ang mabilisang checklist na ito upang tiyaking gumagana nga ang lahat—huwag ipagpalagay na nangangahulugang "gumagana ang app" ang "matagumpay ang deployment":
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Beripikahin ang Iyong Deployment
+### Napatunayang gumagana ang deployment kapag
 
-Bago magpatuloy, dumaan sa mabilis na checklist na ito upang tiyakin na gumagana talaga ang lahat—huwag basta assume na ang "deploy succeeded" ay ibig sabihin "gumagana ang app":
+nagpapakita ng URL ng endpoint na maa-access
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Napatunayan ang Deployment kapag:**
-- ✅ Naglista ang `azd show` ng maabot na endpoint URL
-- ✅ Nagbukas ang URL sa iyong browser nang walang error
-- ✅ Gumagana ang mga pangunahing tampok (magdagdag/magtapos/magtanggal ng todo)
-- ✅ Ipinapakita ng `azd monitor --logs` ang mga dumating na request nang walang hindi inaasahang error
+**✅ Nabubuksan ang URL sa browser mo nang walang error:**
+- ✅ `azd show` ✅ Gumagana ang mga pangunahing feature
+- magdagdag
+- kumpletuhin (magtanggal ng todo/nagpapakitang dumarating ang mga request nang walang hindi inaasahang error/Kung may pumalyang pagsusuri, pumunta sa)
+- ✅ `azd monitor --logs` Kabanata 7: Pag-troubleshoot
 
-Kung may nabigong tseke, pumunta sa [Kabanata 7: Pag-troubleshoot](../chapter-07-troubleshooting/README.md).
+Hakbang 6: Gumawa ng mga Pagbabago at Muling Mag-deploy [Gumawa tayo ng pagbabago at tingnan kung gaano kadaling mag-update:](../chapter-07-troubleshooting/README.md).
 
-## Hakbang 6: Gumawa ng Mga Pagbabago at Mag-redeploy
+## Baguhin ang API
 
-Gagawa tayo ng pagbabago at tingnan kung gaano kadali ang mag-update:
+Magdagdag ng custom na response header:
 
-### Baguhin ang API
+### I-deploy Lamang ang mga Pagbabago sa Code
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Magdagdag ng custom na response header:
+Hakbang 7: Mamahala ng Maramihang Environment
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Mag-deploy Lang ng Mga Pagbabago sa Code
+### Gumawa ng staging environment upang subukan ang mga pagbabago bago ang production:
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Hakbang 7: Pamahalaan ang Maramihang Environment
+## Paghahambing ng mga Environment
 
-Gumawa ng staging environment para subukan ang mga pagbabago bago ang produksyon:
+Hakbang 8: Linisin ang mga Resource
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Paghahambing ng Environment
+### Kapag tapos ka nang mag-eksperimento, maglinis upang maiwasan ang patuloy na mga singil:
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Hakbang 8: Linisin ang Mga Resources
+## Tradisyonal na App at App na Pinapagana ng AI: Parehong Daloy ng Trabaho
 
-Kapag tapos ka nang mag-eksperimento, linisin upang maiwasan ang patuloy na singil:
+Kaka-deploy mo lang ng tradisyonal na web application. Pero paano kung gusto mong mag-deploy ng app na pinapagana ng AI—halimbawa, chat application na gumagamit ng Microsoft Foundry Models?
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassikong App vs. AI-Powered App: Parehong Workflow
+## Ang magandang balita:
 
-Kakatapos mo lang i-deploy ang isang tradisyonal na web application. Pero paano kung gusto mong mag-deploy ng AI-powered app—halimbawa, isang chat application na sinusuportahan ng Microsoft Foundry Models?
+magkapareho ang daloy ng trabaho
 
-Magandang balita: **pareho ang workflow.**
+Hakbang **Tradisyonal na Todo App.**
 
-| Hakbang | Klassikong Todo App | AI Chat App |
+| AI Chat App | Magpasimula | walang lamang direktoryo |
 |------|-----------------|-------------|
-| Mag-initialize (walang laman na direktoryo) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Mag-authenticate | `azd auth login` | `azd auth login` |
-| Mag-deploy | `azd up` | `azd up` |
-| Mag-monitor | `azd monitor` | `azd monitor` |
-| Maglinis | `azd down --force --purge` | `azd down --force --purge` |
+| Mag-authenticate (Mag-deploy) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Subaybayan | `azd auth login` | `azd auth login` |
+| Maglinis | `azd up` | `azd up` |
+| Magkapareho ang mga command sa lifecycle, pero magkakaiba ang mga kinakailangan. Maaaring mangailangan ang AI template ng access sa modelo, quota sa rehiyon, pag-ingest ng data, at karagdagang configuration. Basahin ang README nito bago mag-deploy; | `azd monitor` | `azd monitor` |
+| hindi nito maibibigay ang nawawalang mga pahintulot o quota. | `azd down --force --purge` | `azd down --force --purge` |
 
-Pareho ang mga lifecycle command, ngunit iba ang mga prerequisito. Ang AI template ay maaaring mangailangan ng access sa modelo, regional quota, pagsipsip ng datos, at karagdagang configuration. Basahin ang README bago mag-deploy; hindi maaaring magbigay ng nawawalang pahintulot o quota ang `azd up`.
+Ito ang pangunahing prinsipyo ng azd: `azd up` iisang daloy ng trabaho, anumang workload
 
-Ito ang pangunahing prinsipyo ng azd: **isang workflow, anumang workload.** Ang mga kasanayan na na-practice mo sa tutorial na ito—pag-initialize, deployment, monitoring, muling deployment, at paglilinis—ay pantay ang bisa para sa mga AI application at agent.
+Ang mga kasanayang isinagawa mo sa tutorial na ito—pagsisimula, pag-deploy, pagsubaybay, muling pag-deploy, at paglilinis—ay magagamit din sa mga AI application at agent. **Ang Natutuhan Mo.** Binabati kita
 
 ---
 
-## Ano ang Iyong Natutunan
+## Matagumpay mong:
 
-Binabati kita! Matagumpay mong:
-- ✅ Na-initialize ang azd project mula sa isang template
-- ✅ Nasiyasat ang estruktura ng proyekto at mga pangunahing file
-- ✅ Na-deploy ang full-stack application sa Azure
-- ✅ Nagsagawa ng mga pagbabago sa code at muling na-deploy
-- ✅ Namahala ng maramihang environment
-- ✅ Nilinis ang mga resource
+✅ Napasimulan ang proyekto sa azd mula sa isang template! ✅ Nasuri ang istruktura ng proyekto at mahahalagang file
+- ✅ Na-deploy ang full-stack na application sa Azure
+- ✅ Nabago ang code at muling na-deploy
+- ✅ Napamahalaan ang maraming environment
+- ✅ Nalinis ang mga resource
+- 🎯 Mga Pagsasanay sa Pagpapatunay ng Kasanayan
+- Pagsasanay 1: Mag-deploy ng Ibang Template
 
-## 🎯 Mga Ehersisyo para sa Pagpapatunay ng Kasanayan
+## 15 minuto
 
-### Ehersisyo 1: Mag-deploy ng Ibang Template (15 minuto)
-**Layunin**: Ipakita ang kasanayan sa azd init at deployment workflow
+### Layunin (Ipakita ang kahusayan sa azd init at daloy ng pag-deploy)
+**Pamantayan ng Tagumpay**: Nag-deploy ang application nang walang error
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Mga Pamantayan ng Tagumpay:**
-- [ ] Nag-deploy ang aplikasyon nang walang error
-- [ ] Maaaring i-access ang URL ng aplikasyon sa browser
-- [ ] Gumagana nang tama ang aplikasyon (magdagdag/magtanggal ng todo)
-- [ ] Matagumpay na nalinis ang lahat ng resource
+**Naa-access ang URL ng application sa browser:**
+- [ ] Gumagana nang tama ang application
+- [ ] magdagdag
+- [ ] magtanggal ng mga todo (Matagumpay na nalinis ang lahat ng resource/Pagsasanay 2: I-customize ang Configuration)
+- [ ] 20 minuto
 
-### Ehersisyo 2: I-customize ang Configuration (20 minuto)
-**Layunin**: Magpraktis ng lokal na pag-iimbak ng halaga ng environment nang hindi nagkakamali sa runtime configuration
+### Layunin (Magsanay sa lokal na pag-iimbak ng mga value ng environment nang hindi napagkakamalang configuration ng runtime)
+**Pamantayan ng Tagumpay**: Matagumpay na nagawa ang custom na environment
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Mga Pamantayan ng Tagumpay:**
-- [ ] Matagumpay na nalikha ang custom na environment
-- [ ] Nakasaayos at nakakakuha ng mga environment variable
-- [ ] `azd env get-value APP_TITLE` ay nagpapalabas ng `My Custom Todo App`
-- [ ] Naiipaliwanag kung bakit hindi binabago ng mga halagang ito ang stock app maliban kung ginagamit sa code/imprastruktura
+**Naitakda at nakuha ang mga environment variable:**
+- [ ] nagpi-print ng
+- [ ] Maipaliwanag kung bakit hindi binabago ng mga value na ito ang karaniwang app maliban kung ginagamit ng code
+- [ ] `azd env get-value APP_TITLE` o ng imprastraktura ang mga ito `My Custom Todo App`
+- [ ] Pagsasanay 3: Daloy ng Trabaho sa Maramihang Environment/25 minuto
 
-### Ehersisyo 3: Multi-Environment Workflow (25 minuto)
-**Layunin**: Maging bihasa sa pamamahala ng environment at estratehiya ng deployment
+### Layunin (Mahusay na pamahalaan ang mga environment at estratehiya sa pag-deploy)
+**Pamantayan ng Tagumpay**: Nagawa ang dalawang environment na may magkakaibang configuration
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Mga Pamantayan ng Tagumpay:**
-- [ ] Dalawang environment ang nalikha na may magkaibang configuration
-- [ ] Parehong matagumpay na na-deploy ang mga environment
-- [ ] Maaaring magpalipat-lipat sa pagitan ng mga environment gamit ang `azd env select`
-- [ ] Nagkakaiba ang mga environment variable sa bawat environment
-- [ ] Matagumpay na nalinis ang parehong environment
+**Matagumpay na na-deploy ang dalawang environment:**
+- [ ] Nakakapagpalipat-lipat sa mga environment gamit ang
+- [ ] Magkakaiba ang mga environment variable sa bawat environment
+- [ ] Matagumpay na nalinis ang dalawang environment `azd env select`
+- [ ] 📊 Ang Iyong Pag-usad
+- [ ] Oras na Ginugol
 
-## 📊 Ang Iyong Progreso
+## 60-90 minuto
 
-**Oras na Ginugol**: ~60-90 minuto  
-**Mga Nakuhang Kasanayan**:
-- ✅ Pagsisimula ng proyekto gamit ang template
-- ✅ Pagpro-provision ng Azure resource
-- ✅ Mga workflow ng deployment ng aplikasyon
+**Mga Nakuhang Kasanayan**: ~✅ Pagsisimula ng proyekto batay sa template  
+**✅ Paglalaan ng mga Azure resource**:
+- ✅ Mga daloy ng pag-deploy ng application
 - ✅ Pamamahala ng environment
 - ✅ Pamamahala ng configuration
 - ✅ Paglilinis ng resource at pamamahala ng gastos
+- Susunod na Antas
+- Handa ka na para sa
 
-**Susunod na Antas**: Handa ka na para sa [Configuration Guide](../chapter-03-configuration/configuration.md) upang matutunan ang mga advanced na pattern ng configuration!
+**Gabay sa Configuration**: upang matutuhan ang mga mas masulong na pattern ng configuration [Pag-troubleshoot ng mga Karaniwang Isyu](../chapter-03-configuration/configuration.md) Mga Error sa Authentication!
 
-## Pag-troubleshoot ng Mga Karaniwang Isyu
+## Mga Pagkabigo sa Deployment
 
-### Mga Error sa Authentication
+### Mga Salungatan sa Pangalan ng Resource
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Mga Pagkabigo sa Deployment
+### Port
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Mga Konflikto sa Pangalan ng Resource
+### Mga Isyu sa Network
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Mga Isyu sa Port/Network
+### Mga Susunod na Hakbang/Ngayong natapos mo na ang una mong proyekto, tuklasin ang mga mas masulong na paksang ito:
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Mga Susunod na Hakbang
+## 1. I-customize ang Imprastraktura
 
-Ngayong natapos mo na ang iyong unang proyekto, siyasatin ang mga advanced na paksa na ito:
+Infrastructure as Code
 
-### 1. I-customize ang Imprastruktura
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Magdagdag ng database infrastructure](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### Magdagdag ng imprastraktura ng database
+- [2. Mag-set Up ng CI](../chapter-04-infrastructure/provisioning.md)
+- [CD](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. I-set Up ang CI/CD
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Kumpletong CI/CD workflows
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Konfigurasyon ng pipeline
+### Gabay sa Deployment/- Kumpletong mga daloy ng trabaho sa CI
+- [CD](../chapter-04-infrastructure/deployment-guide.md) Dokumentasyon ng Azure Developer CLI/- Configuration ng pipeline
+- [3. Mga Pinakamahusay na Kasanayan sa Production](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) Gabay sa Deployment
 
-### 3. Pinakamahusay na Praktis sa Produksyon
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Seguridad, performance, at monitoring
+### - Seguridad, performance, at pagsubaybay
+- [4. Tumuklas ng Higit pang Template](../chapter-04-infrastructure/deployment-guide.md) Karagdagang Mapagkukunan
 
-### 4. Siyasatin ang Higit pang Mga Template
+### Mga Materyal sa Pag-aaral
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Karagdagang Mga Mapagkukunan
+## Dokumentasyon ng Azure Developer CLI
 
-### Mga Materyales sa Pag-aaral
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
+### Azure Architecture Center
+- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Komunidad at Suporta](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Developer CLI sa GitHub](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Komunidad at Suporta
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+### Komunidad ng Azure Developer
+- [Stack Overflow - azure-developer-cli](https://github.com/Azure/azure-dev)
+- [Mga Template at Halimbawa](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Opisyal na Gallery ng Template](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Mga Template at Halimbawa
-- [Opisyal na Template Gallery](https://azure.github.io/awesome-azd/)
-- [Kontribusyon mula sa Komunidad ng Template](https://github.com/Azure/awesome-azd)
-- [Pinagmulan ng Todo Template](https://github.com/Azure-Samples/todo-nodejs-mongo)
-
----
-
-**Binabati kita sa pagtapos ng iyong unang azd project!** Handa ka nang gumawa at mag-deploy ng mga kahanga-hangang aplikasyon sa Azure nang may kumpiyansa.
+### Mga Ambag ng Komunidad sa mga Template
+- [Pinagmulan ng Todo Template](https://azure.github.io/awesome-azd/)
+- [Binabati kita sa pagkumpleto ng una mong proyekto sa azd](https://github.com/Azure/awesome-azd)
+- [Handa ka na ngayong bumuo at mag-deploy ng mahuhusay na application sa Azure nang may kumpiyansa.](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Navigation ng Kabanata:**
-- **📚 Home ng Kurso**: [AZD Para sa Mga Nagsisimula](../../README.md)
-- **📖 Kasalukuyang Kabanata**: Kabanata 1 - Pundasyon at Mabilis na Pagsisimula
-- **⬅️ Nakaraan**: [Pag-install at Setup](installation.md)
-- **➡️ Susunod**: [Dalhin ang Iyong Sariling App](bring-your-own-app.md)
-- **🚀 Susunod na Kabanata**: [Kabanata 2: AI-Unang Pag-unlad](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Pag-navigate sa Kabanata!** Pangunahing Pahina ng Kurso
+
+---
+
+**AZD para sa mga Nagsisimula:**
+- **📚 Kasalukuyang Kabanata**: [Kabanata 1 - Mga Pundasyon at Mabilisang Pagsisimula](../../README.md)
+- **📖 ️ Nakaraan**: Pag-install at Pag-setup
+- **⬅️ Susunod**: [Gamitin ang Sarili Mong App](installation.md)
+- **➡Susunod na Kabanata**: [Kabanata 2: Pag-develop na Nakatuon sa AI](bring-your-own-app.md)
+- **🚀 Susunod na Kabanata**: [Kabanata 2: Pag-develop na Nakatuon sa AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

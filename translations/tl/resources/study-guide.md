@@ -1,295 +1,315 @@
-# Gabay sa Pag-aaral - Komprehensibong Mga Layunin sa Pagkatuto
+# Gabay sa Pag-aaral - Komprehensibong mga Layunin sa Pagkatuto
 
-**Paglalakbay sa Landas ng Pagkatuto**
-- **📚 Bahay ng Kurso**: [AZD For Beginners](../README.md)
-- **📖 Simulan ang Pagkatuto**: [Kabanata 1: Pundasyon at Mabilis na Pagsisimula](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Pagsubaybay ng Progreso**: [Pagkumpleto ng Kurso](../README.md#-course-completion--certification)
+**Pag-navigate sa Landas ng Pagkatuto**
+- **📚 Home ng Kurso**: [AZD para sa mga Nagsisimula](../README.md)
+- **📖 Simulan ang Pag-aaral**: [Kabanata 1: Pundasyon at Mabilis na Pagsisimula](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Pagsubaybay sa Progreso**: [Pagkumpleto ng Kurso](../README.md#-course-completion--certification)
 
 ## Panimula
 
-Ang komprehensibong gabay sa pag-aaral na ito ay nagbibigay ng mga estrukturadong layunin sa pagkatuto, mahahalagang konsepto, mga pagsasanay, at mga materyal sa pagtatasa upang matulungan kang maging bihasa sa Azure Developer CLI (azd). Gamitin ang gabay na ito upang subaybayan ang iyong progreso at tiyakin na napag-aralan mo ang lahat ng mahahalagang paksa.
+Nagbibigay ang komprehensibong gabay sa pag-aaral na ito ng mga nakabalangkas na layunin sa pagkatuto, mahahalagang konsepto, pagsasanay, at mga materyal sa pagtatasa upang matulungan kang lubusang matutunan ang Azure Developer CLI (azd). Gamitin ang gabay na ito upang subaybayan ang iyong progreso at tiyaking natalakay mo ang lahat ng mahahalagang paksa.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng gabay na ito, ikaw ay:
-- Maghahari sa lahat ng pangunahing at advanced na konsepto ng Azure Developer CLI
-- Magpapaunlad ng mga praktikal na kasanayan sa pag-deploy at pamamahala ng mga Azure application
-- Magtatamo ng kumpiyansa sa pag-troubleshoot at pag-optimize ng mga deployment
-- Mauunawaan ang mga patakaran para sa production-ready deployment at mga konsiderasyon sa seguridad
+Sa pagkumpleto ng gabay sa pag-aaral na ito, ikaw ay:
+- Lubusang matututo sa lahat ng batayan at advanced na konsepto ng Azure Developer CLI
+- Magkakaroon ng praktikal na kasanayan sa pag-deploy at pamamahala ng mga Azure application
+- Magkakaroon ng kumpiyansa sa pag-troubleshoot at pag-optimize ng mga deployment
+- Mauunawaan ang mga kasanayan sa deployment na handa para sa production at mga pagsasaalang-alang sa seguridad
 
 ## Mga Kinalabasan ng Pagkatuto
 
-Matapos makumpleto ang lahat ng bahagi ng gabay na ito, kaya mong:
-- Magdisenyo, mag-deploy, at mag-manage ng kumpletong app architectures gamit ang azd
-- Magpatupad ng komprehensibong monitoring, seguridad, at mga estratehiya sa pag-optimize ng gastos
-- Magsagawa ng troubleshooting sa mga komplikadong isyu sa deployment nang mag-isa
-- Lumikha ng custom na mga template at mag-ambag sa azd community
+Pagkatapos kumpletuhin ang lahat ng seksyon ng gabay na ito, magagawa mong:
+- Magdisenyo, mag-deploy, at mamahala ng kumpletong mga arkitektura ng application gamit ang azd
+- Magpatupad ng komprehensibong mga estratehiya para sa monitoring, seguridad, at pag-optimize ng gastos
+- Mag-troubleshoot nang mag-isa ng mga kumplikadong problema sa deployment
+- Gumawa ng mga custom na template at mag-ambag sa komunidad ng azd
 
-## Estruktura ng Pag-aaral na Binubuo ng 8 Kabanata
+## Istruktura ng Pagkatuto sa 8 Kabanata
+
+Gamitin ang [may petsang tala ng pagpapatunay ng sample](../examples/VALIDATION.md) kasabay ng
+gabay na ito. Ang baseline nito noong Disyembre ay **azd 1.40.2**; ang
+**minimum na 1.37.0** ng Foundry bundle ay hindi nangangahulugang iyon ang pinakabagong bersyon. Ang smoke test ay isang maliit na pagsusuri
+sa isang aktuwal na tumatakbong serbisyo, gaya ng health response nito. Ang matagumpay na build
+lamang ay hindi nagpapatunay na nade-deploy o gumagana ang serbisyo.
+
+Magsimula sa [landas ng pagkatuto para sa lokal na application](../examples/README.md#recommended-learning-path).
+Gumamit ng mga nabuong input at Microsoft Entra identity authentication, hindi ng mga naka-save na API
+key o aktuwal na data ng customer. Ang retail scaffold at mga panlabas na proyekto ay may
+magkakahiwalay na limitasyon sa implementation, package-network, at deployment; gamitin ang kanilang
+naitalang ebidensya sa pagpili ng pagsasanay sa halip na ipalagay na ang bawat halimbawa ay
+handa nang patakbuhin nang walang pagbabago.
 
 ### Kabanata 1: Pundasyon at Mabilis na Pagsisimula (Linggo 1)
-**Tagal**: 30-45 minuto | **Kumpleksidad**: ⭐
+**Tagal**: 75-120 minuto kasama ang unang deployment | **Antas ng Kahirapan**: ⭐
 
 #### Mga Layunin sa Pagkatuto
-- Mauunawaan ang mga pangunahing konsepto at terminolohiya ng Azure Developer CLI
-- Matagumpay na mai-install at maayos ang AZD sa iyong development platform
+- Unawain ang mga pangunahing konsepto at terminolohiya ng Azure Developer CLI
+- Matagumpay na i-install at i-configure ang AZD sa iyong development platform
 - I-deploy ang iyong unang application gamit ang isang umiiral na template
-- Epektibong mag-navigate sa AZD command-line interface
+- Mabisang gamitin ang AZD command-line interface
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Estruktura at mga bahagi ng AZD project (azure.yaml, infra/, src/)
-- Mga workflow ng deployment batay sa template
-- Mga pangunahing kaalaman sa pag-configure ng kapaligiran
+#### Mahahalagang Konseptong Dapat Matutunan
+- Istruktura at mga bahagi ng AZD project (azure.yaml, infra/, src/)
+- Mga workflow ng deployment na nakabatay sa template
+- Mga batayan ng environment configuration
 - Pamamahala ng resource group at subscription
 
 #### Mga Praktikal na Pagsasanay
-1. **Pag-verify ng Pag-install**: I-install ang AZD at i-verify gamit ang `azd version`
-2. **Unang Deployment**: Matagumpay na i-deploy ang todo-nodejs-mongo template
-3. **Pagsasaayos ng Kapaligiran**: I-configure ang iyong unang mga environment variables
-4. **Paggalugad ng Resources**: Mag-navigate sa mga na-deploy na resource sa Azure Portal
+1. **Pagpapatunay ng Installation**: I-install ang AZD at i-verify gamit ang `azd version`
+2. **Unang Deployment**: I-deploy ang [lokal na Flask API](../../../examples/container-app/simple-flask-api) at i-verify ang health at CRUD responses nito; huwag magsimula sa mga naka-archive na todo template
+3. **Pag-set Up ng Environment**: I-configure ang iyong unang mga environment variable
+4. **Paggalugad ng Resources**: Tingnan ang mga na-deploy na resource sa Azure Portal
+5. **Development Environment**: Suriin ang `azd version` sa [dev container](../docs/chapter-01-foundation/dev-containers.md); pag-ibahin ang tagumpay ng image build sa post-create setup at interactive startup
+6. **Pagpapatunay ng Cleanup**: Suriin ang `azd down` para sa napili mong environment at tiyaking nawawala ang mga resource nito; huwag awtomatikong i-purge o burahin ang mga proyektong muling ginagamit
 
-#### Mga Tanong sa Pagsusuri
+#### Mga Tanong sa Pagtatasa
 - Ano ang mga pangunahing bahagi ng isang AZD project?
-- Paano ka mag-i-initialize ng bagong proyekto mula sa isang template?
+- Paano ka mag-initialize ng bagong proyekto mula sa isang template?
 - Ano ang pagkakaiba ng `azd up` at `azd deploy`?
-- Paano mo pinamamahalaan ang maramihang mga kapaligiran gamit ang AZD?
+- Paano mo pinamamahalaan ang maraming environment gamit ang AZD?
 
 ---
 
 ### Kabanata 2: AI-First Development (Linggo 2)
-**Tagal**: 4-5 oras kasama ang workshop | **Kumpleksidad**: ⭐⭐
+**Tagal**: 4-5 oras kasama ang workshop | **Antas ng Kahirapan**: ⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Isama ang Microsoft Foundry services sa AZD workflows
+- Isama ang mga serbisyo ng Microsoft Foundry sa mga AZD workflow
 - Gamitin ang GA `microsoft.foundry` bundle kasama ang AZD 1.37.0+ para sa hosted-agent development
-- Mag-deploy at mag-configure ng AI-powered applications
-- Mauunawaan ang mga pattern ng RAG (Retrieval-Augmented Generation)
-- Pamahalaan ang deployment at scaling ng AI models
+- Mag-deploy at mag-configure ng mga application na pinapagana ng AI
+- Unawain ang mga pattern ng pagpapatupad ng RAG (Retrieval-Augmented Generation) sa mga application
+- Pamahalaan ang mga deployment at scaling ng AI model
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Integrasyon ng Microsoft Foundry Models service at pamamahala ng API
-- Pag-configure ng AI Search at vector indexing
-- Mga estratehiya sa deployment ng modelo at pagpaplano ng kapasidad
+#### Mahahalagang Konseptong Dapat Matutunan
+- Integrasyon ng serbisyo ng Microsoft Foundry Models at pamamahala ng API
+- Configuration ng AI Search at vector indexing
+- Mga estratehiya sa deployment ng model at pagpaplano ng kapasidad
 - Monitoring ng AI application at pag-optimize ng performance
-- Local Agent Inspector kumpara sa cloud traces, source-code deployment, at mga evaluation assets sa version control
+- Local Agent Inspector kumpara sa cloud traces, deployment ng source code, at mga evaluation asset sa version control
 
 #### Mga Praktikal na Pagsasanay
-1. **AI Chat Deployment**: I-deploy ang azure-search-openai-demo template
-2. **Implementasyon ng RAG**: I-configure ang document indexing at retrieval
-3. **Pag-configure ng Modelo**: Mag-set up ng maraming AI models para sa iba't ibang layunin
-4. **AI Monitoring**: Magpatupad ng Application Insights para sa AI workloads
-5. **GA Hosted Agent**: Sundan ang [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); ihambing ang mga tugon mula sa lokal at cloud, repasuhin ang isang evaluation result, at i-verify ang cleanup ownership
+1. **Chat na Walang Password**: Sundin ang [lokal na chat CLI](../../../examples/azure-openai-chat) upang i-provision ang mga nakalaang resource nito at i-verify ang isang sintetikong tugon at kasaysayan ng pag-uusap
+2. **Opsyonal na RAG Project**: Suriin ang [plano ng deployment ng Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) bago i-index ang mga nabuong dokumento; hindi pinatutunayan ng backend image build nito na gumagana ang buong application
+3. **Configuration ng Model**: Mag-set up ng maraming AI model na may magkakaibang layunin
+4. **AI Monitoring**: Ipatupad ang Application Insights para sa mga AI workload
+5. **GA Hosted Agent**: Sundin ang [gabay sa hosted agent](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); ihambing ang mga lokal at cloud response, suriin ang isang resulta ng evaluation, at i-verify kung sino ang responsable sa cleanup
 
-#### Mga Tanong sa Pagsusuri
-- Paano mo iko-configure ang Microsoft Foundry Models services sa isang AZD template?
-- Ano ang mga pangunahing bahagi ng arkitekturang RAG?
-- Paano mo pinamamahalaan ang kapasidad at scaling ng AI models?
-- Ano ang mga mahalagang monitoring metrics para sa AI applications?
-- Aling mga extension ang kasama sa `microsoft.foundry`, at bakit hiwalay na ini-install ang evaluations?
-- Bakit naniningil pa rin ng Azure model charges ang lokal na agent tests?
-- Ano ang iniwan ng `azd down` kapag ginamit muli mo ang isang umiiral na Foundry project?
+#### Mga Tanong sa Pagtatasa
+- Paano mo kino-configure ang mga serbisyo ng Microsoft Foundry Models sa isang AZD template?
+- Ano ang mahahalagang bahagi ng isang RAG architecture?
+- Paano mo pinamamahalaan ang kapasidad at scaling ng AI model?
+- Anong mga monitoring metric ang mahalaga para sa mga AI application?
+- Aling mga extension ang kasama sa `microsoft.foundry`, at bakit hiwalay na ini-install ang mga evaluation?
+- Bakit nagkakaroon pa rin ng singil sa Azure model ang mga lokal na pagsubok ng agent?
+- Ano ang iniiwan ng `azd down` kapag muli mong ginagamit ang isang umiiral na Foundry project?
+- Bakit hindi pinatutunayan ng gumaganang lokal na chat CLI na na-deploy na ang isang hosted-agent o RAG application?
 
 ---
 
 ### Kabanata 3: Configuration at Authentication (Linggo 3)
-**Tagal**: 45-60 minuto | **Kumpleksidad**: ⭐⭐
+**Tagal**: 90-150 minuto kasama ang pagsasanay sa integrasyon | **Antas ng Kahirapan**: ⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Magmalasakit sa mga estratehiya sa pag-configure at pamamahala ng kapaligiran
-- Magpatupad ng mga secure na authentication pattern at managed identity
-- Ayusin ang mga resources gamit ang tamang mga convention sa pagbibigay ng pangalan
-- Mag-configure ng multi-environment deployments (dev, staging, prod)
+- Lubusang matutunan ang mga estratehiya sa configuration at pamamahala ng environment
+- Magpatupad ng mga ligtas na authentication pattern at managed identity
+- Ayusin ang mga resource gamit ang wastong mga convention sa pagpapangalan
+- I-configure ang mga deployment sa maraming environment (dev, staging, prod)
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Hierarchy ng environment at prioridad sa configuration
+#### Mahahalagang Konseptong Dapat Matutunan
+- Hierarchy ng environment at pagkakasunod ng priyoridad ng configuration
 - Managed identity at service principal authentication
-- Integrasyon ng Key Vault para sa pamamahala ng mga lihim
+- Integrasyon ng Key Vault para sa pamamahala ng mga secret
 - Pamamahala ng mga parameter na partikular sa environment
 
 #### Mga Praktikal na Pagsasanay
-1. **Pag-setup ng Maramihang Kapaligiran**: I-configure ang dev, staging, at prod environments
-2. **Pag-configure ng Seguridad**: Magpatupad ng managed identity authentication
-3. **Pamamahala sa Lihim**: Isama ang Azure Key Vault para sa sensitibong data
-4. **Pamamahala ng Parameter**: Lumikha ng mga configuration para sa partikular na kapaligiran
+1. **Pag-set Up ng Maraming Environment**: I-configure ang mga environment na dev, staging, at prod
+2. **Configuration ng Seguridad**: Ipatupad ang managed identity authentication
+3. **Pamamahala ng mga Secret**: Isama ang Azure Key Vault para sa sensitibong data
+4. **Pamamahala ng Parameter**: Gumawa ng mga configuration na partikular sa environment
 
-#### Mga Tanong sa Pagsusuri
-- Paano mo kino-configure ang mga iba't ibang kapaligiran gamit ang AZD?
-- Ano ang mga benepisyo ng paggamit ng managed identity kumpara sa service principals?
-- Paano mo ligtas na pinamamahalaan ang mga lihim ng application?
-- Ano ang hierarchy ng configuration sa AZD?
+#### Mga Tanong sa Pagtatasa
+- Paano mo kino-configure ang iba't ibang environment gamit ang AZD?
+- Ano ang mga pakinabang ng paggamit ng managed identity sa halip na mga service principal?
+- Paano mo ligtas na pinamamahalaan ang mga secret ng application?
+- Ano ang configuration hierarchy sa AZD?
 
 ---
 
 ### Kabanata 4: Infrastructure as Code at Deployment (Linggo 4-5)
-**Tagal**: 1-1.5 oras | **Kumpleksidad**: ⭐⭐⭐
+**Tagal**: 2-3 oras na pagbabasa; maglaan ng dagdag na oras para sa deployment | **Antas ng Kahirapan**: ⭐⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Lumikha at mag-customize ng mga Bicep infrastructure template
-- Magpatupad ng advanced deployment patterns at workflows
-- Mauunawaan ang mga estratehiya sa pag-provide ng resources
-- Magdisenyo ng scalable na multi-service architectures
+- Gumawa at mag-customize ng mga Bicep infrastructure template
+- Magpatupad ng mga advanced na deployment pattern at workflow
+- Unawain ang mga estratehiya sa pag-provision ng resource
+- Magdisenyo ng mga scalable na multi-service architecture
 
-- Mag-deploy ng mga containerized applications gamit ang Azure Container Apps at AZD
+- Mag-deploy ng mga containerized application gamit ang Azure Container Apps at AZD
 
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Estruktura ng Bicep template at mga pinakamahusay na kasanayan
-- Mga dependency sa resource at pag-ayos ng deployment
+#### Mahahalagang Konseptong Dapat Matutunan
+- Istruktura ng Bicep template at pinakamahuhusay na kasanayan
+- Mga dependency ng resource at pagkakasunod-sunod ng deployment
 - Mga parameter file at modularity ng template
-- Custom na hooks at automation ng deployment
-- Mga pattern sa pag-deploy ng container app (mabilis na pagsisimula, produksyon, microservices)
+- Mga custom hook at automation ng deployment
+- Mga pattern ng deployment ng container app (mabilis na pagsisimula, production, microservices)
 
 #### Mga Praktikal na Pagsasanay
-1. **Paglikha ng Custom Template**: Bumuo ng isang multi-service application template
-2. **Mastery sa Bicep**: Lumikha ng modular, reusable infrastructure components
-3. **Automation ng Deployment**: Magpatupad ng pre/post deployment hooks
-4. **Disenyo ng Arkitektura**: Mag-deploy ng komplikadong microservices architecture
+1. **Paggawa ng Custom na Template**: Bumuo ng multi-service application template
+2. **Pagpapahusay sa Bicep**: Gumawa ng mga modular at reusable na bahagi ng infrastructure
+3. **Automation ng Deployment**: Magpatupad ng mga hook bago/pagkatapos ng deployment
+4. **Disenyo ng Architecture**: Mag-deploy ng kumplikadong microservices architecture
 5. **Deployment ng Container App**: I-deploy ang mga halimbawa ng [Simple Flask API](../../../examples/container-app/simple-flask-api) at [Microservices Architecture](../../../examples/container-app/microservices) gamit ang AZD
 
-#### Mga Tanong sa Pagsusuri
-- Paano ka gagawa ng custom Bicep templates para sa AZD?
-- Ano ang mga pinakamahuhusay na kasanayan sa pag-oorganisa ng infrastructure code?
-- Paano mo hinaharap ang mga dependency sa resource sa mga template?
-- Anong mga pattern sa deployment ang sumusuporta sa zero-downtime na mga update?
+#### Mga Tanong sa Pagtatasa
+- Paano ka gumagawa ng mga custom na Bicep template para sa AZD?
+- Ano ang pinakamahuhusay na kasanayan sa pag-aayos ng infrastructure code?
+- Paano mo pinangangasiwaan ang mga dependency ng resource sa mga template?
+- Aling mga deployment pattern ang sumusuporta sa mga update na walang downtime?
 
 ---
 
-### Kabanata 5: Multi-Agent AI Solutions (Linggo 6-7)
-**Tagal**: 2-3 oras | **Kumpleksidad**: ⭐⭐⭐⭐
+### Kabanata 5: Mga Multi-Agent AI Solution (Linggo 6-7)
+**Tagal**: 2-3 oras | **Antas ng Kahirapan**: ⭐⭐⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Magdisenyo at magpatupad ng multi-agent AI architectures
-- I-orchestrate ang koordinasyon at komunikasyon ng mga agent
-- Mag-deploy ng mga production-ready AI solutions na may monitoring
-- Mauunawaan ang espesyalidad ng mga agent at mga pattern ng workflow
-- Isama ang containerized microservices bilang bahagi ng multi-agent solutions
+- Magdisenyo at magpatupad ng mga multi-agent AI architecture
+- Pamahalaan ang koordinasyon at komunikasyon ng mga agent
+- Tukuyin ang gawaing pagpapatupad at monitoring na kinakailangan bago ang production
+- Unawain ang espesyalisasyon ng agent at mga workflow pattern
+- Isama ang mga containerized microservice bilang bahagi ng mga multi-agent solution
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
+#### Mahahalagang Konseptong Dapat Matutunan
 - Mga pattern ng multi-agent architecture at mga prinsipyo ng disenyo
-- Mga protocol sa komunikasyon ng agent at daloy ng datos
+- Mga protocol ng komunikasyon ng agent at daloy ng data
 - Mga estratehiya sa load balancing at scaling para sa mga AI agent
-- Monitoring sa produksyon para sa mga multi-agent system
-- Serbisyo-sa-serbisyo na komunikasyon sa mga containerized na kapaligiran
+- Production monitoring para sa mga multi-agent system
+- Komunikasyon sa pagitan ng mga serbisyo sa mga containerized environment
 
 #### Mga Praktikal na Pagsasanay
-1. **Pagsusuri ng Arkitekturang Retail**: Suriin ang blueprint ng retail at tukuyin kung aling mga bahagi ng application ang kailangang ipatupad bago ang deployment
-2. **Customization ng Agent**: Baguhin ang mga pag-uugali ng Customer at Inventory agent
-3. **Scaling ng Arkitektura**: Magpatupad ng load balancing at auto-scaling
-4. **Monitoring sa Produksyon**: Mag-set up ng komprehensibong monitoring at alerting
-5. **Integrasyon ng Microservices**: Palawakin ang halimbawa ng [Microservices Architecture](../../../examples/container-app/microservices) upang suportahan ang agent-based workflows
+1. **Pagsusuri ng Retail Architecture**: Suriin ang retail blueprint at tukuyin kung aling mga bahagi ng application ang dapat ipatupad bago ang deployment
+2. **Disenyo ng Agent**: Tukuyin ang gawi ng mga Customer at Inventory agent bilang gawaing dapat ipatupad; walang agent code ang mga retail container
+3. **Scaling ng Architecture**: Bumuo ng mga pagsubok sa load balancing at failover sa halip na ipalagay na nakahanda na ang mga ito
+4. **Production Monitoring**: Tukuyin ang mga kinakailangan sa monitoring at alerting; hindi awtomatikong nalalagyan ng instrumentation ang isang application sa pag-provision ng Application Insights
+5. **Integrasyon ng Microservices**: Palawakin ang halimbawa ng [Microservices Architecture](../../../examples/container-app/microservices) upang suportahan ang mga workflow na nakabatay sa agent
+6. **Opsyonal na Model Smoke Test**: Suriin ang retail [synthetic inference checker](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) pagkatapos ng hiwalay na inaprubahang provisioning; kinakailangan ang lahat ng apat na deployment, at ang model inference ay hindi end-to-end test ng agent
 
-#### Mga Tanong sa Pagsusuri
-- Paano mo idinisenyo ang epektibong mga pattern ng komunikasyon sa multi-agent?
-- Ano ang mga pangunahing konsiderasyon sa pag-scale ng AI agent workloads?
-- Paano mo minomonitor at dine-debug ang multi-agent AI system?
-- Anong mga pattern sa produksyon ang nagsisiguro ng pagiging maaasahan para sa mga AI agent?
+#### Mga Tanong sa Pagtatasa
+- Paano ka nagdidisenyo ng mabisang mga pattern ng komunikasyon ng multi-agent?
+- Ano ang mahahalagang pagsasaalang-alang sa pag-scale ng mga workload ng AI agent?
+- Paano mo sinusubaybayan at dine-debug ang mga multi-agent AI system?
+- Aling mga production pattern ang tumitiyak sa pagiging maaasahan ng mga AI agent?
 
 ---
 
-### Kabanata 6: Pre-Deployment Validation at Pagpaplano (Linggo 8)
-**Tagal**: 1 oras | **Kumpleksidad**: ⭐⭐
+### Kabanata 6: Pagpapatunay at Pagpaplano Bago ang Deployment (Linggo 8)
+**Tagal**: 2-4 oras na pagbabasa; maglaan ng dagdag na oras para sa inangkop na lab | **Antas ng Kahirapan**: ⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Gawin ang komprehensibong capacity planning at resource validation
-- Pumili ng mga optimal na Azure SKU para sa cost-effectiveness
-- Magpatupad ng automated na pre-flight checks at validation
-- Magplano ng mga deployment na may estratehiya sa pag-optimize ng gastos
+- Magsagawa ng komprehensibong pagpaplano ng kapasidad at pagpapatunay ng resource
+- Pumili ng pinakamainam na Azure SKU para sa matipid na paggamit
+- Magpatupad ng mga automated na paunang pagsusuri at pagpapatunay
+- Magplano ng mga deployment gamit ang mga estratehiya sa pag-optimize ng gastos
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Mga quota at limitasyon sa kapasidad ng Azure resource
-- Mga criteria sa pagpili ng SKU at pag-optimize ng gastos
+#### Mahahalagang Konseptong Dapat Matutunan
+- Mga quota ng Azure resource at limitasyon sa kapasidad
+- Mga pamantayan sa pagpili ng SKU at pag-optimize ng gastos
 - Mga automated validation script at pagsubok
-- Pagpaplano ng deployment at pagsusuri ng panganib
+- Pagpaplano ng deployment at pagtatasa ng panganib
 
 #### Mga Praktikal na Pagsasanay
-1. **Pagsusuri ng Kapasidad**: Suriin ang mga kinakailangan para sa iyong mga application
-2. **Pag-optimize ng SKU**: Ihambing at pumili ng cost-effective na service tier
-3. **Automation ng Validation**: Magpatupad ng pre-deployment check scripts
-4. **Pagpaplano ng Gastos**: Lumikha ng mga pagtataya at badyet para sa deployment
+1. **Pagsusuri ng Kapasidad**: Suriin ang mga kinakailangan sa resource ng iyong mga application
+2. **Pag-optimize ng SKU**: Ihambing at piliin ang mga matipid na antas ng serbisyo
+3. **Automation ng Pagpapatunay**: Magpatupad ng mga script para sa pagsusuri bago ang deployment
+4. **Pagpaplano ng Gastos**: Gumawa ng mga pagtatantya at badyet para sa gastos ng deployment
 
-#### Mga Tanong sa Pagsusuri
-- Paano mo ba vi-validate ang kapasidad ng Azure bago ang deployment?
-- Anong mga salik ang nakakaapekto sa desisyon sa pagpili ng SKU?
-- Paano mo i-automate ang pre-deployment validation?
-- Anong mga estratehiya ang tumutulong upang ma-optimize ang gastos sa deployment?
+#### Mga Tanong sa Pagtatasa
+- Paano mo pinapatunayan ang kapasidad ng Azure bago ang deployment?
+- Anong mga salik ang nakaaapekto sa mga desisyon sa pagpili ng SKU?
+- Paano mo ina-automate ang pagpapatunay bago ang deployment?
+- Anong mga estratehiya ang nakatutulong sa pag-optimize ng gastos sa deployment?
+- Bakit maaaring pumasa ang ARM validation at pagsusuri ng available na model quota ngunit tanggihan pa rin ng isang serbisyo ang provisioning?
+- Ano ang dapat mong gawin kapag nag-uulat ang Azure ng paghihigpit sa provisioning sa antas ng account sa halip na kakulangan sa kapasidad?
 
 ---
 
 ### Kabanata 7: Troubleshooting at Debugging (Linggo 9)
-**Tagal**: 1-1.5 oras | **Kumpleksidad**: ⭐⭐
+**Tagal**: 1-1.5 oras | **Antas ng Kahirapan**: ⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Bumuo ng sistematikong mga pamamaraan sa debugging para sa mga AZD deployment
-- Lutasin ang mga karaniwang isyu sa deployment at configuration
-- I-debug ang mga AI-specific na problema at issue sa performance
-- Magpatupad ng monitoring at alerting para sa maagap na pagtuklas ng isyu
+- Bumuo ng mga sistematikong paraan ng pag-debug ng mga AZD deployment
+- Lutasin ang mga karaniwang problema sa deployment at configuration
+- I-debug ang mga problemang partikular sa AI at mga problema sa performance
+- Magpatupad ng monitoring at alerting upang maagap na matukoy ang mga problema
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Mga teknik sa diagnostic at mga estratehiya sa pag-log
-- Mga pangkaraniwang failure pattern at ang mga solusyon nito
-- Monitoring sa performance at pag-optimize
-- Mga pamamaraan sa pagtugon sa insidente at recovery
+#### Mahahalagang Konseptong Dapat Matutunan
+- Mga diagnostic technique at estratehiya sa logging
+- Mga karaniwang pattern ng failure at ang mga solusyon sa mga ito
+- Monitoring at pag-optimize ng performance
+- Mga pamamaraan sa pagtugon sa insidente at pagbawi
 
 #### Mga Praktikal na Pagsasanay
-1. **Kasanayan sa Diagnostic**: Magsanay gamit ang sinadya o sirang mga deployment
-2. **Pagsusuri ng Log**: Gamitin nang epektibo ang Azure Monitor at Application Insights
-3. **Tuning ng Performance**: I-optimize ang mga mabagal na application
-4. **Pamamaraan sa Recovery**: Magpatupad ng backup at disaster recovery
+1. **Mga Kasanayan sa Diagnostics**: Magsanay gamit ang mga deployment na sadyang may sira
+2. **Pagsusuri ng Log**: Gamitin nang mabisa ang Azure Monitor at Application Insights
+3. **Pagpapahusay ng Performance**: I-optimize ang mga application na mabagal gumana
+4. **Mga Pamamaraan sa Pagbawi**: Magpatupad ng backup at disaster recovery
+5. **Ligtas na Paghawak ng Failure**: Alisin ang pribadong impormasyon sa diagnostics; huminto at makipag-ugnayan sa Azure support para sa paghihigpit sa provisioning sa panig ng serbisyo sa halip na baguhin ang mga identity, region, o API upang laktawan ito
 
-#### Mga Tanong sa Pagsusuri
-- Ano ang mga pinaka-karaniwang pagkabigo sa AZD deployment?
-- Paano mo dine-debug ang mga isyu sa authentication at permiso?
-- Anong mga estratehiya sa monitoring ang nakakatulong na maiwasan ang mga isyu sa produksyon?
-- Paano mo i-ooptimize ang performance ng application sa Azure?
+#### Mga Tanong sa Pagtatasa
+- Ano ang mga pinakakaraniwang failure sa AZD deployment?
+- Paano mo dine-debug ang mga problema sa authentication at pahintulot?
+- Anong mga estratehiya sa monitoring ang nakatutulong na maiwasan ang mga problema sa production?
+- Paano mo ino-optimize ang performance ng application sa Azure?
 
 ---
 
-### Kabanata 8: Mga Pattern sa Produksyon at Enterprise (Linggo 10-11)
-**Tagal**: 2-3 oras | **Kumpleksidad**: ⭐⭐⭐⭐
+### Kabanata 8: Mga Production at Enterprise Pattern (Linggo 10-11)
+**Tagal**: 2-3 oras | **Antas ng Kahirapan**: ⭐⭐⭐⭐
 
 #### Mga Layunin sa Pagkatuto
-- Magpatupad ng mga estratehiya sa deployment na pang-enterprise-grade
-- Magdisenyo ng mga pattern sa seguridad at mga framework sa pagsunod sa regulasyon
-- Magtatag ng monitoring, pamamahala, at pamamahala ng gastos
-- Lumikha ng scalable na CI/CD pipelines na may integrasyon ng AZD
-- I-apply ang mga pinakamahusay na kasanayan para sa production container app deployments (seguridad, monitoring, gastos, CI/CD)
+- Magpatupad ng mga estratehiya sa deployment na angkop sa enterprise
+- Magdisenyo ng mga security pattern at compliance framework
+- Magtatag ng monitoring, governance, at pamamahala ng gastos
+- Gumawa ng mga scalable na CI/CD pipeline na may AZD integration
+- Ilapat ang pinakamahuhusay na kasanayan para sa mga deployment ng container app sa production (seguridad, monitoring, gastos, CI/CD)
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Mga pangangailangan sa seguridad at pagsunod ng enterprise
-- Mga framework sa pamamahala at pagpapatupad ng mga patakaran
+#### Mahahalagang Konseptong Dapat Matutunan
+- Mga kinakailangan sa seguridad at compliance ng enterprise
+- Mga governance framework at pagpapatupad ng patakaran
 - Advanced na monitoring at pamamahala ng gastos
-- Integrasyon ng CI/CD at mga automated deployment pipeline
-- Mga blue-green at canary deployment strategies para sa containerized workloads
+- CI/CD integration at mga automated deployment pipeline
+- Mga estratehiya ng blue-green at canary deployment para sa mga containerized workload
 
 #### Mga Praktikal na Pagsasanay
-1. **Seguridad ng Enterprise**: Magpatupad ng komprehensibong security patterns
-2. **Framework ng Pamamahala**: Mag-set up ng Azure Policy at resource management
-3. **Advanced Monitoring**: Lumikha ng mga dashboard at automated alerting
-4. **Integrasyon ng CI/CD**: Bumuo ng mga automated deployment pipeline
-5. **Produksyon ng Container Apps**: I-apply ang seguridad, monitoring, at pag-optimize ng gastos sa [Microservices Architecture](../../../examples/container-app/microservices) na halimbawa
+1. **Seguridad ng Enterprise**: Magpatupad ng mga komprehensibong security pattern
+2. **Governance Framework**: I-set up ang Azure Policy at pamamahala ng resource
+3. **Advanced na Monitoring**: Gumawa ng mga dashboard at automated na alerto
+4. **CI/CD Integration**: Bumuo ng mga automated deployment pipeline
+5. **Mga Production Container Apps**: Ilapat ang seguridad, pagsubaybay, at pag-optimize ng gastos sa [Arkitektura ng Microservices](../../../examples/container-app/microservices) halimbawa
 
-#### Mga Tanong sa Pagsusuri
-- Paano ka magpapatupad ng enterprise security sa AZD deployments?
-- Anong mga pattern sa pamamahala ang nagsisiguro ng pagsunod sa regulasyon at pagkontrol sa gastos?
-- Paano ka magdidisenyo ng scalable monitoring para sa mga production system?
-- Anong mga CI/CD pattern ang pinakamainam sa mga AZD workflow?
+#### Mga Tanong sa Pagtatasa
+- Paano mo ipatutupad ang seguridad ng enterprise sa mga deployment ng AZD?
+- Anong mga pattern ng pamamahala ang tumitiyak sa pagsunod sa mga pamantayan at pagkontrol sa gastos?
+- Paano ka magdidisenyo ng nasusukat na pagsubaybay para sa mga production system?
+- Anong mga pattern ng CI/CD ang pinakamahusay gamitin sa mga workflow ng AZD?
 
 #### Mga Layunin sa Pagkatuto
-- Mauunawaan ang mga pundamental ng Azure Developer CLI at mga pangunahing konsepto
-- Matagumpay na mai-install at maayos ang azd sa iyong development environment
-- Makumpleto ang iyong unang deployment gamit ang umiiral na template
-- Mag-navigate sa estruktura ng azd project at maunawaan ang mga mahahalagang bahagi
+- Unawain ang mga batayan at pangunahing konsepto ng Azure Developer CLI
+- Matagumpay na i-install at i-configure ang azd sa iyong development environment
+- Kumpletuhin ang iyong unang deployment gamit ang isang umiiral nang template
+- Mag-navigate sa istruktura ng proyektong azd at unawain ang mahahalagang bahagi nito
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Mga template, environment, at mga service
-- Estruktura ng configuration ng azure.yaml
+#### Mahahalagang Konseptong Dapat Matutuhan
+- Mga template, environment, at serbisyo
+- Istruktura ng configuration ng azure.yaml
 - Mga pangunahing azd command (init, up, down, deploy)
 - Mga prinsipyo ng Infrastructure as Code
-- Azure authentication at authorization
+- Pagpapatotoo at awtorisasyon sa Azure
 
 #### Mga Pagsasanay
 
-**Pagsasanay 1.1: Pag-install at Setup**
+**Pagsasanay 1.1: Pag-install at Pag-setup**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -301,15 +321,15 @@ Matapos makumpleto ang lahat ng bahagi ng gabay na ito, kaya mong:
 
 **Pagsasanay 1.2: Unang Deployment**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Pagsasanay 1.3: Pagsusuri ng Estruktura ng Proyekto**
+**Pagsasanay 1.3: Pagsusuri sa Istruktura ng Proyekto**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Mga Tanong para sa Sariling Pagsusuri
-1. Ano ang tatlong pangunahing konsepto ng azd architecture?
-2. Ano ang layunin ng azure.yaml file?
-3. Paano nakakatulong ang mga environment sa pamamahala ng iba't ibang deployment target?
-4. Ano ang mga paraan ng authentication na maaaring gamitin sa azd?
-5. Ano ang nangyayari kapag unang pinatakbo mo ang `azd up`?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Ano ang tatlong pangunahing konsepto ng arkitektura ng azd?
+2. Ano ang layunin ng file na azure.yaml?
+3. Paano nakatutulong ang mga environment sa pamamahala ng iba't ibang target ng deployment?
+4. Anong mga paraan ng pagpapatotoo ang maaaring gamitin sa azd?
+5. Ano ang mangyayari kapag pinatakbo mo ang `azd up` sa unang pagkakataon?
 
 ---
 
-## Pagsubaybay ng Progreso at Framework ng Pagtatasa
+## Pagsubaybay sa Pag-usad at Balangkas ng Pagtatasa
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Pagsasanay 2.2: Advanced Configuration**
+**Pagsasanay 2.2: Advanced na Configuration**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Pagsasanay 2.3: Pag-configure ng Seguridad**
+**Pagsasanay 2.3: Configuration ng Seguridad**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -355,31 +375,31 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Mga Tanong para sa Sariling Pagsusuri
-1. Paano hinaharap ng azd ang precedence ng environment variables?
-2. Ano ang mga deployment hooks at kailan mo ito ginagamit?
-3. Paano ka nagko-configure ng iba't ibang SKU para sa iba't ibang environment?
-4. Ano ang mga implikasyon sa seguridad ng iba't ibang paraan ng authentication?
-5. Paano mo pinamamahalaan ang mga lihim at sensitibong configuration data?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Paano pinangangasiwaan ng azd ang priyoridad ng mga variable ng environment?
+2. Ano ang mga deployment hook at kailan mo dapat gamitin ang mga ito?
+3. Paano ka magko-configure ng iba't ibang SKU para sa iba't ibang environment?
+4. Ano ang mga implikasyon sa seguridad ng iba't ibang paraan ng pagpapatotoo?
+5. Paano mo pamamahalaan ang mga lihim at sensitibong data ng configuration?
 
-### Module 3: Deployment at Provisioning (Linggo 4)
+### Modyul 3: Deployment at Paglalaan ng Resource (Linggo 4)
 
 #### Mga Layunin sa Pagkatuto
-- Maging bihasa sa mga workflow at pinakamahuhusay na kasanayan sa deployment
-- Mauunawaan ang Infrastructure as Code gamit ang Bicep templates
-- Magpatupad ng kumplikadong multi-service architecture
+- Maging bihasa sa mga workflow ng deployment at pinakamahuhusay na gawi
+- Unawain ang Infrastructure as Code gamit ang mga Bicep template
+- Magpatupad ng masalimuot na arkitekturang may maraming serbisyo
 - I-optimize ang performance at pagiging maaasahan ng deployment
 
-#### Mga Mahahalagang Konsepto na Dapat Matutunan
-- Estruktura ng Bicep template at mga module
-- Mga dependency sa resource at pag-aayos ng deployment
-- Mga estratehiya sa deployment (blue-green, rolling updates)
-- Deployment sa maramihang rehiyon
+#### Mahahalagang Konseptong Dapat Matutuhan
+- Istruktura at mga module ng Bicep template
+- Mga dependency at pagkakasunod-sunod ng resource
+- Mga estratehiya sa deployment (blue-green, mga rolling update)
+- Mga deployment sa maraming rehiyon
 - Mga migration ng database at pamamahala ng data
 
 #### Mga Pagsasanay
 
-**Pagsasanay 3.1: Pasadyang Imprastruktura**
+**Pagsasanay 3.1: Custom na Infrastructure**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Pagsasanay 3.2: Multi-Serbisyo na Aplikasyon**
+**Pagsasanay 3.2: Application na may Maraming Serbisyo**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Pagsasanay 3.3: Pagsasama ng Database**
+**Pagsasanay 3.3: Integrasyon ng Database**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -409,31 +429,31 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Mga Tanong sa Sariling Pagsusuri
-1. Ano ang mga pakinabang ng paggamit ng Bicep kumpara sa mga ARM template?
-2. Paano mo hinaharap ang mga database migrations sa mga azd deployment?
-3. Anu-ano ang mga estratehiya para sa zero-downtime deployment?
-4. Paano mo pinamamahalaan ang mga dependencies sa pagitan ng mga serbisyo?
-5. Ano ang mga dapat isaalang-alang para sa multi-region deployment?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Ano ang mga bentahe ng paggamit ng Bicep kumpara sa mga ARM template?
+2. Paano mo pinangangasiwaan ang mga migration ng database sa mga deployment ng azd?
+3. Anong mga estratehiya ang mayroon para sa mga deployment na walang downtime?
+4. Paano mo pamamahalaan ang mga dependency sa pagitan ng mga serbisyo?
+5. Ano ang mga dapat isaalang-alang sa mga deployment sa maraming rehiyon?
 
-### Module 4: Pre-Deployment Validation (Linggo 5)
+### Modyul 4: Pagpapatunay Bago ang Deployment (Linggo 5)
 
 #### Mga Layunin sa Pagkatuto
-- Magpatupad ng komprehensibong mga pagsusuri bago ang deployment
-- Maging bihasa sa capacity planning at resource validation
-- Maunawaan ang pagpili ng SKU at pag-optimize ng gastos
-- Bumuo ng automated validation pipelines
+- Magpatupad ng komprehensibong pagsusuri bago ang deployment
+- Maging bihasa sa pagpaplano ng kapasidad at pagpapatunay ng resource
+- Unawain ang pagpili ng SKU at pag-optimize ng gastos
+- Bumuo ng mga awtomatikong pipeline ng pagpapatunay
 
-#### Mga Pangunahing Konsepto na Dapat Maging Eksperto
+#### Mahahalagang Konseptong Dapat Matutuhan
 - Mga quota at limitasyon ng Azure resource
-- Mga pamantayan sa pagpili ng SKU at mga implikasyon sa gastos
-- Mga automated validation script at tool
-- Mga metodolohiya ng capacity planning
-- Pagsubok ng performance at optimization
+- Pamantayan sa pagpili ng SKU at mga implikasyon sa gastos
+- Mga awtomatikong script at tool sa pagpapatunay
+- Mga pamamaraan sa pagpaplano ng kapasidad
+- Pagsubok at pag-optimize ng performance
 
-#### Mga Pagsasanay sa Praktis
+#### Mga Pagsasanay
 
-**Pagsasanay 4.1: Capacity Planning**
+**Pagsasanay 4.1: Pagpaplano ng Kapasidad**
 ```text
 # Implement capacity validation:
 1. Create scripts to check Azure quotas
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Pagsasanay 4.2: Pre-flight Validation**
+**Pagsasanay 4.2: Pagpapatunay Bago ang Paglunsad**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Pagsasanay 4.3: SKU Optimization**
+**Pagsasanay 4.3: Pag-optimize ng SKU**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -463,31 +483,31 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Mga Tanong sa Sariling Pagsusuri
-1. Anu-ano ang mga salik na dapat makaapekto sa mga desisyon sa pagpili ng SKU?
-2. Paano mo pinapatunayan ang availability ng Azure resource bago mag-deploy?
-3. Ano ang mga pangunahing bahagi ng isang pre-flight check system?
-4. Paano mo tinatayang at kinokontrol ang mga gastusin sa deployment?
-5. Anong monitoring ang mahalaga para sa capacity planning?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Anong mga salik ang dapat makaimpluwensiya sa mga pasya sa pagpili ng SKU?
+2. Paano mo pinatutunayan ang availability ng Azure resource bago ang deployment?
+3. Ano ang mahahalagang bahagi ng sistema ng pagsusuri bago ang paglunsad?
+4. Paano mo tinatantiya at kinokontrol ang mga gastos sa deployment?
+5. Anong pagsubaybay ang mahalaga sa pagpaplano ng kapasidad?
 
-### Module 5: Troubleshooting at Debugging (Linggo 6)
+### Modyul 5: Pag-troubleshoot at Pag-debug (Linggo 6)
 
 #### Mga Layunin sa Pagkatuto
-- Maging bihasa sa sistematikong mga metodolohiya ng troubleshooting
-- Paunlarin ang kasanayan sa pag-debug ng mga kumplikadong isyu sa deployment
-- Magpatupad ng komprehensibong monitoring at alerting
-- Bumuo ng mga pamamaraan sa incident response at recovery
+- Maging bihasa sa sistematikong mga pamamaraan ng pag-troubleshoot
+- Linangin ang kadalubhasaan sa pag-debug ng masalimuot na isyu sa deployment
+- Magpatupad ng komprehensibong pagsubaybay at mga alerto
+- Bumuo ng mga pamamaraan sa pagtugon sa insidente at pagbawi
 
-#### Mga Pangunahing Konsepto na Dapat Maging Eksperto
+#### Mahahalagang Konseptong Dapat Matutuhan
 - Mga karaniwang pattern ng pagkabigo sa deployment
-- Teknik sa pagsusuri at correlation ng log
-- Monitoring ng performance at optimization
-- Pagtuklas at pagtugon sa security incident
-- Disaster recovery at business continuity
+- Mga teknik sa pagsusuri at pag-uugnay ng log
+- Pagsubaybay at pag-optimize ng performance
+- Pagtukoy at pagtugon sa mga insidente sa seguridad
+- Pagbawi sa sakuna at pagpapatuloy ng negosyo
 
-#### Mga Pagsasanay sa Praktis
+#### Mga Pagsasanay
 
-**Pagsasanay 5.1: Mga Senaryo sa Troubleshooting**
+**Pagsasanay 5.1: Mga Sitwasyon sa Pag-troubleshoot**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Pagsasanay 5.2: Implementasyon ng Monitoring**
+**Pagsasanay 5.2: Pagpapatupad ng Pagsubaybay**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Pagsasanay 5.3: Incident Response**
+**Pagsasanay 5.3: Pagtugon sa Insidente**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -517,29 +537,29 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Mga Tanong sa Sariling Pagsusuri
-1. Ano ang sistematikong pamamaraan sa troubleshooting ng azd deployment?
-2. Paano mo ginawa ang correlation ng mga log mula sa iba't ibang serbisyo at resource?
-3. Anong mga monitoring metrics ang pinakamahalaga para sa maagang pagtuklas ng problema?
-4. Paano ka nagpatupad ng epektibong mga pamamaraan sa disaster recovery?
-5. Ano ang mga pangunahing bahagi ng isang incident response plan?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Ano ang sistematikong paraan ng pag-troubleshoot sa mga deployment ng azd?
+2. Paano mo iuugnay ang mga log sa maraming serbisyo at resource?
+3. Aling mga sukatan sa pagsubaybay ang pinakamahalaga para maagang matukoy ang mga problema?
+4. Paano ka magpapatupad ng epektibong mga pamamaraan sa pagbawi sa sakuna?
+5. Ano ang mahahalagang bahagi ng plano sa pagtugon sa insidente?
 
-### Module 6: Mga Advanced na Paksa at Mga Pinakamahusay na Kasanayan (Linggo 7-8)
+### Modyul 6: Mga Advanced na Paksa at Pinakamahuhusay na Gawi (Linggo 7-8)
 
 #### Mga Layunin sa Pagkatuto
-- Magpatupad ng enterprise-grade deployment patterns
-- Maging bihasa sa CI/CD integration at automation
-- Bumuo ng pasadyang mga template at mag-ambag sa komunidad
-- Unawain ang advanced na mga pangangailangan sa seguridad at pagsunod
+- Magpatupad ng mga pattern ng deployment na pang-enterprise
+- Maging bihasa sa integrasyon ng CI/CD at automation
+- Bumuo ng mga custom na template at mag-ambag sa komunidad
+- Unawain ang mga advanced na kinakailangan sa seguridad at pagsunod sa mga pamantayan
 
-#### Mga Pangunahing Konsepto na Dapat Maging Eksperto
-- Mga pattern ng integrasyon sa CI/CD pipeline
-- Pagbuo at distribusyon ng pasadyang template
-- Pamamahala ng enterprise at pagsunod sa regulasyon
-- Advanced na networking at security configuration
+#### Mahahalagang Konseptong Dapat Matutuhan
+- CI/Mga pattern ng integrasyon ng CD pipeline
+- Pagbuo at pamamahagi ng mga custom na template
+- Pamamahala at pagsunod sa mga pamantayan ng enterprise
+- Mga advanced na configuration ng networking at seguridad
 - Pag-optimize ng performance at pamamahala ng gastos
 
-#### Mga Pagsasanay sa Praktis
+#### Mga Pagsasanay
 
 **Pagsasanay 6.1: Integrasyon ng CI/CD**
 ```text
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Pagsasanay 6.2: Pagbuo ng Pasadyang Template**
+**Pagsasanay 6.2: Pagbuo ng Custom na Template**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Pagsasanay 6.3: Implementasyon sa Enterprise**
+**Pagsasanay 6.3: Pagpapatupad sa Enterprise**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,135 +591,135 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Mga Tanong sa Sariling Pagsusuri
-1. Paano mo i-integrate ang azd sa umiiral na mga workflow ng CI/CD?
-2. Ano ang mga pangunahing konsiderasyon sa pagbuo ng pasadyang template?
-3. Paano mo ipinatutupad ang governance at pagsunod sa azd deployment?
-4. Ano ang mga pinakamahusay na kasanayan para sa enterprise-scale na deployment?
-5. Paano ka mabisang nakakatulong sa komunidad ng azd?
+#### Mga Tanong sa Pansariling Pagtatasa
+1. Paano mo isasama ang azd sa mga kasalukuyang workflow ng CI/CD?
+2. Ano ang mahahalagang dapat isaalang-alang sa pagbuo ng custom na template?
+3. Paano mo ipatutupad ang pamamahala at pagsunod sa mga pamantayan sa mga deployment ng azd?
+4. Ano ang pinakamahuhusay na gawi para sa mga deployment na pang-enterprise?
+5. Paano ka epektibong makapag-aambag sa komunidad ng azd?
 
 ## Mga Praktikal na Proyekto
 
 ### Proyekto 1: Personal na Portfolio Website
-**Kumplikado**: Panimulang Antas  
+**Antas ng Kahirapan**: Baguhan  
 **Tagal**: 1-2 linggo
 
 Bumuo at mag-deploy ng personal na portfolio website gamit ang:
-- Static website hosting sa Azure Storage
-- Pasadyang domain configuration
-- CDN integration para sa global na performance
-- Automated deployment pipeline
+- Pagho-host ng static na website sa Azure Storage
+- Pag-configure ng custom na domain
+- Integrasyon ng CDN para sa pandaigdigang performance
+- Awtomatikong pipeline ng deployment
 
-**Mga Deliverable**:
-- Gumaganang website na na-deploy sa Azure
-- Pasadyang azd template para sa mga deployment ng portfolio
+**Mga Ihahatid**:
+- Gumaganang website na naka-deploy sa Azure
+- Custom na azd template para sa mga deployment ng portfolio
 - Dokumentasyon ng proseso ng deployment
-- Pagsusuri ng gastos at mga rekomendasyon sa optimization
+- Pagsusuri ng gastos at mga rekomendasyon sa pag-optimize
 
-### Proyekto 2: Task Management Application
-**Kumplikado**: Intermediate  
+### Proyekto 2: Application sa Pamamahala ng Gawain
+**Antas ng Kahirapan**: Katamtaman  
 **Tagal**: 2-3 linggo
 
-Gumawa ng full-stack task management application na may:
-- React frontend na na-deploy sa App Service
-- Node.js API backend na may authentication
-- PostgreSQL database na may migrations
-- Application Insights monitoring
+Gumawa ng full-stack na application sa pamamahala ng gawain na may:
+- React frontend na naka-deploy sa App Service
+- Node.js API backend na may pagpapatotoo
+- PostgreSQL database na may mga migration
+- Pagsubaybay gamit ang Application Insights
 
-**Mga Deliverable**:
-- Kumpletong application na may user authentication
-- Database schema at migration script
-- Monitoring dashboard at mga alerting rule
-- Multi-environment deployment configuration
+**Mga Ihahatid**:
+- Kumpletong application na may pagpapatotoo ng user
+- Schema ng database at mga script ng migration
+- Mga dashboard ng pagsubaybay at panuntunan ng alerto
+- Configuration ng deployment para sa maraming environment
 
-### Proyekto 3: Microservices E-commerce Platform
-**Kumplikado**: Advanced  
-**Tagal**: 4-6 na linggo
+### Proyekto 3: Platform ng E-commerce na may Microservices
+**Antas ng Kahirapan**: Advanced  
+**Tagal**: 4-6 linggo
 
-Disenyo at implementasyon ng microservices-based na e-commerce platform:
-- Maramihang API services (catalog, orders, payments, users)
-- Message queue integration gamit ang Service Bus
+Magdisenyo at magpatupad ng platform ng e-commerce na nakabatay sa microservices:
+- Maraming serbisyo ng API (catalog, orders, payments, users)
+- Integrasyon ng message queue sa Service Bus
 - Redis cache para sa pag-optimize ng performance
-- Komprehensibong logging at monitoring
+- Komprehensibong pag-log at pagsubaybay
 
-**Halimbawa ng Sanggunian**: Tingnan ang [Microservices Architecture](../../../examples/container-app/microservices) para sa sample na may dalawang serbisyo at gabay sa deployment. Ang queues, persistence, authentication, payment processing, at production hardening ay hiwalay na gawain sa proyekto.
+**Halimbawang Sanggunian**: Tingnan ang [Arkitektura ng Microservices](../../../examples/container-app/microservices) para sa halimbawang pangpagkatuto na may dalawang serbisyo at gabay sa deployment. Hiwalay na gawain sa proyekto ang mga queue, persistence, pagpapatotoo, pagproseso ng bayad, at pagpapatibay para sa production.
 
-**Mga Deliverable**:
+**Mga Ihahatid**:
 - Kumpletong arkitektura ng microservices
-- Mga pattern ng komunikasyon sa pagitan ng serbisyo
-- Pagsubok ng performance at pag-optimize
-- Production-ready na implementasyon ng seguridad
+- Mga pattern ng komunikasyon sa pagitan ng mga serbisyo
+- Pagsubok at pag-optimize ng performance
+- Pagpapatupad ng seguridad na handa para sa production
 
-## Pagsusuri at Sertipikasyon
+## Pagtatasa at Sertipikasyon
 
-### Mga Pagsusuri ng Kaalaman
+### Mga Pagsusuri sa Kaalaman
 
-Kumpletuhin ang mga pagsusuring ito pagkatapos ng bawat module:
+Kumpletuhin ang mga pagtatasa pagkatapos ng bawat modyul:
 
-**Pagsusuri sa Module 1**: Mga pangunahing konsepto at pag-install
-- Mga tanong na multiple choice tungkol sa mga pangunahing konsepto
+**Pagtatasa sa Modyul 1**: Mga pangunahing konsepto at pag-install
+- Mga tanong na maramihang pagpipilian tungkol sa mga pangunahing konsepto
 - Mga praktikal na gawain sa pag-install at configuration
 - Simpleng pagsasanay sa deployment
 
-**Pagsusuri sa Module 2**: Configuration at mga environment
-- Mga senaryo ng pamamahala ng environment
-- Mga pagsasanay sa troubleshooting ng configuration
-- Implementasyon ng security configuration
+**Pagtatasa sa Modyul 2**: Configuration at mga environment
+- Mga sitwasyon sa pamamahala ng environment
+- Mga pagsasanay sa pag-troubleshoot ng configuration
+- Pagpapatupad ng configuration ng seguridad
 
-**Pagsusuri sa Module 3**: Deployment at provisioning
-- Mga hamon sa disenyo ng imprastruktura
-- Mga senaryo ng multi-service deployment
+**Pagtatasa sa Modyul 3**: Deployment at paglalaan ng resource
+- Mga hamon sa pagdidisenyo ng infrastructure
+- Mga sitwasyon sa deployment ng maraming serbisyo
 - Mga pagsasanay sa pag-optimize ng performance
 
-**Pagsusuri sa Module 4**: Pre-deployment validation
-- Mga kaso sa capacity planning
-- Mga senaryo ng pag-optimize ng gastos
-- Implementasyon ng validation pipeline
+**Pagtatasa sa Modyul 4**: Pagpapatunay bago ang deployment
+- Mga case study sa pagpaplano ng kapasidad
+- Mga sitwasyon sa pag-optimize ng gastos
+- Pagpapatupad ng pipeline ng pagpapatunay
 
-**Pagsusuri sa Module 5**: Troubleshooting at debugging
-- Mga pagsasanay sa pagsusuri ng problema
-- Mga gawain sa implementasyon ng monitoring
-- Mga simulasyon ng incident response
+**Pagtatasa sa Modyul 5**: Pag-troubleshoot at pag-debug
+- Mga pagsasanay sa pagtukoy ng problema
+- Mga gawain sa pagpapatupad ng pagsubaybay
+- Mga simulation ng pagtugon sa insidente
 
-**Pagsusuri sa Module 6**: Mga advanced na paksa
-- Disenyo ng CI/CD pipeline
-- Pagbuo ng pasadyang template
-- Mga senaryo ng enterprise architecture
+**Pagtatasa sa Modyul 6**: Mga advanced na paksa
+- CI/Disenyo ng CD pipeline
+- Pagbuo ng custom na template
+- Mga sitwasyon sa arkitektura ng enterprise
 
-### Pangwakas na Capstone Project
+### Panghuling Capstone Project
 
-Disenyo at implementasyon ng kompletong solusyon na nagpapakita ng kahusayan sa lahat ng konsepto:
+Magdisenyo at magpatupad ng kumpletong solusyong nagpapakita ng kahusayan sa lahat ng konsepto:
 
 **Mga Kinakailangan**:
-- Arkitektura ng multi-tier na aplikasyon
-- Maramihang deployment environment
-- Komprehensibong monitoring at alerting
-- Implementasyon ng seguridad at pagsunod sa regulasyon
-- Pag-optimize ng gastos at performance tuning
-- Kumpletong dokumentasyon at runbook
+- Arkitektura ng application na may maraming tier
+- Maraming environment ng deployment
+- Komprehensibong pagsubaybay at mga alerto
+- Pagpapatupad ng seguridad at pagsunod sa mga pamantayan
+- Pag-optimize ng gastos at pagsasaayos ng performance
+- Kumpletong dokumentasyon at mga runbook
 
-**Mga Pamantayan sa Pagsusuri**:
-- Kalidad ng teknikal na implementasyon
-- Kumpletong dokumentasyon
-- Pagsunod sa seguridad at pinakamahusay na kasanayan
+**Mga Pamantayan sa Pagtatasa**:
+- Kalidad ng teknikal na pagpapatupad
+- Pagiging kumpleto ng dokumentasyon
+- Pagsunod sa seguridad at pinakamahuhusay na gawi
 - Pag-optimize ng performance at gastos
-- Bisa sa troubleshooting at monitoring
+- Pagiging epektibo ng pag-troubleshoot at pagsubaybay
 
 ## Mga Mapagkukunan sa Pag-aaral at Sanggunian
 
 ### Opisyal na Dokumentasyon
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Dokumentasyon ng Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Dokumentasyon ng Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Mga Mapagkukunan mula sa Komunidad
+### Mga Mapagkukunan ng Komunidad
 - [AZD Template Gallery](https://azure.github.io/awesome-azd/)
 - [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
 - [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
 
-### Mga Kapaligiran para sa Praktis
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+### Mga Kapaligiran sa Pagsasanay
+- [Libreng Account sa Azure](https://azure.microsoft.com/free/)
+- [Libreng Antas ng Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Mga Karagdagang Tool
@@ -709,157 +729,157 @@ Disenyo at implementasyon ng kompletong solusyon na nagpapakita ng kahusayan sa 
 
 ## Mga Rekomendasyon sa Iskedyul ng Pag-aaral
 
-### Full-Time na Pag-aaral (8 Linggo)
-- **Linggo 1-2**: Mga Module 1-2 (Pagsisimula, Configuration)
-- **Linggo 3-4**: Mga Module 3-4 (Deployment, Pre-deployment)
-- **Linggo 5-6**: Mga Module 5-6 (Troubleshooting, Advanced Topics)
-- **Linggo 7-8**: Mga Praktikal na Proyekto at Pangwakas na Pagsusuri
+### Pag-aaral nang Full-Time (8 linggo)
+- **Mga Linggo 1-2**: Mga Modyul 1-2 (Pagsisimula, Configuration)
+- **Mga Linggo 3-4**: Mga Modyul 3-4 (Deployment, Bago ang Deployment)
+- **Mga Linggo 5-6**: Mga Modyul 5-6 (Pag-troubleshoot, Mga Advanced na Paksa)
+- **Mga Linggo 7-8**: Mga Praktikal na Proyekto at Panghuling Pagtatasa
 
-### Part-Time na Pag-aaral (16 Linggo)
-- **Linggo 1-4**: Module 1 (Pagsisimula)
-- **Linggo 5-7**: Module 2 (Configuration at mga Environment)
-- **Linggo 8-10**: Module 3 (Deployment at Provisioning)
-- **Linggo 11-12**: Module 4 (Pre-deployment Validation)
-- **Linggo 13-14**: Module 5 (Troubleshooting at Debugging)
-- **Linggo 15-16**: Module 6 (Mga Advanced na Paksa at Pagsusuri)
+### Pag-aaral nang Part-Time (16 linggo)
+- **Mga Linggo 1-4**: Modyul 1 (Pagsisimula)
+- **Mga Linggo 5-7**: Modyul 2 (Configuration at mga Environment)
+- **Mga Linggo 8-10**: Modyul 3 (Deployment at Paglalaan ng Resource)
+- **Mga Linggo 11-12**: Modyul 4 (Pagpapatunay Bago ang Deployment)
+- **Mga Linggo 13-14**: Modyul 5 (Pag-troubleshoot at Pag-debug)
+- **Mga Linggo 15-16**: Modyul 6 (Mga Advanced na Paksa at Pagtatasa)
 
 ---
 
-## Framework para sa Pagsubaybay ng Progreso at Pagsusuri
+## Pagsubaybay sa Pag-usad at Balangkas ng Pagtatasa
 
-### Checklist para sa Pagtatapos ng Kabanata
+### Checklist sa Pagkumpleto ng Kabanata
 
-Subaybayan ang iyong progreso sa bawat kabanata gamit ang mga sumusunod na nasusukat na kinalabasan:
+Subaybayan ang iyong pag-usad sa bawat kabanata gamit ang mga nasusukat na resultang ito:
 
-#### 📚 Kabanata 1: Pundasyon at Mabilis na Pagsisimula
-- [ ] **Kumpletong Pag-install**: Na-install at na-verify ang AZD sa iyong platform
+#### 📚 Kabanata 1: Mga Saligan at Mabilisang Pagsisimula
+- [ ] **Kumpleto na ang Pag-install**: Naka-install at napatunayan ang AZD sa iyong platform
 - [ ] **Unang Deployment**: Matagumpay na na-deploy ang todo-nodejs-mongo template
-- [ ] **Pagsasaayos ng Environment**: Na-configure ang unang environment variables
-- [ ] **Paggalugad sa Resources**: Na-explore ang mga naka-deploy na resources sa Azure Portal
-- [ ] **Kasanayan sa Command**: Komportable sa mga pangunahing AZD command
+- [ ] **Pag-setup ng Environment**: Na-configure ang mga unang variable ng environment
+- [ ] **Pag-navigate sa mga Resource**: Nasuri ang mga na-deploy na resource sa Azure Portal
+- [ ] **Kahusayan sa mga Command**: Komportable sa paggamit ng mga pangunahing AZD command
 
-#### 🤖 Kabanata 2: AI-First Development  
-- [ ] **AI Template Deployment**: Matagumpay na na-deploy ang azure-search-openai-demo
-- [ ] **RAG Implementation**: Na-configure ang document indexing at retrieval
-- [ ] **Pag-configure ng Model**: Na-set up ang maramihang AI models na may iba't ibang layunin
-- [ ] **AI Monitoring**: Naipatupad ang Application Insights para sa AI workloads
-- [ ] **Pag-optimize ng Performance**: Naayos ang performance ng AI application
+#### 🤖 Kabanata 2: Pagbuo na AI-First  
+- [ ] **Deployment ng AI Template**: Matagumpay na na-deploy ang azure-search-openai-demo
+- [ ] **Pagpapatupad ng RAG**: Na-configure ang pag-index at pagkuha ng dokumento
+- [ ] **Configuration ng Modelo**: Nag-setup ng maraming AI model para sa magkakaibang layunin
+- [ ] **Pagsubaybay sa AI**: Naipatupad ang Application Insights para sa mga AI workload
+- [ ] **Pag-optimize ng Performance**: Isinaayos ang performance ng AI application
 
-#### ⚙️ Kabanata 3: Configuration at Authentication
-- [ ] **Multi-Environment Setup**: Na-configure ang dev, staging, at prod na environment
-- [ ] **Pag-implement ng Seguridad**: Na-set up ang managed identity authentication
-- [ ] **Pangangalaga ng Secrets**: Na-integrate ang Azure Key Vault para sa sensitibong data
-- [ ] **Pamamahala ng Parameter**: Nakagawa ng specific configurations para sa bawat environment
-- [ ] **Kasanayan sa Authentication**: Naipatupad ang secure access patterns
+#### ⚙️ Kabanata 3: Configuration at Pagpapatotoo
+- [ ] **Pag-setup ng Maraming Environment**: Na-configure ang mga dev, staging, at prod environment
+- [ ] **Pagpapatupad ng Seguridad**: Nag-setup ng pagpapatotoo gamit ang managed identity
+- [ ] **Pamamahala ng mga Lihim**: Isinama ang Azure Key Vault para sa sensitibong data
+- [ ] **Pamamahala ng Parameter**: Gumawa ng mga configuration na partikular sa bawat environment
+- [ ] **Kahusayan sa Pagpapatotoo**: Nagpatupad ng mga pattern para sa ligtas na pag-access
 
 #### 🏗️ Kabanata 4: Infrastructure as Code at Deployment
-- [ ] **Paglikha ng Pasadyang Template**: Nakabuo ng multi-service application template
-- [ ] **Kasanayan sa Bicep**: Nakagawa ng modular at reusable infrastructure components
-- [ ] **Automation ng Deployment**: Naipatupad ang pre/post deployment hooks
-- [ ] **Disenyo ng Arkitektura**: Na-deploy ang kumplikadong microservices architecture
-- [ ] **Pag-optimize ng Template**: Na-optimize ang mga template para sa performance at gastos
+- [ ] **Paglikha ng Custom na Template**: Bumuo ng template ng application na may maraming serbisyo
+- [ ] **Kahusayan sa Bicep**: Gumawa ng mga modular at magagamit-muling bahagi ng infrastructure
+- [ ] **Awtomasyon ng Deployment**: Nagpatupad ng mga hook bago/at pagkatapos ng deployment
+- [ ] **Pagdidisenyo ng Arkitektura**: Nag-deploy ng masalimuot na arkitektura ng microservices
+- [ ] **Pag-optimize ng Template**: In-optimize ang mga template para sa performance at gastos
 
-#### 🎯 Kabanata 5: Multi-Agent AI Solutions
-- [ ] **Review ng Retail Architecture**: Natukoy ang mga nawawalang bahagi ng application at naplano ang implementasyon at validation nito
-- [ ] **Customization ng Agent**: Binago ang mga behavior ng Customer at Inventory agents
-- [ ] **Scaling ng Architecture**: Naipatupad ang load balancing at auto-scaling
-- [ ] **Monitoring sa Produksyon**: Na-set up ang komprehensibong monitoring at alerting
-- [ ] **Pag-aayos ng Performance**: Na-optimize ang performance ng multi-agent system
+#### 🎯 Kabanata 5: Mga Solusyon ng Multi-Agent AI
+- [ ] **Pagsusuri sa Arkitektura ng Retail**: Natukoy ang mga nawawalang bahagi ng application at naplano ang pagpapatupad at pagpapatunay ng mga ito
+- [ ] **Pag-aangkop ng Agent**: Binago ang gawi ng mga Customer at Inventory agent
+- [ ] **Pagpapalawak ng Arkitektura**: Nagpatupad ng load balancing at auto-scaling
+- [ ] **Pagsubaybay sa Production**: Nag-setup ng komprehensibong pagsubaybay at mga alerto
+- [ ] **Pagsasaayos ng Performance**: In-optimize ang performance ng multi-agent system
 
-#### 🔍 Kabanata 6: Pre-Deployment Validation at Pagpaplano
-- [ ] **Pagsusuri ng Kapasidad**: Sinuri ang mga pangangailangan sa resource para sa mga aplikasyon
-- [ ] **Pag-optimize ng SKU**: Pinili ang mga cost-effective na tier ng serbisyo
-- [ ] **Automation ng Validation**: Naipatupad ang mga pre-deployment check script
-- [ ] **Pagpaplano ng Gastos**: Nakagawa ng mga pagtataya sa gastos ng deployment at budget
-- [ ] **Pagsusuri ng Panganib**: Natukoy at na-mitigate ang mga risgo sa deployment
+#### 🔍 Kabanata 6: Pagpapatunay at Pagpaplano Bago ang Deployment
+- [ ] **Pagsusuri ng Kapasidad**: Sinuri ang mga kinakailangan sa resource ng mga application
+- [ ] **Pag-optimize ng SKU**: Pumili ng mga matipid na tier ng serbisyo
+- [ ] **Pag-automate ng Validation**: Nagpatupad ng mga script para sa pagsusuri bago mag-deploy
+- [ ] **Pagpaplano ng Gastos**: Gumawa ng mga pagtatantya ng gastos at badyet sa pag-deploy
+- [ ] **Pagtatasa ng Panganib**: Tinukoy at binawasan ang mga panganib sa pag-deploy
 
-#### 🚨 Kabanata 7: Troubleshooting at Debugging
-- [ ] **Kasanayan sa Diagnostiko**: Matagumpay na na-debug ang mga sinadyang sirang deployment
+#### 🚨 Kabanata 7: Pag-troubleshoot at Pagde-debug
+- [ ] **Mga Kasanayan sa Diagnostic**: Matagumpay na nag-debug ng mga deployment na sadyang sinira
 - [ ] **Pagsusuri ng Log**: Epektibong ginamit ang Azure Monitor at Application Insights
-- [ ] **Pag-aayos ng Performance**: Na-optimize ang mga mabagal na application
-- [ ] **Mga Pamamaraan sa Pag-recover**: Naipatupad ang backup at disaster recovery
-- [ ] **Setup ng Monitoring**: Nakagawa ng proaktibong monitoring at alerting
+- [ ] **Pag-tune ng Performance**: In-optimize ang mga application na mabagal ang performance
+- [ ] **Mga Pamamaraan sa Pagbawi**: Nagpatupad ng backup at disaster recovery
+- [ ] **Pag-set up ng Monitoring**: Gumawa ng maagap na monitoring at mga alerto
 
-#### 🏢 Kabanata 8: Pattern sa Produksyon at Enterprise
-- [ ] **Enterprise Security**: Naipatupad ang komprehensibong security patterns
-- [ ] **Governance Framework**: Na-set up ang Azure Policy at pamamahala ng resource
-- [ ] **Advanced Monitoring**: Nakagawa ng dashboard at automated alerting
-- [ ] **Integrasyon ng CI/CD**: Nakabuo ng automated deployment pipeline
-- [ ] **Implementasyon ng Compliance**: Nasunod ang mga kinakailangan sa enterprise compliance
+#### 🏢 Kabanata 8: Mga Pattern para sa Production at Enterprise
+- [ ] **Seguridad ng Enterprise**: Nagpatupad ng mga komprehensibong pattern ng seguridad
+- [ ] **Framework ng Pamamahala**: Nag-set up ng Azure Policy at pamamahala ng resource
+- [ ] **Advanced na Monitoring**: Gumawa ng mga dashboard at automated na alerto
+- [ ] **CI/Integrasyon ng CD**: Bumuo ng mga automated na pipeline ng deployment
+- [ ] **Pagpapatupad ng Pagsunod**: Natugunan ang mga kinakailangan sa pagsunod ng enterprise
 
-### Timeline ng Pagkatuto at Mga Milestone
+### Timeline ng Pagkatuto at mga Milestone
 
-#### Linggo 1-2: Pagtatatag ng Pundasyon
-- **Milestone**: Na-deploy ang unang AI application gamit ang AZD
-- **Pagpapatunay**: Gumaganang application na naa-access sa pamamagitan ng pampublikong URL
-- **Kasanayan**: Mga pangunahing workflow ng AZD at integrasyon ng AI service
+#### Linggo 1–2: Pagbuo ng mga Pundasyon
+- **Milestone**: I-deploy ang unang AI application gamit ang AZD
+- **Validation**: Na-access ang gumaganang application sa pamamagitan ng pampublikong URL
+- **Mga Kasanayan**: Mga pangunahing workflow ng AZD at integrasyon ng AI service
 
-#### Linggo 3-4: Kasanayan sa Configuration
-- **Milestone**: Multi-environment na deployment na may secure authentication
-- **Pagpapatunay**: Parehong application na na-deploy sa dev/staging/prod
-- **Kasanayan**: Pamamahala ng environment at implementasyon ng seguridad
+#### Linggo 3–4: Kahusayan sa Configuration
+- **Milestone**: Pag-deploy sa maraming environment gamit ang ligtas na authentication
+- **Validation**: Ang parehong application ay na-deploy sa dev/staging/prod
+- **Mga Kasanayan**: Pamamahala ng environment at pagpapatupad ng seguridad
 
-#### Linggo 5-6: Ekspertis sa Imprastruktura
-- **Milestone**: Pasadyang template para sa kumplikadong multi-service application
-- **Pagpapatunay**: Reusable template na na-deploy ng iba pang miyembro ng koponan
-- **Kasanayan**: Kasanayan sa Bicep at automation ng imprastruktura
+#### Linggo 5–6: Kadalubhasaan sa Imprastraktura
+- **Milestone**: Custom na template para sa komplikadong application na gumagamit ng maraming service
+- **Validation**: Template na maaaring gamitin muli at na-deploy ng isa pang miyembro ng team
+- **Mga Kasanayan**: Kahusayan sa Bicep at pag-automate ng imprastraktura
 
-#### Linggo 7-8: Advanced na Implementasyon ng AI
-- **Milestone**: Production-ready na multi-agent AI solution
-- **Pagpapatunay**: Sistemang kaya ang totoong dami ng load na may monitoring
-- **Kasanayan**: Orkestrasyon ng multi-agent at pag-optimize ng performance
+#### Linggo 7–8: Advanced na Pagpapatupad ng AI
+- **Milestone**: Production-ready na AI solution na may maraming agent
+- **Validation**: System na humahawak ng load sa totoong mundo habang mino-monitor
+- **Mga Kasanayan**: Orkestrasyon ng maraming agent at pag-optimize ng performance
 
-#### Linggo 9-10: Kahandaan sa Produksyon
-- **Milestone**: Enterprise-grade na deployment na may kumpletong pagsunod
-- **Pagpapatunay**: Nakapasa sa security review at audit ng pag-optimize ng gastos
-- **Kasanayan**: Pamamahala, monitoring, at integrasyon ng CI/CD
+#### Linggo 9–10: Kahandaan para sa Production
+- **Milestone**: Deployment na pang-enterprise ang kalidad at ganap na sumusunod sa mga kinakailangan
+- **Validation**: Pumapasa sa pagsusuri ng seguridad at audit ng pag-optimize ng gastos
+- **Mga Kasanayan**: Pamamahala, monitoring, at CI/Integrasyon ng CD
 
-### Pagsusuri at Sertipikasyon
+### Pagtatasa at Sertipikasyon
 
 #### Mga Paraan ng Pagpapatunay ng Kaalaman
-1. **Praktikal na Pag-deploy**: Gumaganang aplikasyon para sa bawat kabanata
-2. **Pagsusuri ng Code**: Pagsusuri sa template at kalidad ng konfigurasyon
-3. **Pagsosolusyon ng Problema**: Mga senaryo ng troubleshooting at mga solusyon
-4. **Pagtuturo sa Kapwa**: Ipaliwanag ang mga konsepto sa ibang mga mag-aaral
-5. **Ambag sa Komunidad**: Ibahagi ang mga template o mga pagpapabuti
+1. **Mga Praktikal na Deployment**: Mga gumaganang application para sa bawat kabanata
+2. **Mga Pagsusuri ng Code**: Pagtatasa sa kalidad ng template at configuration
+3. **Paglutas ng Problema**: Mga sitwasyon at solusyon sa pag-troubleshoot
+4. **Pagtuturo sa Kapwa**: Ipaliwanag ang mga konsepto sa ibang nag-aaral
+5. **Kontribusyon sa Komunidad**: Magbahagi ng mga template o pagpapahusay
 
-#### Mga Resulta ng Propesyonal na Pag-unlad
-- **Mga Proyektong Portfolio**: Mga pag-aaral ng deployment at ehersisyo sa arkitektura; ang kahandaan para sa produksyon ay nangangailangan ng hiwalay na implementasyon at pagsusuri
-- **Mga Teknikal na Kasanayan**: Ekspertis sa industry-standard na AZD at AI deployment
-- **Kakayahan sa Pagsosolusyon ng Problema**: Mapanuring troubleshooting at optimisasyon nang mag-isa
-- **Pagkilala ng Komunidad**: Aktibong pakikilahok sa Azure developer community
-- **Pagsulong ng Karera**: Mga kasanayang direktang magagamit sa mga papel sa cloud at AI
+#### Mga Kinalabasan ng Propesyonal na Pag-unlad
+- **Mga Proyektong Pang-Portfolio**: Mga deployment para sa pagkatuto at pagsasanay sa arkitektura; nangangailangan ng hiwalay na pagpapatupad at pagsusuri ang kahandaan para sa production
+- **Mga Kasanayang Teknikal**: Kadalubhasaan sa AZD at pag-deploy ng AI na pamantayan sa industriya
+- **Mga Kakayahan sa Paglutas ng Problema**: Sariling pag-troubleshoot at pag-optimize
+- **Pagkilala ng Komunidad**: Aktibong pakikilahok sa komunidad ng mga developer ng Azure
+- **Pagsulong sa Karera**: Mga kasanayang direktang magagamit sa mga tungkulin sa cloud at AI
 
-#### Mga Pamantayan sa Tagumpay
-- **Rate ng Tagumpay sa Deployment**: >95% na matagumpay na deployments
-- **Oras sa Troubleshooting**: <30 minuto para sa mga karaniwang isyu
-- **Pagpapahusay ng Performance**: Nakikitang mga pagbuti sa gastos at pagganap
-- **Pagsusuri sa Seguridad**: Dokumentahin ang mga kontrol at natitirang mga puwang laban sa mga kinakailangan ng inyong organisasyon; ang pagtatapos ng kurso ay hindi nagpapatunay ng pagsunod
-- **Paglilipat ng Kaalaman**: Kakayahang maging mentor sa ibang mga developer
+#### Mga Sukatan ng Tagumpay
+- **Rate ng Tagumpay sa Deployment**: >95% ng mga deployment ay matagumpay
+- **Oras ng Pag-troubleshoot**: <30 minuto para sa mga karaniwang isyu
+- **Pag-optimize ng Performance**: Mga nasusukat na pagpapahusay sa gastos at performance
+- **Pagsusuri ng Seguridad**: Idokumento ang mga kontrol at natitirang kakulangan batay sa mga kinakailangan ng inyong organisasyon; hindi nagpapatunay ng pagsunod ang pagkumpleto ng kurso
+- **Paglilipat ng Kaalaman**: Kakayahang magturo sa ibang developer
 
-### Patuloy na Pag-aaral at Pakikilahok sa Komunidad
+### Patuloy na Pagkatuto at Pakikilahok sa Komunidad
 
 #### Manatiling Napapanahon
-- **Mga Update sa Azure**: Sundan ang Azure Developer CLI release notes
-- **Mga Kaganapan sa Komunidad**: Makilahok sa mga kaganapan ng Azure at AI developer
+- **Mga Update sa Azure**: Subaybayan ang mga tala ng release ng Azure Developer CLI
+- **Mga Kaganapan ng Komunidad**: Makilahok sa mga kaganapan para sa mga developer ng Azure at AI
 - **Dokumentasyon**: Mag-ambag sa dokumentasyon at mga halimbawa ng komunidad
-- **Feedback Loop**: Magbigay ng puna sa nilalaman ng kurso at mga serbisyo ng Azure
+- **Feedback Loop**: Magbigay ng feedback tungkol sa nilalaman ng kurso at mga serbisyo ng Azure
 
-#### Pag-unlad ng Karera
-- **Propesyonal na Network**: Kumonekta sa mga eksperto sa Azure at AI
-- **Mga Oportunidad sa Pagsasalita**: Ipresenta ang mga natutunan sa mga kumperensya o meetup
-- **Ambag sa Open Source**: Mag-ambag sa mga AZD template at tools
-- **Mentorsip**: Gabayan ang ibang mga developer sa kanilang paglalakbay sa pag-aaral ng AZD
+#### Pagpapaunlad ng Karera
+- **Propesyonal na Network**: Makipag-ugnayan sa mga eksperto sa Azure at AI
+- **Mga Pagkakataong Magsalita**: Ibahagi ang mga natutuhan sa mga kumperensya o meetup
+- **Kontribusyon sa Open Source**: Mag-ambag sa mga template at tool ng AZD
+- **Pagtuturo**: Gabayan ang ibang developer sa kanilang pag-aaral ng AZD
 
 ---
 
-**Pag-navigate sa Kabanata:**
-- **📚 Bahay ng Kurso**: [AZD For Beginners](../README.md)
-- **📖 Simulan ang Pag-aaral**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Pagsubaybay sa Progreso**: Subaybayan ang iyong pag-usad sa pamamagitan ng komprehensibong 8-kababataang sistema ng pag-aaral
-- **🤝 Komunidad**: [Azure Discord](https://discord.gg/microsoft-azure) para sa suporta at diskusyon
+**Pag-navigate sa mga Kabanata:**
+- **📚 Pangunahing Pahina ng Kurso**: [AZD para sa mga Nagsisimula](../README.md)
+- **📖 Simulan ang Pag-aaral**: [Kabanata 1: Mga Pundasyon at Mabilisang Pagsisimula](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Pagsubaybay sa Pag-usad**: Subaybayan ang iyong pag-usad sa komprehensibong sistema ng pagkatuto na may 8 kabanata
+- **🤝 Komunidad**: [Azure Discord](https://discord.gg/microsoft-azure) para sa suporta at talakayan
 
-**Pagsubaybay sa Progreso sa Pag-aaral**: Gamitin ang istrukturadong gabay na ito upang maging dalubhasa sa Azure Developer CLI sa pamamagitan ng progresibo, praktikal na pag-aaral na may nasusukat na mga resulta at benepisyo sa propesyonal na pag-unlad.
+**Pagsubaybay sa Pag-usad ng Pag-aaral**: Gamitin ang organisadong gabay na ito upang maging bihasa sa Azure Developer CLI sa pamamagitan ng sunod-sunod at praktikal na pagkatuto, na may nasusukat na mga resulta at mga benepisyo para sa propesyonal na pag-unlad.
 
 ---
 

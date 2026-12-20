@@ -1,25 +1,29 @@
 # Bab 8: Pola Produksi & Enterprise
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 2-3 jam | **⭐ Kompleksitas**: Lanjutan
+**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱Durasi**: 2–3 jam | **⭐ Kompleksitas**: Lanjutan
 
 ---
 
 ## Ikhtisar
 
-Bab ini membahas pola penerapan siap enterprise, penguatan keamanan, pemantauan, dan optimasi biaya untuk beban kerja AI produksi.
+Bab ini membahas pola deployment siap enterprise, penguatan keamanan, pemantauan, dan optimasi biaya untuk beban kerja AI produksi.
 
-Ini adalah referensi arsitektur, bukan template produksi lengkap yang dapat diterapkan. Contoh menghilangkan detail integrasi yang harus disediakan dan diuji dalam aplikasi Anda sendiri; membaca daftar periksa tidak menjamin kesiapan produksi.
+Ini adalah referensi arsitektur, bukan templat produksi lengkap yang siap di-deploy. Contoh-contoh ini tidak mencakup detail integrasi yang harus disediakan dan diuji dalam aplikasi Anda sendiri; membaca daftar periksa ini tidak menjamin kesiapan produksi.
 
-> **Pembaruan Foundry GA (2026-11-09):** Gunakan `azd >= 1.37.0` dan bundel `microsoft.foundry` 1.0 yang tersedia secara umum untuk alur kerja Foundry; evaluasi diinstal terpisah. Lihat [ruang lingkup rilis dan migrasi](production-ai-practices.md#recent-release-changes-and-fixes) dan [contoh pipeline dengan otentikasi](production-ai-practices.md#cicd-pipeline-configuration). Ini adalah tinjauan dokumentasi, bukan validasi penerapan langsung atau status GA menyeluruh untuk fitur pratinjau opsional.
+> **Pembaruan GA Foundry (2026-11-09):** Gunakan `azd >= 1.37.0` dan versi yang telah tersedia secara umum `microsoft.foundry` bundel 1.0 untuk alur kerja Foundry; evaluasi dipasang secara terpisah. Lihat [cakupan rilis dan migrasi](production-ai-practices.md#recent-release-changes-and-fixes) serta [contoh pipeline terautentikasi](production-ai-practices.md#cicd-pipeline-configuration). Ini adalah tinjauan dokumentasi, bukan validasi deployment langsung atau pernyataan bahwa semua fitur pratinjau opsional berstatus GA.
+
+> **Bukti sampel (2026-12-10):** Lihat [catatan validasi azd 1.40.2](../../examples/VALIDATION.md)
+> untuk pemeriksaan aplikasi langsung tertentu dan kesenjangan yang masih ada. Pemeriksaan tersebut tidak
+> membuktikan kesiapan produksi, ketahanan, atau deployment pola-pola di sini.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
-- Menerapkan aplikasi tahan banting multi-wilayah
+Setelah menyelesaikan bab ini, Anda akan dapat:
+- Men-deploy aplikasi tangguh multiwilayah
 - Menerapkan pola keamanan enterprise
-- Mengonfigurasi pemantauan komprehensif
+- Mengonfigurasi pemantauan menyeluruh
 - Mengoptimalkan biaya dalam skala besar
-- Mengatur pipeline CI/CD dengan AZD
+- Menyiapkan pipeline CI/CD dengan AZD
 
 ---
 
@@ -27,25 +31,25 @@ Dengan menyelesaikan bab ini, Anda akan:
 
 | # | Pelajaran | Deskripsi | Waktu |
 |---|--------|-------------|------|
-| 1 | [Praktik AI Produksi](production-ai-practices.md) | Pola penerapan enterprise | 90 menit |
+| 1 | [Praktik AI Produksi](production-ai-practices.md) | Pola deployment enterprise | 90 menit |
 
 ---
 
 ## 🚀 Daftar Periksa Produksi
 
-- [ ] Penerapan multi-wilayah untuk ketahanan
-- [ ] Identitas terkelola untuk otentikasi (tanpa kunci)
+- [ ] Deployment multiwilayah untuk ketahanan
+- [ ] Identitas terkelola untuk autentikasi (tanpa kunci)
 - [ ] Application Insights untuk pemantauan
-- [ ] Anggaran biaya dan peringatan dikonfigurasi
+- [ ] Anggaran dan pemberitahuan biaya telah dikonfigurasi
 - [ ] Pemindaian keamanan diaktifkan
-- [ ] Integrasi pipeline CI/CD
+- [ ] CI/Integrasi pipeline CD
 - [ ] Rencana pemulihan bencana
 
 ---
 
 ## 🏗️ Pola Arsitektur
 
-### Pola 1: Microservices AI
+### Pola 1: AI layanan mikro
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Pola 2: AI Berbasis Peristiwa
+### Pola 2: AI berbasis peristiwa
 
 ```mermaid
 graph LR
@@ -87,16 +91,16 @@ properties: {
 
 | Strategi | Kendala Utama |
 |----------|---------|
-| Skala ke nol (Container Apps) | Memerlukan pemicu yang sesuai; layanan lain tetap menimbulkan biaya |
-| Gunakan tingkat konsumsi untuk dev | Bandingkan harga layanan yang dipilih dan beban kerja |
-| Skala terjadwal | Skala melalui infrastruktur/otomasi yang didukung |
-| Reservasi/kapasitas yang disediakan | Hanya saat didukung; komitmen dapat meningkatkan biaya menganggur |
+| Skalakan hingga nol (Container Apps) | Memerlukan pemicu yang sesuai; layanan lain tetap menimbulkan biaya |
+| Gunakan tingkat konsumsi untuk pengembangan | Bandingkan harga layanan yang dipilih dan beban kerja |
+| Penskalaan terjadwal | Skalakan melalui infrastruktur yang didukung/otomatisasi |
+| Reservasi/kapasitas yang disediakan | Hanya jika didukung; komitmen dapat meningkatkan biaya saat tidak digunakan |
 
-Gunakan [pola sumber daya anggaran lengkap](production-ai-practices.md#2-cost-monitoring-and-budgets) dengan tanggal mulai yang valid, ruang lingkup penagihan, penerima, dan izin. Anggaran mengirim peringatan; itu tidak membatasi pengeluaran. Penghematan tergantung pada pemanfaatan yang diukur dan tidak dijamin dalam persentase.
+Gunakan [pola lengkap sumber daya anggaran](production-ai-practices.md#2-cost-monitoring-and-budgets) dengan tanggal mulai, cakupan penagihan, penerima, dan izin yang valid. Anggaran mengirimkan pemberitahuan; anggaran tidak membatasi pengeluaran. Penghematan bergantung pada pemanfaatan terukur dan persentasenya tidak dijamin.
 
 ---
 
-## 📊 Pengaturan Pemantauan
+## 📊 Penyiapan Pemantauan
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -120,12 +124,12 @@ az monitor metrics list --resource <resource-id>
 
 ---
 
-## 📖 Sumber Terkait
+## 📖 Sumber Daya Terkait
 
 - [Panduan Agen AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 - [Solusi Multi-Agen](../chapter-05-multi-agent/README.md)
-- [Contoh Microservices](../../examples/microservices/README.md)
+- [Contoh Layanan Mikro](../../examples/microservices/README.md)
 
 ---
 

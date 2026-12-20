@@ -28,12 +28,12 @@ ay nangangailangan ng shared persistent storage. Walang authentication o authori
 ## Mga Kinakailangan
 
 - [Kasalukuyang stable na azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (pinakabagong release sa oras ng pagsusuri: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) para sa pagbibigay-tiwala.
-- Docker na may tumatakbong daemon; kinakailangan ito para sa default na local image build.
-- Azure subscription, mga permiso sa paglikha ng resource, at Container Apps regional quota.
-- Bash para sa mga utos sa ibaba (o katumbas na PowerShell).
-- Python 3.11 para sa optional na lokal na pag-develop.
+  (beripikadong release noong oras ng pagsusuri, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) para sa pag-verify.
+- Docker na tumatakbo ang daemon nito; kailangan ito para sa default na lokal na pagbuo ng image.
+- Azure subscription, mga pahintulot sa paggawa ng resource at pagtatalaga ng role, at regional quota ng Container Apps.
+- Bash para sa mga command sa ibaba (o katumbas na PowerShell).
+- Python 3.15 para sa opsyonal na lokal na development.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Pinipili ng `azure.yaml` ang `infra/app/api.bicep` at ang katugmang parameter fi
 deployment ng serbisyo, na nagpapalit ng imahe, ingress, at mga probe sa port 8000.
 Huwag tanggalin ang mga parameter ng deployment na iyon.
 
+Para sa integrasyon, nananatiling `environmentName`, `location`,
+at opsyonal na `apiImage`. `main.parameters.json` iniuugnay ang mga iyon sa `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, at `SERVICE_API_IMAGE_NAME` (kasama ang fallback ng bootstrap).
+Ginagamit ng deployment ng serbisyo ang mga pangunahing output `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, at `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Gamitin `API_NAME`, `API_ENDPOINT`, at `AZURE_RESOURCE_GROUP` para sa pag-verify.
+Walang bagong kredensyal o parameter sa provisioning na kailangang ibigay ng user.
+
 ## Suriin ang CRUD
 
 Patakbuhin ang mga sumusunod nang sunud-sunod habang aktibo ang parehong replica:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Tagumpay: POST 201, reads/PUT 200, DELETE 204 na walang katawan, pagkatapos missing item 404.
-Nagbabalik ng 400 ang malformed/hindi object na JSON o walang laman na pangalan.
-Kung nawawala ang item sa pagitan ng mga kahilingan, suriin kung may pag-restart o scale-to-zero;
-ito ay isang sadyang limitasyon ng in-memory, hindi persistence.
+Tagumpay: POST 201, mga pagbasa/PUT 200, DELETE 204 na walang body, pagkatapos ay 404 para sa nawawalang item.
+Di-wasto/hindi-object na JSON, isang walang laman na/pangalan na hindi string, o paglalarawang hindi string
+ay nagbabalik ng 400. Hindi gumagawa o nagbabago ng mga item ang mga di-wastong kahilingan.
+Kung mawala ang isang item sa pagitan ng mga kahilingan, tingnan kung nagkaroon ng restart o scale-to-zero;
+sadyang limitasyon ito ng in-memory na storage, hindi ng persistence.
 
 | Endpoint | Mga Metodo |
 |---|---|
@@ -115,6 +124,12 @@ gamitin ang Container Apps/Log Analytics para sa stdout logs.
 I-edit ang `infra/app/api.bicep` para sa CPU/memory, limitasyon ng replica, o scale rules, pagkatapos
 patakbuhin ang `azd up`. Ang default ay 0.5 vCPU, 1 GiB, minimum 0 / maximum 1 replica, at
 HTTP threshold na 50 concurrent requests. Ang scale-to-zero ay maaaring magdagdag ng cold-start latency.
+
+Hindi pinagana ang mga password ng admin ng registry. Kinukuha ng app ang mga pribadong image gamit ang
+sarili nitong pinamamahalaang pagkakakilanlan at isang pagtatalaga na may saklaw na registry para sa `AcrPull` na tungkulin. Panatilihin ang pagkakakilanlan
+at pagtatalaga ng tungkulin kasama ng module ng app kapag inaangkop ang halimbawang ito.
+Nililimitahan sa 25 character ang mga pangalan ng environment upang magkasya ang nabuong pangalan ng app sa
+32-character na limitasyon ng Container Apps.
 
 Ang arbitrary `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, o
 `SCALE_TO_ZERO_TIMEOUT` na mga halaga ay **hindi naka-wire sa template o app na ito**.
@@ -144,6 +159,7 @@ Mula sa direktoryo ng halimbawa na ito:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ O bumuo at patakbuhin ang aktwal na imahe:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Inaasahang resulta ng source-test: pumasa ang limang pagsubok. Saklaw ng mga ito ang CRUD, malformed na JSON,
+di-wastong input nang walang pagbabago, health, at mga nawawalang route. Tumatakbo ang image bilang isang
+non-root user na may isang Gunicorn worker; huwag dagdagan ang bilang ng worker nang hindi pinapalitan
+ang process-local dictionary. Tingnan ang [gabay sa mga pagsubok sa bersyon at HTTP](../README.md#versions-and-local-regression-checks)
+para sa mga naka-pin na release, opisyal na sanggunian, configuration ng mirror, at mga pagsubok sa totoong container.
 
 Para sa mga pagbabago sa code lang pagkatapos ng unang deployment, patakbuhin ang `azd deploy api`.
 Para sa mga pagbabago sa Bicep, patakbuhin ang `azd up` upang muling mag-provision at mag-deploy.

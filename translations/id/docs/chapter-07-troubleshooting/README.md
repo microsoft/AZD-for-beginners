@@ -1,21 +1,24 @@
 # Bab 7: Pemecahan Masalah & Debugging
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 1-1.5 jam | **⭐ Kompleksitas**: Menengah
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱️ Durasi**: 1–1,5 jam | **⭐ Tingkat kesulitan**: Menengah
 
 ---
 
-## Ikhtisar
+## Ringkasan
 
-Bab ini membantu Anda mendiagnosis dan menyelesaikan masalah umum saat bekerja dengan Azure Developer CLI. Dari kegagalan penerapan hingga masalah khusus AI.
+Bab ini membantu Anda mendiagnosis dan mengatasi masalah umum saat menggunakan Azure Developer CLI. Mulai dari kegagalan deployment hingga masalah khusus AI.
 
-> Panduan perintah telah ditinjau terhadap referensi `azd 1.37.2` yang dirilis. Penerapan cloud tidak dijalankan. Ganti nama dan ID sumber daya contoh sebelum menggunakan perintah.
+> **Cakupan tinjauan:** Panduan perintah bab ini ditinjau berdasarkan `azd 1.37.2`
+> pada bulan November. Validasi sampel bulan [Desember yang terpisah](../../examples/VALIDATION.md)
+> menggunakan `azd 1.40.2` dan mencatat kegagalan serta batas layanan yang sebenarnya.
+> Ganti nama dan ID sumber daya contoh; jangan pernah memublikasikan diagnostik privat mentah.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
-- Mendiagnosis kegagalan penerapan AZD yang umum
-- Debug masalah autentikasi dan izin
-- Menyelesaikan masalah konektivitas layanan AI
+Setelah menyelesaikan bab ini, Anda akan dapat:
+- Mendiagnosis kegagalan deployment AZD yang umum
+- Men-debug masalah autentikasi dan izin
+- Mengatasi masalah konektivitas layanan AI
 - Menggunakan Azure Portal dan CLI untuk pemecahan masalah
 
 ---
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Kegagalan Provisioning
+### Kegagalan Penyediaan
 ```bash
 azd show
 azd monitor --logs
@@ -51,7 +54,7 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Konflik Sumber Daya
-Periksa sumber daya yang ada dan kesalahan penerapan terlebih dahulu. Jangan hapus lingkungan bersama atau produksi untuk menyelesaikan konflik penamaan. Untuk **lingkungan sekali pakai baru**, gunakan nama unik:
+Periksa sumber daya yang ada dan kesalahan deployment terlebih dahulu. Jangan hapus lingkungan bersama atau produksi untuk mengatasi konflik penamaan. Untuk **lingkungan baru yang dapat dibuang**, gunakan nama yang unik:
 
 ```bash
 azd env new different-name
@@ -65,20 +68,20 @@ az vm list-usage --location eastus --output table
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Mengubah `AZURE_LOCATION` tidak memindahkan sumber daya yang ada dan dapat menyebabkan konflik lokasi saat penerapan ulang.
+Mengubah `AZURE_LOCATION` tidak memindahkan sumber daya yang sudah ada dan dapat menyebabkan konflik lokasi saat deployment ulang.
 
 ---
 
-## 📋 Referensi Kode Error
+## 📋 Referensi Kode Kesalahan
 
-| Error | Penyebab | Solusi |
+| Kesalahan | Penyebab | Solusi |
 |-------|-------|----------|
-| `AuthenticationError` | Tidak masuk | `azd auth login` |
-| `ResourceNotFound` | Sumber daya hilang | Periksa nama sumber daya |
-| `QuotaExceeded` | Batas langganan | Minta peningkatan kuota |
+| `AuthenticationError` | Belum masuk | `azd auth login` |
+| `ResourceNotFound` | Sumber daya tidak ditemukan | Periksa nama sumber daya |
+| `QuotaExceeded` | Batas langganan | Ajukan permintaan peningkatan kuota |
 | `InvalidTemplate` | Kesalahan sintaks Bicep | `az bicep build` |
-| `Conflict` | Sumber daya sudah ada | Gunakan nama baru atau hapus |
-| `Forbidden` | Izin tidak cukup | Periksa peran RBAC |
+| `Conflict` | Sumber daya sudah ada | Gunakan nama baru atau hapus sumber daya |
+| `Forbidden` | Izin tidak memadai | Periksa peran RBAC |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Reset keras menghapus data dan dapat mengubah titik akhir. Cadangkan terlebih dahulu dan tinjau prompt penghapusan interaktif. `--force --purge` hanya sesuai untuk lingkungan sekali pakai ketika penghapusan yang tidak dapat dibatalkan dimaksudkan.
+Reset total akan menghapus data dan mungkin mengubah endpoint. Buat cadangan terlebih dahulu dan tinjau perintah penghapusan interaktif. `--force --purge` hanya sesuai untuk lingkungan yang dapat dibuang jika penghapusan permanen memang dimaksudkan.
 
 ---
 
@@ -101,16 +104,16 @@ Reset keras menghapus data dan dapat mengubah titik akhir. Cadangkan terlebih da
 
 | Arah | Bab |
 |-----------|---------|
-| **Sebelumnya** | [Bab 6: Pra-Penerapan](../chapter-06-pre-deployment/README.md) |
+| **Sebelumnya** | [Bab 6: Pra-Deployment](../chapter-06-pre-deployment/README.md) |
 | **Berikutnya** | [Bab 8: Produksi](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Sumber Terkait
+## 📖 Sumber Daya Terkait
 
-- [Pemeriksaan Pra-Penerapan](../chapter-06-pre-deployment/preflight-checks.md)
+- [Pemeriksaan Pra-Deployment](../chapter-06-pre-deployment/preflight-checks.md)
 - [Panduan Konfigurasi](../chapter-03-configuration/configuration.md)
-- [Masalah GitHub AZD](https://github.com/Azure/azure-dev/issues)
+- [Isu AZD di GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 

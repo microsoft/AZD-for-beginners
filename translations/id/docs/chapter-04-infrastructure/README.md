@@ -1,43 +1,46 @@
-# Bab 4: Infrastruktur sebagai Kode & Penyebaran
+# Bab 4: Infrastruktur sebagai Kode & Penerapan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 2-3 jam membaca; berikan waktu ekstra untuk latihan penyebaran | **⭐ Kompleksitas**: Menengah
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱️ Durasi**: 2–3 jam membaca; sediakan waktu tambahan untuk latihan penerapan | **⭐ Tingkat kesulitan**: Menengah
 
 ---
 
 ## Ikhtisar
 
-Bab ini membahas pola Infrastruktur sebagai Kode (IaC) dengan template Bicep, penyediaan sumber daya, dan strategi penyebaran menggunakan Azure Developer CLI.
+Bab ini membahas Infrastruktur sebagai Kode (IaC) dengan pola templat Bicep, penyediaan sumber daya, dan strategi penerapan menggunakan Azure Developer CLI.
 
-> Tinjauan perintah dan konfigurasi target: `azd 1.37.2` (November 2026). Penyediaan Azure langsung tidak dijalankan selama tinjauan.
+> **Cakupan tinjauan:** Perintah dalam bab ini ditinjau berdasarkan `azd 1.37.2` pada bulan November.
+> Validasi sampel terpisah pada bulan [Desember](../../examples/VALIDATION.md) menggunakan
+> `azd 1.40.2` dan mencakup pemeriksaan langsung Azure yang dipilih, bukan setiap fragmen pelajaran.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
-- Memahami struktur dan sintaks template Bicep
-- Menyediakan sumber daya Azure menggunakan `azd provision`
-- Menyebarkan aplikasi dengan `azd deploy`
-- Menerapkan strategi penyebaran blue-green dan rolling
+Setelah menyelesaikan bab ini, Anda akan dapat:
+- Memahami struktur dan sintaks templat Bicep
+- Menyediakan sumber daya Azure dengan `azd provision`
+- Menerapkan aplikasi dengan `azd deploy`
+- Menerapkan strategi penerapan blue-green dan bergulir
 
 ---
 
 ## 📚 Pelajaran
 
 | # | Pelajaran | Deskripsi | Waktu |
-|---|----------|-----------|-------|
-| 1 | [Penyediaan Sumber Daya](provisioning.md) | Manajemen sumber daya Azure dengan AZD | 45 menit |
-| 2 | [Panduan Penyebaran](deployment-guide.md) | Strategi penyebaran aplikasi | 45 menit |
-| 3 | [Membuat Template Anda Sendiri](custom-templates.md) | Membangun dan menerbitkan template azd yang dapat digunakan kembali | 30 menit |
+|---|--------|-------------|------|
+| 1 | [Menyediakan Sumber Daya](provisioning.md) | Mengelola sumber daya Azure dengan AZD | 45 menit |
+| 2 | [Panduan Penerapan](deployment-guide.md) | Strategi penerapan aplikasi | 45 menit |
+| 3 | [Menulis Templat Anda Sendiri](custom-templates.md) | Membuat dan menerbitkan templat azd yang dapat digunakan kembali | 30 menit |
 
 ---
 
 ## 🚀 Mulai Cepat
 
+Dari direktori root repositori, gunakan sampel Flask yang dipelihara dengan Docker berjalan.
+Lakukan pratinjau terlebih dahulu, lalu sediakan dan terapkan hanya di lingkungan pembelajaran pilihan Anda.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Sebagai alternatif, `azd up` menggabungkan penyediaan dan penerapan; jangan jalankan sebagai
+langkah tambahan yang wajib. Setelah verifikasi, tinjau `azd down` dan pastikan
+penghapusan sumber daya lingkungan yang dipilih.
 
 ---
 
@@ -74,19 +82,19 @@ my-project/
 ## 🔧 Perintah Penting
 
 | Perintah | Deskripsi |
-|---------|-----------|
+|---------|-------------|
 | `azd init` | Inisialisasi proyek |
-| `azd provision` | Membuat sumber daya Azure |
-| `azd deploy` | Menyebarkan kode aplikasi |
-| `azd up` | penyediaan + penyebaran |
-| `azd down` | Menghapus semua sumber daya |
+| `azd provision` | Buat sumber daya Azure |
+| `azd deploy` | Terapkan kode aplikasi |
+| `azd up` | sediakan + terapkan |
+| `azd down` | Tinjau dan hapus sumber daya terkelola milik lingkungan yang dipilih |
 
 ---
 
 ## 🔗 Navigasi
 
 | Arah | Bab |
-|-------|-----|
+|-----------|---------|
 | **Sebelumnya** | [Bab 3: Konfigurasi](../chapter-03-configuration/README.md) |
 | **Berikutnya** | [Bab 5: Solusi Multi-Agen](../chapter-05-multi-agent/README.md) |
 
@@ -94,8 +102,8 @@ my-project/
 
 ## 📖 Sumber Daya Terkait
 
-- [Pemeriksaan Pra-Penerapan](../chapter-06-pre-deployment/README.md)
-- [Contoh Aplikasi Kontainer](../../examples/container-app/README.md)
+- [Pemeriksaan Sebelum Penerapan](../chapter-06-pre-deployment/README.md)
+- [Contoh Container App](../../examples/container-app/README.md)
 - [Contoh Aplikasi Basis Data](../../examples/database-app/README.md)
 
 ---

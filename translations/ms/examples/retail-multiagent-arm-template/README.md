@@ -11,18 +11,18 @@
 Direktori ini mengandungi templat ARM, parameter, dan skrip penyebaran Bash.
 Tiada **`azure.yaml` atau sumber aplikasi runcit**.
 
-| Sumber | Keadaan sebenar selepas penyediaan |
+| Sumber | Keadaan sebenar selepas peruntukan |
 |---|---|
-| Akaun Azure OpenAI utama | Penggunaan `gpt-4.1-chat` dengan `gpt-4.1` versi `2025-04-14`, `GlobalStandard` |
-| Akaun OpenAI sekunder (pilihan) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` versi `2025-04-14`, `GlobalStandard` |
-| Akaun embeddings (pilihan) | `text-embedding-ada-002` versi `2`, `Standard`; tiada saluran pengindeksan |
-| Akaun Grader OpenAI | `gpt-4.1-grader`, model `gpt-4.1` versi `2025-04-14`, `GlobalStandard`; tiada penilai |
+| Akaun Azure OpenAI utama | `chat` deployment menggunakan `gpt-6.1-sol` versi `2026-09-29`, `GlobalStandard` |
+| Akaun OpenAI sekunder (pilihan) | `inventory` deployment, model `gpt-5.4-mini` versi `2026-03-17`, `GlobalStandard` |
+| Akaun embeddings (pilihan) | `embedding` deployment, `text-embedding-3-small` versi `1`, `GlobalStandard`; tiada saluran paip pengindeksan |
+| Akaun OpenAI penilai | `grader` deployment, model `gpt-6.1-sol` versi `2026-09-29`, `GlobalStandard`; tiada penilai |
 | AI Search | Perkhidmatan kosong; tiada indeks atau dokumen |
-| Penyimpanan | Bekas blob `documents` dan `uploads` kosong |
-| Cosmos DB | Akaun tanpa pelayan, pangkalan data `chathistory`, bekas `conversations` yang dipartisikan oleh `/userId`, TTL item 30 hari |
-| Container Apps | Router dan frontend kedua-duanya menjalankan `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` pada port 80 |
-| Key Vault (pilihan) | Kubur RBAC yang kosong; **tiada rahsia atau penugasan peranan** |
-| Application Insights / Log Analytics (pilihan) | Sumber dan pengumpulan log persekitaran; tiada instrumentasi app tersuai, amaran, atau papan pemuka |
+| Storan | Kosong `documents` dan `uploads` bekas blob |
+| Cosmos DB | Akaun tanpa pelayan, `chathistory` pangkalan data, `conversations` bekas yang dibahagikan mengikut `/userId`, TTL item 30 hari |
+| Container Apps | Penghala dan bahagian hadapan kedua-duanya berjalan `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` pada port 80 |
+| Key Vault (pilihan) | Vault kosong yang didayakan RBAC; **tiada rahsia atau tugasan peranan** |
+| Application Insights / Log Analytics (pilihan) | Pengumpulan log sumber dan persekitaran; tiada instrumentasi aplikasi tersuai, amaran atau papan pemuka |
 | Document Intelligence | Akaun S0; tiada aliran kerja pemprosesan dokumen |
 
 Legacy Bing Search v7 telah bersara pada 11 Ogos 2025 dan **tidak disediakan**.
@@ -38,13 +38,15 @@ fungsi aplikasi, keselamatan, ketersediaan, atau kesediaan produksi.
 
 ## Prasyarat dan kos
 
-- Bash (Git Bash/WSL di Windows) dan
+- Bash (Git Bash/WSL pada Windows) dan
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Langganan dengan kebenaran untuk membuat semua sumber yang disenaraikan.
-- Periksa ketersediaan **setiap model/versi/SKU di setiap rantau yang dipilih** dan
-  kuota untuk langganan anda. Nilai lalai adalah contoh, bukan jaminan.
+- Python **3.11+**, tersedia sebagai `python3`, untuk prapemeriksaan kitar hayat model baca sahaja/SKU/kuota
+  Prapemeriksaan ini hanya menggunakan pustaka standard Python.
+- Langganan dengan kebenaran untuk mencipta semua sumber yang disenaraikan.
+- Semak ketersediaan **setiap model/versi/SKU di setiap rantau yang dipilih** serta
+  kuota untuk langganan anda. Nilai lalai ialah contoh, bukan jaminan.
   Rujuk [ketersediaan model](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Pilih kumpulan sumber khusus yang boleh anda hapus selepas ujian.
+- Pilih kumpulan sumber khusus yang boleh anda padamkan selepas ujian.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Lokasi lalai: utama `eastus2`, sekunder `westus2`, embeddings `francecentral`;
-grader menggunakan lalai rantau utama melainkan `graderLocation` diberikan.
-`--no-multi-region` melewati akaun sekunder dan embeddings; ia tidak melewati
-akaun grader.
+Lokasi lalai: utama `eastus2`, sekunder `westus3`, embeddings `francecentral`;
+penilai menggunakan rantau utama secara lalai melainkan `graderLocation` dibekalkan.
+`--no-multi-region` melangkau akaun sekunder dan embeddings; ia tidak melangkau
+akaun penilai.
 
 Carian dikenakan caj semasa disediakan walaupun kosong. Minimum replika bekas,
 redundansi penyimpanan, permintaan/penyimpanan Cosmos DB, token model, panggilan Document Intelligence
@@ -80,6 +82,10 @@ Premium tidak membenarkan Container Apps berorientasikan zon redundan: itu memer
 reka bentuk rangkaian tambahan. Carian Asas menyokong carian vektor, tertakluk kepada
 had perkhidmatan; ia tidak bertentangan dengan vektor secara inheren.
 
+`GlobalStandard` pemprosesan tidak terhad kepada rantau akaun. Jika anda mempunyai
+keperluan penempatan data, pilih SKU zon data serantau yang disokong/dan kemas kini
+kedua-dua pelaksanaan dan semakan prapenerbangan yang sepadan sebelum digunakan.
+
 ## 🚀 Penyediaan Pantas
 
 Semak dahulu `azuredeploy.json` dan `azuredeploy.parameters.json`. Arahan
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skrip menggunakan laluan relatif ke direktori sendiri, periksa log masuk/alatan/argumen,
-cipta kumpulan sumber jika tiada, sahkan penyediaan, menyediakan, dan
-menunjukkan output bukan rahsia. Tiada `jq`, pengisian data, pengambilan rahsia, atau
-persediaan aplikasi selepas penyediaan diperlukan atau dilakukan.
+Skrip menggunakan laluan relatif kepada direktorinya sendiri, menyemak log masuk/alat/argumen,
+menolak model yang tidak disenaraikan sebagai tersedia secara umum untuk rantau mereka/SKU, menyemak
+kapasiti model agregat berbanding kuota yang tersedia, mencipta kumpulan sumber jika
+tiada, mengesahkan penggunaan, memperuntukkan sumber, dan
+memaparkan output bukan rahsia. Tiada `jq`, pengisian data, pengambilan rahsia atau
+persediaan aplikasi pascapenggunaan diperlukan atau dilakukan.
+
+Gunakan `--subscription "$SUBSCRIPTION_ID"` untuk menyasarkan langganan tanpa mengubah
+lalai Azure CLI yang dikongsi. Untuk pemeriksaan model baca sahaja, jalankan
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Jalankan ujian regresi luar taliannya dengan
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Nilai lalai arahan baris skrip menulis ganti nilai sepadan dalam
 fail parameter. Edit fail parameter untuk tetapan seperti rantau sekunder/tertiari;
@@ -120,16 +134,16 @@ sekatan kitaran hayat model. Jangan cuba semula tanpa berfikir: baca dahulu oper
 
 | Parameter | Lalai dalam templat | Maksud |
 |---|---|---|
-| `projectName` | Wajib (`retail` dalam fail parameter) | 3–10 huruf kecil/nombor |
+| `projectName` | Diperlukan (`retail` dalam fail parameter) | 3–10 huruf kecil/digit |
 | `location` | Lokasi kumpulan sumber | Rantau utama (`eastus2` dalam fail parameter) |
-| `secondaryLocation` | `westus2` | Rantau akaun model mini |
+| `secondaryLocation` | `westus3` | Rantau akaun model mini |
 | `tertiaryLocation` | `francecentral` | Rantau akaun embeddings |
-| `graderLocation` | Rantau utama | Rantau akaun grader bebas |
-| `environmentName` | `dev` | `dev`, `staging`, atau `prod`; hanya nama, bukan togol pengukuhan |
-| `deploymentMode` | `standard` | Pemilihan SKU/kapasiti |
+| `graderLocation` | Rantau utama | Rantau akaun penilai bebas |
+| `environmentName` | `dev` | `dev`, `staging`, atau `prod`; nama sahaja, bukan togol pengukuhan |
+| `deploymentMode` | `standard` | SKU/pemilihan kapasiti |
 | `enableMultiRegion` | `true` | Tambah akaun sekunder dan embeddings |
-| `enableMonitoring` | `true` | Tambah Insights/kawasan kerja dan pengumpulan log persekitaran |
-| `enableSecurity` | `true` | Cipta kubur RBAC yang kosong sahaja |
+| `enableMonitoring` | `true` | Tambah Insights/pengumpulan log ruang kerja dan persekitaran |
+| `enableSecurity` | `true` | Cipta vault kosong dengan RBAC sahaja |
 
 Parameter `openAiApiVersion` yang mengelirukan telah dibuang: versi API satah data
 tidak mengawal versi sumber ARM atau versi model. Pasangan nama/versi model
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Dijangka: halaman hello-world HTTP 200, **bukan respons sembang**. Ralat HTTP
 tidak dianggap sebagai pengesahan berjaya.
 
-Untuk menguji inferens model utama sebenar (boleh ditagih):
+Untuk menguji keempat-empat penempatan model dengan **input sintetik sahaja** (dikenakan bayaran),
+gunakan alat pemeriksaan smoke tanpa kata laluan. Identiti anda yang telah log masuk memerlukan akses inferens melalui
+peranan seperti **Cognitive Services OpenAI User**, yang terhad kepada akaun baharu atau
+kumpulan khususnya. Kebenaran pada satah pengurusan sahaja tidak memberikan kebenaran untuk model
+membuat inferens. Templat ini tidak menetapkan peranan itu untuk anda.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Dijangka: JSON dengan `choices` dan `usage`. Nama penyediaan adalah
-`gpt-4.1-chat`, bukan nama model asas `gpt-4.1`.
+Jalankan ini daripada direktori sampel ini selepas **berbilang rantau** pelaksanaan. Permulaan pantas
+satu rantau sengaja melangkau inventori dan pembenaman, jadi ia
+tidak dapat melepasi semakan empat deployment ini. Tetapkan `SUBSCRIPTION_ID` dan `RG` secara peribadi;
+jangan komitkan nilainya atau output deployment.
+
+Dijangka: sembang selesai/inventori/semakan penilai dengan penggunaan token positif dan
+dua vektor embedding berdimensi 1,536 yang terhingga dan bukan sifar. Semakan inventori menggunakan
+produk rekaan dan mengesahkan SKU-nya. Pemeriksa menggunakan token Entra yang berjangka hayat pendek
+dalam memori, tidak pernah mendapatkan kunci API, menolak ubah hala, dan tidak
+mencetak titik akhir, pengecam sumber, teks model atau nilai embedding.
+
+Permintaan Responses menetapkan `store: false`; ini tidak menyahdayakan dasar Azure yang berkenaan
+Azure menerima permintaan ujian sintetik
+dan `GlobalStandard` pemprosesan boleh berlaku di luar rantau akaun.
+Token penaakulan dikira dalam had output; respons yang tidak lengkap ialah
+semakan yang gagal, bukannya ujian HTTP sahaja yang berjaya. Ini ialah ujian asap pelaksanaan,
+bukan bukti bahawa ejen, integrasi inventori, saluran paip perolehan semula
+atau failover merentas rantau telah dilaksanakan.
 
 ## 🔧 Selepas Penyediaan: Langkah Seterusnya
 
@@ -202,16 +228,21 @@ Lihat [pelan induk seni bina](../retail-scenario.md) untuk garis batas reka bent
 
 ## Penyelesaian masalah dan batas keselamatan
 
-- **Model tidak tersedia:** sahkan model/versi/SKU, rantau, dan kuota langganan;
-  skrip tidak pralat katalog model.
-- **Pemantauan dilumpuhkan:** destinasi log persekitaran ialah `none`, bukan
-  konfigurasi Log Analytics yang kosong tidak sah.
-- **Hanya placeholder:** `/chat`, penilaian ejen, dan penyertaan fail tidak wujud.
-- **Rangkaian/identiti:** titik akhir awam dan pengesahan tempatan diaktifkan.
-  Mengaktifkan RBAC Key Vault sahaja tidak menghasilkan penugasan peranan atau identiti.
-- **Produksi:** tambahkan pengesahan, identiti berskop, pengurusan rahsia,
-  rangkaian peribadi bila sesuai, reka bentuk ketersediaan, dan ujian operasi.
-  Akaun model multi-rantau sendiri tidak menyediakan failover.
+- **Model tidak tersedia:** kemas kini model/versi/SKU dan rantau secara bersama. Skrip
+  berhenti sebelum penciptaan sumber jika kitar hayat, SKU atau kuota tidak dapat disahkan.
+  Terus `az deployment` arahan memintas prapemeriksaan model skrip.
+- **Cari kapasiti serantau:** `InsufficientResourcesAvailable` boleh berlaku walaupun
+  selepas pengesahan ARM berjaya. Periksa operasi penggunaan yang gagal; model
+  semakan kuota tidak memperuntukkan kapasiti Search. Gunakan rantau yang diluluskan dan disokong
+  atau cuba semula hanya selepas kapasiti berubah, dan alih keluar sumber ujian separa.
+- **Pemantauan dilumpuhkan:** destinasi log persekitaran ialah `none`, bukannya konfigurasi Log Analytics kosong yang
+  tidak sah.
+- **Pemegang tempat sahaja:** `/chat`, penilaian ejen dan pengingesan fail tidak wujud.
+- **Rangkaian/identiti:** titik akhir awam dan pengesahan setempat didayakan.
+  Sekadar mendayakan RBAC Key Vault tidak mewujudkan tugasan peranan atau identiti.
+- **Pengeluaran:** tambahkan pengesahan, identiti berskop, pengurusan rahsia,
+  rangkaian peribadi jika sesuai, reka bentuk ketersediaan dan ujian operasi.
+  Akaun model berbilang rantau sahaja tidak menyediakan failover.
 
 ## Pembersihan
 

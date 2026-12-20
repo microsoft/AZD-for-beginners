@@ -1,24 +1,24 @@
-# AZD Untuk Pemula: Perjalanan Pembelajaran yang Terstruktur
+# AZD untuk Pemula: Perjalanan Belajar Terstruktur
 
-![AZD-for-beginners](../../translated_images/id/azdbeginners.5527441dd9f74068.webp) 
+![AZD-untuk-pemula](../../translated_images/id/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Pengikut GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Fork GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Bintang GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Terjemahan Otomatis (Selalu Terbaru)
+### Terjemahan Otomatis (Selalu Terkini)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Birma (Myanmar)](../my/README.md) | [Cina (Sederhana)](../zh-CN/README.md) | [Cina (Tradisional, Hong Kong)](../zh-HK/README.md) | [Cina (Tradisional, Macau)](../zh-MO/README.md) | [Cina (Tradisional, Taiwan)](../zh-TW/README.md) | [Kroasia](../hr/README.md) | [Ceko](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finlandia](../fi/README.md) | [Prancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungaria](../hu/README.md) | [Indonesia](./README.md) | [Italia](../it/README.md) | [Jepang](../ja/README.md) | [Kannada](../kn/README.md) | [Khmr](../km/README.md) | [Korea](../ko/README.md) | [Lituania](../lt/README.md) | [Melayu](../ms/README.md) | [Maladalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norwegia](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Polandia](../pl/README.md) | [Portugis (Brazil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Cyrillic)](../sr/README.md) | [Slovakia](../sk/README.md) | [Slovenia](../sl/README.md) | [Spanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedia](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Tionghoa (Sederhana)](../zh-CN/README.md) | [Tionghoa (Tradisional, Hong Kong)](../zh-HK/README.md) | [Tionghoa (Tradisional, Makau)](../zh-MO/README.md) | [Tionghoa (Tradisional, Taiwan)](../zh-TW/README.md) | [Kroasia](../hr/README.md) | [Ceko](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finlandia](../fi/README.md) | [Prancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungaria](../hu/README.md) | [Indonesia](./README.md) | [Italia](../it/README.md) | [Jepang](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lituania](../lt/README.md) | [Melayu](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepal](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norwegia](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Polandia](../pl/README.md) | [Portugis (Brasil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Sirilik)](../sr/README.md) | [Slovakia](../sk/README.md) | [Slovenia](../sl/README.md) | [Spanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedia](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
 
-> **Lebih Suka Clone Secara Lokal?**
+> **Lebih Baik Kloning Secara Lokal?**
 >
-> Repositori ini mencakup lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk meng-clone tanpa terjemahan, gunakan sparse checkout:
+> Repositori ini mencakup terjemahan ke lebih dari 50 bahasa sehingga ukuran unduhannya jauh lebih besar. Untuk mengkloning tanpa terjemahan, gunakan sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,33 +34,57 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ini memberi Anda semua yang Anda butuhkan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
+> Dengan cara ini, Anda mendapatkan semua yang diperlukan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 ## 🆕 Apa yang Baru di azd Hari Ini
 
-> 📌 **Pembaruan Foundry GA (2026-11-09):** Bundel **`microsoft.foundry` 1.0 telah tersedia secara umum**, diumumkan pada [5 November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan **`azd >= 1.37.0`** dan pasang dengan `azd ext install microsoft.foundry`. Ikuti [panduan hosted-agent](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) untuk penyiapan, pengujian lokal, dan penyebaran. Pembaruan ini didasarkan pada panduan yang diterbitkan, bukan penyebaran Azure langsung; bundel GA tidak menjadikan semua fitur opsional, ekstensi, atau SDK tersedia secara umum.
+> **Tolok ukur validasi sampel (2026-12-10):** Rilis inti stabil terbaru adalah
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Rilis ini mengubah substitusi lingkungan agar mempertahankan tanda kutip, garis miring terbalik,
+> dan baris baru dalam parameter Bicep/Terraform. Pipeline yang sudah ada sebaiknya dijalankan ulang
+> `azd pipeline config` dan meninjau perubahan yang dihasilkan. Dukungan extension-provider yang baru masih dalam
+> `azd infra generate` tahap pratinjau **pratinjau**.
+> Lihat [catatan validasi sampel](examples/VALIDATION.md) untuk mengetahui hal yang benar-benar
+> telah diperiksa; tinjauan rilis bukan bukti keberhasilan deployment cloud.
 
-Azure Developer CLI mendukung banyak jenis aplikasi, termasuk web apps, API, dan agen AI, melalui host, template, dan ekstensi yang didukung.
+### Makna hasil pemeriksaan sampel Desember untuk pembelajaran Anda
 
-Berikut arti ini untuk Anda:
+Mulailah dengan [empat sampel aplikasi lokal](examples/README.md), yang memiliki
+bukti verifikasi berbasis Azure bertanggal. Inventaris ritel dan panggilan embedding
+juga lolos, tetapi deployment ritel multiwilayah secara lengkap masih terhambat;
+kontainernya hanyalah placeholder, bukan aplikasi multiagen yang berfungsi.
 
-- **Sebuah bundel GA untuk pengembangan Foundry.** `microsoft.foundry` memasang tujuh ekstensi inti, termasuk agen, proyek, dan Agent Inspector. Kode agen dan pengaturan penyebaran tetap bersama di `azure.yaml`.
-- **Uji secara lokal, lalu sebarkan kode Anda.** Gunakan `azd ai agent init --deploy-mode code`, `azd provision`, dan `azd ai agent run` untuk memeriksa permintaan dan tanggapan lokal. Kemudian gunakan `azd deploy` untuk build jarak jauh di Foundry, tanpa build kontainer lokal.
-- **Ukur kualitas secara terpisah.** Pasang **`azure.ai.evaluations`** untuk `azd ai eval generate`, `init`, dan `run start`; ini tidak termasuk dalam bundel. Simpan kumpulan data dan rubrik yang telah direview bersama kode Anda. Proyek lama harus mengikuti [panduan migrasi evaluasi dan optimasi](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Gunakan kembali konfigurasi dalam CI/CD.** Setelah `azd up` berhasil, konfigurasikan pipeline dengan `azd pipeline config`. Pasang bundel pada runner dan simpan pengaturan autentikasi serta lingkungan yang dihasilkan.
-- **Dasar-dasar harian yang lebih lancar.** Rilis terbaru membuat `azd init` idempoten (aman dijalankan ulang), membuat `azd auth login` secara otomatis membersihkan token usang, dan menambahkan prompt pengaturan pertama kali yang ramah `azd tool`.
-- **Alur kerja inti tidak berubah.** Baik Anda menyebarkan aplikasi todo, microservice, atau solusi AI multi-agen, perintahnya sama.
+Bookworm lengkap [image dev-container](docs/chapter-01-foundation/dev-containers.md)
+berhasil dibuat. Langkah post-create bawaan mengalami kegagalan TLS PyPI publik di jaringan validasi;
+mirror terverifikasi sertifikat yang ditentukan secara eksplisit berhasil menyelesaikan penyiapan. Di antara sepuluh
+repositori eksternal yang versinya dikunci, 11 dari 20 pemeriksaan uji build komponen/berhasil diselesaikan dan sembilan
+masih terhambat. Hasil ini tidak mengesahkan deployment Azure eksternal.
+Gunakan [panduan belajar](resources/study-guide.md) untuk jalur latihan dan
+[catatan validasi](examples/VALIDATION.md) untuk bukti serta batasan yang tepat.
 
-> **Catatan untuk pengguna Aspire:** Microsoft sekarang menyebut produk ini hanya sebagai **Aspire** (sebelumnya ".NET Aspire"). Dukungan Aspire di azd tidak berubah—hanya namanya yang diperbarui.
+> 📌 **Pembaruan GA Foundry (2026-11-09):** Bundel **`microsoft.foundry` 1.0 telah tersedia secara umum**, diumumkan pada [5 November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan **`azd >= 1.37.0`** dan instal dengan `azd ext install microsoft.foundry`. Ikuti [panduan agen ter-host](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) untuk penyiapan, pengujian lokal, dan deployment. Pembaruan ini berdasarkan panduan yang dipublikasikan, bukan deployment Azure langsung; status GA bundel tidak berarti setiap fitur opsional, ekstensi, atau SDK telah tersedia secara umum.
 
-Jika Anda pernah menggunakan azd sebelumnya, dukungan AI adalah ekstensi alami—bukan alat terpisah atau jalur lanjutan. Jika Anda memulai dari awal, Anda akan belajar satu alur kerja yang bekerja untuk semuanya.
+Azure Developer CLI mendukung banyak jenis aplikasi, termasuk aplikasi web, API, dan agen AI, melalui host, templat, dan ekstensi yang didukung.
+
+Berikut artinya bagi Anda:
+
+- **Bundel GA untuk pengembangan Foundry.** `microsoft.foundry` memasang tujuh ekstensi inti, termasuk agents, projects, dan Agent Inspector. Kode agen dan pengaturan deployment tetap disatukan dalam `azure.yaml`.
+- **Uji secara lokal, lalu deploy kode Anda.** Gunakan `azd ai agent init --deploy-mode code`, `azd provision`, dan `azd ai agent run` untuk memeriksa permintaan dan respons lokal. Kemudian gunakan `azd deploy` untuk build jarak jauh di Foundry, tanpa build kontainer lokal.
+- **Ukur kualitas secara terpisah.** Instal **`azure.ai.evaluations`** untuk `azd ai eval generate`, `init`, dan `run start`; ini tidak disertakan dalam bundel. Simpan set data dan rubrik yang telah ditinjau bersama kode Anda. Proyek lama sebaiknya mengikuti [panduan migrasi evaluasi dan pengoptimalan](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Gunakan kembali konfigurasi di CI/CD.** Setelah `azd up`berhasil, konfigurasi pipeline dengan `azd pipeline config`. Instal bundel di runner dan pertahankan pengaturan autentikasi serta lingkungan yang dihasilkan.
+- **Penyempurnaan untuk penggunaan sehari-hari.** Rilis terbaru menjadikan `azd init` idempoten (aman untuk dijalankan ulang), membuat `azd auth login` token kedaluwarsa dihapus secara otomatis, dan menambahkan perintah penyiapan awal yang `azd tool` ramah pengguna.
+- **Alur kerja inti tidak berubah.** Baik Anda men-deploy aplikasi todo, mikrolayanan, maupun solusi AI multiagen, perintahnya tetap sama.
+
+> **Catatan untuk pengguna Aspire:** Microsoft kini menyebut produk ini hanya sebagai **Aspire** (sebelumnya “.NET Aspire”). Dukungan azd untuk Aspire tidak berubah—hanya namanya yang diperbarui.
+
+Jika Anda pernah menggunakan azd, dukungan AI adalah pengembangan alami—bukan alat terpisah atau jalur tingkat lanjut. Jika Anda baru memulai, Anda akan mempelajari satu alur kerja yang dapat digunakan untuk semuanya.
 
 ---
 
 ## 🚀 Apa Itu Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** adalah alat baris perintah yang ramah bagi pengembang yang mempermudah penyebaran aplikasi ke Azure. Alih-alih membuat dan menghubungkan puluhan sumber daya Azure secara manual, Anda dapat menyebarkan seluruh aplikasi hanya dengan satu perintah.
+**Azure Developer CLI (azd)** adalah alat baris perintah yang ramah bagi pengembang dan memudahkan deployment aplikasi ke Azure. Alih-alih membuat dan menghubungkan puluhan sumber daya Azure secara manual, Anda dapat men-deploy seluruh aplikasi dengan satu perintah.
 
 ### Keajaiban `azd up`
 
@@ -74,40 +98,40 @@ Jika Anda pernah menggunakan azd sebelumnya, dukungan AI adalah ekstensi alami�
 azd up
 ```
 
-Template menyediakan konfigurasi aplikasi dan infrastruktur. Penyebaran yang berhasil tetap membutuhkan layanan/model yang didukung, kuota dan izin yang cukup, input yang tepat, dan verifikasi aplikasi yang disebarkan. `azd up` tidak secara otomatis membuat template aman, patuh, atau siap produksi.
+Templat menyediakan konfigurasi aplikasi dan infrastruktur. Deployment yang berhasil tetap memerlukan layanan yang didukung/model, kuota dan izin yang memadai, input yang benar, serta verifikasi aplikasi yang telah di-deploy. `azd up` tidak otomatis menjadikan templat aman, patuh, atau siap produksi.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Apa Bedanya?
+## ❓ Azure Developer CLI vs Azure CLI: Apa Perbedaannya?
 
-Ini adalah pertanyaan paling umum yang diajukan pemula. Berikut jawaban singkatnya:
+Ini adalah pertanyaan yang paling sering diajukan pemula. Berikut jawaban singkatnya:
 
 | Fitur | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Tujuan** | Mengelola sumber daya Azure individu | Menyebarkan aplikasi lengkap |
-| **Mindset** | Fokus pada infrastruktur | Fokus pada aplikasi |
+| **Tujuan** | Mengelola sumber daya Azure secara satu per satu | Men-deploy aplikasi lengkap |
+| **Fokus** | Berfokus pada infrastruktur | Berfokus pada aplikasi |
 | **Contoh** | `az webapp create --name myapp...` | `azd up` |
-| **Kurva Pembelajaran** | Harus tahu layanan Azure | Cukup tahu aplikasi Anda |
-| **Terbaik Untuk** | DevOps, Infrastruktur | Pengembang, Prototipe |
+| **Kurva Pembelajaran** | Harus memahami layanan Azure | Cukup memahami aplikasi Anda |
+| **Terbaik Untuk** | DevOps, Infrastruktur | Pengembang, Pembuatan Prototipe |
 
 ### Analogi Sederhana
 
-- **Azure CLI** seperti memiliki semua alat untuk membangun rumah - palu, gergaji, paku. Anda bisa membangun apa saja, tapi Anda perlu tahu konstruksi.
-- **Azure Developer CLI** seperti menyewa kontraktor - Anda jelaskan apa yang Anda inginkan, dan mereka yang membangun.
+- **Azure CLI** ibarat memiliki semua alat untuk membangun rumah—palu, gergaji, paku. Anda bisa membangun apa saja, tetapi perlu memahami konstruksi.
+- **Azure Developer CLI** ibarat menyewa kontraktor—Anda menjelaskan apa yang diinginkan, lalu mereka yang mengurus pembangunannya.
 
 ### Kapan Menggunakan Masing-Masing
 
 | Skenario | Gunakan Ini |
 |----------|----------|
-| "Saya ingin menyebarkan web app dengan cepat" | `azd up` |
-| "Saya perlu membuat hanya akun penyimpanan" | `az storage account create` |
-| "Saya membangun aplikasi AI lengkap" | `azd init --template azure-search-openai-demo` |
-| "Saya perlu debug sumber daya Azure tertentu" | `az resource show` |
-| "Saya ingin menyebarkan ke lingkungan produksi yang sudah saya konfigurasi" | Tinjau konfigurasi, akses, biaya, dan gerbang operasional sebelum `azd up --environment production` |
+| “Saya ingin men-deploy aplikasi web dengan cepat” | `azd up` |
+| “Saya hanya perlu membuat akun penyimpanan” | `az storage account create` |
+| “Saya sedang membangun aplikasi AI lengkap” | `azd init --template azure-search-openai-demo` |
+| “Saya perlu men-debug sumber daya Azure tertentu” | `az resource show` |
+| “Saya ingin men-deploy ke lingkungan produksi yang telah dikonfigurasi” | Tinjau konfigurasi, akses, biaya, dan gerbang operasional sebelum `azd up --environment production` |
 
-### Mereka Bekerja Bersama!
+### Keduanya Bekerja Bersama!
 
-AZD dan Azure CLI memiliki autentikasi dan konfigurasi terpisah. Gunakan `azd auth login` untuk AZD, dan `az login` saat perintah hook atau diagnostik secara eksplisit membutuhkan Azure CLI. Anda dapat menggunakan keduanya:
+AZD dan Azure CLI memiliki autentikasi dan konfigurasi yang terpisah. Gunakan `azd auth login` untuk AZD, dan `az login` saat hook atau perintah diagnostik secara eksplisit memerlukan Azure CLI. Anda dapat menggunakan keduanya:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Temukan Template di Awesome AZD
+## 🌟 Temukan Templat di Awesome AZD
 
-Jangan mulai dari awal! **Awesome AZD** adalah koleksi komunitas template siap pakai:
+Jangan mulai dari awal! **Awesome AZD** adalah kumpulan templat siap deploy dari komunitas:
 
 | Sumber Daya | Deskripsi |
 |----------|-------------|
-| 🔗 [**Galeri Awesome AZD**](https://azure.github.io/awesome-azd/) | Telusuri 200+ template dengan penyebaran satu klik |
-| 🔗 [**Kirim Template**](https://github.com/Azure/awesome-azd/issues) | Berkontribusi template Anda sendiri ke komunitas |
+| 🔗 [**Galeri Awesome AZD**](https://azure.github.io/awesome-azd/) | Jelajahi lebih dari 200 templat dengan deployment sekali klik |
+| 🔗 [**Kirim Templat**](https://github.com/Azure/awesome-azd/issues) | Kontribusikan templat Anda ke komunitas |
 | 🔗 [**Repositori GitHub**](https://github.com/Azure/awesome-azd) | Beri bintang dan jelajahi sumbernya |
 
-### Template AI Populer dari Awesome AZD
+### Templat AI Populer dari Awesome AZD
 
-Pilih satu template di direktori kosongnya sendiri; perintah di bawah ini adalah alternatif. `.` di akhir menginisialisasi direktori itu.
+Pilih satu templat di direktori kosongnya sendiri; perintah di bawah ini adalah pilihan alternatif. Argumen di akhir `.` menginisialisasi direktori tersebut.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -147,7 +171,7 @@ azd init --template get-started-with-ai-agents .
 
 ## 🎯 Memulai dalam 3 Langkah
 
-Sebelum memulai, pastikan mesin Anda siap untuk template yang ingin Anda deploy:
+Sebelum memulai, pastikan komputer Anda siap untuk templat yang ingin di-deploy:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ Sebelum memulai, pastikan mesin Anda siap untuk template yang ingin Anda deploy:
 bash ./validate-setup.sh
 ```
 
-Jika ada pemeriksaan yang gagal, perbaiki itu dulu lalu lanjutkan dengan start cepat.
+Jika pemeriksaan yang diwajibkan gagal, perbaiki terlebih dahulu, lalu lanjutkan dengan langkah cepat.
 
-### Langkah 1: Pasang AZD (2 menit)
+### Langkah 1: Instal AZD (2 menit)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Langkah 2: Autentikasi untuk AZD
+### Langkah 2: Lakukan Autentikasi untuk AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,186 +212,199 @@ az login
 azd auth login
 ```
 
-Jika Anda tidak yakin yang mana yang Anda butuhkan, ikuti alur penyiapan lengkap di [Instalasi & Penyiapan](docs/chapter-01-foundation/installation.md#authentication-setup).
+Jika Anda tidak yakin mana yang diperlukan, ikuti seluruh alur penyiapan di [Instalasi & Penyiapan](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Langkah 3: Sebarkan Aplikasi Pertama Anda
+### Langkah 3: Terapkan Aplikasi Pertama Anda
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Selesai!** Aplikasi Anda sekarang telah live di Azure.
+Hasil yang diharapkan: HTTP 200 dengan `"status": "healthy"`. Pesan penyelesaian deployment
+saja bukan bukti bahwa aplikasi berfungsi. Template lama `todo-nodejs-mongo`
+telah diarsipkan; gunakan sampel lokal yang masih dipelihara untuk panduan mulai cepat ini.
 
-### Bersihkan (Jangan Lupa!)
+### Bersihkan Sumber Daya (Jangan Lupa!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Jalankan pembersihan dari direktori sampel yang dipilih dan periksa lingkungan
+serta grup sumber daya yang tepat sebelum mengonfirmasi. Verifikasi penghapusan di Azure; pengajuan
+penghapusan belum berarti penghapusan selesai. Sumber daya Foundry yang digunakan kembali dan ARM retail
+deployment memerlukan peninjauan pembersihan [tersendiri](examples/README.md#cleanup).
+Jangan sertakan kredensial, pengidentifikasi akun privat/sumber daya, dan dump lingkungan
+dalam commit, issue, atau pull request.
 
 ---
 
 ## 📚 Cara Menggunakan Kursus Ini
 
-Kursus ini dirancang untuk **pembelajaran bertahap** - mulai dari yang Anda nyaman dan kembangkan kemampuan Anda:
+Kursus ini dirancang untuk **pembelajaran bertahap** - mulai dari bagian yang sesuai dengan kemampuan Anda, lalu tingkatkan secara bertahap:
 
-| Pengalaman Anda | Mulai Dari Sini |
+| Pengalaman Anda | Mulai di Sini |
 |-----------------|------------|
-| **Baru di Azure** | [Bab 1: Dasar](#-chapter-1-foundation--quick-start) |
-| **Tahu Azure, baru di AZD** | [Bab 1: Dasar](#-chapter-1-foundation--quick-start) |
-| **Ingin menyebarkan aplikasi AI** | [Bab 2: Pengembangan AI-Pertama](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Ingin praktik langsung** | [🎓 Workshop Interaktif](workshop/README.md) - lab panduan 3-4 jam |
-| **Butuh pola produksi** | [Bab 8: Produksi & Enterprise](#-chapter-8-production--enterprise-patterns) |
+| **Benar-benar baru mengenal Azure** | [Bab 1: Dasar-Dasar](#-chapter-1-foundation--quick-start) |
+| **Mengenal Azure, baru mengenal AZD** | [Bab 1: Dasar-Dasar](#-chapter-1-foundation--quick-start) |
+| **Ingin men-deploy aplikasi AI** | [Bab 2: Pengembangan yang Mengutamakan AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Ingin berlatih langsung** | [🎓 Lokakarya Interaktif](workshop/README.md) - lab terpandu 3–4 jam |
+| **Membutuhkan pola produksi** | [Bab 8: Produksi & Enterprise](#-chapter-8-production--enterprise-patterns) |
 
-### Setup Cepat
+### Penyiapan Cepat
 
-1. **Fork Repositori Ini**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Clone**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+1. **Fork Repositori Ini**: [![fork GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Klon Repositori**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
 3. **Dapatkan Bantuan**: [Komunitas Azure Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **Lebih Suka Clone Secara Lokal?**
+> **Lebih Suka Mengklon Secara Lokal?**
 
-> Repositori ini mencakup lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk mengkloning tanpa terjemahan, gunakan sparse checkout:
+> Repositori ini menyertakan lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk mengklon tanpa terjemahan, gunakan sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Ini memberi Anda semua yang Anda butuhkan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
+> Dengan ini, Anda mendapatkan semua yang diperlukan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
 
 
-## Ikhtisar Kursus
+## Ringkasan Kursus
 
-Kuasai Azure Developer CLI (azd) melalui bab-bab terstruktur yang dirancang untuk pembelajaran progresif. **Fokus khusus pada penerapan aplikasi AI dengan integrasi Microsoft Foundry.**
+Kuasai Azure Developer CLI (azd) melalui bab-bab terstruktur yang dirancang untuk pembelajaran bertahap. **Berfokus khusus pada deployment aplikasi AI dengan integrasi Microsoft Foundry.**
 
-### Mengapa Kursus Ini Penting untuk Pengembang Modern
+### Mengapa Kursus Ini Penting bagi Developer Modern
 
-Pengembang yang menerapkan beban kerja AI umumnya membutuhkan panduan tentang:
+Developer yang men-deploy beban kerja AI biasanya membutuhkan panduan tentang:
 - Arsitektur AI multi-layanan yang kompleks
-- Praktik terbaik penerapan AI di produksi  
+- Praktik terbaik deployment AI untuk produksi  
 - Integrasi dan konfigurasi layanan Azure AI
-- Optimasi biaya untuk beban kerja AI
-- Pemecahan masalah khusus penerapan AI
+- Optimalisasi biaya untuk beban kerja AI
+- Pemecahan masalah deployment khusus AI
 
 ### Tujuan Pembelajaran
 
-Dengan menyelesaikan kursus terstruktur ini, Anda akan:
-- **Menguasai Dasar AZD**: Konsep inti, instalasi, dan konfigurasi
-- **Menerapkan Aplikasi AI**: Gunakan AZD dengan layanan Microsoft Foundry
-- **Mengimplementasikan Infrastruktur sebagai Kode**: Kelola sumber daya Azure dengan template Bicep
-- **Memecahkan Masalah Penerapan**: Menyelesaikan masalah umum dan debug
-- **Mengoptimalkan untuk Produksi**: Keamanan, skala, pemantauan, dan manajemen biaya
-- **Membangun Solusi Multi-Agen**: Menerapkan arsitektur AI yang kompleks
+Setelah menyelesaikan kursus terstruktur ini, Anda akan dapat:
+- **Menguasai Dasar-Dasar AZD**: Konsep inti, instalasi, dan konfigurasi
+- **Men-deploy Aplikasi AI**: Menggunakan AZD dengan layanan Microsoft Foundry
+- **Menerapkan Infrastructure as Code**: Mengelola sumber daya Azure dengan template Bicep
+- **Memecahkan Masalah Deployment**: Mengatasi masalah umum dan men-debug kendala
+- **Mengoptimalkan untuk Produksi**: Keamanan, penskalaan, pemantauan, dan manajemen biaya
+- **Membangun Solusi Multi-Agen**: Men-deploy arsitektur AI yang kompleks
 
-## Sebelum Anda Mulai: Akun, Akses, dan Asumsi
+## Sebelum Memulai: Akun, Akses, dan Asumsi
 
-Sebelum Anda mulai Bab 1, pastikan Anda memiliki hal-hal berikut. Langkah instalasi di panduan ini mengasumsikan hal-hal dasar ini sudah terpenuhi.
+Sebelum memulai Bab 1, pastikan hal-hal berikut sudah tersedia. Langkah instalasi selanjutnya dalam panduan ini mengasumsikan bahwa kebutuhan dasar ini sudah dipenuhi.
 
-- **Langganan Azure**: Anda dapat menggunakan langganan yang ada dari pekerjaan atau akun pribadi Anda, atau membuat [trial gratis](https://aka.ms/azurefreetrial) untuk memulai.
-- **Izin membuat sumber daya Azure**: Untuk sebagian besar latihan, Anda harus memiliki akses minimal **Contributor** pada langganan atau grup sumber daya target. Beberapa bab juga mengasumsikan Anda dapat membuat grup sumber daya, managed identity, dan penetapan RBAC.
-- [**Akun GitHub**](https://github.com): Berguna untuk mem-fork repositori, melacak perubahan sendiri, dan menggunakan GitHub Codespaces untuk workshop.
-- **Prasyarat runtime template**: Beberapa template membutuhkan alat lokal seperti Node.js, Python, Java, atau Docker. Jalankan validator setup sebelum mulai sehingga Anda bisa menemukan alat yang hilang lebih awal.
-- **Familiaritas dasar terminal**: Anda tidak harus expert, tetapi harus nyaman menjalankan perintah seperti `git clone`, `azd auth login`, dan `azd up`.
+- **Langganan Azure**: Anda dapat menggunakan langganan yang sudah ada dari tempat kerja atau akun pribadi, atau membuat [uji coba gratis](https://aka.ms/azurefreetrial) untuk memulai.
+- **Izin untuk membuat sumber daya Azure**: Untuk sebagian besar latihan, Anda perlu memiliki setidaknya akses **Kontributor** pada langganan atau grup sumber daya target. Beberapa bab juga mengasumsikan bahwa Anda dapat membuat grup sumber daya, identitas terkelola, dan penetapan RBAC.
+- [**Akun GitHub**](https://github.com): Ini berguna untuk melakukan fork repositori, melacak perubahan Anda sendiri, dan menggunakan GitHub Codespaces untuk lokakarya.
+- **Prasyarat runtime template**: Beberapa template memerlukan alat lokal seperti Node.js, Python, Java, atau Docker. Jalankan validator penyiapan sebelum memulai agar Anda dapat menemukan alat yang belum tersedia lebih awal.
+- **Pemahaman dasar tentang terminal**: Anda tidak perlu menjadi ahli, tetapi sebaiknya nyaman menjalankan perintah seperti `git clone`, `azd auth login`, dan `azd up`.
 
-> **Bekerja dalam langganan enterprise?**
-> Jika lingkungan Azure Anda dikelola oleh administrator, pastikan sebelumnya bahwa Anda bisa menerapkan sumber daya di langganan atau grup sumber daya yang akan Anda gunakan. Jika tidak, minta langganan sandbox atau akses Contributor sebelum memulai.
+> **Bekerja dengan langganan enterprise?**
+> Jika lingkungan Azure Anda dikelola oleh administrator, pastikan sebelumnya bahwa Anda dapat men-deploy sumber daya di langganan atau grup sumber daya yang akan digunakan. Jika tidak, mintalah langganan sandbox atau akses Kontributor sebelum memulai.
 
-> **Baru di Azure?**
-> Mulailah dengan trial Azure pribadi atau langganan bayar sesuai pemakaian di https://aka.ms/azurefreetrial agar Anda bisa menyelesaikan latihan secara menyeluruh tanpa menunggu persetujuan tingkat tenant.
+> **Baru mengenal Azure?**
+> Mulailah dengan uji coba Azure atau langganan bayar sesuai pemakaian Anda di https://aka.ms/azurefreetrial agar Anda dapat menyelesaikan latihan dari awal hingga akhir tanpa menunggu persetujuan di tingkat tenant.
 
 ## 🗺️ Peta Kursus: Navigasi Cepat per Bab
 
-Setiap bab memiliki README khusus dengan tujuan pembelajaran, mulai cepat, dan latihan:
+Setiap bab memiliki README khusus yang berisi tujuan pembelajaran, panduan mulai cepat, dan latihan:
 
-| Bab | Topik | Pelajaran | Durasi | Kompleksitas |
+| Bab | Topik | Materi | Durasi | Tingkat Kesulitan |
 |---------|-------|---------|----------|------------|
-| **[Bab 1: Dasar](docs/chapter-01-foundation/README.md)** | Memulai | [Dasar AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalasi](docs/chapter-01-foundation/installation.md) &#124; [Proyek Pertama](docs/chapter-01-foundation/first-project.md) | 30-45 menit | ⭐ |
-| **[Bab 2: Pengembangan AI](docs/chapter-02-ai-development/README.md)** | Aplikasi AI-Pertama | [Integrasi Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agen AI](docs/chapter-02-ai-development/agents.md) &#124; [Penerapan Model](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 jam | ⭐⭐ |
-| **[Bab 3: Konfigurasi](docs/chapter-03-configuration/README.md)** | Autentikasi & Keamanan | [Konfigurasi](docs/chapter-03-configuration/configuration.md) &#124; [Autentikasi & Keamanan](docs/chapter-03-configuration/authsecurity.md) | 45-60 menit | ⭐⭐ |
-| **[Bab 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC & Penerapan | [Panduan Penerapan](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 jam | ⭐⭐⭐ |
-| **[Bab 5: Multi-Agen](docs/chapter-05-multi-agent/README.md)** | Solusi Agen AI | [Skenario Retail](examples/retail-scenario.md) &#124; [Pola Koordinasi](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 jam | ⭐⭐⭐⭐ |
-| **[Bab 6: Pra-Penerapan](docs/chapter-06-pre-deployment/README.md)** | Perencanaan & Validasi | [Pemeriksaan Preflight](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Perencanaan Kapasitas](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Pemilihan SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 jam | ⭐⭐ |
-| **[Bab 7: Pemecahan Masalah](docs/chapter-07-troubleshooting/README.md)** | Debug & Perbaikan | [Masalah Umum](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [Masalah AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 jam | ⭐⭐ |
-| **[Bab 8: Produksi](docs/chapter-08-production/README.md)** | Pola Enterprise | [Praktik Produksi](docs/chapter-08-production/production-ai-practices.md) | 2-3 jam | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Lab Praktik | [Pengantar](workshop/docs/instructions/0-Introduction.md) &#124; [Pemilihan](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validasi](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Pembongkaran](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurasi](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Kustomisasi](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Pembongkaran](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Penutupan](workshop/docs/instructions/7-Wrap-up.md) | 3-4 jam | ⭐⭐ |
+| **[Bab 1: Dasar-Dasar](docs/chapter-01-foundation/README.md)** | Memulai | [Dasar-Dasar AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalasi](docs/chapter-01-foundation/installation.md) &#124; [Proyek Pertama](docs/chapter-01-foundation/first-project.md) | 30–45 menit | ⭐ |
+| **[Bab 2: Pengembangan AI](docs/chapter-02-ai-development/README.md)** | Aplikasi yang Mengutamakan AI | [Integrasi Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agen AI](docs/chapter-02-ai-development/agents.md) &#124; [Deployment Model](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Lokakarya](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 jam | ⭐⭐ |
+| **[Bab 3: Konfigurasi](docs/chapter-03-configuration/README.md)** | Autentikasi & Keamanan | [Konfigurasi](docs/chapter-03-configuration/configuration.md) &#124; [Autentikasi & Keamanan](docs/chapter-03-configuration/authsecurity.md) | 45–60 menit | ⭐⭐ |
+| **[Bab 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC & Deployment | [Panduan Deployment](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Penyediaan](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 jam | ⭐⭐⭐ |
+| **[Bab 5: Multi-Agen](docs/chapter-05-multi-agent/README.md)** | Solusi Agen AI | [Skenario Retail](examples/retail-scenario.md) &#124; [Pola Koordinasi](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 jam | ⭐⭐⭐⭐ |
+| **[Bab 6: Pra-Deployment](docs/chapter-06-pre-deployment/README.md)** | Perencanaan & Validasi | [Pemeriksaan Pra-Penerbangan](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Perencanaan Kapasitas](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Pemilihan SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 jam | ⭐⭐ |
+| **[Bab 7: Pemecahan Masalah](docs/chapter-07-troubleshooting/README.md)** | Debug & Perbaikan | [Masalah Umum](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [Masalah AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 jam | ⭐⭐ |
+| **[Bab 8: Produksi](docs/chapter-08-production/README.md)** | Pola Enterprise | [Praktik Produksi](docs/chapter-08-production/production-ai-practices.md) | 2–3 jam | ⭐⭐⭐⭐ |
+| **[🎓 Lokakarya](workshop/README.md)** | Lab Praktik Langsung | [Pendahuluan](workshop/docs/instructions/0-Introduction.md) &#124; [Pemilihan](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validasi](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Pembongkaran](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurasi](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Kustomisasi](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Penghentian](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Penutup](workshop/docs/instructions/7-Wrap-up.md) | 3–4 jam | ⭐⭐ |
 
-**Total Durasi Kursus:** ~10-14 jam | **Progresi Keahlian:** Pemula → Siap Produksi
+**Total Durasi Kursus:** ~10–14 jam | **Perkembangan Keterampilan:** Pemula → Siap Produksi
 
 ---
 
 ## 📚 Bab Pembelajaran
 
-*Pilih jalur pembelajaran Anda berdasarkan tingkat pengalaman dan tujuan*
+*Pilih jalur pembelajaran berdasarkan tingkat pengalaman dan tujuan Anda*
 
-### 🚀 Bab 1: Dasar & Mulai Cepat
-**Prasyarat**: Langganan Azure, pengetahuan dasar command line  
-**Durasi**: 30-45 menit  
-**Kompleksitas**: ⭐
+### 🚀 Bab 1: Dasar-Dasar & Mulai Cepat
+**Prasyarat**: Langganan Azure, pengetahuan dasar tentang baris perintah  
+**Durasi**: 30–45 menit  
+**Tingkat Kesulitan**: ⭐
 
-#### Apa yang Akan Anda Pelajari
-- Memahami dasar Azure Developer CLI
+#### Yang Akan Anda Pelajari
+- Memahami dasar-dasar Azure Developer CLI
 - Menginstal AZD di platform Anda
-- Penerapan pertama yang berhasil
+- Deployment pertama Anda yang berhasil
 
-#### Sumber Belajar
+#### Sumber Pembelajaran
 - **🎯 Mulai di Sini**: [Apa itu Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teori**: [Dasar AZD](docs/chapter-01-foundation/azd-basics.md) - Konsep inti dan terminologi
-- **⚙️ Setup**: [Instalasi & Setup](docs/chapter-01-foundation/installation.md) - Panduan khusus platform
-- **🛠️ Praktik**: [Proyek Pertama Anda](docs/chapter-01-foundation/first-project.md) - Tutorial langkah demi langkah
-- **📋 Referensi Cepat**: [Cheat Sheet Perintah](resources/cheat-sheet.md)
+- **📖 Teori**: [Dasar-Dasar AZD](docs/chapter-01-foundation/azd-basics.md) - Konsep dan terminologi inti
+- **⚙️ Penyiapan**: [Instalasi & Penyiapan](docs/chapter-01-foundation/installation.md) - Panduan khusus platform
+- **🛠️ Praktik Langsung**: [Proyek Pertama Anda](docs/chapter-01-foundation/first-project.md) - Tutorial langkah demi langkah
+- **📋 Referensi Cepat**: [Ringkasan Perintah](resources/cheat-sheet.md)
 
-#### Latihan Praktik
+#### Latihan Praktis
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Hasil Bab**: Berhasil menerapkan aplikasi web sederhana ke Azure menggunakan AZD
+**💡 Hasil Bab**: Berhasil men-deploy aplikasi web sederhana ke Azure menggunakan AZD
 
 **✅ Validasi Keberhasilan:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Investasi Waktu:** 30-45 menit  
-**📈 Tingkat Keahlian Setelah:** Dapat menerapkan aplikasi dasar secara mandiri
+**📊 Waktu yang Dibutuhkan:** 30–45 menit  
+**📈 Tingkat Keterampilan Setelahnya:** Dapat men-deploy aplikasi dasar secara mandiri
 
 ---
 
-### 🤖 Bab 2: Pengembangan AI-Pertama (Disarankan untuk Pengembang AI)
-**Prasyarat**: Bab 1 selesai  
-**Durasi**: 1-2 jam  
-**Kompleksitas**: ⭐⭐
+### 🤖 Bab 2: Pengembangan yang Mengutamakan AI (Direkomendasikan untuk Developer AI)
+**Prasyarat**: Bab 1 telah diselesaikan  
+**Durasi**: 1–2 jam  
+**Tingkat Kesulitan**: ⭐⭐
 
-#### Apa yang Akan Anda Pelajari
+#### Yang Akan Anda Pelajari
 - Integrasi Microsoft Foundry dengan AZD
-- Menerapkan aplikasi bertenaga AI
+- Men-deploy aplikasi bertenaga AI
 - Memahami konfigurasi layanan AI
 
-#### Sumber Belajar
+#### Sumber Pembelajaran
 - **🎯 Mulai di Sini**: [Integrasi Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 Agen AI**: [Panduan Agen AI](docs/chapter-02-ai-development/agents.md) - Menerapkan agen cerdas dengan AZD
-- **📖 Pola**: [Penerapan Model AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Menerapkan dan mengelola model AI
-- **🛠️ Workshop**: [Lab Workshop AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Membuat solusi AI siap AZD
-- **🎥 Panduan Interaktif**: [Materi Workshop](workshop/README.md) - Pembelajaran berbasis browser dengan MkDocs * Lingkungan DevContainer
+- **🤖 Agen AI**: [Panduan Agen AI](docs/chapter-02-ai-development/agents.md) - Men-deploy agen cerdas dengan AZD
+- **📖 Pola**: [Deployment Model AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Men-deploy dan mengelola model AI
+- **🛠️ Lokakarya**: [Lab Lokakarya AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Menyiapkan solusi AI Anda agar kompatibel dengan AZD
+- **🎥 Panduan Interaktif**: [Materi Lokakarya](workshop/README.md) - Pembelajaran berbasis browser dengan MkDocs * Lingkungan DevContainer
 - **📋 Template**: [Template Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 Contoh**: [Contoh Penerapan AZD](examples/README.md)
+- **📝 Contoh**: [Contoh Deployment AZD](examples/README.md)
 
-#### Latihan Praktik
+#### Latihan Praktis
 ```bash
 # Deploy your first AI application
 azd init --template azure-search-openai-demo .
@@ -378,7 +415,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Hasil Bab**: Terapkan dan konfigurasi aplikasi chat bertenaga AI dengan kemampuan RAG
+**💡 Hasil Bab**: Men-deploy dan mengonfigurasi aplikasi obrolan bertenaga AI dengan kemampuan RAG
 
 **✅ Validasi Keberhasilan:**
 ```bash
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Investasi Waktu:** 1-2 jam  
-**📈 Tingkat Keahlian Setelah:** Dapat menerapkan aplikasi pembelajaran AI dan mengidentifikasi kebutuhan kesiapan produksi tambahan
-**💰 Kesadaran Biaya:** Pahami biaya pengembangan $80-150/bulan, biaya produksi $300-3500/bulan
+**📊 Waktu yang Dibutuhkan:** 1–2 jam  
+**📈 Tingkat Keterampilan Setelahnya:** Dapat men-deploy aplikasi pembelajaran AI dan mengidentifikasi persyaratan tambahan untuk kesiapan produksi
+**💰 Kesadaran Biaya:** Pahami biaya pengembangan per bulan sebesar $80-150/dan biaya produksi per bulan sebesar $300-3500/per bulan
 
-#### 💰 Pertimbangan Biaya untuk Penerapan AI
+#### 💰 Pertimbangan Biaya untuk Deployment AI
 
-**Lingkungan Pengembangan (Perkiraan $80-150/bulan):**
-- Model Microsoft Foundry (Bayar sesuai pemakaian): $0-50/bulan (berdasarkan penggunaan token)
-- AI Search (tier Dasar): $75/bulan
-- Container Apps (Konsumsi): $0-20/bulan
-- Penyimpanan (Standar): $1-5/bulan
+**Lingkungan Pengembangan (Perkiraan $80-150/per bulan):**
+- Model Microsoft Foundry (Bayar sesuai pemakaian): $0-50/per bulan (berdasarkan penggunaan token)
+- AI Search (Tingkat Basic): $75/per bulan
+- Container Apps (Konsumsi): $0-20/per bulan
+- Penyimpanan (Standar): $1-5/per bulan
 
-**Lingkungan Produksi (Perkiraan $300-3.500+/bulan):**
-- Model Microsoft Foundry (PTU untuk kinerja konsisten): $3.000+/bulan ATAU Bayar sesuai pemakaian dengan volume tinggi
-- AI Search (tier Standar): $250/bulan
-- Container Apps (Dedicated): $50-100/bulan
-- Application Insights: $5-50/bulan
-- Penyimpanan (Premium): $10-50/bulan
+**Lingkungan Produksi (Perkiraan $300-3,500+/per bulan):**
+- Model Microsoft Foundry (PTU untuk performa yang konsisten): $3,000+/per bulan ATAU bayar sesuai pemakaian dengan volume tinggi
+- AI Search (Tingkat Standard): $250/per bulan
+- Container Apps (Khusus): $50-100/per bulan
+- Application Insights: $5-50/per bulan
+- Penyimpanan (Premium): $10-50/per bulan
 
-**💡 Tips Optimasi Biaya:**
-- Periksa harga inferensi model dan kredit spesifik akun; Azure OpenAI tidak termasuk kuota gratis token 50.000 bulanan universal
-- Jalankan `azd down` untuk menghapus sumber daya saat tidak diperlukan lagi, setelah meninjau lingkungan yang dipilih
-- Mulai dengan penagihan berbasis konsumsi, naikkan ke PTU hanya untuk produksi
-- Gunakan `azd provision --preview` untuk memeriksa infrastruktur yang direncanakan, lalu harga sumber daya yang dihasilkan dengan Azure Pricing Calculator
-- Aktifkan auto-scaling: bayar hanya untuk penggunaan aktual
+**💡 Tips Optimalisasi Biaya:**
+- Periksa harga inferensi model dan kredit khusus akun; Azure OpenAI tidak menyediakan kuota gratis bulanan universal sebesar 50.000 token
+- Jalankan `azd down` untuk menghapus sumber daya setelah tidak lagi diperlukan, sesudah memeriksa lingkungan yang dipilih
+- Mulai dengan tagihan berbasis konsumsi, lalu tingkatkan ke PTU hanya untuk produksi
+- Gunakan `azd provision --preview` untuk memeriksa infrastruktur yang direncanakan, lalu hitung harga sumber daya yang dihasilkan dengan Azure Pricing Calculator
+- Aktifkan penskalaan otomatis: bayar hanya untuk penggunaan aktual
 
 **Pemantauan Biaya:**
 ```bash
@@ -430,66 +467,66 @@ az consumption budget list --resource-group <your-rg>
 ---
 
 ### ⚙️ Bab 3: Konfigurasi & Autentikasi
-**Prasyarat**: Bab 1 selesai  
-**Durasi**: 45-60 menit  
-**Kompleksitas**: ⭐⭐
+**Prasyarat**: Bab 1 telah diselesaikan  
+**Durasi**: 45–60 menit  
+**Tingkat Kesulitan**: ⭐⭐
 
-#### Apa yang Akan Anda Pelajari
-- Konfigurasi dan manajemen lingkungan
+#### Yang Akan Anda Pelajari
+- Konfigurasi dan pengelolaan lingkungan
 - Praktik terbaik autentikasi dan keamanan
 - Penamaan dan pengorganisasian sumber daya
 
-#### Sumber Belajar
-- **📖 Konfigurasi**: [Panduan Konfigurasi](docs/chapter-03-configuration/configuration.md) - Setup lingkungan
-- **🔐 Keamanan**: [Pola Autentikasi dan managed identity](docs/chapter-03-configuration/authsecurity.md) - Pola autentikasi
+#### Sumber Pembelajaran
+- **📖 Konfigurasi**: [Panduan Konfigurasi](docs/chapter-03-configuration/configuration.md) - Penyiapan lingkungan
+- **🔐 Keamanan**: [Pola autentikasi dan identitas terkelola](docs/chapter-03-configuration/authsecurity.md) - Pola autentikasi
 - **📝 Contoh**: [Contoh Aplikasi Database](examples/database-app/README.md) - Contoh Database AZD
 
-#### Latihan Praktik
-- Konfigurasi beberapa lingkungan (dev, staging, prod)
-- Menyiapkan autentikasi managed identity
-- Mengimplementasikan konfigurasi spesifik lingkungan
+#### Latihan Praktis
+- Konfigurasikan beberapa lingkungan (dev, staging, prod)
+- Siapkan autentikasi identitas terkelola
+- Terapkan konfigurasi khusus untuk setiap lingkungan
 
-**💡 Hasil Bab**: Mengelola beberapa lingkungan dengan autentikasi dan keamanan yang tepat
+**💡 Hasil Bab**: Kelola beberapa lingkungan dengan autentikasi dan keamanan yang tepat
 
 ---
 
-### 🏗️ Bab 4: Infrastruktur sebagai Kode & Penerapan
-**Prasyarat**: Bab 1-3 selesai  
-**Durasi**: 1-1.5 jam  
-**Kompleksitas**: ⭐⭐⭐
+### 🏗️ Bab 4: Infrastruktur sebagai Kode & Deployment
+**Prasyarat**: Bab 1–3 telah diselesaikan  
+**Durasi**: 1–1,5 jam  
+**Tingkat Kesulitan**: ⭐⭐⭐
 
-#### Apa yang Akan Anda Pelajari
-- Pola penerapan lanjutan
+#### Yang Akan Anda Pelajari
+- Pola deployment tingkat lanjut
 - Infrastruktur sebagai Kode dengan Bicep
-- Strategi provisioning sumber daya
+- Strategi penyediaan sumber daya
 
-#### Sumber Belajar
-- **📖 Penerapan**: [Panduan Penerapan](docs/chapter-04-infrastructure/deployment-guide.md) - Alur kerja lengkap
-- **🏗️ Provisioning**: [Provisioning Sumber Daya](docs/chapter-04-infrastructure/provisioning.md) - Manajemen sumber daya Azure
-- **📝 Contoh**: [Contoh Container App](../../examples/container-app) - Penerapan dikontainerisasi
+#### Sumber Pembelajaran
+- **📖 Deployment**: [Panduan Deployment](docs/chapter-04-infrastructure/deployment-guide.md) - Alur kerja lengkap
+- **🏗️ Penyediaan**: [Menyediakan Sumber Daya](docs/chapter-04-infrastructure/provisioning.md) - Pengelolaan sumber daya Azure
+- **📝 Contoh**: [Contoh Container App](../../examples/container-app) - Deployment dalam kontainer
 
-#### Latihan Praktik
-- Membuat template Bicep kustom
-- Menerapkan aplikasi multi-layanan
-- Mengimplementasikan strategi penerapan blue-green
+#### Latihan Praktis
+- Buat templat Bicep khusus
+- Deploy aplikasi dengan beberapa layanan
+- Terapkan strategi deployment blue-green
 
-**💡 Hasil Bab**: Menerapkan aplikasi multi-layanan kompleks menggunakan template infrastruktur kustom
+**💡 Hasil Bab**: Deploy aplikasi kompleks dengan beberapa layanan menggunakan templat infrastruktur khusus
 
 ---
 
 ### 🎯 Bab 5: Solusi AI Multi-Agen (Lanjutan)
-**Prasyarat**: Bab 1-2 selesai  
-**Durasi**: 2-3 jam  
-**Kompleksitas**: ⭐⭐⭐⭐
+**Prasyarat**: Bab 1–2 telah diselesaikan  
+**Durasi**: 2–3 jam  
+**Tingkat Kesulitan**: ⭐⭐⭐⭐
 
-#### Apa yang Akan Anda Pelajari
+#### Yang Akan Anda Pelajari
 - Pola arsitektur multi-agen
 - Orkestrasi dan koordinasi agen
-- Penerapan AI siap produksi
+- Deployment AI siap produksi
 
-#### Sumber Belajar
+#### Sumber Pembelajaran
 - **🤖 Desain Unggulan**: [Solusi Multi-Agen Ritel](examples/retail-scenario.md) - Cetak biru arsitektur, bukan aplikasi lengkap
-- **🛠️ Template ARM**: [Paket Template ARM](../../examples/retail-multiagent-arm-template) - Kerangka infrastruktur; tinjau prasyarat dan komponen aplikasi yang hilang
+- **🛠️ Templat ARM**: [Paket Templat ARM](../../examples/retail-multiagent-arm-template) - Kerangka infrastruktur; tinjau prasyarat dan komponen aplikasi yang belum tersedia
 - **📖 Arsitektur**: [Pola koordinasi multi-agen](docs/chapter-06-pre-deployment/coordination-patterns.md) - Pola
 
 #### Latihan Praktis
@@ -502,114 +539,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Hasil Bab**: Memahami desain multi-agen dan mengidentifikasi pekerjaan implementasi, validasi, dan operasional yang diperlukan di luar kerangka infrastruktur
+**💡 Hasil Bab**: Pahami desain multi-agen dan identifikasi pekerjaan implementasi, validasi, serta operasional yang diperlukan di luar kerangka infrastruktur
 
 ---
 
-### 🔍 Bab 6: Validasi & Perencanaan Pra-Penerapan
-**Prasyarat**: Bab 4 selesai  
+### 🔍 Bab 6: Validasi & Perencanaan Sebelum Deployment
+**Prasyarat**: Bab 4 telah diselesaikan  
 **Durasi**: 1 jam  
-**Kompleksitas**: ⭐⭐
+**Tingkat Kesulitan**: ⭐⭐
 
-#### Apa yang Akan Anda Pelajari
+#### Yang Akan Anda Pelajari
 - Perencanaan kapasitas dan validasi sumber daya
 - Strategi pemilihan SKU
-- Pemeriksaan pra-penerbangan dan otomatisasi
+- Pemeriksaan awal dan otomatisasi
 
-#### Sumber Belajar
+#### Sumber Pembelajaran
 - **📊 Perencanaan**: [Perencanaan Kapasitas](docs/chapter-06-pre-deployment/capacity-planning.md) - Validasi sumber daya
-- **💰 Pemilihan**: [Pemilihan SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Pilihan yang hemat biaya
-- **✅ Validasi**: [Pemeriksaan Pra-penerbangan](docs/chapter-06-pre-deployment/preflight-checks.md) - Skrip otomatis
+- **💰 Pemilihan**: [Pemilihan SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Pilihan hemat biaya
+- **✅ Validasi**: [Pemeriksaan Awal](docs/chapter-06-pre-deployment/preflight-checks.md) - Skrip otomatis
 
 #### Latihan Praktis
 - Jalankan skrip validasi kapasitas
-- Optimalkan pemilihan SKU untuk biaya
-- Terapkan pemeriksaan pra-penerapan otomatis
+- Optimalkan pemilihan SKU demi menghemat biaya
+- Terapkan pemeriksaan otomatis sebelum deployment
 
-**💡 Hasil Bab**: Memvalidasi dan mengoptimalkan penerapan sebelum pelaksanaan
+**💡 Hasil Bab**: Validasi dan optimalkan deployment sebelum dijalankan
 
 ---
 
 ### 🚨 Bab 7: Pemecahan Masalah & Debugging
-**Prasyarat**: Selesai salah satu bab penerapan  
-**Durasi**: 1-1.5 jam  
-**Kompleksitas**: ⭐⭐
+**Prasyarat**: Salah satu bab deployment telah diselesaikan  
+**Durasi**: 1–1,5 jam  
+**Tingkat Kesulitan**: ⭐⭐
 
-#### Apa yang Akan Anda Pelajari
+#### Yang Akan Anda Pelajari
 - Pendekatan debugging sistematis
 - Masalah umum dan solusinya
 - Pemecahan masalah khusus AI
 
-#### Sumber Belajar
+#### Sumber Pembelajaran
 - **🔧 Masalah Umum**: [Masalah Umum](docs/chapter-07-troubleshooting/common-issues.md) - FAQ dan solusi
 - **🕵️ Debugging**: [Panduan Debugging](docs/chapter-07-troubleshooting/debugging.md) - Strategi langkah demi langkah
 - **🤖 Masalah AI**: [Pemecahan Masalah Khusus AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Masalah layanan AI
 
 #### Latihan Praktis
-- Diagnosa kegagalan penerapan
-- Atasi masalah otentikasi
+- Diagnosis kegagalan deployment
+- Atasi masalah autentikasi
 - Debug konektivitas layanan AI
 
-**💡 Hasil Bab**: Mendiagnosis dan menyelesaikan masalah penerapan umum secara mandiri
+**💡 Hasil Bab**: Diagnosis dan atasi masalah deployment umum secara mandiri
 
 ---
 
-### 🏢 Bab 8: Pola Produksi & Enterprise
-**Prasyarat**: Bab 1-4 selesai  
-**Durasi**: 2-3 jam  
-**Kompleksitas**: ⭐⭐⭐⭐
+### 🏢 Bab 8: Pola Produksi & Perusahaan
+**Prasyarat**: Bab 1–4 telah diselesaikan  
+**Durasi**: 2–3 jam  
+**Tingkat Kesulitan**: ⭐⭐⭐⭐
 
-#### Apa yang Akan Anda Pelajari
-- Strategi penerapan produksi
-- Pola keamanan enterprise
-- Pemantauan dan optimasi biaya
+#### Yang Akan Anda Pelajari
+- Strategi deployment produksi
+- Pola keamanan perusahaan
+- Pemantauan dan optimalisasi biaya
 
-#### Sumber Belajar
-- **🏭 Produksi**: [Praktik Terbaik AI Produksi](docs/chapter-08-production/production-ai-practices.md) - Pola enterprise
+#### Sumber Pembelajaran
+- **🏭 Produksi**: [Praktik Terbaik AI untuk Produksi](docs/chapter-08-production/production-ai-practices.md) - Pola perusahaan
 - **📝 Contoh**: [Contoh Microservices](../../examples/microservices) - Arsitektur kompleks
 - **📊 Pemantauan**: [Integrasi Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Pemantauan
 
 #### Latihan Praktis
-- Terapkan pola keamanan enterprise
-- Siapkan pemantauan komprehensif
-- Terapkan ke produksi dengan tata kelola yang tepat
+- Terapkan pola keamanan perusahaan
+- Siapkan pemantauan menyeluruh
+- Deploy ke produksi dengan tata kelola yang tepat
 
-**💡 Hasil Bab**: Menerapkan aplikasi siap enterprise dengan kapabilitas produksi penuh
+**💡 Hasil Bab**: Deploy aplikasi siap perusahaan dengan kemampuan produksi yang lengkap
 
 ---
 
-## 🎓 Gambaran Workshop: Pengalaman Belajar Praktis
+## 🎓 Ikhtisar Lokakarya: Pengalaman Belajar Langsung
 
-> **⚠️ STATUS WORKSHOP: Pengembangan Aktif**  
-> Materi workshop saat ini sedang dikembangkan dan diperbaiki. Modul inti berfungsi, tetapi beberapa bagian lanjutan belum lengkap. Kami aktif bekerja menyelesaikan semua konten. [Lacak kemajuan →](workshop/README.md)
+> **⚠️ STATUS LOKAKARYA: Sedang Dikembangkan**  
+> Materi lokakarya saat ini sedang dikembangkan dan disempurnakan. Modul inti berfungsi, tetapi beberapa bagian tingkat lanjut belum lengkap. Kami terus berupaya menyelesaikan semua konten. [Lihat progres →](workshop/README.md)
 
-### Materi Workshop Interaktif
-**Pembelajaran praktis komprehensif dengan alat berbasis browser dan latihan terpandu**
+### Materi Lokakarya Interaktif
+**Pembelajaran langsung yang menyeluruh dengan alat berbasis browser dan latihan terpandu**
 
-Materi workshop kami menyediakan pengalaman belajar interaktif yang terstruktur yang melengkapi kurikulum berbasis bab di atas. Workshop ini dirancang untuk pembelajaran mandiri dan sesi yang dipandu instruktur.
+Materi lokakarya kami menyediakan pengalaman belajar interaktif yang terstruktur untuk melengkapi kurikulum berbasis bab di atas. Lokakarya ini dirancang untuk pembelajaran mandiri maupun sesi yang dipandu instruktur.
 
-#### 🛠️ Fitur Workshop
-- **Antarmuka Berbasis Browser**: Workshop lengkap berbasis MkDocs dengan fitur pencarian, salin, dan tema
-- **Integrasi GitHub Codespaces**: Pengaturan lingkungan pengembangan satu klik
-- **Jalur Pembelajaran Terstruktur**: 8 modul latihan terpandu (total 3-4 jam)
-- **Metodologi Progresif**: Pengenalan → Pemilihan → Validasi → Pembongkaran → Konfigurasi → Kustomisasi → Pembersihan → Penutup
-- **Lingkungan DevContainer Interaktif**: Alat dan dependensi yang sudah dikonfigurasi sebelumnya
+#### 🛠️ Fitur Lokakarya
+- **Antarmuka Berbasis Browser**: Lokakarya lengkap berbasis MkDocs dengan fitur pencarian, penyalinan, dan tema
+- **Integrasi GitHub Codespaces**: Penyiapan lingkungan pengembangan dengan satu klik
+- **Jalur Pembelajaran Terstruktur**: Latihan terpandu dalam 8 modul (Total 3–4 jam)
+- **Metodologi Bertahap**: Pengenalan → Pemilihan → Validasi → Penguraian → Konfigurasi → Penyesuaian → Pembongkaran → Penutup
+- **Lingkungan DevContainer Interaktif**: Alat dan dependensi yang telah dikonfigurasi sebelumnya
 
-#### 📚 Struktur Modul Workshop
-Workshop mengikuti **metodologi progresif 8 modul** yang membawa Anda dari penemuan hingga penguasaan penerapan:
+#### 📚 Struktur Modul Lokakarya
+Lokakarya ini mengikuti **metodologi bertahap 8 modul** yang memandu Anda dari tahap penemuan hingga mahir melakukan deployment:
 
-| Modul | Topik | Apa yang Akan Anda Lakukan | Durasi |
+| Modul | Topik | Yang Akan Anda Lakukan | Durasi |
 |--------|-------|----------------|----------|
-| **0. Pengenalan** | Gambaran Workshop | Memahami tujuan belajar, prasyarat, dan struktur workshop | 15 menit |
-| **1. Pemilihan** | Penemuan Template | Jelajahi template AZD dan pilih template AI yang tepat untuk skenario Anda | 20 menit |
-| **2. Validasi** | Terapkan & Verifikasi | Terapkan template dengan `azd up` dan validasi infrastruktur berfungsi | 30 menit |
-| **3. Pembongkaran** | Pahami Struktur | Gunakan GitHub Copilot untuk mengeksplorasi arsitektur template, file Bicep, dan organisasi kode | 30 menit |
-| **4. Konfigurasi** | Pendalaman azure.yaml | Kuasai konfigurasi `azure.yaml`, lifecycle hooks, dan variabel lingkungan | 30 menit |
-| **5. Kustomisasi** | Jadikan Milik Anda | Aktifkan AI Search, tracing, evaluasi, dan kustomisasi untuk skenario Anda | 45 menit |
-| **6. Pembersihan** | Bersihkan | Lepaskan sumber daya dengan aman menggunakan `azd down --purge` | 15 menit |
-| **7. Penutup** | Langkah Selanjutnya | Tinjau pencapaian, konsep kunci, dan lanjutkan perjalanan belajar Anda | 15 menit |
+| **0. Pengenalan** | Ikhtisar Lokakarya | Pahami tujuan pembelajaran, prasyarat, dan struktur lokakarya | 15 menit |
+| **1. Pemilihan** | Penemuan Templat | Jelajahi templat AZD dan pilih templat AI yang tepat untuk skenario Anda | 20 menit |
+| **2. Validasi** | Deploy & Verifikasi | Deploy templat dengan `azd up` dan validasi bahwa infrastrukturnya berfungsi | 30 menit |
+| **3. Penguraian** | Pahami Strukturnya | Gunakan GitHub Copilot untuk menjelajahi arsitektur templat, file Bicep, dan pengorganisasian kode | 30 menit |
+| **4. Konfigurasi** | Pendalaman azure.yaml | Kuasai `azure.yaml` konfigurasi, hook siklus hidup, dan variabel lingkungan | 30 menit |
+| **5. Penyesuaian** | Jadikan Milik Anda | Aktifkan AI Search, pelacakan, evaluasi, dan sesuaikan untuk skenario Anda | 45 menit |
+| **6. Pembongkaran** | Bersihkan | Hapus penyediaan sumber daya dengan aman menggunakan `azd down --purge` | 15 menit |
+| **7. Penutup** | Langkah Berikutnya | Tinjau pencapaian dan konsep utama, lalu lanjutkan perjalanan belajar Anda | 15 menit |
 
-**Alur Workshop:**
+**Alur Lokakarya:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Memulai Workshop
+#### 🚀 Memulai Lokakarya
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,155 +666,162 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Hasil Belajar Workshop
-Dengan menyelesaikan workshop, peserta akan:
-- **Menerapkan Aplikasi AI Produksi**: Gunakan AZD dengan layanan Microsoft Foundry
-- **Menguasai Arsitektur Multi-Agen**: Terapkan solusi agen AI yang terkoordinasi
-- **Menerapkan Praktik Keamanan Terbaik**: Konfigurasi autentikasi dan kontrol akses
-- **Optimalkan untuk Skala**: Rancang penerapan yang hemat biaya dan berkinerja
-- **Memecahkan Masalah Penerapan**: Selesaikan masalah umum secara mandiri
+#### 🎯 Hasil Pembelajaran Lokakarya
+Setelah menyelesaikan lokakarya, peserta akan dapat:
+- **Deploy Aplikasi AI Produksi**: Menggunakan AZD dengan layanan Microsoft Foundry
+- **Menguasai Arsitektur Multi-Agen**: Menerapkan solusi agen AI yang terkoordinasi
+- **Menerapkan Praktik Terbaik Keamanan**: Mengonfigurasi autentikasi dan kontrol akses
+- **Mengoptimalkan untuk Skala**: Merancang deployment yang hemat biaya dan berkinerja tinggi
+- **Memecahkan Masalah Deployment**: Mengatasi masalah umum secara mandiri
 
-#### 📖 Sumber Workshop
-- **🎥 Panduan Interaktif**: [Materi Workshop](workshop/README.md) - Lingkungan belajar berbasis browser
-- **📋 Instruksi Modul per Modul**:
-  - [0. Pengenalan](workshop/docs/instructions/0-Introduction.md) - Gambaran dan tujuan workshop
-  - [1. Pemilihan](workshop/docs/instructions/1-Select-AI-Template.md) - Temukan dan pilih template AI
-  - [2. Validasi](workshop/docs/instructions/2-Validate-AI-Template.md) - Terapkan dan verifikasi template
-  - [3. Pembongkaran](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Eksplorasi arsitektur template
+#### 📖 Sumber Daya Lokakarya
+- **🎥 Panduan Interaktif**: [Materi Lokakarya](workshop/README.md) - Lingkungan belajar berbasis browser
+- **📋 Petunjuk untuk Setiap Modul**:
+  - [0. Pengenalan](workshop/docs/instructions/0-Introduction.md) - Ikhtisar dan tujuan lokakarya
+  - [1. Pemilihan](workshop/docs/instructions/1-Select-AI-Template.md) - Temukan dan pilih templat AI
+  - [2. Validasi](workshop/docs/instructions/2-Validate-AI-Template.md) - Deploy dan verifikasi templat
+  - [3. Penguraian](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Jelajahi arsitektur templat
   - [4. Konfigurasi](workshop/docs/instructions/4-Configure-AI-Template.md) - Kuasai azure.yaml
-  - [5. Kustomisasi](workshop/docs/instructions/5-Customize-AI-Template.md) - Kustomisasi untuk skenario Anda
-  - [6. Pembersihan](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Bersihkan sumber daya
-  - [7. Penutup](workshop/docs/instructions/7-Wrap-up.md) - Tinjauan dan langkah selanjutnya
-- **🛠️ AI Workshop Lab**: [Laboratorium Workshop AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Latihan berfokus pada AI
-- **💡 Mulai Cepat**: [Panduan Pengaturan Workshop](workshop/README.md#browser-based-guide) - Konfigurasi lingkungan
+  - [5. Penyesuaian](workshop/docs/instructions/5-Customize-AI-Template.md) - Sesuaikan dengan skenario Anda
+  - [6. Pembongkaran](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Bersihkan sumber daya
+  - [7. Penutup](workshop/docs/instructions/7-Wrap-up.md) - Tinjauan dan langkah berikutnya
+- **🛠️ Lab Lokakarya AI**: [Lab Lokakarya AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Latihan yang berfokus pada AI
+- **💡 Mulai Cepat**: [Panduan Penyiapan Lokakarya](workshop/README.md#browser-based-guide) - Konfigurasi lingkungan
 
-**Sangat cocok untuk**: Pelatihan korporat, kursus universitas, pembelajaran mandiri, dan bootcamp pengembang.
+**Cocok untuk**: Pelatihan perusahaan, mata kuliah universitas, pembelajaran mandiri, dan program pelatihan intensif bagi pengembang.
 
 ---
 
-## 📖 Pendalaman: Kapabilitas AZD
+## 📖 Pendalaman: Kemampuan AZD
 
-Selain dasar, AZD menyediakan fitur kuat untuk penerapan produksi:
+Selain dasar-dasarnya, AZD menyediakan fitur canggih untuk deployment produksi:
 
-- **Penerapan berbasis template** - Gunakan template pra-bangun untuk pola aplikasi umum
+- **Deployment berbasis templat** - Gunakan templat siap pakai untuk pola aplikasi umum
 - **Infrastruktur sebagai Kode** - Kelola sumber daya Azure menggunakan Bicep atau Terraform  
-- **Alur kerja terintegrasi** - Menyediakan, menerapkan, dan memantau aplikasi secara mulus
-- **Ramah pengembang** - Dioptimalkan untuk produktivitas dan pengalaman pengembang
+- **Alur kerja terintegrasi** - Sediakan, deploy, dan pantau aplikasi dengan lancar
+- **Ramah bagi pengembang** - Dioptimalkan untuk produktivitas dan pengalaman pengembang
 
-### **AZD + Microsoft Foundry: Sempurna untuk Penerapan AI**
+### **AZD + Microsoft Foundry: Sempurna untuk Deployment AI**
 
-**Mengapa AZD untuk Solusi AI?** AZD mengatasi tantangan utama yang dihadapi pengembang AI:
+**Mengapa Menggunakan AZD untuk Solusi AI?** AZD mengatasi tantangan utama yang dihadapi pengembang AI:
 
-- **Template Siap AI** - Template yang sudah dikonfigurasi untuk Model Microsoft Foundry, Layanan AI Azure, dan beban kerja ML
-- **Penerapan AI Aman** - Pola keamanan built-in untuk layanan AI, kunci API, dan endpoint model  
-- **Pola AI Produksi** - Praktik terbaik untuk penerapan aplikasi AI yang skalabel dan hemat biaya
-- **Alur Kerja AI End-to-End** - Dari pengembangan model hingga penerapan produksi dengan pemantauan yang tepat
-- **Optimasi Biaya** - Alokasi sumber daya pintar dan strategi scaling untuk beban kerja AI
-- **Integrasi Microsoft Foundry** - Koneksi mulus ke katalog model dan endpoint Microsoft Foundry
+- **Templat Siap AI** - Templat yang telah dikonfigurasi sebelumnya untuk Microsoft Foundry Models, Azure AI Services, dan beban kerja ML
+- **Deployment AI yang Aman** - Pola keamanan bawaan untuk layanan AI, kunci API, dan endpoint model  
+- **Pola AI Produksi** - Praktik terbaik untuk deployment aplikasi AI yang dapat diskalakan dan hemat biaya
+- **Alur Kerja AI Menyeluruh** - Dari pengembangan model hingga deployment produksi dengan pemantauan yang tepat
+- **Optimalisasi Biaya** - Strategi alokasi dan penskalaan sumber daya yang cerdas untuk beban kerja AI
+- **Integrasi Microsoft Foundry** - Koneksi lancar ke katalog model dan endpoint Microsoft Foundry
 
 ---
 
-## 🎯 Perpustakaan Template & Contoh
+## 🎯 Pustaka Templat & Contoh
 
-### Unggulan: Template Microsoft Foundry
-**Mulailah di sini jika Anda menerapkan aplikasi AI!**
+### Unggulan: Templat Microsoft Foundry
+**Mulailah di sini jika Anda men-deploy aplikasi AI!**
 
-> **Catatan:** Template ini menunjukkan berbagai pola AI. Beberapa adalah Azure Samples eksternal, lainnya implementasi lokal.
+> **Catatan:** Templat ini menunjukkan beragam pola AI. Sebagiannya merupakan Azure Samples eksternal, sementara yang lain adalah implementasi lokal.
 
-| Template | Bab | Kompleksitas | Layanan | Tipe |
+| Templat | Bab | Tingkat Kesulitan | Layanan | Jenis |
 |----------|---------|------------|----------|------|
-| [**Mulai dengan chat AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Bab 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Eksternal |
-| [**Mulai dengan agen AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bab 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Eksternal |
+| [**Mulai menggunakan obrolan AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Bab 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Eksternal |
+| [**Mulai menggunakan agen AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bab 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Eksternal |
 | [**Demo Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bab 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (default) + Storage | Eksternal |
-| [**Quickstart Aplikasi Chat OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bab 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Eksternal |
+| [**Panduan Memulai Cepat Aplikasi Obrolan OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bab 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Eksternal |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bab 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Eksternal |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Bab 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Eksternal |
-| [**Solusi Multi-Agen Ritel**](examples/retail-scenario.md) | Bab 5 | ⭐⭐⭐⭐ | Cetak biru arsitektur dan kerangka infrastruktur; implementasi aplikasi diperlukan | **Cetak biru lokal** |
+| [**Solusi Multi-Agen Ritel**](examples/retail-scenario.md) | Bab 5 | ⭐⭐⭐⭐ | Arsitektur yang diusulkan dan kerangka infrastruktur; implementasi aplikasi diperlukan | **Cetak biru lokal** |
 
 ### Unggulan: Skenario Pembelajaran Lengkap
-**Template aplikasi siap produksi yang dipetakan ke bab pembelajaran**
+**Templat pembelajaran yang dipetakan ke bab; verifikasi status setiap proyek upstream**
 
-| Template | Bab Pembelajaran | Kompleksitas | Pembelajaran Utama |
+Repositori `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, dan `contoso-chat` telah **diarsipkan**
+saat diperiksa pada 10 Desember 2026. Tautan di bawah ini merupakan referensi historis,
+bukan rekomendasi deployment yang masih dipelihara. Gunakan
+[aplikasi lokal](examples/README.md) atau templat aktif yang prasyaratnya
+telah Anda tinjau. Tidak ada templat eksternal yang disertifikasi siap produksi di sini.
+
+| Templat | Bab Pembelajaran | Tingkat Kesulitan | Pembelajaran Utama |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bab 2 | ⭐ | Pola penerapan AI dasar |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bab 2 | ⭐ | Pola dasar penerapan AI |
 | [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bab 2 | ⭐⭐ | Implementasi RAG dengan Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bab 2 | ⭐⭐ | Chat berbasis agen dan uji evaluasi spesifik contoh |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bab 5 | ⭐⭐⭐ | Kerangka agen dan pemanggilan fungsi |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Bab 8 | ⭐⭐⭐ | Orkestrasi AI enterprise |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Bab 5 | ⭐⭐⭐⭐ | Arsitektur multi-agen dengan agen Customer dan Inventory |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bab 2 | ⭐⭐ | Chat berbasis agen dan pengujian evaluasi khusus sampel |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bab 5 | ⭐⭐⭐ | Kerangka kerja agen dan pemanggilan fungsi |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Bab 8 | ⭐⭐⭐ | Orkestrasi AI perusahaan |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Bab 5 | ⭐⭐⭐⭐ | Arsitektur multi-agen dengan agen Pelanggan dan Inventaris |
 
-### Belajar Berdasarkan Jenis Contoh
+### Jenis Pembelajaran melalui Contoh
 
-> **📌 Contoh Lokal vs Eksternal:**  
-> **Contoh Lokal** (di repositori ini) = Periksa README contoh untuk status implementasi dan prasyarat
-> **Contoh Eksternal** (Azure Samples) = Clone dari repositori terkait
+> **📌 Contoh Lokal vs. Eksternal:**  
+> **Contoh Lokal** (di repositori ini) = Periksa README contoh untuk mengetahui status implementasi dan prasyarat
+> **Contoh Eksternal** (Azure Samples) = Klon dari repositori yang ditautkan
 
-#### Contoh Lokal (Siap Pakai)
+#### Contoh Lokal (Siap Digunakan)
 - [**Solusi Multi-Agen Ritel**](examples/retail-scenario.md) - Cetak biru arsitektur dengan kerangka infrastruktur ARM
-  - Peran agen Customer dan Inventory yang diusulkan
-  - Pemantauan, evaluasi, dan kode aplikasi harus diimplementasikan dan diverifikasi
+  - Peran agen Pelanggan dan Inventaris yang diusulkan
+  - Pemantauan, evaluasi, dan kode aplikasi harus diterapkan dan diverifikasi
   - Penyediaan sumber daya saja tidak menghasilkan aplikasi ritel yang berfungsi
 
 #### Contoh Lokal - Aplikasi Kontainer (Bab 2-5)
-**Contoh penerapan kontainer komprehensif di repositori ini:**
-- [**Contoh Aplikasi Kontainer**](examples/container-app/README.md) - Panduan lengkap penerapan kontainerisasi
-  - [API Flask Sederhana](../../examples/container-app/simple-flask-api) - REST API dasar dengan skala-ke-nol
-  - [Arsitektur Microservices](../../examples/container-app/microservices) - Sampel pembelajaran dua layanan; pengamanan produksi adalah pekerjaan tambahan
-  - Pola penerapan Quick Start, Produksi, dan Lanjutan
-  - Panduan pemantauan, keamanan, dan optimasi biaya
+**Contoh penerapan kontainer yang komprehensif dalam repositori ini:**
+- [**Contoh Container App**](examples/container-app/README.md) - Panduan lengkap untuk penerapan berbasis kontainer
+  - [API Flask Sederhana](../../examples/container-app/simple-flask-api) - API REST dasar dengan penskalaan hingga nol
+  - [Arsitektur Layanan Mikro](../../examples/container-app/microservices) - Contoh pembelajaran dua layanan; penguatan untuk produksi memerlukan pekerjaan tambahan
+  - Pola penerapan Mulai Cepat, Produksi, dan Lanjutan
+  - Panduan pemantauan, keamanan, dan pengoptimalan biaya
 
 #### Contoh Eksternal - Aplikasi Sederhana (Bab 1-2)
-**Clone repositori Azure Samples ini untuk memulai:**
-- [Simple Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Pola penerapan dasar
-- [Static Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Penerapan konten statis
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Penyebaran REST API  
+**Referensi historis dan contoh kontainer aktif (periksa status sebelum digunakan):**
+- [Aplikasi Web Sederhana - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Pola penerapan dasar
+- [Situs Web Statis - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Penerapan konten statis
+- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Penerapan API REST
 
 #### Contoh Eksternal - Integrasi Database (Bab 3-4)  
-- [Aplikasi Database - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Pola konektivitas database  
-- [Fungsi + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Alur kerja data serverless  
+- [Aplikasi Database - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Pola konektivitas database
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Alur kerja data tanpa server
 
-#### Contoh Eksternal - Pola Lanjutan (Bab 4-8)  
-- [Mikroservis Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arsitektur multi-layanan  
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Pemrosesan latar belakang  
-- [Pipeline ML Perusahaan](https://github.com/Azure/mlops-v2) - Pola referensi MLOps; bukan template AZD siap pakai  
+#### Contoh Eksternal - Pola Lanjutan (Bab 4-8)
+- [Layanan Mikro Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arsitektur multi-layanan
+- [Pekerjaan Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - Pemrosesan latar belakang  
+- [Pipeline ML Perusahaan](https://github.com/Azure/mlops-v2) - Pola referensi MLOps; bukan templat AZD siap pakai
 
-### Koleksi Template Eksternal  
-- [**Galeri Template AZD Resmi**](https://azure.github.io/awesome-azd/) - Koleksi kurasi template resmi dan komunitas  
-- [**Dokumentasi Template Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentasi template Microsoft Learn  
-- [**Direktori Contoh**](examples/README.md) - Contoh pembelajaran lokal dengan penjelasan mendetail  
+### Kumpulan Templat Eksternal
+- [**Galeri Templat AZD Resmi**](https://azure.github.io/awesome-azd/) - Kumpulan pilihan templat resmi dan komunitas
+- [**Templat Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentasi templat Microsoft Learn
+- [**Direktori Contoh**](examples/README.md) - Contoh pembelajaran lokal dengan penjelasan terperinci
 
 ---
 
-## 📚 Sumber Belajar & Referensi  
+## 📚 Sumber Daya & Referensi Pembelajaran
 
-### Referensi Cepat  
-- [**Lembar Perintah**](resources/cheat-sheet.md) - Perintah azd penting yang diorganisasikan berdasarkan bab  
+### Referensi Singkat
+- [**Lembar Contekan Perintah**](resources/cheat-sheet.md) - Perintah azd penting yang dikelompokkan berdasarkan bab
 - [**Glosarium**](resources/glossary.md) - Terminologi Azure dan azd  
-- [**FAQ**](resources/faq.md) - Pertanyaan umum yang dibuat berdasarkan bab pembelajaran  
-- [**Panduan Studi**](resources/study-guide.md) - Latihan praktik yang komprehensif  
+- [**FAQ**](resources/faq.md) - Pertanyaan umum yang dikelompokkan berdasarkan bab pembelajaran
+- [**Panduan Belajar**](resources/study-guide.md) - Latihan praktik yang komprehensif
 
-### Workshop Praktik  
-- [**Workshop Laboratorium AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Buat solusi AI Anda dapat disebarkan dengan AZD (2-3 jam)  
-- [**Workshop Interaktif**](workshop/README.md) - 8 modul latihan dengan panduan menggunakan MkDocs dan GitHub Codespaces  
-  - Mengikuti urutan: Pengantar → Pemilihan → Validasi → Dekonstruksi → Konfigurasi → Kustomisasi → Pembongkaran → Penutup  
+### Lokakarya Praktik Langsung
+- [**Lab Lokakarya AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Jadikan solusi AI Anda dapat diterapkan dengan AZD (2-3 jam)
+- [**Lokakarya Interaktif**](workshop/README.md) - Latihan terpandu 8 modul dengan MkDocs dan GitHub Codespaces
+  - Mengikuti: Pengantar → Pemilihan → Validasi → Penguraian → Konfigurasi → Penyesuaian → Pembongkaran → Penutup
 
-### Sumber Pembelajaran Eksternal  
-- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)  
-- [Pusat Arsitektur Azure](https://learn.microsoft.com/en-us/azure/architecture/)  
-- [Kalkulator Harga Azure](https://azure.microsoft.com/pricing/calculator/)  
-- [Status Azure](https://status.azure.com/)  
+### Sumber Daya Pembelajaran Eksternal
+- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Pusat Arsitektur Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Kalkulator Harga Azure](https://azure.microsoft.com/pricing/calculator/)
+- [Status Azure](https://status.azure.com/)
 
-### Kemampuan Agen AI untuk Editor Anda  
-- [**Kemampuan Microsoft Azure di skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 kemampuan agen terbuka untuk Azure AI, Foundry, penyebaran, diagnostik, optimisasi biaya, dan lainnya. Pasang di GitHub Copilot, Cursor, Claude Code, atau agen yang didukung lainnya:  
+### Keterampilan Agen AI untuk Editor Anda
+- [**Keterampilan Microsoft Azure di skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 keterampilan agen terbuka untuk Azure AI, Foundry, penerapan, diagnostik, pengoptimalan biaya, dan lainnya. Instal di GitHub Copilot, Cursor, Claude Code, atau agen lain yang didukung:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
-  
+
 ---
 
-## 🔧 Panduan Pemecahan Masalah Cepat  
+## 🔧 Panduan Pemecahan Masalah Cepat
 
-**Masalah umum yang dialami pemula dan solusi langsung:**  
+**Masalah umum yang dihadapi pemula dan solusi langsung:**
 
 <details>
 <summary><strong>❌ "azd: command not found"</strong></summary>
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" gagal di tengah jalan</strong></summary>
+<summary><strong>❌ "azd up" gagal di tengah proses</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Penyebaran template memakan waktu terlalu lama</strong></summary>
+<summary><strong>❌ Penerapan templat memakan waktu terlalu lama</strong></summary>
 
-**Waktu tunggu normal:**  
-- Aplikasi web sederhana: 5-10 menit  
-- Aplikasi dengan database: 10-15 menit  
-- Aplikasi AI: 15-25 menit (Penyediaan OpenAI lambat)  
+**Waktu tunggu normal:**
+- Aplikasi web sederhana: 5-10 menit
+- Aplikasi dengan database: 10-15 menit
+- Aplikasi AI: 15-25 menit (Penyediaan OpenAI lambat)
 
 ```bash
 # Check progress
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Tidak dapat menemukan URL aplikasi yang disebarkan</strong></summary>
+<summary><strong>❌ Tidak dapat menemukan URL aplikasi yang diterapkan</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,135 +971,135 @@ azd env get-values
 ```
 </details>
 
-### 📚 Sumber Lengkap Pemecahan Masalah  
+### 📚 Sumber Daya Pemecahan Masalah Lengkap
 
-- **Panduan Masalah Umum:** [Solusi Detail](docs/chapter-07-troubleshooting/common-issues.md)  
-- **Masalah Khusus AI:** [Pemecahan Masalah AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)  
-- **Panduan Debugging:** [Debugging Langkah demi Langkah](docs/chapter-07-troubleshooting/debugging.md)  
-- **Dapatkan Bantuan:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli  
-
----
-
-## 🎓 Penyelesaian Kursus & Sertifikasi  
-
-### Pelacakan Kemajuan  
-Lacak kemajuan belajar Anda melalui tiap bab:  
-
-- [ ] **Bab 1**: Dasar & Mulai Cepat ✅  
-- [ ] **Bab 2**: Pengembangan AI-Pertama ✅  
-- [ ] **Bab 3**: Konfigurasi & Autentikasi ✅  
-- [ ] **Bab 4**: Infrastruktur sebagai Kode & Penyebaran ✅  
-- [ ] **Bab 5**: Solusi AI Multi-Agen ✅  
-- [ ] **Bab 6**: Validasi & Perencanaan Pra-Penyebaran ✅  
-- [ ] **Bab 7**: Pemecahan Masalah & Debugging ✅  
-- [ ] **Bab 8**: Pola Produksi & Perusahaan ✅  
-
-### Verifikasi Pembelajaran  
-Setelah menyelesaikan tiap bab, verifikasi pengetahuan Anda dengan:  
-1. **Latihan Praktis**: Selesaikan penyebaran praktis bab tersebut  
-2. **Pemeriksaan Pengetahuan**: Tinjau bagian FAQ untuk bab Anda  
-3. **Diskusi Komunitas**: Bagikan pengalaman Anda di Azure Discord  
-4. **Bab Selanjutnya**: Lanjutkan ke tingkat kompleksitas berikutnya  
-
-### Manfaat Penyelesaian Kursus  
-Setelah menyelesaikan semua bab, Anda akan memiliki:  
-- **Pengalaman Produksi**: Menyebarkan aplikasi AI nyata ke Azure  
-- **Keterampilan Profesional**: Kemampuan penyebaran siap perusahaan  
-- **Pengakuan Komunitas**: Anggota aktif komunitas pengembang Azure  
-- **Kemajuan Karir**: Keahlian AZD dan penyebaran AI yang diminati  
+- **Panduan Masalah Umum:** [Solusi Terperinci](docs/chapter-07-troubleshooting/common-issues.md)
+- **Masalah Khusus AI:** [Pemecahan Masalah AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Panduan Debugging:** [Debugging Langkah demi Langkah](docs/chapter-07-troubleshooting/debugging.md)
+- **Dapatkan Bantuan:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🤝 Komunitas & Dukungan  
+## 🎓 Penyelesaian Kursus & Sertifikasi
 
-### Dapatkan Bantuan & Dukungan  
-- **Masalah Teknis**: [Laporkan bug dan minta fitur](https://github.com/microsoft/azd-for-beginners/issues)  
-- **Pertanyaan Pembelajaran**: [Komunitas Discord Microsoft Azure](https://discord.gg/microsoft-azure) dan [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)  
-- **Bantuan Khusus AI**: Bergabung dengan [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)  
-- **Dokumentasi**: [Dokumentasi resmi Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)  
+### Pelacakan Kemajuan
+Lacak kemajuan pembelajaran Anda di setiap bab:
 
-### Wawasan Komunitas dari Microsoft Foundry Discord  
+- [ ] **Bab 1**: Dasar & Mulai Cepat ✅
+- [ ] **Bab 2**: Pengembangan yang Mengutamakan AI ✅  
+- [ ] **Bab 3**: Konfigurasi & Autentikasi ✅
+- [ ] **Bab 4**: Infrastruktur sebagai Kode & Penerapan ✅
+- [ ] **Bab 5**: Solusi AI Multi-Agen ✅
+- [ ] **Bab 6**: Validasi & Perencanaan Sebelum Penerapan ✅
+- [ ] **Bab 7**: Pemecahan Masalah & Debugging ✅
+- [ ] **Bab 8**: Pola Produksi & Perusahaan ✅
 
-**Topik yang dibahas komunitas:**  
-- Penyebaran multi-layanan, manajemen kredensial, dan kesiapan produksi  
-- Template khusus AI, panduan pemecahan masalah, dan praktik terbaik  
+### Verifikasi Pembelajaran
+Setelah menyelesaikan setiap bab, verifikasi pengetahuan Anda dengan:
+1. **Latihan Praktik**: Selesaikan penerapan praktik langsung pada bab tersebut
+2. **Pemeriksaan Pengetahuan**: Tinjau bagian FAQ untuk bab Anda
+3. **Diskusi Komunitas**: Bagikan pengalaman Anda di Azure Discord
+4. **Bab Berikutnya**: Lanjutkan ke tingkat kompleksitas berikutnya
 
-**Bergabunglah dengan komunitas kami untuk:**  
-- Bagikan pengalaman AZD + AI Anda dan dapatkan bantuan  
-- Akses pratinjau awal template AI baru  
-- Berkontribusi pada praktik terbaik penyebaran AI  
-- Mempengaruhi pengembangan fitur AI + AZD di masa depan  
+### Manfaat Penyelesaian Kursus
+Setelah menyelesaikan semua bab, Anda akan memiliki:
+- **Pengalaman Produksi**: Menerapkan aplikasi AI nyata ke Azure
+- **Keterampilan Profesional**: Kemampuan penerapan siap perusahaan  
+- **Pengakuan Komunitas**: Anggota aktif komunitas pengembang Azure
+- **Kemajuan Karier**: Keahlian penerapan AZD dan AI yang banyak diminati
 
-### Berkontribusi pada Kursus  
-Kami menyambut kontribusi! Silakan baca [Panduan Kontribusi](CONTRIBUTING.md) untuk detail tentang:  
-- **Peningkatan Konten**: Tingkatkan bab dan contoh yang ada  
-- **Contoh Baru**: Tambahkan skenario dunia nyata dan template  
-- **Terjemahan**: Bantu memelihara dukungan multi-bahasa  
-- **Laporan Bug**: Tingkatkan akurasi dan kejelasan  
-- **Standar Komunitas**: Ikuti pedoman komunitas inklusif kami  
+---
+
+## 🤝 Komunitas & Dukungan
+
+### Dapatkan Bantuan & Dukungan
+- **Masalah Teknis**: [Laporkan bug dan ajukan permintaan fitur](https://github.com/microsoft/azd-for-beginners/issues)
+- **Pertanyaan Pembelajaran**: [Komunitas Microsoft Azure Discord](https://discord.gg/microsoft-azure) dan [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Bantuan Khusus AI**: Bergabunglah dengan [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Dokumentasi**: [Dokumentasi resmi Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+
+### Wawasan Komunitas dari Microsoft Foundry Discord
+
+**Topik yang dibahas komunitas:**
+- Penerapan multi-layanan, pengelolaan kredensial, dan kesiapan produksi
+- Templat khusus AI, panduan pemecahan masalah, dan praktik terbaik
+
+**Bergabunglah dengan komunitas kami untuk:**
+- Berbagi pengalaman AZD + AI dan mendapatkan bantuan
+- Mengakses pratinjau awal templat AI baru
+- Berkontribusi pada praktik terbaik penerapan AI
+- Memengaruhi pengembangan fitur AI + AZD di masa mendatang
+
+### Berkontribusi pada Kursus
+Kami menyambut kontribusi! Silakan baca [Panduan Kontribusi](CONTRIBUTING.md) untuk mengetahui detail tentang:
+- **Peningkatan Konten**: Sempurnakan bab dan contoh yang ada
+- **Contoh Baru**: Tambahkan skenario dan templat dunia nyata  
+- **Terjemahan**: Bantu mempertahankan dukungan multibahasa
+- **Laporan Bug**: Tingkatkan akurasi dan kejelasan
+- **Standar Komunitas**: Ikuti pedoman komunitas inklusif kami
 
 ---
 
-## 📄 Informasi Kursus  
+## 📄 Informasi Kursus
 
-### Lisensi  
-Proyek ini dilisensikan di bawah Lisensi MIT - lihat file [LICENSE](../../LICENSE) untuk detail.  
+### Lisensi
+Proyek ini dilisensikan berdasarkan MIT License - lihat [LICENSE](../../LICENSE) untuk mengetahui detailnya.
 
-### Sumber Belajar Terkait Microsoft  
+### Sumber Daya Pembelajaran Microsoft Terkait
 
-Tim kami memproduksi kursus pembelajaran komprehensif lainnya:  
+Tim kami membuat kursus pembelajaran komprehensif lainnya:
 
-<!-- CO-OP TRANSLATOR OTHER COURSES START -->  
-### LangChain  
-[![LangChain4j untuk Pemula](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)  
-[![LangChain.js untuk Pemula](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)  
-[![LangChain untuk Pemula](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)  
+<!-- CO-OP TRANSLATOR OTHER COURSES START -->
+### LangChain
+[![LangChain4j untuk Pemula](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js untuk Pemula](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain untuk Pemula](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agen  
-[![AZD untuk Pemula](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Edge AI untuk Pemula](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)  
-[![MCP untuk Pemula](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Agen AI untuk Pemula](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)  
-
----
- 
-### Seri Generative AI  
-[![Generative AI untuk Pemula](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)  
-[![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)  
-[![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)  
+### Azure / Edge / MCP / Agen
+[![AZD untuk Pemula](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI untuk Pemula](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP untuk Pemula](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agen AI untuk Pemula](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Pembelajaran Inti  
-[![ML untuk Pemula](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Data Science untuk Pemula](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)  
-[![AI untuk Pemula](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Keamanan Siber untuk Pemula](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)  
-[![Web Dev untuk Pemula](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)  
-[![IoT untuk Pemula](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)  
-[![Pengembangan XR untuk Pemula](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)  
+### Seri AI Generatif
+[![AI Generatif untuk Pemula](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI Generatif (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![AI Generatif (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![AI Generatif (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Seri Copilot  
-[![Copilot untuk Pemrograman Berpasangan AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)  
-[![Copilot untuk C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)  
-[![Petualangan Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)  
-<!-- CO-OP TRANSLATOR OTHER COURSES END -->  
+### Pembelajaran Inti
+[![ML untuk Pemula](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Ilmu Data untuk Pemula](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI untuk Pemula](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Keamanan Siber untuk Pemula](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Pengembangan Web untuk Pemula](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT untuk Pemula](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Pengembangan XR untuk Pemula](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Seri Copilot
+[![Copilot untuk Pemrograman Berpasangan dengan AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot untuk C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Petualangan Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+<!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Navigasi Kursus  
+## 🗺️ Navigasi Kursus
 
-**🚀 Siap untuk Mulai Belajar?**  
+**🚀 Siap untuk Mulai Belajar?**
 
-**Pemula**: Mulailah dengan [Bab 1: Dasar & Mulai Cepat](#-chapter-1-foundation--quick-start)  
-**Pengembang AI**: Langsung ke [Bab 2: Pengembangan AI-Pertama](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Pengembang Berpengalaman**: Mulailah dengan [Bab 3: Konfigurasi & Autentikasi](#️-chapter-3-configuration--authentication)  
+**Pemula**: Mulailah dengan [Bab 1: Dasar-Dasar & Mulai Cepat](#-chapter-1-foundation--quick-start)  
+**Pengembang AI**: Langsung ke [Bab 2: Pengembangan yang Mengutamakan AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Pengembang Berpengalaman**: Mulailah dengan [Bab 3: Konfigurasi & Autentikasi](#️-chapter-3-configuration--authentication)
 
-**Langkah Selanjutnya**: [Mulai Bab 1 - Dasar AZD](docs/chapter-01-foundation/azd-basics.md) →  
+**Langkah Selanjutnya**: [Mulai Bab 1 - Dasar-Dasar AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

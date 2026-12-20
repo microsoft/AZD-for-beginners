@@ -12,13 +12,13 @@ patakbuhin ang mga utos. Kailangang suriin ang availability at quota ng Azure sa
 
 Mayroong **apat na sample ng aplikasyon** at **isang infrastructure scaffold**:
 
-| Halimbawa | Lokal na implementasyon | Pokus sa pag-aaral | Antas |
+| Halimbawa | Lokal na implementasyon | Pangunahing matututunan | Antas |
 |---|---|---|---|
-| [Simpleng Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Pag-deploy ng container, probes, log | Baguhan |
-| [Dalawang-serbisyong microservices](../../../examples/container-app/microservices) | Node.js gateway at read-only na Python na serbisyo ng produkto, Dockerfiles, Bicep, `azure.yaml` | Internal HTTPS na komunikasyon, independiyenteng scaling | Intermediate |
-| [Database app](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL connectivity, initialization, log | Intermediate |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Lokal na Python CLI, Azure OpenAI at Key Vault Bicep, infrastructure lamang `azure.yaml` | Provisioning ng modelo, kasaysayan ng chat, pagtatantiya ng token | Intermediate |
-| [Retail infrastructure](../../../examples/retail-multiagent-arm-template) | ARM template, parameters, Bash deployment script; **mga hello-world container lamang** | Imprastruktura para sa isang hinaharap na multi-agent na aplikasyon | Advanced |
+| [Simpleng Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Pag-deploy ng container, mga probe, mga log | Baguhan |
+| [Mga microservice na may dalawang serbisyo](../../../examples/container-app/microservices) | Node.js gateway at read-only na Python product service, mga Dockerfile, Bicep, `azure.yaml` | Panloob na komunikasyong HTTPS, magkakahiwalay na pag-scale | Katamtaman |
+| [App na gumagamit ng database](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | Pagkakakonekta sa SQL, pagsisimula, mga log | Katamtaman |
+| [Azure OpenAI na chat](../../../examples/azure-openai-chat) | Lokal na Python CLI, passwordless na Foundry account/proyekto/model na Bicep, imprastraktura lamang `azure.yaml` | Pagpapatotoo sa Entra, v1 Responses, kasaysayan ng chat | Katamtaman |
+| [Imprastraktura para sa retail](../../../examples/retail-multiagent-arm-template) | ARM template, mga parameter, Bash deployment script; **mga hello-world container lamang** | Imprastraktura para sa isang multi-agent na application sa hinaharap | Mas mataas na antas |
 
 Ang [retail scenario](retail-scenario.md) ay isang **blueprint ng arkitektura**, hindi isang
 kumpletong multi-agent na implementasyon. Walang code ng retail agent, chat frontend, router
@@ -27,6 +27,20 @@ hardening na kasama. Kailangang idisenyo, buuin, at subukan ito nang hiwalay.
 
 Ang [microservices overview](microservices/README.md) ay nagtuturo sa runnable
 dalawang-serbisyo sample; hindi ito isa pang direktoryo ng deployment.
+
+## Ano ang napatunayan
+
+Ang [talaan ng pagpapatunay noong Disyembre 10, 2026](VALIDATION.md) ay naglilista ng mga eksaktong pagsusuri
+para sa bawat lokal na application na gumagamit ng azd 1.40.2. Kabilang dito ang mga aktuwal na pagsusuri sa HTTP,
+mga pagtawag sa modelo nang walang password, pagpapatuloy ng data sa SQL at mga pagsusuri sa managed identity, at
+telemetry sa pagitan ng mga serbisyo kung naipatupad. Nananatiling isang
+lokal na CLI na tumatawag sa Azure ang chat application, hindi isang naka-host na web application.
+
+May matagumpay na ebidensya ang Retail sa inventory at embedding inference, ngunit ang
+kumpletong scaffold para sa maraming rehiyon ay nananatiling naka-block at walang gumaganang application ng agent
+ang ibinigay. Matagumpay rin ang buong pagbuo ng dev-container image, na may dokumentadong
+Ituring ang pagbuo mula sa source, ang pagbuo ng
+image, pagsusuri sa live na serbisyo, at kumpletong deployment sa Azure bilang magkakaibang resulta.
 
 ## Inirerekomendang landas ng pag-aaral
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Inaasahan: HTTP 200 at JSON na naglalaman ng `"status": "healthy"`.
 Kailangan ng Docker na tumakbo para sa lokal na pagbuo ng container.
 
-Para sa chat, sundin ang [chat README](azure-openai-chat/README.md): gamitin ang
-`azd provision`, i-load ang API key mula sa Key Vault papunta sa kasalukuyang shell, i-install ang
-`src/requirements.txt`, at patakbuhin ang `python src/chat.py`. Walang hosted chat service.
+Para sa chat, sundin ang [README para sa chat](azure-openai-chat/README.md): gamitin ang
+`azd provision`, i-load ang endpoint na hindi lihim/mga output ng deployment, mag-sign in gamit ang
+Azure CLI, i-install ang `src/requirements.txt`, at patakbuhin ang `python src/chat.py`.
+Walang naka-host na serbisyo ng chat at walang API key na kukunin.
 
 Para sa retail, gamitin ang [ARM guide](retail-multiagent-arm-template/README.md).
 Wala itong `azure.yaml` at **hindi** ito na-de-deploy o tinatanggal gamit ang `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Ang mga tagapangasiwa nila ang may hawak ng mga tagubilin sa setup, implementasy
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Halimbawa ng conversational AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java microservices |
 
+**Sinuri ang upstream status noong Disyembre 10, 2026:** ang apat na `todo-*` repositoryo
+at `contoso-chat` sa talahanayang ito ay **naka-archive**. Panatilihin lamang ang mga ito bilang pangkasaysayang
+sanggunian, hindi bilang mga panimulang punto para sa kasalukuyang deployment. Ang limang iba pang repositoryo
+ay hindi naka-archive. Ang [naka-pin na follow-up](VALIDATION.md#external-source-pins-and-validation-scope)
+ay nagtatala ng 11 nakumpletong pagsusuri sa build ng component/at test mula sa 20, kabilang ang mga alternatibong
+pampublikong transportasyon ng package. Siyam na unit ang nananatiling naka-block; wala sa mga panlabas na
+application na ito ang nakatanggap ng bagong Azure deployment sa audit na ito.
+
 Tuklasin ang mas maraming proyekto sa [AZD template gallery](https://azure.github.io/awesome-azd/).
 Huwag ipagpalagay na sinusuportahan ng panlabas na proyekto ang `azd` nang hindi tse-tsek ang kasalukuyang README nito.
 
@@ -127,9 +150,11 @@ Para sa apat na AZD samples, patakbuhin ito **mula sa napiling direktoryo ng sam
 azd down
 ```
 
-Suriin ang prompt para sa pagtanggal. Para sa retail, tanggalin lamang ang dedikadong resource group
-na nilikha mo, gamit ang mga tagubilin sa ARM guide nito. Suriin ang Azure Cost Management
-pagkatapos ng paglilinis; maaaring dumating ang billing data nang mas huli.
+Suriin ang prompt sa pagtanggal. Para sa retail, tanggalin lamang ang nakalaang resource group
+na ginawa mo, gamit ang mga tagubilin sa gabay nito sa ARM. Tingnan ang Azure Cost Management
+pagkatapos ng paglilinis; maaaring dumating sa ibang pagkakataon ang data sa pagsingil. Tiyaking kumpleto na ang pagtanggal,
+at hindi lamang naisumite. Huwag alisin ang mga muling ginamit na proyekto sa Foundry o permanenteng burahin ang
+mga soft-deleted na item nang walang hiwalay na pagsusuri sa pagmamay-ari at tahasang pag-apruba.
 
 ## Pag-aambag
 

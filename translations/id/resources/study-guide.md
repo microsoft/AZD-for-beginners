@@ -2,16 +2,16 @@
 
 **Navigasi Jalur Pembelajaran**
 - **📚 Beranda Kursus**: [AZD untuk Pemula](../README.md)
-- **📖 Mulai Belajar**: [Bab 1: Dasar-Dasar & Mulai Cepat](../README.md#-chapter-1-foundation--quick-start)
+- **📖 Mulai Belajar**: [Bab 1: Dasar & Mulai Cepat](../README.md#-chapter-1-foundation--quick-start)
 - **🎯 Pelacakan Progres**: [Penyelesaian Kursus](../README.md#-course-completion--certification)
 
 ## Pendahuluan
 
-Panduan belajar komprehensif ini menyediakan tujuan pembelajaran terstruktur, konsep utama, latihan praktik, dan materi penilaian untuk membantu Anda menguasai Azure Developer CLI (azd). Gunakan panduan ini untuk melacak progres dan memastikan Anda telah mempelajari semua topik penting.
+Panduan belajar komprehensif ini menyajikan tujuan pembelajaran terstruktur, konsep utama, latihan praktik, dan materi penilaian untuk membantu Anda menguasai Azure Developer CLI (azd). Gunakan panduan ini untuk melacak progres dan memastikan Anda telah mempelajari semua topik penting.
 
 ## Tujuan Pembelajaran
 
-Setelah menyelesaikan panduan belajar ini, Anda akan dapat:
+Dengan menyelesaikan panduan belajar ini, Anda akan:
 - Menguasai semua konsep dasar dan lanjutan Azure Developer CLI
 - Mengembangkan keterampilan praktis dalam menerapkan dan mengelola aplikasi Azure
 - Membangun kepercayaan diri dalam memecahkan masalah dan mengoptimalkan deployment
@@ -19,80 +19,96 @@ Setelah menyelesaikan panduan belajar ini, Anda akan dapat:
 
 ## Hasil Pembelajaran
 
-Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
+Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan mampu:
 - Merancang, menerapkan, dan mengelola arsitektur aplikasi lengkap menggunakan azd
-- Menerapkan strategi pemantauan, keamanan, dan pengoptimalan biaya yang komprehensif
-- Memecahkan masalah deployment kompleks secara mandiri
-- Membuat template khusus dan berkontribusi kepada komunitas azd
+- Menerapkan strategi komprehensif untuk pemantauan, keamanan, dan optimalisasi biaya
+- Memecahkan masalah deployment yang kompleks secara mandiri
+- Membuat templat kustom dan berkontribusi kepada komunitas azd
 
 ## Struktur Pembelajaran 8 Bab
 
-### Bab 1: Dasar-Dasar & Mulai Cepat (Minggu 1)
-**Durasi**: 30-45 menit | **Kompleksitas**: ⭐
+Gunakan [catatan validasi sampel bertanggal](../examples/VALIDATION.md) bersama
+panduan ini. Baseline bulan Desember menggunakan **azd 1.40.2**; ; versi minimum bundel Foundry adalah
+**1.37.0** dan itu bukan klaim bahwa versi tersebut adalah yang terbaru. Uji smoke adalah pemeriksaan kecil
+terhadap layanan nyata yang sedang berjalan, seperti respons kesehatannya. Build yang berhasil
+saja tidak membuktikan bahwa layanan telah di-deploy atau berfungsi.
+
+Mulailah dengan [jalur pembelajaran aplikasi lokal](../examples/README.md#recommended-learning-path).
+Gunakan input yang dihasilkan dan autentikasi identitas Microsoft Entra, bukan API
+key yang disimpan atau data pelanggan sungguhan. Scaffold retail dan proyek eksternal memiliki
+batas implementasi, jaringan paket, dan deployment yang terpisah; gunakan bukti yang
+tercatat untuk memilih latihan, alih-alih menganggap semua contoh
+siap dijalankan tanpa perubahan.
+
+### Bab 1: Dasar & Mulai Cepat (Minggu 1)
+**Durasi**: 75–120 menit termasuk deployment pertama | **Kompleksitas**: ⭐
 
 #### Tujuan Pembelajaran
 - Memahami konsep inti dan terminologi Azure Developer CLI
-- Berhasil menginstal dan mengonfigurasi AZD di platform pengembangan Anda
-- Menerapkan aplikasi pertama Anda menggunakan template yang sudah ada
-- Menavigasi antarmuka baris perintah AZD secara efektif
+- Berhasil memasang dan mengonfigurasi AZD di platform pengembangan Anda
+- Menerapkan aplikasi pertama menggunakan templat yang sudah ada
+- Menggunakan antarmuka baris perintah AZD secara efektif
 
 #### Konsep Utama yang Harus Dikuasai
 - Struktur dan komponen proyek AZD (azure.yaml, infra/, src/)
-- Alur kerja deployment berbasis template
+- Alur kerja deployment berbasis templat
 - Dasar-dasar konfigurasi lingkungan
 - Pengelolaan grup sumber daya dan langganan
 
 #### Latihan Praktik
-1. **Verifikasi Instalasi**: Instal AZD dan verifikasi dengan `azd version`
-2. **Deployment Pertama**: Berhasil menerapkan template todo-nodejs-mongo
+1. **Verifikasi Instalasi**: Pasang AZD dan verifikasi dengan `azd version`
+2. **Deployment Pertama**: Deploy [API Flask lokal](../../../examples/container-app/simple-flask-api) dan verifikasi respons kesehatan serta CRUD-nya; jangan mulai dari templat todo yang telah diarsipkan
 3. **Penyiapan Lingkungan**: Konfigurasikan variabel lingkungan pertama Anda
 4. **Eksplorasi Sumber Daya**: Jelajahi sumber daya yang telah di-deploy di Azure Portal
+5. **Lingkungan Pengembangan**: Periksa `azd version` di [kontainer pengembangan](../docs/chapter-01-foundation/dev-containers.md); bedakan keberhasilan build image dari penyiapan pascapembuatan dan proses startup interaktif
+6. **Verifikasi Pembersihan**: Tinjau `azd down` untuk lingkungan pilihan Anda dan pastikan sumber dayanya dihapus; jangan otomatis melakukan purge atau menghapus proyek yang digunakan kembali
 
 #### Pertanyaan Penilaian
 - Apa saja komponen inti proyek AZD?
-- Bagaimana cara menginisialisasi proyek baru dari template?
+- Bagaimana cara menginisialisasi proyek baru dari templat?
 - Apa perbedaan antara `azd up` dan `azd deploy`?
 - Bagaimana cara mengelola beberapa lingkungan dengan AZD?
 
 ---
 
 ### Bab 2: Pengembangan yang Mengutamakan AI (Minggu 2)
-**Durasi**: 4-5 jam termasuk lokakarya | **Kompleksitas**: ⭐⭐
+**Durasi**: 4–5 jam termasuk lokakarya | **Kompleksitas**: ⭐⭐
 
 #### Tujuan Pembelajaran
 - Mengintegrasikan layanan Microsoft Foundry dengan alur kerja AZD
-- Gunakan `microsoft.foundry` paket dengan AZD 1.37.0+ untuk pengembangan agen ter-host
+- Menggunakan bundel GA `microsoft.foundry` dengan AZD 1.37.0+ untuk pengembangan agen terhosting
 - Menerapkan dan mengonfigurasi aplikasi bertenaga AI
-- Memahami RAG (Retrieval-Augmented Generation) pola implementasi
+- Memahami RAG (Retrieval-Augmented Generation) dan pola implementasinya
 - Mengelola deployment dan penskalaan model AI
 
 #### Konsep Utama yang Harus Dikuasai
-- Integrasi layanan Microsoft Foundry Models dan pengelolaan API
+- Integrasi layanan Microsoft Foundry Models dan manajemen API
 - Konfigurasi AI Search dan pengindeksan vektor
 - Strategi deployment model dan perencanaan kapasitas
-- Pemantauan aplikasi AI dan pengoptimalan performa
+- Pemantauan aplikasi AI dan optimalisasi kinerja
 - Local Agent Inspector dibandingkan jejak cloud, deployment kode sumber, dan aset evaluasi dalam kontrol versi
 
 #### Latihan Praktik
-1. **Deployment Obrolan AI**: Terapkan template azure-search-openai-demo
-2. **Implementasi RAG**: Konfigurasikan pengindeksan dan pengambilan dokumen
-3. **Konfigurasi Model**: Siapkan beberapa model AI dengan tujuan berbeda
+1. **Chat Tanpa Kata Sandi**: Ikuti [CLI chat lokal](../../../examples/azure-openai-chat) untuk menyediakan sumber daya khusus dan memverifikasi respons sintetis serta riwayat percakapan
+2. **Proyek RAG Opsional**: Tinjau [rencana deployment Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) sebelum mengindeks dokumen yang dihasilkan; build image backend-nya tidak menjamin keseluruhan aplikasi
+3. **Konfigurasi Model**: Siapkan beberapa model AI dengan fungsi berbeda
 4. **Pemantauan AI**: Terapkan Application Insights untuk beban kerja AI
-5. **Agen Ter-host GA**: Ikuti [panduan agen ter-host](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); bandingkan respons lokal dan cloud, tinjau hasil evaluasi, dan verifikasi kepemilikan pembersihan
+5. **Agen Terhosting GA**: Ikuti [panduan agen terhosting](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); bandingkan respons lokal dan cloud, tinjau hasil evaluasi, dan verifikasi siapa yang bertanggung jawab atas pembersihan
 
 #### Pertanyaan Penilaian
-- Bagaimana cara mengonfigurasi layanan Microsoft Foundry Models dalam template AZD?
+- Bagaimana cara mengonfigurasi layanan Microsoft Foundry Models dalam templat AZD?
 - Apa saja komponen utama arsitektur RAG?
 - Bagaimana cara mengelola kapasitas dan penskalaan model AI?
 - Metrik pemantauan apa yang penting untuk aplikasi AI?
-- Ekstensi apa saja yang disertakan dalam `microsoft.foundry`, dan mengapa evaluasi diinstal secara terpisah?
+- Ekstensi apa saja yang disertakan dalam `microsoft.foundry`, dan mengapa evaluasi dipasang secara terpisah?
 - Mengapa pengujian agen lokal tetap menimbulkan biaya model Azure?
-- Apa yang ditinggalkan oleh `azd down` ketika Anda menggunakan kembali proyek Foundry yang sudah ada?
+- Apa yang tetap ada setelah Anda menggunakan kembali proyek Foundry yang sudah ada dengan `azd down` ?
+- Mengapa CLI chat lokal yang berfungsi tidak membuktikan bahwa aplikasi agen terhosting atau RAG telah di-deploy?
 
 ---
 
 ### Bab 3: Konfigurasi & Autentikasi (Minggu 3)
-**Durasi**: 45-60 menit | **Kompleksitas**: ⭐⭐
+**Durasi**: 90–150 menit termasuk praktik integrasi | **Kompleksitas**: ⭐⭐
 
 #### Tujuan Pembelajaran
 - Menguasai strategi konfigurasi dan pengelolaan lingkungan
@@ -102,7 +118,7 @@ Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
 
 #### Konsep Utama yang Harus Dikuasai
 - Hierarki lingkungan dan prioritas konfigurasi
-- Autentikasi identitas terkelola dan perwakilan layanan
+- Identitas terkelola dan autentikasi perwakilan layanan
 - Integrasi Key Vault untuk pengelolaan rahasia
 - Pengelolaan parameter khusus lingkungan
 
@@ -113,18 +129,18 @@ Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
 4. **Pengelolaan Parameter**: Buat konfigurasi khusus lingkungan
 
 #### Pertanyaan Penilaian
-- Bagaimana cara mengonfigurasi lingkungan berbeda dengan AZD?
+- Bagaimana cara mengonfigurasi lingkungan yang berbeda dengan AZD?
 - Apa manfaat menggunakan identitas terkelola dibandingkan perwakilan layanan?
 - Bagaimana cara mengelola rahasia aplikasi dengan aman?
-- Apa hierarki konfigurasi di AZD?
+- Bagaimana hierarki konfigurasi di AZD?
 
 ---
 
-### Bab 4: Infrastruktur sebagai Kode & Deployment (Minggu 4-5)
-**Durasi**: 1-1,5 jam | **Kompleksitas**: ⭐⭐⭐
+### Bab 4: Infrastruktur sebagai Kode & Deployment (Minggu 4–5)
+**Durasi**: 2–3 jam membaca; sediakan waktu tambahan untuk deployment | **Kompleksitas**: ⭐⭐⭐
 
 #### Tujuan Pembelajaran
-- Membuat dan menyesuaikan template infrastruktur Bicep
+- Membuat dan menyesuaikan templat infrastruktur Bicep
 - Menerapkan pola dan alur kerja deployment tingkat lanjut
 - Memahami strategi penyediaan sumber daya
 - Merancang arsitektur multi-layanan yang dapat diskalakan
@@ -133,125 +149,129 @@ Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
 
 
 #### Konsep Utama yang Harus Dikuasai
-- Struktur template Bicep dan praktik terbaik
+- Struktur templat Bicep dan praktik terbaik
 - Dependensi sumber daya dan urutan deployment
-- File parameter dan modularitas template
-- Hook khusus dan otomatisasi deployment
+- File parameter dan modularitas templat
+- Hook kustom dan otomatisasi deployment
 - Pola deployment aplikasi kontainer (mulai cepat, produksi, layanan mikro)
 
 #### Latihan Praktik
-1. **Pembuatan Template Khusus**: Buat template aplikasi multi-layanan
+1. **Pembuatan Templat Kustom**: Buat templat aplikasi multi-layanan
 2. **Penguasaan Bicep**: Buat komponen infrastruktur modular yang dapat digunakan kembali
-3. **Otomatisasi Deployment**: Terapkan hook pra-/dan pasca-deployment
-4. **Desain Arsitektur**: Terapkan arsitektur layanan mikro yang kompleks
-5. **Deployment Aplikasi Kontainer**: Terapkan [Simple Flask API](../../../examples/container-app/simple-flask-api) dan [Microservices Architecture](../../../examples/container-app/microservices) contoh menggunakan AZD
+3. **Otomatisasi Deployment**: Terapkan hook sebelum/dan sesudah deployment
+4. **Desain Arsitektur**: Deploy arsitektur layanan mikro yang kompleks
+5. **Deployment Aplikasi Kontainer**: Deploy [Simple Flask API](../../../examples/container-app/simple-flask-api) dan contoh [Arsitektur Layanan Mikro](../../../examples/container-app/microservices) menggunakan AZD
 
 #### Pertanyaan Penilaian
-- Bagaimana cara membuat template Bicep khusus untuk AZD?
+- Bagaimana cara membuat templat Bicep kustom untuk AZD?
 - Apa praktik terbaik untuk mengatur kode infrastruktur?
-- Bagaimana cara menangani dependensi sumber daya dalam template?
-- Pola deployment apa yang mendukung pembaruan tanpa waktu henti?
+- Bagaimana cara menangani dependensi sumber daya dalam templat?
+- Pola deployment apa yang mendukung pembaruan tanpa downtime?
 
 ---
 
-### Bab 5: Solusi AI Multi-Agen (Minggu 6-7)
-**Durasi**: 2-3 jam | **Kompleksitas**: ⭐⭐⭐⭐
+### Bab 5: Solusi AI Multi-Agen (Minggu 6–7)
+**Durasi**: 2–3 jam | **Kompleksitas**: ⭐⭐⭐⭐
 
 #### Tujuan Pembelajaran
 - Merancang dan menerapkan arsitektur AI multi-agen
-- Mengorkestrasi koordinasi dan komunikasi agen
-- Menerapkan solusi AI siap produksi dengan pemantauan
+- Mengatur koordinasi dan komunikasi antaragen
+- Mengidentifikasi pekerjaan implementasi dan pemantauan yang diperlukan sebelum produksi
 - Memahami spesialisasi agen dan pola alur kerja
 - Mengintegrasikan layanan mikro dalam kontainer sebagai bagian dari solusi multi-agen
 
 #### Konsep Utama yang Harus Dikuasai
 - Pola arsitektur multi-agen dan prinsip desain
 - Protokol komunikasi agen dan aliran data
-- Penyeimbangan beban dan strategi penskalaan untuk agen AI
+- Strategi penyeimbangan beban dan penskalaan untuk agen AI
 - Pemantauan produksi untuk sistem multi-agen
-- Komunikasi antarlayanan di lingkungan dalam kontainer
+- Komunikasi antarlayanan dalam lingkungan berkontainer
 
 #### Latihan Praktik
-1. **Tinjauan Arsitektur Retail**: Analisis cetak biru retail dan identifikasi komponen aplikasi yang harus diimplementasikan sebelum deployment
-2. **Kustomisasi Agen**: Ubah perilaku agen Customer dan Inventory
-3. **Penskalaan Arsitektur**: Terapkan penyeimbangan beban dan penskalaan otomatis
-4. **Pemantauan Produksi**: Siapkan pemantauan dan pemberitahuan yang komprehensif
-5. **Integrasi Layanan Mikro**: Perluas contoh [Microservices Architecture](../../../examples/container-app/microservices) untuk mendukung alur kerja berbasis agen
+1. **Tinjauan Arsitektur Retail**: Analisis blueprint retail dan identifikasi komponen aplikasi yang harus diimplementasikan sebelum deployment
+2. **Desain Agen**: Tentukan perilaku agen Customer dan Inventory sebagai pekerjaan implementasi; kontainer retail tidak berisi kode agen
+3. **Penskalaan Arsitektur**: Susun pengujian penyeimbangan beban dan failover, alih-alih menganggap pengujian tersebut sudah disediakan
+4. **Pemantauan Produksi**: Tentukan persyaratan pemantauan dan peringatan; penyediaan Application Insights tidak menginstrumentasikan aplikasi
+5. **Integrasi Layanan Mikro**: Perluas contoh [Arsitektur Layanan Mikro](../../../examples/container-app/microservices) untuk mendukung alur kerja berbasis agen
+6. **Uji Smoke Model Opsional**: Tinjau [pemeriksa inferensi sintetis](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) retail setelah penyediaan disetujui secara terpisah; keempat deployment diperlukan, dan inferensi model bukan pengujian menyeluruh agen dari awal hingga akhir
 
 #### Pertanyaan Penilaian
 - Bagaimana cara merancang pola komunikasi multi-agen yang efektif?
-- Apa pertimbangan utama untuk menskalakan beban kerja agen AI?
+- Apa saja pertimbangan utama untuk menskalakan beban kerja agen AI?
 - Bagaimana cara memantau dan men-debug sistem AI multi-agen?
-- Pola produksi apa yang menjamin keandalan agen AI?
+- Pola produksi apa yang memastikan keandalan agen AI?
 
 ---
 
-### Bab 6: Validasi & Perencanaan Pra-Deployment (Minggu 8)
-**Durasi**: 1 jam | **Kompleksitas**: ⭐⭐
+### Bab 6: Validasi & Perencanaan Sebelum Deployment (Minggu 8)
+**Durasi**: 2–4 jam membaca; sediakan waktu tambahan untuk lab yang telah disesuaikan | **Kompleksitas**: ⭐⭐
 
 #### Tujuan Pembelajaran
-- Melakukan perencanaan kapasitas dan validasi sumber daya secara komprehensif
-- Memilih SKU Azure yang optimal agar hemat biaya
-- Menerapkan pemeriksaan dan validasi pra-penerbangan otomatis
-- Merencanakan deployment dengan strategi pengoptimalan biaya
+- Melakukan perencanaan kapasitas dan validasi sumber daya secara menyeluruh
+- Memilih SKU Azure yang optimal untuk efektivitas biaya
+- Menerapkan pemeriksaan awal otomatis dan validasi
+- Merencanakan deployment dengan strategi optimalisasi biaya
 
 #### Konsep Utama yang Harus Dikuasai
-- Kuota sumber daya Azure dan batas kapasitas
-- Kriteria pemilihan SKU dan pengoptimalan biaya
-- Skrip validasi otomatis dan pengujian
+- Kuota sumber daya Azure dan batasan kapasitas
+- Kriteria pemilihan SKU dan optimalisasi biaya
+- Skrip validasi dan pengujian otomatis
 - Perencanaan deployment dan penilaian risiko
 
 #### Latihan Praktik
-1. **Analisis Kapasitas**: Analisis kebutuhan sumber daya untuk aplikasi Anda
-2. **Pengoptimalan SKU**: Bandingkan dan pilih tingkat layanan yang hemat biaya
-3. **Otomatisasi Validasi**: Terapkan skrip pemeriksaan pra-deployment
+1. **Analisis Kapasitas**: Analisis persyaratan sumber daya untuk aplikasi Anda
+2. **Optimalisasi SKU**: Bandingkan dan pilih tingkat layanan yang hemat biaya
+3. **Otomatisasi Validasi**: Terapkan skrip pemeriksaan sebelum deployment
 4. **Perencanaan Biaya**: Buat perkiraan biaya dan anggaran deployment
 
 #### Pertanyaan Penilaian
 - Bagaimana cara memvalidasi kapasitas Azure sebelum deployment?
 - Faktor apa yang memengaruhi keputusan pemilihan SKU?
-- Bagaimana cara mengotomatiskan validasi pra-deployment?
+- Bagaimana cara mengotomatiskan validasi sebelum deployment?
 - Strategi apa yang membantu mengoptimalkan biaya deployment?
+- Mengapa validasi ARM dan kuota model yang tersedia bisa lolos, tetapi layanan tetap menolak penyediaan?
+- Apa yang harus dilakukan ketika Azure melaporkan pembatasan penyediaan di tingkat akun, bukan kekurangan kapasitas?
 
 ---
 
 ### Bab 7: Pemecahan Masalah & Debugging (Minggu 9)
-**Durasi**: 1-1,5 jam | **Kompleksitas**: ⭐⭐
+**Durasi**: 1–1,5 jam | **Kompleksitas**: ⭐⭐
 
 #### Tujuan Pembelajaran
-- Mengembangkan pendekatan debugging sistematis untuk deployment AZD
+- Mengembangkan pendekatan debugging yang sistematis untuk deployment AZD
 - Mengatasi masalah deployment dan konfigurasi yang umum
-- Men-debug masalah khusus AI dan masalah performa
-- Menerapkan pemantauan dan pemberitahuan untuk deteksi masalah secara proaktif
+- Men-debug masalah khusus AI dan masalah kinerja
+- Menerapkan pemantauan dan peringatan untuk mendeteksi masalah secara proaktif
 
 #### Konsep Utama yang Harus Dikuasai
 - Teknik diagnostik dan strategi pencatatan log
 - Pola kegagalan umum dan solusinya
-- Pemantauan dan pengoptimalan performa
+- Pemantauan dan optimalisasi kinerja
 - Prosedur respons insiden dan pemulihan
 
 #### Latihan Praktik
-1. **Keterampilan Diagnostik**: Berlatih dengan deployment yang sengaja dibuat bermasalah
+1. **Keterampilan Diagnostik**: Berlatih dengan deployment yang sengaja dibuat rusak
 2. **Analisis Log**: Gunakan Azure Monitor dan Application Insights secara efektif
-3. **Penyetelan Performa**: Optimalkan aplikasi yang berjalan lambat
+3. **Penyetelan Kinerja**: Optimalkan aplikasi yang berkinerja lambat
 4. **Prosedur Pemulihan**: Terapkan pencadangan dan pemulihan bencana
+5. **Penanganan Kegagalan yang Aman**: Samarkan diagnostik privat; hentikan proses dan hubungi dukungan Azure untuk pembatasan penyediaan di sisi layanan, alih-alih mengubah identitas, wilayah, atau API untuk mengakalinya
 
 #### Pertanyaan Penilaian
 - Apa kegagalan deployment AZD yang paling umum?
 - Bagaimana cara men-debug masalah autentikasi dan izin?
 - Strategi pemantauan apa yang membantu mencegah masalah produksi?
-- Bagaimana cara mengoptimalkan performa aplikasi di Azure?
+- Bagaimana cara mengoptimalkan kinerja aplikasi di Azure?
 
 ---
 
-### Bab 8: Pola Produksi & Perusahaan (Minggu 10-11)
-**Durasi**: 2-3 jam | **Kompleksitas**: ⭐⭐⭐⭐
+### Bab 8: Pola Produksi & Perusahaan (Minggu 10–11)
+**Durasi**: 2–3 jam | **Kompleksitas**: ⭐⭐⭐⭐
 
 #### Tujuan Pembelajaran
 - Menerapkan strategi deployment tingkat perusahaan
 - Merancang pola keamanan dan kerangka kerja kepatuhan
 - Menetapkan pemantauan, tata kelola, dan pengelolaan biaya
-- Membuat alur CI/CD yang dapat diskalakan dengan integrasi AZD
+- Membuat alur CI/CD yang terintegrasi dengan AZD
 - Menerapkan praktik terbaik untuk deployment aplikasi kontainer produksi (keamanan, pemantauan, biaya, CI/CD)
 
 #### Konsep Utama yang Harus Dikuasai
@@ -259,32 +279,32 @@ Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
 - Kerangka kerja tata kelola dan penerapan kebijakan
 - Pemantauan tingkat lanjut dan pengelolaan biaya
 - CI/Integrasi CD dan alur deployment otomatis
-- Strategi deployment blue-green dan canary untuk beban kerja dalam kontainer
+- Strategi deployment blue-green dan canary untuk beban kerja berkontainer
 
 #### Latihan Praktik
 1. **Keamanan Perusahaan**: Terapkan pola keamanan yang komprehensif
 2. **Kerangka Kerja Tata Kelola**: Siapkan Azure Policy dan pengelolaan sumber daya
-3. **Pemantauan Tingkat Lanjut**: Buat dasbor dan pemberitahuan otomatis
+3. **Pemantauan Tingkat Lanjut**: Buat dasbor dan peringatan otomatis
 4. **CI/Integrasi CD**: Bangun alur deployment otomatis
-5. **Container Apps Produksi**: Terapkan keamanan, pemantauan, dan pengoptimalan biaya pada contoh [Microservices Architecture](../../../examples/container-app/microservices) ini
+5. **Container Apps Produksi**: Terapkan keamanan, pemantauan, dan pengoptimalan biaya pada [Arsitektur Microservices](../../../examples/container-app/microservices) contoh
 
 #### Pertanyaan Penilaian
-- Bagaimana cara menerapkan keamanan perusahaan dalam deployment AZD?
-- Pola tata kelola apa yang menjamin kepatuhan dan pengendalian biaya?
-- Bagaimana cara merancang pemantauan yang dapat diskalakan untuk sistem produksi?
+- Bagaimana menerapkan keamanan tingkat perusahaan dalam deployment AZD?
+- Pola tata kelola apa yang memastikan kepatuhan dan pengendalian biaya?
+- Bagaimana merancang pemantauan yang dapat diskalakan untuk sistem produksi?
 - Pola CI/CD apa yang paling sesuai dengan alur kerja AZD?
 
 #### Tujuan Pembelajaran
 - Memahami dasar-dasar dan konsep inti Azure Developer CLI
 - Berhasil menginstal dan mengonfigurasi azd di lingkungan pengembangan Anda
-- Menyelesaikan deployment pertama menggunakan template yang sudah ada
-- Menavigasi struktur proyek azd dan memahami komponen utamanya
+- Menyelesaikan deployment pertama menggunakan templat yang sudah ada
+- Menjelajahi struktur proyek azd dan memahami komponen utamanya
 
 #### Konsep Utama yang Harus Dikuasai
-- Template, lingkungan, dan layanan
+- Templat, lingkungan, dan layanan
 - Struktur konfigurasi azure.yaml
 - Perintah dasar azd (init, up, down, deploy)
-- Prinsip Infrastruktur sebagai Kode
+- Prinsip Infrastructure as Code
 - Autentikasi dan otorisasi Azure
 
 #### Latihan Praktik
@@ -301,12 +321,12 @@ Setelah menyelesaikan semua bagian panduan belajar ini, Anda akan dapat:
 
 **Latihan 1.2: Deployment Pertama**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Latihan 1.3: Analisis Struktur Proyek**
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Pertanyaan Evaluasi Mandiri
-1. Apa tiga konsep inti arsitektur azd?
+#### Pertanyaan Penilaian Mandiri
+1. Apa saja tiga konsep inti arsitektur azd?
 2. Apa tujuan file azure.yaml?
 3. Bagaimana lingkungan membantu mengelola target deployment yang berbeda?
 4. Metode autentikasi apa yang dapat digunakan dengan azd?
-5. Apa yang terjadi ketika Anda menjalankan `azd up` untuk pertama kalinya?
+5. Apa yang terjadi saat Anda menjalankan `azd up` untuk pertama kalinya?
 
 ---
 
-## Kerangka Kerja Pelacakan Progres dan Penilaian
+## Kerangka Pelacakan Kemajuan dan Penilaian
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Latihan 2.2: Konfigurasi Tingkat Lanjut**
+**Latihan 2.2: Konfigurasi Lanjutan**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -355,24 +375,24 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Pertanyaan Evaluasi Mandiri
+#### Pertanyaan Penilaian Mandiri
 1. Bagaimana azd menangani prioritas variabel lingkungan?
 2. Apa itu hook deployment dan kapan sebaiknya digunakan?
-3. Bagaimana cara mengonfigurasi SKU berbeda untuk lingkungan yang berbeda?
+3. Bagaimana mengonfigurasi SKU yang berbeda untuk lingkungan yang berbeda?
 4. Apa implikasi keamanan dari berbagai metode autentikasi?
-5. Bagaimana cara mengelola rahasia dan data konfigurasi sensitif?
+5. Bagaimana mengelola rahasia dan data konfigurasi sensitif?
 
 ### Modul 3: Deployment dan Penyediaan (Minggu 4)
 
 #### Tujuan Pembelajaran
 - Menguasai alur kerja deployment dan praktik terbaik
-- Memahami Infrastruktur sebagai Kode dengan template Bicep
+- Memahami Infrastructure as Code dengan templat Bicep
 - Menerapkan arsitektur multi-layanan yang kompleks
-- Mengoptimalkan performa dan keandalan deployment
+- Mengoptimalkan kinerja dan keandalan deployment
 
 #### Konsep Utama yang Harus Dikuasai
-- Struktur template dan modul Bicep
-- Dependensi dan pengurutan sumber daya
+- Struktur dan modul templat Bicep
+- Dependensi dan urutan sumber daya
 - Strategi deployment (blue-green, pembaruan bergulir)
 - Deployment multiwilayah
 - Migrasi basis data dan pengelolaan data
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Latihan 3.3: Integrasi Database**
+**Latihan 3.3: Integrasi Basis Data**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -409,27 +429,27 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Pertanyaan Evaluasi Mandiri
-1. Apa keuntungan menggunakan Bicep dibandingkan templat ARM?
-2. Bagaimana cara menangani migrasi database dalam deployment azd?
+#### Pertanyaan Penilaian Mandiri
+1. Apa keunggulan menggunakan Bicep dibandingkan templat ARM?
+2. Bagaimana menangani migrasi basis data dalam deployment azd?
 3. Strategi apa yang tersedia untuk deployment tanpa waktu henti?
-4. Bagaimana cara mengelola dependensi antar layanan?
+4. Bagaimana mengelola dependensi antar layanan?
 5. Apa saja pertimbangan untuk deployment multiwilayah?
 
-### Modul 4: Validasi Pra-Deployment (Minggu 5)
+### Modul 4: Validasi Sebelum Deployment (Minggu 5)
 
 #### Tujuan Pembelajaran
-- Menerapkan pemeriksaan pra-deployment yang menyeluruh
+- Menerapkan pemeriksaan menyeluruh sebelum deployment
 - Menguasai perencanaan kapasitas dan validasi sumber daya
 - Memahami pemilihan SKU dan pengoptimalan biaya
 - Membangun pipeline validasi otomatis
 
-#### Konsep Utama yang Perlu Dikuasai
+#### Konsep Utama yang Harus Dikuasai
 - Kuota dan batas sumber daya Azure
 - Kriteria pemilihan SKU dan implikasi biaya
 - Skrip dan alat validasi otomatis
 - Metodologi perencanaan kapasitas
-- Pengujian dan pengoptimalan performa
+- Pengujian dan pengoptimalan kinerja
 
 #### Latihan Praktik
 
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Latihan 4.2: Validasi Pra-Penerbangan**
+**Latihan 4.2: Validasi Pra-penerbangan**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -463,27 +483,27 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Pertanyaan Evaluasi Mandiri
-1. Faktor apa yang seharusnya memengaruhi keputusan pemilihan SKU?
-2. Bagaimana cara memvalidasi ketersediaan sumber daya Azure sebelum deployment?
+#### Pertanyaan Penilaian Mandiri
+1. Faktor apa yang harus memengaruhi keputusan pemilihan SKU?
+2. Bagaimana memvalidasi ketersediaan sumber daya Azure sebelum deployment?
 3. Apa saja komponen utama sistem pemeriksaan pra-penerbangan?
-4. Bagaimana cara memperkirakan dan mengendalikan biaya deployment?
+4. Bagaimana memperkirakan dan mengendalikan biaya deployment?
 5. Pemantauan apa yang penting untuk perencanaan kapasitas?
 
 ### Modul 5: Pemecahan Masalah dan Debugging (Minggu 6)
 
 #### Tujuan Pembelajaran
 - Menguasai metodologi pemecahan masalah yang sistematis
-- Mengembangkan keahlian dalam melakukan debugging masalah deployment yang kompleks
+- Mengembangkan keahlian dalam men-debug masalah deployment yang kompleks
 - Menerapkan pemantauan dan pemberitahuan yang menyeluruh
 - Membangun prosedur respons insiden dan pemulihan
 
-#### Konsep Utama yang Perlu Dikuasai
-- Pola umum kegagalan deployment
+#### Konsep Utama yang Harus Dikuasai
+- Pola kegagalan deployment yang umum
 - Teknik analisis dan korelasi log
-- Pemantauan dan pengoptimalan performa
+- Pemantauan dan pengoptimalan kinerja
 - Deteksi dan respons insiden keamanan
-- Pemulihan bencana dan kesinambungan bisnis
+- Pemulihan bencana dan kelangsungan bisnis
 
 #### Latihan Praktik
 
@@ -517,27 +537,27 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Pertanyaan Evaluasi Mandiri
-1. Bagaimana pendekatan sistematis untuk memecahkan masalah deployment azd?
-2. Bagaimana cara mengorelasikan log di beberapa layanan dan sumber daya?
+#### Pertanyaan Penilaian Mandiri
+1. Apa pendekatan sistematis untuk memecahkan masalah deployment azd?
+2. Bagaimana mengorelasikan log di berbagai layanan dan sumber daya?
 3. Metrik pemantauan apa yang paling penting untuk mendeteksi masalah sejak dini?
-4. Bagaimana cara menerapkan prosedur pemulihan bencana yang efektif?
+4. Bagaimana menerapkan prosedur pemulihan bencana yang efektif?
 5. Apa saja komponen utama rencana respons insiden?
 
-### Modul 6: Topik Lanjutan dan Praktik Terbaik (Minggu 7-8)
+### Modul 6: Topik Lanjutan dan Praktik Terbaik (Minggu 7–8)
 
 #### Tujuan Pembelajaran
 - Menerapkan pola deployment tingkat perusahaan
-- Menguasai integrasi dan otomatisasi CI/CD
+- Menguasai integrasi CI/CD dan otomatisasi
 - Mengembangkan templat kustom dan berkontribusi kepada komunitas
 - Memahami persyaratan keamanan dan kepatuhan tingkat lanjut
 
-#### Konsep Utama yang Perlu Dikuasai
+#### Konsep Utama yang Harus Dikuasai
 - CI/Pola integrasi pipeline CD
 - Pengembangan dan distribusi templat kustom
 - Tata kelola dan kepatuhan perusahaan
 - Konfigurasi jaringan dan keamanan tingkat lanjut
-- Pengoptimalan performa dan pengelolaan biaya
+- Pengoptimalan kinerja dan pengelolaan biaya
 
 #### Latihan Praktik
 
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Latihan 6.3: Penerapan di Lingkungan Perusahaan**
+**Latihan 6.3: Implementasi Tingkat Perusahaan**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,68 +591,68 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Pertanyaan Evaluasi Mandiri
-1. Bagaimana cara mengintegrasikan azd ke dalam alur kerja CI/CD yang sudah ada?
-2. Apa saja pertimbangan utama dalam pengembangan templat kustom?
-3. Bagaimana cara menerapkan tata kelola dan kepatuhan dalam deployment azd?
+#### Pertanyaan Penilaian Mandiri
+1. Bagaimana mengintegrasikan azd ke dalam alur kerja CI/CD yang sudah ada?
+2. Apa saja pertimbangan utama untuk mengembangkan templat kustom?
+3. Bagaimana menerapkan tata kelola dan kepatuhan dalam deployment azd?
 4. Apa praktik terbaik untuk deployment skala perusahaan?
-5. Bagaimana cara berkontribusi secara efektif kepada komunitas azd?
+5. Bagaimana berkontribusi secara efektif kepada komunitas azd?
 
 ## Proyek Praktik
 
 ### Proyek 1: Situs Web Portofolio Pribadi
 **Tingkat Kesulitan**: Pemula  
-**Durasi**: 1-2 minggu
+**Durasi**: 1–2 minggu
 
 Bangun dan deploy situs web portofolio pribadi menggunakan:
 - Hosting situs web statis di Azure Storage
 - Konfigurasi domain kustom
-- Integrasi CDN untuk performa global
+- Integrasi CDN untuk kinerja global
 - Pipeline deployment otomatis
 
 **Hasil yang Harus Diserahkan**:
-- Situs web berfungsi dan telah di-deploy di Azure
+- Situs web yang berfungsi dan di-deploy di Azure
 - Templat azd kustom untuk deployment portofolio
 - Dokumentasi proses deployment
 - Analisis biaya dan rekomendasi pengoptimalan
 
 ### Proyek 2: Aplikasi Manajemen Tugas
 **Tingkat Kesulitan**: Menengah  
-**Durasi**: 2-3 minggu
+**Durasi**: 2–3 minggu
 
 Buat aplikasi manajemen tugas full-stack dengan:
 - Frontend React yang di-deploy ke App Service
 - Backend API Node.js dengan autentikasi
-- Database PostgreSQL dengan migrasi
+- Basis data PostgreSQL dengan migrasi
 - Pemantauan Application Insights
 
 **Hasil yang Harus Diserahkan**:
 - Aplikasi lengkap dengan autentikasi pengguna
-- Skema database dan skrip migrasi
+- Skema basis data dan skrip migrasi
 - Dasbor pemantauan dan aturan pemberitahuan
 - Konfigurasi deployment multi-lingkungan
 
-### Proyek 3: Platform E-commerce Berarsitektur Microservices
+### Proyek 3: Platform E-commerce Microservices
 **Tingkat Kesulitan**: Lanjutan  
-**Durasi**: 4-6 minggu
+**Durasi**: 4–6 minggu
 
 Rancang dan implementasikan platform e-commerce berbasis microservices:
 - Beberapa layanan API (katalog, pesanan, pembayaran, pengguna)
 - Integrasi antrean pesan dengan Service Bus
-- Cache Redis untuk pengoptimalan performa
-- Pencatatan log dan pemantauan yang menyeluruh
+- Cache Redis untuk pengoptimalan kinerja
+- Pencatatan log dan pemantauan menyeluruh
 
 **Contoh Referensi**: Lihat [Arsitektur Microservices](../../../examples/container-app/microservices) untuk contoh pembelajaran dua layanan dan panduan deployment. Antrean, persistensi, autentikasi, pemrosesan pembayaran, dan penguatan untuk produksi merupakan pekerjaan proyek terpisah.
 
 **Hasil yang Harus Diserahkan**:
 - Arsitektur microservices lengkap
 - Pola komunikasi antar layanan
-- Pengujian dan pengoptimalan performa
-- Implementasi keamanan siap produksi
+- Pengujian dan pengoptimalan kinerja
+- Implementasi keamanan yang siap produksi
 
 ## Penilaian dan Sertifikasi
 
-### Pemeriksaan Pengetahuan
+### Uji Pengetahuan
 
 Selesaikan penilaian berikut setelah setiap modul:
 
@@ -644,24 +664,24 @@ Selesaikan penilaian berikut setelah setiap modul:
 **Penilaian Modul 2**: Konfigurasi dan lingkungan
 - Skenario pengelolaan lingkungan
 - Latihan pemecahan masalah konfigurasi
-- Penerapan konfigurasi keamanan
+- Implementasi konfigurasi keamanan
 
-**Penilaian Modul 3**: Deployment dan penyediaan sumber daya
+**Penilaian Modul 3**: Deployment dan penyediaan
 - Tantangan desain infrastruktur
 - Skenario deployment multi-layanan
-- Latihan pengoptimalan performa
+- Latihan pengoptimalan kinerja
 
-**Penilaian Modul 4**: Validasi pra-deployment
+**Penilaian Modul 4**: Validasi sebelum deployment
 - Studi kasus perencanaan kapasitas
 - Skenario pengoptimalan biaya
-- Penerapan pipeline validasi
+- Implementasi pipeline validasi
 
 **Penilaian Modul 5**: Pemecahan masalah dan debugging
 - Latihan diagnosis masalah
 - Tugas penerapan pemantauan
 - Simulasi respons insiden
 
-**Penilaian Modul 6**: Topik tingkat lanjut
+**Penilaian Modul 6**: Topik lanjutan
 - CI/Desain pipeline CD
 - Pengembangan templat kustom
 - Skenario arsitektur perusahaan
@@ -673,16 +693,16 @@ Rancang dan implementasikan solusi lengkap yang menunjukkan penguasaan semua kon
 **Persyaratan**:
 - Arsitektur aplikasi bertingkat
 - Beberapa lingkungan deployment
-- Pemantauan dan pemberitahuan yang menyeluruh
-- Penerapan keamanan dan kepatuhan
-- Pengoptimalan biaya dan penyetelan performa
-- Dokumentasi dan runbook lengkap
+- Pemantauan dan pemberitahuan menyeluruh
+- Implementasi keamanan dan kepatuhan
+- Pengoptimalan biaya dan penyetelan kinerja
+- Dokumentasi dan panduan operasional lengkap
 
 **Kriteria Evaluasi**:
 - Kualitas implementasi teknis
 - Kelengkapan dokumentasi
 - Kepatuhan terhadap keamanan dan praktik terbaik
-- Pengoptimalan performa dan biaya
+- Pengoptimalan kinerja dan biaya
 - Efektivitas pemecahan masalah dan pemantauan
 
 ## Sumber Belajar dan Referensi
@@ -698,7 +718,7 @@ Rancang dan implementasikan solusi lengkap yang menunjukkan penguasaan semua kon
 - [Repositori GitHub Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Lingkungan Praktik
-- [Akun Gratis Azure](https://azure.microsoft.com/free/)
+- [Akun Azure Gratis](https://azure.microsoft.com/free/)
 - [Tingkat Gratis Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
@@ -710,22 +730,22 @@ Rancang dan implementasikan solusi lengkap yang menunjukkan penguasaan semua kon
 ## Rekomendasi Jadwal Belajar
 
 ### Belajar Penuh Waktu (8 minggu)
-- **Minggu 1-2**: Modul 1-2 (Memulai, Konfigurasi)
-- **Minggu 3-4**: Modul 3-4 (Deployment, Pra-deployment)
-- **Minggu 5-6**: Modul 5-6 (Pemecahan Masalah, Topik Lanjutan)
-- **Minggu 7-8**: Proyek Praktik dan Penilaian Akhir
+- **Minggu 1–2**: Modul 1–2 (Memulai, Konfigurasi)
+- **Minggu 3–4**: Modul 3–4 (Deployment, Sebelum Deployment)
+- **Minggu 5–6**: Modul 5–6 (Pemecahan Masalah, Topik Lanjutan)
+- **Minggu 7–8**: Proyek Praktik dan Penilaian Akhir
 
 ### Belajar Paruh Waktu (16 minggu)
-- **Minggu 1-4**: Modul 1 (Memulai)
-- **Minggu 5-7**: Modul 2 (Konfigurasi dan Lingkungan)
-- **Minggu 8-10**: Modul 3 (Deployment dan Penyediaan Sumber Daya)
-- **Minggu 11-12**: Modul 4 (Validasi Pra-deployment)
-- **Minggu 13-14**: Modul 5 (Pemecahan Masalah dan Debugging)
-- **Minggu 15-16**: Modul 6 (Topik Lanjutan dan Penilaian)
+- **Minggu 1–4**: Modul 1 (Memulai)
+- **Minggu 5–7**: Modul 2 (Konfigurasi dan Lingkungan)
+- **Minggu 8–10**: Modul 3 (Deployment dan Penyediaan)
+- **Minggu 11–12**: Modul 4 (Validasi Sebelum Deployment)
+- **Minggu 13–14**: Modul 5 (Pemecahan Masalah dan Debugging)
+- **Minggu 15–16**: Modul 6 (Topik Lanjutan dan Penilaian)
 
 ---
 
-## Pelacakan Kemajuan dan Kerangka Penilaian
+## Kerangka Pelacakan Kemajuan dan Penilaian
 
 ### Daftar Periksa Penyelesaian Bab
 
@@ -736,14 +756,14 @@ Lacak kemajuan Anda di setiap bab dengan hasil terukur berikut:
 - [ ] **Deployment Pertama**: Berhasil men-deploy templat todo-nodejs-mongo
 - [ ] **Penyiapan Lingkungan**: Mengonfigurasi variabel lingkungan pertama
 - [ ] **Navigasi Sumber Daya**: Menjelajahi sumber daya yang di-deploy di Azure Portal
-- [ ] **Penguasaan Perintah**: Terbiasa menggunakan perintah AZD dasar
+- [ ] **Penguasaan Perintah**: Mahir menggunakan perintah AZD dasar
 
 #### 🤖 Bab 2: Pengembangan yang Mengutamakan AI  
 - [ ] **Deployment Templat AI**: Berhasil men-deploy azure-search-openai-demo
 - [ ] **Implementasi RAG**: Mengonfigurasi pengindeksan dan pengambilan dokumen
 - [ ] **Konfigurasi Model**: Menyiapkan beberapa model AI dengan tujuan berbeda
 - [ ] **Pemantauan AI**: Menerapkan Application Insights untuk beban kerja AI
-- [ ] **Pengoptimalan Performa**: Menyetel performa aplikasi AI
+- [ ] **Pengoptimalan Kinerja**: Menyetel kinerja aplikasi AI
 
 #### ⚙️ Bab 3: Konfigurasi dan Autentikasi
 - [ ] **Penyiapan Multi-Lingkungan**: Mengonfigurasi lingkungan dev, staging, dan prod
@@ -752,114 +772,114 @@ Lacak kemajuan Anda di setiap bab dengan hasil terukur berikut:
 - [ ] **Pengelolaan Parameter**: Membuat konfigurasi khusus lingkungan
 - [ ] **Penguasaan Autentikasi**: Menerapkan pola akses yang aman
 
-#### 🏗️ Bab 4: Infrastruktur sebagai Kode dan Deployment
+#### 🏗️ Bab 4: Infrastructure as Code dan Deployment
 - [ ] **Pembuatan Templat Kustom**: Membangun templat aplikasi multi-layanan
 - [ ] **Penguasaan Bicep**: Membuat komponen infrastruktur modular yang dapat digunakan kembali
-- [ ] **Otomatisasi Deployment**: Menerapkan hook pra-/dan pascadeployment
+- [ ] **Otomatisasi Deployment**: Menerapkan hook sebelum/dan setelah deployment
 - [ ] **Desain Arsitektur**: Men-deploy arsitektur microservices yang kompleks
-- [ ] **Pengoptimalan Templat**: Mengoptimalkan templat untuk performa dan biaya
+- [ ] **Pengoptimalan Templat**: Mengoptimalkan templat untuk kinerja dan biaya
 
 #### 🎯 Bab 5: Solusi AI Multi-Agen
 - [ ] **Tinjauan Arsitektur Ritel**: Mengidentifikasi komponen aplikasi yang belum ada serta merencanakan implementasi dan validasinya
-- [ ] **Kustomisasi Agen**: Mengubah perilaku agen Customer dan Inventory
+- [ ] **Kustomisasi Agen**: Memodifikasi perilaku agen Customer dan Inventory
 - [ ] **Penskalaan Arsitektur**: Menerapkan penyeimbangan beban dan penskalaan otomatis
-- [ ] **Pemantauan Produksi**: Menyiapkan pemantauan dan pemberitahuan yang menyeluruh
-- [ ] **Penyetelan Performa**: Mengoptimalkan performa sistem multi-agen
+- [ ] **Pemantauan Produksi**: Menyiapkan pemantauan dan pemberitahuan menyeluruh
+- [ ] **Penyetelan Kinerja**: Mengoptimalkan kinerja sistem multi-agen
 
-#### 🔍 Bab 6: Validasi dan Perencanaan Pra-Deployment
+#### 🔍 Bab 6: Validasi dan Perencanaan Sebelum Deployment
 - [ ] **Analisis Kapasitas**: Menganalisis kebutuhan sumber daya aplikasi
-- [ ] **Pengoptimalan SKU**: Memilih tingkat layanan yang hemat biaya
-- [ ] **Otomatisasi Validasi**: Menerapkan skrip pemeriksaan pra-deployment
+- [ ] **Optimisasi SKU**: Memilih tingkat layanan yang hemat biaya
+- [ ] **Otomatisasi Validasi**: Menerapkan skrip pemeriksaan sebelum deployment
 - [ ] **Perencanaan Biaya**: Membuat perkiraan biaya dan anggaran deployment
-- [ ] **Penilaian Risiko**: Mengidentifikasi dan mengurangi risiko deployment
+- [ ] **Penilaian Risiko**: Mengidentifikasi dan memitigasi risiko deployment
 
-#### 🚨 Bab 7: Pemecahan Masalah dan Debugging
-- [ ] **Keterampilan Diagnostik**: Berhasil melakukan debugging pada deployment yang sengaja dibuat rusak
+#### 🚨 Bab 7: Pemecahan Masalah & Debugging
+- [ ] **Keterampilan Diagnostik**: Berhasil men-debug deployment yang sengaja dibuat rusak
 - [ ] **Analisis Log**: Menggunakan Azure Monitor dan Application Insights secara efektif
-- [ ] **Penyetelan Performa**: Mengoptimalkan aplikasi yang berkinerja lambat
+- [ ] **Penyetelan Performa**: Mengoptimalkan aplikasi yang berjalan lambat
 - [ ] **Prosedur Pemulihan**: Menerapkan pencadangan dan pemulihan bencana
 - [ ] **Penyiapan Pemantauan**: Membuat pemantauan dan pemberitahuan proaktif
 
-#### 🏢 Bab 8: Pola Produksi dan Perusahaan
-- [ ] **Keamanan Perusahaan**: Menerapkan pola keamanan yang menyeluruh
+#### 🏢 Bab 8: Pola Produksi & Perusahaan
+- [ ] **Keamanan Perusahaan**: Menerapkan pola keamanan yang komprehensif
 - [ ] **Kerangka Tata Kelola**: Menyiapkan Azure Policy dan pengelolaan sumber daya
-- [ ] **Pemantauan Tingkat Lanjut**: Membuat dasbor dan pemberitahuan otomatis
+- [ ] **Pemantauan Lanjutan**: Membuat dasbor dan pemberitahuan otomatis
 - [ ] **CI/Integrasi CD**: Membangun pipeline deployment otomatis
 - [ ] **Penerapan Kepatuhan**: Memenuhi persyaratan kepatuhan perusahaan
 
-### Linimasa dan Tonggak Pembelajaran
+### Linimasa Pembelajaran dan Tonggak Pencapaian
 
-#### Minggu 1-2: Membangun Dasar
-- **Tonggak**: Men-deploy aplikasi AI pertama menggunakan AZD
-- **Validasi**: Aplikasi berfungsi dan dapat diakses melalui URL publik
-- **Keterampilan**: Alur kerja AZD dasar dan integrasi layanan AI
+#### Minggu 1–2: Membangun Fondasi
+- **Tonggak Pencapaian**: Melakukan deployment aplikasi AI pertama menggunakan AZD
+- **Validasi**: Aplikasi yang berfungsi dan dapat diakses melalui URL publik
+- **Keterampilan**: Alur kerja dasar AZD dan integrasi layanan AI
 
-#### Minggu 3-4: Penguasaan Konfigurasi
-- **Tonggak**: Deployment multi-lingkungan dengan autentikasi aman
-- **Validasi**: Aplikasi yang sama di-deploy ke dev/staging/prod
+#### Minggu 3–4: Menguasai Konfigurasi
+- **Tonggak Pencapaian**: Deployment multi-lingkungan dengan autentikasi aman
+- **Validasi**: Aplikasi yang sama di-deploy ke lingkungan dev/staging/produksi
 - **Keterampilan**: Pengelolaan lingkungan dan penerapan keamanan
 
-#### Minggu 5-6: Keahlian Infrastruktur
-- **Tonggak**: Templat kustom untuk aplikasi multi-layanan yang kompleks
+#### Minggu 5–6: Keahlian Infrastruktur
+- **Tonggak Pencapaian**: Templat khusus untuk aplikasi kompleks dengan beberapa layanan
 - **Validasi**: Templat yang dapat digunakan kembali di-deploy oleh anggota tim lain
 - **Keterampilan**: Penguasaan Bicep dan otomatisasi infrastruktur
 
-#### Minggu 7-8: Implementasi AI Tingkat Lanjut
-- **Tonggak**: Solusi AI multi-agen siap produksi
-- **Validasi**: Sistem menangani beban dunia nyata dengan pemantauan
-- **Keterampilan**: Orkestrasi multi-agen dan pengoptimalan performa
+#### Minggu 7–8: Implementasi AI Lanjutan
+- **Tonggak Pencapaian**: Solusi AI multi-agen yang siap produksi
+- **Validasi**: Sistem yang menangani beban kerja dunia nyata dengan pemantauan
+- **Keterampilan**: Orkestrasi multi-agen dan optimisasi performa
 
-#### Minggu 9-10: Kesiapan Produksi
-- **Tonggak**: Deployment tingkat perusahaan dengan kepatuhan penuh
-- **Validasi**: Lulus tinjauan keamanan dan audit pengoptimalan biaya
+#### Minggu 9–10: Kesiapan Produksi
+- **Tonggak Pencapaian**: Deployment berstandar perusahaan dengan kepatuhan penuh
+- **Validasi**: Lulus tinjauan keamanan dan audit optimisasi biaya
 - **Keterampilan**: Tata kelola, pemantauan, dan CI/Integrasi CD
 
 ### Penilaian dan Sertifikasi
 
 #### Metode Validasi Pengetahuan
-1. **Penerapan Praktis**: Aplikasi yang berfungsi untuk setiap bab
+1. **Deployment Praktis**: Aplikasi yang berfungsi untuk setiap bab
 2. **Tinjauan Kode**: Penilaian kualitas templat dan konfigurasi
-3. **Pemecahan Masalah**: Skenario dan solusi pemecahan masalah
-4. **Mengajar Sesama**: Jelaskan konsep kepada peserta didik lain
-5. **Kontribusi kepada Komunitas**: Bagikan templat atau penyempurnaan
+3. **Pemecahan Masalah**: Skenario pemecahan masalah dan solusinya
+4. **Mengajar Rekan**: Menjelaskan konsep kepada peserta didik lain
+5. **Kontribusi kepada Komunitas**: Membagikan templat atau penyempurnaan
 
 #### Hasil Pengembangan Profesional
-- **Proyek Portofolio**: Latihan penerapan dan arsitektur; kesiapan produksi memerlukan implementasi dan peninjauan terpisah
-- **Keterampilan Teknis**: Keahlian AZD dan penerapan AI sesuai standar industri
-- **Kemampuan Pemecahan Masalah**: Pemecahan masalah dan pengoptimalan secara mandiri
+- **Proyek Portofolio**: Deployment pembelajaran dan latihan arsitektur; kesiapan produksi memerlukan implementasi dan tinjauan terpisah
+- **Keterampilan Teknis**: Keahlian deployment AZD dan AI yang sesuai standar industri
+- **Kemampuan Memecahkan Masalah**: Pemecahan masalah dan optimisasi secara mandiri
 - **Pengakuan Komunitas**: Partisipasi aktif dalam komunitas pengembang Azure
-- **Pengembangan Karier**: Keterampilan yang dapat diterapkan langsung pada peran cloud dan AI
+- **Kemajuan Karier**: Keterampilan yang langsung dapat diterapkan dalam peran cloud dan AI
 
 #### Metrik Keberhasilan
-- **Tingkat Keberhasilan Penerapan**: >95% penerapan berhasil
+- **Tingkat Keberhasilan Deployment**: >95% deployment berhasil
 - **Waktu Pemecahan Masalah**: <30 menit untuk masalah umum
-- **Pengoptimalan Performa**: Peningkatan biaya dan performa yang dapat dibuktikan
-- **Tinjauan Keamanan**: Dokumentasikan kontrol dan kekurangan yang tersisa berdasarkan persyaratan organisasi Anda; penyelesaian kursus tidak menyatakan kepatuhan
+- **Optimisasi Performa**: Peningkatan biaya dan performa yang dapat dibuktikan
+- **Tinjauan Keamanan**: Dokumentasikan kontrol dan kesenjangan yang tersisa berdasarkan persyaratan organisasi Anda; penyelesaian kursus tidak menyatakan kepatuhan
 - **Transfer Pengetahuan**: Kemampuan membimbing pengembang lain
 
 ### Pembelajaran Berkelanjutan dan Keterlibatan Komunitas
 
-#### Ikuti Perkembangan Terkini
+#### Terus Mengikuti Perkembangan
 - **Pembaruan Azure**: Ikuti catatan rilis Azure Developer CLI
-- **Acara Komunitas**: Ikut serta dalam acara pengembang Azure dan AI
+- **Acara Komunitas**: Berpartisipasi dalam acara pengembang Azure dan AI
 - **Dokumentasi**: Berkontribusi pada dokumentasi dan contoh komunitas
 - **Siklus Umpan Balik**: Berikan umpan balik tentang konten kursus dan layanan Azure
 
 #### Pengembangan Karier
-- **Jaringan Profesional**: Terhubung dengan pakar Azure dan AI
-- **Kesempatan Berbicara**: Presentasikan hal yang telah dipelajari di konferensi atau pertemuan komunitas
+- **Jaringan Profesional**: Terhubung dengan para pakar Azure dan AI
+- **Kesempatan Berbicara**: Mempresentasikan hasil pembelajaran di konferensi atau pertemuan komunitas
 - **Kontribusi Sumber Terbuka**: Berkontribusi pada templat dan alat AZD
-- **Pendampingan**: Bimbing pengembang lain dalam perjalanan belajar AZD mereka
+- **Mentoring**: Membimbing pengembang lain dalam perjalanan belajar AZD mereka
 
 ---
 
 **Navigasi Bab:**
 - **📚 Beranda Kursus**: [AZD untuk Pemula](../README.md)
-- **📖 Mulai Belajar**: [Bab 1: Dasar dan Mulai Cepat](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Pelacakan Kemajuan**: Lacak kemajuan Anda dalam sistem pembelajaran komprehensif 8 bab
+- **📖 Mulai Belajar**: [Bab 1: Fondasi & Mulai Cepat](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Pelacakan Kemajuan**: Lacak kemajuan Anda dalam sistem pembelajaran komprehensif 8 bab ini
 - **🤝 Komunitas**: [Discord Azure](https://discord.gg/microsoft-azure) untuk dukungan dan diskusi
 
-**Pelacakan Kemajuan Belajar**: Gunakan panduan terstruktur ini untuk menguasai Azure Developer CLI melalui pembelajaran praktis bertahap dengan hasil yang terukur serta manfaat pengembangan profesional.
+**Pelacakan Kemajuan Belajar**: Gunakan panduan terstruktur ini untuk menguasai Azure Developer CLI melalui pembelajaran praktis dan bertahap, dengan hasil yang terukur serta manfaat pengembangan profesional.
 
 ---
 

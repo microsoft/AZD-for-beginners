@@ -1,22 +1,24 @@
 # Bab 3: Konfigurasi & Autentikasi
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 90-150 menit termasuk praktik integrasi | **⭐ Kompleksitas**: Menengah
+**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱️ Durasi**: 90–150 menit termasuk praktik integrasi | **⭐ Tingkat kesulitan**: Menengah
 
 ---
 
 ## Ikhtisar
 
-Bab ini membahas konfigurasi lingkungan, pola autentikasi, dan praktik keamanan terbaik untuk deployment Azure Developer CLI.
+Bab ini membahas konfigurasi lingkungan, pola autentikasi, dan praktik terbaik keamanan untuk deployment Azure Developer CLI.
 
-> Target tinjauan perintah dan konfigurasi: `azd 1.37.2` (November 2026). Penyediaan Azure langsung tidak dijalankan selama tinjauan.
+> **Cakupan tinjauan:** Perintah dalam bab ini telah ditinjau berdasarkan `azd 1.37.2` pada bulan November.
+> Secara terpisah, [validasi sampel bulan Desember](../../examples/VALIDATION.md) menggunakan
+> `azd 1.40.2` dan mencakup pemeriksaan Azure langsung tertentu, bukan setiap fragmen pelajaran.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
+Setelah menyelesaikan bab ini, Anda akan dapat:
 - Menguasai hierarki konfigurasi AZD
-- Mengelola banyak lingkungan (dev, staging, prod)
-- Menerapkan autentikasi aman dengan managed identities
-- Mengonfigurasi pengaturan spesifik lingkungan
+- Mengelola beberapa lingkungan (dev, staging, prod)
+- Menerapkan autentikasi aman dengan identitas terkelola
+- Mengonfigurasi pengaturan khusus lingkungan
 
 ---
 
@@ -24,14 +26,14 @@ Dengan menyelesaikan bab ini, Anda akan:
 
 | # | Pelajaran | Deskripsi | Waktu |
 |---|--------|-------------|------|
-| 1 | [Panduan Konfigurasi](configuration.md) | Pengaturan dan manajemen lingkungan | 30 menit |
-| 2 | [Autentikasi & Keamanan](authsecurity.md) | Pola managed identity dan RBAC | 30 menit |
+| 1 | [Panduan Konfigurasi](configuration.md) | Penyiapan dan pengelolaan lingkungan | 30 menit |
+| 2 | [Autentikasi & Keamanan](authsecurity.md) | Pola identitas terkelola dan RBAC | 30 menit |
 
 ---
 
-## 🚀 Memulai Cepat
+## 🚀 Mulai Cepat
 
-Jalankan dari root aplikasi **azd yang sudah diinisialisasi**, bukan dari repositori kursus. Gunakan nama lingkungan yang belum terpakai jika nama tersebut sudah ada.
+Jalankan dari direktori akar sebuah **aplikasi azd yang sudah diinisialisasi**, bukan dari repositori kursus. Gunakan nama lingkungan yang belum digunakan jika nama-nama ini sudah ada.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` bersifat ilustratif: hanya memengaruhi infrastruktur jika template Anda secara eksplisit menggunakannya. Nilai `azd env set` biasa disimpan secara lokal dalam bentuk teks biasa; mereka bukan penyimpanan rahasia yang aman.
+`SKU_NAME` bersifat ilustratif: ini hanya memengaruhi infrastruktur jika templat Anda secara eksplisit menggunakannya. Nilai `azd env set` disimpan secara lokal dalam teks biasa; nilai tersebut bukan penyimpanan rahasia yang aman.
 
 ---
 
 ## 🔧 Hierarki Konfigurasi
 
-Jaga tiga permukaan konfigurasi yang berbeda tetap terpisah: preferensi global (`azd config`), struktur proyek (`azure.yaml`), dan nilai per lingkungan (`azd env`). Flag hanya menimpa pengaturan yang benar-benar didukung; tidak ada overlay universal dari variabel lingkungan sewenang-wenang ke `azure.yaml` atau Bicep.
+Pisahkan tiga area konfigurasi yang berbeda: preferensi global (`azd config`), struktur proyek (`azure.yaml`), dan nilai per lingkungan (`azd env`). Tanda opsi hanya mengesampingkan pengaturan yang memang didukungnya; tidak ada penerapan menyeluruh terhadap variabel lingkungan arbitrer pada `azure.yaml` atau Bicep.
 
 ---
 
-## 🔐 Praktik Keamanan Terbaik
+## 🔐 Praktik Terbaik Keamanan
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -93,7 +95,7 @@ az login
 
 ## 📖 Sumber Terkait
 
-- [Pemeriksaan Pra-Penyebaran](../chapter-06-pre-deployment/README.md)
+- [Pemeriksaan Sebelum Deployment](../chapter-06-pre-deployment/README.md)
 - [Pemecahan Masalah](../chapter-07-troubleshooting/common-issues.md)
 
 ---

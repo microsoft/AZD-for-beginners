@@ -1,24 +1,28 @@
-# Bab 2: Pengembangan AI-Pertama
+# Bab 2: Pengembangan Berprioritas AI
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 4-5 jam termasuk workshop | **⭐ Kompleksitas**: Menengah
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱Durasi**: 4–5 jam termasuk lokakarya | **⭐ Tingkat kesulitan**: Menengah
 
 ---
 
-## Ikhtisar
+## Ringkasan
 
-Bab ini fokus pada penerapan aplikasi bertenaga AI menggunakan Azure Developer CLI dan layanan Microsoft Foundry. Dari aplikasi chat AI sederhana hingga agen cerdas dengan alat.
+Bab ini berfokus pada penerapan aplikasi bertenaga AI menggunakan Azure Developer CLI dan layanan Microsoft Foundry. Mulai dari aplikasi obrolan AI sederhana hingga agen cerdas dengan alat.
 
-> **Pembaruan Foundry GA (2026-11-09):** Bundel `microsoft.foundry` 1.0 sudah [tersedia secara umum](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan `azd >= 1.37.0`; evaluasi tetap merupakan instalasi terpisah. [Panduan agen hosted](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) membahas pengujian Agent Inspector lokal dan penerapan kode jarak jauh. Ini adalah tinjauan dokumentasi, bukan validasi penerapan langsung; fitur pratinjau opsional mempertahankan statusnya sendiri.
+> **Pembaruan GA Foundry (2026-11-09):** Paket `microsoft.foundry` bundel 1.0 kini [tersedia secara umum](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan `azd >= 1.37.0`; evaluasi tetap memerlukan instalasi terpisah. Panduan [langkah demi langkah agen yang di-host](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) mencakup pengujian Agent Inspector secara lokal dan penerapan kode jarak jauh. Ini adalah tinjauan dokumentasi, bukan validasi penerapan langsung; fitur pratinjau opsional tetap memiliki statusnya sendiri.
+
+> **Bukti sampel (2026-12-10):** Catatan validasi [azd 1.40.2](../../examples/VALIDATION.md)
+> mencakup inferensi CLI obrolan lokal tanpa kata sandi. Catatan itu tidak memvalidasi
+> panduan agen yang di-host, evaluasi, atau aplikasi RAG eksternal lengkap/berbasis agen.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
-- Menerapkan aplikasi AI menggunakan templat AZD yang sudah dibuat
+Setelah menyelesaikan bab ini, Anda akan dapat:
+- Menerapkan aplikasi AI menggunakan templat AZD siap pakai
 - Memahami integrasi Microsoft Foundry dengan AZD
-- Menginstal bundel GA dan menguji agen hosted secara lokal sebelum menerapkan sumbernya ke Foundry
-- Meninjau `azure.yaml`, aset evaluasi, dan pembersihan proyek baru vs yang digunakan kembali
+- Menginstal bundel GA dan menguji agen yang di-host secara lokal sebelum menerapkan kode sumbernya ke Foundry
+- Meninjau `azure.yaml`, aset evaluasi, serta pembersihan proyek baru versus proyek yang digunakan kembali
 - Mengonfigurasi dan menyesuaikan agen AI dengan alat
-- Menerapkan aplikasi RAG (Retrieval-Augmented Generation)
+- Menerapkan aplikasi RAG (Generasi yang Ditambah dengan Pengambilan) berbasis RAG
 
 ---
 
@@ -26,18 +30,18 @@ Dengan menyelesaikan bab ini, Anda akan:
 
 | # | Pelajaran | Deskripsi | Waktu |
 |---|--------|-------------|------|
-| 1 | [Integrasi Microsoft Foundry](microsoft-foundry-integration.md) | Bundel GA, alur kerja agen hosted lokal-ke-cloud, dan evaluasi | 60 menit |
+| 1 | [Integrasi Microsoft Foundry](microsoft-foundry-integration.md) | Alur kerja bundel GA dan agen yang di-host dari lokal ke cloud, serta evaluasi | 60 menit |
 | 2 | [Panduan Agen AI](agents.md) | Menerapkan agen cerdas dengan alat | 45 menit |
 | 3 | [Penerapan Model AI](ai-model-deployment.md) | Menerapkan dan mengonfigurasi model AI | 30 menit |
-| 4 | [Laboratorium Workshop AI](ai-workshop-lab.md) | Praktik langsung: Jelajahi templat dan rencanakan konversi Anda | 2-3 jam |
+| 4 | [Lab Lokakarya AI](ai-workshop-lab.md) | Praktik langsung: Jelajahi templat dan rencanakan konversinya | 2–3 jam |
 
 ---
 
 ## 🚀 Mulai Cepat
 
-Pilih satu opsi di direktori kosong baru. `.` di akhir menginisialisasi direktori saat ini; jika tidak, AZD dapat membuat subdirektori tanpa mengubah direktori kerja shell Anda.
+Pilih satu opsi di direktori kosong yang baru. Bagian akhir `.` menginisialisasi direktori saat ini; jika tidak, AZD dapat membuat subdirektori tanpa mengubah direktori kerja shell Anda.
 
-Untuk **jalur penerapan kode agen hosted GA**, mulailah dengan [panduan langkah-demi-langkah](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ini memerlukan AZD 1.37.0+, uv saat ini, Python 3.13+, izin Foundry, dan kuota model. Templat aplikasi lengkap di bawah ini adalah alternatif, bukan prasyarat untuk panduan tersebut.
+Untuk jalur **penerapan kode agen GA yang di-host**, mulailah dengan [panduan langkah demi langkah](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Jalur ini memerlukan AZD 1.37.0+, uv versi terkini, Python 3.13+, izin Foundry, dan kuota model. Templat aplikasi lengkap di bawah ini adalah alternatif, bukan prasyarat untuk panduan tersebut.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -59,15 +63,15 @@ azd up
 
 | Templat | Deskripsi | Layanan |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Obrolan RAG dengan sitasi | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Obrolan RAG dengan kutipan | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agen AI dengan alat | Layanan Agen AI |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Obrolan AI dasar | OpenAI + Container Apps |
 
 ---
 
-## 💰 Kesadaran Biaya
+## 💰 Perkiraan Biaya
 
-Ini adalah kisaran ilustratif, bukan kutipan atau batas; lalu lintas model, SKU Pencarian/komputasi, wilayah, dan fitur opsional dapat melebihi angka ini. Tinjau panduan harga contoh pilihan Anda saat ini sebelum melakukan penyediaan.
+Ini adalah kisaran ilustratif, bukan penawaran harga atau batas biaya; lalu lintas model, SKU komputasi Search,/wilayah, dan fitur opsional dapat membuat biaya melampaui kisaran tersebut. Tinjau panduan harga terbaru untuk sampel yang dipilih sebelum menyediakan sumber daya.
 
 | Lingkungan | Perkiraan Biaya Bulanan |
 |-------------|----------------------|
@@ -75,7 +79,7 @@ Ini adalah kisaran ilustratif, bukan kutipan atau batas; lalu lintas model, SKU 
 | Staging | $150-300 |
 | Produksi | $300-3,500+ |
 
-**Pembersihan:** Tinjau `azd down` sebelum konfirmasi: untuk proyek Foundry yang baru dibuat, ini menghapus grup sumber daya dan semua isinya. Untuk proyek Foundry yang digunakan kembali, ini membiarkan sumber daya proyek dan agen tetap ada; ikuti [panduan pembersihan walkthrough](microsoft-foundry-integration.md#7-clean-up-deliberately) untuk menghapus sumber daya yang tidak diinginkan secara terpisah.
+**Pembersihan:** Tinjau `azd down` sebelum mengonfirmasi: untuk proyek Foundry yang baru dibuat, tindakan ini menghapus grup sumber daya beserta semua isinya. Untuk proyek Foundry yang digunakan kembali, proyek dan sumber daya agennya tetap ada; ikuti [panduan pembersihan dalam panduan langkah demi langkah](microsoft-foundry-integration.md#7-clean-up-deliberately) untuk menghapus sumber daya yang tidak diinginkan secara terpisah.
 
 ---
 
@@ -83,7 +87,7 @@ Ini adalah kisaran ilustratif, bukan kutipan atau batas; lalu lintas model, SKU 
 
 | Arah | Bab |
 |-----------|---------|
-| **Sebelumnya** | [Bab 1: Fondasi](../chapter-01-foundation/README.md) |
+| **Sebelumnya** | [Bab 1: Dasar-Dasar](../chapter-01-foundation/README.md) |
 | **Berikutnya** | [Bab 3: Konfigurasi](../chapter-03-configuration/README.md) |
 | **Lewati ke** | [Bab 8: Pola Produksi](../chapter-08-production/README.md) |
 

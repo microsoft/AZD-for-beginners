@@ -19,7 +19,6 @@
 **Matlamat:** mereka bentuk sistem sokongan pelanggan dengan ejen pelanggan dan ejen inventori,
 kenal pasti apa yang infrastruktur sediakan, dan rancang kontrak aplikasi dan pengesahan yang hilang.
 
-
 **Penonton:** pembangun yang telah melengkapkan
 [contoh sembang](../../../examples/azure-openai-chat) dan [contoh bekas dua perkhidmatan](../../../examples/container-app/microservices).
 Sediakan masa 2–3 jam untuk kajian seni bina. Membangunkan aplikasi adalah projek yang berasingan:

@@ -1,48 +1,55 @@
-# Projek Pertama Anda - Tutorial Praktikal
+# Projek Pertama Anda - Tutorial Amali
 
 **Navigasi Bab:**
 - **📚 Laman Utama Kursus**: [AZD Untuk Pemula](../../README.md)
 - **📖 Bab Semasa**: Bab 1 - Asas & Mula Pantas
 - **⬅️ Sebelumnya**: [Pemasangan & Persediaan](installation.md)
 - **➡️ Seterusnya**: [Bawa Aplikasi Anda Sendiri](bring-your-own-app.md)
-- **🚀 Bab Seterusnya**: [Bab 2: Pembangunan AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 Bab Seterusnya**: [Bab 2: Pembangunan Berteraskan AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Pengenalan
 
-Selamat datang ke projek Azure Developer CLI pertama anda! Anda akan melancarkan aplikasi todo dengan frontend React, API Node.js, dan Azure Cosmos DB. Templat ini mengekalkan nama sejarah `todo-nodejs-mongo`; infrastruktur semasanya menggunakan Cosmos DB untuk NoSQL, jadi periksa README yang dimuat turun dan `infra/` dan jangan membuat andaian API pangkalan data dari nama.
+Selamat datang ke projek Azure Developer CLI pertama anda! Anda akan melaksanakan aplikasi tugasan dengan bahagian hadapan React, API Node.js dan Azure Cosmos DB. Templat ini mengekalkan nama sejarahnya `todo-nodejs-mongo`; infrastruktur semasanya menggunakan Cosmos DB for NoSQL, jadi semak README yang dimuat turun dan `infra/` bukannya membuat andaian tentang API pangkalan data berdasarkan namanya.
 
-> Disemak dengan `azd 1.37.2` dan templat awam pada November 2026. Contoh di bawah menggunakan Bash; pengekstrakan JSON juga memerlukan `jq`. Penempatan Azure akan dikenakan caj dan tidak dilakukan semasa semakan ini.
+> Disemak berdasarkan `azd 1.37.2` dan templat awam pada November 2026. Contoh di bawah menggunakan Bash; pengekstrakan JSON juga memerlukan `jq`. Pelaksanaan Azure dikenakan caj dan tidak dijalankan semasa semakan ini.
+
+> **Notis templat arkib (2026-12-10):** Repositori luaran `todo-*` yang
+> digunakan dalam panduan sejarah ini kini telah diarkibkan. Keserasian kebergantungan/masa jalan
+> tidak disahkan oleh ujian sampel semasa kursus ini. Untuk pelaksanaan pertama yang
+> diselenggarakan, ikuti panduan API Flask setempat
+> [laluan panduan API Flask setempat](../../examples/container-app/simple-flask-api/README.md).
+> Jangan anggap arahan templat lama di bawah sebagai laluan yang disyorkan pada masa ini.
 
 ## Matlamat Pembelajaran
 
-Dengan menamatkan tutorial ini, anda akan:
-- Menguasai aliran kerja inisialisasi projek azd menggunakan templat
-- Memahami struktur projek Azure Developer CLI dan fail konfigurasi
-- Melaksanakan penyediaan aplikasi lengkap ke Azure dengan penyediaan infrastruktur
-- Melaksanakan kemas kini aplikasi dan strategi pelancaran semula
-- Mengurus pelbagai persekitaran untuk pembangunan dan penstagingan
-- Mengamalkan pembersihan sumber dan amalan pengurusan kos
+Selepas melengkapkan tutorial ini, anda akan dapat:
+- Menguasai aliran kerja pemulaan projek azd menggunakan templat
+- Memahami struktur projek Azure Developer CLI dan fail konfigurasinya
+- Melaksanakan penggunaan aplikasi lengkap ke Azure dengan penyediaan infrastruktur
+- Melaksanakan strategi kemas kini aplikasi dan penggunaan semula
+- Mengurus berbilang persekitaran untuk pembangunan dan pementasan
+- Mengamalkan amalan pembersihan sumber dan pengurusan kos
 
 ## Hasil Pembelajaran
 
-Selepas selesai, anda akan dapat:
-- Inisialisasi dan konfigurasi projek azd dari templat secara berdikari
-- Menavigasi dan mengubahsuai struktur projek azd dengan berkesan
-- Melancarkan aplikasi full-stack ke Azure menggunakan arahan tunggal
-- Menyelesaikan isu biasa pelancaran dan masalah pengesahan
-- Mengurus pelbagai persekitaran Azure untuk tahap pelancaran berbeza
-- Melaksanakan aliran kerja pelancaran berterusan untuk kemas kini aplikasi
+Selepas tamat, anda akan dapat:
+- Memulakan dan mengkonfigurasi projek azd daripada templat secara kendiri
+- Menavigasi dan mengubah suai struktur projek azd dengan berkesan
+- Melaksanakan aplikasi tindanan penuh ke Azure menggunakan satu arahan
+- Menyelesaikan masalah penggunaan lazim dan isu pengesahan
+- Mengurus berbilang persekitaran Azure untuk peringkat penggunaan yang berbeza
+- Melaksanakan aliran kerja penggunaan berterusan untuk kemas kini aplikasi
 
-## Mula
+## Bermula
 
 ### Senarai Semak Prasyarat
-- ✅ Azure Developer CLI telah dipasang ([Panduan Pemasangan](installation.md))
+- ✅ Azure Developer CLI dipasang ([Panduan Pemasangan](installation.md))
 - ✅ Pengesahan AZD selesai dengan `azd auth login`
-- ✅ Git telah dipasang pada sistem anda
-- ✅ Node.js 22 LTS (atau versi yang disokong diperlukan oleh templat yang dimuat turun)
+- ✅ Git dipasang pada sistem anda
+- ✅ Node.js 22 LTS (atau versi disokong yang diperlukan oleh templat yang dimuat turun)
 - ✅ Visual Studio Code (disyorkan)
 
-Sebelum meneruskan, jalankan validator persediaan dari akar repositori:
+Sebelum meneruskan, jalankan pengesah persediaan dari akar repositori:
 
 **Windows:** `./validate-setup.ps1`
 
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Langkah 1: Pilih dan Inisialisasi Templat
+## Langkah 1: Pilih dan Mulakan Templat
 
-Mari mulakan dengan templat aplikasi todo yang popular yang merangkumi frontend React dan backend API Node.js.
+Mari mulakan dengan templat aplikasi tugasan popular yang merangkumi bahagian hadapan React dan bahagian belakang API Node.js.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Apa yang Baru Berlaku?
-- Memuat turun kod templat ke direktori tempatan anda
-- Mencipta fail `azure.yaml` dengan definisi perkhidmatan
-- Menyediakan kod infrastruktur dalam direktori `infra/`
+- Memuat turun kod templat ke direktori setempat anda
+- Mencipta fail `azure.yaml` dengan takrif perkhidmatan
+- Menyediakan kod infrastruktur dalam direktori `infra/` direktori
 - Mencipta konfigurasi persekitaran
 
 ## Langkah 2: Terokai Struktur Projek
 
-Mari kita periksa apa yang azd telah hasilkan untuk kita:
+Mari kita periksa perkara yang azd cipta untuk kita:
 
 ```bash
 # View the project structure
@@ -130,13 +137,13 @@ my-first-azd-app/
 
 ### Fail Utama untuk Difahami
 
-**azure.yaml** - Inti projek azd anda:
+**azure.yaml** - Teras projek azd anda:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Definisi infrastruktur:
+**infra/main.bicep** - Takrif infrastruktur:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
@@ -144,21 +151,21 @@ head -30 infra/main.bicep
 
 ## Langkah 3: Sesuaikan Projek Anda (Pilihan)
 
-Sebelum melancarkan, anda boleh sesuaikan aplikasi:
+Sebelum penggunaan, anda boleh menyesuaikan aplikasi:
 
-### Ubahsuai Frontend
+### Ubah Suai Bahagian Hadapan
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Buat perubahan ringkas:
+Buat perubahan mudah:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Konfigurasi Pembolehubah Persekitaran
+### Konfigurasikan Pemboleh Ubah Persekitaran
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Dua nilai khusus ini bersifat penyimpanan tempatan sahaja. Templat stok tidak menggunakan `WEBSITE_TITLE` atau `API_VERSION`, jadi ia tidak mengubah aplikasi. Suntingan sumber eksplisit di atas mengubah tajuk yang dipaparkan.
+Kedua-dua nilai tersuai ini hanya menunjukkan penyimpanan setempat. Templat asal tidak menggunakan `WEBSITE_TITLE` atau `API_VERSION`, jadi kedua-duanya tidak mengubah aplikasi. Suntingan sumber yang dinyatakan di atas mengubah tajuk yang dipaparkan.
 
-## Langkah 4: Lancarkan ke Azure
+## Langkah 4: Gunakan ke Azure
 
-Kini bahagian menarik - lancarkan semuanya ke Azure!
+Kini tiba bahagian yang mengujakan - gunakan semuanya ke Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### Apa yang Berlaku Semasa Pelancaran?
+### Apa yang Berlaku Semasa Penggunaan?
 
-Aliran kerja menyediakan infrastruktur dan membungkus/melancarkan kod. Susunan tepat boleh disesuaikan melalui `workflows.up` dalam `azure.yaml`; templat ini menetapkan penyediaan diikuti pelancaran. Jangan bergantung pada satu susunan universal untuk setiap templat.
+Aliran kerja menyediakan infrastruktur dan membungkus/serta menggunakan kod. Susunan tepat boleh disesuaikan melalui `workflows.up` dalam `azure.yaml`; templat ini menetapkan urutan sediakan kemudian guna. Jangan anggap semua templat menggunakan susunan fasa yang sama.
 
 ### Output Dijangka
 ```
@@ -204,7 +211,7 @@ https://app-web-abc123def.azurewebsites.net
 ## Langkah 5: Uji Aplikasi Anda
 
 ### Akses Aplikasi Anda
-Klik pada URL yang diberikan dalam output pelancaran, atau dapatkannya bila-bila masa:
+Klik URL yang diberikan dalam output penggunaan, atau dapatkannya pada bila-bila masa:
 ```bash
 # Get application endpoints
 azd show
@@ -213,10 +220,10 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Uji Aplikasi Todo
-1. **Tambah item todo** - Klik "Tambah Todo" dan masukkan tugasan
-2. **Tandakan sebagai lengkap** - Tandakan item yang telah siap
-3. **Padam item** - Buang todo yang tidak lagi diperlukan
+### Uji Aplikasi Tugasan
+1. **Tambah item tugasan** - Klik "Tambah Tugasan" dan masukkan tugasan
+2. **Tandakan sebagai selesai** - Tandakan tugasan yang telah selesai
+3. **Padam item** - Alih keluar tugasan yang tidak lagi diperlukan
 
 ### Pantau Aplikasi Anda
 ```bash
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Sahkan Pelancaran Anda
+### ✅ Sahkan Penggunaan Anda
 
-Sebelum meneruskan, jalankan senarai semak cepat ini untuk mengesahkan semuanya berfungsi - jangan anggap "pelancaran berjaya" bermakna "aplikasi berfungsi":
+Sebelum meneruskan, semak senarai ringkas ini untuk memastikan semuanya benar-benar berfungsi—jangan anggap "penggunaan berjaya" bermakna "aplikasi berfungsi":
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Pelancaran disahkan apabila:**
+**Penggunaan disahkan apabila:**
 - ✅ `azd show` menyenaraikan URL titik akhir yang boleh dicapai
 - ✅ URL dibuka dalam pelayar anda tanpa ralat
-- ✅ Ciri utama berfungsi (tambah/selesai/padam todo)
-- ✅ `azd monitor --logs` menunjukkan permintaan tiba tanpa ralat yang tidak dijangka
+- ✅ Ciri teras berfungsi (tambah/selesaikan/padam tugasan)
+- ✅ `azd monitor --logs` menunjukkan permintaan diterima tanpa ralat yang tidak dijangka
 
-Jika sebarang semakan gagal, lompat ke [Bab 7: Penyelesaian Masalah](../chapter-07-troubleshooting/README.md).
+Jika mana-mana semakan gagal, pergi ke [Bab 7: Penyelesaian Masalah](../chapter-07-troubleshooting/README.md).
 
-## Langkah 6: Buat Perubahan dan Pelancar Semula
+## Langkah 6: Buat Perubahan dan Guna Semula
 
-Mari buat perubahan dan lihat betapa mudahnya mengemas kini:
+Mari buat perubahan dan lihat betapa mudahnya untuk mengemas kini:
 
-### Ubahsuai API
+### Ubah Suai API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Tambah header respons tersuai:
+Tambah pengepala respons tersuai:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Lancarkan Hanya Perubahan Kod
+### Guna Perubahan Kod Sahaja
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Langkah 7: Urus Pelbagai Persekitaran
+## Langkah 7: Urus Berbilang Persekitaran
 
-Cipta persekitaran penstagingan untuk menguji perubahan sebelum produksi:
+Cipta persekitaran pementasan untuk menguji perubahan sebelum pengeluaran:
 
 ```bash
 # Create a new staging environment
@@ -310,7 +317,7 @@ azd show
 
 ## Langkah 8: Bersihkan Sumber
 
-Apabila selesai bereksperimen, bersihkan untuk mengelakkan caj berterusan:
+Apabila selesai mencuba, bersihkan sumber untuk mengelakkan caj berterusan:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -324,38 +331,38 @@ azd down --environment staging
 
 ## Aplikasi Klasik vs. Aplikasi Berkuasa AI: Aliran Kerja Sama
 
-Anda baru sahaja melancarkan aplikasi web tradisional. Tetapi bagaimana jika anda mahu melancarkan aplikasi bertenaga AI - contohnya, aplikasi sembang yang disokong oleh Model Microsoft Foundry?
+Anda baru sahaja menggunakan aplikasi web tradisional. Tetapi bagaimana jika anda mahu menggunakan aplikasi berkuasa AI—misalnya, aplikasi sembang yang disokong oleh Microsoft Foundry Models?
 
-Berita baik: **aliran kerja adalah sama.**
+Berita baiknya: **aliran kerjanya serupa.**
 
-| Langkah | Aplikasi Todo Klasik | Aplikasi Sembang AI |
+| Langkah | Aplikasi Tugasan Klasik | Aplikasi Sembang AI |
 |------|-----------------|-------------|
-| Inisialisasi (direktori kosong) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Pengesahan | `azd auth login` | `azd auth login` |
-| Pelancaran | `azd up` | `azd up` |
-| Pemantauan | `azd monitor` | `azd monitor` |
-| Pembersihan | `azd down --force --purge` | `azd down --force --purge` |
+| Mulakan (direktori kosong) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Sahkan | `azd auth login` | `azd auth login` |
+| Guna | `azd up` | `azd up` |
+| Pantau | `azd monitor` | `azd monitor` |
+| Bersihkan | `azd down --force --purge` | `azd down --force --purge` |
 
-Arahan kitar hayat adalah sama, tetapi prasyarat berbeza. Templat AI mungkin memerlukan akses model, kuota serantau, pencernaan data, dan konfigurasi tambahan. Baca README sebelum pelancaran; `azd up` tidak boleh menyediakan kebenaran atau kuota yang hilang.
+Arahan kitar hayat adalah sama, tetapi prasyaratnya berbeza. Templat AI mungkin memerlukan akses model, kuota rantau, pengingesan data dan konfigurasi tambahan. Baca README-nya sebelum penggunaan; `azd up` tidak dapat menyediakan kebenaran atau kuota yang tiada.
 
-Ini adalah prinsip teras azd: **satu aliran kerja, apa-apa beban kerja.** Kemahiran yang anda amalkan dalam tutorial ini—inisialisasi, pelancaran, pemantauan, pelancaran semula, dan pembersihan—digunakan sama rata untuk aplikasi dan agen AI.
+Inilah prinsip teras azd: **satu aliran kerja, apa-apa beban kerja.** Kemahiran yang anda praktikkan dalam tutorial ini—memulakan, menggunakan, memantau, menggunakan semula dan membersihkan—juga terpakai pada aplikasi serta ejen AI.
 
 ---
 
-## Apa yang Anda Telah Pelajari
+## Perkara yang Telah Anda Pelajari
 
 Tahniah! Anda telah berjaya:
-- ✅ Menginisialisasi projek azd dari templat
+- ✅ Memulakan projek azd daripada templat
 - ✅ Meneroka struktur projek dan fail utama
-- ✅ Melancarkan aplikasi full-stack ke Azure
-- ✅ Melakukan perubahan kod dan melancarkan semula
-- ✅ Mengurus pelbagai persekitaran
+- ✅ Menggunakan aplikasi tindanan penuh ke Azure
+- ✅ Membuat perubahan kod dan menggunakan semula
+- ✅ Mengurus berbilang persekitaran
 - ✅ Membersihkan sumber
 
 ## 🎯 Latihan Pengesahan Kemahiran
 
-### Latihan 1: Lancarkan Templat Berbeza (15 minit)
-**Matlamat**: Menunjukkan penguasaan azd init dan aliran kerja pelancaran
+### Latihan 1: Gunakan Templat Berbeza (15 minit)
+**Matlamat**: Menunjukkan penguasaan aliran kerja azd init dan penggunaan
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Kriteria Kejayaan:**
-- [ ] Aplikasi dilancarkan tanpa ralat
-- [ ] Boleh akses URL aplikasi dalam pelayar
-- [ ] Aplikasi berfungsi dengan betul (tambah/tanggalkan todo)
-- [ ] Berjaya membersihkan semua sumber
+- [ ] Aplikasi digunakan tanpa ralat
+- [ ] Boleh mengakses URL aplikasi dalam pelayar
+- [ ] Aplikasi berfungsi dengan betul (menambah/mengalih keluar tugasan)
+- [ ] Semua sumber berjaya dibersihkan
 
 ### Latihan 2: Sesuaikan Konfigurasi (20 minit)
-**Matlamat**: Berlatih penyimpanan nilai persekitaran tempatan tanpa mengelirukan dengan konfigurasi masa jalan
+**Matlamat**: Berlatih menyimpan nilai persekitaran setempat tanpa menyalah anggapnya sebagai konfigurasi masa jalan
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -400,12 +407,12 @@ azd env get-value APP_TITLE
 
 **Kriteria Kejayaan:**
 - [ ] Persekitaran tersuai berjaya dicipta
-- [ ] Pembolehubah persekitaran ditetapkan dan boleh diperoleh semula
-- [ ] `azd env get-value APP_TITLE` mencetak `My Custom Todo App`
-- [ ] Boleh terangkan kenapa nilai ini tidak mengubah aplikasi stok melainkan kod/infrastruktur menggunakannya
+- [ ] Pemboleh ubah persekitaran ditetapkan dan boleh diperoleh
+- [ ] `azd env get-value APP_TITLE` memaparkan `My Custom Todo App`
+- [ ] Boleh menjelaskan mengapa nilai ini tidak mengubah aplikasi asal melainkan kod/atau infrastruktur menggunakannya
 
-### Latihan 3: Aliran Kerja Multi-Persekitaran (25 minit)
-**Matlamat**: Menguasai pengurusan persekitaran dan strategi pelancaran
+### Latihan 3: Aliran Kerja Berbilang Persekitaran (25 minit)
+**Matlamat**: Menguasai pengurusan persekitaran dan strategi penggunaan
 
 ```bash
 # Create dev environment
@@ -442,25 +449,25 @@ azd env select staging-$(whoami) && azd down --force --purge
 
 **Kriteria Kejayaan:**
 - [ ] Dua persekitaran dicipta dengan konfigurasi berbeza
-- [ ] Kedua-dua persekitaran berjaya dilancarkan
+- [ ] Kedua-dua persekitaran berjaya digunakan
 - [ ] Boleh bertukar antara persekitaran menggunakan `azd env select`
-- [ ] Pembolehubah persekitaran berbeza antara persekitaran
-- [ ] Berjaya membersihkan kedua-dua persekitaran
+- [ ] Pemboleh ubah persekitaran berbeza antara persekitaran
+- [ ] Kedua-dua persekitaran berjaya dibersihkan
 
 ## 📊 Kemajuan Anda
 
 **Masa Dilaburkan**: ~60-90 minit  
 **Kemahiran Diperoleh**:
-- ✅ Inisialisasi projek berasaskan templat
+- ✅ Pemulaan projek berasaskan templat
 - ✅ Penyediaan sumber Azure
-- ✅ Aliran kerja pelancaran aplikasi
+- ✅ Aliran kerja penggunaan aplikasi
 - ✅ Pengurusan persekitaran
 - ✅ Pengurusan konfigurasi
 - ✅ Pembersihan sumber dan pengurusan kos
 
-**Tahap Seterusnya**: Anda sudah bersedia untuk [Panduan Konfigurasi](../chapter-03-configuration/configuration.md) untuk mempelajari corak konfigurasi lanjutan!
+**Tahap Seterusnya**: Anda bersedia untuk [Panduan Konfigurasi](../chapter-03-configuration/configuration.md) untuk mempelajari corak konfigurasi lanjutan!
 
-## Penyelesaian Masalah Biasa
+## Menyelesaikan Masalah Lazim
 
 ### Ralat Pengesahan
 ```bash
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Kegagalan Pelancaran
+### Kegagalan Penggunaan
 ```bash
 # Enable debug logging
 azd up --debug
@@ -489,7 +496,7 @@ azd monitor --logs
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Isu Port/Rangkaian
+### Port/Isu Rangkaian
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,18 +505,18 @@ netstat -an | grep :3100
 
 ## Langkah Seterusnya
 
-Kini anda telah menamatkan projek pertama, terokai topik lanjutan ini:
+Kini setelah anda menyelesaikan projek pertama, terokai topik lanjutan ini:
 
 ### 1. Sesuaikan Infrastruktur
 - [Infrastruktur sebagai Kod](../chapter-04-infrastructure/provisioning.md)
 - [Tambah infrastruktur pangkalan data](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Sediakan CI/CD
-- [Panduan Pelancaran](../chapter-04-infrastructure/deployment-guide.md) - Aliran kerja CI/CD lengkap
-- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Konfigurasi paip
+- [Panduan Penggunaan](../chapter-04-infrastructure/deployment-guide.md) - Aliran kerja CI/CD yang lengkap
+- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Konfigurasi saluran paip
 
-### 3. Amalan Terbaik Produksi
-- [Panduan Pelancaran](../chapter-04-infrastructure/deployment-guide.md) - Keselamatan, prestasi, dan pemantauan
+### 3. Amalan Terbaik Pengeluaran
+- [Panduan Penggunaan](../chapter-04-infrastructure/deployment-guide.md) - Keselamatan, prestasi dan pemantauan
 
 ### 4. Terokai Lebih Banyak Templat
 ```bash
@@ -533,18 +540,18 @@ azd init --template todo-python-mongo .
 - [Rangka Kerja Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Komuniti & Sokongan
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
+- [GitHub Azure Developer CLI](https://github.com/Azure/azure-dev)
 - [Komuniti Pembangun Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Templat & Contoh
 - [Galeri Templat Rasmi](https://azure.github.io/awesome-azd/)
 - [Sumbangan Templat Komuniti](https://github.com/Azure/awesome-azd)
-- [Sumber Templat Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Sumber Templat Tugasan](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Tahniah kerana menamatkan projek azd pertama anda!** Anda kini bersedia untuk membina dan melancarkan aplikasi hebat di Azure dengan penuh keyakinan.
+**Tahniah kerana telah menyelesaikan projek azd pertama anda!** Kini anda bersedia untuk membina dan menggunakan aplikasi hebat di Azure dengan yakin.
 
 ---
 
@@ -553,7 +560,7 @@ azd init --template todo-python-mongo .
 - **📖 Bab Semasa**: Bab 1 - Asas & Mula Pantas
 - **⬅️ Sebelumnya**: [Pemasangan & Persediaan](installation.md)
 - **➡️ Seterusnya**: [Bawa Aplikasi Anda Sendiri](bring-your-own-app.md)
-- **🚀 Bab Seterusnya**: [Bab 2: Pembangunan AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 Bab Seterusnya**: [Bab 2: Pembangunan Berteraskan AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

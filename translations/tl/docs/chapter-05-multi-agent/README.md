@@ -1,22 +1,24 @@
 # Kabanata 5: Mga Solusyon sa Multi-Agent AI
 
-**📚 Kurso**: [AZD Para sa Mga Nagsisimula](../../README.md) | **⏱️ Tagal**: 2-3 oras | **⭐ Kahirapan**: Advanced
+**📚 Kurso**: [AZD For Beginners](../../README.md) | **⏱Tagal**: 2–3 oras | **⭐ Antas ng pagiging komplikado**: Pang-advanced
 
 ---
 
 ## Pangkalahatang-ideya
 
-Saklaw ng kabanatang ito ang mga advanced na pattern ng arkitektura ng multi-agent, pagsasaayos ng mga ahente, at production-ready na mga deployment ng AI para sa mga komplikadong sitwasyon.
+Saklaw ng kabanatang ito ang mga advanced na pattern ng arkitektura para sa multi-agent, pag-oorkestra ng mga agent, at gawaing pangdisenyo na kailangan para sa mga deployment sa produksyon.
 
-> Sinuri ang mga gabay sa utos laban sa inilabas na `azd 1.37.2` reference. Hindi naisagawa ang mga deployment sa cloud.
+> **Saklaw ng pagsusuri:** Sinuri ang gabay sa mga command ng kabanata batay sa `azd 1.37.2`
+> noong Nobyembre. Ang [pagpapatunay ng sample noong Disyembre](../../examples/VALIDATION.md)
+> ay gumagamit ng `azd 1.40.2`; hindi pinatutunayan ng mga tawag sa retail model na gumagana ang isang multi-agent application.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng kabanatang ito, mauunawaan mo ang:
-- Mga pattern sa arkitektura ng multi-agent
-- Pag-deploy ng magkakaugnay na AI agent system
-- Pagpapatupad ng komunikasyon mula ahente sa ahente
-- Pagtatayo ng production-ready na mga solusyon ng multi-agent
+Sa pagtatapos ng kabanatang ito, magagawa mong:
+- Maunawaan ang mga pattern ng arkitektura para sa multi-agent
+- Mag-deploy ng mga pinagsama-samang AI agent system
+- Magpatupad ng komunikasyon sa pagitan ng mga agent
+- Tukuyin ang mga kinakailangan sa pagpapatupad at pagpapatakbo bago ang produksyon
 
 ---
 
@@ -24,15 +26,15 @@ Sa pagtatapos ng kabanatang ito, mauunawaan mo ang:
 
 | # | Aralin | Paglalarawan | Oras |
 |---|--------|-------------|------|
-| 1 | [Mga Batayan ng Multi-Agent](multi-agent-basics.md) | Praktikal: mag-deploy ng gumaganang multi-agent app gamit ang `azd up` | 45 min |
-| 2 | [Mga Pattern ng Koordinasyon](../chapter-06-pre-deployment/coordination-patterns.md) | Mga estratehiya ng pagsasaayos ng ahente (ipagpapatuloy sa Kabanata 6) | 30 min |
-| 3 | [Pag-deploy ng ARM Template](../../examples/retail-multiagent-arm-template/README.md) | Halimbawa ng one-click deployment | 30 min |
+| 1 | [Mga Batayan ng Multi-Agent](multi-agent-basics.md) | Praktikal: mag-deploy ng gumaganang multi-agent app gamit ang `azd up` | 45 minuto |
+| 2 | [Mga Pattern ng Koordinasyon](../chapter-06-pre-deployment/coordination-patterns.md) | Mga estratehiya sa pag-oorkestra ng agent (ipinagpapatuloy sa Kabanata 6) | 30 minuto |
+| 3 | [Pag-deploy ng ARM Template](../../examples/retail-multiagent-arm-template/README.md) | Balangkas ng imprastraktura at mga sintetikong pagsusuri ng modelo; walang agent application | Depende sa plano |
 
-> **Magsimula sa Aralin 1.** Ito lang ang ganap na hands-on, deployable na aralin sa kabanatang ito. Ang Aralin 2 ay nasa Kabanata 6 (kasama sa pre-deployment planning), at ang [Retail Multi-Agent Solution](../../examples/retail-scenario.md) ay isang blueprint ng arkitektura—isang disenyo ng sanggunian, hindi isang one-command template.
+> **Magsimula sa Aralin 1.** Ito lang ang araling may ganap na praktikal na gawain at maaaring i-deploy sa kabanatang ito. Nasa Kabanata 6 ang Aralin 2 (ibinabahagi ito sa pagpaplano bago ang deployment), at ang [Retail Multi-Agent Solution](../../examples/retail-scenario.md) ay blueprint ng arkitektura—sanggunian sa disenyo, hindi template na maipapatupad sa iisang command.
 
 ---
 
-## 🚀 Mabilisang Pagsisimula
+## 🚀 Mabilis na Pagsisimula
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **Anong pamamaraan?** Gamitin ang `azd init --template` para magsimula mula sa isang gumaganang sample. Gamitin ang `azd ai agent init` nang interactive, o `azd ai agent init --template <path-to-azure.yaml>` para i-adopt ang kasalukuyang proyekto ng ahente. Tingnan ang [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) para sa mga pangangailangan sa bersyon at paglipat ng ebalwasyon.
+> **Aling paraan?** Gamitin ang `azd init --template` upang magsimula sa gumaganang sample. Gamitin ang `azd ai agent init` nang interactive, o `azd ai agent init --template <path-to-azure.yaml>` upang gumamit ng kasalukuyang proyekto ng agent. Tingnan ang [sanggunian ng AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) para sa mga kinakailangan sa bersyon at paglipat ng pagsusuri.
 
-Patakbuhin ang mga alternatibong ito sa magkakahiwalay na mga walang laman na folder. Ang GA Foundry workflow ay nangangailangan ng `azd >= 1.37.0`; ang interactive na daloy nito ay hindi nag-generate ng custom na Service Bus pipeline sa aralin ng koordinasyon. Para sa lokal na pagsubok, pag-deploy ng code, at paglilinis ng bagong kontra-ginamit na proyekto, sundan ang [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Patakbuhin ang mga alternatibong ito sa magkakahiwalay at walang lamang folder. Nangangailangan ang GA Foundry workflow ng `azd >= 1.37.0`; hindi ginagawa ng interactive nitong daloy ang custom na Service Bus pipeline sa aralin tungkol sa koordinasyon. Para sa lokal na pagsubok, pag-deploy ng code, at paglilinis ng bago at muling ginamit na proyekto, sundin ang [gabay sa hosted-agent](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -63,39 +65,41 @@ graph TD
 
 ## 🎯 Tampok na Solusyon: Retail Multi-Agent
 
-Ang [Retail Multi-Agent Solution](../../examples/retail-scenario.md) ay nagpapakita ng:
+Ang [Retail Multi-Agent Solution](../../examples/retail-scenario.md) ay nagmumungkahi ng
+sumusunod na arkitektura; hindi ipinapatupad ang mga agent na ito ng mga placeholder nitong
+container:
 
-- **Customer Agent**: Humahawak sa mga interaksyon at mga kagustuhan ng user
-- **Inventory Agent**: Namamahala sa stock at proseso ng order
-- **Orchestrator**: Nagsasaayos sa mga ahente
-- **Shared Memory**: Pangangasiwa ng konteksto na tumatawid sa mga ahente
+- **Agent ng Customer**: Namamahala sa mga pakikipag-ugnayan at kagustuhan ng user
+- **Agent ng Imbentaryo**: Namamahala sa stock at pagproseso ng order
+- **Orkestrador**: Nag-uugnay sa mga agent
+- **Pinagsasaluhang Memorya**: Namamahala sa konteksto sa pagitan ng mga agent
 
-### Mga Serbisyong Ginamit
+### Mga Serbisyong Ginagamit
 
 | Serbisyo | Layunin |
 |---------|---------|
-| Microsoft Foundry Models | Pag-unawa sa wika |
+| Mga Modelo ng Microsoft Foundry | Pag-unawa sa wika |
 | Azure AI Search | Katalogo ng produkto |
-| Cosmos DB | Estado at memorya ng ahente |
-| Container Apps | Pagho-host ng ahente |
+| Cosmos DB | Estado at memorya ng agent |
+| Container Apps | Pagho-host ng agent |
 | Application Insights | Pagsubaybay |
 
 ---
 
-## 🔗 Navigation
+## 🔗 Nabigasyon
 
-| Direksyon | Kabanata |
+| Direksiyon | Kabanata |
 |-----------|---------|
-| **Nauna** | [Kabanata 4: Imprastruktura](../chapter-04-infrastructure/README.md) |
-| **Susunod** | [Kabanata 6: Pre-Deployment](../chapter-06-pre-deployment/README.md) |
+| **Nauna** | [Kabanata 4: Imprastraktura](../chapter-04-infrastructure/README.md) |
+| **Susunod** | [Kabanata 6: Bago ang Deployment](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Kaugnay na Mga Mapagkukunan
+## 📖 Mga Kaugnay na Mapagkukunan
 
-- [Patnubay sa AI Agents](../chapter-02-ai-development/agents.md)
-- [Mga Gawi sa Production AI](../chapter-08-production/production-ai-practices.md)
-- [Troubleshooting sa AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Gabay sa AI Agents](../chapter-02-ai-development/agents.md)
+- [Mga Kasanayan sa AI para sa Produksyon](../chapter-08-production/production-ai-practices.md)
+- [Pag-troubleshoot ng AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

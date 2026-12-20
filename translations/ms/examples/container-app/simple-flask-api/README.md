@@ -28,12 +28,12 @@ memerlukan storan persisten yang dikongsi. API ini tiada pengesahan atau kebenar
 ## Prasyarat
 
 - [azd stabil semasa](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (versi siaran pada masa ulasan: 1.37.2).
+  (keluaran yang disahkan pada masa semakan, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) untuk pengesahan.
-- Docker dengan daemon berfungsi; diperlukan untuk binaan imej tempatan lalai.
-- Langganan Azure, kebenaran ciptaan sumber, dan kuota rantau Container Apps.
-- Bash untuk arahan di bawah (atau PowerShell setara).
-- Python 3.11 untuk pembangunan tempatan pilihan.
+- Docker dengan daemon yang sedang berjalan; ia diperlukan untuk binaan imej setempat lalai.
+- Langganan Azure, keizinan untuk mencipta sumber dan menetapkan peranan, serta kuota serantau Container Apps.
+- Bash untuk arahan di bawah (atau PowerShell yang setara).
+- Python 3.15 untuk pembangunan setempat pilihan.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Penyediaan awal menggunakan imej hello-world awam yang mendengar pada port 80.
 penyebaran perkhidmatan, yang menukar imej, ingress, dan probes ke port 8000.
 Jangan padam parameter penyebaran tersebut.
 
+Untuk integrasi, input Bicep utama kekal `environmentName`, `location`,
+dan pilihan `apiImage`. `main.parameters.json` memetakan semua itu kepada `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, dan `SERVICE_API_IMAGE_NAME` (dengan sandaran bootstrap).
+Deployment perkhidmatan menggunakan output utama `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, dan `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Gunakan `API_NAME`, `API_ENDPOINT`, dan `AZURE_RESOURCE_GROUP` untuk pengesahan.
+Tiada kelayakan atau parameter peruntukan baharu yang perlu dibekalkan oleh pengguna.
+
 ## Sahkan CRUD
 
 Jalankan berikut secara berturutan selagi replika yang sama kekal aktif:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Berjaya: POST 201, bacaan/PUT 200, DELETE 204 tanpa badan, kemudian item hilang 404.
-JSON yang cacat/bukan objek atau nama kosong memberikan 400.
-Jika item hilang antara permintaan, periksa sama ada ada permulaan semula atau skala ke sifar;
-ini adalah had sengaja dalam memori, bukan penyimpanan kekal.
+Berjaya: POST 201, permintaan baca/PUT 200, DELETE 204 tanpa badan, kemudian item yang tiada 404.
+Tidak terbentuk dengan betul/JSON bukan objek, kosong/nama bukan rentetan, atau perihalan bukan rentetan
+mengembalikan 400. Permintaan tidak sah tidak mencipta atau mengubah suai item.
+Jika item hilang antara permintaan, semak sama ada berlaku mula semula atau penskalaan ke sifar;
+ini ialah batasan dalam memori yang disengajakan, bukannya kegigihan data.
 
 | Titik Akhir | Kaedah |
 |---|---|
@@ -115,6 +124,12 @@ gunakan Container Apps/Log Analytics untuk log stdout.
 Edit `infra/app/api.bicep` untuk CPU/memori, had replika, atau peraturan skala, kemudian
 jalankan `azd up`. Lalai adalah 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika, dan
 ambang HTTP 50 permintaan serentak. Skala ke sifar boleh menambah kelewatan permulaan sejuk.
+
+Kata laluan pentadbir registri dilumpuhkan. Aplikasi ini menarik imej peribadi menggunakan identiti terurusnya
+sendiri dan tugasan yang terhad kepada registri `AcrPull` penetapan. Kekalkan identiti
+dan tugasan peranan bersama modul aplikasi apabila menyesuaikan contoh ini.
+Nama persekitaran dihadkan kepada 25 aksara supaya nama aplikasi yang dijana mematuhi
+had 32 aksara Container Apps.
 
 Nilai `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, atau
 `SCALE_TO_ZERO_TIMEOUT` sewenang-wenangnya **tidak disambungkan ke templat atau aplikasi ini**.
@@ -144,6 +159,7 @@ Dari direktori contoh ini:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Atau bina dan jalankan imej sebenar:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Hasil ujian sumber yang dijangka: lima ujian lulus. Ujian ini meliputi CRUD, JSON yang cacat,
+input tidak sah tanpa mutasi, pemeriksaan kesihatan dan laluan yang tiada. Imej ini berjalan sebagai
+pengguna bukan root dengan satu pekerja Gunicorn; jangan tambah bilangan pekerja tanpa menggantikan
+kamus setempat proses itu. Rujuk [panduan versi dan ujian HTTP](../README.md#versions-and-local-regression-checks)
+untuk keluaran yang ditetapkan versinya, rujukan rasmi, konfigurasi mirror dan ujian kontena sebenar.
 
 Untuk perubahan kod sahaja selepas penyebaran pertama, jalankan `azd deploy api`.
 Untuk perubahan Bicep, jalankan `azd up` untuk penyediaan semula dan penyebaran.

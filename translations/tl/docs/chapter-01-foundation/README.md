@@ -1,22 +1,24 @@
-# Kabanata 1: Pundasyon at Mabilisang Simula
+# Kabanata 1: Mga Pundasyon at Mabilisang Pagsisimula
 
-**📚 Kurso**: [AZD Para sa Mga Nagsisimula](../../README.md) | **⏱️ Tagal**: 75-120 minuto kasama ang unang deployment; mas matagal para sa karagdagang mga pagsasanay | **⭐ Antas ng Hirap**: Baguhan
+**📚 Kurso**: [AZD Para sa mga Nagsisimula](../../README.md) | **⏱️ Tagal**: 75–120 minuto kasama ang unang deployment; mas matagal ang mga karagdagang pagsasanay | **⭐ Antas ng Kahirapan**: Baguhan
 
 ---
 
 ## Pangkalahatang-ideya
 
-Ipinapakilala ng kabanatang ito ang mga pundasyon ng Azure Developer CLI (azd). Matututuhan mo ang mga pangunahing konsepto, paano mag-install ng mga kasangkapan, at paano mag-deploy ng iyong unang aplikasyon sa Azure.
+Ipinapakilala sa kabanatang ito ang mga pangunahing kaalaman sa Azure Developer CLI (azd) . Matututuhan mo ang mga pangunahing konsepto, i-install ang mga tool, at i-deploy ang una mong application sa Azure.
 
-> Target sa pagsusuri ng utos at konfigurasyon: `azd 1.37.2` (Nobyembre 2026). Hindi isinagawa ang live na provisioning ng Azure sa panahon ng pagsusuri.
+> **Saklaw ng Pagsusuri:** Sinuri ang mga command sa kabanata batay sa `azd 1.37.2` noong Nobyembre.
+> Ang hiwalay na [pagpapatunay sa mga sample noong Disyembre](../../examples/VALIDATION.md) ay gumagamit ng
+> `azd 1.40.2` at may piling live na pagsusuri sa Azure, hindi lahat ng bahagi ng mga aralin.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng kabanatang ito, kaya mong:
-- Maunawaan kung ano ang Azure Developer CLI at kung paano ito naiiba mula sa Azure CLI
-- Mag-install at mag-configure ng AZD sa iyong platform
-- Mag-deploy ng iyong unang aplikasyon sa Azure gamit ang `azd up`
-- Linisin ang mga resources gamit ang `azd down`
+Pagkatapos makumpleto ang kabanatang ito, magagawa mong:
+- Maunawaan kung ano ang Azure Developer CLI at kung paano ito naiiba sa Azure CLI
+- I-install at i-configure ang AZD sa iyong platform
+- I-deploy ang una mong application sa Azure gamit ang `azd up`
+- Linisin ang mga resource gamit ang `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ Sa pagtatapos ng kabanatang ito, kaya mong:
 
 | # | Aralin | Paglalarawan | Oras |
 |---|--------|-------------|------|
-| 1 | [Mga Pangunahing Kaalaman sa AZD](azd-basics.md) | Mga pangunahing konsepto, terminolohiya, at estruktura ng proyekto | 15 min |
-| 2 | [Pag-install at Setup](installation.md) | Mga gabay para sa pag-install sa partikular na platform | 10 min |
-| 3 | [Ang Iyong Unang Proyekto](first-project.md) | Praktikal: Mag-deploy ng web app sa Azure | 20 min |
-| 4 | [Dalhin Ang Sariling App](bring-your-own-app.md) | Idagdag ang azd sa isang umiiral nang proyekto na meron ka na | 15 min |
-| 5 | [Dev Containers at Codespaces](dev-containers.md) | Pabalik-balik na mga kapaligiran ng azd gamit ang dev containers | 15 min |
+| 1 | [Mga Pangunahing Kaalaman sa AZD](azd-basics.md) | Mga pangunahing konsepto, terminolohiya, at istruktura ng proyekto | 15 minuto |
+| 2 | [Pag-install at Pag-setup](installation.md) | Mga gabay sa pag-install na partikular sa bawat platform | 10 minuto |
+| 3 | [Ang Una Mong Proyekto](first-project.md) | Praktikal na pagsasanay: Mag-deploy ng web app sa Azure | 20 minuto |
+| 4 | [Gamitin ang Sarili Mong App](bring-your-own-app.md) | Idagdag ang azd sa isang kasalukuyang proyekto mo | 15 minuto |
+| 5 | [Mga Dev Container at Codespaces](dev-containers.md) | Mga azd environment na maaaring muling likhain gamit ang mga dev container | 15 minuto |
 
 ---
 
-## ✅ Magsimula Dito: Patunayan ang Iyong Setup
+## ✅ Magsimula Dito: Suriin ang Iyong Setup
 
-Bago ka magsimula, kumpirmahin na handa ang iyong lokal na makina para sa template ng Kabanata 1:
+Bago ka magsimula, tiyaking handa na ang lokal mong makina para sa template ng Kabanata 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Bago ka magsimula, kumpirmahin na handa ang iyong lokal na makina para sa templa
 bash ./validate-setup.sh
 ```
 
-Kung iniulat ng script na may kulang na mga kasangkapan, ayusin muna ang mga iyon bago magpatuloy sa kabanata.
+Kung may nawawalang tool na iulat ang script, ayusin muna ang mga iyon bago magpatuloy sa kabanata.
 
 ---
 
-## 🚀 Mabilisang Simula
+## 🚀 Mabilisang Pagsisimula
+
+Patakbuhin ang mga Bash command na ito mula sa ugat ng repository habang tumatakbo ang Docker. Gamitin ang
+pinananatiling lokal na Flask sample; naka-archive na ang mga mas lumang todo template.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Inaasahang tugon sa health check: HTTP 200 na may `"status": "healthy"`. Sundin ang
+[gabay sa sample](../../../../examples/container-app/simple-flask-api) para sa mga pagsusuri sa CRUD.
+Tiyaking naalis na ang mga resource sa Azure; huwag gawing default ang force o purge.
 
 ---
 
-## ✅ Mga Pamantayan ng Tagumpay
+## ✅ Pamantayan ng Tagumpay
 
-Pagkatapos makumpleto ang kabanatang ito, dapat mong magawa ang mga sumusunod:
+Pagkatapos makumpleto ang kabanatang ito, dapat magawa mong:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Direksyon | Kabanata |
 |-----------|---------|
-| **Susunod** | [Kabanata 2: AI-First Development](../chapter-02-ai-development/README.md) |
-| **Laktawan sa** | [Kabanata 3: Konfigurasyon](../chapter-03-configuration/README.md) |
+| **Susunod** | [Kabanata 2: Pag-develop na Inuuna ang AI](../chapter-02-ai-development/README.md) |
+| **Lumaktaw sa** | [Kabanata 3: Configuration](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Mga Kaugnay na Mapagkukunan
 
-- [Command Cheat Sheet](../../resources/cheat-sheet.md)
-- [FAQ](../../resources/faq.md)
-- [Glossary](../../resources/glossary.md)
+- [Mabilisang Gabay sa mga Command](../../resources/cheat-sheet.md)
+- [Mga Madalas Itanong](../../resources/faq.md)
+- [Talasalitaan](../../resources/glossary.md)
 
 ---
 

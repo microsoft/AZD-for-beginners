@@ -1,60 +1,60 @@
-# AZD Untuk Pembangun AI
+# AZD untuk Pembangun AI
 
-!!! info "PENONTON UNTUK WORKSHOP INI"
+!!! info "SASARAN PESERTA UNTUK BENGKEL INI"
    
-    Bengkel ini adalah untuk sesiapa sahaja yang ingin membina aplikasi Agen AI di Microsoft Foundry dengan menggunakan alat dan aliran kerja terbaik. Bengkel ini sesuai untuk pemula dan pembangun berpengalaman yang mempunyai sedikit pengetahuan mengenai Azure, konsep AI dan kod Python. Sila semak pra-syarat sebelum anda mula.
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
-    **Tempoh:** 3-4 jam  
-    **Tahap:** Pemula ke Pertengahan  
+    **Duration:** 3-4 hours  
+    **Level:** Beginner to Intermediate  
 
 ---
 
 
-## Pra-Syarat
+## Prasyarat
 
-- Akaun GitHub peribadi → [Cipta secara percuma](https://github.com/signup)
-- Akaun Azure aktif → [Cipta secara percuma](https://aka.ms/free)
-- Kefahaman tentang konsep AI, pembangunan Python, alat baris arahan
-- Pengalaman dengan VS Code dan alat serta aliran kerja GitHub.
+- Akaun GitHub peribadi → [Daftar secara percuma](https://github.com/signup)
+- Akaun Azure yang aktif → [Daftar secara percuma](https://aka.ms/free)
+- Kefahaman tentang konsep AI, pembangunan Python dan alat baris perintah
+- Pengalaman menggunakan VS Code serta alatan dan aliran kerja GitHub.
 
 ---
 
 ## Objektif Pembelajaran
 
-Menjelang akhir bengkel ini, anda akan tahu cara untuk:
+Pada akhir bengkel ini, anda akan mengetahui cara untuk:
 
-- [X] **Bekerja dengan Azure Developer CLI** → untuk menyediakan, menyebarkan, dan mengurus sumber Azure anda.
-- [X] **Gunakan Templat Aplikasi AI** → untuk memulakan projek Agen AI di Microsoft Foundry.
-- [X] **Konfigurasikan Templat** → untuk ciri seperti Red Teaming, Penilaian, Pengesanan & Pemantauan
-- [X] **Mendekonstruksi dan Meneroka** → templat AZD dan aliran kerja menggunakan GitHub Copilot
-- [X] **Sesuaikan dan Sebarkan Semula** → templat permulaan Agen AI, dengan keperluan khusus anda
+- [X] **Bekerja dengan Azure Developer CLI** → untuk menyediakan, menggunakan dan mengurus sumber Azure anda.
+- [X] **Gunakan Templat Aplikasi AI** → untuk memulakan projek Ejen AI di Microsoft Foundry dengan pantas.
+- [X] **Konfigurasikan Templat** → untuk ciri seperti Red Teaming, Penilaian, Penjejakan & Pemantauan
+- [X] **Bongkar dan Terokai** → templat dan aliran kerja AZD menggunakan GitHub Copilot
+- [X] **Sesuaikan dan Gunakan Semula** → templat permulaan Ejen AI dengan keperluan tersuai anda
 
 ---
 
 ## Rangka Bengkel
 
-Bengkel ini disusun sebagai modul, setiap satu disokong oleh latihan praktik:
+Bengkel ini disusun sebagai modul, setiap satunya berteraskan latihan makmal amali:
 
-1. **Pengenalan** - Memahami apa itu templat AZD, dan bagaimana ia berfungsi
-1. **Pemilihan** - Temui templat "permulaan" yang sesuai untuk projek AI anda seterusnya
-1. **Pengesahan** - Sebarkan dan terokai templat untuk mengesahkan ia berfungsi seperti yang dijanjikan
-1. **Dekonstruksi** - Pisahkan templat untuk memahami komponennya & konfigurasi
-1. **Konfigurasi** - Belajar mengaktifkan dan menggunakan pelbagai ciri Microsoft Foundry
-1. **Penyesuaian** - Bina semula aplikasi dengan data dan keperluan anda dalam fikiran
-1. **Pembongkaran** - Belajar menyahprovisikan infrastruktur dan memulihkan sumber yang dipadam secara lembut
+1. **Pengenalan** - Fahami maksud templat AZD dan cara ia berfungsi
+1. **Pemilihan** - Temui templat "permulaan" yang sesuai untuk projek AI anda yang seterusnya
+1. **Pengesahan** - Gunakan dan terokai templat untuk mengesahkan bahawa ia berfungsi seperti yang diiklankan
+1. **Pembongkaran** - Bongkar templat untuk memahami komponen & konfigurasinya
+1. **Konfigurasi** - Ketahui cara mengaktifkan dan menggunakan ciri Microsoft Foundry yang berbeza
+1. **Penyesuaian** - Bina semula aplikasi dengan mengambil kira data dan keperluan anda
+1. **Pembersihan** - Ketahui cara menyahperuntukkan infrastruktur dan memulihkan sumber yang dipadam lembut
 
 ---
 
 ## Maklum Balas & Isu
 
-Kami sentiasa mengemas kini kurikulum untuk memastikan ia memberikan pengalaman pembelajaran terbaik untuk pemula. Maklum balas anda amat dihargai.
+Kami sentiasa mengemas kini kurikulum untuk memastikan pengalaman pembelajaran terbaik bagi pemula. Maklum balas anda amat dihargai.
 
-1. Hantar isu di repo ini - tag ia dengan `Workshop` untuk kemudahan.
-1. Sertai Microsoft Foundry Discord - berhubung dengan rakan pembelajar!
+1. Hantarkan isu dalam repo ini - tandakannya `Workshop` untuk kemudahan.
+1. Sertai Discord Microsoft Foundry - berhubung dengan rakan peserta!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau kesilapan tafsiran yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

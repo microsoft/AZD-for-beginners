@@ -1,23 +1,26 @@
-# Bab 6: Perencanaan & Validasi Pra-Penyebaran
+# Bab 6: Perencanaan & Validasi Pra-Penerapan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 2-4 jam membaca; waktu tambahan untuk lab yang disesuaikan | **⭐ Kompleksitas**: Menengah–Lanjutan
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱️ Durasi**: 2–4 jam membaca; waktu tambahan untuk lab yang disesuaikan | **⭐ Kompleksitas**: Menengah–Lanjutan
 
 ---
 
 ## Ikhtisar
 
-Bab ini membahas langkah-langkah penting untuk perencanaan dan validasi sebelum menyebarkan aplikasi Anda. Pelajari cara menghindari kesalahan mahal dengan perencanaan kapasitas yang tepat, pemilihan SKU, dan pemeriksaan pra-penerbangan.
+Bab ini membahas langkah-langkah perencanaan dan validasi penting sebelum menerapkan aplikasi Anda. Pelajari cara menghindari kesalahan yang merugikan dengan perencanaan kapasitas, pemilihan SKU, dan pemeriksaan awal yang tepat.
 
-> Panduan perintah ditinjau terhadap referensi `azd 1.37.2` yang dirilis. Penyebaran cloud tidak dilakukan. Pelajaran yang lebih panjang mencakup fragmen ilustratif, bukan proyek penyebaran lokal lengkap.
+> **Tinjauan cakupan:** Panduan perintah bab ini telah ditinjau berdasarkan `azd 1.37.2`
+> pada bulan November. Validasi sampel [bulan Desember yang terpisah](../../examples/VALIDATION.md)
+> menggunakan `azd 1.40.2` dan menunjukkan bahwa pratinjau dan kuota bukanlah
+> reservasi kapasitas. Fragmen pelajaran yang lebih panjang bukanlah proyek penerapan lengkap.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
-- Menjalankan pemeriksaan pra-penerbangan sebelum penyebaran
+Setelah menyelesaikan bab ini, Anda akan dapat:
+- Menjalankan pemeriksaan awal sebelum penerapan
 - Merencanakan kapasitas dan memperkirakan kebutuhan sumber daya
-- Memilih SKU yang sesuai untuk optimasi biaya
+- Memilih SKU yang sesuai untuk mengoptimalkan biaya
 - Mengonfigurasi Application Insights untuk pemantauan
-- Memahami pola koordinasi multi-agen dan kebutuhan penyebarannya
+- Memahami pola koordinasi multi-agen dan persyaratan penerapannya
 
 ---
 
@@ -25,11 +28,11 @@ Dengan menyelesaikan bab ini, Anda akan:
 
 | # | Pelajaran | Deskripsi | Waktu |
 |---|--------|-------------|------|
-| 1 | [Pemeriksaan Pra-penerbangan](preflight-checks.md) | Validasi konfigurasi sebelum penyebaran | 15 mnt |
-| 2 | [Perencanaan Kapasitas](capacity-planning.md) | Memperkirakan kebutuhan sumber daya | 20 mnt |
-| 3 | [Pemilihan SKU](sku-selection.md) | Memilih tingkatan harga yang sesuai | 15 mnt |
-| 4 | [Application Insights](application-insights.md) | Mengonfigurasi pemantauan | 20 mnt |
-| 5 | [Pola Koordinasi](coordination-patterns.md) | Desain orkestrasi multi-agen tingkat lanjut | 60-75 mnt |
+| 1 | [Pemeriksaan Awal](preflight-checks.md) | Memvalidasi konfigurasi sebelum penerapan | 15 menit |
+| 2 | [Perencanaan Kapasitas](capacity-planning.md) | Memperkirakan kebutuhan sumber daya | 20 menit |
+| 3 | [Pemilihan SKU](sku-selection.md) | Memilih tingkat harga yang sesuai | 15 menit |
+| 4 | [Application Insights](application-insights.md) | Mengonfigurasi pemantauan | 20 menit |
+| 5 | [Pola Koordinasi](coordination-patterns.md) | Desain orkestrasi multi-agen tingkat lanjut | 60–75 menit |
 
 ---
 
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Daftar Periksa Pra-Penyebaran
+## ☑️ Daftar Periksa Pra-Penerapan
 
 ### Sebelum `azd provision`
 
-- [ ] Kuota diverifikasi untuk wilayah
-- [ ] SKU dipilih dengan tepat
-- [ ] Estimasi biaya ditinjau
+- [ ] Kuota telah diverifikasi untuk wilayah tersebut
+- [ ] SKU telah dipilih dengan tepat
+- [ ] Estimasi biaya telah ditinjau
 - [ ] Konvensi penamaan konsisten
 - [ ] Keamanan/RBAC dikonfigurasi
 
 ### Sebelum `azd deploy`
 
-- [ ] Variabel lingkungan disetel
-- [ ] Rahasia di Key Vault
-- [ ] String koneksi diverifikasi
-- [ ] Pemeriksaan kesehatan dikonfigurasi
+- [ ] Variabel lingkungan telah diatur
+- [ ] Rahasia disimpan di Key Vault
+- [ ] String koneksi telah diverifikasi
+- [ ] Pemeriksaan kesehatan telah dikonfigurasi
 
 ---
 
 ## 💰 Panduan Pemilihan SKU
 
-| Beban Kerja | Pengembangan | Produksi |
+| Beban kerja | Pengembangan | Produksi |
 |----------|-------------|------------|
-| Container Apps | Konsumsi | Konsumsi atau profil beban kerja khusus, berdasarkan beban terukur |
+| Container Apps | Konsumsi | Konsumsi atau profil beban kerja khusus, berdasarkan beban yang terukur |
 | App Service | B1/B2 | P1v3+ |
-| model Azure OpenAI | Tipe penyebaran bayar sesuai penggunaan yang didukung | Bayar sesuai penggunaan atau throughput yang disediakan; tergantung model/wilayah |
-| AI Search | Gratis/Dasar dalam batas | Tingkat Dasar atau Standar yang disesuaikan dengan indeks, replika, dan beban kueri |
+| Model Azure OpenAI | Jenis penerapan bayar sesuai pemakaian yang didukung | Bayar sesuai pemakaian atau throughput yang disediakan; model/bergantung pada wilayah |
+| AI Search | Gratis/Basic dalam batas yang ditentukan | Tingkat Basic atau Standard dengan ukuran yang disesuaikan untuk indeks, replika, dan beban kueri |
 
 ---
 
@@ -90,10 +93,10 @@ azd env get-values
 
 ---
 
-## 📖 Sumber Daya Terkait
+## 📖 Sumber Terkait
 
 - [Panduan Konfigurasi](../chapter-03-configuration/configuration.md)
-- [Panduan Penyebaran](../chapter-04-infrastructure/deployment-guide.md)
+- [Panduan Penerapan](../chapter-04-infrastructure/deployment-guide.md)
 - [Masalah Umum](../chapter-07-troubleshooting/common-issues.md)
 
 ---

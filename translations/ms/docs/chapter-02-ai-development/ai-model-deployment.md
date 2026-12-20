@@ -1,24 +1,30 @@
-# Penyebaran Model AI dengan Azure Developer CLI
+# Penerapan Model AI dengan Azure Developer CLI
 
 **Navigasi Bab:**
-- **📚 Laman Utama Kursus**: [AZD Untuk Pemula](../../README.md)
-- **📖 Bab Semasa**: Bab 2 - Pembangunan AI-First
-- **⬅️ Sebelum**: [Ejen AI](agents.md)
-- **➡️ Selepas**: [Makmal Bengkel AI](ai-workshop-lab.md)
+- **📚 Laman Utama Kursus**: [AZD untuk Pemula](../../README.md)
+- **📖 Bab Semasa**: Bab 2 - Pembangunan Berteraskan AI
+- **⬅️ Sebelumnya**: [Ejen AI](agents.md)
+- **➡️ Seterusnya**: [Makmal Bengkel AI](ai-workshop-lab.md)
 - **🚀 Bab Seterusnya**: [Bab 3: Konfigurasi](../chapter-03-configuration/configuration.md)
 
-Panduan ini menyediakan arahan menyeluruh untuk menyebarkan model AI menggunakan templat AZD, meliputi segala-galanya dari pemilihan model hingga corak penyebaran produksi.
+Panduan ini menyediakan arahan menyeluruh untuk menggunakan model AI dengan templat AZD, merangkumi segala-galanya daripada pemilihan model hingga corak penerapan pengeluaran.
 
-> **Ulasan pelepasan (2026-11-04):** Perubahan CLI yang berkaitan telah dikaji berbanding `azd` `1.37.2`; ketersediaan model, versi, dan kuota masih bergantung pada wilayah dan langganan. `azd deploy --timeout <seconds>` mengawal tingkap penyebaran perkhidmatan, bukan jaminan pengaktifan ejen. Lihat [nota pelepasan semasa dan panduan migrasi AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Semakan keluaran (2026-11-04):** Perubahan CLI berkaitan telah disemak berdasarkan `azd` `1.37.2`; ketersediaan model, versi dan kuota masih bergantung pada rantau dan langganan. `azd deploy --timeout <seconds>` mengawal tetingkap penerapan perkhidmatan, bukan jaminan pengaktifan ejen. Lihat [nota keluaran semasa dan panduan migrasi AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Penyegaran model (2026-12-10):** Contoh di bawah menggunakan model GA yang disahkan dalam katalog,
+> bukan versi GPT-4.1 yang kini dilabelkan `Legacy`. Semak kitar hayat **dan** SKU/kuota sebelum
+> setiap penerapan; kecualikan versi lama, usang dan dihentikan. Untuk projek tanpa kata laluan yang lengkap dan klien v1 semasa, gunakan
+> contoh sembang setempat
+> [contoh sembang setempat](../../examples/azure-openai-chat/README.md).
 
 ## Jadual Kandungan
 
 - [Strategi Pemilihan Model](#model-selection-strategy)
 - [Konfigurasi AZD untuk Model AI](#azd-configuration-for-ai-models)
-- [Corak Penyebaran](#deployment-patterns)
+- [Corak Penerapan](#deployment-patterns)
 - [Pengurusan Model](#model-management)
-- [Pertimbangan Produksi](#production-considerations)
-- [Pemantauan dan Kebolehlihatan](#monitoring-and-observability)
+- [Pertimbangan Pengeluaran](#production-considerations)
+- [Pemantauan dan Kebolehcerapan](#monitoring-and-observability)
 
 ## Strategi Pemilihan Model
 
@@ -26,26 +32,33 @@ Panduan ini menyediakan arahan menyeluruh untuk menyebarkan model AI menggunakan
 
 Pilih model yang sesuai untuk kes penggunaan anda:
 
-Isytiharkan penyebaran model dalam Bicep (di bawah), bukan dalam tetapan `services.*.config.AZURE_OPENAI_MODELS` secara sewenang-wenangnya. AZD tidak mentafsir tetapan sedemikian sebagai senarai sumber model. `project` perkhidmatan merujuk kepada sumber aplikasi, bukan direktori `infra/`.
+Isytiharkan penerapan model dalam Bicep (di bawah), bukan dalam `services.*.config.AZURE_OPENAI_MODELS` tetapan sewenang-wenangnya. AZD tidak mentafsir tetapan sedemikian sebagai senarai sumber model. Sesuatu perkhidmatan `project` merujuk kepada kod sumber aplikasi, bukan `infra/` direktorinya.
 
-Contoh menggunakan versi `gpt-4.1-mini` yang diterbitkan **`2025-04-14`** dan versi embedding **`1`**. Sahkan bahawa versi model dan SKU penyebaran disokong di wilayah/akaun sasaran anda sebelum penempatan.
+Contoh ini menggunakan `gpt-5.4-mini` versi **`2026-03-17`**, `gpt-6.1-sol` versi
+**`2026-09-29`**, dan versi pembenaman **`1`**. Model-model ini disenaraikan sebagai
+`GenerallyAvailable` di East US 2 semasa semakan. Sahkan setiap versi model yang tepat
+dan SKU penerapan di rantau anda/akaun sebelum peruntukan.
 
 ### Perancangan Kapasiti Model
 
-| Jenis Model | Kes Penggunaan | Permintaan Token Contoh | Pertimbangan Kos |
+| Jenis Model | Kes Penggunaan | Anggaran Permintaan Token | Pertimbangan Kos |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Sembang, Soal Jawab | 10,000-50,000 TPM | Uji kos dan kualiti untuk beban kerja anda |
-| gpt-4.1 | Tugas kompleks | 20,000-100,000 TPM | Nilai peningkatan kualiti berbanding kos token |
-| text-embedding-3-large | Carian, RAG | 30,000-120,000 TPM | Ambil kira pengambilan serta trafik pertanyaan |
-| Whisper | Ucapan ke teks | Rancang menggunakan tempoh audio dan had permintaan | Jangan guna formula kapasiti TPM model teks |
+| gpt-5.4-mini | Sembang, Soal Jawab | 10,000-50,000 TPM | Tanda aras kos dan kualiti untuk beban kerja anda |
+| gpt-6.1-sol | Tugas kompleks | 20,000-100,000 TPM | Nilai peningkatan kualiti berbanding kos token |
+| text-embedding-3-large | Carian, RAG | 30,000-120,000 TPM | Ambil kira trafik penyerapan serta trafik pertanyaan |
+| Whisper | Pertuturan kepada teks | Rancang berdasarkan tempoh audio dan had permintaan | Jangan gunakan formula kapasiti TPM model teks |
 
-TPM bermaksud token per minit. Untuk penyebaran teks Standard ini, ARM `sku.capacity` adalah dalam unit **1,000-TPM**, bukan TPM individu (kapasiti `10` bermaksud 10,000 TPM). Nisbah RPM-ke-TPM berbeza mengikut jenis model/penyebaran; sahkan kedua-dua had itu terhadap [dokumentasi kuota](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Julat ini adalah contoh, bukan cadangan saiz.
+TPM bermaksud token seminit. ARM `sku.capacity` menggunakan **unit khusus/SKU model**,
+bukan TPM mentah. Jangan anggap satu unit sentiasa bersamaan 1,000 TPM untuk model penaakulan moden
+. Sahkan TPM setiap unit dan RPM setiap unit berdasarkan
+[dokumentasi kuota](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Julat ini ialah anggaran permintaan, bukan saranan penentuan saiz.
 
 ## Konfigurasi AZD untuk Model AI
 
 ### Konfigurasi Templat Bicep
 
-Cipta penyebaran model melalui templat Bicep:
+Cipta penerapan model melalui templat Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Ini adalah contoh **infrastruktur pembangunan bertaraf kumpulan sumber**, bukan templat aplikasi AZD lengkap. Akaun membenarkan akses rangkaian awam dan memerlukan pengesahan Entra ID/RBAC (`Cognitive Services OpenAI User` untuk pemanggil). Pengeluaran memerlukan titik akhir persendirian, DNS, dan sambungan aplikasi yang diterangkan dalam Bab 8. AZD juga memerlukan templat utama/pemetaan parameter dan sumber hos aplikasi; gunakan sampel yang berfungsi untuk penyebaran penuh.
+Ini ialah contoh infrastruktur berskop kumpulan sumber untuk **pembangunan**, bukan templat aplikasi AZD yang lengkap. Akaun ini membenarkan akses rangkaian awam dan memerlukan pengesahan RBAC/Entra ID (`Cognitive Services OpenAI User` untuk pemanggil). Pengeluaran memerlukan titik akhir peribadi, DNS dan kesalinghubungan aplikasi yang diterangkan dalam Bab 8. AZD juga memerlukan pemetaan parameter templat utama/serta sumber hos aplikasi; gunakan contoh berfungsi untuk penerapan penuh.
 
-### Pembolehubah Persekitaran
+### Pemboleh Ubah Persekitaran
 
-Konfigurasi persekitaran aplikasi anda:
+Konfigurasikan persekitaran aplikasi anda:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Ini adalah nama yang ditakrifkan oleh aplikasi; sambungkan mereka ke konfigurasi hos anda. Titik akhir Azure OpenAI v1 yang digunakan oleh pemeriksaan kesihatan di bawah tidak memerlukan parameter pertanyaan `api-version` yang usang; klien `AzureOpenAI` lama memerlukannya, jadi ikut penjanaan API yang digunakan oleh aplikasi anda.
+Ini ialah nama yang ditakrifkan aplikasi; sambungkannya kepada konfigurasi hos anda. Titik akhir Azure OpenAI v1 yang digunakan oleh pemeriksaan kesihatan di bawah tidak memerlukan parameter pertanyaan bertarikh `api-version` ; klien yang lebih lama `AzureOpenAI` memerlukannya, jadi ikut generasi API yang digunakan oleh aplikasi anda.
 
-## Corak Penyebaran
+## Corak Penerapan
 
-### Corak 1: Penyebaran Satu Wilayah
+### Corak 1: Penerapan Satu Rantau
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Terbaik untuk:
-- Pembangunan dan pengujian  
-- Aplikasi pasaran tunggal  
-- Pengoptimuman kos  
+Paling sesuai untuk:
+- Pembangunan dan pengujian
+- Aplikasi untuk satu pasaran
+- Pengoptimuman kos
 
-### Corak 2: Penyebaran Pelbagai Wilayah
+### Corak 2: Penerapan Berbilang Rantau
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Sifat akaun/SKU yang diabaikan mesti disediakan; serpihan ini tidak boleh disebarkan sebagaimana ditulis. Sebarkan model di setiap akaun dan laksanakan kawalan penghalaan/gagal-atas dan pemastautin data secara berasingan.
+Sifat akaun yang tidak disertakan/SKU mesti dibekalkan; fragmen ini tidak boleh diterapkan seperti yang ditulis. Terapkan model dalam setiap akaun dan laksanakan penghalaan/pengesahan failover dan kawalan kediaman data secara berasingan.
 
-Terbaik untuk:
-- Aplikasi global  
-- Keperluan ketersediaan tinggi  
-- Pengedaran beban  
+Paling sesuai untuk:
+- Aplikasi global
+- Keperluan ketersediaan tinggi
+- Pengagihan beban
 
-### Corak 3: Penyebaran Hibrid
+### Corak 3: Penerapan Hibrid
 
-Gabungkan Microsoft Foundry Models dengan perkhidmatan AI lain:
+Gabungkan Model Microsoft Foundry dengan perkhidmatan AI lain:
 
-Serpihan berikut mengandaikan nama dan `location` disediakan oleh templat yang mengandungi.
+Fragmen berikut mengandaikan nama dan `location` dibekalkan oleh templat yang mengandunginya.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Kawalan Versi
 
-Jejaki versi model dalam konfigurasi aplikasi anda atau IaC. JSON ini adalah **contoh yang ditakrifkan oleh aplikasi**, bukan skema model terbina dalam AZD; fallback mesti dilaksanakan dan disebarkan secara eksplisit:
+Jejaki versi model dalam konfigurasi aplikasi atau IaC anda. JSON ini ialah contoh yang **ditakrifkan aplikasi**, bukan skema model AZD terbina dalam; sandaran mesti dilaksanakan dan diterapkan secara jelas:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -221,7 +234,7 @@ Jejaki versi model dalam konfigurasi aplikasi anda atau IaC. JSON ini adalah **c
 
 ### Kemas Kini Model
 
-Gunakan hook AZD untuk pemeriksaan ketersediaan baca sahaja, kemudian kemas kini IaC dan sediakan:
+Gunakan cangkuk AZD untuk pemeriksaan ketersediaan baca sahaja, kemudian kemas kini IaC dan peruntukkannya:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Jalankan `azd up` **luar** hook untuk menerapkan infrastruktur model yang diubah dan menyebarkan kod. Jangan sesekali memanggil `azd deploy` dari hook `predeploy`: ia akan mencetuskan hook yang sama secara rekursif. `azd deploy --timeout 1800` memperluaskan waktu tamat penyebaran aplikasi; ia tidak mengemas kini sumber Bicep.
+Jalankan `azd up` **di luar** cangkuk untuk menggunakan infrastruktur model yang diubah dan menerapkan kod. Jangan sekali-kali memanggil `azd deploy` daripada `predeploy` cangkuk: tindakan itu mencetuskan cangkuk yang sama secara rekursif. `azd deploy --timeout 1800` melanjutkan tamat masa penerapan aplikasi; ia tidak mengemas kini sumber Bicep.
 
-### Ujian A/B
+### Ujian/B
 
-Sumber ilustrasi di bawah memilih nama penyebaran dan kapasiti; ia mencipta **satu** penyebaran, bukan ujian A/B. Untuk eksperimen sebenar, sediakan dua sumber penyebaran yang berbeza, lalukan sebahagian kawalan permintaan ke setiap satu, dan bandingkan kualiti, latensi, dan kos. Ia menganggap `openAi` dari contoh akaun:
+Sumber ilustrasi di bawah memilih nama penerapan dan kapasiti; ia mencipta **satu** penerapan, bukannya ujian A/B. Untuk eksperimen sebenar, peruntukkan dua sumber penerapan yang berbeza, halakan pecahan permintaan yang terkawal kepada setiap satunya, dan bandingkan kualiti, kependaman serta kos. Ia mengandaikan `openAi` daripada contoh akaun:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Output dijangka: `Required capacity: 9100 TPM`. Dengan 1,000 unit kapasiti TPM, bulatkan ke atas sekurang-kurangnya `10`, kemudian sahkan RPM khusus model dan anggaran had kadar perkhidmatan (termasuk bajet output yang diminta). Anggaran permintaan token ini bukan jaminan terhadap pemadaman.
+Output yang dijangka: `Required capacity: 9100 TPM`. Bahagikan dengan/SKU model terpilih
+TPM setiap unit yang didokumenkan, bundarkan ke atas dan sahkan anggaran RPM serta had kadar perkhidmatan,
+termasuk belanjawan output yang diminta. Anggaran ini tidak menjamin tiada pendikitan.
 
-### Konfigurasi Skala Automatik
+### Konfigurasi Penskalaan Automatik
 
-Konfigurasikan skala automatik untuk Container Apps:
+Konfigurasikan penskalaan automatik untuk Container Apps:
 
-**Sumber separa:** gabungkan tetapan `template.scale` ke dalam Container App lengkap dengan lokasi, persekitaran terurus, imej bekas, sumber, dan ingress. Menambah bilangan replika tidak meningkatkan kuota model.
+**Sumber separa:** cantumkan `template.scale` tetapan ke dalam Container App lengkap yang mempunyai lokasi, persekitaran terurus, imej kontena, sumber dan ingress. Penskalaan replika tidak meningkatkan kuota model.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -337,7 +352,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 Laksanakan kawalan kos:
 
-**Sumber bajet ilustrasi:** takrifkan `budgetStartDate` sebagai hari pertama bulan semasa dalam UTC (contohnya `2026-11-01T00:00:00Z` untuk ulasan ini), dan gantikan alamat kontak. Permulaan mesti memenuhi kekangan tarikh semasa perkhidmatan. Bajet memberi amaran mengenai data bil tertangguh; ia tidak menghentikan perbelanjaan.
+**Sumber belanjawan ilustrasi:** tentukan `budgetStartDate` sebagai hari pertama bulan semasa dalam UTC (contohnya `2026-11-01T00:00:00Z` untuk semakan ini), dan gantikan alamat hubungan. Tarikh mula mesti mematuhi kekangan tarikh semasa perkhidmatan. Belanjawan memberi amaran berdasarkan data pengebilan yang tertangguh; belanjawan tidak menghentikan perbelanjaan.
 
 ```bicep
 param budgetStartDate string
@@ -368,7 +383,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Pemantauan dan Kebolehperhhatian
+## Pemantauan dan Kebolehcerapan
 
 ### Integrasi Application Insights
 
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Serpihan sumber mengandaikan `applicationInsightsName`, `location`, dan `logAnalyticsWorkspace` yang sedia ada. Ia menyediakan pemantauan, tetapi tidak menyediakan instrumen aplikasi atau mencipta metrik tersuai.
+Fragmen sumber ini mengandaikan `applicationInsightsName`, `location`, dan `logAnalyticsWorkspace`sedia ada. Ia menyediakan pemantauan, tetapi tidak melengkapkan instrumentasi aplikasi atau mencipta metrik tersuai.
 
 ### Metrik Tersuai
 
 Jejaki metrik khusus AI:
 
-Gunakan [Pengedaran OpenTelemetry Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python) yang disokong, bukan SDK Python`applicationinsights` lama. Pasang `azure-monitor-opentelemetry`, konfigurasikan `APPLICATIONINSIGHTS_CONNECTION_STRING`, dan mulakan sekali semasa permulaan:
+Gunakan [edaran Azure Monitor OpenTelemetry yang disokong](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), bukan `applicationinsights` SDK Python legasi. Pasang `azure-monitor-opentelemetry`, konfigurasikan `APPLICATIONINSIGHTS_CONNECTION_STRING`, dan mulakan sekali semasa permulaan:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Ini menggambarkan penghantaran atribut, bukan instrumentasi panggilan model sebenar. Balut permintaan sebenar dalam span untuk mengukur tempohnya; periksa `dependencies`/`traces` dalam Application Insights. Jangan hantar arahan, respons, kunci, atau mesej pengecualian mentah yang mengandungi data sensitif.
+Ini menunjukkan pengeluaran atribut, bukannya instrumentasi panggilan model sebenar. Balut permintaan sebenar dalam span untuk mengukur tempohnya; periksa `dependencies`/`traces` dalam Application Insights. Jangan hantar gesaan, respons, kunci atau mesej pengecualian mentah yang mengandungi data sensitif.
 
 ### Pemeriksaan Kesihatan
 
 Laksanakan pemantauan kesihatan perkhidmatan AI:
 
-Pasang `fastapi`, `uvicorn`, `httpx`, dan `azure-identity`. Tetapkan pembolehubah titik akhir/penyebaran di atas dan berikan pemanggil `Cognitive Services OpenAI User`. **Probe kesiapsiagaan** ini menggunakan pesawat data Azure OpenAI v1 dengan Entra ID; ia membuat panggilan model berbayar. Jalankan dengan `uvicorn health:app` selepas menyimpan sebagai `health.py`. Gunakan pemeriksaan hidup ringan berasingan, had kadar/cache keputusan kesiapsiagaan, dan jangan dedahkan laluan ini secara awam tanpa kawalan akses.
+Pasang `fastapi`, `uvicorn`, `httpx`, dan `azure-identity`. Tetapkan titik akhir/pemboleh ubah penerapan di atas dan berikan pemanggil `Cognitive Services OpenAI User`. Probe **kesediaan** ini menggunakan satah data Azure OpenAI v1 dengan Entra ID; ia membuat panggilan model yang boleh dikenakan bayaran. Jalankan dengan `uvicorn health:app` selepas menyimpannya sebagai `health.py`. Gunakan pemeriksaan keaktifan ringan yang berasingan, hadkan kadar/keputusan kesediaan cache, dan jangan dedahkan laluan ini kepada umum tanpa kawalan akses.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Dijangka: `GET /health/ai-models` mengembalikan `200 {"status":"healthy"}` apabila penyebaran chat yang dikonfigurasi boleh digunakan, atau `503` tanpa mendedahkan butiran hulu. Menyenaraikan penyebaran adalah operasi pesawat pengurusan dan bukan probe kesihatan pesawat data yang sah.
+Dijangka: `GET /health/ai-models` mengembalikan `200 {"status":"healthy"}` apabila penerapan sembang yang dikonfigurasikan boleh digunakan, atau `503` tanpa mendedahkan butiran huluan. Menyenaraikan penerapan ialah operasi satah pengurusan dan bukan probe kesihatan satah data yang sah.
 
 ## Langkah Seterusnya
 
-1. **Kajilah [Panduan Integrasi Microsoft Foundry](microsoft-foundry-integration.md)** untuk corak integrasi perkhidmatan  
-2. **Lengkapkan [Makmal Bengkel AI](ai-workshop-lab.md)** untuk pengalaman praktikal  
-3. **Laksanakan [Amalan AI Pengeluaran](../chapter-08-production/production-ai-practices.md)** untuk penyebaran perusahaan  
-4. **Terokai [Panduan Penyelesaian Masalah AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** untuk isu biasa  
+1. **Semak [Panduan Integrasi Microsoft Foundry](microsoft-foundry-integration.md)** untuk corak integrasi perkhidmatan
+2. **Lengkapkan [Makmal Bengkel AI](ai-workshop-lab.md)** untuk pengalaman amali
+3. **Laksanakan [Amalan AI Pengeluaran](../chapter-08-production/production-ai-practices.md)** untuk penerapan perusahaan
+4. **Terokai [Panduan Penyelesaian Masalah AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** untuk isu lazim
 
 ## Sumber
 
-- [Ketersediaan Model Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)  
-- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)  
-- [Skala Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)  
-- [Pengoptimuman Kos Model AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)  
+- [Ketersediaan Model Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Dokumentasi Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Penskalaan Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Pengoptimuman Kos Model AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Navigasi Bab:**  
-- **📚 Halaman Kursus**: [AZD Untuk Pemula](../../README.md)  
-- **📖 Bab Semasa**: Bab 2 - Pembangunan Utama AI  
-- **⬅️ Sebelumnya**: [Ejen AI](agents.md)  
-- **➡️ Seterusnya**: [Makmal Bengkel AI](ai-workshop-lab.md)  
-- **🚀 Bab Seterusnya**: [Bab 3: Konfigurasi](../chapter-03-configuration/configuration.md)  
+**Navigasi Bab:**
+- **📚 Laman Utama Kursus**: [AZD untuk Pemula](../../README.md)
+- **📖 Bab Semasa**: Bab 2 - Pembangunan Berteraskan AI
+- **⬅️ Sebelumnya**: [Ejen AI](agents.md)
+- **➡️ Seterusnya**: [Makmal Bengkel AI](ai-workshop-lab.md)
+- **🚀 Bab Seterusnya**: [Bab 3: Konfigurasi](../chapter-03-configuration/configuration.md)
 
 ---
 

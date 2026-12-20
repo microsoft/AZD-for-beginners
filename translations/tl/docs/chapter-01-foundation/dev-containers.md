@@ -1,42 +1,42 @@
-# Dev Containers & GitHub Codespaces para sa azd
+# Dev Containers at GitHub Codespaces para sa azd
 
 **Pag-navigate sa Kabanata:**
-- **📚 Bahay ng Kurso**: [AZD Para sa mga Nagsisimula](../../README.md)
-- **📖 Kasalukuyang Kabanata**: Kabanata 1 - Pundasyon at Mabilis na Pagsisimula
-- **⬅️ Nakaraan**: [Magdala ng Sariling App](bring-your-own-app.md)
-- **🚀 Susunod na Kabanata**: [Kabanata 2: AI-First Development](../chapter-02-ai-development/README.md)
+- **📚 Pangunahing Pahina ng Kurso**: [AZD para sa mga Baguhan](../../README.md)
+- **📖 Kasalukuyang Kabanata**: Kabanata 1 - Mga Pundasyon at Mabilisang Pagsisimula
+- **⬅️ Nakaraan**: [Gamitin ang Sarili Mong App](bring-your-own-app.md)
+- **🚀 Susunod na Kabanata**: [Kabanata 2: Pag-develop na Inuuna ang AI](../chapter-02-ai-development/README.md)
 
-> Layunin sa pagsusuri ng utos at konfigurasiyon: `azd 1.37.2` (Nobyembre 2026). Hindi isinagawa ang mga container build at Azure deployment bilang bahagi ng pagsusuring ito.
+> Target ng pagsusuri ng command at configuration: `azd 1.37.2` (Nobyembre 2026). Hindi isinagawa bilang bahagi ng pagsusuring ito ang paggawa ng container at pag-deploy sa Azure.
 
 ## Panimula
 
-Ang pag-install ng azd, tamang runtime ng wika, Docker, at Azure CLI sa bawat makina ay isang pasanin—at ito ang pangunahing dahilan kung bakit ang isang tutorial na "gumagana sa aking makina" ay nabibigo sa iba. Isang **dev container** ang nagsosolusyon dito sa pamamagitan ng paglalarawan sa buong toolchain sa isang file. Sinumang magbubukas ng proyekto sa VS Code o GitHub Codespaces ay magkakaroon ng eksaktong parehong kapaligiran, na may naka-install nang azd. Itinuturo sa araling ito kung paano magdagdag nito.
+Nakakapagod mag-install ng azd, ng tamang runtime ng wika, Docker, at Azure CLI sa bawat makina—at ito ang pangunahing dahilan kung bakit pumapalya sa iba ang tutorial na “gumagana sa makina ko.” Ang isang **dev container** ang lumulutas dito sa pamamagitan ng paglalarawan sa buong toolchain mo sa isang file. Pare-parehong environment ang makukuha ng sinumang magbukas ng proyekto sa VS Code o GitHub Codespaces, at naka-install na rito ang azd. Ipinapakita sa araling ito kung paano magdagdag nito.
 
-## Mga Layunin ng Pagkatuto
+## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng araling ito, ikaw ay:
-- Maiintindihan kung ano ang dev container at bakit ito nakakatulong sa azd
-- Makakapagdagdag ng minimal na `.devcontainer/devcontainer.json` sa isang proyekto
-- Maisasama ang azd, Azure CLI, at Docker sa pamamagitan ng Dev Container *features*
-- Mabubuksan ang proyekto sa GitHub Codespaces o VS Code
+Sa pagtatapos ng araling ito, magagawa mong:
+- Maunawaan kung ano ang dev container at kung paano ito nakatutulong sa azd
+- Magdagdag ng payak na `.devcontainer/devcontainer.json` sa isang proyekto
+- Isama ang azd, Azure CLI, at Docker sa pamamagitan ng Dev Container *mga feature*
+- Buksan ang proyekto sa GitHub Codespaces o VS Code
 
 ## Mga Kinalabasan ng Pagkatuto
 
-Matapos makumpleto ang araling ito, magagawa mo nang:
-- Magsulat ng `devcontainer.json` para sa isang azd na proyekto
-- Makapagdagdag ng azd at Azure tools nang hindi mano-mano ang pag-install
+Pagkatapos makumpleto ang araling ito, magagawa mong:
+- Sumulat ng `devcontainer.json` para sa isang azd na proyekto
+- Magdagdag ng azd at mga tool ng Azure nang hindi manu-manong nag-i-install
 - Patakbuhin ang `azd up` mula sa loob ng container o Codespace
 
 ---
 
 ## Ano ang Dev Container?
 
-Ang dev container ay isang Docker-based na environment sa pag-develop na tinutukoy ng isang `.devcontainer/devcontainer.json` na file sa iyong repository. Kapag binuksan mo ang proyekto:
+Ang dev container ay isang Docker-based na development environment na inilalarawan ng isang `.devcontainer/devcontainer.json` file sa repository mo. Kapag binuksan mo ang proyekto:
 
-- **VS Code** (kasama ang Dev Containers extension) ay nagtayo ng container at kumokonekta dito.
-- **GitHub Codespaces** ay nagtatayo ng parehong container sa ulap at nagbibigay ng editor na browser-based.
+- **Ang VS Code** (na may extension na Dev Containers) ang bumubuo ng container at kumokonekta rito.
+- **Ang GitHub Codespaces** ay bumubuo ng kaparehong container sa cloud at nagbibigay sa iyo ng editor na ginagamit sa browser.
 
-Sa alinmang paraan, bawat contributor ay makakatanggap ng magkaparehong mga tool—walang tanong na "na-install mo na ba ang azd?" sa pag-troubleshoot.
+Sa alinmang paraan, magkakapareho ang mga tool ng lahat ng contributor—wala nang pag-aayos ng problemang “na-install mo ba ang azd?”
 
 ```mermaid
 graph LR
@@ -50,7 +50,7 @@ graph LR
 
 ## Hakbang 1: Gumawa ng devcontainer File
 
-Gumawa ng `.devcontainer/devcontainer.json` sa ugat ng iyong proyekto:
+Gumawa ng `.devcontainer/devcontainer.json` sa root ng proyekto mo:
 
 ```json
 {
@@ -58,7 +58,7 @@ Gumawa ng `.devcontainer/devcontainer.json` sa ugat ng iyong proyekto:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Gumawa ng `.devcontainer/devcontainer.json` sa ugat ng iyong proyekto:
 }
 ```
 
-Ano ang ginagawa ng bawat bahagi:
+Narito ang ginagawa ng bawat bahagi:
 
 | Susi | Layunin |
 |-----|---------|
-| `image` | Ang base OS para sa container |
-| `features` | Mga prebuilt na installer—dito: Azure CLI, **azd**, Docker, at Node.js |
-| `customizations.vscode.extensions` | Auto-install ng azd at Bicep VS Code extensions |
-| `forwardPorts` | Inu-expose ang port ng iyong app sa browser |
-| `postCreateCommand` | Nagpapatakbo ng isang beses matapos mabuo ang container (dito, isang sanity check) |
+| `image` | Ang batayang OS para sa container |
+| `features` | Mga paunang-buong installer—dito: Azure CLI, **azd**, Docker, at Node.js |
+| `customizations.vscode.extensions` | Awtomatikong nag-i-install ng mga extension ng azd at Bicep para sa VS Code |
+| `forwardPorts` | Inilalantad sa browser mo ang port ng app |
+| `postCreateCommand` | Tumatakbo nang isang beses matapos mabuo ang container (dito, isang pagsusuri kung maayos ang takbo) |
 
-> Iba ang feature version (`azd:0`) at ang naka-installed na CLI version. Itakda ang `version` option ng feature sa `"1.37.2"` upang i-pin ang CLI; huwag gamitin ang CLI version bilang feature tag.
+> Ang bersyon ng feature (`azd:0`) at ang bersyon ng CLI na naka-install ay magkaiba. Itakda ang opsyon ng feature na `version` sa `"1.40.2"` para i-pin ang CLI; huwag gumamit ng bersyon ng CLI bilang tag ng feature. Na-update ang pin na ito noong Disyembre 10, 2026; nananatiling makasaysayan ang pagsusuri noong Nobyembre sa itaas.
+
+Ginagamit ng repository ng kurso ang inilathalang Python 3.15/Debian Bookworm development
+image at Node.js 26 LTS. Sinubukan nang hiwalay ang mga image ng application;
+hindi nito pinatutunayan na kumpleto ang pagbuo ng Codespaces o Dev Containers feature.
 
 ---
 
-## Hakbang 2: Itugma ang Feature sa Wika ng Iyong App
+## Hakbang 2: Itugma ang Feature sa Wika ng App Mo
 
-Palitan ang `node` feature para sa anumang gamit ng iyong app:
+Palitan ang `node` feature ayon sa ginagamit ng app mo:
 
 ```jsonc
 // Python project
@@ -107,7 +111,7 @@ Palitan ang `node` feature para sa anumang gamit ng iyong app:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Panatilihin ang `docker-in-docker` kapag gumagawa ng mga imahe nang lokal. Ang isang naka-configure na remote ACR build (`docker.remoteBuild: true`) ay alternatibo; ang uri ng host lamang ay hindi laging nangangailangan ng lokal na Docker.
+Panatilihin ang `docker-in-docker` kapag lokal na bumubuo ng mga image. Maaari ring gumamit ng naka-configure na remote ACR build (`docker.remoteBuild: true`) ; hindi palaging nangangahulugan ang uri ng host lamang na kailangan ng lokal na Docker.
 
 ---
 
@@ -116,45 +120,58 @@ Panatilihin ang `docker-in-docker` kapag gumagawa ng mga imahe nang lokal. Ang i
 **Sa VS Code:**
 1. I-install ang **Dev Containers** extension.
 2. Buksan ang folder ng proyekto.
-3. I-click ang **Reopen in Container** kapag may prompt (o patakbuhin ang *Dev Containers: Reopen in Container*).
+3. I-click ang **Muling Buksan sa Container** kapag na-prompt (o patakbuhin ang *Dev Containers: Muling Buksan sa Container*).
 
 **Sa GitHub Codespaces:**
 1. I-push ang repo sa GitHub.
-2. I-click ang **Code → Codespaces → Create codespace on main**.
-3. Maghintay para mabuo ang container—handa na ang azd sa terminal.
+2. I-click ang **Code → Codespaces → Gumawa ng codespace sa main**.
+3. Hintaying mabuo ang container—handa nang gamitin ang azd sa terminal.
+
+Kung hindi makapag-download ng mga Python package ang post-create command ng repository dahil
+sa pumalyang TLS handshake, suriin muna ang network mo at ang mga tagubilin ng organisasyon.
+Kung pinagkakatiwalaan mo at pinahihintulutan kang gumamit ng pampublikong Tsinghua PyPI mirror, maaari mong
+subukang patakbuhin muli ang command nang isang beses sa terminal ng container nang hindi binabago ang configuration ng
+container:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Ipinapadala nito ang mga kahilingan para sa package sa third-party mirror na iyon at pinananatiling naka-enable ang
+pag-verify ng TLS. Opsyonal na solusyon ito; hindi ito kinakailangan.
 
 ---
 
 ## Hakbang 4: Mag-deploy Mula sa Loob ng Container
 
-Ang container ay may preinstalled na azd, kaya ang normal na workflow ay gumagana na:
+Naka-preinstall na ang azd sa container, kaya gagana lang ang karaniwang workflow:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Bakit `--use-device-code`?** Sa remote container o Codespace walang lokal na browser na pwedeng i-redirect, kaya ang device-code login ang mapagkakatiwalaang paraan. Magp-paste ka ng code sa tab ng browser para makumpleto ang pag-sign in.
+> **Bakit `--use-device-code`?** Sa remote container o Codespace, walang lokal na browser kung saan maaaring mag-redirect, kaya maaasahang paraan ang pag-login gamit ang device code. Magpe-paste ka ng code sa tab ng browser para makumpleto ang pag-sign in.
 
 ---
 
-## Karaniwang mga Problema
+## Mga Karaniwang Problema
 
 | Problema | Solusyon |
-|---------|----------|
-| Hindi makabuo ng imahe si `azd up` | Magdagdag ng `docker-in-docker` feature |
-| Nagtitigil ang browser login sa Codespaces | Gamitin ang `azd auth login --use-device-code` |
-| Magkaiba ang mga tool sa pagitan ng mga kasamahan | I-pin ang CLI sa pamamagitan ng `version` option ng azd feature at i-pin ang mga runtime ng wika |
-| Hindi ma-access ang app sa browser | Idagdag ang port sa `forwardPorts` |
+|---------|-----|
+| `azd up` hindi makabuo ng image | Idagdag ang `docker-in-docker` feature |
+| Hindi gumagana ang pag-login sa browser sa Codespaces | Gamitin ang `azd auth login --use-device-code` |
+| Magkakaiba ang mga tool ng mga kasamahan sa team | I-pin ang CLI gamit ang opsyon ng azd feature na `version` at i-pin ang mga runtime ng wika |
+| Hindi maabot ang app sa browser | Idagdag ang port sa `forwardPorts` |
 
 ---
 
 ## Buod
 
-- Ginagawa ng dev container na reproducible ang iyong azd toolchain para sa lahat.
-- Magdagdag ng azd, Azure CLI, at Docker gamit ang Dev Container *features*.
-- Itugma ang feature ng wika sa iyong app at panatilihin ang `docker-in-docker` para sa mga container host.
-- Gumamit ng device-code login kapag nasa loob ng Codespaces.
+- Ginagawang pare-parehong magagamit ng lahat ang toolchain ng azd ang dev container.
+- Idagdag ang azd, Azure CLI, at Docker gamit ang mga Dev Container *feature*.
+- Itugma ang language feature sa app mo at panatilihin ang `docker-in-docker` para sa mga container host.
+- Gumamit ng pag-login gamit ang device code kapag tumatakbo sa loob ng Codespaces.
 
 ---
 
@@ -162,15 +179,15 @@ azd up
 
 | Direksyon | Resource |
 |-----------|----------|
-| **Nakaraan** | [Magdala ng Sariling App](bring-your-own-app.md) |
-| **Bahay ng Kabanata** | [Kabanata 1: Pundasyon at Mabilis na Pagsisimula](README.md) |
-| **Susunod na Kabanata** | [Kabanata 2: AI-First Development](../chapter-02-ai-development/README.md) |
+| **Nakaraan** | [Gamitin ang Sarili Mong App](bring-your-own-app.md) |
+| **Pangunahing Pahina ng Kabanata** | [Kabanata 1: Mga Pundasyon at Mabilisang Pagsisimula](README.md) |
+| **Susunod na Kabanata** | [Kabanata 2: Pag-develop na Inuuna ang AI](../chapter-02-ai-development/README.md) |
 
-## 📖 Mga Kaugnay na Mapagkukunan
+## 📖 Mga Kaugnay na Resource
 
-- [Pag-install at Setup](installation.md)
-- [Command Cheat Sheet](../../resources/cheat-sheet.md)
-- [Opisyal na Dev Containers specification](https://containers.dev/)
+- [Pag-install at Pag-setup](installation.md)
+- [Mabilisang Gabay sa mga Command](../../resources/cheat-sheet.md)
+- [Opisyal na detalye ng Dev Containers](https://containers.dev/)
 - [azd Dev Container feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---

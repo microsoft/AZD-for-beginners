@@ -1,21 +1,21 @@
-# AZD Para sa Mga Developer ng AI
+# AZD para sa mga Developer ng AI
 
-!!! info "AUDIENCE FOR THIS WORKSHOP"
+!!! info "MGA DADALO SA WORKSHOP NA ITO"
    
-    Ang workshop na ito ay para sa sinumang nais makabuo ng mga Agentic na aplikasyon ng AI sa Microsoft Foundry sa pamamagitan ng paggamit ng mga pinakamahusay na kasangkapan at workflow. Ang workshop ay angkop para sa mga baguhan at may karanasang developer na may kaunting pamilyaridad sa Azure, mga konsepto ng AI at code ng Python. Pakisuri ang mga pre-requisites bago ka magsimula.
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
-    **Tagal:** 3-4 na oras  
-    **Antas:** Mula Baguhan hanggang Intermedyado  
+    **Duration:** 3-4 hours  
+    **Level:** Beginner to Intermediate  
 
 ---
 
 
-## Mga Kinakailangan
+## Mga Kinakailangan Bago Magsimula
 
-- Isang personal na GitHub account → [Gumawa ng isa nang libre](https://github.com/signup)
-- Isang aktibong Azure account → [Gumawa ng isa nang libre](https://aka.ms/free)
-- Pamilyaridad sa mga konsepto ng AI, pag-develop sa Python, mga command-line na tool
-- Karanasan sa VS Code at mga kasangkapan at workflow ng GitHub.
+- Isang personal na GitHub account → [Gumawa nito nang libre](https://github.com/signup)
+- Isang aktibong Azure account → [Gumawa nito nang libre](https://aka.ms/free)
+- Pamilyaridad sa mga konsepto ng AI, pag-develop gamit ang Python, at mga tool sa command line
+- Karanasan sa paggamit ng VS Code at mga tool at workflow ng GitHub.
 
 ---
 
@@ -23,38 +23,38 @@
 
 Sa pagtatapos ng workshop na ito, malalaman mo kung paano:
 
-- [X] **Gumamit ng Azure Developer CLI** → para mag-provision, mag-deploy, at pamahalaan ang iyong mga Azure resources.
-- [X] **Gamitin ang AI App Templates** → upang simulan agad ang mga proyekto ng AI Agent sa Microsoft Foundry.
-- [X] **I-configure ang Templates** → para sa mga tampok tulad ng Red Teaming, Evaluations, Tracing & Monitoring
-- [X] **I-deconstruct at Galugarin** → ang mga AZD templates at workflows gamit ang GitHub Copilot
-- [X] **I-customize at I-redeploy** → ang AI Agent starter template, ayon sa iyong mga pasadyang kinakailangan
+- [X] **Gumamit ng Azure Developer CLI** → para maglaan, mag-deploy, at mamahala ng iyong mga resource sa Azure.
+- [X] **Gumamit ng mga Template ng AI App** → para mabilis na makapagsimula sa mga proyekto ng AI Agent sa Microsoft Foundry.
+- [X] **Mag-configure ng mga Template** → para sa mga feature gaya ng Red Teaming, Evaluations, Tracing at Monitoring
+- [X] **Suriin at Tuklasin** → ang mga template at workflow ng AZD gamit ang GitHub Copilot
+- [X] **I-customize at I-deploy Muli** → ang panimulang template ng AI Agent ayon sa iyong mga kinakailangan
 
 ---
 
 ## Balangkas ng Workshop
 
-Ang workshop ay nakaayos sa mga module, na ang bawat isa ay naka-angkla sa isang hands-on na lab na pagsasanay:
+Nakaayos ang workshop bilang mga module, na bawat isa ay may praktikal na pagsasanay sa lab:
 
-1. **Panimula** - Maunawaan kung ano ang mga AZD template, at kung paano sila gumagana
-1. **Pagpili** - Tuklasin ang tamang "starter" template para sa iyong susunod na proyekto ng AI
-1. **Pagpapatunay** - I-deploy at galugarin ang template upang beripikahin na gumagana ito ayon sa ipinangako
-1. **Pag-deconstruct** - Hiwain ang template upang maunawaan ang mga bahagi at konfigurasyon nito
-1. **Konfigurasyon** - Matutong i-activate at gamitin ang iba't ibang tampok ng Microsoft Foundry
-1. **Pag-customize** - I-rekonstrak ang aplikasyon gamit ang iyong data at mga kinakailangan
-1. **Pag-teardown** - Matutong mag-deprovision ng imprastruktura at mabawi ang mga soft-deleted na resources
+1. **Panimula** - Unawain kung ano ang mga template ng AZD at kung paano gumagana ang mga ito
+1. **Pagpili** - Tuklasin ang tamang "panimulang" template para sa susunod mong proyekto sa AI
+1. **Pagpapatunay** - I-deploy at tuklasin ang template para tiyaking gumagana ito gaya ng ipinangako
+1. **Pagsusuri sa mga Bahagi** - Hatiin-hatiin ang template upang maunawaan ang mga bahagi at configuration nito
+1. **Configuration** - Alamin kung paano i-activate at gamitin ang iba't ibang feature ng Microsoft Foundry
+1. **Pag-customize** - Buuing muli ang application na isinasaalang-alang ang iyong data at mga kinakailangan
+1. **Pag-aalis** - Alamin kung paano alisin ang pagkakaloob ng imprastraktura at bawiin ang mga resource na malambot na nabura
 
 ---
 
-## Feedback & Issues
+## Feedback at mga Isyu
 
-Aktibo naming ina-update ang kurikulum upang matiyak na nagbibigay ito ng pinakamahusay na karanasan sa pagkatuto para sa mga baguhan. Pinahahalagahan ang iyong feedback.
+Palagi naming ina-update ang mga kurikulum upang matiyak na naibibigay ng mga ito ang pinakamahusay na karanasan sa pagkatuto para sa mga baguhan. Pinahahalagahan namin ang iyong feedback.
 
-1. Mag-post ng isyu sa repo na ito - i-tag ito `Workshop` para sa kaginhawaan.
-1. Sumali sa Microsoft Foundry Discord - kumonekta sa kapwa nag-aaral!
+1. Mag-post ng isyu sa repo na ito - i-tag ito `Workshop` para mas madali.
+1. Sumali sa Discord ng Microsoft Foundry - makipag-ugnayan sa mga kapwa mag-aaral!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Paunawa:
-Isinalin ang dokumentong ito gamit ang serbisyong AI na tagasalin [Co-op Translator](https://github.com/Azure/co-op-translator). Bagaman nagsusumikap kami para sa katumpakan, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatumpak. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na pinagkukunan. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasaling isinasagawa ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na magmumula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
