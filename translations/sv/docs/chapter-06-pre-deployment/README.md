@@ -1,23 +1,26 @@
-# Kapitel 6: Planering och validering före distribution
+# Kapitel 6: Planering och validering före driftsättning
 
-**📚 Kurs**: [AZD För nybörjare](../../README.md) | **⏱️ Tid**: 2-4 timmar läsning; extra tid för anpassade labbar | **⭐ Svårighetsgrad**: Mellan–Avancerad
+**📚 Kurs**: [AZD för nybörjare](../../README.md) | **⏱️ Varaktighet**: 2–4 timmars läsning; extra tid för anpassade labbar | **⭐ Komplexitet**: Medel–avancerad
 
 ---
 
 ## Översikt
 
-Det här kapitlet täcker viktiga planerings- och valideringssteg före distribution av din applikation. Lär dig undvika kostsamma misstag genom korrekt kapacitetsplanering, val av SKU och förhandskontroller.
+I det här kapitlet går vi igenom viktiga planerings- och valideringssteg innan du distribuerar programmet. Lär dig att undvika kostsamma misstag genom korrekt kapacitetsplanering, val av SKU och kontroller före driftsättning.
 
-> Kommandoriktlinjer granskade mot den publicerade `azd 1.37.2` referensen. Molndistributioner har inte körts. De längre lektionerna innehåller illustrativa fragment, inte kompletta lokala distributionsprojekt.
+> **Granskningens omfattning:** Vägledningen för kapitelkommandon har granskats mot `azd 1.37.2`
+> i november. Den separata [exempelvalideringen från december](../../examples/VALIDATION.md)
+> använder `azd 1.40.2` och visar att förhandsgranskningar och kvoter inte är kapacitetsreservationer
+> Längre lektionsfragment är inte fullständiga distributionsprojekt.
 
-## Målsättningar
+## Lärandemål
 
-När du har slutfört detta kapitel kommer du att:
-- Köra förhandskontroller före distribution
+När du har slutfört det här kapitlet kommer du att kunna:
+- Köra kontroller före driftsättning
 - Planera kapacitet och uppskatta resursbehov
 - Välja lämpliga SKU:er för kostnadsoptimering
 - Konfigurera Application Insights för övervakning
-- Förstå mönster för samordning av flera agenter och deras distributionskrav
+- Förstå samordningsmönster för flera agenter och deras distributionskrav
 
 ---
 
@@ -25,11 +28,11 @@ När du har slutfört detta kapitel kommer du att:
 
 | # | Lektion | Beskrivning | Tid |
 |---|--------|-------------|------|
-| 1 | [Förhandskontroller](preflight-checks.md) | Validera konfiguration före distribution | 15 min |
+| 1 | [Kontroller före driftsättning](preflight-checks.md) | Validera konfigurationen före driftsättning | 15 min |
 | 2 | [Kapacitetsplanering](capacity-planning.md) | Uppskatta resursbehov | 20 min |
-| 3 | [SKU-val](sku-selection.md) | Välj lämpliga prisklasser | 15 min |
+| 3 | [Val av SKU](sku-selection.md) | Välj lämpliga prisnivåer | 15 min |
 | 4 | [Application Insights](application-insights.md) | Konfigurera övervakning | 20 min |
-| 5 | [Samordningsmönster](coordination-patterns.md) | Avancerad design för multi-agent orkestrering | 60-75 min |
+| 5 | [Samordningsmönster](coordination-patterns.md) | Avancerad design för orkestrering av flera agenter | 60–75 min |
 
 ---
 
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Checklista före distribution
+## ☑️ Checklista före driftsättning
 
-### Innan `azd provision`
+### Före `azd provision`
 
-- [ ] Kvot verifierad för region
-- [ ] SKU:er valda korrekt
-- [ ] Kostnadsberäkning granskad
-- [ ] Konventionsnamngivning konsekvent
-- [ ] Säkerhet/RBAC konfigurerad
+- [ ] Kvoten har verifierats för regionen
+- [ ] Lämpliga SKU:er har valts
+- [ ] Kostnadsuppskattningen har granskats
+- [ ] Namngivningskonventionen är konsekvent
+- [ ] Säkerhet/RBAC har konfigurerats
 
-### Innan `azd deploy`
+### Före `azd deploy`
 
-- [ ] Miljövariabler satta
-- [ ] Hemligheter i Key Vault
-- [ ] Anslutningssträngar verifierade
-- [ ] Hälsokontroller konfigurerade
+- [ ] Miljövariabler har angetts
+- [ ] Hemligheter finns i Key Vault
+- [ ] Anslutningssträngar har verifierats
+- [ ] Hälsokontroller har konfigurerats
 
 ---
 
-## 💰 Guide för SKU-val
+## 💰 Guide för val av SKU
 
 | Arbetsbelastning | Utveckling | Produktion |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption eller dedikerad arbetsprofil, baserat på mätt belastning |
+| Container Apps | Förbrukning | Förbrukning eller dedikerad arbetsbelastningsprofil, baserat på uppmätt belastning |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI-modeller | Stödd pay-as-you-go-distributionstyp | Pay-as-you-go eller provisionerad genomströmning; beroende på modell/region |
-| AI Search | Gratis/Basic inom gränser | Basic eller Standard-nivå anpassad för index, repliker och frågelast |
+| Azure OpenAI-modeller | Distribueringstyp med betalning efter användning som stöds | Betalning efter användning eller provisionerad genomströmning; modell/regionsberoende |
+| AI Search | Gratis/Basic inom gränserna | Basic- eller Standard-nivå dimensionerad efter index, repliker och frågebelastning |
 
 ---
 
@@ -85,7 +88,7 @@ azd env get-values
 
 | Riktning | Kapitel |
 |-----------|---------|
-| **Föregående** | [Kapitel 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
+| **Föregående** | [Kapitel 5: Flera agenter](../chapter-05-multi-agent/README.md) |
 | **Nästa** | [Kapitel 7: Felsökning](../chapter-07-troubleshooting/README.md) |
 
 ---

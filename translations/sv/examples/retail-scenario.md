@@ -195,7 +195,6 @@ resurs- och `api.bing.microsoft.com/v7.0/search` exemplen är inte en stödjer i
 Utvärdera en nu stödd grundläggande integration i Microsoft Foundry och dess SDK, behörigheter,
 fakturering och citeringskrav; ingen är implementerad här. Det är inte en direkt ersättning för den pensionerade slutpunkten.
 
-
 ### 5. Lägg till telemetri och utvärdering
 
 Att skapa Application Insights instrumenterar inte koden. Använd stödd Azure Monitor

@@ -1,19 +1,21 @@
-# Kapitel 3: Konfiguration & Autentisering
+# Kapitel 3: Konfiguration och autentisering
 
-**📚 Kurs**: [AZD För Nybörjare](../../README.md) | **⏱️ Varaktighet**: 90-150 minuter inklusive integrationsövningar | **⭐ Svårighetsgrad**: Medelnivå
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varaktighet**: 90–150 minuter inklusive integrationsövning | **⭐ Komplexitet**: Medel
 
 ---
 
 ## Översikt
 
-Detta kapitel täcker miljökonfiguration, autentiseringsmönster och säkerhetsbästa praxis för distributioner med Azure Developer CLI.
+Det här kapitlet behandlar miljökonfiguration, autentiseringsmönster och säkerhetsrutiner för distributioner med Azure Developer CLI.
 
-> Mål för granskning av kommandon och konfiguration: `azd 1.37.2` (november 2026). Live Azure-provisionering kördes inte under granskningen.
+> **Granskningsomfattning:** Kapitelkommandona granskades mot `azd 1.37.2` i november.
+> Den separata [decembervalideringen av exempel](../../examples/VALIDATION.md) använder
+> `azd 1.40.2` och omfattar utvalda livekontroller i Azure, inte varje lektionsfragment.
 
 ## Lärandemål
 
-Genom att slutföra detta kapitel kommer du att:
-- Bemästra AZD-konfigurationshierarkin
+När du har slutfört det här kapitlet kan du:
+- Bemästra konfigurationshierarkin i AZD
 - Hantera flera miljöer (dev, staging, prod)
 - Implementera säker autentisering med hanterade identiteter
 - Konfigurera miljöspecifika inställningar
@@ -24,14 +26,14 @@ Genom att slutföra detta kapitel kommer du att:
 
 | # | Lektion | Beskrivning | Tid |
 |---|--------|-------------|------|
-| 1 | [Konfigurationsguide](configuration.md) | Miljöinställning och hantering | 30 min |
-| 2 | [Autentisering & Säkerhet](authsecurity.md) | Mönster för hanterade identiteter och RBAC | 30 min |
+| 1 | [Konfigurationsguide](configuration.md) | Konfigurera och hantera miljöer | 30 min |
+| 2 | [Autentisering och säkerhet](authsecurity.md) | Mönster för hanterad identitet och RBAC | 30 min |
 
 ---
 
 ## 🚀 Snabbstart
 
-Kör från roten av en **redan initierad azd-applikation**, inte kursrepositoryt. Använd oanvända miljönamn om dessa redan finns.
+Kör från roten av en **redan initierad azd-applikation**, inte kursens kodförråd. Använd oanvända miljönamn om dessa redan finns.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` är illustrativt: det påverkar infrastrukturen endast om din mall uttryckligen använder det. Vanliga `azd env set`-värden sparas lokalt i klartext; de är inte säker hemlagring.
+`SKU_NAME` är illustrativt: det påverkar infrastrukturen endast om din mall uttryckligen använder det. Vanliga `azd env set` värden sparas lokalt i klartext; de är inte säker lagring av hemligheter.
 
 ---
 
 ## 🔧 Konfigurationshierarki
 
-Håll tre olika konfigurationsytor isär: globala preferenser (`azd config`), projektstruktur (`azure.yaml`), och miljöspecifika värden (`azd env`). Flaggs överstyr endast de inställningar de faktiskt stöder; det finns ingen universell överlagring av godtyckliga miljövariabler på `azure.yaml` eller Bicep.
+Håll isär tre olika konfigurationsytor: globala inställningar (`azd config`), projektstruktur (`azure.yaml`), och värden per miljö (`azd env`). Flaggor åsidosätter endast de inställningar som de faktiskt stöder; det finns ingen universell överlagring av godtyckliga miljövariabler till `azure.yaml` eller Bicep.
 
 ---
 
-## 🔐 Säkerhetsbästa praxis
+## 🔐 Säkerhetsrutiner
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -93,7 +95,7 @@ az login
 
 ## 📖 Relaterade resurser
 
-- [Förhandskontroller](../chapter-06-pre-deployment/README.md)
+- [Kontroller före distribution](../chapter-06-pre-deployment/README.md)
 - [Felsökning](../chapter-07-troubleshooting/common-issues.md)
 
 ---

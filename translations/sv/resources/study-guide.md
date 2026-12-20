@@ -1,295 +1,315 @@
-# Studievägledning - Omfattande lärandemål
+# Studiehandledning – omfattande lärandemål
 
-**Navigering i lärandestigen**
-- **📚 Kursens startsida**: [AZD För nybörjare](../README.md)
-- **📖 Börja lära dig**: [Kapitel 1: Grundläggande & Snabbstart](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Framstegsuppföljning**: [Kursavslutning](../README.md#-course-completion--certification)
+**Navigering i lärvägen**
+- **📚 Kursens startsida**: [AZD för nybörjare](../README.md)
+- **📖 Börja lära dig**: [Kapitel 1: Grunder och snabbstart](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Uppföljning av framsteg**: [Slutförande av kursen](../README.md#-course-completion--certification)
 
 ## Introduktion
 
-Denna omfattande studievägledning erbjuder strukturerade lärandemål, nyckelkoncept, övningsuppgifter och bedömningsmaterial för att hjälpa dig bemästra Azure Developer CLI (azd). Använd denna guide för att följa din utveckling och säkerställa att du täckt alla viktiga ämnen.
+Den här omfattande studiehandledningen innehåller strukturerade lärandemål, nyckelbegrepp, övningar och bedömningsmaterial som hjälper dig att behärska Azure Developer CLI (azd). Använd den här handledningen för att följa dina framsteg och se till att du har gått igenom alla viktiga ämnen.
 
 ## Lärandemål
 
-Genom att slutföra denna studievägledning kommer du att:
-- Bemästra alla grundläggande och avancerade koncept för Azure Developer CLI
-- Utveckla praktiska färdigheter i att distribuera och hantera Azure-applikationer
-- Bygga förtroende för felsökning och optimering av distributioner
-- Förstå produktionsklara distributionsrutiner och säkerhetsaspekter
+När du har slutfört den här studiehandledningen kommer du att kunna:
+- Behärska alla grundläggande och avancerade begrepp i Azure Developer CLI
+- Utveckla praktiska färdigheter i att distribuera och hantera Azure-appar
+- Bygga upp självförtroende när du felsöker och optimerar distributioner
+- Förstå produktionsklara distributionsmetoder och säkerhetsöverväganden
 
 ## Läranderesultat
 
-Efter att ha slutfört alla avsnitt i denna studievägledning kommer du kunna:
-- Designa, distribuera och hantera kompletta applikationsarkitekturer med azd
-- Implementera omfattande övervakning, säkerhet och kostnadsoptimeringsstrategier
-- Felsöka komplexa distributionsproblem självständigt
+När du har slutfört alla avsnitt i den här studiehandledningen kommer du att kunna:
+- Utforma, distribuera och hantera kompletta programarkitekturer med azd
+- Implementera omfattande strategier för övervakning, säkerhet och kostnadsoptimering
+- Felsöka komplexa distributionsproblem på egen hand
 - Skapa anpassade mallar och bidra till azd-communityn
 
-## 8-Kapitels lärandesstruktur
+## Lärandestruktur med 8 kapitel
 
-### Kapitel 1: Grundläggande & Snabbstart (Vecka 1)
-**Varaktighet**: 30-45 minuter | **Svårighetsgrad**: ⭐
+Använd [den daterade valideringsposten för exempel](../examples/VALIDATION.md) tillsammans med
+den här handledningen. Baslinjen från december är **azd 1.40.2**; Foundry-paketets
+**minimikrav på version 1.37.0** är inget påstående om den senaste versionen. Ett röktest är en enkel kontroll
+av en verklig tjänst som körs, till exempel dess hälsosvar. En lyckad byggåtgärd
+bevisar inte i sig att tjänsten distribueras eller fungerar.
+
+Börja med [lärvägen för lokala appar](../examples/README.md#recommended-learning-path).
+Använd genererade indata och autentisering med Microsoft Entra-identitet, inte sparade API
+nycklar eller verkliga kunddata. Retail-stommen och externa projekt har
+separata begränsningar för implementering, paketnätverk och distribution; använd deras
+dokumenterade belägg för att välja en övning i stället för att anta att varje exempel är
+redo att köras utan ändringar.
+
+### Kapitel 1: Grunder och snabbstart (Vecka 1)
+**Tidsåtgång**: 75–120 minuter inklusive den första distributionen | **Komplexitet**: ⭐
 
 #### Lärandemål
-- Förstå kärnkoncept och terminologi i Azure Developer CLI
-- Installera och konfigurera AZD framgångsrikt på din utvecklingsplattform
-- Distribuera din första applikation med en befintlig mall
-- Navigera AZD-kommandoradsgränssnittet effektivt
+- Förstå grundläggande begrepp och terminologi i Azure Developer CLI
+- Installera och konfigurera AZD på din utvecklingsplattform
+- Distribuera din första app med en befintlig mall
+- Navigera effektivt i AZD:s kommandoradsgränssnitt
 
-#### Nyckelkoncept att bemästra
+#### Viktiga begrepp att behärska
 - AZD-projektstruktur och komponenter (azure.yaml, infra/, src/)
-- Mallbaserade distributionsarbetsflöden
-- Grundläggande miljökonfiguration
-- Hantering av resursgrupp och prenumeration
+- Mallbaserade distributionsflöden
+- Grunderna i miljökonfiguration
+- Hantering av resursgrupper och prenumerationer
 
 #### Praktiska övningar
-1. **Installationsverifiering**: Installera AZD och verifiera med `azd version`
-2. **Första distributionen**: Distribuera lyckosamt todo-nodejs-mongo-mallen
-3. **Miljöuppsättning**: Konfigurera dina första miljövariabler
-4. **Resursexploration**: Navigera i distribuerade resurser i Azure Portal
+1. **Verifiera installationen**: Installera AZD och verifiera med `azd version`
+2. **Första distributionen**: Distribuera [det lokala Flask-API:et](../../../examples/container-app/simple-flask-api) och verifiera dess hälso- och CRUD-svar; utgå inte från de arkiverade todo-mallarna
+3. **Miljökonfiguration**: Konfigurera dina första miljövariabler
+4. **Utforska resurser**: Navigera bland distribuerade resurser i Azure Portal
+5. **Utvecklingsmiljö**: Kontrollera `azd version` i [dev-containern](../docs/chapter-01-foundation/dev-containers.md); skilj mellan att avbildningen har byggts och att efterföljande konfiguration och interaktiv start har lyckats
+6. **Verifiera rensning**: Granska `azd down` för den valda miljön och bekräfta att dess resurser försvinner; rensa eller ta inte automatiskt bort projekt som används igen
 
 #### Bedömningsfrågor
 - Vilka är kärnkomponenterna i ett AZD-projekt?
-- Hur initialiserar du ett nytt projekt från en mall?
+- Hur initierar du ett nytt projekt från en mall?
 - Vad är skillnaden mellan `azd up` och `azd deploy`?
 - Hur hanterar du flera miljöer med AZD?
 
 ---
 
-### Kapitel 2: AI-First Development (Vecka 2)
-**Varaktighet**: 4-5 timmar inklusive workshop | **Svårighetsgrad**: ⭐⭐
+### Kapitel 2: AI-först-utveckling (Vecka 2)
+**Tidsåtgång**: 4–5 timmar inklusive workshopen | **Komplexitet**: ⭐⭐
 
 #### Lärandemål
-- Integrera Microsoft Foundry-tjänster med AZD arbetsflöden
-- Använda GA `microsoft.foundry` paketet med AZD 1.37.0+ för utveckling med hostad agent
-- Distribuera och konfigurera AI-drivna applikationer
-- Förstå RAG (Retrieval-Augmented Generation) implementeringsmönster
-- Hantera AI-modellsdistributioner och skalning
+- Integrera Microsoft Foundry-tjänster med AZD-arbetsflöden
+- Använd det allmänt tillgängliga `microsoft.foundry` paketet med AZD 1.37.0 eller senare för utveckling med värdbaserade agenter
+- Distribuera och konfigurera AI-drivna appar
+- Förstå RAG- (mönster för Retrieval-Augmented Generation) implementation
+- Hantera distribution och skalning av AI-modeller
 
-#### Nyckelkoncept att bemästra
-- Microsoft Foundry Models serviceintegration och API-hantering
-- AI Search-konfiguration och vektorindexering
+#### Viktiga begrepp att behärska
+- Integration av Microsoft Foundry Models-tjänsten och API-hantering
+- Konfiguration av AI Search och vektorindexering
 - Strategier för modelldistribution och kapacitetsplanering
-- AI-applikationsövervakning och prestandaoptimering
-- Lokal Agent Inspector jämfört med molnspår, källkoddistribution och utvärderingsresurser i versionshantering
+- Övervakning av AI-appar och prestandaoptimering
+- Local Agent Inspector jämfört med molnspårningar, distribution av källkod och utvärderingstillgångar i versionshantering
 
 #### Praktiska övningar
-1. **AI Chat-distribution**: Distribuera azure-search-openai-demo-mallen
-2. **RAG-implementering**: Konfigurera dokumentindexering och hämtning
-3. **Modellkonfiguration**: Ställ in flera AI-modeller med olika syften
+1. **Chatt utan lösenord**: Följ [det lokala chatt-CLI:et](../../../examples/azure-openai-chat) för att etablera dess dedikerade resurser och verifiera ett syntetiskt svar och konversationshistorik
+2. **Valfritt RAG-projekt**: Granska [distributionsplanen för Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) innan du indexerar genererade dokument; byggandet av backend-avbildningen intygar inte att hela appen fungerar
+3. **Modellkonfiguration**: Konfigurera flera AI-modeller med olika användningsområden
 4. **AI-övervakning**: Implementera Application Insights för AI-arbetsbelastningar
-5. **GA Hostad Agent**: Följ [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); jämför lokala och molnsvar, granska ett utvärderingsresultat och verifiera ägarskap av rensning
+5. **Värdbaserad agent med allmän tillgänglighet**: Följ [genomgången av den värdbaserade agenten](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); jämför lokala svar med molnsvar, granska ett utvärderingsresultat och kontrollera vem som ansvarar för rensningen
 
 #### Bedömningsfrågor
 - Hur konfigurerar du Microsoft Foundry Models-tjänster i en AZD-mall?
-- Vilka är nyckelkomponenterna i en RAG-arkitektur?
-- Hur hanterar du AI-modellernas kapacitet och skalning?
-- Vilka övervakningsmått är viktiga för AI-applikationer?
+- Vilka är huvudkomponenterna i en RAG-arkitektur?
+- Hur hanterar du kapacitet och skalning för AI-modeller?
+- Vilka övervakningsmått är viktiga för AI-appar?
 - Vilka tillägg ingår i `microsoft.foundry`, och varför installeras utvärderingar separat?
-- Varför genererar lokala agenttester fortfarande kostnader för Azure-modeller?
+- Varför medför lokala agenttester fortfarande kostnader för Azure-modeller?
 - Vad lämnar `azd down` kvar när du återanvänder ett befintligt Foundry-projekt?
+- Varför innebär ett fungerande lokalt chatt-CLI inte att en värdbaserad agent eller RAG-app har distribuerats?
 
 ---
 
-### Kapitel 3: Konfiguration & Autentisering (Vecka 3)
-**Varaktighet**: 45-60 minuter | **Svårighetsgrad**: ⭐⭐
+### Kapitel 3: Konfiguration och autentisering (Vecka 3)
+**Tidsåtgång**: 90–150 minuter inklusive integrationsövning | **Komplexitet**: ⭐⭐
 
 #### Lärandemål
-- Bemästra miljökonfiguration och hanteringsstrategier
+- Behärska strategier för miljökonfiguration och miljöhantering
 - Implementera säkra autentiseringsmönster och hanterad identitet
-- Organisera resurser med korrekta namngivningskonventioner
-- Konfigurera multi-miljödistributioner (dev, staging, prod)
+- Organisera resurser med lämpliga namngivningskonventioner
+- Konfigurera distributioner med flera miljöer (dev, staging, prod)
 
-#### Nyckelkoncept att bemästra
-- Miljöhierarki och konfigurationsprioritering
-- Hanterad identitet och autentisering med service principals
-- Key Vault-integrering för helhetshantering av secrets
-- Parameterhantering specifik för miljö
+#### Viktiga begrepp att behärska
+- Miljöernas hierarki och konfigurationsprioritet
+- Autentisering med hanterad identitet och tjänstehuvudnamn
+- Key Vault-integrering för hantering av hemligheter
+- Hantering av miljöspecifika parametrar
 
 #### Praktiska övningar
-1. **Multi-miljöuppsättning**: Konfigurera dev, staging och prod-miljöer
+1. **Konfiguration av flera miljöer**: Konfigurera dev-, staging- och prod-miljöer
 2. **Säkerhetskonfiguration**: Implementera autentisering med hanterad identitet
-3. **Secrets-hantering**: Integrera Azure Key Vault för känsliga data
+3. **Hantering av hemligheter**: Integrera Azure Key Vault för känsliga data
 4. **Parameterhantering**: Skapa miljöspecifika konfigurationer
 
 #### Bedömningsfrågor
 - Hur konfigurerar du olika miljöer med AZD?
-- Vilka är fördelarna med hanterad identitet jämfört med service principals?
-- Hur hanterar du applikationshemligheter säkert?
-- Vad är konfigurationshierarkin i AZD?
+- Vilka är fördelarna med att använda hanterad identitet i stället för tjänstehuvudnamn?
+- Hur hanterar du programhemligheter på ett säkert sätt?
+- Hur ser konfigurationshierarkin ut i AZD?
 
 ---
 
-### Kapitel 4: Infrastruktur som kod & distribution (Vecka 4-5)
-**Varaktighet**: 1-1,5 timmar | **Svårighetsgrad**: ⭐⭐⭐
+### Kapitel 4: Infrastruktur som kod och distribution (Vecka 4–5)
+**Tidsåtgång**: 2–3 timmars läsning; avsätt extra tid för distributionen | **Komplexitet**: ⭐⭐⭐
 
 #### Lärandemål
 - Skapa och anpassa Bicep-infrastrukturmallar
 - Implementera avancerade distributionsmönster och arbetsflöden
-- Förstå resurstilldelningsstrategier
-- Designa skalbara multi-tjänstarkitekturer
+- Förstå strategier för etablering av resurser
+- Utforma skalbara arkitekturer med flera tjänster
 
-- Distribuera containeriserade applikationer med Azure Container Apps och AZD
+- Distribuera containerbaserade appar med Azure Container Apps och AZD
 
 
-#### Nyckelkoncept att bemästra
-- Struktur för Bicep-mallar och bästa praxis
+#### Viktiga begrepp att behärska
+- Bicep-mallstruktur och bästa praxis
 - Resursberoenden och distributionsordning
-- Parameterfiler och mallmodularitet
-- Anpassade hooks och distributionsautomatisering
+- Parameterfiler och modularitet i mallar
+- Anpassade hooks och automatisering av distribution
 - Distributionsmönster för containerappar (snabbstart, produktion, mikrotjänster)
 
 #### Praktiska övningar
-1. **Egen mallskapande**: Bygg en applikationsmall för flera tjänster
-2. **Bicep-mästerskap**: Skapa modulära, återanvändbara komponenter för infrastruktur
-3. **Distributionsautomatisering**: Implementera pre/post-distributionshooks
-4. **Arkitekturdesign**: Distribuera komplex mikrotjänstarkitektur
-5. **Container-App-distribution**: Distribuera exemplen [Simple Flask API](../../../examples/container-app/simple-flask-api) och [Microservices Architecture](../../../examples/container-app/microservices) med AZD
+1. **Skapa en anpassad mall**: Bygg en mall för en app med flera tjänster
+2. **Bemästra Bicep**: Skapa modulära, återanvändbara infrastrukturkomponenter
+3. **Automatisering av distribution**: Implementera hooks före/och efter distribution
+4. **Arkitekturdesign**: Distribuera en komplex mikrotjänstarkitektur
+5. **Distribution av containerappar**: Distribuera [det enkla Flask-API:et](../../../examples/container-app/simple-flask-api) och [exemplen på mikrotjänstarkitektur](../../../examples/container-app/microservices) med AZD
 
 #### Bedömningsfrågor
 - Hur skapar du anpassade Bicep-mallar för AZD?
-- Vilka är bästa praxis för att organisera infrastrukturkod?
+- Vilken är bästa praxis för att organisera infrastrukturkod?
 - Hur hanterar du resursberoenden i mallar?
 - Vilka distributionsmönster stöder uppdateringar utan driftstopp?
 
 ---
 
-### Kapitel 5: Multi-Agent AI-lösningar (Vecka 6-7)
-**Varaktighet**: 2-3 timmar | **Svårighetsgrad**: ⭐⭐⭐⭐
+### Kapitel 5: AI-lösningar med flera agenter (Vecka 6–7)
+**Tidsåtgång**: 2–3 timmar | **Komplexitet**: ⭐⭐⭐⭐
 
 #### Lärandemål
-- Designa och implementera multi-agent AI-arkitekturer
-- Orkestrera agentkoordination och kommunikation
-- Distribuera produktionsklara AI-lösningar med övervakning
-- Förstå agent-specialisering och arbetsflödesmönster
-- Integrera containeriserade mikrotjänster som del av multi-agentlösningar
+- Utforma och implementera AI-arkitekturer med flera agenter
+- Samordna agenters samverkan och kommunikation
+- Identifiera det implementerings- och övervakningsarbete som krävs före produktion
+- Förstå agenters specialisering och arbetsflödesmönster
+- Integrera containerbaserade mikrotjänster som en del av lösningar med flera agenter
 
-#### Nyckelkoncept att bemästra
-- Multi-agentarkitekturmönster och designprinciper
-- Agentkommunikationsprotokoll och dataflöde
-- Lastbalansering och skalningsstrategier för AI-agenter
-- Produktionsövervakning för multi-agent-system
-- Service-till-service-kommunikation i containeriserade miljöer
+#### Viktiga begrepp att behärska
+- Arkitekturmönster och designprinciper för flera agenter
+- Kommunikationsprotokoll och dataflöde mellan agenter
+- Strategier för lastbalansering och skalning av AI-agenter
+- Produktionsövervakning av system med flera agenter
+- Kommunikation mellan tjänster i containerbaserade miljöer
 
 #### Praktiska övningar
-1. **Granskning av detaljhandelsarkitektur**: Analysera detaljhandelsblåtrycket och identifiera vilka applikationskomponenter som måste implementeras före distribution
-2. **Agentanpassning**: Modifiera beteende för Customer- och Inventory-agenter
-3. **Arkitekturskalning**: Implementera lastbalansering och automatisk skalning
-4. **Produktionsövervakning**: Ställ in omfattande övervakning och aviseringar
-5. **Mikrotjänsteintegration**: Utöka exemplet [Microservices Architecture](../../../examples/container-app/microservices) för att stödja agentbaserade arbetsflöden
+1. **Granskning av retail-arkitekturen**: Analysera retail-ritningen och identifiera vilka appkomponenter som måste implementeras före distribution
+2. **Agentdesign**: Beskriv beteendet för Customer- och Inventory-agenterna som implementeringsarbete; retail-containrarna innehåller ingen agentkod
+3. **Skalning av arkitektur**: Ta fram tester för lastbalansering och redundans i stället för att anta att de redan finns
+4. **Produktionsövervakning**: Definiera krav på övervakning och aviseringar; etablering av Application Insights innebär inte att en app instrumenteras
+5. **Integrering av mikrotjänster**: Utöka [exemplet med mikrotjänstarkitektur](../../../examples/container-app/microservices) så att det stöder agentbaserade arbetsflöden
+6. **Valfri modellkontroll**: Granska retail-projektets [syntetiska inferenskontroll](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) efter separat godkänd etablering; alla fyra distributionerna krävs, och modellsinferens är inte ett agenttest från början till slut
 
 #### Bedömningsfrågor
-- Hur designar du effektiva kommunikationsmönster för multi-agenter?
-- Vilka är nyckelöverväganden för skalning av AI-agentarbetsbelastningar?
-- Hur övervakar och felsöker du multi-agent AI-system?
+- Hur utformar du effektiva kommunikationsmönster för flera agenter?
+- Vilka är de viktigaste övervägandena när AI-agenters arbetsbelastning skalas?
+- Hur övervakar och felsöker du AI-system med flera agenter?
 - Vilka produktionsmönster säkerställer tillförlitlighet för AI-agenter?
 
 ---
 
 ### Kapitel 6: Validering och planering före distribution (Vecka 8)
-**Varaktighet**: 1 timme | **Svårighetsgrad**: ⭐⭐
+**Tidsåtgång**: 2–4 timmars läsning; avsätt extra tid för anpassade labbövningar | **Komplexitet**: ⭐⭐
 
 #### Lärandemål
-- Utför omfattande kapacitetsplanering och resursvalidering
-- Välj optimala Azure SKU:er för kostnadseffektivitet
-- Implementera automatiserade förhandskontroller och valideringar
-- Planera distributioner med kostnadsoptimeringsstrategier
+- Genomföra omfattande kapacitetsplanering och resursvalidering
+- Välja optimala Azure-SKU:er för kostnadseffektivitet
+- Implementera automatiserade kontroller och validering före distribution
+- Planera distributioner med strategier för kostnadsoptimering
 
-#### Nyckelkoncept att bemästra
+#### Viktiga begrepp att behärska
 - Azure-resurskvoter och kapacitetsbegränsningar
-- Kriterier för SKU-val och kostnadsoptimering
+- Kriterier för val av SKU och kostnadsoptimering
 - Automatiserade valideringsskript och tester
 - Distributionsplanering och riskbedömning
 
 #### Praktiska övningar
-1. **Kapacitetsanalys**: Analysera resursbehov för dina applikationer
-2. **SKU-optimering**: Jämför och välj kostnadseffektiva servicetyper
-3. **Automatisering av validering**: Implementera förhandskontrollskript för distribution
-4. **Kostnadsplanering**: Skapa kostnadsberäkningar och budgetar för distribution
+1. **Kapacitetsanalys**: Analysera resursbehoven för dina appar
+2. **SKU-optimering**: Jämför och välj kostnadseffektiva tjänstenivåer
+3. **Automatiserad validering**: Implementera kontrollskript före distribution
+4. **Kostnadsplanering**: Ta fram kostnadsberäkningar och budgetar för distribution
 
 #### Bedömningsfrågor
 - Hur validerar du Azure-kapacitet före distribution?
-- Vilka faktorer påverkar beslut om SKU-val?
+- Vilka faktorer påverkar valet av SKU?
 - Hur automatiserar du validering före distribution?
 - Vilka strategier hjälper till att optimera distributionskostnader?
+- Varför kan ARM-validering och tillgänglig modellkvot godkännas samtidigt som en tjänst ändå avvisar etableringen?
+- Vad ska du göra när Azure rapporterar en begränsning på kontonivå för etablering i stället för kapacitetsbrist?
 
 ---
 
-### Kapitel 7: Felsökning & Debugging (Vecka 9)
-**Varaktighet**: 1-1,5 timmar | **Svårighetsgrad**: ⭐⭐
+### Kapitel 7: Felsökning och felavhjälpning (Vecka 9)
+**Tidsåtgång**: 1–1,5 timmar | **Komplexitet**: ⭐⭐
 
 #### Lärandemål
 - Utveckla systematiska felsökningsmetoder för AZD-distributioner
-- Lös vanliga distributions- och konfigurationsproblem
-- Debugga AI-specifika problem och prestandafrågor
-- Implementera övervakning och avisering för proaktiv felupptäckt
+- Lösa vanliga distributions- och konfigurationsproblem
+- Felsöka AI-specifika problem och prestandaproblem
+- Implementera övervakning och aviseringar för proaktiv problemidentifiering
 
-#### Nyckelkoncept att bemästra
+#### Viktiga begrepp att behärska
 - Diagnostiktekniker och loggningsstrategier
-- Vanliga felmönster och deras lösningar
+- Vanliga felmönster och lösningar
 - Prestandaövervakning och optimering
-- Incidentrespons och återhämtningsrutiner
+- Incidenthantering och återställningsrutiner
 
 #### Praktiska övningar
-1. **Diagnostiska färdigheter**: Öva med avsiktligt trasiga distributioner
+1. **Diagnostiska färdigheter**: Öva med avsiktligt felkonfigurerade distributioner
 2. **Logganalys**: Använd Azure Monitor och Application Insights effektivt
-3. **Prestandatuning**: Optimera långsamt presterande applikationer
-4. **Återhämtningsrutiner**: Implementera backup och katastrofåterställning
+3. **Prestandaoptimering**: Optimera appar med låg prestanda
+4. **Återställningsrutiner**: Implementera säkerhetskopiering och haveriberedskap
+5. **Säker felhantering**: Redigera bort privata diagnostikuppgifter; avbryt och kontakta Azure-supporten vid en etableringsbegränsning på tjänstesidan i stället för att ändra identiteter, regioner eller API:er för att kringgå den
 
 #### Bedömningsfrågor
-- Vilka är de vanligaste misslyckandena vid AZD-distribution?
+- Vilka är de vanligaste AZD-distributionsfelen?
 - Hur felsöker du autentiserings- och behörighetsproblem?
-- Vilka övervakningsstrategier hjälper till att förhindra problem i produktion?
-- Hur optimerar du applikationsprestanda i Azure?
+- Vilka övervakningsstrategier hjälper till att förebygga produktionsproblem?
+- Hur optimerar du programprestanda i Azure?
 
 ---
 
-### Kapitel 8: Produktions- & företagsmönster (Vecka 10-11)
-**Varaktighet**: 2-3 timmar | **Svårighetsgrad**: ⭐⭐⭐⭐
+### Kapitel 8: Produktions- och företagsmönster (Vecka 10–11)
+**Tidsåtgång**: 2–3 timmar | **Komplexitet**: ⭐⭐⭐⭐
 
 #### Lärandemål
-- Implementera företagsklassade distributionsstrategier
-- Designa säkerhetsmönster och efterlevnadsramverk
+- Implementera distributionsstrategier på företagsnivå
+- Utforma säkerhetsmönster och ramverk för regelefterlevnad
 - Etablera övervakning, styrning och kostnadshantering
-- Skapa skalbara CI/CD-pipelines med AZD-integration
-- Tillämpa bästa praxis för produktion av container-appdistributions (säkerhet, övervakning, kostnad, CI/CD)
+- Skapa skalbara CI/CD-pipelines med AZD-integrering
+- Tillämpa bästa praxis för distribution av containerappar i produktion (säkerhet, övervakning, kostnad, CI/CD)
 
-#### Nyckelkoncept att bemästra
-- Företagssäkerhets- och efterlevnadskrav
-- Styrningsramverk och policyimplementering
+#### Viktiga begrepp att behärska
+- Krav på säkerhet och regelefterlevnad för företag
+- Ramverk för styrning och implementering av principer
 - Avancerad övervakning och kostnadshantering
-- CI/CD-integration och automatiserade distributionspipelines
-- Blue-green- och canary-distributionsstrategier för containeriserade arbetsbelastningar
+- CI/CD-integrering och automatiserade distributionspipelines
+- Blue-green- och canary-distributionsstrategier för containerbaserade arbetsbelastningar
 
 #### Praktiska övningar
-1. **Företagssäkerhet**: Implementera omfattande säkerhetsmönster
-2. **Styrningsramverk**: Sätt upp Azure Policy och resursstyrning
-3. **Avancerad övervakning**: Skapa dashboards och automatiserade aviseringar
-4. **CI/CD-integration**: Bygg automatiserade distributionspipelines
-5. **Produktionscontainerappar**: Tillämpa säkerhet, övervakning och kostnadsoptimering på [Microservices Architecture](../../../examples/container-app/microservices)-exemplet
+1. **Säkerhet för företag**: Implementera omfattande säkerhetsmönster
+2. **Ramverk för styrning**: Konfigurera Azure Policy och resurshantering
+3. **Avancerad övervakning**: Skapa instrumentpaneler och automatiserade aviseringar
+4. **CI/CD-integrering**: Bygg automatiserade distributionspipelines
+5. **Container Apps i produktion**: Tillämpa säkerhet, övervakning och kostnadsoptimering på [Mikrotjänstarkitektur](../../../examples/container-app/microservices) exemplet
 
 #### Bedömningsfrågor
-- Hur implementerar du företagsäkerhet i AZD-distributioner?
+- Hur implementerar du företagssäkerhet i AZD-distributioner?
 - Vilka styrningsmönster säkerställer efterlevnad och kostnadskontroll?
-- Hur designar du skalbar övervakning för produktionssystem?
-- Vilka CI/CD-mönster fungerar bäst med AZD-arbetsflöden?
+- Hur utformar du skalbar övervakning för produktionssystem?
+- Vilka CI-/CD-mönster fungerar bäst med AZD-arbetsflöden?
 
 #### Lärandemål
-- Förstå grunderna och kärnbegreppen i Azure Developer CLI
-- Installera och konfigurera azd framgångsrikt i din utvecklingsmiljö
-- Genomföra din första distribution med en befintlig mall
-- Navigera i azd-projektstrukturen och förstå nyckelkomponenter
+- Förstå grunderna och kärnkoncepten i Azure Developer CLI
+- Installera och konfigurera azd på din utvecklingsmiljö
+- Genomför din första distribution med en befintlig mall
+- Navigera i azd-projektstrukturen och förstå viktiga komponenter
 
-#### Nyckelbegrepp att bemästra
+#### Viktiga koncept att behärska
 - Mallar, miljöer och tjänster
-- azure.yaml konfigurationsstruktur
+- Strukturen i konfigurationen azure.yaml
 - Grundläggande azd-kommandon (init, up, down, deploy)
-- Infrastruktur som kod-principer
-- Azure-autentisering och auktorisering
+- Principer för infrastruktur som kod
+- Autentisering och auktorisering i Azure
 
-#### Övningar
+#### Praktiska övningar
 
-**Övning 1.1: Installation och uppsättning**
+**Övning 1.1: Installation och konfiguration**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -301,12 +321,12 @@ Efter att ha slutfört alla avsnitt i denna studievägledning kommer du kunna:
 
 **Övning 1.2: Första distributionen**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Övning 1.3: Analys av projektstruktur**
@@ -319,15 +339,15 @@ Analyze the following components:
 ```
 
 #### Självbedömningsfrågor
-1. Vilka är de tre kärnbegreppen i azd-arkitekturen?
-2. Vad är syftet med azure.yaml-filen?
+1. Vilka är de tre centrala koncepten i azd-arkitekturen?
+2. Vad är syftet med filen azure.yaml?
 3. Hur hjälper miljöer till att hantera olika distributionsmål?
 4. Vilka autentiseringsmetoder kan användas med azd?
 5. Vad händer när du kör `azd up` för första gången?
 
 ---
 
-## Framstegsspårning och bedömningsramverk
+## Ramverk för uppföljning av framsteg och bedömning
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -356,30 +376,30 @@ Analyze the following components:
 ```
 
 #### Självbedömningsfrågor
-1. Hur hanterar azd prioritering av miljövariabler?
-2. Vad är distributionskrokar och när bör du använda dem?
+1. Hur hanterar azd företrädesordningen för miljövariabler?
+2. Vad är distributionshooks och när bör du använda dem?
 3. Hur konfigurerar du olika SKU:er för olika miljöer?
-4. Vilka säkerhetskonsekvenser har olika autentiseringsmetoder?
-5. Hur hanterar du hemligheter och känslig konfigurationsdata?
+4. Vilka säkerhetskonsekvenser får olika autentiseringsmetoder?
+5. Hur hanterar du hemligheter och känsliga konfigurationsdata?
 
-### Modul 3: Distribution och provisionering (Vecka 4)
+### Modul 3: Distribution och etablering (Vecka 4)
 
 #### Lärandemål
-- Bemästra distributionsarbetsflöden och bästa praxis
-- Förstå Infrastruktur som kod med Bicep-mallar
-- Implementera komplexa multi-tjänstarkitekturer
-- Optimera distributionsprestanda och tillförlitlighet
+- Behärska distributionsarbetsflöden och bästa praxis
+- Förstå infrastruktur som kod med Bicep-mallar
+- Implementera komplexa arkitekturer med flera tjänster
+- Optimera distributionens prestanda och tillförlitlighet
 
-#### Nyckelbegrepp att bemästra
-- Bicep-mallstruktur och moduler
-- Resursberoenden och ordning
-- Distributionsstrategier (blå-grön, successiva uppdateringar)
-- Multi-regiondistributioner
-- Databasmigrationer och datahantering
+#### Viktiga koncept att behärska
+- Bicep-mallars struktur och moduler
+- Resursberoenden och ordningsföljd
+- Distributionsstrategier (blue-green, löpande uppdateringar)
+- Distributioner i flera regioner
+- Databasmigreringar och datahantering
 
-#### Övningar
+#### Praktiska övningar
 
-**Övning 3.1: Anpassad Infrastruktur**
+**Övning 3.1: Anpassad infrastruktur**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Övning 3.2: Multi-tjänstapplikation**
+**Övning 3.2: Applikation med flera tjänster**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -409,27 +429,27 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Självutvärderingsfrågor
-1. Vilka är fördelarna med att använda Bicep jämfört med ARM-mallar?
-2. Hur hanterar du databas-migrationer i azd-distributioner?
-3. Vilka strategier finns för distributioner utan driftstopp?
+#### Självbedömningsfrågor
+1. Vilka fördelar har Bicep jämfört med ARM-mallar?
+2. Hur hanterar du databasmigreringar i azd-distributioner?
+3. Vilka strategier finns för distributioner utan avbrott?
 4. Hur hanterar du beroenden mellan tjänster?
-5. Vilka överväganden finns för multi-regiondistributioner?
+5. Vad bör man tänka på vid distributioner i flera regioner?
 
 ### Modul 4: Validering före distribution (Vecka 5)
 
 #### Lärandemål
 - Implementera omfattande kontroller före distribution
-- Bemästra kapacitetsplanering och resursvalidering
+- Behärska kapacitetsplanering och resursvalidering
 - Förstå SKU-val och kostnadsoptimering
-- Bygg automatiserade valideringspipelines
+- Skapa automatiserade valideringspipelines
 
-#### Nyckelkoncept att bemästra
-- Begränsningar och kvoter för Azure-resurser
-- Kriterier för val av SKU och kostnadseffekter
+#### Viktiga koncept att behärska
+- Azure-resurskvoter och begränsningar
+- Kriterier för SKU-val och kostnadskonsekvenser
 - Automatiserade valideringsskript och verktyg
 - Metoder för kapacitetsplanering
-- Prestandatest och optimering
+- Prestandatestning och optimering
 
 #### Praktiska övningar
 
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Övning 4.2: Pre-flight validering**
+**Övning 4.2: Validering före distribution**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -463,27 +483,27 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Självutvärderingsfrågor
+#### Självbedömningsfrågor
 1. Vilka faktorer bör påverka beslut om SKU-val?
-2. Hur validerar du tillgång på Azure-resurser innan distribution?
-3. Vilka är huvudkomponenterna i ett pre-flight kontrollsystem?
+2. Hur validerar du tillgängligheten för Azure-resurser före distribution?
+3. Vilka är de viktigaste komponenterna i ett system för kontroller före distribution?
 4. Hur uppskattar och kontrollerar du distributionskostnader?
-5. Vilken övervakning är avgörande för kapacitetsplanering?
+5. Vilken övervakning är nödvändig för kapacitetsplanering?
 
-### Modul 5: Felsökning och Debugging (Vecka 6)
+### Modul 5: Felsökning och avlusning (Vecka 6)
 
 #### Lärandemål
-- Bemästra systematiska felsökningsmetoder
-- Utveckla expertis i debug av komplexa distributionsproblem
-- Implementera omfattande övervakning och larm
-- Bygg procedurer för incidenthantering och återställning
+- Behärska systematiska felsökningsmetoder
+- Utveckla expertis i att felsöka komplexa distributionsproblem
+- Implementera omfattande övervakning och aviseringar
+- Skapa rutiner för incidenthantering och återställning
 
-#### Nyckelkoncept att bemästra
+#### Viktiga koncept att behärska
 - Vanliga mönster för distributionsfel
-- Tekniker för logganalys och korrelation
+- Logganalys och korrelationstekniker
 - Prestandaövervakning och optimering
-- Säkerhetsincidentdetektion och åtgärd
-- Katastrofåterställning och kontinuitet för verksamheten
+- Upptäckt och hantering av säkerhetsincidenter
+- Katastrofåterställning och verksamhetskontinuitet
 
 #### Praktiska övningar
 
@@ -517,31 +537,31 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Självutvärderingsfrågor
-1. Vad är den systematiska metoden för felsökning av azd-distributioner?
-2. Hur korrelerar du loggar över flera tjänster och resurser?
-3. Vilka övervakningsmått är mest kritiska för tidig problemupptäckt?
-4. Hur implementerar du effektiva katastroförebyggande procedurer?
-5. Vilka är nyckelkomponenterna i en incidenthanteringsplan?
+#### Självbedömningsfrågor
+1. Vilket systematiskt tillvägagångssätt bör användas för att felsöka azd-distributioner?
+2. Hur korrelerar du loggar mellan flera tjänster och resurser?
+3. Vilka övervakningsmått är viktigast för att upptäcka problem tidigt?
+4. Hur implementerar du effektiva rutiner för katastrofåterställning?
+5. Vilka är de viktigaste komponenterna i en incidenthanteringsplan?
 
-### Modul 6: Avancerade ämnen och bästa praxis (Vecka 7-8)
+### Modul 6: Avancerade ämnen och bästa praxis (Vecka 7–8)
 
 #### Lärandemål
-- Implementera företagsklassade distributionsmönster
-- Bemästra CI/CD-integration och automation
+- Implementera distributionsmönster för företag
+- Behärska integrering av CI-/CD och automatisering
 - Utveckla anpassade mallar och bidra till communityn
-- Förstå avancerade säkerhets- och efterlevnadskrav
+- Förstå avancerade krav på säkerhet och regelefterlevnad
 
-#### Nyckelkoncept att bemästra
-- Mönster för CI/CD-pipelineintegration
+#### Viktiga koncept att behärska
+- CI-/CD-pipelines och integrationsmönster
 - Utveckling och distribution av anpassade mallar
-- Företagsstyrning och efterlevnad
+- Styrning och efterlevnad för företag
 - Avancerade nätverks- och säkerhetskonfigurationer
 - Prestandaoptimering och kostnadshantering
 
 #### Praktiska övningar
 
-**Övning 6.1: CI/CD-integration**
+**Övning 6.1: CI-/CD-integration**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Övning 6.2: Utveckling av anpassad mall**
+**Övning 6.2: Utveckling av anpassade mallar**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Övning 6.3: Företagsimplementering**
+**Övning 6.3: Implementering i företag**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,295 +591,295 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Självutvärderingsfrågor
-1. Hur integrerar du azd i befintliga CI/CD-flöden?
-2. Vilka är viktiga överväganden för utveckling av anpassade mallar?
+#### Självbedömningsfrågor
+1. Hur integrerar du azd i befintliga CI-/CD-arbetsflöden?
+2. Vilka är de viktigaste aspekterna att tänka på vid utveckling av anpassade mallar?
 3. Hur implementerar du styrning och efterlevnad i azd-distributioner?
-4. Vilka är bästa praxis för företagsstorskaliga distributioner?
+4. Vilken bästa praxis gäller för distributioner i företagsskala?
 5. Hur bidrar du effektivt till azd-communityn?
 
 ## Praktiska projekt
 
-### Projekt 1: Personlig portföljsajt
-**Komplexitet**: Nybörjare  
-**Varaktighet**: 1-2 veckor
+### Projekt 1: Personlig portföljwebbplats
+**Svårighetsgrad**: Nybörjare  
+**Varaktighet**: 1–2 veckor
 
-Bygg och distribuera en personlig portföljsajt med:
-- Statisk webbplatsvärd på Azure Storage
-- Anpassad domänkonfiguration
+Bygg och distribuera en personlig portföljwebbplats med hjälp av:
+- Statisk webbplatshotellösning på Azure Storage
+- Konfiguration av anpassad domän
 - CDN-integration för global prestanda
 - Automatiserad distributionspipeline
 
 **Leveranser**:
 - Fungerande webbplats distribuerad på Azure
-- Anpassad azd-mall för portföljdistributioner
+- Anpassad azd-mall för distribution av portföljwebbplatser
 - Dokumentation av distributionsprocessen
-- Kostnadsanalys och optimeringsrekommendationer
+- Kostnadsanalys och rekommendationer för optimering
 
 ### Projekt 2: Uppgiftshanteringsapplikation
-**Komplexitet**: Mellanliggande  
-**Varaktighet**: 2-3 veckor
+**Svårighetsgrad**: Medel  
+**Varaktighet**: 2–3 veckor
 
-Skapa en fullstack-uppgiftshanteringsapplikation med:
-- React frontend distribuerad till App Service
+Skapa en uppgiftshanteringsapplikation med full stack och:
+- React-frontend distribuerad till App Service
 - Node.js API-backend med autentisering
-- PostgreSQL-databas med migrationer
-- Application Insights-övervakning
+- PostgreSQL-databas med migreringar
+- Övervakning med Application Insights
 
 **Leveranser**:
 - Komplett applikation med användarautentisering
-- Databasschema och migrationsskript
-- Övervakningsinstrumentpaneler och larmregler
-- Konfiguration för distribution i flera miljöer
+- Databasschema och migreringsskript
+- Övervakningsinstrumentpaneler och aviseringsregler
+- Distributionskonfiguration för flera miljöer
 
-### Projekt 3: Mikrotjänstbaserad e-handelsplattform
-**Komplexitet**: Avancerad  
-**Varaktighet**: 4-6 veckor
+### Projekt 3: E-handelsplattform med mikrotjänster
+**Svårighetsgrad**: Avancerad  
+**Varaktighet**: 4–6 veckor
 
-Designa och implementera en mikrotjänstbaserad e-handelsplattform:
-- Flera API-tjänster (katalog, order, betalningar, användare)
+Utforma och implementera en e-handelsplattform baserad på mikrotjänster:
+- Flera API-tjänster (katalog, beställningar, betalningar, användare)
 - Meddelandeköintegration med Service Bus
 - Redis-cache för prestandaoptimering
 - Omfattande loggning och övervakning
 
-**Referensexempel**: Se [Microservices Architecture](../../../examples/container-app/microservices) för ett exempel med två tjänster, lärandeexempel och distributionsguide. Köer, persistens, autentisering, betalningshantering och produktionsanpassning är separata projekt.
+**Referensexempel**: Se [Mikrotjänstarkitektur](../../../examples/container-app/microservices) för ett exempel med två tjänster för inlärning och en distributionsguide. Köer, beständig lagring, autentisering, betalningshantering och produktionshärdning är separata projektuppgifter.
 
 **Leveranser**:
 - Komplett mikrotjänstarkitektur
-- Kommunikationsmönster mellan tjänster
-- Prestandatest och optimering
-- Produktionsfärdig säkerhetsimplementering
+- Mönster för kommunikation mellan tjänster
+- Prestandatestning och optimering
+- Säkerhetsimplementation redo för produktion
 
 ## Bedömning och certifiering
 
 ### Kunskapskontroller
 
-Slutför dessa bedömningar efter varje modul:
+Genomför dessa bedömningar efter varje modul:
 
-**Modul 1 Bedömning**: Grundläggande koncept och installation
-- Flervalsfrågor om centrala begrepp
-- Praktiska installations- och konfigurationsuppgifter
+**Bedömning av modul 1**: Grundläggande koncept och installation
+- Flervalsfrågor om centrala koncept
+- Praktiska uppgifter för installation och konfiguration
 - Enkel distributionsövning
 
-**Modul 2 Bedömning**: Konfiguration och miljöer
+**Bedömning av modul 2**: Konfiguration och miljöer
 - Scenarier för miljöhantering
-- Felsökningsövningar för konfiguration
+- Övningar i felsökning av konfiguration
 - Implementering av säkerhetskonfiguration
 
-**Modul 3 Bedömning**: Distribution och provisionering
-- Utmaningar i infrastrukturdesign
-- Scenarier för multi-tjänstdistribution
+**Bedömning av modul 3**: Distribution och etablering
+- Utmaningar inom infrastrukturdesign
+- Distributionsscenarier med flera tjänster
 - Övningar i prestandaoptimering
 
-**Modul 4 Bedömning**: Validering före distribution
-- Fallstudier för kapacitetsplanering
+**Bedömning av modul 4**: Validering före distribution
+- Fallstudier i kapacitetsplanering
 - Scenarier för kostnadsoptimering
 - Implementering av valideringspipeline
 
-**Modul 5 Bedömning**: Felsökning och debugging
-- Diagnostiska övningar
+**Bedömning av modul 5**: Felsökning och avlusning
+- Övningar i problemdiagnostik
 - Uppgifter för implementering av övervakning
 - Simuleringar av incidenthantering
 
-**Modul 6 Bedömning**: Avancerade ämnen
-- Design av CI/CD-pipeline
+**Bedömning av modul 6**: Avancerade ämnen
+- CI-/CD-pipelinedesign
 - Utveckling av anpassade mallar
 - Scenarier för företagsarkitektur
 
-### Slutligt större projekt
+### Avslutande projekt
 
-Designa och implementera en komplett lösning som visar behärskning av alla koncept:
+Utforma och implementera en komplett lösning som visar att du behärskar alla koncept:
 
 **Krav**:
-- Flerlagers applikationsarkitektur
+- Applikationsarkitektur i flera nivåer
 - Flera distributionsmiljöer
-- Omfattande övervakning och larm
+- Omfattande övervakning och aviseringar
 - Implementering av säkerhet och efterlevnad
 - Kostnadsoptimering och prestandajustering
-- Komplett dokumentation och körböcker
+- Fullständig dokumentation och driftinstruktioner
 
 **Utvärderingskriterier**:
-- Teknisk implementeringskvalitet
-- Dokumentationskomplettering
-- Efterlevnad av säkerhet och bästa praxis
-- Prestanda och kostnadsoptimering
-- Effektivitet vid felsökning och övervakning
+- Kvalitet på den tekniska implementeringen
+- Dokumentationens fullständighet
+- Efterlevnad av säkerhetskrav och bästa praxis
+- Prestanda- och kostnadsoptimering
+- Effektivitet i felsökning och övervakning
 
-## Studieressurser och referenser
+## Studiematerial och referenser
 
 ### Officiell dokumentation
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Dokumentation för Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Bicep-dokumentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Community-resurser
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+### Communityresurser
+- [AZD-mallgalleri](https://azure.github.io/awesome-azd/)
+- [Azure-Samples-organisationen på GitHub](https://github.com/Azure-Samples)
+- [Azure Developer CLI-databasen på GitHub](https://github.com/Azure/azure-dev)
 
 ### Övningsmiljöer
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Kostnadsfritt Azure-konto](https://azure.microsoft.com/free/)
+- [Kostnadsfri nivå för Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Ytterligare verktyg
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Tilläggspaketet Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Rekommenderat studietempo
+## Rekommenderat studieschema
 
 ### Heltidsstudier (8 veckor)
-- **Vecka 1-2**: Modulerna 1-2 (Kom igång, Konfiguration)
-- **Vecka 3-4**: Modulerna 3-4 (Distribution, Pre-distribution)
-- **Vecka 5-6**: Modulerna 5-6 (Felsökning, Avancerade ämnen)
-- **Vecka 7-8**: Praktiska projekt och slutlig bedömning
+- **Vecka 1–2**: Modul 1–2 (Kom igång, konfiguration)
+- **Vecka 3–4**: Modul 3–4 (Distribution, validering före distribution)
+- **Vecka 5–6**: Modul 5–6 (Felsökning, avancerade ämnen)
+- **Vecka 7–8**: Praktiska projekt och slutbedömning
 
 ### Deltidsstudier (16 veckor)
-- **Vecka 1-4**: Modul 1 (Kom igång)
-- **Vecka 5-7**: Modul 2 (Konfiguration och miljöer)
-- **Vecka 8-10**: Modul 3 (Distribution och provisionering)
-- **Vecka 11-12**: Modul 4 (Validering före distribution)
-- **Vecka 13-14**: Modul 5 (Felsökning och debugging)
-- **Vecka 15-16**: Modul 6 (Avancerade ämnen och bedömning)
+- **Vecka 1–4**: Modul 1 (Kom igång)
+- **Vecka 5–7**: Modul 2 (Konfiguration och miljöer)
+- **Vecka 8–10**: Modul 3 (Distribution och etablering)
+- **Vecka 11–12**: Modul 4 (Validering före distribution)
+- **Vecka 13–14**: Modul 5 (Felsökning och avlusning)
+- **Vecka 15–16**: Modul 6 (Avancerade ämnen och bedömning)
 
 ---
 
-## Framstegsspårning och bedömningsramverk
+## Ramverk för uppföljning av framsteg och bedömning
 
-### Checklista för kapitelavslutning
+### Checklista för kapitelavslut
 
-Följ din progression genom varje kapitel med dessa mätbara resultat:
+Följ dina framsteg genom varje kapitel med dessa mätbara resultat:
 
-#### 📚 Kapitel 1: Grund och snabbstart
-- [ ] **Installation klar**: AZD installerad och verifierad på din plattform
-- [ ] **Första distribution**: Lyckad distribution av todo-nodejs-mongo-mallen
-- [ ] **Miljöinställning**: Första miljövariablerna konfigurerade
-- [ ] **Resursnavigering**: Utforskade distribuerade resurser i Azure-portalen
-- [ ] **Kommandomästerskap**: Bekväm med grundläggande AZD-kommandon
+#### 📚 Kapitel 1: Grunder och snabbstart
+- [ ] **Installationen klar**: AZD installerat och verifierat på din plattform
+- [ ] **Första distributionen**: Mallen todo-nodejs-mongo har distribuerats
+- [ ] **Miljökonfiguration**: De första miljövariablerna har konfigurerats
+- [ ] **Resursnavigering**: Distribuerade resurser har utforskats i Azure Portal
+- [ ] **Behärskning av kommandon**: Bekväm med grundläggande AZD-kommandon
 
-#### 🤖 Kapitel 2: AI-fokuserad utveckling  
-- [ ] **AI-malldistribution**: Lyckades distribuera azure-search-openai-demo
-- [ ] **RAG-implementering**: Konfigurerade dokumentindexering och hämtning
-- [ ] **Modellkonfiguration**: Upprättade flera AI-modeller med olika syften
-- [ ] **AI-övervakning**: Implementerade Application Insights för AI-arbetsbelastningar
-- [ ] **Prestandaoptimering**: Justerade AI-applikationens prestanda
+#### 🤖 Kapitel 2: AI-först-utveckling  
+- [ ] **Distribution av AI-mall**: azure-search-openai-demo har distribuerats
+- [ ] **RAG-implementering**: Dokumentindexering och hämtning har konfigurerats
+- [ ] **Modellkonfiguration**: Flera AI-modeller med olika syften har konfigurerats
+- [ ] **AI-övervakning**: Application Insights har implementerats för AI-arbetsbelastningar
+- [ ] **Prestandaoptimering**: AI-applikationens prestanda har finjusterats
 
-#### ⚙️ Kapitel 3: Konfiguration & Autentisering
-- [ ] **Multi-miljöinställning**: Konfigurerade dev-, staging- och produktionsmiljöer
-- [ ] **Säkerhetsimplementering**: Upprättade hanterad identitetsautentisering
-- [ ] **Hantering av hemligheter**: Integrerade Azure Key Vault för känsliga data
-- [ ] **Parameterhantering**: Skapade miljöspecifika konfigurationer
-- [ ] **Autentiseringsbehärskning**: Implementerade säkra åtkomstmönster
+#### ⚙️ Kapitel 3: Konfiguration och autentisering
+- [ ] **Konfiguration av flera miljöer**: Miljöerna dev, staging och prod har konfigurerats
+- [ ] **Säkerhetsimplementering**: Autentisering med hanterad identitet har konfigurerats
+- [ ] **Hantering av hemligheter**: Azure Key Vault har integrerats för känsliga data
+- [ ] **Parameterhantering**: Miljöspecifika konfigurationer har skapats
+- [ ] **Behärskning av autentisering**: Säkra åtkomstmönster har implementerats
 
-#### 🏗️ Kapitel 4: Infrastruktur som kod & Distribution
-- [ ] **Skapande av anpassad mall**: Byggde en mall för multi-tjänstapplikation
-- [ ] **Bicep-behärskning**: Skapade modulära, återanvändbara infrastrukturskomponenter
-- [ ] **Distributionsautomation**: Implementerade före- och efter-distributionshakar
-- [ ] **Arkitekturdesign**: Distribuerade komplex mikrotjänstarkitektur
-- [ ] **Malloptimering**: Optimerade mallar för prestanda och kostnad
+#### 🏗️ Kapitel 4: Infrastruktur som kod och distribution
+- [ ] **Skapande av anpassad mall**: En mall för en applikation med flera tjänster har byggts
+- [ ] **Bicep-behärskning**: Modulära, återanvändbara infrastrukturkomponenter har skapats
+- [ ] **Automatisering av distribution**: Kontroller före/och efter distribution har implementerats
+- [ ] **Arkitekturdesign**: En komplex mikrotjänstarkitektur har distribuerats
+- [ ] **Malloptimering**: Mallar har optimerats för prestanda och kostnad
 
-#### 🎯 Kapitel 5: Multi-agent AI-lösningar
-- [ ] **Översyn av detaljhandelns arkitektur**: Identifierade saknade applikationskomponenter och planerade deras implementering och validering
-- [ ] **Agentanpassning**: Modifierade beteenden för kund- och lageragenter
-- [ ] **Arkitekturskalning**: Implementerade lastbalansering och automatisk skalning
-- [ ] **Produktionsövervakning**: Upprättade omfattande övervakning och larm
-- [ ] **Prestandajustering**: Optimerade multi-agent systemets prestanda
+#### 🎯 Kapitel 5: AI-lösningar med flera agenter
+- [ ] **Granskning av detaljhandelsarkitektur**: Saknade applikationskomponenter har identifierats, och deras implementering och validering har planerats
+- [ ] **Anpassning av agenter**: Beteendena hos Customer- och Inventory-agenterna har ändrats
+- [ ] **Skalning av arkitekturen**: Lastbalansering och automatisk skalning har implementerats
+- [ ] **Produktionsövervakning**: Omfattande övervakning och aviseringar har konfigurerats
+- [ ] **Prestandajustering**: Prestandan för systemet med flera agenter har optimerats
 
-#### 🔍 Kapitel 6: Validering & planering före distribution
-- [ ] **Kapacitetanalys**: Analyserade resursbehov för applikationer
+#### 🔍 Kapitel 6: Validering och planering före distribution
+- [ ] **Kapacitetsanalys**: Analyserade resurskrav för program
 - [ ] **SKU-optimering**: Valde kostnadseffektiva tjänstenivåer
-- [ ] **Valideringsautomation**: Implementerade skript för kontroller före distribution
-- [ ] **Kostnadsplanering**: Skapade kostnadsuppskattningar och budgetar för distribution
-- [ ] **Riskbedömning**: Identifierade och mildrade distributionsrisker
+- [ ] **Valideringsautomatisering**: Implementerade kontrollskript före distribution
+- [ ] **Kostnadsplanering**: Tog fram kostnadsberäkningar och budgetar för distribution
+- [ ] **Riskbedömning**: Identifierade och minskade risker vid distribution
 
-#### 🚨 Kapitel 7: Felsökning & Debugging
-- [ ] **Diagnostiska färdigheter**: Lyckades debugga avsiktligt bristfälliga distributioner
+#### 🚨 Kapitel 7: Felsökning och avlusning
+- [ ] **Diagnostiska färdigheter**: Felsökte framgångsrikt distributioner som avsiktligt gjorts felaktiga
 - [ ] **Logganalys**: Använde Azure Monitor och Application Insights effektivt
-- [ ] **Prestandajustering**: Optimerade applikationer med låg prestanda
-- [ ] **Återställningsprocedurer**: Implementerade backup och katastrofåterställning
-- [ ] **Övervakningskonfiguration**: Skapade proaktiv övervakning och larm
+- [ ] **Prestandajustering**: Optimerade program med långsam prestanda
+- [ ] **Återställningsprocedurer**: Implementerade säkerhetskopiering och haveriberedskap
+- [ ] **Konfiguration av övervakning**: Skapade proaktiv övervakning och aviseringar
 
-#### 🏢 Kapitel 8: Produktions- & företagsmönster
+#### 🏢 Kapitel 8: Produktions- och företagsmönster
 - [ ] **Företagssäkerhet**: Implementerade omfattande säkerhetsmönster
-- [ ] **Styrningsramverk**: Upprättade Azure Policy och resursförvaltning
-- [ ] **Avancerad övervakning**: Skapade instrumentpaneler och automatiserade larm
-- [ ] **CI/CD-integration**: Byggde automatiserade distributionspipelines
-- [ ] **Efterlevnadsimplementering**: Uppfyllde företagskrav för efterlevnad
+- [ ] **Styrningsramverk**: Konfigurerade Azure Policy och resurshantering
+- [ ] **Avancerad övervakning**: Skapade instrumentpaneler och automatiserade aviseringar
+- [ ] **CI/CD-integrering**: Byggde automatiserade distributionspipelines
+- [ ] **Implementering av efterlevnad**: Uppfyllde företagets efterlevnadskrav
 
-### Lärandeschema och milstolpar
+### Lärandetidslinje och milstolpar
 
-#### Vecka 1-2: Grundläggande byggande
-- **Milstolpe**: Distribuera första AI-applikationen med AZD
-- **Validering**: Fungerande applikation tillgänglig via publik URL
-- **Färdigheter**: Grundläggande AZD-arbetsflöden och AI-tjänsteintegration
+#### Vecka 1–2: Bygga grunden
+- **Milstolpe**: Distribuera det första AI-programmet med AZD
+- **Validering**: Fungerande program tillgängligt via offentlig URL
+- **Färdigheter**: Grundläggande AZD-arbetsflöden och integrering av AI-tjänster
 
-#### Vecka 3-4: Konfigurationsbehärskning
-- **Milstolpe**: Multi-miljödistribution med säker autentisering
-- **Validering**: Samma applikation distribuerad till dev/staging/prod
-- **Färdigheter**: Miljöhantering och säkerhetsimplementering
+#### Vecka 3–4: Bemästra konfigurationen
+- **Milstolpe**: Distribution i flera miljöer med säker autentisering
+- **Validering**: Samma program distribuerat till utvecklingsmiljön/testmiljön/produktionsmiljön
+- **Färdigheter**: Miljöhantering och implementering av säkerhet
 
-#### Vecka 5-6: Infrastrukturkompetens
-- **Milstolpe**: Anpassad mall för komplex multi-tjänstapplikation
-- **Validering**: Återanvändbar mall distribuerad av annan teammedlem
-- **Färdigheter**: Bicep-behärskning och infrastrukturautomation
+#### Vecka 5–6: Infrastrukturkompetens
+- **Milstolpe**: Anpassad mall för ett komplext program med flera tjänster
+- **Validering**: Återanvändbar mall distribuerad av en annan teammedlem
+- **Färdigheter**: Bemästra Bicep och automatisera infrastrukturen
 
-#### Vecka 7-8: Avancerad AI-implementering
-- **Milstolpe**: Produktionsfärdig multi-agent AI-lösning
-- **Validering**: System hanterar verklig belastning med övervakning
-- **Färdigheter**: Multi-agent orkestrering och prestandaoptimering
+#### Vecka 7–8: Avancerad AI-implementering
+- **Milstolpe**: Produktionsklar AI-lösning med flera agenter
+- **Validering**: System som hanterar verklig belastning med övervakning
+- **Färdigheter**: Orkestrering av flera agenter och prestandaoptimering
 
-#### Vecka 9-10: Produktionsberedskap
-- **Milstolpe**: Företagsklassad distribution med full efterlevnad
-- **Validering**: Klarar säkerhetsgranskning och kostnadsoptimeringsrevision
-- **Färdigheter**: Styrning, övervakning och CI/CD-integration
+#### Vecka 9–10: Produktionsberedskap
+- **Milstolpe**: Distribution på företagsnivå med fullständig efterlevnad
+- **Validering**: Klarar säkerhetsgranskning och granskning av kostnadsoptimering
+- **Färdigheter**: Styrning, övervakning och CI/CD-integrering
 
 ### Bedömning och certifiering
 
 #### Metoder för kunskapsvalidering
-1. **Praktiska distributioner**: Fungerande applikationer för varje kapitel
-2. **Kodgranskningar**: Mall och konfigurationskvalitetsbedömning
+1. **Praktiska distributioner**: Fungerande program för varje kapitel
+2. **Kodgranskningar**: Bedömning av mallars och konfigurationers kvalitet
 3. **Problemlösning**: Felsökningsscenarier och lösningar
-4. **Kamratundervisning**: Förklara koncept för andra elever
-5. **Gemenskapsbidrag**: Dela mallar eller förbättringar
+4. **Undervisa andra deltagare**: Förklara begrepp för andra kursdeltagare
+5. **Bidrag till communityn**: Dela mallar eller förbättringar
 
-#### Professionella utvecklingsresultat
-- **Portföljprojekt**: Lära sig distributioner och arkitekturövningar; produktionsberedskap kräver separat implementering och granskning
-- **Tekniska färdigheter**: Branschstandard för AZD och AI-distributionsexpertis
+#### Resultat för yrkesutveckling
+- **Portföljprojekt**: Lärandedistributioner och arkitekturövningar; produktionsberedskap kräver separat implementering och granskning
+- **Tekniska färdigheter**: Branschstandardiserad expertis inom AZD och AI-distribution
 - **Problemlösningsförmåga**: Självständig felsökning och optimering
-- **Gemenskapsigenkänning**: Aktivt deltagande i Azure utvecklargemenskap
-- **Karriärsutveckling**: Färdigheter direkt tillämpbara på moln- och AI-roller
+- **Erkännande från communityn**: Aktivt deltagande i Azure-utvecklargemenskapen
+- **Karriärutveckling**: Färdigheter som är direkt tillämpliga på roller inom moln och AI
 
 #### Framgångsmått
-- **Distributionsframgång**: >95 % lyckade distributioner
+- **Andel lyckade distributioner**: >95 % lyckade distributioner
 - **Felsökningstid**: <30 minuter för vanliga problem
-- **Prestandaoptimering**: Påvisbara förbättringar i kostnad och prestanda
-- **Säkerhetsgranskning**: Dokumentera kontroller och återstående luckor enligt din organisations krav; kursavslut certifierar inte efterlevnad
+- **Prestandaoptimering**: Påvisbara förbättringar av kostnader och prestanda
+- **Säkerhetsgranskning**: Dokumentera kontroller och återstående brister i förhållande till din organisations krav; genomförd kurs innebär inte att efterlevnad är certifierad
 - **Kunskapsöverföring**: Förmåga att handleda andra utvecklare
 
-### Kontinuerligt lärande och gemenskapsengagemang
+### Kontinuerligt lärande och engagemang i communityn
 
-#### Håll dig aktuell
-- **Azure-uppdateringar**: Följ utgivningsanteckningar för Azure Developer CLI
-- **Gemenskapsevenemang**: Delta i Azure- och AI-utvecklarevenemang
-- **Dokumentation**: Bidra till gemenskapsdokumentation och exempel
-- **Feedbackloop**: Ge återkoppling på kursinnehåll och Azure-tjänster
+#### Håll dig uppdaterad
+- **Azure-uppdateringar**: Följ versionsinformationen för Azure Developer CLI
+- **Communityevenemang**: Delta i evenemang för Azure- och AI-utvecklare
+- **Dokumentation**: Bidra till communityns dokumentation och exempel
+- **Återkopplingsloop**: Ge återkoppling om kursinnehåll och Azure-tjänster
 
 #### Karriärutveckling
-- **Professionellt nätverk**: Anslut till Azure- och AI-experter
-- **Talartillfällen**: Presentera lärdomar på konferenser eller meetups
-- **Open Source-bidrag**: Bidra till AZD-mallar och verktyg
-- **Mentorskap**: Vägleda andra utvecklare i deras AZD-lärande
+- **Professionellt nätverk**: Knyt kontakter med experter på Azure och AI
+- **Möjligheter att tala**: Presentera dina kunskaper på konferenser eller träffar
+- **Bidrag till öppen källkod**: Bidra till AZD-mallar och verktyg
+- **Mentorskap**: Vägled andra utvecklare på deras väg mot att lära sig AZD
 
 ---
 
 **Kapitelnavigering:**
-- **📚 Kursstart**: [AZD För nybörjare](../README.md)
-- **📖 Börja lära dig**: [Kapitel 1: Grund & Snabbstart](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Framstegsuppföljning**: Följ din utveckling genom det omfattande 8-kapitels lärsystemet
-- **🤝 Gemenskap**: [Azure Discord](https://discord.gg/microsoft-azure) för support och diskussion
+- **📚 Kursens startsida**: [AZD för nybörjare](../README.md)
+- **📖 Börja lära dig**: [Kapitel 1: Grunder och snabbstart](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Framstegsspårning**: Följ dina framsteg genom det omfattande lärsystemet med åtta kapitel
+- **🤝 Community**: [Azure Discord](https://discord.gg/microsoft-azure) för support och diskussioner
 
-**Studieframstegsuppföljning**: Använd denna strukturerade guide för att behärska Azure Developer CLI genom progressivt, praktiskt lärande med mätbara resultat och professionella utvecklingsfördelar.
+**Spårning av studieframsteg**: Använd den här strukturerade guiden för att bemästra Azure Developer CLI genom progressivt, praktiskt lärande med mätbara resultat och fördelar för yrkesutvecklingen.
 
 ---
 

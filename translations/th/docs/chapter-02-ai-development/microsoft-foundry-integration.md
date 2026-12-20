@@ -983,7 +983,6 @@ services:
 ดูเทมเพลต [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 </details>
 
-
 <summary><strong>ฉันจะรักษาความปลอดภัยให้กับจุดเชื่อมต่อโมเดล AI ได้อย่างไร</strong></summary>
 
 **แนวทางปฏิบัติที่ดีที่สุด**:
