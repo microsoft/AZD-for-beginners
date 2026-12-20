@@ -13,6 +13,13 @@ Welcome to your first Azure Developer CLI project! You'll deploy a todo applicat
 
 > Reviewed against `azd 1.37.2` and the public template in November 2026. Examples below use Bash; JSON extraction also requires `jq`. Azure deployments incur charges and were not executed during this review.
 
+> **Archived-template notice (2026-12-10):** The external `todo-*` repositories
+> used in this historical walkthrough are now archived. Their dependency/runtime
+> compatibility is not verified by this course's current sample tests. For a
+> maintained first deployment, follow the
+> [local Flask API walkthrough](../../examples/container-app/simple-flask-api/README.md).
+> Do not treat the older template commands below as the current recommended path.
+
 ## Learning Goals
 
 By completing this tutorial, you will:

@@ -1,43 +1,46 @@
-# Bab 4: Infrastruktur sebagai Kod & Penghantaran
+# Bab 4: Infrastruktur sebagai Kod & Penggunaan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 2-3 jam bacaan; beri masa tambahan untuk latihan penghantaran | **⭐ Kerumitan**: Pertengahan
+**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱Tempoh**: 2–3 jam membaca; peruntukkan masa tambahan untuk latihan penggunaan | **⭐ Kerumitan**: Pertengahan
 
 ---
 
 ## Gambaran Keseluruhan
 
-Bab ini merangkumi corak Infrastruktur sebagai Kod (IaC) dengan templat Bicep, penyediaan sumber, dan strategi penghantaran menggunakan Azure Developer CLI.
+Bab ini merangkumi corak Infrastruktur sebagai Kod (IaC) dengan templat Bicep, penyediaan sumber dan strategi penggunaan menggunakan Azure Developer CLI.
 
-> Sasaran semakan arahan dan konfigurasi: `azd 1.37.2` (November 2026). Penyediaan Azure secara langsung tidak dijalankan semasa semakan.
+> **Skop semakan:** Perintah bab ini telah disemak berdasarkan `azd 1.37.2` pada bulan November.
+> Pengesahan sampel [berasingan pada bulan Disember](../../examples/VALIDATION.md) menggunakan
+> `azd 1.40.2` dan merangkumi semakan Azure langsung yang terpilih, bukan setiap fragmen pelajaran.
 
 ## Objektif Pembelajaran
 
-Dengan menyelesaikan bab ini, anda akan:
+Dengan melengkapkan bab ini, anda akan dapat:
 - Memahami struktur dan sintaks templat Bicep
 - Menyediakan sumber Azure dengan `azd provision`
-- Menghantar aplikasi dengan `azd deploy`
-- Melaksanakan strategi penghantaran hijau-biru dan berperingkat
+- Menggunakan aplikasi dengan `azd deploy`
+- Melaksanakan strategi penggunaan biru-hijau dan berperingkat
 
 ---
 
 ## 📚 Pelajaran
 
-| # | Pelajaran | Penerangan | Masa |
+| # | Pelajaran | Perihalan | Masa |
 |---|--------|-------------|------|
-| 1 | [Penyediaan Sumber](provisioning.md) | Pengurusan sumber Azure dengan AZD | 45 min |
-| 2 | [Panduan Penghantaran](deployment-guide.md) | Strategi penghantaran aplikasi | 45 min |
-| 3 | [Membuat Templat Sendiri](custom-templates.md) | Membina dan menerbitkan templat azd yang boleh digunakan semula | 30 min |
+| 1 | [Menyediakan Sumber](provisioning.md) | Pengurusan sumber Azure dengan AZD | 45 minit |
+| 2 | [Panduan Penggunaan](deployment-guide.md) | Strategi penggunaan aplikasi | 45 minit |
+| 3 | [Mengarang Templat Anda Sendiri](custom-templates.md) | Membina dan menerbitkan templat azd yang boleh digunakan semula | 30 minit |
 
 ---
 
 ## 🚀 Mula Pantas
 
+Dari akar repositori, gunakan sampel Flask yang diselenggarakan dengan Docker sedang berjalan.
+Pratonton dahulu, kemudian sediakan dan gunakan hanya dalam persekitaran pembelajaran pilihan anda.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Sebagai alternatif, `azd up` menggabungkan penyediaan dan penggunaan; jangan jalankannya sebagai
+langkah tambahan yang diwajibkan. Selepas pengesahan, semak `azd down` dan sahkan
+penghapusan sumber persekitaran yang dipilih.
 
 ---
 
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Arahan Penting
+## 🔧 Perintah Penting
 
-| Arahan | Penerangan |
+| Perintah | Perihalan |
 |---------|-------------|
-| `azd init` | Inisialisasi projek |
-| `azd provision` | Cipta sumber Azure |
-| `azd deploy` | Hantar kod aplikasi |
-| `azd up` | sediakan + hantar |
-| `azd down` | Padam semua sumber |
+| `azd init` | Memulakan projek |
+| `azd provision` | Mencipta sumber Azure |
+| `azd deploy` | Menggunakan kod aplikasi |
+| `azd up` | sediakan + gunakan |
+| `azd down` | Semak dan padam sumber terurus bagi persekitaran yang dipilih |
 
 ---
 
@@ -87,15 +95,15 @@ my-project/
 
 | Arah | Bab |
 |-----------|---------|
-| **Sebelum** | [Bab 3: Konfigurasi](../chapter-03-configuration/README.md) |
-| **Seterusnya** | [Bab 5: Penyelesaian Pelbagai Ejen](../chapter-05-multi-agent/README.md) |
+| **Sebelumnya** | [Bab 3: Konfigurasi](../chapter-03-configuration/README.md) |
+| **Seterusnya** | [Bab 5: Penyelesaian Berbilang Ejen](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Sumber Berkaitan
 
-- [Pemeriksaan Pra-Penghantaran](../chapter-06-pre-deployment/README.md)
-- [Contoh Aplikasi Kontena](../../examples/container-app/README.md)
+- [Semakan Pra-Penggunaan](../chapter-06-pre-deployment/README.md)
+- [Contoh Container App](../../examples/container-app/README.md)
 - [Contoh Aplikasi Pangkalan Data](../../examples/database-app/README.md)
 
 ---

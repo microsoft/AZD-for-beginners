@@ -8,7 +8,10 @@
 
 This chapter covers essential planning and validation steps before deploying your application. Learn to avoid costly mistakes with proper capacity planning, SKU selection, and preflight checks.
 
-> Command guidance reviewed against the released `azd 1.37.2` reference. Cloud deployments were not executed. The longer lessons include illustrative fragments, not complete local deployment projects.
+> **Review scope:** Chapter command guidance was reviewed against `azd 1.37.2`
+> in November. The separate [December sample validation](../../examples/VALIDATION.md)
+> uses `azd 1.40.2` and demonstrates that previews and quota are not capacity
+> reservations. Longer lesson fragments are not complete deployment projects.
 
 ## Learning Objectives
 

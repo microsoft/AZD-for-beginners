@@ -1,39 +1,42 @@
-# Poglavje 6: Načrtovanje in preverjanje pred uvajanjem
+# 6. poglavje: Načrtovanje in preverjanje pred uvedbo
 
-**📚 Tečaj**: [AZD Za začetnike](../../README.md) | **⏱️ Trajanje**: 2-4 ure branja; dodaten čas za prilagojene vaje | **⭐ Kompleksnost**: Srednja–Napredna
+**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱Trajanje**: 2–4 ure branja; dodatni čas za prilagojene laboratorijske vaje | **⭐ Zahtevnost**: Srednje zahtevno–napredno
 
 ---
 
 ## Pregled
 
-To poglavje pokriva ključne korake načrtovanja in preverjanja pred uvajanjem vaše aplikacije. Naučite se, kako se izogniti dragim napakam s pravilnim načrtovanjem zmogljivosti, izbiro SKU-jev in preverjanjem pred izvajanjem.
+To poglavje obravnava ključne korake načrtovanja in preverjanja pred uvedbo aplikacije. Naučite se, kako se izogniti dragim napakam z ustreznim načrtovanjem zmogljivosti, izbiro SKU-jev in predhodnimi preverjanji.
 
-> Usmeritve za ukaze so preverjene glede na izdani referenčni `azd 1.37.2`. Uvajanja v oblaku niso bila izvedena. Daljše lekcije vsebujejo ilustrativne fragmente, ne popolnih projektov lokalnega uvajanja.
+> **Pregled obsega:** Navodila za ukaze v poglavju so bila preverjena glede na `azd 1.37.2`
+> novembra. Ločeno [preverjanje vzorca iz decembra](../../examples/VALIDATION.md)
+> uporablja `azd 1.40.2` in pokaže, da predogledi in kvote niso rezervacije zmogljivosti
+> Rezervacije. Daljši odlomki lekcij niso celoviti projekti uvedbe.
 
-## Cilji učenja
+## Učni cilji
 
-Po zaključku tega poglavja boste:
-- Izvajali preverjanja pred uvajanjem
-- Načrtovali zmogljivost in ocenili potrebe po virih
-- Izbrali ustrezne SKU-je za optimizacijo stroškov
-- Konfigurirali Application Insights za nadzor
-- Razumeli vzorce koordinacije več agentov in njihove zahteve za uvajanje
+Po zaključku tega poglavja boste znali:
+- Pred uvedbo izvesti predhodna preverjanja
+- Načrtovati zmogljivost in oceniti potrebe po virih
+- Izbrati ustrezne SKU-je za optimizacijo stroškov
+- Konfigurirati Application Insights za spremljanje
+- Razumeti vzorce koordinacije več agentov in zahteve za njihovo uvedbo
 
 ---
 
 ## 📚 Lekcije
 
 | # | Lekcija | Opis | Čas |
-|---|--------|-------|-----|
-| 1 | [Preverjanja pred izvajanjem](preflight-checks.md) | Preverite konfiguracijo pred uvajanjem | 15 min |
-| 2 | [Načrtovanje zmogljivosti](capacity-planning.md) | Ocenite potrebe po virih | 20 min |
-| 3 | [Izbira SKU](sku-selection.md) | Izberite ustrezne cenovne razrede | 15 min |
-| 4 | [Application Insights](application-insights.md) | Konfiguracija nadzora | 20 min |
-| 5 | [Vzorce koordinacije](coordination-patterns.md) | Napredna zasnova orkestracije več agentov | 60-75 min |
+|---|--------|-------------|------|
+| 1 | [Predhodna preverjanja](preflight-checks.md) | Preverjanje konfiguracije pred uvedbo | 15 min |
+| 2 | [Načrtovanje zmogljivosti](capacity-planning.md) | Ocenjevanje potreb po virih | 20 min |
+| 3 | [Izbira SKU-jev](sku-selection.md) | Izbira ustreznih cenovnih ravni | 15 min |
+| 4 | [Application Insights](application-insights.md) | Konfiguracija spremljanja | 20 min |
+| 5 | [Vzorci koordinacije](coordination-patterns.md) | Napredno načrtovanje orkestracije več agentov | 60–75 min |
 
 ---
 
-## 🚀 Hiter začetek
+## 🚀 Hitri začetek
 
 ```bash
 # Check subscription quotas
@@ -51,49 +54,49 @@ azd env get-values
 
 ---
 
-## ☑️ Kontrolni seznam pred uvajanjem
+## ☑️ Kontrolni seznam pred uvedbo
 
 ### Pred `azd provision`
 
-- [ ] Kvote preverjene za regijo
-- [ ] SKU-ji ustrezno izbrani
+- [ ] Preverjena kvota za regijo
+- [ ] Ustrezno izbrani SKU-ji
 - [ ] Pregledana ocena stroškov
-- [ ] Dosledna poimenovalna konvencija
-- [ ] Varnost/RBAC konfiguriran
+- [ ] Dosledno upoštevana konvencija poimenovanja
+- [ ] Varnost/RBAC je konfiguriran
 
 ### Pred `azd deploy`
 
-- [ ] Nastavljene okoljske spremenljivke
-- [ ] Skrivnosti v Key Vault
-- [ ] Preverjene povezovalne nizi
-- [ ] Konfigurirane zdravstvene preverjanja
+- [ ] Nastavljene spremenljivke okolja
+- [ ] Skrivnosti so shranjene v Key Vault
+- [ ] Preverjeni povezovalni nizi
+- [ ] Konfigurirana preverjanja stanja
 
 ---
 
-## 💰 Vodnik za izbiro SKU
+## 💰 Vodnik za izbiro SKU-jev
 
 | Delovna obremenitev | Razvoj | Produkcija |
-|--------------------|----------|-----------|
-| Container Apps | Poraba | Poraba ali namenski profil obremenitve, glede na izmerjeno obremenitev |
-| App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modeli | Podprt tip uvajanja "plačilo-po-porabi" | Plačilo-po-porabi ali zagotovljena prepustnost; odvisno od modela/regije |
-| AI Search | Brezplačno/osnovno v mejah | Osnovni ali standardni razred velikosti za indeks, kopije in obremenitev poizvedb |
+|----------|-------------|------------|
+| Container Apps | Poraba | Poraba ali namenski profil delovne obremenitve, glede na izmerjeno obremenitev |
+| App Service | B1/B2 | P1v3 ali novejši |
+| Modeli Azure OpenAI | Podprta vrsta uvedbe s plačilom po porabi | Plačilo po porabi ali zagotovljena prepustnost; model/odvisno od regije |
+| AI Search | Brezplačno/Osnovna raven znotraj omejitev | Osnovna ali standardna raven, prilagojena indeksu, replikam in obremenitvi poizvedb |
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Poglavje |
-|------|----------|
-| **Prejšnje** | [Poglavje 5: Več agentov](../chapter-05-multi-agent/README.md) |
-| **Naslednje** | [Poglavje 7: Odpravljanje težav](../chapter-07-troubleshooting/README.md) |
+|-----------|---------|
+| **Prejšnje** | [5. poglavje: Več agentov](../chapter-05-multi-agent/README.md) |
+| **Naslednje** | [7. poglavje: Odpravljanje težav](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Sorodni viri
+## 📖 Povezani viri
 
 - [Vodnik za konfiguracijo](../chapter-03-configuration/configuration.md)
-- [Vodnik za uvajanje](../chapter-04-infrastructure/deployment-guide.md)
+- [Vodnik za uvedbo](../chapter-04-infrastructure/deployment-guide.md)
 - [Pogoste težave](../chapter-07-troubleshooting/common-issues.md)
 
 ---

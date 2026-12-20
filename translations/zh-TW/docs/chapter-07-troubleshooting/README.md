@@ -1,22 +1,25 @@
-# 第7章：疑難排解與偵錯
+# 第 7 章：疑難排解與偵錯
 
-**📚 課程**：[AZD 初學者指南](../../README.md) | **⏱️ 時間**：1-1.5 小時 | **⭐ 複雜度**：中階
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 1–1.5 小時 | **⭐ 難度**: 中級
 
 ---
 
-## 概述
+## 概覽
 
-本章節協助您診斷並解決使用 Azure Developer CLI 時常見的問題，從部署失敗到 AI 特有的問題。
+本章將協助您診斷並解決使用 Azure Developer CLI 時常見的問題，涵蓋部署失敗及 AI 專屬問題。
 
-> 指令指導依據已發布的 `azd 1.37.2` 參考資料審核。未執行雲端部署。使用命令前請替換範例資源名稱與 ID。
+> **檢閱範圍:** 本章的命令指引已對照 `azd 1.37.2`
+> 於 11 月檢閱。另行進行的 [12 月範例驗證](../../examples/VALIDATION.md)
+> 使用 `azd 1.40.2` 並記錄實際的服務失敗情況與限制。
+> 請替換範例中的資源名稱和 ID；切勿公開未經處理的私人診斷資訊。
 
 ## 學習目標
 
-完成本章節後，您將能：
+完成本章後，您將能夠：
 - 診斷常見的 AZD 部署失敗問題
 - 偵錯驗證與權限問題
 - 解決 AI 服務連線問題
-- 使用 Azure 入口網站與 CLI 進行疑難排解
+- 使用 Azure 入口網站和 CLI 進行疑難排解
 
 ---
 
@@ -24,13 +27,13 @@
 
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [常見問題](common-issues.md) | 經常遇到的問題 | 30 分鐘 |
+| 1 | [常見問題](common-issues.md) | 常見問題 | 30 分鐘 |
 | 2 | [偵錯指南](debugging.md) | 逐步偵錯策略 | 45 分鐘 |
-| 3 | [AI 疑難排解](ai-troubleshooting.md) | AI 特有問題 | 30 分鐘 |
+| 3 | [AI 疑難排解](ai-troubleshooting.md) | AI 專屬問題 | 30 分鐘 |
 
 ---
 
-## 🚨 快速解決方案
+## 🚨 快速修正
 
 ### 驗證問題
 ```bash
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### 配置失敗
+### 佈建失敗
 ```bash
 azd show
 azd monitor --logs
@@ -51,21 +54,21 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### 資源衝突
-先檢查現有的資源與部署錯誤。不要刪除共用或生產環境來解決命名衝突。對於 <strong>新的可拋棄環境</strong>，請使用唯一名稱：
+請先檢查現有資源和部署錯誤。請勿為了解決名稱衝突而刪除共用或正式環境。若要建立 **新的可拋棄式環境，**, 請使用唯一名稱：
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### 使用額度超過限制
+### 超出配額
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-更改 `AZURE_LOCATION` 不會移動現有資源，且在重新部署時可能產生位置衝突。
+變更 `AZURE_LOCATION` 不會移動現有資源，且可能導致重新部署時發生位置衝突。
 
 ---
 
@@ -73,16 +76,16 @@ az vm list-usage --location eastus --output table
 
 | 錯誤 | 原因 | 解決方案 |
 |-------|-------|----------|
-| `AuthenticationError` | 未登入 | `azd auth login` |
-| `ResourceNotFound` | 資源缺失 | 檢查資源名稱 |
-| `QuotaExceeded` | 訂閱限制 | 申請額度增加 |
+| `AuthenticationError` | 尚未登入 | `azd auth login` |
+| `ResourceNotFound` | 缺少資源 | 檢查資源名稱 |
+| `QuotaExceeded` | 訂用帳戶限制 | 申請提高配額 |
 | `InvalidTemplate` | Bicep 語法錯誤 | `az bicep build` |
-| `Conflict` | 資源已存在 | 使用新名稱或刪除 |
+| `Conflict` | 資源已存在 | 使用新名稱或刪除資源 |
 | `Forbidden` | 權限不足 | 檢查 RBAC 角色 |
 
 ---
 
-## 🔄 重設與還原
+## 🔄 重設與復原
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,16 +96,16 @@ azd down
 azd up
 ```
 
-執行硬重設會刪除資料並可能更改端點。請先備份並注意互動刪除提示。`--force --purge` 僅適用於可拋棄環境，且確實要執行不可逆刪除時。
+完整重設會刪除資料，且可能變更端點。請先備份，並檢閱互動式刪除提示。 `--force --purge` 只有在預計進行不可復原的刪除作業時，才適用於可拋棄式環境。
 
 ---
 
-## 🔗 導航
+## 🔗 導覽
 
 | 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第6章：部署前準備](../chapter-06-pre-deployment/README.md) |
-| <strong>下一章</strong> | [第8章：生產環境](../chapter-08-production/README.md) |
+| <strong>上一章</strong> | [第 6 章：部署前準備](../chapter-06-pre-deployment/README.md) |
+| <strong>下一章</strong> | [第 8 章：正式環境](../chapter-08-production/README.md) |
 
 ---
 
@@ -110,7 +113,7 @@ azd up
 
 - [部署前檢查](../chapter-06-pre-deployment/preflight-checks.md)
 - [設定指南](../chapter-03-configuration/configuration.md)
-- [AZD GitHub 問題集](https://github.com/Azure/azure-dev/issues)
+- [AZD GitHub 問題](https://github.com/Azure/azure-dev/issues)
 
 ---
 

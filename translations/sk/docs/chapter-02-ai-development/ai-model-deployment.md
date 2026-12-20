@@ -1,51 +1,64 @@
-# Nasadenie AI modelu pomocou Azure Developer CLI
+# Nasadzovanie modelov AI pomocou Azure Developer CLI
 
-**Navigácia kapitolami:**
-- **📚 Domov kurzu**: [AZD Pre Začiatočníkov](../../README.md)
-- **📖 Aktuálna kapitola**: Kapitola 2 - Vývoj s prioritou AI
-- **⬅️ Predchádzajúca**: [AI agenti](agents.md)
-- **➡️ Ďalšia**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Ďalšia kapitola**: [Kapitola 3: Konfigurácia](../chapter-03-configuration/configuration.md)
+**Navigácia v kapitole:**
+- **📚 Domovská stránka kurzu**: [AZD pre začiatočníkov](../../README.md)
+- **📖 Aktuálna kapitola**: Kapitola 2 – Vývoj s prioritou AI
+- **⬅️ Predchádzajúca**: [Agenti AI](agents.md)
+- **➡️ Nasledujúca**: [Laboratórium AI Workshop](ai-workshop-lab.md)
+- **🚀 Nasledujúca kapitola**: [Kapitola 3: Konfigurácia](../chapter-03-configuration/configuration.md)
 
-Tento sprievodca poskytuje komplexné pokyny na nasadenie AI modelov pomocou šablón AZD, pokrývajúc všetko od výberu modelu po vzory nasadenia do produkcie.
+Táto príručka obsahuje podrobné pokyny na nasadzovanie modelov AI pomocou šablón AZD a venuje sa všetkému od výberu modelu až po vzory nasadzovania do produkcie.
 
-> **Prehľad vydania (2026-11-04):** Súvisiace zmeny CLI boli overené voči `azd` `1.37.2`; dostupnosť modelu, verzie a kvóty zostávajú závislé na regióne a predplatnom. `azd deploy --timeout <seconds>` riadi časové okno nasadenia služby, nie záruku aktivácie agenta. Pozrite si [aktuálne poznámky k vydaniu a pokyny k migrácii AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Kontrola vydania (2026-11-04):** Súvisiace zmeny rozhrania CLI boli skontrolované vo vzťahu k `azd` `1.37.2`; dostupnosť modelov, verzie a kvóty naďalej závisia od oblasti a predplatného. `azd deploy --timeout <seconds>` riadi okno nasadenia služby, ale nezaručuje aktiváciu agenta. Pozrite si [aktuálne poznámky k vydaniu a pokyny na migráciu AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Aktualizácia modelov (2026-12-10):** Nasledujúce príklady používajú modely GA overené v katalógu,
+> nie verzie GPT-4.1, ktoré sú teraz označené ako `Legacy`. Skontrolujte životný cyklus **a** kvótu SKU/pred
+> každým nasadením; vylúčte staršie, zastarané a vyradené verzie. Ak chcete kompletný
+> projekt bez hesla a aktuálneho klienta v1, použite
+> [lokálnu ukážku chatu](../../examples/azure-openai-chat/README.md).
 
 ## Obsah
 
-- [Stratégia výberu modelu](#model-selection-strategy)
-- [Konfigurácia AZD pre AI modely](#azd-configuration-for-ai-models)
-- [Vzorové nasadenia](#deployment-patterns)
+- [Stratégia výberu modelov](#model-selection-strategy)
+- [Konfigurácia AZD pre modely AI](#azd-configuration-for-ai-models)
+- [Vzory nasadzovania](#deployment-patterns)
 - [Správa modelov](#model-management)
-- [Úvahy o produkcii](#production-considerations)
-- [Monitoring a sledovateľnosť](#monitoring-and-observability)
+- [Aspekty produkčného prostredia](#production-considerations)
+- [Monitorovanie a pozorovateľnosť](#monitoring-and-observability)
 
-## Stratégia výberu modelu
+## Stratégia výberu modelov
 
-### Azure OpenAI modely v Microsoft Foundry
+### Modely Azure OpenAI v Microsoft Foundry
 
-Vyberte si správny model pre svoj prípad použitia:
+Vyberte správny model pre svoj prípad použitia:
 
-Nasadenie modelov deklarujte v Bicep (nižšie), nie v ľubovoľných nastaveniach `services.*.config.AZURE_OPENAI_MODELS`. AZD neinterpretuje takéto nastavenie ako zoznam zdrojov modelov. Vlastnosť služby `project` ukazuje na zdroj aplikácie, nie na jej priečinok `infra/`.
+Nasadenia modelov deklarujte v Bicep (nižšie), nie v ľubovoľnom `services.*.config.AZURE_OPENAI_MODELS` nastavení. AZD nepovažuje takéto nastavenie za zoznam prostriedkov modelov. Položka `project` služby odkazuje na zdrojový kód aplikácie, nie na jej `infra/` adresár.
 
-Príklady používajú vydanú verziu `gpt-4.1-mini` **`2025-04-14`** a verziu embedingu **`1`**. Potvrďte, že verzia modelu a SKU nasadenia sú podporované vo vašom cieľovom regióne/účte pred provisioningom.
+V príkladoch sa používa `gpt-5.4-mini` verzia **`2026-03-17`**, `gpt-6.1-sol` verzia
+**`2026-09-29`**, a verzia vkladania **`1`**. V čase kontroly boli uvedené ako
+`GenerallyAvailable` vo východnej časti USA 2. Pred zriaďovaním potvrďte presnú verziu každého modelu
+a SKU nasadenia vo svojom účte/pre danú oblasť.
 
-### Plánovanie kapacity modelu
+### Plánovanie kapacity modelov
 
-| Typ modelu | Prípad použitia | Ilustratívna požiadavka na tokeny | Úvahy o nákladoch |
+| Typ modelu | Prípad použitia | Ilustračný dopyt po tokenoch | Aspekty nákladov |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, otázky a odpovede | 10 000-50 000 TPM | Porovnajte náklady a kvalitu pre svoju pracovnú záťaž |
-| gpt-4.1 | Zložité úlohy | 20 000-100 000 TPM | Vyhodnoťte zlepšenie kvality proti nákladom na tokeny |
-| text-embedding-3-large | Vyhľadávanie, RAG | 30 000-120 000 TPM | Zohľadnite príjem aj dotazový traffic |
-| Whisper | Prepis reči na text | Plánujte podľa trvania zvuku a limitov požiadaviek | Nepoužívajte vzorec kapacity TPM textového modelu |
+| gpt-5.4-mini | Chat, otázky a odpovede | 10 000 – 50 000 TPM | Porovnajte náklady a kvalitu pre svoju úlohu |
+| gpt-6.1-sol | Zložité úlohy | 20 000 – 100 000 TPM | Vyhodnoťte zlepšenie kvality vzhľadom na náklady na tokeny |
+| text-embedding-3-large | Vyhľadávanie, RAG | 30 000 – 120 000 TPM | Zohľadnite príjem údajov aj prevádzku pri zadávaní dotazov |
+| Whisper | Prevod reči na text | Plánujte podľa dĺžky zvuku a limitov požiadaviek | Nepoužívajte vzorec kapacity TPM pre textové modely |
 
-TPM znamená tokeny za minútu. Pre tieto štandardné textové nasadenia ARM `sku.capacity` je v jednotkách **1 000 TPM**, nie jednotlivo (kapacita `10` znamená 10 000 TPM). Pomery RPM k TPM sa líšia podľa typu modelu/nasadenia; overte si obe limity v [dokumentácii ku kvótam](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Tieto rozsahy sú príklady, nie odporúčania pre veľkosť.
+TPM znamená počet tokenov za minútu. ARM `sku.capacity` používa **jednotky špecifické pre model/SKU**,
+nie surové TPM. Nepredpokladajte, že jedna jednotka vždy znamená 1 000 TPM pri modernom uvažovacom
+modeli. Hodnoty TPM na jednotku a RPM na jednotku overte v dokumentácii ku kvótam
+[dokumentáciu ku kvótam](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Tieto rozsahy predstavujú ilustračný dopyt, nie odporúčania na dimenzovanie.
 
-## Konfigurácia AZD pre AI modely
+## Konfigurácia AZD pre modely AI
 
 ### Konfigurácia šablóny Bicep
 
-Vytvorte nasadenia modelov cez šablóny Bicep:
+Vytvárajte nasadenia modelov pomocou šablón Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,7 +121,7 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Toto je príklad infraštruktúry **v rámci skupiny zdrojov na vývoj**, nie kompletná šablóna aplikácie AZD. Účet povoľuje prístup verejnej siete a vyžaduje autentifikáciu Entra ID/RBAC (`Cognitive Services OpenAI User` pre volajúcich). Produkcia potrebuje privátny endpoint, DNS a konektivitu aplikácie popísanú v kapitole 8. AZD tiež potrebuje hlavnú mapu parametrov/šablón a zdroje hostiteľa aplikácie; použite pracovný príklad pre úplné nasadenie.
+Toto je príklad vývojovej infraštruktúry v rozsahu skupiny prostriedkov **pre vývojové prostredie**, nejde o úplnú šablónu aplikácie AZD. Účet povoľuje prístup k verejnej sieti a na overovanie vyžaduje RBAC pomocou Entra ID/na overovanie RBAC (`Cognitive Services OpenAI User` pre volajúcich). Produkčné prostredie vyžaduje súkromný koncový bod, DNS a pripojenie aplikácie opísané v kapitole 8. AZD potrebuje aj mapovanie parametrov hlavnej šablóny/a prostriedky hostiteľa aplikácie; na úplné nasadenie použite funkčnú ukážku.
 
 ### Premenné prostredia
 
@@ -117,15 +130,15 @@ Nakonfigurujte prostredie aplikácie:
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Toto sú mená definované aplikáciou; pripojte ich do konfigurácie hostiteľa. Endpoint Azure OpenAI v1 použitý nižšie pre kontrolu zdravia nevyžaduje zastaralý parameter dotazu `api-version`; staršie klienty `AzureOpenAI` ho potrebujú, preto dodržiavajte generovanie API podľa vašej aplikácie.
+Ide o názvy definované aplikáciou; zapojte ich do konfigurácie hostiteľa. Koncový bod Azure OpenAI v1, ktorý používa nižšie uvedená kontrola stavu, nevyžaduje parameter `api-version` dotazu; starší `AzureOpenAI` klienti ho však vyžadujú, preto sa riaďte generáciou rozhrania API, ktorú používa vaša aplikácia.
 
-## Vzory nasadenia
+## Vzory nasadzovania
 
-### Vzor 1: Nasadenie v jednom regióne
+### Vzor 1: Nasadenie v jednej oblasti
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Najvhodnejšie pre:
+Vhodné pre:
 - Vývoj a testovanie
-- Jednopásmové aplikácie
+- Aplikácie pre jeden trh
 - Optimalizáciu nákladov
 
-### Vzor 2: Nasadenie vo viacerých regiónoch
+### Vzor 2: Nasadenie vo viacerých oblastiach
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Chýbajúce vlastnosti účtu/SKU musia byť dodané; táto časť nie je nasaditeľná ako je. Nasadzujte modely v každom účte a samostatne implementujte riadenie smerovania/prepnutia a reguláciu lokality dát.
+Vynechané vlastnosti účtu/SKU musí byť zadané; v tejto podobe sa tento fragment nedá nasadiť. Nasaďte modely v každom účte a samostatne implementujte smerovanie/záložné prepnutie a kontroly umiestnenia údajov.
 
-Najvhodnejšie pre:
+Vhodné pre:
 - Globálne aplikácie
 - Požiadavky na vysokú dostupnosť
 - Rozdelenie záťaže
 
 ### Vzor 3: Hybridné nasadenie
 
-Kombinujte Microsoft Foundry modely s inými AI službami:
+Kombinujte modely Microsoft Foundry s ďalšími službami AI:
 
-Nasledujúce fragmenty predpokladajú, že názvy a `location` sú dodané obsahujúcou šablónou.
+Nasledujúce fragmenty predpokladajú, že názvy a `location` sú zadané v nadradenej šablóne.
 
 ```bicep
 // Hybrid AI services
@@ -199,17 +212,17 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## Správa modelov
 
-### Kontrola verzií
+### Riadenie verzií
 
-Sledujte verzie modelov v konfigurácii aplikácie alebo IaC. Tento JSON je **príklad definovaný aplikáciou**, nie zabudovaná schéma modelu AZD; musí byť implementovaný a nasadený explicitne ako záloha:
+Sledujte verzie modelov v konfigurácii aplikácie alebo v IaC. Tento JSON je **príklad definovaný aplikáciou**, a nie vstavaná schéma modelu AZD; záložný model treba implementovať a nasadiť výslovne:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Sledujte verzie modelov v konfigurácii aplikácie alebo IaC. Tento JSON je **pr
 }
 ```
 
-### Aktualizácie modelu
+### Aktualizácie modelov
 
-Použite AZD hook na kontrolu dostupnosti v režime iba na čítanie, potom aktualizujte IaC a provisionujte ho:
+Pomocou háčika AZD vykonajte kontrolu dostupnosti iba na čítanie a potom aktualizujte IaC a zriaďte ho:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Spustite `azd up` **mimo** hooku, aby ste aplikovali zmeny infraštruktúry modelu a nasadili kód. Nikdy nevolajte `azd deploy` z `predeploy` hooku: rekurzívne vyvolá ten istý hook. `azd deploy --timeout 1800` predlžuje časový limit nasadenia aplikácie; neaktualizuje Bicep zdroje.
+Spustite `azd up` **mimo** háčika, aby sa použila zmenená infraštruktúra modelu a nasadil kód. Nikdy nevolajte `azd deploy` z `predeploy` háčika: opakovane spustí ten istý háčik. `azd deploy --timeout 1800` predlžuje časový limit nasadenia aplikácie; neaktualizuje prostriedky Bicep.
 
-### A/B testovanie
+### Testovanie/A/B
 
-Nižšie uvedený ilustratívny zdroj vyberá názov nasadenia a kapacitu; vytvára **jedno** nasadenie, nie A/B test. Pre skutočný experiment zriaďte dva odlišné zdroje nasadenia, nasmerujte riadenú časť požiadaviek na každý a porovnajte kvalitu, latenciu a náklady. Predpokladá sa `openAi` z príkladu účtu:
+Nasledujúci ilustračný prostriedok vyberá názov nasadenia a kapacitu; vytvára **jedno** nasadenie, nie test A/B. Pri skutočnom experimente zriaďte dva odlišné prostriedky nasadenia, smerujte časť požiadaviek do každého z nich a porovnajte kvalitu, latenciu a náklady. Predpokladá sa použitie `openAi` z príkladu účtu:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Úvahy o produkcii
+## Aspekty produkčného prostredia
 
 ### Plánovanie kapacity
 
-Vypočítajte požadovanú kapacitu na základe vzorov používania:
+Vypočítajte potrebnú kapacitu na základe vzorcov používania:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Očakávaný výstup: `Required capacity: 9100 TPM`. Pri kapacitných jednotkách 1 000 TPM zaokrúhlite nahor na aspoň `10`, potom overte špecifický RPM modelu a odhad limitu služby (vrátane rozpočtu na požadovaný výstup). Tento odhad dopytu po tokenoch nezaručuje vyhnutie sa obmedzovaniu.
+Očakávaný výstup: `Required capacity: 9100 TPM`. Vydeľte ho hodnotou TPM na jednotku zdokumentovanou pre vybraný model/SKU,
+zaokrúhlite nahor a overte RPM aj odhad obmedzení rýchlosti služby,
+vrátane požadovaného rozpočtu výstupných tokenov. Tento odhad nezaručuje, že nedôjde k obmedzovaniu.
 
 ### Konfigurácia automatického škálovania
 
 Nakonfigurujte automatické škálovanie pre Container Apps:
 
-**Čiastkový zdroj:** zlúčte nastavenia `template.scale` do kompletného Container App so špecifikáciou lokality, spravovaným prostredím, kontajnerovým obrazom, zdrojmi a ingressom. Zvýšenie počtu replík nezvyšuje kvótu modelu.
+**Čiastočný prostriedok:** zlúčte `template.scale` nastavenia s úplnou aplikáciou Container App vrátane umiestnenia, spravovaného prostredia, obrazu kontajnera, prostriedkov a vstupného bodu. Škálovanie replík nezvyšuje kvótu modelu.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Optimalizácia nákladov
 
-Implementujte kontrolu nákladov:
+Implementujte kontroly nákladov:
 
-**Ilustratívny rozpočtový zdroj:** definujte `budgetStartDate` ako prvý deň aktuálneho mesiaca v UTC (napríklad `2026-11-01T00:00:00Z` pre túto recenziu) a nahraďte kontaktnú adresu. Štart musí vyhovovať aktuálnym dátovým obmedzeniam služby. Rozpočty upozorňujú na oneskorené fakturačné údaje; nezastavujú výdavky.
+**Ilustračný prostriedok rozpočtu:** definujte `budgetStartDate` ako prvý deň aktuálneho mesiaca v UTC (napríklad `2026-11-01T00:00:00Z` pre túto kontrolu)a nahraďte kontaktnú adresu. Začiatočný dátum musí spĺňať aktuálne obmedzenia služby. Upozornenia rozpočtu vychádzajú z oneskorených fakturačných údajov; nezastavujú výdavky.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Monitoring a sledovateľnosť
+## Monitorovanie a pozorovateľnosť
 
-### Integrácia Application Insights
+### Integrácia s Application Insights
 
-Nakonfigurujte monitoring pre AI pracovné záťaže:
+Nakonfigurujte monitorovanie úloh AI:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Fragmnet zdroja predpokladá `applicationInsightsName`, `location` a existujúci `logAnalyticsWorkspace`. Zriaďuje monitoring, ale neinštrumentuje aplikáciu ani nevytvára vlastné metriky.
+Fragment prostriedku predpokladá `applicationInsightsName`, `location`a existujúci `logAnalyticsWorkspace`. Zriaďuje monitorovanie, ale neinštrumentuje aplikáciu ani nevytvára vlastné metriky.
 
 ### Vlastné metriky
 
 Sledujte metriky špecifické pre AI:
 
-Použite podporovanú [distribúciu Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nie zastaraný SDK pre Python `applicationinsights`. Nainštalujte `azure-monitor-opentelemetry`, nakonfigurujte `APPLICATIONINSIGHTS_CONNECTION_STRING` a inicializujte raz pri spustení:
+Použite podporovanú distribúciu [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nie staršiu súpravu `applicationinsights` Python SDK. Nainštalujte `azure-monitor-opentelemetry`, nakonfigurujte `APPLICATIONINSIGHTS_CONNECTION_STRING`a inicializujte raz pri spustení:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Táto ukážka ilustruje vysielanie atribútov, nie skutočnú inštrumentáciu volania modelu. Zabaľte skutočný request do span, aby ste zmerali jeho trvanie; prezrite si `dependencies`/`traces` v Application Insights. Neodosielajte prompt, odpovede, kľúče ani surové chyby obsahujúce citlivé údaje.
+Toto znázorňuje emitovanie atribútov, nie skutočnú inštrumentáciu volaní modelu. Skutočnú požiadavku obaľte do rozsahu, aby ste zmerali jej trvanie; v službe Application Insights skontrolujte `dependencies`/`traces` . Neodosielajte výzvy, odpovede, kľúče ani nespracované chybové správy obsahujúce citlivé údaje.
 
-### Kontroly stavu zdravia
+### Kontroly stavu
 
-Implementujte monitorovanie zdravia AI služby:
+Implementujte monitorovanie stavu služieb AI:
 
-Nainštalujte `fastapi`, `uvicorn`, `httpx` a `azure-identity`. Nastavte premenné endpoint/nasadenie vyššie a povoľte volajúcemu `Cognitive Services OpenAI User`. Táto **kontrola pripravenosti** používa Azure OpenAI v1 dátovú rovinu s Entra ID; vykonáva fakturovateľné volanie modelu. Spustite s `uvicorn health:app` po uložení ako `health.py`. Použite samostatnú ľahkú kontrolu životaschopnosti, obmedzte/doručujte výsledky pripravenosti a nezverejňujte túto trasu verejne bez prístupovej kontroly.
+Nainštalujte `fastapi`, `uvicorn`, `httpx`a `azure-identity`. Nastavte koncový bod/na premenné nasadenia uvedené vyššie a udeľte volajúcemu oprávnenie `Cognitive Services OpenAI User`. Tento **test pripravenosti** používa dátovú rovinu Azure OpenAI v1 s Entra ID; vyvoláva spoplatnené volanie modelu. Spustite ho pomocou `uvicorn health:app` po uložení ako `health.py`. Používajte samostatnú ľahkú kontrolu aktivity, obmedzujte počet požiadaviek/a ukladajte výsledky kontroly pripravenosti do vyrovnávacej pamäte. Túto trasu nevystavujte verejne bez kontrol prístupu.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Očakávané: `GET /health/ai-models` vráti `200 {"status":"healthy"}` keď je nakonfigurované chatové nasadenie použiteľné, alebo `503` bez prezradenia upstream detailov. Zoznam nasadení je operačná jednotka manažérskej roviny, nie platná kontrola zdravia dátovej roviny.
+Očakávaný výsledok: `GET /health/ai-models` vráti `200 {"status":"healthy"}` keď je nakonfigurované nasadenie chatu použiteľné, alebo `503` bez zverejnenia podrobností o nadradenej službe. Zoznam nasadení je operácia riadiacej roviny, a preto nie je platnou kontrolou stavu dátovej roviny.
 
 ## Ďalšie kroky
 
-1. **Prezrite si [Príručku integrácie Microsoft Foundry](microsoft-foundry-integration.md)** pre vzory integrácie služieb
-2. **Dokončite [AI Workshop Lab](ai-workshop-lab.md)** pre praktické skúsenosti
-3. **Implementujte [Produktionálne AI praktiky](../chapter-08-production/production-ai-practices.md)** pre podnikové nasadenia
-4. **Preskúmajte [Príručku riešenia problémov AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** pre bežné problémy
+1. **Pozrite si [sprievodcu integráciou Microsoft Foundry](microsoft-foundry-integration.md)** so vzormi integrácie služieb
+2. **Dokončite [laboratórium AI Workshop](ai-workshop-lab.md)** a získajte praktické skúsenosti
+3. **Implementujte [postupy pre produkčné prostredie AI](../chapter-08-production/production-ai-practices.md)** pri nasadzovaní v podnikoch
+4. **Pozrite si [sprievodcu riešením problémov s AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** a nájdite riešenia bežných problémov
 
 ## Zdroje
 
 - [Dostupnosť modelov Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Dokumentácia Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Škálovanie Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Optimalizácia nákladov na AI modely](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Optimalizácia nákladov na modely AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Navigácia kapitolami:**
-- **📚 Domov kurzu**: [AZD Pre Začiatočníkov](../../README.md)
-- **📖 Aktuálna kapitola**: Kapitola 2 - Vývoj s prioritou AI
-- **⬅️ Predchádzajúca**: [AI agenti](agents.md)
-- **➡️ Ďalšia**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Ďalšia kapitola**: [Kapitola 3: Konfigurácia](../chapter-03-configuration/configuration.md)
+**Navigácia v kapitole:**
+- **📚 Domovská stránka kurzu**: [AZD pre začiatočníkov](../../README.md)
+- **📖 Aktuálna kapitola**: Kapitola 2 – Vývoj s prioritou AI
+- **⬅️ Predchádzajúca**: [Agenti AI](agents.md)
+- **➡️ Nasledujúca**: [Laboratórium AI Workshop](ai-workshop-lab.md)
+- **🚀 Nasledujúca kapitola**: [Kapitola 3: Konfigurácia](../chapter-03-configuration/configuration.md)
 
 ---
 

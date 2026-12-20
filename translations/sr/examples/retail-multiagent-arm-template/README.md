@@ -11,19 +11,19 @@
 Овај директоријум садржи ARM шаблон, параметре и Bash скрипту за деплојмент.
 Нема **изворног кода за `azure.yaml` или малопродајну апликацију**.
 
-| Ресурс | Стварно стање након провизије |
+| Ресурс | Стварно стање након обезбеђивања ресурса |
 |---|---|
-| Примарни Azure OpenAI налог | `gpt-4.1-chat` деплојмент користећи `gpt-4.1` верзију `2025-04-14`, `GlobalStandard` |
-| Секундарни OpenAI налог (опционо) | `gpt-4.1-mini-inventory`, модел `gpt-4.1-mini` верзија `2025-04-14`, `GlobalStandard` |
-| Налог за уградње (опционо) | `text-embedding-ada-002` верзија `2`, `Standard`; нема индексирање |
-| Grader OpenAI налог | `gpt-4.1-grader`, модел `gpt-4.1` верзија `2025-04-14`, `GlobalStandard`; нема оцењивача |
-| AI претрага | Празан сервис; нема индекса или докумената |
-| Складиште | Празни `documents` и `uploads` blob контејнери |
-| Cosmos DB | Серверлес налог, `chathistory` база података, `conversations` контејнер са партиционирањем по `/userId`, 30-дневни TTL ставки |
-| Container Apps | Рутирање и фронтенд користе `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` на порту 80 |
-| Key Vault (опционо) | Празан трезор омогућен RBAC; **нема тајни или додела улога** |
-| Application Insights / Log Analytics (опционо) | Ресурси и прикупљање извештаја окружења; нема прилагођених Инструмената апликације, упозорења или табли |
-| Document Intelligence | S0 налог; нема процесирања докумената |
+| Примарни Azure OpenAI налог | `chat` распоређивање које користи `gpt-6.1-sol` верзија `2026-09-29`, `GlobalStandard` |
+| Секундарни OpenAI налог (опционо) | `inventory` распоређивање, модел `gpt-5.4-mini` верзија `2026-03-17`, `GlobalStandard` |
+| Налог за ембединг (опционо) | `embedding` распоређивање, `text-embedding-3-small` верзија `1`, `GlobalStandard`; нема цевовода за индексирање |
+| OpenAI налог за оцењивање | `grader` распоређивање, модел `gpt-6.1-sol` верзија `2026-09-29`, `GlobalStandard`; нема евалуатора |
+| AI Search | Празна услуга; нема индекса ни докумената |
+| Складиштење | Празно `documents` и `uploads` blob контејнера |
+| Cosmos DB | Серверлес налог, `chathistory` база података, `conversations` контејнер партиционисан по `/userId`, TTL ставки од 30 дана |
+| Container Apps | Рутер и фронтенд раде `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` на порту 80 |
+| Key Vault (опционо) | Празан трезор са омогућеним RBAC-ом; **нема тајни нити додела улога** |
+| Application Insights / Log Analytics (опционо) | Ресурси и прикупљање дневника окружења; нема прилагођене инструментације апликације, упозорења ни контролних табли |
+| Document Intelligence | S0 налог; нема тока рада за обраду докумената |
 
 Legacy Bing Search v7 је укинута 11. августа 2025. и **није обезбеђена**.
 Није имплементирана интеграција замене за веб-основу.
@@ -38,13 +38,15 @@ Legacy Bing Search v7 је укинута 11. августа 2025. и **није
 
 ## Услови и трошкови
 
-- Bash (Git Bash/WSL на Windows) и
+- Bash (Git Bash/WSL у оперативном систему Windows) и
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, доступан као `python3`, за претходну проверу животног циклуса модела само за читање/SKU/квоте
+  претходну проверу. Користи само стандардну библиотеку језика Python.
 - Претплата са дозволама за креирање свих наведених ресурса.
-- Проверите доступност **сваког модела/верзије/SKU у свакој одабраној регији** и
-  квоту за вашу претплату. Подразумеване вредности су примери, нису гаранције.
-  Погледајте [доступност модела](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Изаберите посебну групу ресурса коју можете обрисати након тестирања.
+- Проверите доступност **сваког модела/верзије/SKU-а у сваком изабраном региону** и
+  квоту за вашу претплату. Подразумеване вредности су примери, а не гаранције.
+  Погледајте [доступности модела](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Изаберите наменску групу ресурса коју можете да избришете након тестирања.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Подразумевани локације: примарна `eastus2`, секундарна `westus2`, уградње `francecentral`;
-оцењивач подразумевано користи примарну регију осим ако није назначено `graderLocation`.
-`--no-multi-region` прескаче секундарне и уградње налоге; не прескаче
-оцењивачки налог.
+Подразумеване локације: примарна `eastus2`, секундарна `westus3`, ембединг налози `francecentral`;
+оцењивач подразумевано користи примарни регион осим ако `graderLocation` није наведено.
+`--no-multi-region` прескаче секундарне налоге и ембединг налоге; не прескаче
+налог оцењивача.
 
 Тражи се наплата за Search док је провизионисана чак и ако је празна. Минимални број реплика Conatiner Apps,
 редунданца складишта, захтеви/складиште Cosmos DB, токени модела, позиви Document Intelligence
@@ -80,6 +82,10 @@ az cognitiveservices usage list --location eastus2 -o table
 додатни мрежни дизајн. Основна претрага подржава векторску претрагу у оквиру
 сервисних ограничења; није у основи неспојива са векторима.
 
+`GlobalStandard` обрада није ограничена на регион налога. Ако имате
+захтеве за локацију података, изаберите подржани регионални/data-zone SKU и ажурирајте
+и размештање и одговарајуће претходне провере пре употребе.
+
 ## 🚀 Брз деплојмент
 
 Пре свега прегледајте `azuredeploy.json` и `azuredeploy.parameters.json`. Команде
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Скрипта користи путеве релативне својој фасцикли, проверава пријаву/алате/аргументе,
-креира групу ресурса ако не постоји, валидацију деплојмента, провизију и
-приказује излазе који нису тајне. Није потребно извршавати `jq`, попуњавање података, преузимање тајни, или
-подешавање апликације после деплојмента.
+Скрипта користи путање релативне у односу на сопствени директоријум, проверава пријаву/алате/аргументе,
+одбацује моделе који нису наведени као опште доступни за/SKU региона, проверава
+укупни капацитет модела у односу на доступну квоту, креира групу ресурса ако
+не постоји, проверава исправност распоређивања, обезбеђује ресурсе и
+приказује излазе који не садрже тајне. Ни `jq`, ни попуњавање података, ни преузимање тајни, нити
+подешавање апликације након распоређивања нису потребни нити се обављају.
+
+Користите `--subscription "$SUBSCRIPTION_ID"` да бисте изабрали претплату без мењања
+заједничких подразумеваних поставки Azure CLI-ја. За проверу модела само за читање покрените
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Покрените његове офлајн регресионе тестове помоћу
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Подразумеване вредности командне линије скрипте превазилазе одговарајуће вредности у
 параметарском фајлу. Уређујте параметарски фајл за подешавања као што су секундарне/терцијарне
@@ -120,16 +134,16 @@ az deployment group create \
 
 | Параметар | Подразумевано у шаблону | Значење |
 |---|---|---|
-| `projectName` | Обавезно (`retail` у параметарском фајлу) | 3–10 малих слова/цифара |
-| `location` | Локација групе ресурса | Примарна регија (`eastus2` у параметарском фајлу) |
-| `secondaryLocation` | `westus2` | Регион налога за мини модел |
-| `tertiaryLocation` | `francecentral` | Регион налога за уградње |
-| `graderLocation` | Примарна регија | Регион независног оцењивачког налога |
-| `environmentName` | `dev` | `dev`, `staging`, или `prod`; само име, није прекидач за ојачавање |
-| `deploymentMode` | `standard` | Избор SKU/капацитета |
-| `enableMultiRegion` | `true` | Додај секундарне и уградње налоге |
-| `enableMonitoring` | `true` | Додај Insights/радни простор и прикупљање логова окружења |
-| `enableSecurity` | `true` | Креирај само празан RBAC-ом омогућен трезор |
+| `projectName` | Обавезно (`retail` у датотеци параметара) | 3–10 малих слова/цифара |
+| `location` | Локација групе ресурса | Примарни регион (`eastus2` у датотеци параметара) |
+| `secondaryLocation` | `westus3` | Регион налога за мини-моделе |
+| `tertiaryLocation` | `francecentral` | Регион налога за уграђивања |
+| `graderLocation` | Примарни регион | Регион налога за независно оцењивање |
+| `environmentName` | `dev` | `dev`, `staging`, или `prod`; само име, а не прекидач за безбедносно ојачавање |
+| `deploymentMode` | `standard` | SKU/избор капацитета |
+| `enableMultiRegion` | `true` | Додај секундарне налоге и налоге за уграђивања |
+| `enableMonitoring` | `true` | Додај Insights/радни простор и прикупљање евиденција окружења |
+| `enableSecurity` | `true` | Направи само празан трезор са омогућеним RBAC-ом |
 
 Заваравајући параметар `openAiApiVersion` је уклоњен: API верзија податка
 не контролише ARM верзије ресурса или верзије модела. Имена/верзије модела
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Очекује се: HTTP 200 страница hello-world, **не одговор ћаскања**. HTTP грешка
 се не рачуна као успешна верификација.
 
-За тест стварног примарног извођења модела (плативо):
+Да бисте тестирали све четири имплементације модела помоћу **искључиво синтетичких улаза** (уз наплату),
+користите алатку за брзу проверу без лозинке. Ваш пријављени идентитет мора да има улогу за инференцију
+као што је **Cognitive Services OpenAI User**, са опсегом ограниченим на нове налоге или
+њихову наменску групу. Само дозвола на управљачкој равни не даје право на
+инференцију модела. Шаблон вам не додељује ту улогу.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Очекује се: JSON са `choices` и `usage`. Име деплојмента је
-`gpt-4.1-chat`, није име основног модела `gpt-4.1`.
+Покрените ово из овог директоријума примера након **вишерегионалног** распоређивања. Тај
+једнорегионални брзи почетак намерно прескаче инвентар и уграђивања, па он
+не може да прође ову проверу за четири распоређивања. Подесите `SUBSCRIPTION_ID` и `RG` приватно;
+немојте да комитујете њихове вредности нити излаз распоређивања.
+
+Очекивано: завршено ћаскање/инвентар/провере оцењивача са позитивном потрошњом токена и
+два коначна, ненулта вектора угнежђивања од 1.536 димензија. Провера инвентара користи
+измишљени производ и проверава његов SKU. Проверавач користи краткотрајне Entra
+токене у меморији, никада не преузима API кључеве, одбија преусмеравања и не
+исписује крајње тачке, идентификаторе ресурса, текст модела или вредности вектора угнежђивања.
+
+Захтеви за Responses постављају `store: false`; ово не искључује важеће политике компаније Azure за
+евидентирање услуга или надзор злоупотреба. Azure прима синтетичке тестне
+захтеве, а `GlobalStandard` обрада се може одвијати ван региона налога.
+Токени за расуђивање урачунавају се у ограничење излаза; непотпун одговор је
+неуспешна провера, а не успешан тест само преко HTTP-а. Ово су кратки тестови за проверу исправности при постављању,
+а не доказ о имплементираном агенту, интеграцији инвентара или цевоводу за претрагу,
+нити о пребацивању у случају отказа између региона.
 
 ## 🔧 Накнадне радње после деплојмента
 
@@ -202,16 +228,21 @@ unset OPENAI_KEY
 
 ## Решавање проблема и безбедносне границе
 
-- **Модел недоступан:** проверите модел/верзију/SKU, регион и квоту претплате;
-  скрипта не проверава каталоге модела унапред.
-- **Мониторинг онемогућен:** одредиште логова окружења је `none`, а не
-  неважећа празна Лог Аналитика конфигурација.
-- **Само плейсхолдери:** `/chat`, оцењивање агената и увоз фајлова не постоје.
-- **Мрежа/идентитет:** јавни крајњи руте и локална аутентификација су омогућени.
-  Само омогућавање Key Vault RBAC не креира доделе улога или идентитете.
-- **Продукција:** додајте аутентификацију, ограничене идентитете, управљање тајнама,
-  приватне мреже где је потребно, дизајн доступности и оперативне тестове.
-  Само мултирегионални модели налога не обезбеђују фејловер.
+- **Model nije dostupan:** ažurirajte model/verziju/SKU i region zajedno. Skripta
+  zaustavlja se pre kreiranja resursa ako nije moguće potvrditi životni ciklus, SKU ili kvotu.
+  Direktne `az deployment` komande zaobilaze prethodnu proveru modela koju obavlja skripta.
+- **Kapacitet usluge Search u regionu:** `InsufficientResourcesAvailable` može da bude nedostupan čak i
+  nakon što ARM validacija uspe. Pregledajte neuspelu operaciju primene; provere kvota za model
+  ne rezervišu kapacitet usluge Search. Koristite odobreni podržani region
+  ili pokušajte ponovo tek kada se kapacitet promeni i uklonite nepotpune testne resurse.
+- **Praćenje je onemogućeno:** odredište zapisnika okruženja je `none`, a ne
+  nevažeća prazna konfiguracija usluge Log Analytics.
+- **Samo rezervisana mesta:** `/chat`, evaluacija agenta i unos datoteka ne postoje.
+- **Mreža/identitet:** omogućene su javne krajnje tačke i lokalna autentifikacija.
+  Samo omogućavanje RBAC-a za Key Vault ne kreira dodele uloga niti identitete.
+- **Za produkciju:** dodajte autentifikaciju, identitete ograničenog opsega, upravljanje tajnama,
+  privatno umrežavanje kada je primereno, projektovanje visoke dostupnosti i operativne testove.
+  Sami nalozi modela u više regiona ne obezbeđuju prebacivanje u slučaju otkaza.
 
 ## Чишћење
 

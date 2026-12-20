@@ -1,25 +1,29 @@
-# Kapitel 8: Produktions- & Företagsmönster
+# Kapitel 8: Produktions- och företagsmönster
 
-**📚 Kurs**: [AZD För nybörjare](../../README.md) | **⏱️ Varaktighet**: 2-3 timmar | **⭐ Svårighetsgrad**: Avancerad
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱Varaktighet**: 2–3 timmar | **⭐ Komplexitet**: Avancerad
 
 ---
 
 ## Översikt
 
-Detta kapitel täcker företagsklara distributionsmönster, säkerhetsförstärkning, övervakning och kostnadsoptimering för produktions-AI-arbetsbelastningar.
+Det här kapitlet tar upp driftsättningsmönster redo för företag, säkerhetshärdning, övervakning och kostnadsoptimering för AI-arbetsbelastningar i produktion.
 
-Detta är en arkitekturreferens, inte en fullständig distributionsbar produktionmall. Exempel utelämnar integrationsdetaljer som måste tillhandahållas och testas i din egen applikation; att läsa checklistan garanterar inte produktionsberedskap.
+Det här är en arkitekturreferens, inte en komplett driftsättningsbar produktionsmall. Exemplen utelämnar integrationsdetaljer som måste tillhandahållas och testas i din egen applikation. Att läsa checklistan innebär inte att produktionsberedskapen är certifierad.
 
-> **Foundry GA-uppdatering (2026-11-09):** Använd `azd >= 1.37.0` och det allmänt tillgängliga `microsoft.foundry` 1.0-paketet för Foundry-workflowen; utvärderingar installeras separat. Se [release-omfång och migrering](production-ai-practices.md#recent-release-changes-and-fixes) och [exempel på autentiserad pipeline](production-ai-practices.md#cicd-pipeline-configuration). Detta är en dokumentationsöversyn, inte en validering av live-distribution eller generell GA-status för valfria förhandsvisningsfunktioner.
+> **Foundry GA-uppdatering (2026-11-09):** Använd `azd >= 1.37.0` och det allmänt tillgängliga `microsoft.foundry` 1.0-paketet för Foundry-arbetsflödet; utvärderingar installeras separat. Se [versionsomfattning och migrering](production-ai-practices.md#recent-release-changes-and-fixes) och [det autentiserade pipeline-exemplet](production-ai-practices.md#cicd-pipeline-configuration). Det här är en dokumentationsgranskning, inte validering av en aktiv driftsättning eller en generell GA-status för valfria förhandsversionsfunktioner.
+
+> **Exempel på belägg (2026-12-10):** Se [valideringsposten för azd 1.40.2](../../examples/VALIDATION.md)
+> för specifika kontroller av aktiva applikationer och återstående brister. Dessa kontroller
+> fastställer inte produktionsberedskap, återhämtningstålighet eller driftsättning av mönstren här.
 
 ## Lärandemål
 
-Genom att slutföra detta kapitel kommer du att:
-- Distribuera resilienta applikationer i flera regioner
-- Implementera företags säkerhetsmönster
+När du har slutfört det här kapitlet kan du:
+- Distribuera program med återhämtningstålighet i flera regioner
+- Implementera säkerhetsmönster för företag
 - Konfigurera omfattande övervakning
-- Optimera kostnader i skala
-- Sätta upp CI/CD-pipelines med AZD
+- Optimera kostnader i stor skala
+- Konfigurera CI/CD-pipelines med AZD
 
 ---
 
@@ -27,25 +31,25 @@ Genom att slutföra detta kapitel kommer du att:
 
 | # | Lektion | Beskrivning | Tid |
 |---|--------|-------------|------|
-| 1 | [Produktions AI-praktiker](production-ai-practices.md) | Företagsdistributionsmönster | 90 min |
+| 1 | [AI-praxis för produktion](production-ai-practices.md) | Driftsättningsmönster för företag | 90 min |
 
 ---
 
 ## 🚀 Produktionschecklista
 
-- [ ] Multi-region-distribution för resiliens
+- [ ] Driftsättning i flera regioner för återhämtningstålighet
 - [ ] Hanterad identitet för autentisering (inga nycklar)
 - [ ] Application Insights för övervakning
-- [ ] Kostnadsbudgetar och varningar konfigurerade
-- [ ] Säkerhetsskanning aktiverad
-- [ ] CI/CD-pipelineintegration
-- [ ] Plan för katastrofåterställning
+- [ ] Kostnadsbudgetar och aviseringar har konfigurerats
+- [ ] Säkerhetsskanning är aktiverad
+- [ ] CI/CD-pipelineintegrering
+- [ ] Plan för haveriberedskap
 
 ---
 
 ## 🏗️ Arkitekturmönster
 
-### Mönster 1: Mikrotjänster AI
+### Mönster 1: AI med mikrotjänster
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Säkerhetsbästa praxis
+## 🔐 Bästa säkerhetspraxis
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -85,18 +89,18 @@ properties: {
 
 ## 💰 Kostnadsoptimering
 
-| Strategi | Huvudbegränsning |
+| Strategi | Huvudsaklig begränsning |
 |----------|---------|
-| Skala till noll (Container Apps) | Kräver en lämplig trigger; andra tjänster ger fortfarande kostnader |
-| Använd konsumtionsnivåer för utveckling | Jämför vald tjänsteprissättning och arbetsbelastning |
-| Schema-baserad skalning | Skala via stödjande infrastruktur/automation |
-| Reservationer/provisionerad kapacitet | Endast när det stöds; åtaganden kan öka passiva kostnader |
+| Skala ned till noll (Container Apps) | Kräver en lämplig utlösare; andra tjänster medför fortfarande kostnader |
+| Använd förbrukningsnivåer för utveckling | Jämför priser för valda tjänster och arbetsbelastning |
+| Schemalagd skalning | Skala via infrastruktur som stöds/automatisering |
+| Reservationer/förallokerad kapacitet | Endast när det stöds; åtaganden kan öka kostnaderna för inaktiv kapacitet |
 
-Använd [det kompletta budgetresursmönstret](production-ai-practices.md#2-cost-monitoring-and-budgets) med giltigt startdatum, faktureringsomfång, mottagare och behörigheter. En budget skickar varningar; den sätter inte en övre gräns för utgifter. Besparingar beror på mätt användning och är inte garanterade procentsatser.
+Använd [det kompletta mönstret för budgetresurser](production-ai-practices.md#2-cost-monitoring-and-budgets) med ett giltigt startdatum, faktureringsomfattning, mottagare och behörigheter. En budget skickar aviseringar; den begränsar inte utgifterna. Besparingarna beror på uppmätt användning och några procentsatser kan inte garanteras.
 
 ---
 
-## 📊 Övervakningsuppsättning
+## 📊 Konfigurera övervakning
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,16 +120,16 @@ az monitor metrics list --resource <resource-id>
 | Riktning | Kapitel |
 |-----------|---------|
 | **Föregående** | [Kapitel 7: Felsökning](../chapter-07-troubleshooting/README.md) |
-| **Kurs slutförd** | [Kursstart](../../README.md) |
+| **Kursen slutförd** | [Kursstartsida](../../README.md) |
 
 ---
 
 ## 📖 Relaterade resurser
 
-- [AI-agenter guide](../chapter-02-ai-development/agents.md)
+- [Guide för AI-agenter](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Multi-agentlösningar](../chapter-05-multi-agent/README.md)
-- [Mikrotjänster Exempel](../../examples/microservices/README.md)
+- [Lösningar med flera agenter](../chapter-05-multi-agent/README.md)
+- [Exempel på mikrotjänster](../../examples/microservices/README.md)
 
 ---
 

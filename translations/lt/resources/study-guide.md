@@ -1,295 +1,315 @@
-# Studijų vadovas - Išsamūs mokymosi tikslai
+# Mokymosi vadovas – išsamūs mokymosi tikslai
 
 **Mokymosi kelio navigacija**
-- **📚 Kursų pradžia**: [AZD pradedantiesiems](../README.md)
-- **📖 Pradėkite mokytis**: [1 skyrius: Pagrindai ir greitas startas](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Pažangos stebėjimas**: [Kurso pabaiga](../README.md#-course-completion--certification)
+- **📚 Kurso pradžia**: [AZD pradedantiesiems](../README.md)
+- **📖 Pradėti mokytis**: [1 skyrius. Pagrindai ir greita pradžia](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Pažangos stebėjimas**: [Kurso baigimas](../README.md#-course-completion--certification)
 
 ## Įvadas
 
-Šis išsamus studijų vadovas suteikia struktūruotus mokymosi tikslus, pagrindines sąvokas, praktikos užduotis ir vertinimo medžiagą, kad padėtų jums įvaldyti Azure Developer CLI (azd). Naudokitės šiuo vadovu, kad sektumėte savo pažangą ir įsitikintumėte, jog išmokote visas svarbiausias temas.
+Šiame išsamiame mokymosi vadove pateikiami struktūruoti mokymosi tikslai, pagrindinės sąvokos, praktinės užduotys ir vertinimo medžiaga, padėsianti jums puikiai įvaldyti Azure Developer CLI (azd). Naudokite šį vadovą pažangai stebėti ir įsitikinti, kad išnagrinėjote visas būtinas temas.
 
 ## Mokymosi tikslai
 
-Baigę šį studijų vadovą, jūs:
-- Įvaldysite visas pagrindines ir pažangias Azure Developer CLI sąvokas
-- Išsiugdysite praktinius įgūdžius diegiant ir valdant Azure programas
-- Įgysite pasitikėjimą sprendžiant ir optimizuojant diegimus
-- Suprasite gamybai paruoštas diegimo praktikas ir saugumo aspektus
+Baigę šį mokymosi vadovą, galėsite:
+- Puikiai išmanyti visas pagrindines ir išplėstines Azure Developer CLI sąvokas
+- Įgyti praktinių Azure programų diegimo ir valdymo įgūdžių
+- Užtikrintai šalinti diegimo problemas ir optimizuoti diegimus
+- Suprasti gamybinėms aplinkoms paruošto diegimo praktiką ir saugumo aspektus
 
 ## Mokymosi rezultatai
 
-Baigę visas šio studijų vadovo skyrius, galėsite:
-- Projektuoti, diegti ir valdyti pilnas programų architektūras naudodami azd
-- Įgyvendinti išsamias stebėjimo, saugumo ir sąnaudų optimizavimo strategijas
-- Savarankiškai spręsti sudėtingas diegimo problemas
+Baigę visus šio mokymosi vadovo skyrius, galėsite:
+- Naudodami azd projektuoti, diegti ir valdyti išsamias programų architektūras
+- Taikyti išsamias stebėsenos, saugumo ir išlaidų optimizavimo strategijas
+- Savarankiškai šalinti sudėtingas diegimo problemas
 - Kurti pasirinktinius šablonus ir prisidėti prie azd bendruomenės
 
 ## 8 skyrių mokymosi struktūra
 
-### 1 skyrius: Pagrindai ir greitas startas (1 savaitė)
-**Trukmė**: 30-45 minutės | **Sudėtingumas**: ⭐
+Naudokite [pavyzdinį patvirtinimo įrašą su datomis](../examples/VALIDATION.md) kartu su
+šiuo vadovu. Gruodžio mėnesio pradinė versija yra **azd 1.40.2**; o Foundry rinkinio
+**minimali versija 1.37.0** nereiškia, kad tai naujausia versija. Dūminis testas – nedidelis veikiančios paslaugos patikrinimas,
+pavyzdžiui, jos sveikatos būsenos atsako. Sėkmingas komponavimas
+pats savaime neįrodo, kad paslauga įdiegiama arba veikia.
+
+Pradėkite nuo [vietinės programos mokymosi kelio](../examples/README.md#recommended-learning-path).
+Naudokite sugeneruotus įvesties duomenis ir „Microsoft Entra“ tapatybės autentifikavimą, o ne išsaugotus API
+raktus ar tikrus klientų duomenis. Mažmeninės prekybos karkasas ir išoriniai projektai turi
+atskirus įgyvendinimo, paketų tinklo ir diegimo apribojimus; rinkdamiesi užduotį remkitės
+užfiksuotais įrodymais, o ne manykite, kad kiekvieną pavyzdį galima
+paleisti nepakeistą.
+
+### 1 skyrius. Pagrindai ir greita pradžia (1 savaitė)
+**Trukmė**: 75–120 minučių, įskaitant pirmąjį diegimą | **Sudėtingumas**: ⭐
 
 #### Mokymosi tikslai
-- Suprasti Azure Developer CLI pagrindines sąvokas ir terminologiją
-- Sėkmingai įdiegti ir sukonfigūruoti AZD savo kūrimo aplinkoje
-- Pirma kartą naudoti esamą šabloną ir įdiegti programą
-- Efektyviai naršyti AZD komandų eilutės sąsajoje
+- Suprasti pagrindines Azure Developer CLI sąvokas ir terminiją
+- Sėkmingai įdiegti ir sukonfigūruoti AZD savo kūrimo platformoje
+- Įdiegti pirmąją programą naudojant esamą šabloną
+- Veiksmingai naudotis AZD komandų eilutės sąsaja
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
+#### Pagrindinės įsisavintinos sąvokos
 - AZD projekto struktūra ir komponentai (azure.yaml, infra/, src/)
-- Šablonais pagrįsti diegimo srautai
+- Šablonais pagrįstos diegimo darbo eigos
 - Aplinkos konfigūravimo pagrindai
 - Išteklių grupių ir prenumeratų valdymas
 
 #### Praktinės užduotys
 1. **Diegimo patikrinimas**: Įdiekite AZD ir patikrinkite naudodami `azd version`
-2. **Pirmas diegimas**: Sėkmingai įdiekite todo-nodejs-mongo šabloną
+2. **Pirmasis diegimas**: Įdiekite [vietinę Flask API](../../../examples/container-app/simple-flask-api) ir patikrinkite jos sveikatos būseną bei CRUD atsakus; nepradėkite nuo archyvuotų užduočių šablonų
 3. **Aplinkos nustatymas**: Sukonfigūruokite pirmuosius aplinkos kintamuosius
-4. **Išteklių naršymas**: Naršykite įdiegtus išteklius Azure portale
+4. **Išteklių peržiūra**: Peržiūrėkite įdiegtus išteklius Azure portale
+5. **Kūrimo aplinka**: Patikrinkite `azd version` kūrimo [konteineryje](../docs/chapter-01-foundation/dev-containers.md); atskirkite atvaizdo komponavimo sėkmę nuo konfigūravimo po sukūrimo ir interaktyvaus paleidimo
+6. **Išvalymo patikrinimas**: Peržiūrėkite `azd down` pasirinktai aplinkai ir įsitikinkite, kad jos ištekliai pašalinami; automatiškai neišvalykite ir nešalinkite pakartotinai naudojamų projektų
 
 #### Vertinimo klausimai
 - Kokie yra pagrindiniai AZD projekto komponentai?
 - Kaip inicijuoti naują projektą iš šablono?
 - Kuo skiriasi `azd up` ir `azd deploy`?
-- Kaip valdyti kelias aplinkas naudojant AZD?
+- Kaip naudojant AZD valdyti kelias aplinkas?
 
 ---
 
-### 2 skyrius: AI-pirmoji plėtra (2 savaitė)
-**Trukmė**: 4-5 valandos įskaitant dirbtuves | **Sudėtingumas**: ⭐⭐
+### 2 skyrius. DI pagrįsta plėtra (2 savaitė)
+**Trukmė**: 4–5 valandos, įskaitant praktinį seminarą | **Sudėtingumas**: ⭐⭐
 
 #### Mokymosi tikslai
 - Integruoti Microsoft Foundry paslaugas į AZD darbo eigas
-- Naudoti GA `microsoft.foundry` paketą su AZD 1.37.0+ vabzdžių kūrimui
-- Diegti ir konfigūruoti DI pagrindu veikiančias programas
-- Suprasti RAG (Retrieval-Augmented Generation) įgyvendinimo modelius
-- Valdyti DI modelių diegimą ir mastelį
+- Naudoti GA `microsoft.foundry` rinkinį su AZD 1.37.0 ar naujesne versija nuomojamųjų agentų kūrimui
+- Diegti ir konfigūruoti DI pagrįstas programas
+- Suprasti RAG (generavimą papildant paieška) įgyvendinimo šablonus
+- Valdyti DI modelių diegimą ir mastelio keitimą
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Microsoft Foundry Models paslaugos integracija ir API valdymas
-- AI paieškos konfigūravimas ir vektorinė indeksacija
-- Modelių diegimo strategijos ir talpos planavimas
-- DI programų stebėjimas ir našumo optimizavimas
-- Vietinio agento inspektorius prieš debesies įrašus, šaltinio kodo diegimą ir vertinimo išteklius versijų valdyme
+#### Pagrindinės įsisavintinos sąvokos
+- Microsoft Foundry Models paslaugos integravimas ir API valdymas
+- AI Search konfigūravimas ir vektorių indeksavimas
+- Modelių diegimo strategijos ir pajėgumų planavimas
+- DI programų stebėsena ir našumo optimizavimas
+- Vietinis Agent Inspector ir debesies sekimo duomenys, šaltinio kodo diegimas bei vertinimo ištekliai versijų valdyme
 
 #### Praktinės užduotys
-1. **DI pokalbių diegimas**: Įdiekite azure-search-openai-demo šabloną
-2. **RAG įgyvendinimas**: Konfigūruokite dokumentų indeksavimą ir ištraukimą
-3. **Modelio konfigūracija**: Nustatykite kelis DI modelius skirtingiems tikslams
-4. **DI stebėjimas**: Įgyvendinkite Application Insights DI apkrovoms
-5. **GA talpinamas agentas**: Sekite [talpinamo agente vedlį](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); palyginkite vietinius ir debesies atsakymus, peržiūrėkite vertinimo rezultatą ir patikrinkite valymo nuosavybę
+1. **Pokalbių programa be slaptažodžio**: Vadovaukitės [vietinės pokalbių CLI](../../../examples/azure-openai-chat) instrukcijomis, kad parengtumėte jai skirtus išteklius ir patikrintumėte sintetinį atsaką bei pokalbio istoriją
+2. **Pasirinktinis RAG projektas**: Peržiūrėkite [Search + OpenAI diegimo planą](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) prieš indeksuodami sugeneruotus dokumentus; jo vidinės dalies atvaizdo komponavimas nepatvirtina visos programos veikimo
+3. **Modelio konfigūravimas**: Nustatykite kelis skirtingos paskirties DI modelius
+4. **DI stebėsena**: Įdiekite Application Insights DI darbo krūviams
+5. **Nuomojamasis GA agentas**: Vadovaukitės [nuomojamojo agento instrukcija](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); palyginkite vietinius ir debesies atsakus, peržiūrėkite vertinimo rezultatą ir patikrinkite, kas atsakingas už išteklių išvalymą
 
 #### Vertinimo klausimai
-- Kaip konfigūruoti Microsoft Foundry Models paslaugas AZD šablone?
+- Kaip AZD šablone konfigūruoti Microsoft Foundry Models paslaugas?
 - Kokie yra pagrindiniai RAG architektūros komponentai?
-- Kaip valdyti DI modelių talpą ir mastelį?
-- Kokie stebėjimo rodikliai yra svarbūs DI programoms?
-- Kokie išplėtimai yra įtraukti į `microsoft.foundry` ir kodėl vertinimai įdiegti atskirai?
-- Kodėl vietiniai agento testai vis tiek sukuria Azure modelio sąnaudas?
+- Kaip valdyti DI modelių pajėgumą ir mastelio keitimą?
+- Kokie stebėsenos rodikliai svarbūs DI programoms?
+- Kokie plėtiniai įtraukti į `microsoft.foundry`ir kodėl vertinimo įrankiai įdiegiami atskirai?
+- Kodėl už vietinių agentų bandymus vis tiek reikia mokėti už Azure modelių naudojimą?
 - Ką `azd down` palieka, kai pakartotinai naudojate esamą Foundry projektą?
+- Kodėl veikianti vietinė pokalbių CLI neįrodo, kad nuomojamasis agentas arba RAG programa buvo įdiegta?
 
 ---
 
-### 3 skyrius: Konfigūravimas ir autentifikacija (3 savaitė)
-**Trukmė**: 45-60 minučių | **Sudėtingumas**: ⭐⭐
+### 3 skyrius. Konfigūravimas ir autentifikavimas (3 savaitė)
+**Trukmė**: 90–150 minučių, įskaitant integravimo praktiką | **Sudėtingumas**: ⭐⭐
 
 #### Mokymosi tikslai
-- Įvaldyti aplinkos konfigūracijos ir valdymo strategijas
-- Įgyvendinti saugios autentifikacijos modelius ir valdomą tapatybę
-- Tvarkyti išteklius pagal tinkamus vardijimo standartus
-- Konfigūruoti daugiaplanį diegimą (dev, staging, prod)
+- Įvaldyti aplinkos konfigūravimo ir valdymo strategijas
+- Taikyti saugaus autentifikavimo šablonus ir valdomąją tapatybę
+- Tvarkyti išteklius naudojant tinkamas vardų suteikimo taisykles
+- Konfigūruoti kelių aplinkų diegimus (dev, staging, prod)
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Aplinkos hierarchija ir konfigūracijos prioritetai
-- Valdoma tapatybė ir paslaugų pagrindo autentifikacija
-- Key Vault integracija slaptiesiems duomenims valdyti
-- Aplinkai skirtų parametrų valdymas
+#### Pagrindinės įsisavintinos sąvokos
+- Aplinkų hierarchija ir konfigūracijos pirmumo taisyklės
+- Valdomoji tapatybė ir paslaugos pagrindinės tapatybės autentifikavimas
+- Key Vault integravimas paslaptims valdyti
+- Aplinkai būdingų parametrų valdymas
 
 #### Praktinės užduotys
-1. **Daugiaplanio nustatymas**: Sukonfigūruokite dev, staging ir prod aplinkas
-2. **Saugumo konfigūracija**: Įgyvendinkite valdoma tapatybės autentifikaciją
-3. **Slaptumų valdymas**: Integruokite Azure Key Vault jautriems duomenims
-4. **Parametrų valdymas**: Sukurkite aplinkai specifines konfigūracijas
+1. **Kelių aplinkų nustatymas**: Sukonfigūruokite dev, staging ir prod aplinkas
+2. **Saugumo konfigūravimas**: Įdiekite valdomosios tapatybės autentifikavimą
+3. **Paslapčių valdymas**: Integruokite Azure Key Vault slaptiems duomenims
+4. **Parametrų valdymas**: Sukurkite aplinkai būdingas konfigūracijas
 
 #### Vertinimo klausimai
-- Kaip konfigūruojate skirtingas aplinkas naudojant AZD?
-- Kokie yra valdytos tapatybės privalumai prieš paslaugų pagrindus?
-- Kaip saugiai valdyti programos slaptumus?
-- Kokia yra konfigūracijos hierarchija AZD?
+- Kaip AZD konfigūruoti skirtingas aplinkas?
+- Kokie valdomosios tapatybės naudojimo pranašumai, palyginti su paslaugos pagrindinėmis tapatybėmis?
+- Kaip saugiai valdyti programos paslaptis?
+- Kokia yra AZD konfigūracijos hierarchija?
 
 ---
 
-### 4 skyrius: Infrastruktūra kaip kodas ir diegimas (4-5 savaitės)
-**Trukmė**: 1-1,5 valandos | **Sudėtingumas**: ⭐⭐⭐
+### 4 skyrius. Infrastruktūra kaip kodas ir diegimas (4–5 savaitės)
+**Trukmė**: 2–3 valandos skaitymui; skirkite papildomo laiko diegimui | **Sudėtingumas**: ⭐⭐⭐
 
 #### Mokymosi tikslai
-- Kurti ir pritaikyti Bicep infrastruktūros šablonus
-- Įgyvendinti pažangias diegimo schemas ir darbo srautus
-- Suprasti išteklių teikimo strategijas
-- Projektuoti skalūruojamas kelių paslaugų architektūras
+- Kurti ir tinkinti Bicep infrastruktūros šablonus
+- Taikyti pažangius diegimo šablonus ir darbo eigas
+- Suprasti išteklių parengimo strategijas
+- Projektuoti keičiamo mastelio kelių paslaugų architektūras
 
 - Diegti konteinerizuotas programas naudojant Azure Container Apps ir AZD
 
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Bicep šablono struktūra ir geriausios praktikos
-- Išteklių priklausomybės ir diegimo tvarka
+#### Pagrindinės įsisavintinos sąvokos
+- Bicep šablonų struktūra ir geriausia praktika
+- Išteklių priklausomybės ir diegimo eiliškumas
 - Parametrų failai ir šablonų moduliškumas
-- Pasirinktinių kablių kūrimas ir diegimo automatizavimas
-- Konteinerių programų diegimo modeliai (greitas startas, gamyba, mikropaslaugos)
+- Pasirinktiniai kabliai ir diegimo automatizavimas
+- Konteinerių programų diegimo šablonai (greita pradžia, gamybinė aplinka, mikropaslaugos)
 
 #### Praktinės užduotys
 1. **Pasirinktinio šablono kūrimas**: Sukurkite kelių paslaugų programos šabloną
-2. **Bicep meistriškumas**: Kurkite moduliarius, pakartotinai naudojamus infrastruktūros komponentus
-3. **Diegimo automatizavimas**: Įgyvendinkite prieš/daug po diegimo kablius
+2. **Bicep įvaldymas**: Kurkite modulinius, pakartotinai naudojamus infrastruktūros komponentus
+3. **Diegimo automatizavimas**: Įdiekite priešdiegimo/ir podiegimo kablius
 4. **Architektūros projektavimas**: Įdiekite sudėtingą mikropaslaugų architektūrą
-5. **Konteinerių programų diegimas**: Naudodami AZD įdiekite [Simple Flask API](../../../examples/container-app/simple-flask-api) ir [Microservices Architecture](../../../examples/container-app/microservices) pavyzdžius
+5. **Konteinerių programos diegimas**: Įdiekite [paprastą Flask API](../../../examples/container-app/simple-flask-api) ir [mikropaslaugų architektūros](../../../examples/container-app/microservices) pavyzdžius naudodami AZD
 
 #### Vertinimo klausimai
-- Kaip kuriate pasirinktinius Bicep šablonus AZD?
-- Kokios yra geriausios infrastruktūros kodo organizavimo praktikos?
-- Kaip tvarkote išteklių priklausomybes šablonuose?
-- Kokios diegimo schemos palaiko nulinį prastovų laiką?
+- Kaip kurti pasirinktinius Bicep šablonus AZD?
+- Kokia yra geriausia infrastruktūros kodo tvarkymo praktika?
+- Kaip šablonuose tvarkyti išteklių priklausomybes?
+- Kokie diegimo šablonai palaiko naujinimus be prastovų?
 
 ---
 
-### 5 skyrius: Daugiapločio AI sprendimai (6-7 savaitės)
-**Trukmė**: 2-3 valandos | **Sudėtingumas**: ⭐⭐⭐⭐
+### 5 skyrius. Kelių agentų DI sprendimai (6–7 savaitės)
+**Trukmė**: 2–3 valandos | **Sudėtingumas**: ⭐⭐⭐⭐
 
 #### Mokymosi tikslai
-- Kurti ir įgyvendinti daugiapločio AI architektūras
-- Koordinuoti agentų bendradarbiavimą ir komunikaciją
-- Diegti gamybai paruoštus AI sprendimus su stebėjimu
-- Suprasti agentų specializaciją ir darbo eigų modelius
-- Integruoti konteinerizuotas mikropaslaugas kaip daugiapoločio sprendimo dalį
+- Projektuoti ir įgyvendinti kelių agentų DI architektūras
+- Koordinuoti agentų veikimą ir tarpusavio ryšį
+- Nustatyti įgyvendinimo ir stebėsenos darbus, būtinus prieš diegiant gamybinėje aplinkoje
+- Suprasti agentų specializaciją ir darbo eigos šablonus
+- Integruoti konteinerizuotas mikropaslaugas į kelių agentų sprendimus
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Daugiapločio architektūros modeliai ir dizaino principai
-- Agentų komunikacijos protokolai ir duomenų srautai
-- Apkrovos balansavimo ir mastelio didinimo strategijos AI agentams
-- Gamybinio stebėjimo principai daugiapločiuose sistemose
-- Paslaugų komunikacija konteinerizuotoje aplinkoje
+#### Pagrindinės įsisavintinos sąvokos
+- Kelių agentų architektūros šablonai ir projektavimo principai
+- Agentų ryšio protokolai ir duomenų srautas
+- DI agentų apkrovos balansavimo ir mastelio keitimo strategijos
+- Kelių agentų sistemų stebėsena gamybinėje aplinkoje
+- Paslaugų tarpusavio ryšys konteinerizuotose aplinkose
 
 #### Praktinės užduotys
-1. **Mažmeninės prekybos architektūros peržiūra**: Išanalizuokite mažmeninės prekybos šabloną ir nustatykite, kuriuos programų komponentus reikia įgyvendinti prieš diegimą
-2. **Agentų pritaikymas**: Modifikuokite Kliento ir Atsargų agentų elgseną
-3. **Architektūros mastelio keitimas**: Įgyvendinkite apkrovos balansavimą ir automatinį mastelio keitimą
-4. **Gamybinis stebėjimas**: Nustatykite išsamų stebėjimą ir aliarmų sistemą
-5. **Mikropaslaugų integracija**: Išplėskite [Microservices Architecture](../../../examples/container-app/microservices) pavyzdį, kad palaikytumėte agentų darbo eigas
+1. **Mažmeninės prekybos architektūros peržiūra**: Išanalizuokite mažmeninės prekybos projektą ir nustatykite, kuriuos programos komponentus būtina įgyvendinti prieš diegimą
+2. **Agentų projektavimas**: Aprašykite Customer ir Inventory agentų veikimą kaip įgyvendinimo darbą; mažmeninės prekybos konteineriuose nėra agentų kodo
+3. **Architektūros mastelio keitimas**: Parenkite apkrovos balansavimo ir perjungimo bandymus, o ne manykite, kad jie jau pateikti
+4. **Gamybinės aplinkos stebėsena**: Apibrėžkite stebėsenos ir įspėjimų reikalavimus; Application Insights parengimas savaime nereiškia, kad programa instrumentuota
+5. **Mikropaslaugų integravimas**: Išplėskite [mikropaslaugų architektūros](../../../examples/container-app/microservices) pavyzdį, kad palaikytų agentais pagrįstas darbo eigas
+6. **Pasirinktinis modelio dūminis testas**: Peržiūrėkite mažmeninės prekybos [sintetinio išvadų generavimo tikrintuvą](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) atskirai patvirtinę išteklių parengimą; būtini visi keturi diegimai, o modelio išvadų generavimas nėra agento viso proceso bandymas
 
 #### Vertinimo klausimai
-- Kaip projektuojate efektyvias daugiapločio agentų komunikacijos schemas?
-- Kokie yra pagrindiniai AI agentų apkrovos mastelio didinimo aspektai?
-- Kaip stebėti ir derinti daugiapločius AI sistemų agentus?
-- Kokios gamybinės schemos užtikrina AI agentų patikimumą?
+- Kaip projektuoti veiksmingus kelių agentų ryšio šablonus?
+- Į ką svarbiausia atsižvelgti keičiant DI agentų darbo krūvių mastelį?
+- Kaip stebėti ir derinti kelių agentų DI sistemas?
+- Kokie gamybinės aplinkos šablonai užtikrina DI agentų patikimumą?
 
 ---
 
-### 6 skyrius: Išankstinė diegimo patikra ir planavimas (8 savaitė)
-**Trukmė**: 1 valanda | **Sudėtingumas**: ⭐⭐
+### 6 skyrius. Patikrinimas ir planavimas prieš diegimą (8 savaitė)
+**Trukmė**: 2–4 valandos skaitymui; skirkite papildomo laiko pritaikytoms laboratorinėms užduotims | **Sudėtingumas**: ⭐⭐
 
 #### Mokymosi tikslai
-- Atlikti išsamią talpos planavimo ir išteklių patikrą
-- Pasirinkti optimalias Azure SKU versijas sąnaudų efektyvumui
-- Įgyvendinti automatizuotus išankstinius patikrinimus ir validaciją
-- Planuoti diegimus taikant sąnaudų optimizavimo strategijas
+- Išsamiai planuoti pajėgumus ir tikrinti išteklius
+- Parinkti optimalius Azure SKU, kad išlaidos būtų efektyvios
+- Taikyti automatizuotas parengiamąsias patikras ir tikrinimą
+- Planuoti diegimus taikant išlaidų optimizavimo strategijas
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Azure išteklių kvotos ir talpos apribojimai
-- SKU pasirinkimo kriterijai ir sąnaudų optimizavimas
-- Automatizuotos patikros scenarijai ir testavimas
+#### Pagrindinės įsisavintinos sąvokos
+- Azure išteklių kvotos ir pajėgumo apribojimai
+- SKU parinkimo kriterijai ir išlaidų optimizavimas
+- Automatizuoti tikrinimo scenarijai ir testavimas
 - Diegimo planavimas ir rizikos vertinimas
 
 #### Praktinės užduotys
-1. **Talpos analizė**: Įvertinkite savo programų išteklių poreikius
-2. **SKU optimizavimas**: Palyginkite ir pasirinkite sąnaudų efektyvius paslaugų lygius
-3. **Patikros automatizavimas**: Įgyvendinkite išankstinių patikrų scenarijus
-4. **Sąnaudų planavimas**: Paruoškite diegimo sąnaudų įvertinimus ir biudžetus
+1. **Pajėgumų analizė**: Išanalizuokite savo programų išteklių poreikius
+2. **SKU optimizavimas**: Palyginkite ir pasirinkite ekonomiškas paslaugų pakopas
+3. **Tikrinimo automatizavimas**: Įdiekite patikros prieš diegimą scenarijus
+4. **Išlaidų planavimas**: Parenkite diegimo išlaidų sąmatas ir biudžetus
 
 #### Vertinimo klausimai
-- Kaip patikrinote Azure talpą prieš diegimą?
-- Kokie veiksniai lemia SKU pasirinkimą?
-- Kaip automatizuoti išankstinę diegimo validaciją?
-- Kokios strategijos padeda optimizuoti diegimo sąnaudas?
+- Kaip patikrinti Azure pajėgumą prieš diegimą?
+- Kokie veiksniai lemia SKU parinkimą?
+- Kaip automatizuoti tikrinimą prieš diegimą?
+- Kokios strategijos padeda optimizuoti diegimo išlaidas?
+- Kodėl ARM tikrinimas ir turima modelio kvota gali būti sėkmingi, nors paslauga vis tiek atmeta parengimą?
+- Ką daryti, kai Azure nurodo paskyros lygmens parengimo apribojimą, o ne pajėgumo trūkumą?
 
 ---
 
-### 7 skyrius: Trikčių šalinimas ir derinimas (9 savaitė)
-**Trukmė**: 1-1,5 valandos | **Sudėtingumas**: ⭐⭐
+### 7 skyrius. Problemų šalinimas ir derinimas (9 savaitė)
+**Trukmė**: 1–1,5 valandos | **Sudėtingumas**: ⭐⭐
 
 #### Mokymosi tikslai
-- Kurti sistemingas derinimo metodikas AZD diegimams
-- Spręsti dažniausiai pasitaikančias diegimo ir konfigūracijos problemas
-- Derinti DI specifines problemas ir našumo klausimus
-- Įgyvendinti stebėjimą ir aliarmus proaktyviam problemų aptikimui
+- Kurti sistemingus AZD diegimų derinimo metodus
+- Spręsti dažnas diegimo ir konfigūravimo problemas
+- Derinti konkrečiai DI būdingas problemas ir našumo trikdžius
+- Taikyti stebėseną ir įspėjimus, kad problemos būtų aptinkamos iš anksto
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Diagnostikos metodai ir žurnalo tvarkymo strategijos
-- Dažniausi gedimų modeliai ir jų sprendimai
-- Veiklos stebėjimas ir optimizavimas
-- Incidentų valdymo ir atkūrimo procedūros
+#### Pagrindinės įsisavintinos sąvokos
+- Diagnostikos metodai ir registravimo strategijos
+- Dažni gedimų scenarijai ir jų sprendimai
+- Našumo stebėsena ir optimizavimas
+- Reagavimo į incidentus ir atkūrimo procedūros
 
 #### Praktinės užduotys
-1. **Diagnostikos įgūdžiai**: Praktikuokitės su specialiai sugadintais diegimais
-2. **Žurnalų analizė**: Efektyviai naudokite Azure Monitor ir Application Insights
-3. **Veiklos tuningas**: Optimizuokite lėtai veikiančias programas
-4. **Atkūrimo procedūros**: Įgyvendinkite atsarginius kopijavimus ir avarijų atkūrimą
+1. **Diagnostikos įgūdžiai**: Praktikuokitės naudodami tyčia sugadintus diegimus
+2. **Žurnalų analizė**: Veiksmingai naudokite Azure Monitor ir Application Insights
+3. **Našumo derinimas**: Optimizuokite lėtai veikiančias programas
+4. **Atkūrimo procedūros**: Įdiekite atsarginių kopijų kūrimą ir atkūrimą po nelaimių
+5. **Saugus gedimų tvarkymas**: Pašalinkite privačią diagnostikos informaciją; jei parengimą riboja paslaugos pusės apribojimas, sustokite ir kreipkitės į Azure palaikymo tarnybą, o ne keiskite tapatybes, regionus ar API, kad jį apeitumėte
 
 #### Vertinimo klausimai
-- Kokios yra dažniausios AZD diegimo klaidos?
-- Kaip derinti autentifikacijos ir leidimų problemas?
-- Kokios stebėjimo strategijos padeda išvengti gamybinių problemų?
-- Kaip optimizuoti programos veikimą Azure platformoje?
+- Kokios yra dažniausios AZD diegimo nesėkmės?
+- Kaip derinti autentifikavimo ir teisių problemas?
+- Kokios stebėsenos strategijos padeda išvengti gamybinės aplinkos problemų?
+- Kaip optimizuoti programos našumą Azure?
 
 ---
 
-### 8 skyrius: Gamybiniai ir įmonių modeliai (10-11 savaitės)
-**Trukmė**: 2-3 valandos | **Sudėtingumas**: ⭐⭐⭐⭐
+### 8 skyrius. Gamybinės aplinkos ir įmonių šablonai (10–11 savaitės)
+**Trukmė**: 2–3 valandos | **Sudėtingumas**: ⭐⭐⭐⭐
 
 #### Mokymosi tikslai
-- Įgyvendinti įmonių lygio diegimo strategijas
-- Projektuoti saugumo modelius ir atitikties sistemas
-- Užtikrinti stebėjimą, valdymą ir sąnaudų kontrolę
-- Kurti skalūruojamus CI/CD kanalus su AZD integracija
-- Taikyti geriausias praktikas gamybinių konteinerių programų diegimui (saugumas, stebėjimas, sąnaudų optimizavimas, CI/CD)
+- Taikyti įmonės lygio diegimo strategijas
+- Projektuoti saugumo šablonus ir atitikties sistemas
+- Užtikrinti stebėseną, valdymą ir išlaidų kontrolę
+- Kurti keičiamo mastelio CI/CD konvejerius su AZD integracija
+- Taikyti konteinerių programų diegimo gamybinėje aplinkoje geriausią praktiką (saugumas, stebėsena, išlaidos, CI/CD)
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
+#### Pagrindinės įsisavintinos sąvokos
 - Įmonių saugumo ir atitikties reikalavimai
-- Valdymo sistemos ir politikos įgyvendinimas
-- Pažangus stebėjimas ir sąnaudų valdymas
-- CI/CD integracija ir automatizuoti diegimo kanalai
-- Mėlyno-žalio ir kanarinių diegimo strategijos konteinerizuotose apkrovose
+- Valdymo sistemos ir strategijų įgyvendinimas
+- Pažangi stebėsena ir išlaidų valdymas
+- CI/CD integravimas ir automatizuoti diegimo konvejeriai
+- Mėlynai žaliojo ir kanarinių leidimų diegimo strategijos konteinerizuotiems darbo krūviams
 
 #### Praktinės užduotys
-1. **Įmonių saugumas**: Įgyvendinkite išsamias saugumo schemas
-2. **Valdymo sistema**: Nustatykite Azure politiką ir išteklių valdymą
-3. **Pažangus stebėjimas**: Sukurkite prietaisų skydelius ir automatizuotą aliarmų sistemą
-4. **CI/CD integracija**: Sukurkite automatizuotus diegimo kanalus
-5. **Gamybinės konteinerių programos**: Pritaikykite saugumą, stebėjimą ir sąnaudų optimizavimą [Microservices Architecture](../../../examples/container-app/microservices) pavyzdyje
+1. **Įmonės saugumas**: Įdiekite išsamius saugumo šablonus
+2. **Valdymo sistema**: Nustatykite Azure Policy ir išteklių valdymą
+3. **Pažangi stebėsena**: Kurkite skydelius ir automatizuotus įspėjimus
+4. **CI/CD integravimas**: Kurkite automatizuotus diegimo konvejerius
+5. **Gamybinių konteinerių programos**: Pritaikykite saugą, stebėseną ir sąnaudų optimizavimą [Mikropaslaugų architektūra](../../../examples/container-app/microservices) pavyzdžiui
 
-#### Vertinimo klausimai
-- Kaip įgyvendinti įmonių saugumą AZD diegimuose?
-- Kokios valdymo schemos užtikrina atitiktį ir sąnaudų kontrolę?
-- Kaip projektuoti skalūruojamą stebėjimą gamybos sistemoms?
-- Kokios CI/CD schemos geriausiai tinka AZD darbo eigoms?
+#### Žinių patikrinimo klausimai
+- Kaip įgyvendinti įmonės lygio saugą AZD diegimuose?
+- Kokie valdymo šablonai užtikrina atitiktį reikalavimams ir sąnaudų kontrolę?
+- Kaip sukurti keičiamo mastelio gamybinių sistemų stebėseną?
+- Kokie CI/CD šablonai geriausiai tinka AZD darbo eigoms?
 
 #### Mokymosi tikslai
-- Suprasti Azure Developer CLI pagrindus ir esmines sąvokas
+- Suprasti Azure Developer CLI pagrindus ir pagrindines sąvokas
 - Sėkmingai įdiegti ir sukonfigūruoti azd savo kūrimo aplinkoje
 - Atlikti pirmąjį diegimą naudojant esamą šabloną
 - Naršyti azd projekto struktūrą ir suprasti pagrindinius komponentus
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Šablonai, aplinkos ir paslaugos
+#### Pagrindinės įsisavintinos sąvokos
+- Šablonai, aplinkos ir tarnybos
 - azure.yaml konfigūracijos struktūra
 - Pagrindinės azd komandos (init, up, down, deploy)
-- Infrastruktūra kaip kodas principai
-- Azure autentifikacija ir autorizacija
+- Infrastruktūros kaip kodo principai
+- Azure autentifikavimas ir autorizavimas
 
 #### Praktinės užduotys
 
-**Užduotis 1.1: Diegimas ir nustatymai**
+**1.1 užduotis: diegimas ir sąranka**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -299,17 +319,17 @@ Baigę visas šio studijų vadovo skyrius, galėsite:
 5. Explore available templates: azd template list
 ```
 
-**Užduotis 1.2: Pirmas diegimas**
+**1.2 užduotis: pirmasis diegimas**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Užduotis 1.3: Projekto struktūros analizė**
+**1.3 užduotis: projekto struktūros analizė**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Savarankiškos vertinimo klausimai
+#### Savikontrolės klausimai
 1. Kokios yra trys pagrindinės azd architektūros sąvokos?
-2. Kokia azure.yaml failo paskirtis?
+2. Kokia yra azure.yaml failo paskirtis?
 3. Kaip aplinkos padeda valdyti skirtingus diegimo tikslus?
-4. Kokie autentifikacijos metodai gali būti naudojami su azd?
-5. Kas nutinka, kai pirmą kartą paleidžiate `azd up`?
+4. Kokius autentifikavimo metodus galima naudoti su azd?
+5. Kas nutinka pirmą kartą paleidus `azd up` ?
 
 ---
 
-## Pažangos sekimas ir vertinimo sistema
+## Pažangos stebėjimo ir vertinimo sistema
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Užduotis 2.2: Pažangi konfigūracija**
+**2.2 užduotis: išplėstinė konfigūracija**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Užduotis 2.3: Saugumo konfigūracija**
+**2.3 užduotis: saugos konfigūracija**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -355,31 +375,31 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Savarankiškos vertinimo klausimai
-1. Kaip azd tvarko aplinkos kintamųjų prioritetus?
-2. Kas yra diegimo kabliai ir kada juos naudoti?
-3. Kaip konfigūruojate skirtingiems aplinkoms skirtus SKU?
-4. Kokios saugumo pasekmės skirtingoms autentifikacijos priemonėms?
-5. Kaip valdote slaptuosius ir jautrius konfigūracijos duomenis?
+#### Savikontrolės klausimai
+1. Kaip azd nustato aplinkos kintamųjų prioritetą?
+2. Kas yra diegimo kabliai ir kada juos reikėtų naudoti?
+3. Kaip sukonfigūruoti skirtingus SKU skirtingoms aplinkoms?
+4. Kokios yra skirtingų autentifikavimo metodų saugos pasekmės?
+5. Kaip valdyti slaptus ir konfidencialius konfigūracijos duomenis?
 
-### Modulis 3: Diegimas ir tiekimas (4 savaitė)
+### 3 modulis: diegimas ir parengimas (4 savaitė)
 
 #### Mokymosi tikslai
-- Įvaldyti diegimo darbo eigos ir geriausias praktikas
-- Suprasti infrastruktūros kaip kodo principus naudojant Bicep šablonus
-- Įgyvendinti sudėtingas kelių paslaugų architektūras
+- Įvaldyti diegimo darbo eigas ir geriausią praktiką
+- Suprasti infrastruktūrą kaip kodą naudojant Bicep šablonus
+- Įgyvendinti sudėtingas kelių tarnybų architektūras
 - Optimizuoti diegimo našumą ir patikimumą
 
-#### Pagrindinės sąvokos, kurias reikia įsisavinti
-- Bicep šablono struktūra ir moduliai
+#### Pagrindinės įsisavintinos sąvokos
+- Bicep šablonų struktūra ir moduliai
 - Išteklių priklausomybės ir tvarka
-- Diegimo strategijos (mėlynas-žalias, palaipsniui atnaujinimai)
-- Kelių regionų diegimai
-- Duomenų bazių migracijos ir duomenų valdymas
+- Diegimo strategijos (mėlyna–žalia, laipsniškas naujinimas)
+- Diegimas keliuose regionuose
+- Duomenų bazių perkėlimas ir duomenų valdymas
 
 #### Praktinės užduotys
 
-**Praktinė užduotis 3.1: Individuali infrastruktūra**
+**3.1 užduotis: pasirinktinė infrastruktūra**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Praktinė užduotis 3.2: Daugelio paslaugų programa**
+**3.2 užduotis: kelių tarnybų programa**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Praktinė užduotis 3.3: Duomenų bazės integracija**
+**3.3 užduotis: duomenų bazės integravimas**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -409,31 +429,31 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Savęs vertinimo klausimai
-1. Kokie yra Bicep naudojimo pranašumai prieš ARM šablonus?
-2. Kaip tvarkote duomenų bazės migracijas azd diegimuose?
-3. Kokios strategijos egzistuoja diegimams be prastovų?
-4. Kaip valdote priklausomybes tarp paslaugų?
-5. Kokie yra daugiarajoninių diegimų aspektai?
+#### Savikontrolės klausimai
+1. Kokie Bicep naudojimo pranašumai, palyginti su ARM šablonais?
+2. Kaip valdyti duomenų bazių perkėlimą azd diegimuose?
+3. Kokios strategijos leidžia diegti be prastovų?
+4. Kaip valdyti tarnybų tarpusavio priklausomybes?
+5. Į ką reikia atsižvelgti diegiant keliuose regionuose?
 
-### Modulis 4: Diegimo išankstinė patikra (5 savaitė)
+### 4 modulis: patikra prieš diegimą (5 savaitė)
 
 #### Mokymosi tikslai
-- Įgyvendinti išsamias diegimo išankstines patikras
-- Įvaldyti pajėgumų planavimą ir išteklių patikrą
+- Įgyvendinti išsamias patikras prieš diegimą
+- Įvaldyti pajėgumų planavimą ir išteklių tikrinimą
 - Suprasti SKU pasirinkimą ir sąnaudų optimizavimą
-- Sukurti automatizuotus patikros skirstinius
+- Kurti automatizuotus tikrinimo konvejerius
 
-#### Pagrindinės sąvokos
+#### Pagrindinės įsisavintinos sąvokos
 - Azure išteklių kvotos ir apribojimai
-- SKU pasirinkimo kriterijai ir sąnaudų poveikis
-- Automatizuotos patikros skriptai ir įrankiai
-- Pajėgumų planavimo metodikos
-- Veikimo testavimas ir optimizavimas
+- SKU pasirinkimo kriterijai ir sąnaudų pasekmės
+- Automatizuoti tikrinimo scenarijai ir įrankiai
+- Pajėgumų planavimo metodai
+- Našumo testavimas ir optimizavimas
 
 #### Praktinės užduotys
 
-**Praktinė užduotis 4.1: Pajėgumų planavimas**
+**4.1 užduotis: pajėgumų planavimas**
 ```text
 # Implement capacity validation:
 1. Create scripts to check Azure quotas
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Praktinė užduotis 4.2: Išankstinė patikra**
+**4.2 užduotis: patikra prieš paleidimą**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Praktinė užduotis 4.3: SKU optimizavimas**
+**4.3 užduotis: SKU optimizavimas**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -463,31 +483,31 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Savęs vertinimo klausimai
-1. Kokie veiksniai turi įtakos SKU pasirinkimui?
-2. Kaip patikrinate Azure išteklių prieinamumą prieš diegimą?
-3. Kokios sudedamosios dalys sudaro išankstinės patikros sistemą?
-4. Kaip apskaičiuojate ir kontroliuojate diegimo sąnaudas?
-5. Koks stebėjimas yra būtinas pajėgumų planavimui?
+#### Savikontrolės klausimai
+1. Kokie veiksniai turėtų lemti SKU pasirinkimą?
+2. Kaip prieš diegimą patikrinti, ar pasiekiami Azure ištekliai?
+3. Kokie yra pagrindiniai patikros prieš paleidimą sistemos komponentai?
+4. Kaip įvertinti ir kontroliuoti diegimo sąnaudas?
+5. Kokia stebėsena būtina planuojant pajėgumus?
 
-### Modulis 5: Gedimų nustatymas ir taisymas (6 savaitė)
+### 5 modulis: trikčių šalinimas ir derinimas (6 savaitė)
 
 #### Mokymosi tikslai
-- Įvaldyti sistemines gedimų nustatymo metodikas
-- Tobulinti sudėtingų diegimo problemų taisymo įgūdžius
-- Įgyvendinti išsamų stebėjimą ir perspėjimą
-- Kurti reagavimo į incidentus ir atkūrimo procedūras
+- Įvaldyti sisteminius trikčių šalinimo metodus
+- Įgyti sudėtingų diegimo problemų derinimo įgūdžių
+- Įgyvendinti išsamią stebėseną ir įspėjimus
+- Parengti reagavimo į incidentus ir atkūrimo procedūras
 
-#### Pagrindinės sąvokos
-- Dažniausios diegimo gedimų modeliai
-- Žurnalų analizės ir koreliacijos technikos
-- Veikimo stebėjimas ir optimizavimas
-- Saugumo incidentų aptikimas ir reagavimas
-- Atsparumo katastrofoms ir verslo tęstinumas
+#### Pagrindinės įsisavintinos sąvokos
+- Dažniausi diegimo nesėkmių modeliai
+- Žurnalų analizės ir koreliavimo metodai
+- Našumo stebėsena ir optimizavimas
+- Saugos incidentų aptikimas ir reagavimas į juos
+- Atkūrimas po nelaimių ir veiklos tęstinumas
 
 #### Praktinės užduotys
 
-**Praktinė užduotis 5.1: Gedimų scenarijai**
+**5.1 užduotis: trikčių šalinimo scenarijai**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Praktinė užduotis 5.2: Stebėjimo įgyvendinimas**
+**5.2 užduotis: stebėsenos įgyvendinimas**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Praktinė užduotis 5.3: Incidentų valdymas**
+**5.3 užduotis: reagavimas į incidentus**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -517,31 +537,31 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Savęs vertinimo klausimai
-1. Koks yra sisteminis požiūris į azd diegimų gedimų taisymą?
-2. Kaip koreliuojate žurnalus tarp kelių paslaugų ir išteklių?
-3. Kokie stebėjimo metrika yra svarbiausi ankstyvam problemų nustatymui?
-4. Kaip įgyvendinate efektyvias katastrofų atkūrimo procedūras?
-5. Kokie yra pagrindiniai incidentų valdymo plano elementai?
+#### Savikontrolės klausimai
+1. Koks sisteminis azd diegimų trikčių šalinimo metodas?
+2. Kaip koreliuoti kelių tarnybų ir išteklių žurnalus?
+3. Kokie stebėsenos rodikliai svarbiausi ankstyvam problemų aptikimui?
+4. Kaip įgyvendinti veiksmingas atkūrimo po nelaimių procedūras?
+5. Kokie yra pagrindiniai reagavimo į incidentus plano komponentai?
 
-### Modulis 6: Pažangios temos ir geriausios praktikos (7-8 savaitės)
+### 6 modulis: išplėstinės temos ir geriausia praktika (7–8 savaitės)
 
 #### Mokymosi tikslai
-- Įgyvendinti įmonės lygmens diegimo šablonus
-- Įvaldyti CI/CD integraciją ir automatizavimą
-- Kurti individualius šablonus ir prisidėti prie bendruomenės
-- Suprasti pažangius saugumo ir atitikties reikalavimus
+- Įgyvendinti įmonės lygio diegimo šablonus
+- Įvaldyti CI/CD integravimą ir automatizavimą
+- Kurti pasirinktinius šablonus ir prisidėti prie bendruomenės
+- Suprasti išplėstinius saugos ir atitikties reikalavimus
 
-#### Pagrindinės sąvokos
-- CI/CD pipeline integracijos modeliai
-- Individualių šablonų kūrimas ir platinimas
-- Įmonių valdymas ir atitiktis
-- Pažangios tinklų ir saugumo konfiguracijos
-- Veikimo optimizavimas ir sąnaudų valdymas
+#### Pagrindinės įsisavintinos sąvokos
+- CI/CD konvejerių integravimo šablonai
+- Pasirinktinių šablonų kūrimas ir platinimas
+- Įmonės valdymas ir atitiktis reikalavimams
+- Išplėstinės tinklo ir saugos konfigūracijos
+- Našumo optimizavimas ir sąnaudų valdymas
 
 #### Praktinės užduotys
 
-**Praktinė užduotis 6.1: CI/CD integracija**
+**6.1 užduotis: CI/CD integravimas**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Praktinė užduotis 6.2: Individualių šablonų kūrimas**
+**6.2 užduotis: pasirinktinio šablono kūrimas**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Praktinė užduotis 6.3: Įmonių įgyvendinimas**
+**6.3 užduotis: įmonės sprendimo įgyvendinimas**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,123 +591,123 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Savęs vertinimo klausimai
-1. Kaip integruojate azd į esamas CI/CD darbo eigas?
-2. Kokie yra pagrindiniai aspektai kuriant individualius šablonus?
-3. Kaip įgyvendinate valdymą ir atitiktį azd diegimuose?
-4. Kokios yra geriausios praktikos įmonių lygmens diegimams?
-5. Kaip efektyviai prisidedate prie azd bendruomenės?
+#### Savikontrolės klausimai
+1. Kaip integruoti azd į esamas CI/CD darbo eigas?
+2. Į ką svarbiausia atsižvelgti kuriant pasirinktinius šablonus?
+3. Kaip įgyvendinti azd diegimų valdymą ir atitiktį reikalavimams?
+4. Kokia geriausia praktika taikoma įmonės masto diegimams?
+5. Kaip veiksmingai prisidėti prie azd bendruomenės?
 
 ## Praktiniai projektai
 
-### Projektas 1: Asmeninis portfelio svetainė
-**Sudėtingumas**: Pradedantysis  
-**Trukmė**: 1-2 savaitės
+### 1 projektas: asmeninė portfolio svetainė
+**Sudėtingumas**: Pradedantiesiems  
+**Trukmė**: 1–2 savaitės
 
-Sukurkite ir paleiskite asmeninę portfelio svetainę naudojant:
-- Statinį svetainės talpinimą Azure Storage
-- Individualios domeno konfigūracijos
-- CDN integraciją pasaulinei našumui
-- Automatizuotą diegimo pipeline
+Sukurkite ir įdiekite asmeninę portfolio svetainę, kurioje naudojama:
+- Statinių svetainių priegloba Azure Storage
+- Pasirinktinio domeno konfigūracija
+- CDN integravimas pasauliniam našumui užtikrinti
+- Automatizuotas diegimo konvejeris
 
 **Rezultatai**:
-- Veikianti svetainė, paleista Azure
-- Individualus azd šablonas portfelio diegimams
-- Dokumentacija diegimo procesui
+- Veikianti svetainė, įdiegta Azure
+- Pasirinktinis azd šablonas portfolio svetainėms diegti
+- Diegimo proceso dokumentacija
 - Sąnaudų analizė ir optimizavimo rekomendacijos
 
-### Projektas 2: Užduočių valdymo programa
+### 2 projektas: užduočių valdymo programa
 **Sudėtingumas**: Vidutinis  
-**Trukmė**: 2-3 savaitės
+**Trukmė**: 2–3 savaitės
 
-Sukurkite pilną užduočių valdymo programą:
-- React frontend, paleistas App Service
-- Node.js API backend su autentifikacija
-- PostgreSQL duomenų bazė su migracijomis
-- Application Insights stebėjimas
-
-**Rezultatai**:
-- Baigta programa su vartotojų autentifikacija
-- Duomenų bazės schema ir migracijos skriptai
-- Stebėjimo prietaisų skydeliai ir įspėjimų taisyklės
-- Konfigūracija daugiaplanėms aplinkoms
-
-### Projektas 3: Mikroservisų e. komercijos platforma
-**Sudėtingumas**: Pažengęs  
-**Trukmė**: 4-6 savaitės
-
-Suplanuokite ir įgyvendinkite mikroservisų pagrindu veikiančią e. komercijos platformą:
-- Keli API paslaugos (katalogas, užsakymai, mokėjimai, vartotojai)
-- Žinučių eilės integracija su Service Bus
-- Redis talpykla našumo optimizavimui
-- Išsamus žurnalavimas ir stebėjimas
-
-**Nuorodinė pavyzdys**: Žr. [Microservices Architecture](../../../examples/container-app/microservices) dėl dviejų paslaugų mokymo pavyzdžio ir diegimo gido. Eilės, išlikimas, autentifikacija, mokėjimų apdorojimas ir gamybos išgryninimas – atskiri projektai.
+Sukurkite visos apimties užduočių valdymo programą su:
+- React sąsaja, įdiegta App Service
+- Node.js API vidine dalimi ir autentifikavimu
+- PostgreSQL duomenų baze ir perkėlimo scenarijais
+- Application Insights stebėsena
 
 **Rezultatai**:
-- Pilnas mikroservisų architektūros įgyvendinimas
-- Tarp paslaugų komunikacijos modeliai
-- Veikimo testavimas ir optimizavimas
-- Gamybai paruoštas saugumo įgyvendinimas
+- Visa programa su naudotojų autentifikavimu
+- Duomenų bazės schema ir perkėlimo scenarijai
+- Stebėsenos ataskaitų sritys ir įspėjimų taisyklės
+- Kelių aplinkų diegimo konfigūracija
+
+### 3 projektas: mikropaslaugų el. prekybos platforma
+**Sudėtingumas**: Pažengusiems  
+**Trukmė**: 4–6 savaitės
+
+Sukurkite ir įgyvendinkite mikropaslaugomis pagrįstą el. prekybos platformą:
+- Kelios API tarnybos (katalogas, užsakymai, mokėjimai, naudotojai)
+- Pranešimų eilės integravimas su Service Bus
+- Redis podėlis našumui optimizuoti
+- Išsamus registravimas ir stebėsena
+
+**Pavyzdys**: Žr. [Mikropaslaugų architektūrą](../../../examples/container-app/microservices) dviejų tarnybų mokomajam pavyzdžiui ir diegimo vadovui. Eilės, duomenų saugojimas, autentifikavimas, mokėjimų apdorojimas ir parengimas gamybinei aplinkai yra atskiros projekto užduotys.
+
+**Rezultatai**:
+- Visa mikropaslaugų architektūra
+- Tarnybų tarpusavio ryšio šablonai
+- Našumo testavimas ir optimizavimas
+- Gamybinei aplinkai parengtas saugos įgyvendinimas
 
 ## Vertinimas ir sertifikavimas
 
-### Žinių patikrinimai
+### Žinių patikrinimas
 
-Atlikite šiuos vertinimus po kiekvieno modulio:
+Kiekvieną modulį užbaigę atlikite šiuos vertinimus:
 
 **1 modulio vertinimas**: Pagrindinės sąvokos ir diegimas
-- Daugiareikšmių klausimų apie pagrindines sąvokas
-- Praktinės diegimo ir konfigūracijos užduotys
+- Kelių atsakymų klausimai apie pagrindines sąvokas
+- Praktinės diegimo ir konfigūravimo užduotys
 - Paprasta diegimo užduotis
 
 **2 modulio vertinimas**: Konfigūracija ir aplinkos
-- Aplinkos valdymo scenarijai
-- Konfigūracijos trikčių šalinimo pratimai
-- Saugumo konfigūracijos įgyvendinimas
+- Aplinkų valdymo scenarijai
+- Konfigūracijos trikčių šalinimo užduotys
+- Saugos konfigūracijos įgyvendinimas
 
-**3 modulio vertinimas**: Diegimas ir teikimas
-- Infrastruktūros projektavimo iššūkiai
-- Daugelio paslaugų diegimo scenarijai
-- Veikimo optimizavimo pratimai
+**3 modulio vertinimas**: Diegimas ir parengimas
+- Infrastruktūros projektavimo užduotys
+- Kelių tarnybų diegimo scenarijai
+- Našumo optimizavimo užduotys
 
-**4 modulio vertinimas**: Išankstinė patikra
-- Pajėgumų planavimo atvejai
+**4 modulio vertinimas**: Patikra prieš diegimą
+- Pajėgumų planavimo atvejų analizė
 - Sąnaudų optimizavimo scenarijai
-- Patikros pipeline įgyvendinimas
+- Tikrinimo konvejerio įgyvendinimas
 
-**5 modulio vertinimas**: Gedimų nustatymas ir taisymas
-- Problemų diagnozės pratimai
-- Stebėjimo įgyvendinimo užduotys
-- Incidentų valdymo simuliacijos
+**5 modulio vertinimas**: Trikčių šalinimas ir derinimas
+- Problemų diagnozavimo užduotys
+- Stebėsenos įgyvendinimo užduotys
+- Reagavimo į incidentus simuliacijos
 
-**6 modulio vertinimas**: Pažangios temos
-- CI/CD pipeline projektavimas
-- Individualių šablonų kūrimas
-- Įmonių architektūros scenarijai
+**6 modulio vertinimas**: Išplėstinės temos
+- CI/CD konvejerių projektavimas
+- Pasirinktinių šablonų kūrimas
+- Įmonės architektūros scenarijai
 
-### Paskutinis baigiamasis projektas
+### Baigiamasis projektas
 
-Suplanuokite ir įgyvendinkite pilną sprendimą, demonstruojantį visų sąvokų įvaldymą:
+Sukurkite ir įgyvendinkite visavertį sprendimą, įrodantį visų sąvokų įsisavinimą:
 
 **Reikalavimai**:
-- Daugiapakopė programų architektūra
-- Kelių diegimo aplinkų palaikymas
-- Išsamus stebėjimas ir perspėjimas
-- Saugumo ir atitikties įgyvendinimas
-- Sąnaudų optimizavimas ir veikimo reguliavimas
-- Visa dokumentacija ir procedūrų vadovai
+- Daugiapakopė programos architektūra
+- Kelios diegimo aplinkos
+- Išsami stebėsena ir įspėjimai
+- Saugos ir atitikties reikalavimams įgyvendinimas
+- Sąnaudų optimizavimas ir našumo derinimas
+- Išsami dokumentacija ir veiksmų vadovai
 
 **Vertinimo kriterijai**:
 - Techninio įgyvendinimo kokybė
-- Dokumentacijos pilnumas
-- Saugumo ir geriausių praktikų laikymasis
-- Veikimo ir sąnaudų optimizavimas
-- Gedimų nustatymo ir stebėjimo efektyvumas
+- Dokumentacijos išsamumas
+- Saugos ir geriausios praktikos laikymasis
+- Našumo ir sąnaudų optimizavimas
+- Trikčių šalinimo ir stebėsenos veiksmingumas
 
 ## Mokymosi ištekliai ir nuorodos
 
-### Oficiali dokumentacija
+### Oficialioji dokumentacija
 - [Azure Developer CLI dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Bicep dokumentacija](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
@@ -697,169 +717,169 @@ Suplanuokite ir įgyvendinkite pilną sprendimą, demonstruojantį visų sąvok�
 - [Azure-Samples GitHub organizacija](https://github.com/Azure-Samples)
 - [Azure Developer CLI GitHub saugykla](https://github.com/Azure/azure-dev)
 
-### Praktikos aplinkos
-- [Azure nemokama paskyra](https://azure.microsoft.com/free/)
-- [Azure DevOps nemokamas sluoksnis](https://azure.microsoft.com/services/devops/)
+### Praktinės aplinkos
+- [Nemokama Azure paskyra](https://azure.microsoft.com/free/)
+- [Nemokamas Azure DevOps planas](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Papildomi įrankiai
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Azure Tools plėtinių paketas](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Mokymosi tvarkaraščio rekomendacijos
+## Rekomendacijos dėl mokymosi tvarkaraščio
 
-### Visą darbo dieną mokymasis (8 savaitės)
-- **1-2 savaitės**: Moduliai 1-2 (Pradžia, konfigūracija)
-- **3-4 savaitės**: Moduliai 3-4 (Diegimas, išankstinė patikra)
-- **5-6 savaitės**: Moduliai 5-6 (Gedimų taisymas, pažangios temos)
-- **7-8 savaitės**: Praktiniai projektai ir galutinis vertinimas
+### Dieninės studijos (8 savaitės)
+- **1–2 savaitės**: 1–2 moduliai (Darbo pradžia, konfigūracija)
+- **3–4 savaitės**: 3–4 moduliai (Diegimas, patikra prieš diegimą)
+- **5–6 savaitės**: 5–6 moduliai (Trikčių šalinimas, išplėstinės temos)
+- **7–8 savaitės**: Praktiniai projektai ir baigiamasis vertinimas
 
-### Pusę etato mokymasis (16 savaičių)
-- **1-4 savaitės**: Modulis 1 (Pradžia)
-- **5-7 savaitės**: Modulis 2 (Konfigūracija ir aplinkos)
-- **8-10 savaitės**: Modulis 3 (Diegimas ir teikimas)
-- **11-12 savaitės**: Modulis 4 (Išankstinė patikra)
-- **13-14 savaitės**: Modulis 5 (Gedimų nustatymas ir taisymas)
-- **15-16 savaitės**: Modulis 6 (Pažangios temos ir vertinimas)
+### Ištęstinės studijos (16 savaičių)
+- **1–4 savaitės**: 1 modulis (Darbo pradžia)
+- **5–7 savaitės**: 2 modulis (Konfigūracija ir aplinkos)
+- **8–10 savaitės**: 3 modulis (Diegimas ir parengimas)
+- **11–12 savaitės**: 4 modulis (Patikra prieš diegimą)
+- **13–14 savaitės**: 5 modulis (Trikčių šalinimas ir derinimas)
+- **15–16 savaitės**: 6 modulis (Išplėstinės temos ir vertinimas)
 
 ---
 
-## Progreso sekimo ir vertinimo sistema
+## Pažangos stebėjimo ir vertinimo sistema
 
-### Skyrelio užbaigimo kontrolinis sąrašas
+### Skyriaus užbaigimo kontrolinis sąrašas
 
-Sekite savo pažangą per kiekvieną skyrių su šiais matuojamais rezultatais:
+Stebėkite kiekvieno skyriaus pažangą pagal šiuos išmatuojamus rezultatus:
 
-#### 📚 1 skyrius: Pagrindai ir greitas startas
-- [ ] **Diegimas baigtas**: AZD įdiegta ir patvirtinta Jūsų platformoje
-- [ ] **Pirmas diegimas**: Sėkmingai paleistas todo-nodejs-mongo šablonas
-- [ ] **Aplinkos nustatymas**: Sukonfigūruoti pirmieji aplinkos kintamieji
-- [ ] **Ištekliai peržiūrėti**: Apžiūrėti ištekliai Azure portale
-- [ ] **Komandų valdymas**: Patogiai naudojatės pagrindinėmis AZD komandomis
+#### 📚 1 skyrius: pagrindai ir greita pradžia
+- [ ] **Diegimas baigtas**: AZD įdiegtas ir patikrintas jūsų platformoje
+- [ ] **Pirmasis diegimas**: Sėkmingai įdiegtas todo-nodejs-mongo šablonas
+- [ ] **Aplinkos sąranka**: Sukonfigūruoti pirmieji aplinkos kintamieji
+- [ ] **Išteklių naršymas**: Azure portale peržiūrėti įdiegti ištekliai
+- [ ] **Komandų įvaldymas**: Laisvai naudojamos pagrindinės AZD komandos
 
-#### 🤖 2 skyrius: AI pirmasis vystymas  
-- [ ] **AI šablono diegimas**: Sėkmingai paleista azure-search-openai-demo programa
-- [ ] **RAG įgyvendinimas**: Sukonfigūruotas dokumentų indeksavimas ir paieška
-- [ ] **Modelių konfigūracija**: Nustatyti keli AI modeliai skirtingoms paskirtims
-- [ ] **AI stebėjimas**: Įdiegta Application Insights AI darbiniams krūviams
-- [ ] **Veikimo optimizavimas**: Patobulintas AI programos veikimas
+#### 🤖 2 skyrius: į DI orientuotas kūrimas  
+- [ ] **DI šablono diegimas**: Sėkmingai įdiegtas azure-search-openai-demo
+- [ ] **RAG įgyvendinimas**: Sukonfigūruotas dokumentų indeksavimas ir gavimas
+- [ ] **Modelių konfigūracija**: Nustatyti keli skirtingos paskirties DI modeliai
+- [ ] **DI stebėsena**: DI apkrovoms įgyvendinta Application Insights stebėsena
+- [ ] **Našumo optimizavimas**: Optimizuotas DI programos našumas
 
-#### ⚙️ 3 skyrius: Konfigūracija ir autentifikacija
-- [ ] **Daugiaplanė aplinka**: Sukonfigūruotos dev, staging ir prod aplinkos
-- [ ] **Saugumo įgyvendinimas**: Įdiegta valdomos tapatybės autentifikacija
-- [ ] **Slaptumų valdymas**: Integruotas Azure Key Vault jautriems duomenims
-- [ ] **Parametrų valdymas**: Sukurtos aplinkai specifinės konfigūracijos
-- [ ] **Autentifikacijos įvaldymas**: Įgyvendintos saugios prieigos schemos
+#### ⚙️ 3 skyrius: konfigūracija ir autentifikavimas
+- [ ] **Kelių aplinkų sąranka**: Sukonfigūruotos kūrimo, parengimo ir gamybinė aplinkos
+- [ ] **Saugos įgyvendinimas**: Sukonfigūruotas autentifikavimas naudojant valdomąją tapatybę
+- [ ] **Slaptažodžių tvarkymas**: Konfidencialiems duomenims integruotas Azure Key Vault
+- [ ] **Parametrų valdymas**: Sukurtos aplinkai pritaikytos konfigūracijos
+- [ ] **Autentifikavimo įvaldymas**: Įgyvendinti saugios prieigos šablonai
 
-#### 🏗️ 4 skyrius: Infrastruktūra kaip kodas ir diegimas
-- [ ] **Individualaus šablono kūrimas**: Sukurtas daugelio paslaugų programos šablonas
+#### 🏗️ 4 skyrius: infrastruktūra kaip kodas ir diegimas
+- [ ] **Pasirinktinio šablono kūrimas**: Sukurtas kelių tarnybų programos šablonas
 - [ ] **Bicep įvaldymas**: Sukurti moduliniai, pakartotinai naudojami infrastruktūros komponentai
-- [ ] **Diegimo automatizavimas**: Įgyvendinti diegimo prieš ir po veiksmų kabliai
-- [ ] **Architektūros projektavimas**: Įdiegtas sudėtingas mikroservisų architektūros modelis
+- [ ] **Diegimo automatizavimas**: Įgyvendinti kabliai prieš diegimą ir/po diegimo
+- [ ] **Architektūros projektavimas**: Įdiegta sudėtinga mikropaslaugų architektūra
 - [ ] **Šablonų optimizavimas**: Optimizuoti šablonai našumui ir sąnaudoms
 
-#### 🎯 5 skyrius: Multi-agentų AI sprendimai
-- [ ] **Retail architektūros apžvalga**: Nustatyti trūkstami programos komponentai ir suplanuota jų įgyvendinimo bei patikros tvarka
-- [ ] **Agentų pritaikymas**: Keisti Vartotojo ir Inventoriaus agentų elgesiai
-- [ ] **Architektūros mastelio didinimas**: Įdiegta apkrovos balansavimas ir automatinis mastelio keitimas
-- [ ] **Gamybos stebėjimas**: Sukurta išsami stebėjimo ir perspėjimo sistema
-- [ ] **Veikimo reguliavimas**: Optimizuotas multi-agentų sistemos veikimas
+#### 🎯 5 skyrius: kelių agentų DI sprendimai
+- [ ] **Mažmeninės prekybos architektūros peržiūra**: Nustatyti trūkstami programos komponentai ir suplanuotas jų įgyvendinimas bei patikra
+- [ ] **Agentų tinkinimas**: Pakeista Customer ir Inventory agentų veikla
+- [ ] **Architektūros mastelio didinimas**: Įgyvendintas apkrovos balansavimas ir automatinis mastelio keitimas
+- [ ] **Gamybinės aplinkos stebėsena**: Sukurta išsami stebėsena ir įspėjimai
+- [ ] **Našumo derinimas**: Optimizuotas kelių agentų sistemos našumas
 
-#### 🔍 6 skyrius: Išankstinė patikra ir planavimas
-- [ ] **Pajėgumų analizė**: Išnagrinėti programų išteklių poreikiai
-- [ ] **SKU optimizavimas**: Pasirinkti ekonomiškai efektyvūs paslaugų lygiai
-- [ ] **Patikros automatizavimas**: Įgyvendinti diegimo išankstinių patikrų skriptus
-- [ ] **Sąnaudų planavimas**: Parengti diegimo sąnaudų sąmatą ir biudžetus
-- [ ] **Rizikų vertinimas**: Nustatyti ir sumažinti diegimo rizikas
+#### 🔍 6 skyrius: patikra ir planavimas prieš diegimą
+- [ ] **Pajėgumų analizė**: Išanalizuoti programų išteklių poreikiai
+- [ ] **SKU optimizavimas**: Parinkti ekonomiškai efektyvūs paslaugų lygiai
+- [ ] **Automatizuotas tikrinimas**: Įdiegti tikrinimo prieš diegimą scenarijai
+- [ ] **Išlaidų planavimas**: Sudaryti diegimo išlaidų įverčiai ir biudžetai
+- [ ] **Rizikos vertinimas**: Nustatytos ir sumažintos diegimo rizikos
 
-#### 🚨 7 skyrius: Gedimų nustatymas ir taisymas
-- [ ] **Diagnostikos įgūdžiai**: Sėkmingai pataisyti sąmoningai sugadinti diegimai
-- [ ] **Žurnalų analizė**: Efektyviai naudotas Azure Monitor ir Application Insights
-- [ ] **Veikimo reguliavimas**: Optimizuotos lėtai veikiančios programos
-- [ ] **Atkūrimo procedūros**: Įgyvendintos atsarginės kopijos ir katastrofų atkūrimas
-- [ ] **Stebėjimo įrengimas**: Sukurta proaktyvi stebėjimo ir perspėjimo sistema
+#### 🚨 7 skyrius. Trikčių šalinimas ir derinimas
+- [ ] **Diagnostikos įgūdžiai**: Sėkmingai derintos tyčia sugadintos diegimo konfigūracijos
+- [ ] **Žurnalų analizė**: Efektyviai naudoti Azure Monitor ir Application Insights
+- [ ] **Našumo derinimas**: Optimizuotos lėtai veikiančios programos
+- [ ] **Atkūrimo procedūros**: Įgyvendintas atsarginių kopijų kūrimas ir atkūrimas po avarijų
+- [ ] **Stebėsenos sąranka**: Sukurta proaktyvioji stebėsena ir įspėjimai
 
-#### 🏢 8 skyrius: Gamybos ir įmonių šablonai
-- [ ] **Įmonių saugumas**: Įgyvendinti išsamūs saugumo modeliai
-- [ ] **Valdymo sistema**: Sukonfigūruota Azure politika ir išteklių valdymas
-- [ ] **Pažangus stebėjimas**: Sukurti prietaisų skydeliai ir automatizuotas perspėjimo taisyklės
-- [ ] **CI/CD integracija**: Sukurtos automatizuotos diegimo grandinės
-- [ ] **Atitikties įgyvendinimas**: Atitikimas įmonių standartams
+#### 🏢 8 skyrius. Gamybinės ir įmonių aplinkos praktikos
+- [ ] **Įmonės sauga**: Įgyvendintos išsamios saugos praktikos
+- [ ] **Valdymo sistema**: Sukonfigūruoti Azure Policy ir išteklių valdymas
+- [ ] **Pažangi stebėsena**: Sukurti valdymo skydai ir automatiniai įspėjimai
+- [ ] **CI/CD integracija**: Sukurti automatizuoti diegimo procesai
+- [ ] **Atitikties įgyvendinimas**: Įvykdyti įmonės atitikties reikalavimai
 
-### Mokymosi laiko planas ir etapai
+### Mokymosi planas ir etapai
 
-#### 1-2 savaitės: Pagrindų kūrimas
-- **Etapas**: Pirmoji AI programos diegimas naudojant AZD
-- **Patvirtinimas**: Veikianti programa prieinama per viešą URL
-- **Įgūdžiai**: Pagrindinės AZD darbo eigos ir AI paslaugų integracija
+#### 1–2 savaitė. Pagrindų kūrimas
+- **Etapas**: Įdiegta pirmoji DI programa naudojant AZD
+- **Patikra**: Veikianti programa pasiekiama viešuoju URL adresu
+- **Įgūdžiai**: Pagrindinės AZD darbo eigos ir DI paslaugų integravimas
 
-#### 3-4 savaitės: Konfigūracijos įvaldymas
-- **Etapas**: Daugiaplanis diegimas su saugia autentifikacija
-- **Patvirtinimas**: Ta pati programa diegiama dev/staging/prod aplinkose
-- **Įgūdžiai**: Aplinkos valdymas ir saugumo įgyvendinimas
+#### 3–4 savaitė. Konfigūracijos įvaldymas
+- **Etapas**: Diegimas keliose aplinkose naudojant saugų autentifikavimą
+- **Patikra**: Ta pati programa įdiegta kūrimo aplinkoje/parengiamojoje aplinkoje/gamybinėje aplinkoje
+- **Įgūdžiai**: Aplinkų valdymas ir saugos įgyvendinimas
 
-#### 5-6 savaitės: Infrastruktūros meistriškumas
-- **Etapas**: Individualus šablonas sudėtingai daugelio paslaugų programai
-- **Patvirtinimas**: Pakartotinai naudojamas šablonas diegiamas kito komandos nario
-- **Įgūdžiai**: Bicep įvaldymas ir infrastruktūros automatizavimas
+#### 5–6 savaitė. Infrastruktūros įvaldymas
+- **Etapas**: Sukurtas tinkintas šablonas sudėtingai kelių paslaugų programai
+- **Patikra**: Kitas komandos narys įdiegė pakartotinai naudojamą šabloną
+- **Įgūdžiai**: Puikiai įvaldytas Bicep ir infrastruktūros automatizavimas
 
-#### 7-8 savaitės: Pažangus AI įgyvendinimas
-- **Etapas**: Gamybos lygio daugiaagentė AI sistema
-- **Patvirtinimas**: Sistema veikia realiomis apkrovomis su stebėjimu
-- **Įgūdžiai**: Multi-agentų valdymas ir veikimo optimizavimas
+#### 7–8 savaitė. Pažangus DI įgyvendinimas
+- **Etapas**: Gamybai parengtas kelių agentų DI sprendimas
+- **Patikra**: Sistema, stebima esant realaus pasaulio apkrovai
+- **Įgūdžiai**: Kelių agentų orkestravimas ir našumo optimizavimas
 
-#### 9-10 savaitės: Gamybos paruošimas
-- **Etapas**: Įmonės lygmens diegimas su pilnu atitikimu
-- **Patvirtinimas**: Praeina saugumo peržiūrą ir sąnaudų auditą
-- **Įgūdžiai**: Valdymas, stebėjimas ir CI/CD integracija
+#### 9–10 savaitė. Pasirengimas gamybai
+- **Etapas**: Įmonės lygio diegimas, visiškai atitinkantis reikalavimus
+- **Patikra**: Sėkmingai atlikta saugos peržiūra ir išlaidų optimizavimo auditas
+- **Įgūdžiai**: Valdymas, stebėsena ir CI/CD integracija
 
 ### Vertinimas ir sertifikavimas
 
-#### Žinių patvirtinimo būdai
-1. **Praktinės diegimo užduotys**: Veikiančios programėlės kiekvienam skyriui
-2. **Kodo peržiūros**: Šablono ir konfigūracijos kokybės vertinimas
-3. **Problemos sprendimas**: Gedimų šalinimo scenarijai ir sprendimai
-4. **Bendrų mokymų vedimas**: Paaiškinti sąvokas kitiems besimokantiesiems
-5. **Bendruomenės indėlis**: Dalintis šablonais arba patobulinimais
+#### Žinių tikrinimo metodai
+1. **Praktiniai diegimai**: Veikiančios programos kiekvienam skyriui
+2. **Kodo peržiūros**: Šablonų ir konfigūracijos kokybės vertinimas
+3. **Problemų sprendimas**: Trikčių šalinimo scenarijai ir sprendimai
+4. **Mokymas bendraamžiams**: Gebėjimas paaiškinti sąvokas kitiems besimokantiesiems
+5. **Indėlis į bendruomenę**: Dalijimasis šablonais ar patobulinimais
 
-#### Profesinis tobulėjimas
-- **Portfelio projektai**: Mokymosi diegimai ir architektūros pratimai; gamybai paruošimas reikalauja atskiro įgyvendinimo ir peržiūros
-- **Techniniai įgūdžiai**: Pramonės standartų AZD ir AI diegimo žinios
-- **Problemų sprendimo gebėjimai**: Savarankiškas gedimų šalinimas ir optimizavimas
-- **Bendruomenės pripažinimas**: Aktyvus dalyvavimas Azure programuotojų bendruomenėje
-- **Karjeros augimas**: Įgūdžiai, tiesiogiai pritaikomi debesų ir AI vaidmenyse
+#### Profesinio tobulėjimo rezultatai
+- **Projektų aplankas**: Mokomieji diegimai ir architektūros pratimai; parengimas gamybai reikalauja atskiro įgyvendinimo ir peržiūros
+- **Techniniai įgūdžiai**: AZD ir DI diegimo žinios, atitinkančios pramonės standartus
+- **Problemų sprendimo gebėjimai**: Savarankiškas trikčių šalinimas ir optimizavimas
+- **Bendruomenės pripažinimas**: Aktyvus dalyvavimas Azure kūrėjų bendruomenėje
+- **Karjeros galimybės**: Įgūdžiai, tiesiogiai pritaikomi debesijos ir DI srityse
 
 #### Sėkmės rodikliai
-- **Diegimo sėkmės rodiklis**: >95 % sėkmingų diegimų
-- **Gedimų šalinimo laikas**: <30 minučių dažniausioms problemoms
-- **Veiklos optimizavimas**: Įrodytas sąnaudų ir veikimo efektyvumo pagerėjimas
-- **Saugumo peržiūra**: Dokumentuoti valdiklius ir likusias spragas pagal jūsų organizacijos reikalavimus; kurso baigimas nereiškia atitikties sertifikavimo
-- **Žinių perdavimas**: Gebėjimas mentorystės kitiems programuotojams
+- **Sėkmingų diegimų rodiklis**: >95 % sėkmingų diegimų
+- **Trikčių šalinimo trukmė**: <30 minučių dažniausiai pasitaikančioms problemoms išspręsti
+- **Našumo optimizavimas**: Akivaizdūs išlaidų ir našumo patobulinimai
+- **Saugos peržiūra**: Dokumentuokite kontrolės priemones ir likusias spragas, atsižvelgdami į savo organizacijos reikalavimus; kurso baigimas nereiškia, kad atitiktis yra sertifikuota
+- **Žinių perdavimas**: Gebėjimas konsultuoti kitus kūrėjus
 
-### Nuolatinis mokymasis ir bendruomenės įsitraukimas
+### Nuolatinis mokymasis ir įsitraukimas į bendruomenę
 
 #### Sekite naujienas
-- **Azure naujinimai**: Sekite Azure Developer CLI išleidimo pastabas
-- **Bendruomenės renginiai**: Dalyvaukite Azure ir AI programuotojų renginiuose
+- **Azure naujiniai**: Sekite Azure Developer CLI leidimo pastabas
+- **Bendruomenės renginiai**: Dalyvaukite Azure ir DI kūrėjų renginiuose
 - **Dokumentacija**: Prisidėkite prie bendruomenės dokumentacijos ir pavyzdžių
-- **Atgalinis ryšys**: Teikite atsiliepimus apie kurso turinį ir Azure paslaugas
+- **Grįžtamasis ryšys**: Pateikite atsiliepimų apie kurso turinį ir Azure paslaugas
 
-#### Karjeros vystymas
-- **Profesinis tinklas**: Užmegzkite ryšius su Azure ir AI ekspertais
-- **Pranešimų galimybės**: Pristatykite įgytas žinias konferencijose ar susitikimuose
-- **Atvirojo kodo indėlis**: Prisidėkite prie AZD šablonų ir įrankių kūrimo
-- **Mentorystė**: Vadovaukite kitiems programuotojams jų AZD mokymosi kelyje
+#### Karjeros plėtra
+- **Profesinis tinklas**: Užmegzkite ryšius su Azure ir DI ekspertais
+- **Galimybės skaityti pranešimus**: Pristatykite, ko išmokote, konferencijose ar susitikimuose
+- **Indėlis į atvirąjį kodą**: Prisidėkite prie AZD šablonų ir įrankių
+- **Mentorystė**: Padėkite kitiems kūrėjams mokytis AZD
 
 ---
 
-**Skyriaus naršymas:**
+**Skyriaus navigacija:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../README.md)
-- **📖 Pradėti mokytis**: [1 skyrius: Pagrindai ir greitas startas](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Progreso sekimas**: Stebėkite pažangą per visą 8 skyrių mokymosi sistemą
-- **🤝 Bendruomenė**: [Azure Discord](https://discord.gg/microsoft-azure) pagalbai ir diskusijoms
+- **📖 Pradėti mokytis**: [1 skyrius. Pagrindai ir greita pradžia](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Pažangos stebėjimas**: Stebėkite savo pažangą nuoseklioje 8 skyrių mokymosi programoje
+- **🤝 Bendruomenė**: [Azure Discord](https://discord.gg/microsoft-azure) pagalba ir diskusijos
 
-**Mokymosi pažangos sekimas**: Naudokite šį struktūruotą vadovą, kad įvaldytumėte Azure Developer CLI per nuoseklų, praktišką mokymąsi su matuojamais rezultatais ir profesinės raidos nauda.
+**Mokymosi pažangos stebėjimas**: Naudokitės šiuo nuosekliu vadovu, kad praktiškai mokydamiesi įvaldytumėte Azure Developer CLI, pasiektumėte išmatuojamų rezultatų ir įgytumėte profesinio tobulėjimo galimybių.
 
 ---
 

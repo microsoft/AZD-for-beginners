@@ -11,18 +11,18 @@
 Deze map bevat een ARM-sjabloon, parameters en een Bash-implementatiescript.
 Er is **geen `azure.yaml` of retail toepassingsbron**.
 
-| Resource | Werkelijke status na provisioning |
+| Resource | Werkelijke status na implementatie |
 |---|---|
-| Primaire Azure OpenAI-account | `gpt-4.1-chat` implementatie met `gpt-4.1` versie `2025-04-14`, `GlobalStandard` |
-| Secundaire OpenAI-account (optioneel) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` versie `2025-04-14`, `GlobalStandard` |
-| Embedding-account (optioneel) | `text-embedding-ada-002` versie `2`, `Standard`; geen indexeringspipeline |
-| Grader OpenAI-account | `gpt-4.1-grader`, model `gpt-4.1` versie `2025-04-14`, `GlobalStandard`; geen beoordelaar |
+| Primair Azure OpenAI-account | `chat` implementatie met `gpt-6.1-sol` versie `2026-09-29`, `GlobalStandard` |
+| Secundair OpenAI-account (optioneel) | `inventory` implementatie, model `gpt-5.4-mini` versie `2026-03-17`, `GlobalStandard` |
+| Embeddings-account (optioneel) | `embedding` implementatie, `text-embedding-3-small` versie `1`, `GlobalStandard`; geen indexeringspipeline |
+| OpenAI-account voor beoordeling | `grader` implementatie, model `gpt-6.1-sol` versie `2026-09-29`, `GlobalStandard`; geen evaluator |
 | AI Search | Lege service; geen index of documenten |
-| Opslag | Lege `documents` en `uploads` blob containers |
-| Cosmos DB | Serverless account, `chathistory` database, `conversations` container gepartitioneerd door `/userId`, 30-daagse item TTL |
+| Opslag | Leeg `documents` en `uploads` blobcontainers |
+| Cosmos DB | Serverless-account, `chathistory` database, `conversations` container gepartitioneerd op `/userId`, TTL van 30 dagen voor items |
 | Container Apps | Router en frontend draaien beide `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` op poort 80 |
-| Key Vault (optioneel) | Lege RBAC-ingeschakelde kluis; **geen secrets of roltoewijzingen** |
-| Application Insights / Log Analytics (optioneel) | Resources en logverzameling van omgeving; geen aangepaste applicatie-instrumentatie, alerts of dashboards |
+| Key Vault (optioneel) | Lege RBAC-ingeschakelde kluis; **geen geheimen of roltoewijzingen** |
+| Application Insights / Log Analytics (optioneel) | Verzameling van resource- en omgevingslogboeken; geen aangepaste app-instrumentatie, waarschuwingen of dashboards |
 | Document Intelligence | S0-account; geen documentverwerkingsworkflow |
 
 Legacy Bing Search v7 werd op 11 augustus 2025 uitgefaseerd en is **niet geïmplementeerd**.
@@ -40,11 +40,13 @@ applicatiefunctionaliteit, beveiliging, beschikbaarheid of productieklaarheid.
 
 - Bash (Git Bash/WSL op Windows) en
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Een abonnement met permissies om alle vermelde resources te maken.
-- Controleer beschikbaarheid van **elk model/versie/SKU in elke geselecteerde regio** en
-  quota voor uw abonnement. De standaardwaarden zijn voorbeelden, geen garanties.
-  Raadpleeg [modelbeschikbaarheid](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Kies een toegewijde resourcegroep die u na testen kunt verwijderen.
+- Python **3.11+**, beschikbaar als `python3`, voor de alleen-lezen modellevenscyclus/SKU/quotum
+  controle vooraf. Het gebruikt alleen de standaardbibliotheek van Python.
+- Een abonnement met machtigingen om alle vermelde resources te maken.
+- Controleer de beschikbaarheid van **elk model/elke versie/elke SKU in elke geselecteerde regio** en
+  het quotum voor je abonnement. De standaardwaarden zijn voorbeelden, geen garanties.
+  Raadpleeg [de beschikbaarheid van modellen](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Kies een specifieke resourcegroep die je na het testen kunt verwijderen.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Standaardlocaties: primair `eastus2`, secundair `westus2`, embeddings `francecentral`;
-de grader valt standaard terug op de primaire regio tenzij `graderLocation` wordt opgegeven.
-`--no-multi-region` slaat secundaire en embeddings-accounts over; het slaat de
-grader-account niet over.
+Standaardlocaties: primair `eastus2`, secundair `westus3`, embeddings `francecentral`;
+de grader gebruikt standaard de primaire regio, tenzij `graderLocation` is opgegeven.
+`--no-multi-region` slaat secundaire en embeddings-accounts over; slaat de
+graderaccount.
 
 Search wordt in rekening gebracht zolang het geïmplementeerd is, ook als het leeg is. Minimale replica's van containers,
 opslagredundantie, Cosmos DB-aanvragen/opslag, modeltokens, Document Intelligence
@@ -80,6 +82,10 @@ garantie. Premium maakt geen zone-redundante Container Apps mogelijk: dat vereis
 aanvullende netwerkontwerp. Basic Search ondersteunt vectorazoek, onderhevig aan
 servicelimieten; het is niet per definitie onverenigbaar met vectors.
 
+`GlobalStandard` verwerking is niet beperkt tot de regio van het account. Als u
+vereisten voor gegevensresidentie hebt, selecteert u een ondersteunde regionale/data-zone-SKU en werkt u
+zowel de implementatie als de bijbehorende preflightcontroles bij voordat u deze gebruikt.
+
 ## 🚀 Snelle implementatie
 
 Bekijk `azuredeploy.json` en `azuredeploy.parameters.json` eerst. De onderstaande commando's
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Het script gebruikt paden relatief aan de eigen map, controleert login/tools/argumenten,
-maakt de resourcegroep aan indien afwezig, valideert de implementatie, provisioneert, en
-toont niet-geheime outputs. Er is geen `jq`, gegevenspopulatie, geheimenophaling, of
-post-implementatie applicatieconfiguratie vereist of uitgevoerd.
+Het script gebruikt paden relatief aan de eigen map, controleert de aanmelding/hulpprogramma's/argumenten,
+wijst modellen af die niet als algemeen beschikbaar zijn voor hun regio/SKU, controleert
+de totale modelcapaciteit vergelijkt met het beschikbare quotum, de resourcegroep aanmaakt als
+deze ontbreekt, de implementatie valideert, deze inricht en
+niet-geheime uitvoer toont. Er is geen `jq`, het vullen van gegevens, het ophalen van geheimen of
+het instellen van de toepassing na de implementatie vereist of wordt uitgevoerd.
+
+Gebruik `--subscription "$SUBSCRIPTION_ID"` om een abonnement te selecteren zonder
+de gedeelde standaardinstellingen van Azure CLI te wijzigen. Voer voor een alleen-lezen modelcontrole uit
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Voer de offline regressietests van het model uit met
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 De standaard commando-regelwaarden van het script overschrijven corresponderende waarden in het
 parametersbestand. Bewerk het parametersbestand voor instellingen zoals secundaire/tertiaire
@@ -120,16 +134,16 @@ modellevenscyclusbeperkingen. Probeer niet blind opnieuw: lees eerst de mislukte
 
 | Parameter | Standaard in sjabloon | Betekenis |
 |---|---|---|
-| `projectName` | Vereist (`retail` in parametersbestand) | 3–10 kleine letters/cijfers |
-| `location` | Locatie resourcegroep | Primaire regio (`eastus2` in parametersbestand) |
-| `secondaryLocation` | `westus2` | Mini model account regio |
-| `tertiaryLocation` | `francecentral` | Embeddings account regio |
-| `graderLocation` | Primaire regio | Onafhankelijke grader account regio |
-| `environmentName` | `dev` | `dev`, `staging`, of `prod`; alleen naam, geen hardening toggle |
-| `deploymentMode` | `standard` | SKU/capaciteit selectie |
-| `enableMultiRegion` | `true` | Voeg secundaire en embeddings accounts toe |
-| `enableMonitoring` | `true` | Voeg Insights/workspace en omgevingslogverzameling toe |
-| `enableSecurity` | `true` | Maak alleen een lege RBAC-ingeschakelde vault aan |
+| `projectName` | Verplicht (`retail` in het parameterbestand) | 3–10 kleine letters/cijfers |
+| `location` | Locatie van de resourcegroep | Primaire regio (`eastus2` in het parameterbestand) |
+| `secondaryLocation` | `westus3` | Regio van het Mini-modelaccount |
+| `tertiaryLocation` | `francecentral` | Regio van het embeddings-account |
+| `graderLocation` | Primaire regio | Regio van het onafhankelijke beoordelaarsaccount |
+| `environmentName` | `dev` | `dev`, `staging`, of `prod`; alleen de naam, geen hardening-schakelaar |
+| `deploymentMode` | `standard` | SKU/capaciteitsselectie |
+| `enableMultiRegion` | `true` | Secundaire en embeddings-accounts toevoegen |
+| `enableMonitoring` | `true` | Insights toevoegen/werkruimte en verzameling van omgevingslogboeken |
+| `enableSecurity` | `true` | Alleen een lege kluis met RBAC inschakelen maken |
 
 De misleidende `openAiApiVersion` parameter werd verwijderd: een data-plane API-versie
 beheerst geen ARM resourceversies of modelversies. Model naam/versieparen
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Verwacht: HTTP 200 hello-world pagina, **geen chatantwoord**. Een HTTP-fout
 telt niet als succesvolle verificatie.
 
-Om echte primaire modelinference te testen (in rekening gebracht):
+Om alle vier modelimplementaties te testen met **uitsluitend synthetische invoer** (waarvoor kosten in rekening worden gebracht),
+gebruik de wachtwoordloze smokechecker. Uw aangemelde identiteit heeft een rol voor inferentie nodig
+zoals **Cognitive Services OpenAI User**, met een bereik dat beperkt is tot de nieuwe accounts of
+hun speciale groep. Machtigingen op het beheervlak alleen verlenen geen toegang tot model
+inferentie. De sjabloon kent die rol niet aan u toe.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Verwacht: JSON met `choices` en `usage`. De implementatienaam is
-`gpt-4.1-chat`, niet de onderliggende modelnaam `gpt-4.1`.
+Voer dit uit vanuit deze voorbeeldmap na een **multi-region** -implementatie. De
+snelstart voor één regio slaat inventory en embeddings bewust over, dus die
+kan deze controle voor vier implementaties niet doorstaan. Stel `SUBSCRIPTION_ID` en `RG` privé in;
+commit de waarden ervan of de implementatie-uitvoer niet.
+
+Verwacht: afgeronde chat/inventaris/gradercontroles met positief tokengebruik en
+twee eindige, niet-nul embeddingvectoren van 1.536 dimensies. De inventariscontrole gebruikt
+een verzonnen product en controleert de SKU ervan. De checker gebruikt kortlevende Entra
+tokens in het geheugen, haalt nooit API-sleutels op, weigert omleidingen en
+drukt geen eindpunten, resource-identifiers, modeltekst of embeddingwaarden af.
+
+Responses-verzoeken stellen `store: false`; dit schakelt de toepasselijke
+servicevoorwaarden voor logging of misbruikmonitoring van Azure niet uit. Azure ontvangt de synthetische test
+verzoeken, en `GlobalStandard` de verwerking kan buiten de accountregio plaatsvinden.
+Redeneertokens tellen mee voor de uitvoerlimiet; een onvolledig antwoord is een
+mislukte controle, geen geslaagde test die alleen HTTP controleert. Dit zijn rooktests voor implementaties,
+geen bewijs voor een geïmplementeerde agent, inventarisintegratie, ophaalpijplijn
+of failover tussen regio's.
 
 ## 🔧 Post-implementatie: Volgende stappen
 
@@ -202,16 +228,21 @@ Zie de [architectuur blauwdruk](../retail-scenario.md) voor ontwerpgrenzen.
 
 ## Problemen oplossen en beveiligingsgrenzen
 
-- **Model niet beschikbaar:** controleer model/versie/SKU, regio, en abonnementsquota;
-  het script controleert geen modelcatalogi vooraf.
-- **Monitoring uitgeschakeld:** de omgeving logbestemming is `none`, geen
+- **Model niet beschikbaar:** werk model/versie/SKU en regio samen bij. Het script
+  stopt voordat resources worden aangemaakt als de levenscyclus, SKU of quota niet kunnen worden bevestigd.
+  Rechtstreekse `az deployment` opdrachten omzeilen de modelcontrole vooraf van het script.
+- **Zoek regionale capaciteit:** `InsufficientResourcesAvailable` kan zelfs optreden
+  nadat de ARM-validatie is geslaagd. Inspecteer de mislukte implementatiebewerking; model
+  quota-controles reserveren geen Search-capaciteit. Gebruik een goedgekeurde, ondersteunde regio
+  of probeer het pas opnieuw nadat de capaciteit is gewijzigd en verwijder gedeeltelijke testresources.
+- **Monitoring uitgeschakeld:** de logbestemming van de omgeving is `none`, niet een
   ongeldige lege Log Analytics-configuratie.
-- **Alleen placeholders:** `/chat`, agentevaluatie, en file-ingestie bestaan niet.
-- **Netwerk/identiteit:** publieke endpoints en lokale authenticatie zijn ingeschakeld.
-  Alleen het inschakelen van Key Vault RBAC maakt geen roltoewijzingen of identiteiten aan.
-- **Productie:** voeg authenticatie, gescopeerde identiteiten, geheimbeheer,
-  privénetwerken waar nodig, beschikbaarheidsontwerp, en operationele tests toe.
-  Multi-regio modelaccounts bieden op zichzelf geen failover.
+- **Alleen tijdelijke aanduidingen:** `/chat`, agent-evaluatie en bestandsinname bestaan niet.
+- **Netwerk/identiteit:** openbare eindpunten en lokale authenticatie zijn ingeschakeld.
+  Alleen Key Vault RBAC inschakelen maakt geen roltoewijzingen of identiteiten aan.
+- **Productie:** voeg authenticatie, identiteiten met een beperkte scope en geheimenbeheer toe,
+  evenals privénetwerken waar passend, een beschikbaarheidsontwerp en operationele tests.
+  Modelaccounts in meerdere regio's bieden op zichzelf geen failover.
 
 ## Opruimen
 

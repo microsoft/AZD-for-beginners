@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — Local CLI and AZD Infrastructure
+# Azure OpenAI Chat wey no need password
 
-**Level:** Intermediate · **Time:** 35–60 minutes including setup
+Dis intermediate sample dey create one **special Microsoft Foundry account, project,
+and model deployment**, den e dey run one Python chat CLI for your machine. E dey use
+Microsoft Entra sign-in and OpenAI **v1 Responses API**. You no need API key, password,
+Key Vault secret, or hosted chat application.
 
-Dis sample dey provision **Azure OpenAI resource and Key Vault**, den e go run one
-interactive Python chat CLI **for your machine**. E no go host web application
-or Container App. Di default model na `gpt-4.1`, version `2025-04-14`, wit
-`GlobalStandard` deployment capacity 20. Check current availability and quota for
-your selected region before you provision; model lifecycle dates fit change.
+Default na `gpt-6.1-sol`, version `2026-09-29`, `GlobalStandard`, capacity 10.
+Azure model catalog report dis version as `GenerallyAvailable` for East US 2
+for December 10, 2026. Availability and quotas dey depend on your subscription. Check
+di current catalog and [guidance about model lifecycle](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+before you deploy am; no choose versions wey dem don deprecate or retire.
 
-## Learning objectives
+## Wetín you go learn
 
-- Provision model infrastructure wit Bicep and azd.
-- Make you fit comot API key from Key Vault without putting am inside deployment outputs.
-- Send Chat Completions requests and hold conversation history.
-- Understand token counts and di wahala dem wey fit dey with cost estimates.
+- Set up one isolated Foundry project and model with azd/Bicep.
+- Give the identity wey don sign in `Cognitive Services OpenAI User` access.
+- Use automatic token refresh without saving credentials inside the application.
+- Keep conversation history locally and understand usage without making up costs.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-No managed-identity runtime integration, multi-region failover, custom
-rate limiter, streaming mode, or hosted compute dey for dis sample. The OpenAI SDK
-dey try two times retry for retryable failures; di CLI go show remaining errors.
 
 ## Prerequisites
 
-- Current stable [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (di published release at di time we dem review: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (3.11 na di recommended one) and virtual environment.
-- Azure subscription wey get permission to create Cognitive Services and Key Vault
-  resources, deploy models, and read di vault secrets.
-- Regional availability and `GlobalStandard` quota for `gpt-4.1`. Access requirements
-  dey depend on di subscription and feature; approval no dey guaranteed for any time.
+Use di current stable [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(release we check: **1.40.2**), Azure CLI, plus Python **3.11+**. Di account wey dey do
+deployment gats get permission to create Foundry resources, model deployments, and
+role assignments. Inference dey use di identity wey don sign in, e no dey rely on only resource management
+permissions.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Dem be separate authentication sessions. Make you choose di same subscription for both
-tools before you run di commands wey dey below.
+Choose the subscription wey you intend to use for each tool. No copy tokens or account
+details put for source, screenshots, issue reports, or PR descriptions.
 
-## Quick start (Bash)
+## Sɛt am up and run
 
-Run the command from the repository root:
+From di repository root, set up di sample environment:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Choose one supported region. Provisioning go create a resource group, OpenAI account,
-model deployment, Key Vault, and di `openai-endpoint`/`openai-api-key` secrets.
-No **service dem to deploy** for `azure.yaml`.
+Check di resource and role-assignment changes before you accept am. No
+application services dey inside `azure.yaml`; `azd provision` dey create di infrastructure.
+Dem name di project `chat-learning` inside di account wey dem just create.
 
-Load di non-secret outputs and collect di secret inside your current shell:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-For PowerShell, activate wit `.\.venv\Scripts\Activate.ps1` and assign environment
-variables wit `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(and also for di model). Collect di API key using
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Set `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` first.
+**PowerShell:**
 
-No print, commit, or paste di API key inside issue report dem. Di CLI dey read process
-environment variables; e no **fetch** Key Vault secrets or load `.env` files.
-`config.py` dey validate endpoint, token limit, and temperature when e start.
-
-Wetin you fit expect (content and usage fit change):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Commands: `stats` show totals, `clear` clear conversation history, and
-`quit`/`exit` end di session. No `--stream`, `--show-tokens`, `tokens`,
-or `cost` commands dey.
+Wetin you suppose see: di model name and token limit go show, follow by `You:`. Ask am for one
+short greeting. If e work well, di response go get text and token count wey no be zero.
+Di SDK dey use `DefaultAzureCredential` and e dey refresh tokens by itself.
+Dem don disable local key authentication for di account.
 
-## Verify di deployment
+Command dem: `stats`, `clear`, plus `quit`/`exit`. `clear` dey remove chat history
+but e dey keep session usage totals. Request dem set `store=False`; di application
+dey keep im history only for memory. Dis no be guarantee say service side no get
+logging or retention: check your service own data handling policies.
 
-After you don load di shell variables dem wey dem talk above:
+## How to set am up and wetin e go cost
+
+| Variable wey dey work for runtime | Wetin e mean |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | HTTPS resource endpoint wey dem must provide, wey no get API path |
+| `AZURE_OPENAI_MODEL` | Deployment name; default `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Output limit wey include reasoning; default 4096, range 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | USD rate per 1,000 input tokens wey dem fit provide optionally |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | USD rate per 1,000 output tokens wey dem fit provide optionally |
+
+Set **both** prices or no set any. If you no set dem, the CLI go report `not configured`,
+e no be estimate wey go mislead you say e cost zero dollar. Dem no dey infer rates from deployment
+name. Estimates wey you configure no include discounts for cached input, SKU/region
+differences, retries, or taxes; check [current pricing](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+To choose another model wey dey current, change `openAIModelName`, `openAIModelVersion`,
+and `openAICapacity` inside `infra/main.bicep`, check catalog lifecycle/SKU/quota, and
+reprovision. Runtime model variable only dey select deployment wey already dey.
+The sample no include temperature on purpose, wey no be every
+reasoning model. E dey use `max_output_tokens` instead of legacy `max_tokens`.
+
+## Verifai an troubleshoot
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Success: di API go return HTTP 200 wit `choices[0].message.content` and `usage`;
-di vault dey list `openai-api-key` and `openai-endpoint`. Just ARM deployment
-alone no fit verify inference.
+Dis na mocked regression tests, e no prove say cloud inference dey work. Verify live inference
+by running CLI after provisioning. Test context by asking am to remember
+`cedar`, come ask am which word you give am. The exact wording wey model use fit vary.
 
-## Files and configuration
+- **403:** check the tenant wey you sign in to and `Cognitive Services OpenAI User` role;
+  new role assignments fit take some minutes before dem go show everywhere.
+- **404:** check endpoint, deployment name, model status, and the environment wey dem select.
+- **429:** wait and confirm regional quota. Failed turns no dey enter local history.
+- **Response wey no complete:** make the output-token budget bigger or check content filters.
+- **Conversation wey don long:** use `clear`; this sample no dey trim context.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Dem don enable public endpoints for learning. Add application authentication, network
+controls, evaluation, monitoring, and persistence before you build hosted service.
+This project no dey deploy agents, automatic failover, or production hardening.
 
-To change di provisioned model/version/capacity, edit di defaults for
-`infra/main.bicep` and run `azd provision`. Setting `AZURE_OPENAI_MODEL` inside your
-shell na only mean you select **deployment name wey already dey**; e no deploy another model.
+## Ìwẹ̀nùmọ́
 
-| Runtime variable | Default / source |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Required; azd non-secret output |
-| `AZURE_OPENAI_API_KEY` | Required; collect from Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure deployment name |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (validation range 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (range 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; example uncached input rate |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; example output rate |
-
-## Costs and security limitations
-
-Di cost display na **estimate**, no be Azure billing. E dey multiply API token
-usage wit di configured rates and e no count cached input discounts,
-regional/SKU differences, taxes, price changes, or calls wey fail/retry.
-Override **both rates** if you dey use another model or SKU and verify current
-[Azure OpenAI pricing](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-Na example, 100 requests wey use 500 uncached input and 200 output tokens each
-for the default rates go cost `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault operations/storage dey get separate charges. No fixed $50/month
-charge for this local CLI and no hosted compute inside di template.
-
-Di vault dey use access policy for di deploying principal; e no be RBAC or
-managed-identity application example. Public endpoints and API-key authentication
-dey used for teaching. Make you limit permissions and add correct identity/network
-controls before you begin to adapt am for production.
-
-## Practical exercises
-
-### 1. Verify context and reset am
-
-**Start:** di CLI dey run. **Goal:** observe history.
-Talk “Remember di word cedar,” then ask “Which word I tell you make you remember?”
-Run `stats`; two successful turns suppose count as two messages wey dem exchange.
-Run `clear` and `stats`; exchanged messages suppose be zero (token totals go still dey).
-Di exact wording from di model no dey deterministic.
-
-### 2. Change di response limit
-
-**Start:** exit di CLI, but make di shell still dey.
-Run `export AZURE_OPENAI_MAX_TOKENS=100`, start `python src/chat.py` again, and ask for
-small explanation about azd. Check say di banner show 100.
-Restore with `unset AZURE_OPENAI_MAX_TOKENS`. Smaller response limit no go
-reduce di tokens wey don already send before.
-
-### Common issues dem
-
-- **Missing environment variables:** provisioning no dey export shell values;
-  you must do the export steps again. New terminal go need am again.
-- **403 reading Key Vault:** make sure your Azure CLI subscription/login and di principal
-  dey for di vault access policy. Policy changes fit take time to land.
-- **404 inference:** check deployment name, endpoint, and deployment status.
-- **429 inference:** wait make rate limits reset; verify regional model quota.
-  Di CLI dey remove failed turns from history so retry no go duplicate dem.
-- **Context length:** di sample no dey trim long conversation; use `clear`.
-- **Model unavailable/retired:** check current model availability and update
-  model/version/SKU together; API version and model version na different settings.
-
-## Cleanup and next steps
+Luku dis sample directory, chek di exact resources well-well before you confirm:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vault soft-delete retention na seven days; to purge e need separate permissions.
-No committed test suite dey; no try run `pytest tests/` command wey no dey.
-Add mocked API tests before you extend di code.
+**Migration:** older versions don create an OpenAI account wey dey use API key and Key
+Vault. This revision dey create another, passwordless account/project topology.
+Use one **new environment**, then separately check and remove any old environment;
+an incremental redeployment no dey automatically delete the old vault/secrets.
 
-[Container examples](../../../../examples/container-app) · [Retail architecture blueprint](../retail-scenario.md) ·
-[Course home](../../README.md) · [Report an issue](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API and how to authenticate](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [List of examples](../README.md) · [Course home page](../../README.md)
 
 ---
 

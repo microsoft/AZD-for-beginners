@@ -1,35 +1,39 @@
 # 第 2 章：AI 優先開發
 
-**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 4–5 小時（包括工作坊） | **⭐ 難度**: 中級
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時間**: 4 至 5 小時（包括工作坊） | **⭐ 難度**: 中級
 
 ---
 
 ## 概覽
 
-本章聚焦於使用 Azure Developer CLI 和 Microsoft Foundry 服務部署 AI 應用程式，從簡單的 AI 聊天應用程式到配備工具的智能代理程式。
+本章重點介紹如何使用 Azure Developer CLI 和 Microsoft Foundry 服務部署 AI 應用程式，涵蓋簡單的 AI 聊天應用程式，以至配備工具的智能代理程式。
 
-> **Foundry GA 更新 (2026-11-09):** 此 `microsoft.foundry` 1.0 套件 [已正式推出](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)。請使用 `azd >= 1.37.0`；評估功能仍需獨立安裝。該 [託管代理程式逐步指南](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 涵蓋本機 Agent Inspector 測試及遠端程式碼部署。這是文件審閱，並非即時部署驗證；選用的預覽功能仍維持各自的狀態。
+> **Foundry 正式推出更新 (2026-11-09):** 此 `microsoft.foundry` 1.0 套件已 [正式推出](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)。請使用 `azd >= 1.37.0`；評估仍需另行安裝。該 [託管代理程式逐步教學](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 涵蓋本機 Agent Inspector 測試及遠端程式碼部署。這是文件審查，並非即時部署驗證；可選的預覽功能仍維持其各自的狀態。
+
+> **範例證據 (2026-12-10):** 此 [azd 1.40.2 驗證記錄](../../examples/VALIDATION.md)
+> 包含免密碼的本機聊天 CLI 推論。這並不代表已驗證
+> 託管代理程式逐步教學、評估或完整的外部 RAG/代理程式應用程式。
 
 ## 學習目標
 
 完成本章後，你將能夠：
-- 使用預建 AZD 範本部署 AI 應用程式
-- 了解 Microsoft Foundry 與 AZD 的整合
-- 安裝 GA 套件，並在部署託管代理程式的原始碼至 Foundry 前，於本機進行測試
-- 檢視 `azure.yaml`、評估資產，以及新建與重用專案的清理方式
-- 使用工具設定及自訂 AI 代理程式
+- 使用預先建置的 AZD 範本部署 AI 應用程式
+- 了解 Microsoft Foundry 如何與 AZD 整合
+- 安裝正式推出套件，並在部署原始碼至 Foundry 前於本機測試託管代理程式
+- 檢視 `azure.yaml`、評估素材，以及新建與重用專案的清理方式
+- 使用工具設定和自訂 AI 代理程式
 - 部署 RAG (檢索增強生成) 應用程式
 
 ---
 
 ## 📚 課程
 
-| # | 課程 | 描述 | 時間 |
+| # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry 整合](microsoft-foundry-integration.md) | GA 套件、託管代理程式由本機到雲端的工作流程，以及評估 | 60 分鐘 |
+| 1 | [Microsoft Foundry 整合](microsoft-foundry-integration.md) | 正式推出套件、託管代理程式由本機到雲端的工作流程，以及評估 | 60 分鐘 |
 | 2 | [AI 代理程式指南](agents.md) | 部署配備工具的智能代理程式 | 45 分鐘 |
 | 3 | [AI 模型部署](ai-model-deployment.md) | 部署及設定 AI 模型 | 30 分鐘 |
-| 4 | [AI 工作坊實驗室](ai-workshop-lab.md) | 實作：探索範本並規劃轉換方式 | 2–3 小時 |
+| 4 | [AI 工作坊實驗室](ai-workshop-lab.md) | 實作：探索範本並規劃轉換方式 | 2 至 3 小時 |
 
 ---
 
@@ -37,7 +41,7 @@
 
 在新的空白目錄中選擇一個選項。結尾的 `.` 會初始化目前目錄；否則 AZD 可以建立子目錄，而不會變更 Shell 的工作目錄。
 
-若要使用 **GA 託管代理程式程式碼部署途徑**, ，請從 [逐步指南](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)開始。此流程需要 AZD 1.37.0 或更新版本、最新版 uv、Python 3.13 或更新版本、Foundry 權限及模型配額。以下完整應用程式範本是其他選擇，並非該逐步指南的必要條件。
+如要採用 <strong>正式推出的託管代理程式程式碼部署流程</strong>, 請從 [逐步教學](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)開始。這需要 AZD 1.37.0 或更新版本、最新版 uv、Python 3.13 或更新版本、Foundry 權限及模型配額。以下完整應用程式範本是替代方案，並非該逐步教學的必要條件。
 
 ```bash
 # Option 1: RAG Chat Application
@@ -57,7 +61,7 @@ azd up
 
 ## 🤖 精選 AI 範本
 
-| 範本 | 描述 | 服務 |
+| 範本 | 說明 | 服務 |
 |----------|-------------|----------|
 | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | 附有引文的 RAG 聊天 | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | 配備工具的 AI 代理程式 | AI Agent Service |
@@ -67,7 +71,7 @@ azd up
 
 ## 💰 成本注意事項
 
-這些只是示例範圍，並非報價或上限；模型流量、Search/運算 SKU、區域及選用功能都可能令費用超出範圍。佈建前，請查閱所選範例目前的價格指引。
+這些只是示例範圍，並非報價或上限；模型流量、Search/運算 SKU、區域及可選功能的費用可能超出此範圍。佈建前，請查閱所選範例目前的定價指引。
 
 | 環境 | 每月預計成本 |
 |-------------|----------------------|
@@ -75,7 +79,7 @@ azd up
 | 預備環境 | $150-300 |
 | 正式環境 | $300-3,500+ |
 
-**清理:** 確認前請先檢視 `azd down` ：若是新建的 Foundry 專案，這會刪除資源群組及其中所有資源。若是重用的 Foundry 專案，則會保留專案及代理程式資源；請按照 [逐步指南中的清理指引](microsoft-foundry-integration.md#7-clean-up-deliberately) 另行移除不需要的資源。
+**清理:** 確認前請先檢視 `azd down` ：對於新建的 Foundry 專案，這會刪除資源群組及其中所有內容。對於重用的 Foundry 專案，則會保留專案及代理程式資源；如要移除不需要的資源，請另行參閱 [逐步教學中的清理指引](microsoft-foundry-integration.md#7-clean-up-deliberately) 。
 
 ---
 
@@ -92,7 +96,7 @@ azd up
 ## 📖 相關資源
 
 - [AI 疑難排解](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [正式環境 AI 實踐](../chapter-08-production/production-ai-practices.md)
+- [正式環境 AI 實務](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

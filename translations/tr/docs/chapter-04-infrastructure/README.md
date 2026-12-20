@@ -1,22 +1,24 @@
-# Bölüm 4: Altyapı Kod Olarak ve Dağıtım
+# Bölüm 4: Kod Olarak Altyapı ve Dağıtım
 
-**📚 Kurs**: [Başlangıç İçin AZD](../../README.md) | **⏱️ Süre**: 2-3 saat okuma; dağıtım alıştırmaları için ekstra zaman ayırın | **⭐ Zorluk**: Orta Seviye
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Süre**: 2-3 saat okuma; dağıtım alıştırmaları için ek süre ayırın | **⭐ Zorluk**: Orta
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm, Bicep şablonları ile Altyapı Kod Olarak (IaC) desenleri, kaynak sağlama ve Azure Developer CLI kullanarak dağıtım stratejilerini kapsar.
+Bu bölüm, Kod Olarak Altyapı (IaC) şablonlarıyla Bicep kalıplarını, kaynak sağlamayı ve Azure Developer CLI kullanarak dağıtım stratejilerini ele alır.
 
-> Komut ve yapılandırma inceleme hedefi: `azd 1.37.2` (Kasım 2026). Canlı Azure sağlama inceleme sırasında çalıştırılmadı.
+> **İnceleme kapsamı:** Bölüm komutları şu tarihte incelendi: `azd 1.37.2` Kasım ayında.
+> Ayrı [Aralık örnek doğrulaması](../../examples/VALIDATION.md) kullanır
+> `azd 1.40.2` ve her ders parçasını değil, seçilmiş canlı Azure kontrollerini içerir.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak:
-- Bicep şablon yapısı ve sözdizimini anlayacaksınız
-- `azd provision` ile Azure kaynaklarını sağlama yapacaksınız
-- `azd deploy` ile uygulamaları dağıtacaksınız
-- Mavi-yeşil ve rolling dağıtım stratejilerini uygulayacaksınız
+Bu bölümü tamamladığınızda:
+- Bicep şablonlarının yapısını ve söz dizimini anlayacaksınız
+- Azure kaynaklarını şu araçla sağlayacaksınız: `azd provision`
+- Uygulamaları şu araçla dağıtacaksınız: `azd deploy`
+- Mavi-yeşil ve aşamalı dağıtım stratejileri uygulayacaksınız
 
 ---
 
@@ -24,20 +26,21 @@ Bu bölümü tamamlayarak:
 
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
-| 1 | [Kaynak Sağlama](provisioning.md) | AZD ile Azure kaynak yönetimi | 45 dk |
+| 1 | [Kaynakları Sağlama](provisioning.md) | AZD ile Azure kaynak yönetimi | 45 dk |
 | 2 | [Dağıtım Kılavuzu](deployment-guide.md) | Uygulama dağıtım stratejileri | 45 dk |
-| 3 | [Kendi Şablonunu Yazma](custom-templates.md) | Yeniden kullanılabilir azd şablonları oluşturma ve yayımlama | 30 dk |
+| 3 | [Kendi Şablonunuzu Oluşturma](custom-templates.md) | Yeniden kullanılabilir azd şablonları oluşturun ve yayımlayın | 30 dk |
 
 ---
 
 ## 🚀 Hızlı Başlangıç
 
+Depo kök dizininden, Docker çalışırken bakımı yapılan Flask örneğini kullanın.
+Önce önizleme yapın; ardından yalnızca seçtiğiniz öğrenme ortamında kaynakları sağlayıp dağıtım yapın.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Alternatif olarak, `azd up` kaynak sağlamayı ve dağıtımı birleştirir; bunu
+ek bir zorunlu adım olarak çalıştırmayın. Doğrulamanın ardından gözden geçirin `azd down` ve onaylayın
+seçilen ortamın kaynaklarının kaldırılmasını.
 
 ---
 
@@ -76,27 +84,27 @@ my-project/
 | Komut | Açıklama |
 |---------|-------------|
 | `azd init` | Projeyi başlat |
-| `azd provision` | Azure kaynakları oluştur |
+| `azd provision` | Azure kaynaklarını oluştur |
 | `azd deploy` | Uygulama kodunu dağıt |
-| `azd up` | sağla + dağıt |
-| `azd down` | Tüm kaynakları sil |
+| `azd up` | kaynakları sağla + dağıt |
+| `azd down` | Seçilen ortamın yönetilen kaynaklarını gözden geçirip sil |
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Gezinme
 
 | Yön | Bölüm |
 |-----------|---------|
-| **Önceki** | [Bölüm 3: Konfigürasyon](../chapter-03-configuration/README.md) |
-| **Sonraki** | [Bölüm 5: Çoklu Ajan Çözümleri](../chapter-05-multi-agent/README.md) |
+| **Önceki** | [Bölüm 3: Yapılandırma](../chapter-03-configuration/README.md) |
+| **Sonraki** | [Bölüm 5: Çoklu Aracı Çözümleri](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 İlgili Kaynaklar
 
-- [Dağıtımdan Önce Kontroller](../chapter-06-pre-deployment/README.md)
-- [Konteyner Uygulama Örnekleri](../../examples/container-app/README.md)
-- [Veritabanı Uygulama Örneği](../../examples/database-app/README.md)
+- [Dağıtım Öncesi Kontroller](../chapter-06-pre-deployment/README.md)
+- [Container App Örnekleri](../../examples/container-app/README.md)
+- [Veritabanı Uygulaması Örneği](../../examples/database-app/README.md)
 
 ---
 

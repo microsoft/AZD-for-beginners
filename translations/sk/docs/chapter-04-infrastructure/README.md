@@ -1,43 +1,46 @@
-# Kapitola 4: Infrastruktúra ako kód a nasadenie
+# Kapitola 4: Infraštruktúra ako kód a nasadzovanie
 
-**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Dĺžka**: 2-3 hodiny čítania; pridajte extra čas na nasadzovacie cvičenia | **⭐ Zložitosť**: Stredne pokročilý
+**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Trvanie**: 2 – 3 hodiny čítania; na cvičenia s nasadzovaním si vyhraďte viac času | **⭐ Náročnosť**: Stredne pokročilá
 
 ---
 
 ## Prehľad
 
-Táto kapitola pokrýva vzory Infrastruktúry ako kódu (IaC) s Bicep šablónami, provisionovanie zdrojov a stratégie nasadenia pomocou Azure Developer CLI.
+Táto kapitola sa venuje (IaC) vzorom infraštruktúry ako kódu so šablónami Bicep, zriaďovaniu prostriedkov a stratégiám nasadzovania pomocou Azure Developer CLI.
 
-> Cieľ revízie príkazov a konfigurácie: `azd 1.37.2` (november 2026). Pri revízii sa neuskutočnilo živé provisionovanie Azure.
+> **Rozsah kontroly:** Príkazy v kapitole boli skontrolované voči `azd 1.37.2` v novembri.
+> Samostatné [overenie ukážok v decembri](../../examples/VALIDATION.md) používa
+> `azd 1.40.2` a zahŕňa vybrané živé kontroly Azure, nie každý fragment lekcie.
 
-## Výučbové ciele
+## Ciele vzdelávania
 
-Po dokončení tejto kapitoly budete:
-- Rozumieť štruktúre a syntaxe Bicep šablón
-- Provisionovať Azure zdroje pomocou `azd provision`
+Po absolvovaní tejto kapitoly budete vedieť:
+- Porozumieť štruktúre a syntaxi šablón Bicep
+- Zriaďovať prostriedky Azure pomocou `azd provision`
 - Nasadzovať aplikácie pomocou `azd deploy`
-- Implementovať modré-zelené a postupné stratégie nasadenia
+- Implementovať stratégie nasadzovania typu blue-green a postupného nasadzovania
 
 ---
 
 ## 📚 Lekcie
 
-| # | Lekcia | Popis | Čas |
+| # | Lekcia | Opis | Čas |
 |---|--------|-------------|------|
-| 1 | [Provisionovanie zdrojov](provisioning.md) | Správa Azure zdrojov pomocou AZD | 45 min |
-| 2 | [Sprievodca nasadením](deployment-guide.md) | Stratégie nasadenia aplikácií | 45 min |
-| 3 | [Písanie vlastnej šablóny](custom-templates.md) | Vytvárajte a publikujte znovupoužiteľné azd šablóny | 30 min |
+| 1 | [Zriaďovanie prostriedkov](provisioning.md) | Správa prostriedkov Azure pomocou AZD | 45 min |
+| 2 | [Sprievodca nasadzovaním](deployment-guide.md) | Stratégie nasadzovania aplikácií | 45 min |
+| 3 | [Vytvorenie vlastnej šablóny](custom-templates.md) | Vytváranie a publikovanie opakovane použiteľných šablón azd | 30 min |
 
 ---
 
 ## 🚀 Rýchly štart
 
+V koreňovom adresári úložiska použite udržiavanú ukážku Flask so spusteným Dockerom.
+Najprv zobrazte ukážku a až potom zriaďujte prostriedky a nasadzujte aplikáciu vo zvolenom školiacom prostredí.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Prípadne, `azd up` spája zriaďovanie a nasadzovanie; nespúšťajte ho ako
+ďalší povinný krok. Po overení skontrolujte `azd down` a potvrďte
+odstránenie prostriedkov zvoleného prostredia.
 
 ---
 
@@ -73,13 +81,13 @@ my-project/
 
 ## 🔧 Základné príkazy
 
-| Príkaz | Popis |
+| Príkaz | Opis |
 |---------|-------------|
 | `azd init` | Inicializovať projekt |
-| `azd provision` | Vytvoriť Azure zdroje |
-| `azd deploy` | Nasadiť aplikačný kód |
-| `azd up` | provisioning + nasadenie |
-| `azd down` | Vymazať všetky zdroje |
+| `azd provision` | Vytvoriť prostriedky Azure |
+| `azd deploy` | Nasadiť kód aplikácie |
+| `azd up` | zriaďovanie + nasadenie |
+| `azd down` | Skontrolovať a odstrániť spravované prostriedky zvoleného prostredia |
 
 ---
 
@@ -88,14 +96,14 @@ my-project/
 | Smer | Kapitola |
 |-----------|---------|
 | **Predchádzajúca** | [Kapitola 3: Konfigurácia](../chapter-03-configuration/README.md) |
-| **Ďalšia** | [Kapitola 5: Multiónové riešenia](../chapter-05-multi-agent/README.md) |
+| **Nasledujúca** | [Kapitola 5: Riešenia s viacerými agentmi](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Súvisiace zdroje
 
 - [Kontroly pred nasadením](../chapter-06-pre-deployment/README.md)
-- [Príklady Container App](../../examples/container-app/README.md)
+- [Príklady aplikácií Container Apps](../../examples/container-app/README.md)
 - [Príklad databázovej aplikácie](../../examples/database-app/README.md)
 
 ---

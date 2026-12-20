@@ -28,9 +28,9 @@ azd auth login
 az login
 ```
 
-Magkaiba ang mga session ng pag-login para sa dalawang tool. Gumamit ng kasalukuyang matatag na azd; ang kasalukuyang
-inilathalang bersyon sa oras ng pagrepaso ay 1.37.2. Ang mga lumang minimum na claim ng bersyon ay hindi garantiya ng
-pagiging compatible.
+Magkahiwalay ang mga sesyon ng pag-login ng dalawang tool. Gumamit ng kasalukuyang stable na azd; ang kasalukuyang
+bersiyong napatunayan sa oras ng pagsusuri (2026-12-10) ay 1.40.1. Ang mga mas lumang pahayag tungkol sa minimum na bersiyon ay hindi isang
+garantiya ng pagiging tugma.
 
 ## Mabilisang pagsisimula
 
@@ -78,15 +78,15 @@ directory na naglalaman ng Dockerfile at dependency manifest.
 
 ## Monitoring at gastos
 
-- Nagbubukas ang `azd monitor --logs` ng portal view; hindi ito terminal log stream.
-  Gamitin ang `az containerapp logs show --follow` gamit ang aktwal na pangalan ng resource.
-- Ang simpleng API ay nagsusulat ng stdout logs na nakolekta sa pamamagitan ng Container Apps/Log Analytics.
-  Hindi awtomatikong na-instrument ang provisioned Application Insights resource nito.
+- `azd monitor --logs` nagbubukas ng view sa portal; hindi ito terminal log stream.
+  Gamitin `az containerapp logs show --follow` kasama ang aktuwal na pangalan ng resource.
+- Isinusulat ng simpleng API ang mga stdout log na kinokolekta sa pamamagitan ng Container Apps/Log Analytics.
+  Hindi awtomatikong ini-instrument ang na-provision nitong Application Insights resource.
 - Ginagamit ng microservices gateway ang Node.js Application Insights SDK; ang Python
-  service ay nag-e-export ng application log traces. Hindi naka-configure ang buong Python request/dependency tracing.
-
-- Makakatulong ang scale-to-zero na pababain ang compute charges, pero ang registry at log ingestion/storage
-  ay maaari pa ring magdulot ng gastos. Pinapanatili ng mga microservices default na tumatakbo ang mga replica.
+  service ay gumagamit ng sinusuportahang Microsoft OpenTelemetry distro para sa mga kahilingan sa Flask,
+  mga sinusuportahang dependency, at mga application log kapag nakatakda ang connection string nito.
+- Maaaring bawasan ng Scale-to-zero ang mga singil sa compute, ngunit ang registry at pag-ingest ng log/storage
+  ay maaari pa ring magastos. Pinananatiling tumatakbo ng mga default na setting ng microservices ang mga replica.
   Tantiyahin ang iyong rehiyon at paggamit sa
   [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/).
 
@@ -110,6 +110,119 @@ Ito ay mga direksyon sa disenyo, hindi mga karagdagang lokal na proyekto o copy-
   at ipatupad ang state/pub-sub error handling.
 - **Secrets:** gumamit ng managed identity at role assignments kung maaari. Ang simpleng
   paggawa ng Key Vault ay hindi awtomatikong nagbibigay ng access sa mga application o naglo-load ng mga lihim.
+
+## Mga Bersyon at mga lokal na pagsusuri ng regresyon
+
+Gumagamit ang mga image ng Node.js 26 LTS at Python 3.15. Microsoft OpenTelemetry 1.6.0
+nagsasaad `Python >=3.10` nang walang pinakamataas na limitasyon; kasalukuyang nagtatala ang mga PyPI classifier nito
+ng mga bersyon hanggang 3.14, na hindi tahasang nag-aalis sa 3.15.
+Nakatakda ang mga dependency sa mga stable na release na na-verify noong 2026-12-10.
+
+• **Mga API ng Python**: Flask 3.1.3, Werkzeug 3.1.9, at Gunicorn 27.0.1.
+• **Gateway**: Express 5.3.0, Axios 1.22.0, at Application Insights 3.17.1.
+  `npm ci` ay gumagamit ng isinamang lockfile na nasuri ang integridad.
+  Pinananatili ng mga override para sa compatibility ang exporter `1.0.0-beta.47` at ang OpenTelemetry API
+  `1.9.1` para sa OpenTelemetry 2.x graph ng SDK; ang exporter `beta.48` ay nagsasama ng
+  hindi compatible na 3.x graph. Pinoprotektahan ng regression test para sa aktuwal na naka-enable na SDK ang hanggahang ito.
+• **Telemetry ng Python**: `microsoft-opentelemetry` pinapalitan ng 1.6.0 ang hindi na ginagamit na
+  `opencensus-ext-azure`. Kabilang sa stable na distribution nito ang mga upstream prerelease
+  instrumentation ng OpenTelemetry/at exporter; ito ang
+  hanay ng mga dependency ng suportadong package, hindi pahayag na GA na ang bawat transitive package.
+• **Mga pag-pull ng image**: may sariling user-assigned managed identity ang bawat app na may
+  saklaw sa registry `AcrPull`; hindi pinagana ang mga password ng registry admin. Ang principal na nagde-deploy
+  ay nangangailangan ng pahintulot na gumawa ng mga role assignment gayundin ng mga resource.
+  `LegacyRegistryPermissions` tahasang pinipili ang RBAC mode ng ACR para sa `AcrPull`;
+  ang paglipat sa ABAC ay nangangailangan ng ibang mga role sa repository.
+
+Sundin muna ang mga source-test command ng bawat sample. Pagkatapos, mula sa root ng repository,
+patakbuhin ang mga shared HTTP smoke test laban sa **mga lokal mo lang na container**:
+
+```bash
+FLASK_URL=http://localhost:8000 \
+PRODUCT_URL=http://localhost:8001 \
+GATEWAY_URL=http://localhost:8080 \
+python -m unittest discover -s examples/container-app/tests -p 'test_http.py' -v
+```
+
+I-publish ang product port 8000 bilang host port 8001 para sa mga direktang pagsusuri ng produkto.
+Kapag hindi nakatakda ang mga URL, lalaktawan ang sample na iyon. Ihinto lang ang iyong product container, pagkatapos ay subukan ang paghawak sa pagkabigo
+gamit ang `GATEWAY_URL=http://localhost:8080 TEST_BACKEND_UNAVAILABLE=1`
+at ang parehong unittest command (iwan `PRODUCT_URL` na hindi nakatakda). I-restart ito pagkatapos.
+Saklaw ng mga pagsusuri ang aktuwal na CRUD, mga read-only na produkto, pagpapasa ng gateway, at mga error na na-sanitize
+503. Hindi kailangan ang mga operasyon o kredensyal ng Azure.
+
+Mga opisyal na sanggunian: [Siklo ng buhay ng Python](https://devguide.python.org/versions/),
+[Mga release ng Node.js](https://nodejs.org/en/about/previous-releases),
+[Flask](https://pypi.org/project/Flask/3.1.3/),
+[Werkzeug](https://pypi.org/project/Werkzeug/3.1.9/),
+[Gunicorn](https://pypi.org/project/gunicorn/27.0.1/),
+[Express](https://www.npmjs.com/package/express/v/5.3.0),
+[Axios](https://www.npmjs.com/package/axios/v/1.22.0),
+[Application Insights](https://www.npmjs.com/package/applicationinsights/v/3.17.1),
+[Suporta sa API at runtime ng Microsoft OpenTelemetry 1.6.0](https://pypi.org/project/microsoft-opentelemetry/1.6.0/),
+[Kasaysayan ng mga upstream release](https://github.com/microsoft/opentelemetry-distro-python/blob/main/CHANGELOG.md),
+at [Rekomendasyon ng Microsoft para sa onboarding](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python).
+
+Bilang default, gumagamit ang mga Docker build ng pampublikong PyPI/npm. Kung gumagamit ang iyong environment ng aprubadong
+anonymous na mirror, ipasa `--build-arg PYTHON_PACKAGE_INDEX=<index-url>` o
+`--build-arg NPM_CONFIG_REGISTRY=<registry-url>`. Huwag kailanman maglagay ng mga kredensyal sa build
+arguments, lockfiles, `.env` mga file, o source code na naka-commit. Buuing muli ang npm lock
+gamit ang `npm install --package-lock-only --omit-lockfile-registry-resolved` upang
+environment-specific na feed/account URL ay hindi naitatala; nananatili ang mga integrity hash.
+
+Gumagamit ang mga template ng Bicep ng mga stable na API:
+[Container Apps/mga environment 2026-07-01](https://learn.microsoft.com/azure/templates/microsoft.app/2026-07-01/containerapps),
+[Registry 2026-11-01](https://learn.microsoft.com/azure/templates/microsoft.containerregistry/2026-11-01/registries),
+[Log Analytics 2026-03-01](https://learn.microsoft.com/azure/templates/microsoft.operationalinsights/2026-03-01/workspaces),
+at [mga resource group 2025-04-01](https://learn.microsoft.com/azure/templates/microsoft.resources/2025-04-01/resourcegroups).
+Hindi pinatutunayan ng lokal na compilation ang tagumpay ng deployment; maaaring
+magbabala ang mas lumang mga bundle ng uri ng Bicep na hindi available ang pinakabagong schema ng Registry.
+
+### Snapshot ng pagpapatunay — 2026-12-10
+
+Matagumpay na na-build ang gateway image sa lokal na ARM64 Docker engine
+(Node.js 26.15.0). Muling na-build at nasubukan ang dalawang Python image gamit ang
+`--platform linux/amd64`, na nagpapatakbo ng Python 3.15.3. Tumatakbo ang lahat ng image bilang UID 1000. Gumamit ng aprubadong anonymous
+package mirror dahil nabigo ang TLS handshake ng pampublikong package CDN sa
+kapaligiran ng pagsubok; walang certificate check na hindi pinagana at walang bersyong ibinaba.
+`azd` itinatakda bilang default ng Container Apps ang AMD64 para sa mga image build; hindi
+kapalit ng pagpapatunay sa deployment at pag-ingest ng telemetry sa Azure ang mga lokal na image test.
+
+• **Mga source test**: Flask 5/5, produkto 6/6, gateway 8/8 ang pumasa, kabilang ang isang totoong
+  limang segundong timeout sa bawat ruta ng produkto ng gateway. Pumasa ang parehong Python image
+  `python -m pip check`; walang `npm ls --omit=dev` naiulat na problema ang gateway.
+• **Mga HTTP smoke test**: pumasa ang lahat ng tatlong suite laban sa mga binuong container sa
+  mga loopback port na itinalaga nang pabago-bago. Nang ihinto lamang ang container ng produkto,
+  nagbalik ang gateway ng mga ni-sanitize na 503 response; nang simulan itong muli, nagbalik ito ng 200 response.
+  Ang mga pagsusuring isinagawa habang nakahinto ito at/matapos itong simulan muli ay sadyang lumaktaw sa dalawang hindi kaugnay na suite.
+  Noong una, gumamit ang mga full-stack check na iyon ng Python 3.14; matapos itong i-update sa 3.15.3,
+  pumasa ang parehong Python image sa mga source test, pagsusuri ng dependency, at totoong
+  mga pagsusuri ng Gunicorn HTTP CRUD na/read-only muli sa AMD64.
+• **Pagsisimula ng telemetry**: naglabas offline ng totoong Flask request span ang console exporter ng naka-install na Microsoft distro
+  Hindi sinubukan ang pag-export at pag-ingest sa Azure.
+  Nang maglaon, sa mga regression test na naka-enable ang telemetry, muling nakita ang nawawalang
+  mga SERVER span bago inayos ang pagkakasunod-sunod ng pag-import ng framework. Kinailangan din ng Node ng malinis at
+  tugmang dependency graph ng OpenTelemetry: dahil sa dating magkakahalong bersyon ng API nito, naging no-op ang provider kahit pumasa ang mga HTTP-only test. Ang inayos na lock
+  ay nabubuo nang walang dating mga babala sa paglutas ng peer dependency, at ang totoong SDK
+  ay nag-e-export na ngayon ng mga lokal na nakuhang
+  span ng dependency ng request na may iisang trace ID./ngayon ay nag-e-export ng mga lokal na nakuhang request span ng dependency na may iisang trace ID.
+• **Imprastraktura**: sina-compile ng mga lokal na command na ito ang dalawang pangunahing template
+  at ang mga module ng serbisyo ng mga ito gamit ang Bicep 0.48.1:
+
+```bash
+az bicep build --file examples/container-app/simple-flask-api/infra/main.bicep --stdout
+az bicep build --file examples/container-app/microservices/infra/main.bicep --stdout
+```
+
+Nagbabala ang compiler `BCP081` para sa Registry API 2026-11-01 (mga uri na wala pa sa
+lokal na bundle ng compiler na iyon) at nag-anunsyo ng mas bagong Bicep; walang global na tool ang
+na-update. `git diff --check -- examples/container-app` matagumpay. Ang repository
+offline na tagasuri ng link ay nag-validate sa lahat ng tatlong na-edit na README: 15 lokal na link, zero
+pagkabigo (isinagawa sa isang pansamantalang container dahil walang Markdown ang host).
+Walang Azure resource
+operation, deployment sa cloud, pag-publish ng image, o live na pag-verify ng telemetry
+ang isinagawa para sa mga halimbawang ito. Pag-provision/pag-deploy at pagpapalaganap ng Azure RBAC
+ay nananatiling magkakahiwalay na integration check.
 
 ## Paglilinis
 

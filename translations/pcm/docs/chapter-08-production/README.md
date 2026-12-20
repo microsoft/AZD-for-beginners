@@ -1,25 +1,29 @@
-# Chapter 8: Production & Enterprise Patterns
+# Chapter 8: Patterns for Production and Enterprise
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 2-3 hours | **⭐ Complexity**: Advanced
+**📚 Course**: [AZD For Beginners](../../README.md) | **⏱⏱ Duration**: 2-3 hours | **⭐ Complexity**: Advanced
 
 ---
 
 ## Overview
 
-Dis chapter dey cover enterprise-ready deployment patterns, security hardening, monitoring, and cost optimization for production AI workloads.
+This chapter cover deployment patterns wey ready for enterprise use, security hardening, monitoring, and cost optimization for AI workloads wey dey run for production.
 
-Dis na architectural reference, no be complete deployable production template. Examples no put integration details wey you gas supply and test for your own application; to read the checklist no mean say production ready don sure.
+Dis na architectural reference, e no be complete production template wey you fit deploy. Examples no include integration details wey you gats add and test for your own application; to read the checklist no mean say your system ready for production.
 
-> **Foundry GA update (2026-11-09):** Use `azd >= 1.37.0` and the generally available `microsoft.foundry` 1.0 bundle for the Foundry workflow; evaluations dem dey install separately. Make you see [release scope and migration](production-ai-practices.md#recent-release-changes-and-fixes) and the [authenticated pipeline example](production-ai-practices.md#cicd-pipeline-configuration). Na documentation review dis, no be live deployment validation or blanket GA status for optional preview features.
+> **Foundry GA update (2026-11-09):** Use `azd >= 1.37.0` and the generally available `microsoft.foundry` 1.0 bundle for the Foundry workflow; e dey install evaluations separately. See [release scope and migration](production-ai-practices.md#recent-release-changes-and-fixes) and the [authenticated pipeline example](production-ai-practices.md#cicd-pipeline-configuration). Dis na documentation review, no be live deployment validation or general GA status for optional preview features.
+
+> **Sample evidence (2026-12-10):** See the [azd 1.40.2 validation record](../../examples/VALIDATION.md)
+> for specific live application checks and the gaps wey remain. Those checks no
+> show say e ready for production, resilient, or say dem don deploy the patterns wey dey here.
 
 ## Learning Objectives
 
-If you finish dis chapter, you go fit:
-- Deploy multi-region resilient applications
-- Implement enterprise security patterns
-- Configure comprehensive monitoring
-- Optimize costs at scale
-- Set up CI/CD pipelines with AZD
+When you finish dis chapter, you go fit:
+- Deploy applications wey fit handle problems across multiple regions
+- Use enterprise security patterns
+- Set up complete monitoring
+- Optimize costs as you scale
+- Set up CI/CD pipelines wit AZD
 
 ---
 
@@ -27,17 +31,17 @@ If you finish dis chapter, you go fit:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [Production AI Practices](production-ai-practices.md) | Enterprise deployment patterns | 90 min |
+| 1 | [AI practices for production](production-ai-practices.md) | Enterprise deployment patterns | 90 min |
 
 ---
 
 ## 🚀 Production Checklist
 
-- [ ] Multi-region deployment for resilience
-- [ ] Managed identity for authentication (no keys)
-- [ ] Application Insights for monitoring
-- [ ] Cost budgets and alerts configured
-- [ ] Security scanning enabled
+- [ ] Deploy across multiple regions so service fit continue if problem happen
+- [ ] Use managed identity for authentication (no keys)
+- [ ] Use Application Insights for monitoring
+- [ ] Set up cost budgets and alerts
+- [ ] Turn on security scanning
 - [ ] CI/CD pipeline integration
 - [ ] Disaster recovery plan
 
@@ -87,12 +91,12 @@ properties: {
 
 | Strategy | Main Constraint |
 |----------|---------|
-| Scale to zero (Container Apps) | Need correct trigger; oda services still dey cost money |
-| Use consumption tiers for dev | Check pricing and workload wey you select |
-| Scheduled scaling | Scale through supported infrastructure/automation |
-| Reservations/provisioned capacity | Only if e dey; commitments fit make una idle cost high |
+| Scale to zero (Container Apps) | E need a suitable trigger; other services still dey cost money |
+| Use consumption tiers for development | Compare pricing for the services you choose and your workload |
+| Scheduled scaling | Scale using infrastructure wey dem support/automation |
+| Reservations/provisioned capacity | Na only when dem support am; commitments fit increase costs when resources dey idle |
 
-Use di [complete budget resource pattern](production-ai-practices.md#2-cost-monitoring-and-budgets) wit correct start date, billing scope, recipients, and permissions. Budget go send alerts; e no dey limit how much you fit spend. Savings depend on how you take use am, no be guaranteed percentage.
+Use the [complete budget resource pattern](production-ai-practices.md#2-cost-monitoring-and-budgets) wit valid start date, billing scope, recipients, and permissions. Budget go send alerts; e no go limit spending. Savings depend on measured utilization, and dem no guarantee any percentages.
 
 ---
 
@@ -116,7 +120,7 @@ az monitor metrics list --resource <resource-id>
 | Direction | Chapter |
 |-----------|---------|
 | **Previous** | [Chapter 7: Troubleshooting](../chapter-07-troubleshooting/README.md) |
-| **Course Complete** | [Course Home](../../README.md) |
+| **Course don finish** | [Course Home](../../README.md) |
 
 ---
 

@@ -8,7 +8,9 @@
 
 This chapter covers environment configuration, authentication patterns, and security best practices for Azure Developer CLI deployments.
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Live Azure provisioning was not run during review.
+> **Review scope:** Chapter commands were reviewed against `azd 1.37.2` in November.
+> The separate [December sample validation](../../examples/VALIDATION.md) uses
+> `azd 1.40.2` and includes selected live Azure checks, not every lesson fragment.
 
 ## Learning Objectives
 

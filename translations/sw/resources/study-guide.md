@@ -1,290 +1,310 @@
-# Mwongozo wa Kujifunza - Malengo Kamili ya Kujifunza
+# Mwongozo wa Masomo - Malengo Kamili ya Kujifunza
 
-**Urambazaji wa Njia ya Kujifunza**
-- **📚 Ukurasa wa Mwanzo wa Kozi**: [AZD kwa Wanaoanza](../README.md)
+**Uelekezaji wa Njia ya Kujifunza**
+- **📚 Ukurasa Mkuu wa Kozi**: [AZD kwa Wanaoanza](../README.md)
 - **📖 Anza Kujifunza**: [Sura ya 1: Misingi na Mwanzo wa Haraka](../README.md#-chapter-1-foundation--quick-start)
 - **🎯 Ufuatiliaji wa Maendeleo**: [Kukamilisha Kozi](../README.md#-course-completion--certification)
 
 ## Utangulizi
 
-Mwongozo huu wa kina wa kujifunza unatoa malengo yaliyopangwa ya kujifunza, dhana muhimu, mazoezi ya vitendo na nyenzo za tathmini ili kukusaidia kuifahamu Azure Developer CLI kikamilifu (azd). Tumia mwongozo huu kufuatilia maendeleo yako na kuhakikisha kuwa umepitia mada zote muhimu.
+Mwongozo huu kamili wa masomo unatoa malengo ya kujifunza yaliyopangwa, dhana muhimu, mazoezi ya vitendo na nyenzo za tathmini ili kukusaidia kuimudu Azure Developer CLI (azd). Tumia mwongozo huu kufuatilia maendeleo yako na kuhakikisha umeshughulikia mada zote muhimu.
 
 ## Malengo ya Kujifunza
 
-Ukikamilisha mwongozo huu wa kujifunza, utaweza:
-- Kumudu dhana zote za msingi na za kina za Azure Developer CLI
+Kwa kukamilisha mwongozo huu wa masomo, utaweza:
+- Kuzimudu dhana zote za msingi na za juu za Azure Developer CLI
 - Kukuza ujuzi wa vitendo wa kupeleka na kusimamia programu za Azure
-- Kujenga ujasiri wa kutatua matatizo na kuboresha upelekaji
-- Kuelewa mbinu za upelekaji zilizo tayari kwa matumizi ya uzalishaji na mambo ya usalama
+- Kujenga ujasiri katika kutatua matatizo na kuboresha utekelezaji
+- Kuelewa mbinu za utekelezaji zilizo tayari kwa uzalishaji na mambo ya kuzingatia kuhusu usalama
 
 ## Matokeo ya Kujifunza
 
-Baada ya kukamilisha sehemu zote za mwongozo huu wa kujifunza, utaweza:
+Baada ya kukamilisha sehemu zote za mwongozo huu wa masomo, utaweza:
 - Kubuni, kupeleka na kusimamia usanifu kamili wa programu kwa kutumia azd
-- Kutumia mikakati ya kina ya ufuatiliaji, usalama na uboreshaji wa gharama
-- Kutatua kwa kujitegemea matatizo changamano ya upelekaji
-- Kuunda violezo maalum na kuchangia katika jumuiya ya azd
+- Kutekeleza mikakati kamili ya ufuatiliaji, usalama na uboreshaji wa gharama
+- Kutatua matatizo changamano ya utekelezaji kwa kujitegemea
+- Kuunda templeti maalum na kuchangia katika jumuiya ya azd
 
 ## Muundo wa Kujifunza wa Sura 8
 
+Tumia [rekodi ya uthibitishaji wa sampuli yenye tarehe](../examples/VALIDATION.md) pamoja na
+mwongozo huu. Toleo lake la msingi la Desemba ni **azd 1.40.2**; toleo la chini kabisa la kifurushi cha Foundry,
+**1.37.0** halimaanishi kuwa ndilo toleo la hivi karibuni. Jaribio la awali ni ukaguzi mdogo
+wa huduma halisi inayoendeshwa, kama vile jibu la ukaguzi wa hali yake. Ujenzi uliofanikiwa
+peke yake hauthibitishi kuwa huduma imepelekwa au inafanya kazi.
+
+Anza na [njia ya kujifunza programu ya ndani](../examples/README.md#recommended-learning-path).
+Tumia ingizo zilizozalishwa na uthibitishaji wa utambulisho wa Microsoft Entra, si funguo
+za API zilizohifadhiwa au data halisi ya wateja. Muundo wa msingi wa rejareja na miradi ya nje ina
+mipaka tofauti ya utekelezaji, mtandao wa vifurushi na upelekaji; tumia
+ushahidi wake uliorekodiwa kuchagua zoezi badala ya kudhani kuwa kila mfano
+uko tayari kuendeshwa bila mabadiliko.
+
 ### Sura ya 1: Misingi na Mwanzo wa Haraka (Wiki ya 1)
-**Muda**: Dakika 30-45 | **Utata**: ⭐
+**Muda**: Dakika 75-120 zikiwemo za upelekaji wa kwanza | **Ugumu**: ⭐
 
 #### Malengo ya Kujifunza
-- Kuelewa dhana kuu na istilahi za Azure Developer CLI
-- Kusakinisha na kusanidi AZD kwa mafanikio kwenye jukwaa lako la usanidi
-- Kupeleka programu yako ya kwanza kwa kutumia kiolezo kilichopo
+- Kuelewa dhana na istilahi kuu za Azure Developer CLI
+- Kusakinisha na kusanidi AZD kwa mafanikio kwenye jukwaa lako la maendeleo
+- Kupeleka programu yako ya kwanza kwa kutumia templeti iliyopo
 - Kutumia kiolesura cha mstari wa amri cha AZD kwa ufanisi
 
-#### Dhana Muhimu za Kumudu
+#### Dhana Muhimu za Kuzimudu
 - Muundo na vipengele vya mradi wa AZD (azure.yaml, infra/, src/)
-- Mitiririko ya kazi ya upelekaji inayotegemea violezo
+- Mtiririko wa kazi wa upelekaji unaotegemea templeti
 - Misingi ya usanidi wa mazingira
 - Usimamizi wa vikundi vya rasilimali na usajili
 
 #### Mazoezi ya Vitendo
-1. **Uthibitishaji wa Usakinishaji**: Sakinisha AZD na uthibitishe kwa kutumia `azd version`
-2. **Upelekaji wa Kwanza**: Peleka kiolezo cha todo-nodejs-mongo kwa mafanikio
-3. **Usanidi wa Mazingira**: Sanidi vigeu vya kwanza vya mazingira
-4. **Ugunduzi wa Rasilimali**: Vinjari rasilimali zilizowekwa kwenye Azure Portal
+1. **Uhakiki wa Usakinishaji**: Sakinisha AZD na uhakiki kwa kutumia `azd version`
+2. **Upelekaji wa Kwanza**: Peleka [Flask API ya ndani](../../../examples/container-app/simple-flask-api) na uhakiki hali yake na majibu ya CRUD; usianze na templeti za todo zilizowekwa kwenye kumbukumbu
+3. **Usanidi wa Mazingira**: Sanidi vigezo vyako vya kwanza vya mazingira
+4. **Kuchunguza Rasilimali**: Chunguza rasilimali zilizowekwa kwenye Azure Portal
+5. **Mazingira ya Maendeleo**: Kagua `azd version` katika [kontena la maendeleo](../docs/chapter-01-foundation/dev-containers.md); tofautisha ujenzi wa picha uliofanikiwa na usanidi baada ya kuunda na uanzishaji wa mwingiliano
+6. **Uhakiki wa Usafishaji**: Kagua `azd down` kwa mazingira uliyochagua na uhakikishe rasilimali zake zimeondolewa; usiondoe kabisa au kufuta miradi inayotumika tena moja kwa moja
 
 #### Maswali ya Tathmini
 - Vipengele vikuu vya mradi wa AZD ni vipi?
-- Unaanzishaje mradi mpya kutoka kwenye kiolezo?
+- Unaanzishaje mradi mpya kutoka kwenye templeti?
 - Kuna tofauti gani kati ya `azd up` na `azd deploy`?
 - Unasimamiaje mazingira mengi kwa kutumia AZD?
 
 ---
 
-### Sura ya 2: Uendelezaji Unaotanguliza AI (Wiki ya 2)
-**Muda**: Saa 4-5, ikijumuisha warsha | **Utata**: ⭐⭐
+### Sura ya 2: Maendeleo Yanayoipa AI Kipaumbele (Wiki ya 2)
+**Muda**: Saa 4-5 zikiwemo za warsha | **Ugumu**: ⭐⭐
 
 #### Malengo ya Kujifunza
-- Kuunganisha huduma za Microsoft Foundry na mitiririko ya kazi ya AZD
-- Tumia kifurushi cha GA `microsoft.foundry` pamoja na AZD 1.37.0+ kwa ajili ya uendelezaji wa mawakala wanaopangishwa
+- Kuunganisha huduma za Microsoft Foundry na mtiririko wa kazi wa AZD
+- Kutumia kifurushi cha GA `microsoft.foundry` pamoja na AZD 1.37.0+ kwa maendeleo ya ajenti inayopangishwa
 - Kupeleka na kusanidi programu zinazotumia AI
-- Kuelewa RAG (Uzalishaji Ulioimarishwa kwa Urejeshaji) miundo ya utekelezaji
+- Kuelewa mifumo ya utekelezaji wa RAG (Retrieval-Augmented Generation) na namna inavyotumika
 - Kusimamia upelekaji na upanuzi wa modeli za AI
 
-#### Dhana Muhimu za Kumudu
+#### Dhana Muhimu za Kuzimudu
 - Ujumuishaji wa huduma ya Microsoft Foundry Models na usimamizi wa API
-- Usanidi wa AI Search na uorodheshaji wa vekta
-- Mikakati ya upelekaji wa modeli na mipango ya uwezo
+- Usanidi wa AI Search na uundaji wa faharasa za vekta
+- Mikakati ya upelekaji wa modeli na upangaji wa uwezo
 - Ufuatiliaji wa programu za AI na uboreshaji wa utendaji
-- Local Agent Inspector dhidi ya ufuatiliaji wa wingu, upelekaji wa msimbo chanzo na vipengee vya tathmini katika udhibiti wa matoleo
+- Agent Inspector ya ndani ikilinganishwa na rekodi za ufuatiliaji za wingu, upelekaji wa msimbo wa chanzo na nyenzo za tathmini katika udhibiti wa matoleo
 
 #### Mazoezi ya Vitendo
-1. **Upelekaji wa Mazungumzo ya AI**: Peleka kiolezo cha azure-search-openai-demo
-2. **Utekelezaji wa RAG**: Sanidi uorodheshaji na urejeshaji wa hati
-3. **Usanidi wa Modeli**: Sanidi modeli nyingi za AI zenye madhumuni tofauti
-4. **Ufuatiliaji wa AI**: Tekeleza Application Insights kwa mizigo ya kazi ya AI
-5. **Wakala Anayepangishwa wa GA**: Fuata [mwongozo wa hatua kwa hatua wa wakala anayepangishwa](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); linganisha majibu ya ndani na ya wingu, kagua matokeo ya tathmini na uthibitishe nani anawajibika kwa usafishaji
+1. **Mazungumzo Bila Nenosiri**: Fuata [CLI ya mazungumzo ya ndani](../../../examples/azure-openai-chat) ili kuandaa rasilimali zake maalum na kuhakiki jibu la majaribio na historia ya mazungumzo
+2. **Mradi wa Hiari wa RAG**: Kagua [mpango wa upelekaji wa Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) kabla ya kuunda faharasa ya nyaraka zilizozalishwa; ujenzi wa picha ya backend hauthibitishi programu nzima
+3. **Usanidi wa Modeli**: Sanidi modeli nyingi za AI kwa madhumuni tofauti
+4. **Ufuatiliaji wa AI**: Tekeleza Application Insights kwa kazi za AI
+5. **Ajenti ya GA Inayopangishwa**: Fuata [mwongozo wa ajenti inayopangishwa](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); linganisha majibu ya ndani na ya wingu, kagua matokeo ya tathmini na uhakiki anayehusika na usafishaji
 
 #### Maswali ya Tathmini
-- Unasanidije huduma za Microsoft Foundry Models katika kiolezo cha AZD?
-- Vipengele vikuu vya usanifu wa RAG ni vipi?
+- Unasanidije huduma za Microsoft Foundry Models katika templeti ya AZD?
+- Vipengele muhimu vya usanifu wa RAG ni vipi?
 - Unasimamiaje uwezo na upanuzi wa modeli za AI?
-- Vipimo vipi vya ufuatiliaji ni muhimu kwa programu za AI?
-- Ni viendelezi vipi vilivyojumuishwa katika `microsoft.foundry`, na kwa nini tathmini husakinishwa kando?
-- Kwa nini majaribio ya wakala wa ndani bado husababisha gharama za modeli za Azure?
-- Ni nini ambacho `azd down` huacha nyuma unapotumia tena mradi uliopo wa Foundry?
+- Ni vipimo gani vya ufuatiliaji vilivyo muhimu kwa programu za AI?
+- Ni viendelezi gani vilivyojumuishwa katika `microsoft.foundry`, na kwa nini tathmini husakinishwa kando?
+- Kwa nini majaribio ya ajenti ya ndani bado yanasababisha gharama za modeli za Azure?
+- Je, `azd down` inaacha nini unapotumia tena mradi wa Foundry uliopo?
+- Kwa nini CLI ya mazungumzo ya ndani inayofanya kazi haithibitishi kuwa programu ya ajenti inayopangishwa au ya RAG imepelekwa?
 
 ---
 
 ### Sura ya 3: Usanidi na Uthibitishaji (Wiki ya 3)
-**Muda**: Dakika 45-60 | **Utata**: ⭐⭐
+**Muda**: Dakika 90-150 zikiwemo za mazoezi ya ujumuishaji | **Ugumu**: ⭐⭐
 
 #### Malengo ya Kujifunza
 - Kumudu mikakati ya usanidi na usimamizi wa mazingira
-- Kutumia mifumo salama ya uthibitishaji na utambulisho unaosimamiwa
+- Kutekeleza mifumo salama ya uthibitishaji na utambulisho unaosimamiwa
 - Kupanga rasilimali kwa kutumia kanuni zinazofaa za majina
 - Kusanidi upelekaji wa mazingira mengi (dev, staging, prod)
 
-#### Dhana Muhimu za Kumudu
-- Mpangilio wa mazingira na kipaumbele cha usanidi
-- Utambulisho unaosimamiwa na uthibitishaji wa mkuu wa huduma
+#### Dhana Muhimu za Kuzimudu
+- Madaraja ya mazingira na vipaumbele vya usanidi
+- Uthibitishaji kwa utambulisho unaosimamiwa na service principal
 - Ujumuishaji wa Key Vault kwa usimamizi wa siri
-- Usimamizi wa vigezo maalum kwa kila mazingira
+- Usimamizi wa vigezo maalum vya kila mazingira
 
 #### Mazoezi ya Vitendo
 1. **Usanidi wa Mazingira Mengi**: Sanidi mazingira ya dev, staging na prod
-2. **Usanidi wa Usalama**: Tekeleza uthibitishaji kwa kutumia utambulisho unaosimamiwa
+2. **Usanidi wa Usalama**: Tekeleza uthibitishaji kwa utambulisho unaosimamiwa
 3. **Usimamizi wa Siri**: Unganisha Azure Key Vault kwa data nyeti
 4. **Usimamizi wa Vigezo**: Unda usanidi maalum kwa kila mazingira
 
 #### Maswali ya Tathmini
 - Unasanidije mazingira tofauti kwa kutumia AZD?
-- Faida za kutumia utambulisho unaosimamiwa badala ya wakuu wa huduma ni zipi?
+- Kuna faida gani za kutumia utambulisho unaosimamiwa badala ya service principal?
 - Unasimamiaje siri za programu kwa usalama?
-- Mpangilio wa usanidi katika AZD ukoje?
+- Madaraja ya usanidi katika AZD ni yapi?
 
 ---
 
 ### Sura ya 4: Miundombinu kama Msimbo na Upelekaji (Wiki ya 4-5)
-**Muda**: Saa 1-1.5 | **Utata**: ⭐⭐⭐
+**Muda**: Saa 2-3 za kusoma; tenga muda wa ziada wa upelekaji | **Ugumu**: ⭐⭐⭐
 
 #### Malengo ya Kujifunza
-- Kuunda na kubinafsisha violezo vya miundombinu vya Bicep
-- Kutumia mifumo na mitiririko ya kazi ya upelekaji wa kina
-- Kuelewa mikakati ya utoaji wa rasilimali
-- Kubuni usanifu unaoweza kupanuka wa huduma nyingi
+- Kuunda na kubinafsisha templeti za miundombinu za Bicep
+- Kutekeleza mifumo na mitiririko ya juu ya kazi ya upelekaji
+- Kuelewa mikakati ya uandaaji wa rasilimali
+- Kubuni usanifu wa huduma nyingi unaoweza kupanuliwa
 
 - Kupeleka programu zilizowekwa kwenye kontena kwa kutumia Azure Container Apps na AZD
 
 
-#### Dhana Muhimu za Kumudu
-- Muundo na mbinu bora za violezo vya Bicep
-- Mategemeo ya rasilimali na mpangilio wa upelekaji
-- Faili za vigezo na muundo wa moduli za violezo
-- Hooks maalum na uotomatishaji wa upelekaji
-- Miundo ya upelekaji wa programu za kontena (mwanzo wa haraka, uzalishaji, huduma ndogo)
+#### Dhana Muhimu za Kuzimudu
+- Muundo wa templeti za Bicep na mbinu bora
+- Utegemezi wa rasilimali na mpangilio wa upelekaji
+- Faili za vigezo na ugawaji wa templeti katika moduli
+- Hook maalum na uwekaji otomatiki wa upelekaji
+- Mifumo ya upelekaji wa programu za kontena (mwanzo wa haraka, uzalishaji, huduma ndogo)
 
 #### Mazoezi ya Vitendo
-1. **Uundaji wa Kiolezo Maalum**: Jenga kiolezo cha programu za huduma nyingi
-2. **Umahiri wa Bicep**: Unda vipengele vya miundombinu vya moduli vinavyoweza kutumika tena
-3. **Uotomatishaji wa Upelekaji**: Tekeleza hooks za kabla ya/na baada ya upelekaji
-4. **Muundo wa Usanifu**: Peleka usanifu changamano wa huduma ndogo
-5. **Upelekaji wa Programu za Kontena**: Peleka [Simple Flask API](../../../examples/container-app/simple-flask-api) na [Microservices Architecture](../../../examples/container-app/microservices) mifano kwa kutumia AZD
+1. **Kuunda Templeti Maalum**: Tengeneza templeti ya programu ya huduma nyingi
+2. **Kumudu Bicep**: Unda vipengele vya miundombinu vya moduli vinavyoweza kutumika tena
+3. **Uwekaji Otomatiki wa Upelekaji**: Tekeleza hook za kabla/na baada ya upelekaji
+4. **Ubunifu wa Usanifu**: Peleka usanifu changamano wa huduma ndogo
+5. **Upelekaji wa Programu ya Kontena**: Peleka mifano ya [Flask API Rahisi](../../../examples/container-app/simple-flask-api) na [Usanifu wa Huduma Ndogo](../../../examples/container-app/microservices) kwa kutumia AZD
 
 #### Maswali ya Tathmini
-- Unaundaje violezo maalum vya Bicep kwa ajili ya AZD?
-- Mbinu bora za kupanga msimbo wa miundombinu ni zipi?
-- Unashughulikiaje mategemeo ya rasilimali katika violezo?
-- Ni miundo gani ya upelekaji inayowezesha masasisho bila kukatiza huduma?
+- Unaundaje templeti maalum za Bicep kwa AZD?
+- Ni mbinu gani bora za kupanga msimbo wa miundombinu?
+- Unashughulikiaje utegemezi wa rasilimali katika templeti?
+- Ni mifumo gani ya upelekaji inayowezesha masasisho bila kusimamisha huduma?
 
 ---
 
-### Sura ya 5: Suluhisho za AI za Mawakala Wengi (Wiki ya 6-7)
-**Muda**: Saa 2-3 | **Utata**: ⭐⭐⭐⭐
+### Sura ya 5: Suluhisho za AI zenye Ajenti Nyingi (Wiki ya 6-7)
+**Muda**: Saa 2-3 | **Ugumu**: ⭐⭐⭐⭐
 
 #### Malengo ya Kujifunza
-- Kubuni na kutekeleza usanifu wa AI wa mawakala wengi
-- Kuratibu ushirikiano na mawasiliano ya mawakala
-- Kupeleka suluhisho za AI zilizo tayari kwa uzalishaji pamoja na ufuatiliaji
-- Kuelewa utaalamu wa mawakala na miundo ya mtiririko wa kazi
-- Kuunganisha huduma ndogo zilizowekwa kwenye kontena kama sehemu ya suluhisho za mawakala wengi
+- Kubuni na kutekeleza usanifu wa AI wenye ajenti nyingi
+- Kuratibu ushirikiano na mawasiliano ya ajenti
+- Kutambua kazi ya utekelezaji na ufuatiliaji inayohitajika kabla ya uzalishaji
+- Kuelewa utaalamu maalum wa ajenti na mifumo ya mtiririko wa kazi
+- Kuunganisha huduma ndogo zilizowekwa kwenye kontena kama sehemu ya suluhisho zenye ajenti nyingi
 
-#### Dhana Muhimu za Kumudu
-- Miundo ya usanifu wa mawakala wengi na kanuni za usanifu
-- Itifaki za mawasiliano ya mawakala na mtiririko wa data
-- Mikakati ya kusawazisha mzigo na kupanua mawakala wa AI
-- Ufuatiliaji wa mifumo ya mawakala wengi katika mazingira ya uzalishaji
+#### Dhana Muhimu za Kuzimudu
+- Mifumo ya usanifu wa ajenti nyingi na kanuni za ubunifu
+- Itifaki za mawasiliano ya ajenti na mtiririko wa data
+- Mikakati ya kusawazisha mzigo na kupanua uwezo wa ajenti za AI
+- Ufuatiliaji wa uzalishaji kwa mifumo yenye ajenti nyingi
 - Mawasiliano kati ya huduma katika mazingira ya kontena
 
 #### Mazoezi ya Vitendo
-1. **Mapitio ya Usanifu wa Rejareja**: Changanua mwongozo wa usanifu wa rejareja na utambue vipengele vya programu vinavyopaswa kutekelezwa kabla ya upelekaji
-2. **Ubinafsishaji wa Mawakala**: Rekebisha tabia za mawakala wa Customer na Inventory
-3. **Upanuzi wa Usanifu**: Tekeleza usawazishaji wa mzigo na upanuzi wa kiotomatiki
-4. **Ufuatiliaji wa Uzalishaji**: Sanidi ufuatiliaji na arifa za kina
-5. **Ujumuishaji wa Huduma Ndogo**: Panua mfano wa [Microservices Architecture](../../../examples/container-app/microservices) ili kusaidia mitiririko ya kazi inayotegemea mawakala
+1. **Mapitio ya Usanifu wa Rejareja**: Changanua mchoro wa rejareja na utambue vipengele vya programu vinavyopaswa kutekelezwa kabla ya upelekaji
+2. **Ubunifu wa Ajenti**: Bainisha tabia za ajenti za Customer na Inventory kama kazi ya utekelezaji; kontena za rejareja hazina msimbo wa ajenti
+3. **Upanuzi wa Usanifu**: Andaa majaribio ya kusawazisha mzigo na kuhamia mfumo mbadala badala ya kudhani kuwa yametolewa
+4. **Ufuatiliaji wa Uzalishaji**: Bainisha mahitaji ya ufuatiliaji na tahadhari; kuandaa Application Insights hakuongezi vifaa vya ufuatiliaji kwenye programu
+5. **Ujumuishaji wa Huduma Ndogo**: Panua mfano wa [Usanifu wa Huduma Ndogo](../../../examples/container-app/microservices) ili kusaidia mitiririko ya kazi inayotegemea ajenti
+6. **Jaribio la Awali la Hiari la Modeli**: Kagua [kikagua uelekezaji wa majaribio](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) cha rejareja baada ya uandaaji ulioidhinishwa kando; utekelezaji wote minne unahitajika, na uelekezaji wa modeli si jaribio la ajenti la mwanzo hadi mwisho
 
 #### Maswali ya Tathmini
-- Unabunije mifumo bora ya mawasiliano ya mawakala wengi?
-- Mambo muhimu ya kuzingatia unapopanua mizigo ya kazi ya mawakala wa AI ni yapi?
-- Unaufuatiliaje na kuutatua hitilafu katika mifumo ya AI ya mawakala wengi?
-- Ni miundo gani ya uzalishaji inayohakikisha kutegemewa kwa mawakala wa AI?
+- Unabunije mifumo bora ya mawasiliano ya ajenti nyingi?
+- Ni mambo gani muhimu ya kuzingatia unapopanua kazi za ajenti za AI?
+- Unafuatiliaje na kutatua hitilafu katika mifumo ya AI yenye ajenti nyingi?
+- Ni mifumo gani ya uzalishaji inayohakikisha uaminifu wa ajenti za AI?
 
 ---
 
-### Sura ya 6: Uthibitishaji na Upangaji wa Kabla ya Upelekaji (Wiki ya 8)
-**Muda**: Saa 1 | **Utata**: ⭐⭐
+### Sura ya 6: Uthibitishaji na Upangaji Kabla ya Upelekaji (Wiki ya 8)
+**Muda**: Saa 2-4 za kusoma; tenga muda wa ziada kwa maabara iliyorekebishwa | **Ugumu**: ⭐⭐
 
 #### Malengo ya Kujifunza
-- Kufanya mipango ya kina ya uwezo na uthibitishaji wa rasilimali
-- Kuchagua Azure SKU bora kwa ajili ya ufanisi wa gharama
-- Kutumia ukaguzi na uthibitishaji wa kiotomatiki kabla ya kuanza
-- Kupanga upelekaji kwa mikakati ya uboreshaji wa gharama
+- Kufanya upangaji kamili wa uwezo na uthibitishaji wa rasilimali
+- Kuchagua SKU bora za Azure kwa ufanisi wa gharama
+- Kutekeleza ukaguzi na uthibitishaji wa kiotomatiki kabla ya kuanza
+- Kupanga upelekaji kwa kutumia mikakati ya kuboresha gharama
 
-#### Dhana Muhimu za Kumudu
-- Vikomo vya mgao wa rasilimali za Azure na vizuizi vya uwezo
+#### Dhana Muhimu za Kuzimudu
+- Viwango vya juu na mipaka ya uwezo wa rasilimali za Azure
 - Vigezo vya kuchagua SKU na uboreshaji wa gharama
-- Hati za uthibitishaji na majaribio ya kiotomatiki
+- Skripti za uthibitishaji wa kiotomatiki na majaribio
 - Upangaji wa upelekaji na tathmini ya hatari
 
 #### Mazoezi ya Vitendo
 1. **Uchambuzi wa Uwezo**: Changanua mahitaji ya rasilimali kwa programu zako
-2. **Uboreshaji wa SKU**: Linganisha na uchague viwango vya huduma vyenye gharama nafuu
-3. **Uotomatishaji wa Uthibitishaji**: Tekeleza hati za ukaguzi wa kabla ya upelekaji
-4. **Upangaji wa Gharama**: Tengeneza makadirio ya gharama na bajeti za upelekaji
+2. **Uboreshaji wa SKU**: Linganisha na uchague ngazi za huduma zenye gharama nafuu
+3. **Uwekaji Otomatiki wa Uthibitishaji**: Tekeleza skripti za ukaguzi kabla ya upelekaji
+4. **Upangaji wa Gharama**: Unda makadirio ya gharama za upelekaji na bajeti
 
 #### Maswali ya Tathmini
 - Unathibitishaje uwezo wa Azure kabla ya upelekaji?
 - Ni mambo gani yanayoathiri maamuzi ya kuchagua SKU?
-- Unaotomatishaje uthibitishaji wa kabla ya upelekaji?
-- Ni mikakati gani inayosaidia kupunguza gharama za upelekaji?
+- Unawekaje uthibitishaji wa kabla ya upelekaji katika mfumo wa kiotomatiki?
+- Ni mikakati gani inayosaidia kuboresha gharama za upelekaji?
+- Kwa nini uthibitishaji wa ARM na kiwango cha modeli kinachopatikana vinaweza kupita huku huduma bado ikikataa uandaaji?
+- Unapaswa kufanya nini Azure inaporipoti kizuizi cha uandaaji katika kiwango cha akaunti badala ya upungufu wa uwezo?
 
 ---
 
-### Sura ya 7: Utatuzi wa Matatizo na Urekebishaji wa Hitilafu (Wiki ya 9)
-**Muda**: Saa 1-1.5 | **Utata**: ⭐⭐
+### Sura ya 7: Utatuzi wa Matatizo na Hitilafu (Wiki ya 9)
+**Muda**: Saa 1-1.5 | **Ugumu**: ⭐⭐
 
 #### Malengo ya Kujifunza
-- Kuunda mbinu za kimfumo za kurekebisha hitilafu za upelekaji wa AZD
+- Kuunda mbinu za kimfumo za kutatua hitilafu katika upelekaji wa AZD
 - Kutatua matatizo ya kawaida ya upelekaji na usanidi
-- Kurekebisha matatizo mahususi ya AI na matatizo ya utendaji
-- Kutumia ufuatiliaji na arifa ili kutambua matatizo mapema
+- Kutatua matatizo mahususi ya AI na matatizo ya utendaji
+- Kutekeleza ufuatiliaji na tahadhari ili kugundua matatizo mapema
 
-#### Dhana Muhimu za Kumudu
-- Mbinu za uchunguzi na mikakati ya kuweka kumbukumbu
-- Miundo ya kawaida ya hitilafu na suluhisho zake
+#### Dhana Muhimu za Kuzimudu
+- Mbinu za uchunguzi na mikakati ya kurekodi matukio
+- Mifumo ya kawaida ya hitilafu na suluhisho zake
 - Ufuatiliaji na uboreshaji wa utendaji
 - Taratibu za kushughulikia matukio na kurejesha huduma
 
 #### Mazoezi ya Vitendo
-1. **Ujuzi wa Uchunguzi**: Fanya mazoezi kwa kutumia upelekaji wenye hitilafu zilizowekwa kimakusudi
+1. **Ujuzi wa Uchunguzi**: Fanya mazoezi kwa kutumia utekelezaji ulioharibiwa kimakusudi
 2. **Uchambuzi wa Kumbukumbu**: Tumia Azure Monitor na Application Insights kwa ufanisi
-3. **Urekebishaji wa Utendaji**: Boresha programu zinazofanya kazi polepole
-4. **Taratibu za Urejeshaji**: Tekeleza taratibu za kuhifadhi nakala na kurejesha baada ya janga
+3. **Uboreshaji wa Utendaji**: Boresha programu zinazofanya kazi polepole
+4. **Taratibu za Urejeshaji**: Tekeleza uhifadhi wa nakala na urejeshaji baada ya janga
+5. **Ushughulikiaji Salama wa Hitilafu**: Ficha taarifa binafsi katika matokeo ya uchunguzi; simama na uwasiliane na usaidizi wa Azure kuhusu kizuizi cha uandaaji cha upande wa huduma badala ya kubadilisha utambulisho, maeneo au API ili kukikwepa
 
 #### Maswali ya Tathmini
-- Ni hitilafu zipi za upelekaji wa AZD zinazotokea mara nyingi zaidi?
-- Unarekebishaje matatizo ya uthibitishaji na ruhusa?
-- Ni mikakati gani ya ufuatiliaji husaidia kuzuia matatizo ya uzalishaji?
+- Ni hitilafu zipi za kawaida zaidi za upelekaji wa AZD?
+- Unatatuaje matatizo ya uthibitishaji na ruhusa?
+- Ni mikakati gani ya ufuatiliaji inayosaidia kuzuia matatizo ya uzalishaji?
 - Unaboreshaje utendaji wa programu katika Azure?
 
 ---
 
-### Sura ya 8: Miundo ya Uzalishaji na Biashara (Wiki ya 10-11)
-**Muda**: Saa 2-3 | **Utata**: ⭐⭐⭐⭐
+### Sura ya 8: Mifumo ya Uzalishaji na Biashara (Wiki ya 10-11)
+**Muda**: Saa 2-3 | **Ugumu**: ⭐⭐⭐⭐
 
 #### Malengo ya Kujifunza
-- Kutumia mikakati ya upelekaji ya kiwango cha biashara
-- Kubuni mifumo ya usalama na miundo ya uzingatiaji
-- Kuweka misingi ya ufuatiliaji, usimamizi na udhibiti wa gharama
-- Kuunda mabomba ya CI/CD yanayounganishwa na AZD na yanayoweza kupanuka
-- Kutumia mbinu bora za upelekaji wa programu za kontena katika uzalishaji (usalama, ufuatiliaji, gharama, CI/CD)
+- Kutekeleza mikakati ya upelekaji ya kiwango cha biashara
+- Kubuni mifumo ya usalama na mifumo ya kufuata kanuni
+- Kuweka mifumo ya ufuatiliaji, utawala na usimamizi wa gharama
+- Kuunda njia za CI/CD zinazoweza kupanuliwa na kuunganishwa na AZD
+- Kutumia mbinu bora kwa upelekaji wa programu za kontena katika uzalishaji (usalama, ufuatiliaji, gharama, CI/CD)
 
-#### Dhana Muhimu za Kumudu
-- Mahitaji ya usalama na uzingatiaji wa biashara
-- Miundo ya usimamizi na utekelezaji wa sera
-- Ufuatiliaji wa kina na usimamizi wa gharama
-- CI/Ujumuishaji wa CD na mabomba ya upelekaji wa kiotomatiki
-- Mikakati ya upelekaji wa blue-green na canary kwa mizigo ya kazi iliyowekwa kwenye kontena
+#### Dhana Muhimu za Kuzimudu
+- Mahitaji ya usalama na ufuataji wa kanuni za biashara
+- Mifumo ya utawala na utekelezaji wa sera
+- Ufuatiliaji wa hali ya juu na usimamizi wa gharama
+- CI/CD na njia za kiotomatiki za upelekaji
+- Mikakati ya upelekaji ya blue-green na canary kwa kazi zilizowekwa kwenye kontena
 
 #### Mazoezi ya Vitendo
-1. **Usalama wa Biashara**: Tekeleza mifumo ya kina ya usalama
-2. **Mfumo wa Usimamizi**: Sanidi Azure Policy na usimamizi wa rasilimali
-3. **Ufuatiliaji wa Kina**: Unda dashibodi na arifa za kiotomatiki
-4. **CI/Ujumuishaji wa CD**: Jenga mabomba ya upelekaji wa kiotomatiki
-5. **Programu za Kontena za Uzalishaji**: Tumia usalama, ufuatiliaji na uboreshaji wa gharama kwenye [Microservices Architecture](../../../examples/container-app/microservices) mfano
+1. **Usalama wa Biashara**: Tekeleza mifumo kamili ya usalama
+2. **Mfumo wa Utawala**: Sanidi Azure Policy na usimamizi wa rasilimali
+3. **Ufuatiliaji wa Hali ya Juu**: Unda dashibodi na tahadhari za kiotomatiki
+4. **CI/Ujumuishaji wa CD**: Tengeneza njia za kiotomatiki za upelekaji
+5. **Programu za Container Apps za Uzalishaji**: Tumia usalama, ufuatiliaji na uboreshaji wa gharama kwenye [Usanifu wa Microservices](../../../examples/container-app/microservices) mfano
 
 #### Maswali ya Tathmini
-- Unatekelezaje usalama wa biashara katika upelekaji wa AZD?
-- Ni miundo gani ya usimamizi inayohakikisha uzingatiaji na udhibiti wa gharama?
-- Unabunije ufuatiliaji unaoweza kupanuka kwa mifumo ya uzalishaji?
-- Ni miundo ipi ya CI/CD inayofanya kazi vyema zaidi na mitiririko ya kazi ya AZD?
+- Unatekelezaje usalama wa kiwango cha biashara katika uwekaji wa AZD?
+- Ni mifumo gani ya usimamizi inayohakikisha uzingatiaji na udhibiti wa gharama?
+- Unasanifu vipi ufuatiliaji unaoweza kupanuka kwa mifumo ya uzalishaji?
+- Ni mifumo gani ya CI/CD inayofanya kazi vyema zaidi na mitiririko ya kazi ya AZD?
 
 #### Malengo ya Kujifunza
-- Kuelewa misingi na dhana kuu za Azure Developer CLI
-- Kusakinisha na kusanidi azd kwa mafanikio kwenye mazingira yako ya usanidi
-- Kukamilisha upelekaji wako wa kwanza kwa kutumia kiolezo kilichopo
-- Kuchunguza muundo wa mradi wa azd na kuelewa vipengele muhimu
+- Elewa misingi na dhana kuu za Azure Developer CLI
+- Sakinisha na usanidi azd kwa mafanikio katika mazingira yako ya uendelezaji
+- Kamilisha uwekaji wako wa kwanza kwa kutumia kiolezo kilichopo
+- Fahamu muundo wa mradi wa azd na uelewe vipengele muhimu
 
-#### Dhana Muhimu za Kumudu
+#### Dhana Muhimu za Kujifunza
 - Violezo, mazingira na huduma
 - Muundo wa usanidi wa azure.yaml
 - Amri za msingi za azd (init, up, down, deploy)
-- Kanuni za Miundombinu kama Msimbo
+- Kanuni za Infrastructure as Code
 - Uthibitishaji na uidhinishaji wa Azure
 
 #### Mazoezi ya Vitendo
@@ -299,14 +319,14 @@ Baada ya kukamilisha sehemu zote za mwongozo huu wa kujifunza, utaweza:
 5. Explore available templates: azd template list
 ```
 
-**Zoezi la 1.2: Upelekaji wa Kwanza**
+**Zoezi la 1.2: Uwekaji wa Kwanza**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Zoezi la 1.3: Uchambuzi wa Muundo wa Mradi**
@@ -319,15 +339,15 @@ Analyze the following components:
 ```
 
 #### Maswali ya Kujitathmini
-1. Dhana tatu kuu za usanifu wa azd ni zipi?
-2. Madhumuni ya faili ya azure.yaml ni nini?
-3. Mazingira husaidiaje kusimamia malengo tofauti ya upelekaji?
-4. Ni mbinu zipi za uthibitishaji zinaweza kutumiwa na azd?
+1. Ni dhana gani tatu kuu za usanifu wa azd?
+2. Faili ya azure.yaml ina madhumuni gani?
+3. Mazingira husaidiaje kusimamia malengo mbalimbali ya uwekaji?
+4. Ni mbinu zipi za uthibitishaji zinazoweza kutumiwa na azd?
 5. Nini hutokea unapoendesha `azd up` kwa mara ya kwanza?
 
 ---
 
-## Ufuatiliaji wa Maendeleo na Mfumo wa Tathmini
+## Mfumo wa Kufuatilia Maendeleo na Tathmini
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -356,25 +376,25 @@ Analyze the following components:
 ```
 
 #### Maswali ya Kujitathmini
-1. azd hushughulikiaje kipaumbele cha vigeu vya mazingira?
-2. Deployment hooks ni nini na unapaswa kuzitumia lini?
+1. azd hushughulikiaje kipaumbele cha vigezo vya mazingira?
+2. Hooks za uwekaji ni nini na unapaswa kuzitumia lini?
 3. Unasanidije SKU tofauti kwa mazingira tofauti?
-4. Athari za usalama za mbinu tofauti za uthibitishaji ni zipi?
+4. Athari za kiusalama za mbinu mbalimbali za uthibitishaji ni zipi?
 5. Unasimamiaje siri na data nyeti ya usanidi?
 
-### Moduli ya 3: Upelekaji na Utoaji wa Rasilimali (Wiki ya 4)
+### Moduli ya 3: Uwekaji na Utoaji wa Rasilimali (Wiki ya 4)
 
 #### Malengo ya Kujifunza
-- Kumudu mitiririko ya kazi ya upelekaji na mbinu bora
-- Kuelewa Miundombinu kama Msimbo kwa kutumia violezo vya Bicep
-- Kutumia usanifu changamano wa huduma nyingi
-- Kuboresha kasi na kutegemewa kwa upelekaji
+- Bobea katika mitiririko ya kazi ya uwekaji na mbinu bora
+- Elewa Infrastructure as Code kwa kutumia violezo vya Bicep
+- Tekeleza usanifu changamano wenye huduma nyingi
+- Boresha utendaji na kutegemeka kwa uwekaji
 
-#### Dhana Muhimu za Kumudu
-- Muundo na moduli za violezo vya Bicep
-- Mategemeo na mpangilio wa rasilimali
-- Mikakati ya upelekaji (blue-green, masasisho ya mfululizo)
-- Upelekaji wa maeneo mengi
+#### Dhana Muhimu za Kujifunza
+- Muundo na moduli za kiolezo cha Bicep
+- Mategemezi na mpangilio wa rasilimali
+- Mikakati ya uwekaji (blue-green, masasisho ya mzunguko)
+- Uwekaji katika maeneo mengi
 - Uhamishaji wa hifadhidata na usimamizi wa data
 
 #### Mazoezi ya Vitendo
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Zoezi la 3.3: Ujumuishaji wa Hifadhidata**
+**Zoezi la 3.3: Muunganisho wa Hifadhidata**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -410,30 +430,30 @@ Analyze the following components:
 ```
 
 #### Maswali ya Kujitathmini
-1. Kuna faida gani za kutumia Bicep badala ya violezo vya ARM?
+1. Ni faida gani za kutumia Bicep badala ya violezo vya ARM?
 2. Unashughulikiaje uhamishaji wa hifadhidata katika uwekaji wa azd?
-3. Kuna mikakati gani ya uwekaji bila muda wa kutopatikana?
-4. Unadhibitije utegemezi kati ya huduma?
-5. Ni mambo gani ya kuzingatia katika uwekaji wa maeneo mengi?
+3. Kuna mikakati gani ya uwekaji bila muda wa kutopatikana kwa huduma?
+4. Unasimamiaje mategemezi kati ya huduma?
+5. Ni mambo gani ya kuzingatia kwa uwekaji katika maeneo mengi?
 
 ### Moduli ya 4: Uthibitishaji Kabla ya Uwekaji (Wiki ya 5)
 
 #### Malengo ya Kujifunza
 - Tekeleza ukaguzi wa kina kabla ya uwekaji
-- Bobea katika kupanga uwezo na kuthibitisha rasilimali
+- Bobea katika upangaji wa uwezo na uthibitishaji wa rasilimali
 - Elewa uteuzi wa SKU na uboreshaji wa gharama
-- Jenga mifumo ya kiotomatiki ya uthibitishaji
+- Jenga mabomba ya uthibitishaji ya kiotomatiki
 
 #### Dhana Muhimu za Kujifunza
-- Viwango vya mgao na vikomo vya rasilimali za Azure
-- Vigezo vya kuchagua SKU na athari zake kwa gharama
+- Viwango vya juu na mipaka ya rasilimali za Azure
+- Vigezo vya uteuzi wa SKU na athari zake kwa gharama
 - Hati na zana za uthibitishaji wa kiotomatiki
 - Mbinu za kupanga uwezo
 - Upimaji na uboreshaji wa utendaji
 
 #### Mazoezi ya Vitendo
 
-**Zoezi la 4.1: Kupanga Uwezo**
+**Zoezi la 4.1: Upangaji wa Uwezo**
 ```text
 # Implement capacity validation:
 1. Create scripts to check Azure quotas
@@ -464,30 +484,30 @@ Analyze the following components:
 ```
 
 #### Maswali ya Kujitathmini
-1. Ni mambo gani yanayopaswa kuathiri maamuzi ya kuchagua SKU?
+1. Ni mambo gani yanapaswa kuathiri maamuzi ya uteuzi wa SKU?
 2. Unathibitishaje upatikanaji wa rasilimali za Azure kabla ya uwekaji?
-3. Ni vipengele gani muhimu vya mfumo wa ukaguzi wa kabla ya uwekaji?
+3. Vipengele muhimu vya mfumo wa ukaguzi wa kabla ya utekelezaji ni vipi?
 4. Unakadiria na kudhibiti vipi gharama za uwekaji?
 5. Ni ufuatiliaji gani muhimu kwa upangaji wa uwezo?
 
-### Moduli ya 5: Kutatua Matatizo na Utatuzi wa Hitilafu (Wiki ya 6)
+### Moduli ya 5: Utatuzi wa Matatizo na Utatuzi wa Hitilafu (Wiki ya 6)
 
 #### Malengo ya Kujifunza
-- Bobea katika mbinu za kimfumo za kutatua matatizo
+- Bobea katika mbinu za utatuzi wa matatizo kwa utaratibu
 - Jenga utaalamu wa kutatua hitilafu changamano za uwekaji
 - Tekeleza ufuatiliaji na arifa za kina
-- Tengeneza taratibu za kukabiliana na matukio na kurejesha huduma
+- Jenga taratibu za kukabiliana na matukio na kurejesha huduma
 
 #### Dhana Muhimu za Kujifunza
-- Miundo ya kawaida ya hitilafu za uwekaji
-- Mbinu za kuchanganua na kuoanisha kumbukumbu za matukio
+- Mifumo ya kawaida ya kushindwa kwa uwekaji
+- Mbinu za uchanganuzi na ulinganishaji wa kumbukumbu
 - Ufuatiliaji na uboreshaji wa utendaji
-- Ugunduzi na mwitikio wa matukio ya usalama
-- Urejeshaji baada ya maafa na mwendelezo wa biashara
+- Ugunduzi na ushughulikiaji wa matukio ya usalama
+- Urejeshaji wa maafa na mwendelezo wa biashara
 
 #### Mazoezi ya Vitendo
 
-**Zoezi la 5.1: Matukio ya Kutatua Matatizo**
+**Zoezi la 5.1: Hali za Utatuzi wa Matatizo**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Zoezi la 5.3: Mwitikio wa Matukio**
+**Zoezi la 5.3: Kukabiliana na Matukio**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -519,29 +539,29 @@ Analyze the following components:
 
 #### Maswali ya Kujitathmini
 1. Ni ipi mbinu ya kimfumo ya kutatua matatizo katika uwekaji wa azd?
-2. Unaoanisha vipi kumbukumbu za matukio katika huduma na rasilimali nyingi?
-3. Ni vipimo gani vya ufuatiliaji vilivyo muhimu zaidi ili kugundua matatizo mapema?
-4. Unatekelezaje taratibu madhubuti za urejeshaji baada ya maafa?
-5. Ni vipengele gani muhimu vya mpango wa mwitikio wa matukio?
+2. Unalinganishaje kumbukumbu katika huduma na rasilimali nyingi?
+3. Ni vipimo vipi vya ufuatiliaji vilivyo muhimu zaidi kwa ugunduzi wa mapema wa matatizo?
+4. Unatekelezaje taratibu bora za urejeshaji wa maafa?
+5. Vipengele muhimu vya mpango wa kukabiliana na matukio ni vipi?
 
-### Moduli ya 6: Mada za Juu na Mbinu Bora (Wiki ya 7–8)
+### Moduli ya 6: Mada za Kina na Mbinu Bora (Wiki ya 7–8)
 
 #### Malengo ya Kujifunza
-- Tekeleza miundo ya uwekaji ya kiwango cha biashara
-- CI/Ujumuishaji wa CD na uotomatiki
-- Tengeneza violezo maalum na uchangie kwa jumuiya
-- Elewa mahitaji ya juu ya usalama na uzingatiaji
+- Tekeleza mifumo ya uwekaji ya kiwango cha biashara
+- Bobea katika CI/Muunganisho na uotomatishaji wa CD
+- Tengeneza violezo maalum na uchangie katika jumuiya
+- Elewa mahitaji ya kina ya usalama na uzingatiaji
 
 #### Dhana Muhimu za Kujifunza
-- CI/Miundo ya ujumuishaji wa mifumo ya CD
-- Utengenezaji na usambazaji wa violezo maalum
-- Utawala na uzingatiaji wa biashara
-- Mipangilio ya juu ya mitandao na usalama
+- CI/Mifumo ya muunganisho wa bomba la CD
+- Uundaji na usambazaji wa violezo maalum
+- Usimamizi na uzingatiaji wa kiwango cha biashara
+- Mipangilio ya kina ya mitandao na usalama
 - Uboreshaji wa utendaji na usimamizi wa gharama
 
 #### Mazoezi ya Vitendo
 
-**Zoezi la 6.1: CI/Ujumuishaji wa CD**
+**Zoezi la 6.1: Muunganisho wa CI/na CD**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Zoezi la 6.2: Utengenezaji wa Kiolezo Maalum**
+**Zoezi la 6.2: Uundaji wa Kiolezo Maalum**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Zoezi la 6.3: Utekelezaji wa Biashara**
+**Zoezi la 6.3: Utekelezaji wa Kiwango cha Biashara**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -572,78 +592,78 @@ Analyze the following components:
 ```
 
 #### Maswali ya Kujitathmini
-1. Unaunganishaje azd katika taratibu zilizopo za CI/na CD?
+1. Unajumuishaje azd katika mitiririko ya kazi iliyopo ya CI/na CD?
 2. Ni mambo gani muhimu ya kuzingatia unapotengeneza violezo maalum?
-3. Unatekelezaje utawala na uzingatiaji katika uwekaji wa azd?
-4. Ni mbinu gani bora za uwekaji wa kiwango cha biashara?
+3. Unatekelezaje usimamizi na uzingatiaji katika uwekaji wa azd?
+4. Ni mbinu zipi bora za uwekaji wa kiwango cha biashara?
 5. Unachangiaje kwa ufanisi katika jumuiya ya azd?
 
 ## Miradi ya Vitendo
 
-### Mradi wa 1: Tovuti ya Wasifu Binafsi
+### Mradi wa 1: Tovuti ya Kwingineko Binafsi
 **Ugumu**: Mwanzo  
 **Muda**: Wiki 1–2
 
-Tengeneza na uweke tovuti ya wasifu binafsi ukitumia:
-- Ukaribishaji wa tovuti tuli kwenye Azure Storage
+Jenga na uweke tovuti ya kwingineko binafsi ukitumia:
+- Upangishaji wa tovuti tuli kwenye Azure Storage
 - Usanidi wa kikoa maalum
-- Ujumuishaji wa CDN kwa utendaji wa kimataifa
-- Mfumo wa uwekaji wa kiotomatiki
+- Muunganisho wa CDN kwa utendaji wa kimataifa
+- Bomba la uwekaji wa kiotomatiki
 
 **Matokeo Yanayotarajiwa**:
-- Tovuti inayofanya kazi na kuwekwa kwenye Azure
-- Kiolezo maalum cha azd kwa uwekaji wa tovuti za wasifu
+- Tovuti inayofanya kazi na iliyowekwa kwenye Azure
+- Kiolezo maalum cha azd kwa uwekaji wa tovuti za kwingineko
 - Nyaraka za mchakato wa uwekaji
 - Uchambuzi wa gharama na mapendekezo ya uboreshaji
 
-### Mradi wa 2: Programu ya Usimamizi wa Kazi
+### Mradi wa 2: Programu ya Kusimamia Kazi
 **Ugumu**: Wastani  
 **Muda**: Wiki 2–3
 
-Tengeneza programu kamili ya usimamizi wa kazi yenye:
-- Kiolesura cha React kilichowekwa kwenye App Service
+Unda programu ya kusimamia kazi yenye sehemu za mbele na nyuma ikiwa na:
+- Sehemu ya mbele ya React iliyowekwa kwenye App Service
 - Sehemu ya nyuma ya API ya Node.js yenye uthibitishaji
 - Hifadhidata ya PostgreSQL yenye hati za uhamishaji
 - Ufuatiliaji wa Application Insights
 
 **Matokeo Yanayotarajiwa**:
-- Programu kamili yenye uthibitishaji wa watumiaji
+- Programu kamili yenye uthibitishaji wa mtumiaji
 - Muundo wa hifadhidata na hati za uhamishaji
 - Dashibodi za ufuatiliaji na kanuni za arifa
-- Usanidi wa uwekaji wa mazingira mengi
+- Usanidi wa uwekaji katika mazingira mengi
 
-### Mradi wa 3: Jukwaa la Biashara ya Mtandaoni la Microservices
+### Mradi wa 3: Jukwaa la Biashara ya Kielektroniki la Microservices
 **Ugumu**: Juu  
 **Muda**: Wiki 4–6
 
-Buni na utekeleze jukwaa la biashara ya mtandaoni linalotumia microservices:
-- Huduma nyingi za API (orodha ya bidhaa, maagizo, malipo, watumiaji)
-- Ujumuishaji wa foleni ya ujumbe na Service Bus
+Sanifu na utekeleze jukwaa la biashara ya kielektroniki linalotumia microservices:
+- Huduma nyingi za API (orodha, maagizo, malipo, watumiaji)
+- Muunganisho wa foleni ya ujumbe na Service Bus
 - Akiba ya Redis kwa uboreshaji wa utendaji
 - Uwekaji kumbukumbu na ufuatiliaji wa kina
 
-**Mfano wa Rejea**: Tazama [Usanifu wa Microservices](../../../examples/container-app/microservices) kwa mfano wa mafunzo wa huduma mbili na mwongozo wa uwekaji. Foleni, uhifadhi wa data, uthibitishaji, uchakataji wa malipo na uimarishaji wa mfumo kwa matumizi ya uzalishaji ni kazi tofauti za mradi.
+**Mfano wa Marejeleo**: Tazama [Usanifu wa Microservices](../../../examples/container-app/microservices) kwa sampuli ya kujifunzia ya huduma mbili na mwongozo wa uwekaji. Foleni, uhifadhi wa data, uthibitishaji, uchakataji wa malipo na uimarishaji wa uzalishaji ni kazi tofauti za mradi.
 
 **Matokeo Yanayotarajiwa**:
 - Usanifu kamili wa microservices
-- Miundo ya mawasiliano kati ya huduma
+- Mifumo ya mawasiliano kati ya huduma
 - Upimaji na uboreshaji wa utendaji
 - Utekelezaji wa usalama ulio tayari kwa uzalishaji
 
 ## Tathmini na Uthibitishaji
 
-### Vipimo vya Maarifa
+### Ukaguzi wa Maarifa
 
 Kamilisha tathmini hizi baada ya kila moduli:
 
 **Tathmini ya Moduli ya 1**: Dhana za msingi na usakinishaji
-- Maswali ya kuchagua jibu sahihi kuhusu dhana za msingi
+- Maswali ya kuchagua jibu kuhusu dhana kuu
 - Kazi za vitendo za usakinishaji na usanidi
 - Zoezi rahisi la uwekaji
 
 **Tathmini ya Moduli ya 2**: Usanidi na mazingira
 - Matukio ya usimamizi wa mazingira
-- Mazoezi ya kutatua matatizo ya usanidi
+- Mazoezi ya utatuzi wa matatizo ya usanidi
 - Utekelezaji wa usanidi wa usalama
 
 **Tathmini ya Moduli ya 3**: Uwekaji na utoaji wa rasilimali
@@ -652,31 +672,31 @@ Kamilisha tathmini hizi baada ya kila moduli:
 - Mazoezi ya uboreshaji wa utendaji
 
 **Tathmini ya Moduli ya 4**: Uthibitishaji kabla ya uwekaji
-- Uchunguzi kifani wa upangaji wa uwezo
+- Masomo ya hali ya upangaji wa uwezo
 - Matukio ya uboreshaji wa gharama
-- Utekelezaji wa mfumo wa uthibitishaji
+- Utekelezaji wa bomba la uthibitishaji
 
-**Tathmini ya Moduli ya 5**: Kutatua matatizo na utatuzi wa hitilafu
-- Mazoezi ya kutambua tatizo
+**Tathmini ya Moduli ya 5**: Utatuzi wa matatizo na utatuzi wa hitilafu
+- Mazoezi ya kutambua matatizo
 - Kazi za utekelezaji wa ufuatiliaji
-- Mazoezi ya kuiga mwitikio wa matukio
+- Mazoezi ya kuiga kukabiliana na matukio
 
-**Tathmini ya Moduli ya 6**: Mada za juu
-- CI/Ubunifu wa mfumo wa CD
-- Utengenezaji wa violezo maalum
+**Tathmini ya Moduli ya 6**: Mada za kina
+- CI/Usanifu wa bomba la CD
+- Uundaji wa kiolezo maalum
 - Matukio ya usanifu wa biashara
 
-### Mradi wa Mwisho wa Vitendo
+### Mradi wa Mwisho wa Muhtasari
 
-Buni na utekeleze suluhisho kamili linaloonyesha umahiri wa dhana zote:
+Sanifu na utekeleze suluhisho kamili linaloonyesha umilisi wa dhana zote:
 
 **Mahitaji**:
-- Usanifu wa programu wa tabaka nyingi
+- Usanifu wa programu wa ngazi nyingi
 - Mazingira mengi ya uwekaji
 - Ufuatiliaji na arifa za kina
 - Utekelezaji wa usalama na uzingatiaji
 - Uboreshaji wa gharama na utendaji
-- Nyaraka kamili na miongozo ya uendeshaji
+- Nyaraka na vitabu vya mwongozo kamili
 
 **Vigezo vya Tathmini**:
 - Ubora wa utekelezaji wa kiufundi
@@ -685,21 +705,21 @@ Buni na utekeleze suluhisho kamili linaloonyesha umahiri wa dhana zote:
 - Uboreshaji wa utendaji na gharama
 - Ufanisi wa utatuzi wa matatizo na ufuatiliaji
 
-## Nyenzo za Masomo na Marejeo
+## Rasilimali na Marejeleo ya Kujifunzia
 
 ### Nyaraka Rasmi
 - [Nyaraka za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Nyaraka za Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Kituo cha Usanifu wa Azure](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Nyenzo za Jumuiya
+### Rasilimali za Jumuiya
 - [Matunzio ya Violezo vya AZD](https://azure.github.io/awesome-azd/)
-- [Shirika la Azure-Samples kwenye GitHub](https://github.com/Azure-Samples)
-- [Hifadhi ya Azure Developer CLI kwenye GitHub](https://github.com/Azure/azure-dev)
+- [Shirika la GitHub la Azure-Samples](https://github.com/Azure-Samples)
+- [Hazina ya GitHub ya Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Mazingira ya Mazoezi
-- [Akaunti ya Azure ya Bila Malipo](https://azure.microsoft.com/free/)
-- [Kiwango cha Bila Malipo cha Azure DevOps](https://azure.microsoft.com/services/devops/)
+- [Akaunti ya Azure Isiyolipishwa](https://azure.microsoft.com/free/)
+- [Kiwango Isiyolipishwa cha Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Zana za Ziada
@@ -707,159 +727,159 @@ Buni na utekeleze suluhisho kamili linaloonyesha umahiri wa dhana zote:
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Kifurushi cha Viendelezi vya Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Mapendekezo ya Ratiba ya Masomo
+## Mapendekezo ya Ratiba ya Kujifunza
 
-### Masomo ya Muda Wote (Wiki 8)
-- **Wiki 1–2**: Moduli 1–2 (Mwanzo, Usanidi)
-- **Wiki 3–4**: Moduli 3–4 (Uwekaji, Uthibitishaji kabla ya uwekaji)
-- **Wiki 5–6**: Moduli 5–6 (Utatuzi wa matatizo, Mada za Juu)
-- **Wiki 7–8**: Miradi ya Vitendo na Tathmini ya Mwisho
+### Kujifunza Muda Kamili (Wiki 8)
+- **Wiki ya 1–2**: Moduli za 1–2 (Kuanza, Usanidi)
+- **Wiki ya 3–4**: Moduli za 3–4 (Uwekaji, Kabla ya uwekaji)
+- **Wiki ya 5–6**: Moduli za 5–6 (Utatuzi wa Matatizo, Mada za Kina)
+- **Wiki ya 7–8**: Miradi ya Vitendo na Tathmini ya Mwisho
 
-### Masomo ya Muda wa Sehemu (Wiki 16)
-- **Wiki 1–4**: Moduli ya 1 (Mwanzo)
-- **Wiki 5–7**: Moduli ya 2 (Usanidi na Mazingira)
-- **Wiki 8–10**: Moduli ya 3 (Uwekaji na Utoaji wa Rasilimali)
-- **Wiki 11–12**: Moduli ya 4 (Uthibitishaji Kabla ya Uwekaji)
-- **Wiki 13–14**: Moduli ya 5 (Kutatua Matatizo na Utatuzi wa Hitilafu)
-- **Wiki 15–16**: Moduli ya 6 (Mada za Juu na Tathmini)
+### Kujifunza Muda wa Sehemu (Wiki 16)
+- **Wiki ya 1–4**: Moduli ya 1 (Kuanza)
+- **Wiki ya 5–7**: Moduli ya 2 (Usanidi na Mazingira)
+- **Wiki ya 8–10**: Moduli ya 3 (Uwekaji na Utoaji wa Rasilimali)
+- **Wiki ya 11–12**: Moduli ya 4 (Uthibitishaji Kabla ya Uwekaji)
+- **Wiki ya 13–14**: Moduli ya 5 (Utatuzi wa Matatizo na Utatuzi wa Hitilafu)
+- **Wiki ya 15–16**: Moduli ya 6 (Mada za Kina na Tathmini)
 
 ---
 
-## Ufuatiliaji wa Maendeleo na Mfumo wa Tathmini
+## Mfumo wa Kufuatilia Maendeleo na Tathmini
 
-### Orodha Hakiki ya Kukamilisha Sura
+### Orodha ya Kukamilisha Sura
 
-Fuatilia maendeleo yako katika kila sura kwa matokeo haya yanayoweza kupimwa:
+Fuatilia maendeleo yako katika kila sura kwa kutumia matokeo haya yanayoweza kupimwa:
 
 #### 📚 Sura ya 1: Misingi na Mwanzo wa Haraka
-- [ ] **Usakinishaji Umekamilika**: AZD imesakinishwa na kuthibitishwa kwenye jukwaa lako
+- [ ] **Usakinishaji Umekamilika**: AZD imesakinishwa na kuthibitishwa kwenye mfumo wako
 - [ ] **Uwekaji wa Kwanza**: Kiolezo cha todo-nodejs-mongo kimewekwa kwa mafanikio
-- [ ] **Usanidi wa Mazingira**: Vigeu vya kwanza vya mazingira vimesanidiwa
-- [ ] **Kuchunguza Rasilimali**: Umechunguza rasilimali zilizowekwa kwenye Azure Portal
-- [ ] **Umahiri wa Amri**: Uko tayari kutumia amri za msingi za AZD
+- [ ] **Usanidi wa Mazingira**: Umesanidi vigezo vya kwanza vya mazingira
+- [ ] **Kuelekeza Rasilimali**: Umechunguza rasilimali zilizowekwa katika Azure Portal
+- [ ] **Umilisi wa Amri**: Unaweza kutumia amri za msingi za AZD kwa urahisi
 
-#### 🤖 Sura ya 2: Utengenezaji Unaotanguliza AI  
+#### 🤖 Sura ya 2: Uendelezaji Unaotanguliza AI  
 - [ ] **Uwekaji wa Kiolezo cha AI**: azure-search-openai-demo imewekwa kwa mafanikio
-- [ ] **Utekelezaji wa RAG**: Uwekaji faharasa na urejeshaji wa hati umesanidiwa
-- [ ] **Usanidi wa Modeli**: Modeli nyingi za AI zenye madhumuni tofauti zimesanidiwa
-- [ ] **Ufuatiliaji wa AI**: Application Insights imetekelezwa kwa mifumo ya AI
-- [ ] **Uboreshaji wa Utendaji**: Utendaji wa programu ya AI umeboreshwa
+- [ ] **Utekelezaji wa RAG**: Umesanidi uorodheshaji na urejeshaji wa nyaraka
+- [ ] **Usanidi wa Miundo**: Umesanidi miundo mingi ya AI kwa madhumuni tofauti
+- [ ] **Ufuatiliaji wa AI**: Umetekeleza Application Insights kwa mizigo ya kazi ya AI
+- [ ] **Uboreshaji wa Utendaji**: Umeboresha utendaji wa programu ya AI
 
 #### ⚙️ Sura ya 3: Usanidi na Uthibitishaji
-- [ ] **Usanidi wa Mazingira Mengi**: Mazingira ya dev, staging na prod yamesanidiwa
-- [ ] **Utekelezaji wa Usalama**: Uthibitishaji wa utambulisho unaosimamiwa umesanidiwa
-- [ ] **Usimamizi wa Siri**: Azure Key Vault imeunganishwa kwa data nyeti
-- [ ] **Usimamizi wa Vigezo**: Mipangilio mahususi kwa kila mazingira imeundwa
-- [ ] **Umahiri wa Uthibitishaji**: Miundo salama ya ufikiaji imetekelezwa
+- [ ] **Usanidi wa Mazingira Mengi**: Umesanidi mazingira ya dev, staging na prod
+- [ ] **Utekelezaji wa Usalama**: Umesanidi uthibitishaji wa utambulisho unaosimamiwa
+- [ ] **Usimamizi wa Siri**: Umeunganisha Azure Key Vault kwa data nyeti
+- [ ] **Usimamizi wa Vigezo**: Umeunda usanidi maalum kwa kila mazingira
+- [ ] **Umilisi wa Uthibitishaji**: Umetekeleza mifumo salama ya ufikiaji
 
-#### 🏗️ Sura ya 4: Miundombinu kama Msimbo na Uwekaji
-- [ ] **Uundaji wa Kiolezo Maalum**: Kiolezo cha programu yenye huduma nyingi kimeundwa
-- [ ] **Umahiri wa Bicep**: Vipengele vya miundombinu vya moduli na vinavyoweza kutumika tena vimeundwa
-- [ ] **Uotomatiki wa Uwekaji**: Imetekelezwa kabla ya uwekaji/na baada ya uwekaji
-- [ ] **Usanifu wa Mfumo**: Usanifu changamano wa microservices umewekwa
-- [ ] **Uboreshaji wa Violezo**: Violezo vimeboreshwa kwa utendaji na gharama
+#### 🏗️ Sura ya 4: Infrastructure as Code na Uwekaji
+- [ ] **Uundaji wa Kiolezo Maalum**: Umeunda kiolezo cha programu yenye huduma nyingi
+- [ ] **Umilisi wa Bicep**: Umeunda vipengele vya miundombinu vya moduli vinavyoweza kutumika tena
+- [ ] **Uotomatishaji wa Uwekaji**: Umetekeleza hooks za kabla ya/na baada ya uwekaji
+- [ ] **Usanifu wa Mfumo**: Umeweka usanifu changamano wa microservices
+- [ ] **Uboreshaji wa Violezo**: Umeboresha violezo kwa utendaji na gharama
 
-#### 🎯 Sura ya 5: Suluhisho za AI za Mawakala Wengi
-- [ ] **Mapitio ya Usanifu wa Rejareja**: Vipengele vya programu vilivyokosekana vimetambuliwa na utekelezaji na uthibitishaji wake kupangwa
-- [ ] **Ubinafsishaji wa Mawakala**: Tabia za mawakala wa Customer na Inventory zimebadilishwa
-- [ ] **Upanuzi wa Usanifu**: Usawazishaji wa mzigo na upanuzi wa kiotomatiki vimetekelezwa
-- [ ] **Ufuatiliaji wa Uzalishaji**: Ufuatiliaji na arifa za kina zimesanidiwa
-- [ ] **Urekebishaji wa Utendaji**: Utendaji wa mfumo wa mawakala wengi umeboreshwa
+#### 🎯 Sura ya 5: Suluhisho za AI za Wakala Wengi
+- [ ] **Mapitio ya Usanifu wa Rejareja**: Umetambua vipengele vya programu vilivyokosekana na kupanga utekelezaji na uthibitishaji wake
+- [ ] **Urekebishaji wa Wakala**: Umebadilisha tabia za wakala wa Customer na Inventory
+- [ ] **Upanuzi wa Usanifu**: Umetekeleza usawazishaji wa mzigo na upanuzi wa kiotomatiki
+- [ ] **Ufuatiliaji wa Uzalishaji**: Umesanidi ufuatiliaji na arifa za kina
+- [ ] **Urekebishaji wa Utendaji**: Umeboresha utendaji wa mfumo wa mawakala wengi
 
 #### 🔍 Sura ya 6: Uthibitishaji na Upangaji Kabla ya Uwekaji
-- [ ] **Uchambuzi wa Uwezo**: Mahitaji ya rasilimali za programu yamechanganuliwa
-- [ ] **Uboreshaji wa SKU**: Viwango vya huduma vya gharama nafuu vimechaguliwa
-- [ ] **Uotomatiki wa Uthibitishaji**: Hati za ukaguzi kabla ya uwekaji zimetekelezwa
-- [ ] **Upangaji wa Gharama**: Makadirio ya gharama na bajeti za uwekaji zimeandaliwa
-- [ ] **Tathmini ya Hatari**: Hatari za uwekaji zimetambuliwa na kupunguzwa
+- [ ] **Uchambuzi wa Uwezo**: Mahitaji ya rasilimali za programu yalichanganuliwa
+- [ ] **Uboreshaji wa SKU**: Viwango vya huduma vya gharama nafuu vilichaguliwa
+- [ ] **Uendeshaji Otomatiki wa Uthibitishaji**: Hati za ukaguzi kabla ya usambazaji zilitekelezwa
+- [ ] **Upangaji wa Gharama**: Makadirio ya gharama na bajeti za usambazaji ziliandaliwa
+- [ ] **Tathmini ya Hatari**: Hatari za usambazaji zilitambuliwa na kupunguzwa
 
-#### 🚨 Sura ya 7: Kutatua Matatizo na Utatuzi wa Hitilafu
-- [ ] **Ujuzi wa Uchunguzi**: Uwekaji uliovunjwa kimakusudi umetatuliwa kwa mafanikio
-- [ ] **Uchambuzi wa Kumbukumbu za Matukio**: Azure Monitor na Application Insights zimetumika kwa ufanisi
-- [ ] **Urekebishaji wa Utendaji**: Programu zilizokuwa zikifanya kazi polepole zimeboreshwa
-- [ ] **Taratibu za Urejeshaji**: Hifadhi rudufu na urejeshaji baada ya maafa vimetekelezwa
-- [ ] **Usanidi wa Ufuatiliaji**: Ufuatiliaji na arifa za kuzuia matatizo vimeundwa
+#### 🚨 Sura ya 7: Utatuzi wa Matatizo na Urekebishaji wa Hitilafu
+- [ ] **Ujuzi wa Utambuzi**: Usambazaji uliovunjwa kimakusudi ulirekebishwa kwa mafanikio
+- [ ] **Uchambuzi wa Kumbukumbu**: Azure Monitor na Application Insights zilitumika kwa ufanisi
+- [ ] **Urekebishaji wa Utendaji**: Programu zilizokuwa zikifanya kazi polepole ziliboreshwa
+- [ ] **Taratibu za Urejeshaji**: Hifadhi rudufu na urejeshaji wa maafa vilitekelezwa
+- [ ] **Usanidi wa Ufuatiliaji**: Ufuatiliaji na arifa za mapema ziliundwa
 
 #### 🏢 Sura ya 8: Miundo ya Uzalishaji na Biashara
-- [ ] **Usalama wa Biashara**: Miundo ya kina ya usalama imetekelezwa
-- [ ] **Mfumo wa Utawala**: Azure Policy na usimamizi wa rasilimali vimesanidiwa
-- [ ] **Ufuatiliaji wa Juu**: Dashibodi na arifa za kiotomatiki zimeundwa
-- [ ] **CI/Ujumuishaji wa CD**: Mifumo ya uwekaji wa kiotomatiki imejengwa
-- [ ] **Utekelezaji wa Uzingatiaji**: Mahitaji ya uzingatiaji wa biashara yametimizwa
+- [ ] **Usalama wa Biashara**: Miundo kamili ya usalama ilitekelezwa
+- [ ] **Mfumo wa Utawala**: Azure Policy na usimamizi wa rasilimali vilisanidiwa
+- [ ] **Ufuatiliaji wa Kina**: Dashibodi na arifa za kiotomatiki ziliundwa
+- [ ] **CI/Muunganisho wa CD**: Mabomba ya usambazaji wa kiotomatiki yaliundwa
+- [ ] **Utekelezaji wa Uzingatiaji**: Mahitaji ya uzingatiaji wa biashara yalitimizwa
 
 ### Ratiba ya Kujifunza na Hatua Muhimu
 
-#### Wiki 1–2: Kujenga Misingi
-- **Hatua Muhimu**: Weka programu ya kwanza ya AI ukitumia AZD
-- **Uthibitishaji**: Programu inayofanya kazi na kufikiwa kupitia URL ya umma
-- **Ujuzi**: Mifumo ya msingi ya AZD na ujumuishaji wa huduma za AI
+#### Wiki ya 1–2: Kujenga Misingi
+- **Hatua muhimu**: Sambaza programu ya kwanza ya AI ukitumia AZD
+- **Uthibitishaji**: Programu inayofanya kazi inayofikika kupitia URL ya umma
+- **Ujuzi**: Mtiririko wa msingi wa AZD na ujumuishaji wa huduma za AI
 
-#### Wiki 3–4: Umahiri wa Usanidi
-- **Hatua Muhimu**: Uwekaji wa mazingira mengi wenye uthibitishaji salama
-- **Uthibitishaji**: Programu ileile imewekwa kwenye dev/staging/prod
+#### Wiki ya 3–4: Umahiri wa Usanidi
+- **Hatua muhimu**: Usambazaji katika mazingira mengi kwa kutumia uthibitishaji salama
+- **Uthibitishaji**: Programu ileile iliyosambazwa kwenye dev/staging/prod
 - **Ujuzi**: Usimamizi wa mazingira na utekelezaji wa usalama
 
-#### Wiki 5–6: Utaalamu wa Miundombinu
-- **Hatua Muhimu**: Kiolezo maalum cha programu changamano yenye huduma nyingi
-- **Uthibitishaji**: Mwanatimu mwingine ameweka kiolezo kinachoweza kutumika tena
-- **Ujuzi**: Umahiri wa Bicep na uotomatiki wa miundombinu
+#### Wiki ya 5–6: Utaalamu wa Miundombinu
+- **Hatua muhimu**: Kiolezo maalum cha programu changamano yenye huduma nyingi
+- **Uthibitishaji**: Kiolezo kinachoweza kutumiwa tena kilisambazwa na mshiriki mwingine wa timu
+- **Ujuzi**: Umahiri wa Bicep na uendeshaji otomatiki wa miundombinu
 
-#### Wiki 7–8: Utekelezaji wa Juu wa AI
-- **Hatua Muhimu**: Suluhisho la AI la mawakala wengi lililo tayari kwa uzalishaji
-- **Uthibitishaji**: Mfumo unaoshughulikia mzigo wa matumizi halisi ukiwa na ufuatiliaji
+#### Wiki ya 7–8: Utekelezaji wa Kina wa AI
+- **Hatua muhimu**: Suluhisho la AI la mawakala wengi lililo tayari kwa uzalishaji
+- **Uthibitishaji**: Mfumo unaoshughulikia mzigo wa matumizi halisi pamoja na ufuatiliaji
 - **Ujuzi**: Uratibu wa mawakala wengi na uboreshaji wa utendaji
 
-#### Wiki 9–10: Utayari wa Uzalishaji
-- **Hatua Muhimu**: Uwekaji wa kiwango cha biashara unaozingatia kikamilifu mahitaji yote
+#### Wiki ya 9–10: Maandalizi ya Uzalishaji
+- **Hatua muhimu**: Usambazaji wa kiwango cha biashara wenye uzingatiaji kamili
 - **Uthibitishaji**: Umepita ukaguzi wa usalama na ukaguzi wa uboreshaji wa gharama
-- **Ujuzi**: Utawala, ufuatiliaji na CI/Ujumuishaji wa CD
+- **Ujuzi**: Utawala, ufuatiliaji na CI/Muunganisho wa CD
 
-### Tathmini na Uthibitishaji
+### Tathmini na Uthibitishaji wa Umahiri
 
 #### Mbinu za Kuthibitisha Maarifa
-1. **Utekelezaji wa Vitendo**: Programu zinazofanya kazi kwa kila sura
+1. **Usambazaji wa Vitendo**: Programu zinazofanya kazi kwa kila sura
 2. **Mapitio ya Msimbo**: Tathmini ya ubora wa violezo na usanidi
-3. **Utatuzi wa Matatizo**: Matukio ya utatuzi na suluhu zake
-4. **Kufundishana na Wenzako**: Eleza dhana kwa wanafunzi wengine
+3. **Utatuzi wa Matatizo**: Matukio na suluhisho za utatuzi wa matatizo
+4. **Kufundisha Wenzako**: Eleza dhana kwa wanafunzi wengine
 5. **Mchango kwa Jumuiya**: Shiriki violezo au maboresho
 
-#### Matokeo ya Maendeleo ya Kitaaluma
-- **Miradi ya Kwingineko**: Mazoezi ya ujifunzaji kuhusu utekelezaji na usanifu; utayari wa uzalishaji unahitaji utekelezaji na mapitio tofauti
-- **Ujuzi wa Kiufundi**: Utaalamu wa AZD na utekelezaji wa AI unaozingatia viwango vya sekta
-- **Uwezo wa Kutatua Matatizo**: Utatuzi wa matatizo na uboreshaji huru
+#### Matokeo ya Maendeleo ya Kitaalamu
+- **Miradi ya Kwingineko**: Usambazaji wa kujifunzia na mazoezi ya usanifu; utayari wa uzalishaji unahitaji utekelezaji na mapitio tofauti
+- **Ujuzi wa Kiufundi**: Utaalamu wa AZD na usambazaji wa AI unaofuata viwango vya sekta
+- **Uwezo wa Kutatua Matatizo**: Utatuzi na uboreshaji huru wa matatizo
 - **Kutambuliwa na Jumuiya**: Ushiriki hai katika jumuiya ya wasanidi programu wa Azure
-- **Maendeleo ya Kazi**: Ujuzi unaotumika moja kwa moja katika kazi za wingu na AI
+- **Maendeleo ya Kazi**: Ujuzi unaotumika moja kwa moja katika majukumu ya wingu na AI
 
 #### Vipimo vya Mafanikio
-- **Kiwango cha Mafanikio ya Utekelezaji**: >Utekelezaji uliofanikiwa kwa kiwango cha 95%
-- **Muda wa Kutatua Matatizo**: <Dakika 30 kwa matatizo ya kawaida
-- **Uboreshaji wa Utendaji**: Maboresho yanayoonekana katika gharama na utendaji
-- **Mapitio ya Usalama**: Andika vidhibiti na mapungufu yaliyosalia ikilinganishwa na mahitaji ya shirika lako; kukamilisha kozi hakuthibitishi uzingatiaji wa kanuni
+- **Kiwango cha Mafanikio ya Usambazaji**: >95% ya usambazaji uliofanikiwa
+- **Muda wa Utatuzi wa Matatizo**: <Dakika 30 kwa matatizo ya kawaida
+- **Uboreshaji wa Utendaji**: Maboresho yanayoweza kuonyeshwa katika gharama na utendaji
+- **Ukaguzi wa Usalama**: Andika vidhibiti na mapengo yaliyosalia ikilinganishwa na mahitaji ya shirika lako; kukamilisha kozi hakuthibitishi uzingatiaji
 - **Uhamishaji wa Maarifa**: Uwezo wa kuwashauri wasanidi programu wengine
 
-### Kuendelea Kujifunza na Kushiriki katika Jumuiya
+### Kuendelea Kujifunza na Kushiriki na Jumuiya
 
-#### Endelea Kusasishwa
-- **Masasisho ya Azure**: Fuatilia madokezo ya matoleo ya Azure Developer CLI
+#### Endelea Kufuatilia Mabadiliko
+- **Masasisho ya Azure**: Fuatilia maelezo ya matoleo ya Azure Developer CLI
 - **Matukio ya Jumuiya**: Shiriki katika matukio ya wasanidi programu wa Azure na AI
-- **Nyaraka**: Changia nyaraka na mifano ya jumuiya
+- **Nyaraka**: Changia nyaraka na mifano kwa jumuiya
 - **Mzunguko wa Maoni**: Toa maoni kuhusu maudhui ya kozi na huduma za Azure
 
 #### Maendeleo ya Kazi
-- **Mtandao wa Kitaaluma**: Wasiliana na wataalamu wa Azure na AI
-- **Fursa za Uwasilishaji**: Wasilisha ulichojifunza kwenye makongamano au mikutano ya jumuiya
+- **Mtandao wa Kitaalamu**: Wasiliana na wataalamu wa Azure na AI
+- **Fursa za Kuzungumza**: Wasilisha yale uliyojifunza kwenye mikutano au vikao vya jumuiya
 - **Mchango kwa Programu Huria**: Changia violezo na zana za AZD
 - **Ushauri**: Waongoze wasanidi programu wengine katika safari yao ya kujifunza AZD
 
 ---
 
-**Uelekezaji wa Sura:**
-- **📚 Ukurasa wa Mwanzo wa Kozi**: [AZD kwa Wanaoanza](../README.md)
+**Urambazaji wa Sura:**
+- **📚 Mwanzo wa Kozi**: [AZD kwa Wanaoanza](../README.md)
 - **📖 Anza Kujifunza**: [Sura ya 1: Misingi na Mwanzo wa Haraka](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Ufuatiliaji wa Maendeleo**: Fuatilia maendeleo yako katika mfumo huu wa kina wa kujifunza wenye sura 8
-- **🤝 Jumuiya**: [Discord ya Azure](https://discord.gg/microsoft-azure) kwa usaidizi na majadiliano
+- **🎯 Ufuatiliaji wa Maendeleo**: Fuatilia maendeleo yako katika mfumo kamili wa kujifunza wa sura 8
+- **🤝 Jumuiya**: [Azure Discord](https://discord.gg/microsoft-azure) kwa usaidizi na majadiliano
 
-**Ufuatiliaji wa Maendeleo ya Masomo**: Tumia mwongozo huu uliopangwa ili kuimudu Azure Developer CLI kupitia ujifunzaji wa hatua kwa hatua, wa vitendo, wenye matokeo yanayopimika na manufaa ya maendeleo ya kitaaluma.
+**Ufuatiliaji wa Maendeleo ya Masomo**: Tumia mwongozo huu uliopangwa vizuri ili kupata umahiri wa Azure Developer CLI kupitia mafunzo ya hatua kwa hatua na ya vitendo, yenye matokeo yanayopimika na manufaa ya maendeleo ya kitaalamu.
 
 ---
 

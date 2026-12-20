@@ -1,19 +1,21 @@
-# Kapitel 1: Fundament & Hurtig Start
+# Kapitel 1: Grundlag og hurtig start
 
-**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱️ Varighed**: 75-120 minutter inklusive den første udrulning; yderligere øvelser tager længere tid | **⭐ Kompleksitet**: Begynder
+**📚 Kursus**: [AZD for begyndere](../../README.md) | **⏱Varighed**: 75-120 minutter inklusive den første udrulning; yderligere øvelser tager længere tid | **⭐ Sværhedsgrad**: Begynder
 
 ---
 
 ## Oversigt
 
-Dette kapitel introducerer Azure Developer CLI (azd) grundlæggende. Du vil lære kernekoncepter, installere værktøjerne og udrulle din første applikation til Azure.
+Dette kapitel introducerer Azure Developer CLI (azd) grundlæggende funktioner. Du lærer de grundlæggende begreber, installerer værktøjerne og udruller din første applikation til Azure.
 
-> Kommando- og konfigurationsgennemgang mål: `azd 1.37.2` (november 2026). Live Azure-provisionering blev ikke kørt under gennemgangen.
+> **Gennemgangens omfang:** Kapitlets kommandoer blev gennemgået i forhold til `azd 1.37.2` i november.
+> Den separate [validering af eksemplet i december](../../examples/VALIDATION.md) bruger
+> `azd 1.40.2` og omfatter udvalgte livekontroller i Azure, ikke alle lektionsfragmenter.
 
 ## Læringsmål
 
-Ved at gennemføre dette kapitel vil du:
-- Forstå hvad Azure Developer CLI er, og hvordan det adskiller sig fra Azure CLI
+Når du har gennemført dette kapitel, kan du:
+- Forstå, hvad Azure Developer CLI er, og hvordan det adskiller sig fra Azure CLI
 - Installere og konfigurere AZD på din platform
 - Udrulle din første applikation til Azure med `azd up`
 - Rydde op i ressourcer med `azd down`
@@ -24,17 +26,17 @@ Ved at gennemføre dette kapitel vil du:
 
 | # | Lektion | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [AZD Basics](azd-basics.md) | Kernekoncepter, terminologi og projektstruktur | 15 min |
-| 2 | [Installation & Setup](installation.md) | Platform-specifikke installationsvejledninger | 10 min |
-| 3 | [Dit Første Projekt](first-project.md) | Praktisk: Udrul en webapp til Azure | 20 min |
-| 4 | [Bring Your Own App](bring-your-own-app.md) | Tilføj azd til et eksisterende projekt, du allerede har | 15 min |
-| 5 | [Dev Containers & Codespaces](dev-containers.md) | Reproducerbare azd-miljøer med dev containere | 15 min |
+| 1 | [Grundlæggende om AZD](azd-basics.md) | Grundlæggende begreber, terminologi og projektstruktur | 15 min. |
+| 2 | [Installation og konfiguration](installation.md) | Installationsvejledninger til specifikke platforme | 10 min. |
+| 3 | [Dit første projekt](first-project.md) | Praktisk øvelse: Udrul en webapp til Azure | 20 min. |
+| 4 | [Brug din egen app](bring-your-own-app.md) | Føj azd til et eksisterende projekt, du allerede har | 15 min. |
+| 5 | [Dev-containere og Codespaces](dev-containers.md) | Reproducerbare azd-miljøer med dev-containere | 15 min. |
 
 ---
 
-## ✅ Start Her: Bekræft Din Opsætning
+## ✅ Start her: Kontrollér din konfiguration
 
-Før du begynder, bekræft at din lokale maskine er klar til Kapitel 1-skabelonen:
+Før du går i gang, skal du sikre dig, at din lokale maskine er klar til skabelonen i kapitel 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Før du begynder, bekræft at din lokale maskine er klar til Kapitel 1-skabelone
 bash ./validate-setup.sh
 ```
 
-Hvis scriptet rapporterer manglende værktøjer, ret disse først og fortsæt derefter med kapitlet.
+Hvis scriptet melder om manglende værktøjer, skal du først installere dem og derefter fortsætte med kapitlet.
 
 ---
 
-## 🚀 Hurtig Start
+## 🚀 Hurtig start
+
+Kør disse Bash-kommandoer fra rodmappen i repositoryet, mens Docker kører. Brug det
+vedligeholdte lokale Flask-eksempel; de ældre todo-skabeloner er arkiveret.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Forventet sundhedsrespons: HTTP 200 med `"status": "healthy"`. Følg
+[eksempelvejledningen](../../../../examples/container-app/simple-flask-api) for CRUD-kontroller.
+Bekræft, at ressourcerne er fjernet i Azure; brug ikke force eller purge som standard.
 
 ---
 
-## ✅ Succes Kriterier
+## ✅ Succeskriterier
 
-Efter at have gennemført dette kapitel, bør du kunne:
+Når du har gennemført dette kapitel, bør du kunne:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,15 +101,15 @@ azd down --force --purge # Cleans up resources
 
 | Retning | Kapitel |
 |-----------|---------|
-| **Næste** | [Kapitel 2: AI-First Udvikling](../chapter-02-ai-development/README.md) |
+| **Næste** | [Kapitel 2: AI-først-udvikling](../chapter-02-ai-development/README.md) |
 | **Spring til** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [Kommando Hurtigguide](../../resources/cheat-sheet.md)
-- [FAQ](../../resources/faq.md)
+- [Kommandooversigt](../../resources/cheat-sheet.md)
+- [Ofte stillede spørgsmål](../../resources/faq.md)
 - [Ordliste](../../resources/glossary.md)
 
 ---

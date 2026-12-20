@@ -1,14 +1,16 @@
 # 第 5 章：多代理程式 AI 解決方案
 
-**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 2-3 小時 | **⭐ 複雜度**: 進階
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 課程時間**: 2–3 小時 | **⭐ 難度**: 進階
 
 ---
 
 ## 概觀
 
-本章涵蓋進階多代理程式架構模式、代理程式協調，以及適用於複雜情境的正式環境就緒 AI 部署。
+本章涵蓋進階多代理程式架構模式、代理程式協調，以及生產環境部署所需的設計工作。
 
-> 命令指南已對照發布的 `azd 1.37.2` 參考資料進行審查。未執行雲端部署。
+> **檢閱範圍:** 本章命令指南已依據 `azd 1.37.2`
+> 於 11 月檢閱。該 [12 月範例驗證](../../examples/VALIDATION.md)
+> 使用 `azd 1.40.2`；零售模型呼叫並不能證明多代理程式應用程式可正常運作。
 
 ## 學習目標
 
@@ -16,7 +18,7 @@
 - 了解多代理程式架構模式
 - 部署協調式 AI 代理程式系統
 - 實作代理程式對代理程式通訊
-- 建置正式環境就緒的多代理程式解決方案
+- 在正式環境部署前，確認實作與作業需求
 
 ---
 
@@ -24,11 +26,11 @@
 
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [多代理程式基礎](multi-agent-basics.md) | 實作練習：使用 `azd up` 部署可運作的多代理程式應用程式 | 45 分鐘 |
-| 2 | [協調模式](../chapter-06-pre-deployment/coordination-patterns.md) | 代理程式協調策略（於第 6 章接續） | 30 分鐘 |
-| 3 | [ARM 範本部署](../../examples/retail-multiagent-arm-template/README.md) | 一鍵部署範例 | 30 分鐘 |
+| 1 | [多代理程式基礎](multi-agent-basics.md) | 實作：使用以下項目部署可運作的多代理程式應用程式 `azd up` | 45 分鐘 |
+| 2 | [協調模式](../chapter-06-pre-deployment/coordination-patterns.md) | 代理程式協調策略 (將於第 6 章繼續) | 30 分鐘 |
+| 3 | [ARM 範本部署](../../examples/retail-multiagent-arm-template/README.md) | 基礎架構雛形與合成模型檢查；不包含代理程式應用程式 | 視方案而定 |
 
-> **從課程 1 開始。** 這是本章中唯一完整的實作部署課程。課程 2 位於第 6 章（與部署前規劃共用），而 [零售多代理程式解決方案](../../examples/retail-scenario.md) 是架構藍圖——設計參考，而非單一命令範本。
+> **從第 1 課開始.** 這是本章唯一可完整動手操作並部署的課程。第 2 課位於第 6 章 (此內容與部署前規劃共用)，而 [零售多代理程式解決方案](../../examples/retail-scenario.md) 是一份架構藍圖，也就是設計參考資料，而不是一鍵部署範本。
 
 ---
 
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **該採用哪種方式？** 使用 `azd init --template` 從可運作的範例開始。可互動地使用 `azd ai agent init`，或使用 `azd ai agent init --template <path-to-azure.yaml>` 採用目前的代理程式專案。如需版本需求及從評估版遷移的資訊，請參閱 [AZD AI CLI 參考資料](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)。
+> **哪種方式?** 使用 `azd init --template` 從可運作的範例開始。使用 `azd ai agent init` 進行互動操作，或 `azd ai agent init --template <path-to-azure.yaml>` 採用目前的代理程式專案。請參閱 [AZD AI CLI 參考資料](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 以了解版本需求與評估遷移資訊。
 
-請在不同的空資料夾中執行這些替代方案。GA Foundry 工作流程需要 `azd >= 1.37.0`；其互動流程不會產生協調課程中的自訂 Service Bus 管線。如需本機測試、程式碼部署，以及新專案與重複使用專案的清理方式，請依照[代管代理程式逐步指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)操作。
+請在不同的空資料夾中分別執行這些替代方案。GA Foundry 工作流程需要 `azd >= 1.37.0`；其互動流程不會產生協調課程中的自訂 Service Bus 管線。如需本機測試、程式碼部署，以及新專案與重複使用專案的清理方式，請依照 [託管代理程式逐步指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -63,22 +65,24 @@ graph TD
 
 ## 🎯 精選解決方案：零售多代理程式
 
-[零售多代理程式解決方案](../../examples/retail-scenario.md)展示了：
+此 [零售多代理程式解決方案](../../examples/retail-scenario.md) 提出
+以下架構；這些代理程式並未透過其佔位
+容器實作：
 
-- <strong>客戶代理程式</strong>：處理使用者互動與偏好設定
-- <strong>庫存代理程式</strong>：管理庫存與訂單處理
-- <strong>協調器</strong>：協調各代理程式之間的運作
-- <strong>共用記憶體</strong>：跨代理程式的內容管理
+- <strong>客戶代理程式</strong>: 處理使用者互動與偏好設定
+- <strong>庫存代理程式</strong>: 管理庫存與訂單處理
+- <strong>協調器</strong>: 協調各代理程式之間的作業
+- <strong>共享記憶體</strong>: 跨代理程式的脈絡管理
 
 ### 使用的服務
 
 | 服務 | 用途 |
 |---------|---------|
-| Microsoft Foundry Models | 語言理解 |
+| Microsoft Foundry 模型 | 語言理解 |
 | Azure AI Search | 產品目錄 |
 | Cosmos DB | 代理程式狀態與記憶體 |
-| Container Apps | 代理程式代管 |
-| Application Insights | 監控 |
+| Container Apps | 代理程式託管 |
+| Application Insights | 監視 |
 
 ---
 
@@ -86,8 +90,8 @@ graph TD
 
 | 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第 4 章：基礎結構](../chapter-04-infrastructure/README.md) |
-| <strong>下一章</strong> | [第 6 章：部署前準備](../chapter-06-pre-deployment/README.md) |
+| <strong>上一章</strong> | [第 4 章：基礎架構](../chapter-04-infrastructure/README.md) |
+| <strong>下一章</strong> | [第 6 章：部署前](../chapter-06-pre-deployment/README.md) |
 
 ---
 

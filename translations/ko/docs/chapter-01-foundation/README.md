@@ -1,22 +1,24 @@
 # 1장: 기초 및 빠른 시작
 
-**📚 코스**: [초보자를 위한 AZD](../../README.md) | **⏱️ 소요 시간**: 첫 배포 포함 75-120분; 추가 연습은 더 오래 걸릴 수 있음 | **⭐ 난이도**: 초급
+**📚 강좌**: [초보자를 위한 AZD](../../README.md) | **⏱️ 소요 시간**: 첫 배포를 포함해 75~120분. 추가 실습에는 더 많은 시간이 걸립니다 | **⭐ 난이도**: 초급
 
 ---
 
 ## 개요
 
-이 장에서는 Azure Developer CLI(azd)의 기본을 소개합니다. 핵심 개념을 배우고 도구를 설치한 후 첫 애플리케이션을 Azure에 배포합니다.
+이 장에서는 Azure Developer CLI (azd) 의 기초를 소개합니다. 핵심 개념을 배우고 도구를 설치한 다음 첫 애플리케이션을 Azure에 배포합니다.
 
-> 명령어 및 구성 검토 대상: `azd 1.37.2` (2026년 11월). 검토 중 라이브 Azure 프로비저닝은 실행되지 않았습니다.
+> **검토 범위:** 이 장의 명령은 다음을 기준으로 검토했습니다 `azd 1.37.2` 11월에.
+> 별도로 진행된 [12월 샘플 검증](../../examples/VALIDATION.md) 에서는
+> `azd 1.40.2` 를 사용하며, 모든 강의 조각이 아니라 일부 항목에 대해 선택적으로 Azure 실시간 검사를 수행합니다.
 
 ## 학습 목표
 
-이 장을 완료하면 다음을 수행할 수 있습니다:
-- Azure Developer CLI가 무엇이며 Azure CLI와 어떻게 다른지 이해하기
-- 플랫폼에 AZD 설치 및 구성하기
-- `azd up`로 Azure에 첫 애플리케이션 배포하기
-- `azd down`로 리소스 정리하기
+이 장을 마치면 다음을 할 수 있습니다.
+- Azure Developer CLI가 무엇인지, Azure CLI와 어떻게 다른지 이해하기
+- 사용 중인 플랫폼에 AZD 설치 및 구성하기
+- 다음을 사용해 첫 애플리케이션을 Azure에 배포하기 `azd up`
+- 다음을 사용해 리소스 정리하기 `azd down`
 
 ---
 
@@ -26,15 +28,15 @@
 |---|--------|-------------|------|
 | 1 | [AZD 기초](azd-basics.md) | 핵심 개념, 용어 및 프로젝트 구조 | 15분 |
 | 2 | [설치 및 설정](installation.md) | 플랫폼별 설치 가이드 | 10분 |
-| 3 | [첫 번째 프로젝트](first-project.md) | 실습: 웹 앱을 Azure에 배포 | 20분 |
-| 4 | [기존 앱 가져오기](bring-your-own-app.md) | 이미 보유한 프로젝트에 azd 추가하기 | 15분 |
-| 5 | [개발 컨테이너 & 코드스페이스](dev-containers.md) | 개발 컨테이너로 재현 가능한 azd 환경 만들기 | 15분 |
+| 3 | [첫 프로젝트](first-project.md) | 실습: 웹 앱을 Azure에 배포 | 20분 |
+| 4 | [기존 앱 가져오기](bring-your-own-app.md) | 이미 보유한 기존 프로젝트에 azd 추가 | 15분 |
+| 5 | [개발 컨테이너 및 Codespaces](dev-containers.md) | 개발 컨테이너를 사용한 재현 가능한 azd 환경 | 15분 |
 
 ---
 
-## ✅ 시작하기: 설정 검증
+## ✅ 여기서 시작: 설정 확인
 
-시작하기 전에 로컬 머신이 1장 템플릿 준비가 되었는지 확인하세요:
+시작하기 전에 로컬 컴퓨터가 1장 템플릿을 사용할 준비가 되었는지 확인하세요.
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@
 bash ./validate-setup.sh
 ```
 
-스크립트에서 누락된 도구가 보고되면 먼저 해결한 후 장을 계속 진행하세요.
+스크립트에서 누락된 도구를 알리면 먼저 해당 도구를 설치한 후 이 장을 계속 진행하세요.
 
 ---
 
 ## 🚀 빠른 시작
+
+Docker를 실행한 상태에서 저장소 루트에서 다음 Bash 명령을 실행하세요. 다음을 사용하세요.
+관리되는 로컬 Flask 샘플. 이전 todo 템플릿은 보관 처리되었습니다.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+예상되는 상태 응답: HTTP 200과 `"status": "healthy"`를 확인하세요. CRUD 검사를 하려면
+[샘플 가이드](../../../../examples/container-app/simple-flask-api) 를 따르세요.
+Azure에서 리소스가 제거되었는지 확인하세요. 기본적으로 force나 purge를 사용하지 마세요.
 
 ---
 
 ## ✅ 성공 기준
 
-이 장을 완료하면 다음을 수행할 수 있어야 합니다:
+이 장을 마치면 다음을 할 수 있어야 합니다.
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -97,8 +108,8 @@ azd down --force --purge # Cleans up resources
 
 ## 📖 관련 자료
 
-- [명령어 요약](../../resources/cheat-sheet.md)
-- [자주 묻는 질문](../../resources/faq.md)
+- [명령어 요약표](../../resources/cheat-sheet.md)
+- [FAQ](../../resources/faq.md)
 - [용어집](../../resources/glossary.md)
 
 ---

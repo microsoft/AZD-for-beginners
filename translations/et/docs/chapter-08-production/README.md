@@ -1,25 +1,29 @@
-# 8. peatükk: Tootmise ja ettevõtete mustrid
+# Peatükk 8: Tootmis- ja ettevõttemustrid
 
-**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 2-3 tundi | **⭐ Keerukus**: Täiustatud
+**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱Kestus**: 2–3 tundi | **⭐ Keerukus**: Edasijõudnud
 
 ---
 
 ## Ülevaade
 
-See peatükk käsitleb ettevõttele valmis juurutamise mustreid, turvamistamist, jälgimist ja tootmise AI töökoormuste kulude optimeerimist.
+Selles peatükis käsitletakse ettevõttekeskkonnaks valmis juurutusmustreid, turbe tugevdamist, seiret ja tootmiskeskkonna tehisintellekti töökoormuste kulude optimeerimist.
 
-See on arhitektuuriviide, mitte täielik juurutamiseks valmis tootmismall. Näited jätavad välja integratsiooni üksikasjad, mis tuleb teie rakenduses lisada ja testida; kontrollnimekirja lugemine ei tõenda tootmisvalmidust.
+See on arhitektuuriline viitematerjal, mitte täielik juurutatav tootmismall. Näidetest on välja jäetud integratsiooni üksikasjad, mille peate oma rakenduses lisama ja testima; kontroll-loendi lugemine ei tõenda tootmiskeskkonna valmisolekut.
 
-> **Foundry GA uuendus (2026-11-09):** Kasutage Foundry töövoo jaoks `azd >= 1.37.0` ja üldiselt kättesaadavat `microsoft.foundry` 1.0 komplekti; hindamised installitakse eraldi. Vaadake [väljalaske ulatust ja migratsiooni](production-ai-practices.md#recent-release-changes-and-fixes) ja [autentimisega torujuhtme näidet](production-ai-practices.md#cicd-pipeline-configuration). See on dokumentatsiooni ülevaade, mitte reaalajakontroll juurutamise või valikuliste eelvaate funktsioonide üldise GA staatuse kohta.
+> **Foundry üldkättesaadavuse uuendus (2026-11-09):** Kasutage `azd >= 1.37.0` ja üldkättesaadavat `microsoft.foundry` 1.0 komplekti Foundry töövoo jaoks; hindamised installitakse eraldi. Vaadake [väljalaske ulatust ja migratsiooni](production-ai-practices.md#recent-release-changes-and-fixes) ning [autenditud konveieri näidet](production-ai-practices.md#cicd-pipeline-configuration). See on dokumentatsiooni ülevaatus, mitte juurutuse reaalajas valideerimine ega kõigi valikuliste eelvaatefunktsioonide üldkättesaadavuse kinnitus.
+
+> **Näidistõendid (2026-12-10):** Vaadake [azd 1.40.2 valideerimiskirjet](../../examples/VALIDATION.md)
+> konkreetsete rakenduse reaalajas kontrollide ja allesjäänud puudujääkide kohta. Need kontrollid ei
+> tõenda tootmiskeskkonna valmisolekut, vastupidavust ega siin kirjeldatud mustrite juurutamist.
 
 ## Õpieesmärgid
 
-Selle peatüki läbimisel saate:
-- Juurutada mitmeregioonilisi vastupidavaid rakendusi
+Selle peatüki läbimise järel oskate:
+- Juurutada mitme piirkonna vastupidavaid rakendusi
 - Rakendada ettevõtte turbemustreid
-- Konfigureerida põhjalikku jälgimist
-- Optimeerida kulusid mahus
-- Seada üles CI/CD torujuhtmeid AZD-ga
+- Seadistada põhjalikku seiret
+- Optimeerida kulusid suures mahus
+- Seadistada AZD-ga CI/CD-konveiereid
 
 ---
 
@@ -27,25 +31,25 @@ Selle peatüki läbimisel saate:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Tootmise AI praktikad](production-ai-practices.md) | Ettevõtte juurutuse mustrid | 90 min |
+| 1 | [Tehisintellekti tootmistavad](production-ai-practices.md) | Ettevõtte juurutusmustrid | 90 min |
 
 ---
 
-## 🚀 Tootmise kontrollnimekiri
+## 🚀 Tootmiskeskkonna kontroll-loend
 
-- [ ] Mitmeregiooniline juurutus vastupidavuse jaoks
-- [ ] Haldusega identiteet autentimiseks (ilma võtmeteta)
-- [ ] Application Insights jälgimiseks
-- [ ] Kulude eelarved ja hoiatused konfigureeritud
-- [ ] Turbe skaneerimine lubatud
-- [ ] CI/CD torujuhtme integratsioon
-- [ ] Katastroofide taastamise plaan
+- [ ] Mitme piirkonna juurutus vastupidavuse tagamiseks
+- [ ] Hallatav identiteet autentimiseks (võtmeid pole vaja)
+- [ ] Application Insights seireks
+- [ ] Kulueelarved ja teavitused on seadistatud
+- [ ] Turbe skannimine on lubatud
+- [ ] CI/CD-konveieri integreerimine
+- [ ] Taastamisplaan katastroofi puhuks
 
 ---
 
 ## 🏗️ Arhitektuurimustrid
 
-### Muster 1: Mikroteenused AI
+### Muster 1: tehisintellekt mikroteenustena
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Muster 2: Sündmustepõhine AI
+### Muster 2: sündmustepõhine tehisintellekt
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Turbe parimad praktikad
+## 🔐 Turbe parimad tavad
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -87,16 +91,16 @@ properties: {
 
 | Strateegia | Peamine piirang |
 |----------|---------|
-| Skaala nulli (Container Apps) | Nõuab sobivat päästikut; teised teenused tekitavad siiski kulusid |
-| Kasuta tarbimistasemeid arenduseks | Võrdle valitud teenuse hinnakujundust ja töökoormust |
-| Ajastatud skaala | Skaala toetatud infrastruktuuri/automaadiga |
-| Reserveeringud/ette nähtud võimsus | Ainult kui toetatud; kohustused võivad suurendada seisvaid kulusid |
+| Nullini skaleerimine (Container Apps) | Vajab sobivat päästikut; teised teenused tekitavad endiselt kulusid |
+| Kasutage arenduseks tarbimistasemeid | Võrrelge valitud teenuste hindu ja töökoormust |
+| Ajastatud skaleerimine | Skaleerimine toetatud taristu kaudu/automatiseerimine |
+| Reserveeringud/eelnevalt eraldatud võimsus | Ainult toetuse korral; siduvad lepingud võivad suurendada jõudeoleku kulusid |
 
-Kasutage [täielikku eelarve ressursimustrit](production-ai-practices.md#2-cost-monitoring-and-budgets) kehtiva alguskuupäeva, arvelduspiirkonna, saajate ja õigustega. Eelarve saadab hoiatusi; see ei piira kulutusi. Säästud sõltuvad mõõdetud kasutusest ja ei ole garanteeritud protsendid.
+Kasutage [täielikku eelarveressursi mustrit](production-ai-practices.md#2-cost-monitoring-and-budgets) koos kehtiva alguskuupäeva, arveldusulatuse, saajate ja õigustega. Eelarve saadab teavitusi, kuid ei piira kulutusi. Sääst sõltub mõõdetud ressursikasutusest ja kindlaid protsendimäärasid ei saa garanteerida.
 
 ---
 
-## 📊 Jälgimise seadistamine
+## 📊 Seire seadistamine
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -115,16 +119,16 @@ az monitor metrics list --resource <resource-id>
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [7. peatükk: Tõrkeotsing](../chapter-07-troubleshooting/README.md) |
-| **Kursus lõpetatud** | [Kursuse avaleht](../../README.md) |
+| **Eelmine** | [Peatükk 7: Tõrkeotsing](../chapter-07-troubleshooting/README.md) |
+| **Kursus läbitud** | [Kursuse avaleht](../../README.md) |
 
 ---
 
 ## 📖 Seotud ressursid
 
-- [AI agendid juhend](../chapter-02-ai-development/agents.md)
+- [Tehisintellekti agentide juhend](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Mitmeagendi lahendused](../chapter-05-multi-agent/README.md)
+- [Mitme agendiga lahendused](../chapter-05-multi-agent/README.md)
 - [Mikroteenuste näide](../../examples/microservices/README.md)
 
 ---

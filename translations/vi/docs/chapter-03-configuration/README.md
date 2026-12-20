@@ -1,37 +1,39 @@
-# Chương 3: Cấu Hình & Xác Thực
+# Chương 3: Cấu hình & Xác thực
 
-**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời lượng**: 90-150 phút bao gồm thực hành tích hợp | **⭐ Mức độ**: Trung cấp
+**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời lượng**: 90-150 phút, bao gồm thực hành tích hợp | **⭐ Độ phức tạp**: Trung cấp
 
 ---
 
-## Tổng Quan
+## Tổng quan
 
-Chương này bao gồm cấu hình môi trường, các mẫu xác thực, và các thực hành bảo mật tốt nhất cho triển khai Azure Developer CLI.
+Chương này trình bày cấu hình môi trường, các mô hình xác thực và các biện pháp bảo mật tốt nhất cho hoạt động triển khai bằng Azure Developer CLI.
 
-> Mục tiêu xem xét lệnh và cấu hình: `azd 1.37.2` (Tháng 11 năm 2026). Việc cung cấp Azure trực tiếp không được thực hiện trong quá trình xem xét.
+> **Phạm vi rà soát:** Các lệnh trong chương đã được đối chiếu với `azd 1.37.2` vào tháng 11.
+> Phần riêng biệt [xác thực mẫu tháng 12](../../examples/VALIDATION.md) sử dụng
+> `azd 1.40.2` và bao gồm một số kiểm tra Azure trực tiếp được chọn, chứ không phải mọi phần nội dung bài học.
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
-Khi hoàn thành chương này, bạn sẽ:
-- Thành thạo thứ bậc cấu hình của AZD
-- Quản lý nhiều môi trường (dev, staging, prod)
-- Triển khai xác thực an toàn với managed identities
-- Cấu hình các thiết lập riêng cho từng môi trường
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Nắm vững thứ bậc cấu hình AZD
+- Quản lý nhiều môi trường (phát triển, thử nghiệm, sản xuất)
+- Triển khai xác thực an toàn bằng danh tính được quản lý
+- Cấu hình các thiết lập dành riêng cho từng môi trường
 
 ---
 
 ## 📚 Bài học
 
 | # | Bài học | Mô tả | Thời gian |
-|---|--------|-------------|----------|
-| 1 | [Hướng Dẫn Cấu Hình](configuration.md) | Thiết lập và quản lý môi trường | 30 phút |
-| 2 | [Xác Thực & Bảo Mật](authsecurity.md) | Mẫu managed identity và RBAC | 30 phút |
+|---|--------|-------------|------|
+| 1 | [Hướng dẫn cấu hình](configuration.md) | Thiết lập và quản lý môi trường | 30 phút |
+| 2 | [Xác thực & Bảo mật](authsecurity.md) | Các mô hình danh tính được quản lý và RBAC | 30 phút |
 
 ---
 
-## 🚀 Bắt Đầu Nhanh
+## 🚀 Bắt đầu nhanh
 
-Chạy từ thư mục gốc của **ứng dụng azd đã được khởi tạo**, không phải khoá học. Sử dụng tên môi trường chưa dùng nếu những tên đó đã tồn tại.
+Chạy lệnh từ thư mục gốc của một **ứng dụng azd đã được khởi tạo**, chứ không phải kho lưu trữ khóa học. Hãy dùng tên môi trường chưa được sử dụng nếu các tên này đã tồn tại.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` là minh họa: nó ảnh hưởng đến hạ tầng chỉ khi mẫu của bạn rõ ràng sử dụng nó. Các giá trị `azd env set` thông thường được lưu trữ cục bộ dưới dạng văn bản thuần; chúng không phải là kho bí mật an toàn.
+`SKU_NAME` chỉ mang tính minh họa: nó chỉ ảnh hưởng đến cơ sở hạ tầng nếu mẫu của bạn sử dụng nó một cách tường minh. Các giá trị thông thường `azd env set` được lưu cục bộ dưới dạng văn bản thuần; chúng không phải là nơi lưu trữ bí mật an toàn.
 
 ---
 
-## 🔧 Thứ Bậc Cấu Hình
+## 🔧 Thứ bậc cấu hình
 
-Giữ ba bề mặt cấu hình khác nhau riêng biệt: tùy chọn toàn cục (`azd config`), cấu trúc dự án (`azure.yaml`), và giá trị cho từng môi trường (`azd env`). Các cờ chỉ ghi đè các thiết lập mà chúng thực sự hỗ trợ; không có lớp phủ toàn cục của các biến môi trường tùy ý lên `azure.yaml` hoặc Bicep.
+Hãy phân biệt rõ ba phạm vi cấu hình khác nhau: tùy chọn toàn cục (`azd config`), cấu trúc dự án (`azure.yaml`), và các giá trị theo từng môi trường (`azd env`). Cờ chỉ ghi đè những thiết lập mà chúng thực sự hỗ trợ; không có cơ chế áp dụng chung mọi biến môi trường tùy ý lên `azure.yaml` hoặc Bicep.
 
 ---
 
-## 🔐 Thực Hành Bảo Mật Tốt Nhất
+## 🔐 Các biện pháp bảo mật tốt nhất
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -82,19 +84,19 @@ az login
 
 ---
 
-## 🔗 Điều Hướng
+## 🔗 Điều hướng
 
 | Hướng | Chương |
 |-----------|---------|
-| **Trước** | [Chương 2: Phát Triển AI](../chapter-02-ai-development/README.md) |
-| **Tiếp** | [Chương 4: Hạ Tầng](../chapter-04-infrastructure/README.md) |
+| **Trước** | [Chương 2: Phát triển AI](../chapter-02-ai-development/README.md) |
+| **Tiếp theo** | [Chương 4: Cơ sở hạ tầng](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Tài Nguyên Liên Quan
+## 📖 Tài nguyên liên quan
 
-- [Kiểm Tra Trước Triển Khai](../chapter-06-pre-deployment/README.md)
-- [Khắc Phục Sự Cố](../chapter-07-troubleshooting/common-issues.md)
+- [Kiểm tra trước khi triển khai](../chapter-06-pre-deployment/README.md)
+- [Khắc phục sự cố](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

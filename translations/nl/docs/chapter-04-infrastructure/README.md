@@ -1,22 +1,24 @@
-# Hoofdstuk 4: Infrastructure as Code & Implementatie
+# Hoofdstuk 4: Infrastructuur als code en implementatie
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 2-3 uur lezen; reken extra tijd voor implementatie-oefeningen | **⭐ Complexiteit**: Gemiddeld
+**📚 Cursus**: [AZD voor beginners](../../README.md) | **⏱️ Duur**: 2-3 uur leestijd; trek extra tijd uit voor implementatieoefeningen | **⭐ Complexiteit**: Gemiddeld
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk behandelt Infrastructure as Code (IaC) patronen met Bicep templates, resource provisioning, en implementatiestrategieën met Azure Developer CLI.
+Dit hoofdstuk behandelt patronen voor infrastructuur als code (IaC) met Bicep-sjablonen, het inrichten van resources en implementatiestrategieën met Azure Developer CLI.
 
-> Doel van commando- en configuratiereview: `azd 1.37.2` (november 2026). Live Azure provisioning werd niet uitgevoerd tijdens de review.
+> **Reikwijdte van de controle:** De opdrachten in dit hoofdstuk zijn gecontroleerd aan de hand van `azd 1.37.2` in november.
+> De afzonderlijke [validatie van het voorbeeld in december](../../examples/VALIDATION.md) gebruikt
+> `azd 1.40.2` en omvat geselecteerde livecontroles in Azure, niet elk lesfragment.
 
 ## Leerdoelen
 
-Door dit hoofdstuk af te ronden, zul je:
-- Begrijpen hoe een Bicep template is opgebouwd en de syntaxis
-- Azure resources provisionen met `azd provision`
-- Applicaties deployen met `azd deploy`
-- Blue-green en rolling deployment strategieën implementeren
+Na het voltooien van dit hoofdstuk kun je:
+- De structuur en syntaxis van Bicep-sjablonen begrijpen
+- Azure-resources inrichten met `azd provision`
+- Applicaties implementeren met `azd deploy`
+- Blue-green- en rolling-implementatiestrategieën toepassen
 
 ---
 
@@ -24,20 +26,21 @@ Door dit hoofdstuk af te ronden, zul je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [Resources Provisionen](provisioning.md) | Azure resourcebeheer met AZD | 45 min |
-| 2 | [Implementatie Gids](deployment-guide.md) | Strategieën voor applicatie-implementatie | 45 min |
-| 3 | [Je Eigen Template Schrijven](custom-templates.md) | Opbouwen en publiceren van herbruikbare azd-templates | 30 min |
+| 1 | [Resources inrichten](provisioning.md) | Azure-resources beheren met AZD | 45 min |
+| 2 | [Implementatiehandleiding](deployment-guide.md) | Strategieën voor applicatie-implementatie | 45 min |
+| 3 | [Je eigen sjabloon maken](custom-templates.md) | Herbruikbare azd-sjablonen bouwen en publiceren | 30 min |
 
 ---
 
-## 🚀 Snelle Start
+## 🚀 Snel aan de slag
+
+Gebruik vanuit de hoofdmap van de repository het onderhouden Flask-voorbeeld terwijl Docker actief is.
+Bekijk eerst het voorbeeld en richt daarna alleen resources in en implementeer ze in de leeromgeving van je keuze.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Je kunt ook `azd up` combineert het inrichten en implementeren; voer dit niet uit als
+een aanvullende verplichte stap. Controleer na verificatie `azd down` en bevestig
+de verwijdering van de resources van de geselecteerde omgeving.
 
 ---
 
-## 📁 AZD Projectstructuur
+## 📁 AZD-projectstructuur
 
 ```
 my-project/
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Essentiële Commando's
+## 🔧 Essentiële opdrachten
 
-| Commando | Beschrijving |
+| Opdracht | Beschrijving |
 |---------|-------------|
 | `azd init` | Project initialiseren |
-| `azd provision` | Azure resources aanmaken |
+| `azd provision` | Azure-resources maken |
 | `azd deploy` | Applicatiecode implementeren |
-| `azd up` | provision + deploy |
-| `azd down` | Alle resources verwijderen |
+| `azd up` | inrichten + implementeren |
+| `azd down` | Controleer en verwijder de beheerde resources van de geselecteerde omgeving |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Richting | Hoofdstuk |
 |-----------|---------|
 | **Vorige** | [Hoofdstuk 3: Configuratie](../chapter-03-configuration/README.md) |
-| **Volgende** | [Hoofdstuk 5: Multi-Agent Oplossingen](../chapter-05-multi-agent/README.md) |
+| **Volgende** | [Hoofdstuk 5: Multi-agentoplossingen](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Gerelateerde Bronnen
+## 📖 Gerelateerde bronnen
 
-- [Pre-Deployment Controles](../chapter-06-pre-deployment/README.md)
-- [Container App Voorbeelden](../../examples/container-app/README.md)
-- [Database App Voorbeeld](../../examples/database-app/README.md)
+- [Controles vóór implementatie](../chapter-06-pre-deployment/README.md)
+- [Voorbeelden van container-apps](../../examples/container-app/README.md)
+- [Voorbeeld van een database-app](../../examples/database-app/README.md)
 
 ---
 

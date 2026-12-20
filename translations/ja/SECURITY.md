@@ -1,13 +1,21 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V1.0.0 BLOCK -->
+
 ## セキュリティ
 
-Microsoftは、GitHub組織内のすべてのソースコードリポジトリを含む、ソフトウェア製品およびサービスのセキュリティを真剣に考えています。
+マイクロソフトは、ソフトウェア製品およびサービスのセキュリティを重要視しており、これには
+GitHub組織内のすべてのソースコードリポジトリが含まれます。
 
-**セキュリティ脆弱性を公開のGitHubのIssueで報告しないでください。**
+**セキュリティの脆弱性を公開GitHubのissueで報告しないでください.**
 
-セキュリティ報告に関する情報、場所、連絡先情報、ポリシーについては、Microsoftリポジトリ向けの最新ガイダンスを以下でご確認ください：  
-[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md)
+セキュリティ報告に関する情報、報告先、連絡先、およびポリシーについては、
+Microsoftリポジトリ向けの最新のガイダンスをご確認ください
+[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当社は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

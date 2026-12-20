@@ -1,25 +1,29 @@
-# Kapittel 8: Produksjons- og Enterprise-mønstre
+# Kapittel 8: Produksjons- og virksomhetsmønstre
 
-**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varighet**: 2-3 timer | **⭐ Kompleksitet**: Avansert
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varighet**: 2–3 timer | **⭐ Kompleksitet**: Avansert
 
 ---
 
 ## Oversikt
 
-Dette kapittelet dekker produksjonsklare deployeringsmønstre, sikkerhetshardening, overvåking og kostnadsoptimalisering for AI-arbeidsmengder i produksjon.
+Dette kapittelet dekker distribusjonsmønstre klare for virksomhetsbruk, sikkerhetsforsterkning, overvåking og kostnadsoptimalisering for produksjonsbaserte AI-arbeidsbelastninger.
 
-Dette er en arkitektonisk referanse, ikke en fullstendig deployerbar produksjonssjablo. Eksemplene utelater integrasjonsdetaljer som må leveres og testes i din egen applikasjon; å lese sjekklisten gir ikke sertifisering for produksjonsklarhet.
+Dette er en arkitekturreferanse, ikke en komplett distribuerbar produksjonsmal. Eksemplene utelater integrasjonsdetaljer som må legges til og testes i din egen applikasjon. Gjennomgang av sjekklisten bekrefter ikke at løsningen er klar for produksjon.
 
-> **Foundry GA-oppdatering (2026-11-09):** Bruk `azd >= 1.37.0` og den generelt tilgjengelige `microsoft.foundry` 1.0-pakken for Foundry-workflow; evalueringer installeres separat. Se [release scope and migration](production-ai-practices.md#recent-release-changes-and-fixes) og [authenticated pipeline example](production-ai-practices.md#cicd-pipeline-configuration). Dette er en dokumentasjonsgjennomgang, ikke en live deploy-validering eller generell GA-status for valgfrie forhåndsvisningsfunksjoner.
+> **Oppdatering om Foundry GA (2026-11-09):** Bruk `azd >= 1.37.0` og den generelt tilgjengelige `microsoft.foundry` 1.0-pakken for Foundry-arbeidsflyten. Evalueringer installeres separat. Se [omfang for versjonen og migrering](production-ai-practices.md#recent-release-changes-and-fixes) og [eksempelet på en autentisert pipeline](production-ai-practices.md#cicd-pipeline-configuration). Dette er en dokumentasjonsgjennomgang, ikke validering av en aktiv distribusjon eller en generell GA-status for valgfrie forhåndsversjonsfunksjoner.
+
+> **Eksempeldokumentasjon (2026-12-10):** Se [valideringsoppføringen for azd 1.40.2](../../examples/VALIDATION.md)
+> for konkrete kontroller av aktive applikasjoner og gjenværende mangler. Disse kontrollene
+> bekrefter ikke at løsningen er klar for produksjon, robust eller at mønstrene her er distribuert.
 
 ## Læringsmål
 
-Ved å fullføre dette kapittelet vil du:
-- Deplisere multi-region robuste applikasjoner
-- Implementere enterprise sikkerhetsmønstre
+Når du har fullført dette kapittelet, kan du:
+- Distribuere robuste applikasjoner på tvers av flere regioner
+- Implementere sikkerhetsmønstre for virksomheter
 - Konfigurere omfattende overvåking
 - Optimalisere kostnader i stor skala
-- Sette opp CI/CD-pipelines med AZD
+- Konfigurere CI/CD-pipelines med AZD
 
 ---
 
@@ -27,25 +31,25 @@ Ved å fullføre dette kapittelet vil du:
 
 | # | Leksjon | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Produksjonspraksis for AI](production-ai-practices.md) | Enterprise deployeringsmønstre | 90 min |
+| 1 | [AI-praksis for produksjon](production-ai-practices.md) | Distribusjonsmønstre for virksomheter | 90 min |
 
 ---
 
-## 🚀 Produksjonssjekkliste
+## 🚀 Sjekkliste for produksjon
 
-- [ ] Multi-region deployering for robusthet
+- [ ] Distribusjon i flere regioner for robusthet
 - [ ] Administrert identitet for autentisering (ingen nøkler)
 - [ ] Application Insights for overvåking
-- [ ] Kostnadsbudsjetter og varslinger konfigurert
+- [ ] Kostnadsbudsjetter og varsler konfigurert
 - [ ] Sikkerhetsskanning aktivert
-- [ ] CI/CD pipeline-integrasjon
-- [ ] Katastrofeberedskapsplan
+- [ ] CI/CD-pipelineintegrasjon
+- [ ] Plan for nødgjenoppretting
 
 ---
 
-## 🏗️ Arkitektur-mønstre
+## 🏗️ Arkitekturmønstre
 
-### Mønster 1: Microservices AI
+### Mønster 1: AI-mikrotjenester
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Sikkerhets beste praksiser
+## 🔐 Beste praksis for sikkerhet
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -85,18 +89,18 @@ properties: {
 
 ## 💰 Kostnadsoptimalisering
 
-| Strategi | Hovedbegrensning |
+| Strategi | Viktigste begrensning |
 |----------|---------|
-| Skaler til null (Container Apps) | Krever passende trigger; andre tjenester påløper fortsatt kostnader |
-| Bruk forbruksnivåer for dev | Sammenlign valgt tjenestepris og arbeidsmengde |
-| Planlagt skalering | Skaler via støttet infrastruktur/automatisering |
-| Reserveringer/kapasitetsforsyning | Kun når støttet; forpliktelser kan øke inaktive kostnader |
+| Skaler ned til null (Container Apps) | Krever en egnet utløser; andre tjenester påfører fortsatt kostnader |
+| Bruk forbruksnivåer for utvikling | Sammenlign prisene på de valgte tjenestene og arbeidsbelastningen |
+| Planlagt skalering | Skaler ved hjelp av støttet infrastruktur/automatisering |
+| Reservasjoner/klargjort kapasitet | Bare når det støttes; forpliktelser kan øke kostnadene ved inaktivitet |
 
-Bruk [fullstendig budsjettressursmønster](production-ai-practices.md#2-cost-monitoring-and-budgets) med gyldig startdato, faktureringsomfang, mottakere og tillatelser. Et budsjett sender varsler; det setter ikke en kostnadsgrense. Besparelser avhenger av målt utnyttelse og er ikke garanterte prosenter.
+Bruk [det komplette mønsteret for budsjettressurser](production-ai-practices.md#2-cost-monitoring-and-budgets) med gyldig startdato, faktureringsomfang, mottakere og tillatelser. Et budsjett sender varsler; det begrenser ikke forbruket. Besparelser avhenger av målt utnyttelse og garanteres ikke i prosent.
 
 ---
 
-## 📊 Overvåkingsoppsett
+## 📊 Konfigurering av overvåking
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,16 +120,16 @@ az monitor metrics list --resource <resource-id>
 | Retning | Kapittel |
 |-----------|---------|
 | **Forrige** | [Kapittel 7: Feilsøking](../chapter-07-troubleshooting/README.md) |
-| **Kurs fullført** | [Kurs Hjem](../../README.md) |
+| **Kurset er fullført** | [Kursoversikt](../../README.md) |
 
 ---
 
 ## 📖 Relaterte ressurser
 
-- [AI Agents Guide](../chapter-02-ai-development/agents.md)
+- [Veiledning for AI-agenter](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Multi-Agent Solutions](../chapter-05-multi-agent/README.md)
-- [Microservices Example](../../examples/microservices/README.md)
+- [Løsninger med flere agenter](../chapter-05-multi-agent/README.md)
+- [Eksempel på mikrotjenester](../../examples/microservices/README.md)
 
 ---
 

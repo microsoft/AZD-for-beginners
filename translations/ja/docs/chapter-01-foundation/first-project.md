@@ -1,54 +1,61 @@
-# 初めてのプロジェクト - ハンズオンチュートリアル
+# 初めてのプロジェクト - 実践チュートリアル
 
-**章ナビゲーション:**
-- **📚 コースホーム**: [初心者向けAZD](../../README.md)
+**章のナビゲーション:**
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [インストールとセットアップ](installation.md)
-- **➡️ 次へ**: [独自のアプリを使用する](bring-your-own-app.md)
+- **➡️ 次へ**: [既存のアプリを使用する](bring-your-own-app.md)
 - **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## はじめに
 
-初めてのAzure Developer CLIプロジェクトへようこそ! Reactフロントエンド、Node.js API、Azure Cosmos DBを使用したToDoアプリケーションをデプロイします。テンプレートには従来の名前である `todo-nodejs-mongo`が引き続き使用されていますが、現在のインフラストラクチャではCosmos DB for NoSQLが使われています。名前からデータベースAPIを推測せず、ダウンロードしたREADMEと `infra/` を確認してください。
+Azure Developer CLI を使った初めてのプロジェクトへようこそ! React フロントエンド、Node.js API、Azure Cosmos DB を使用する ToDo アプリケーションをデプロイします。このテンプレートには以前から使われている名前が残っています `todo-nodejs-mongo`。現在のインフラストラクチャでは NoSQL 用 Cosmos DB を使用しているため、ダウンロードした README と `infra/` を確認し、名前からデータベース API を推測しないでください。
 
-> 次のものを参照して確認しました： `azd 1.37.2` および2026年11月時点の公開テンプレート。以下の例ではBashを使用します。JSONの抽出には次のものも必要です： `jq`。Azureへのデプロイには料金が発生するため、この確認では実行していません。
+> レビュー時点 `azd 1.37.2` および公開テンプレートを 2026 年 11 月に確認しました。以下の例では Bash を使用します。JSON の抽出には `jq`も必要です。Azure のデプロイには料金が発生します。このレビューではデプロイを実行していません。
+
+> **アーカイブ済みテンプレートに関する注意 (2026-12-10):** この歴史的な手順で使用している外部 `todo-*` リポジトリ
+> は現在アーカイブされています。依存関係の/ランタイム
+> 互換性は、このコースの現在のサンプルテストでは検証されていません。保守されている初回デプロイ手順については、
+> を参照してください。
+> [ローカル Flask API のチュートリアル](../../examples/container-app/simple-flask-api/README.md).
+> 以下の古いテンプレートコマンドを、現在推奨されている方法として扱わないでください。
 
 ## 学習目標
 
-このチュートリアルを完了すると、次のことができます：
-- テンプレートを使ったazdプロジェクトの初期化ワークフローを習得する
-- Azure Developer CLIのプロジェクト構造と構成ファイルを理解する
-- インフラストラクチャのプロビジョニングを含め、アプリケーションをAzureに完全にデプロイする
-- アプリケーションの更新と再デプロイの戦略を実践する
-- 開発用とステージング用の複数の環境を管理する
-- リソースのクリーンアップとコスト管理の方法を実践する
+このチュートリアルを完了すると、次のことができるようになります。
+- テンプレートを使った azd プロジェクト初期化の手順を習得する
+- Azure Developer CLI のプロジェクト構造と構成ファイルを理解する
+- インフラストラクチャのプロビジョニングを含むアプリケーションの完全な Azure デプロイを実行する
+- アプリケーションの更新と再デプロイの方法を実践する
+- 開発およびステージング用の複数の環境を管理する
+- リソースのクリーンアップとコスト管理の手法を適用する
 
 ## 学習成果
 
-完了後は、次のことができるようになります：
-- テンプレートからazdプロジェクトを自力で初期化し、構成する
-- azdプロジェクトの構造を把握し、効率的に変更する
-- 単一のコマンドでフルスタックアプリケーションをAzureにデプロイする
-- 一般的なデプロイの問題や認証の問題をトラブルシューティングする
-- デプロイ段階に応じた複数のAzure環境を管理する
-- アプリケーション更新のための継続的デプロイワークフローを実装する
+完了すると、次のことができるようになります。
+- テンプレートから azd プロジェクトを自力で初期化し、構成する
+- azd プロジェクトの構造を把握し、効果的に変更する
+- 単一のコマンドでフルスタックアプリケーションを Azure にデプロイする
+- 一般的なデプロイの問題と認証の問題をトラブルシューティングする
+- デプロイの各段階に応じて複数の Azure 環境を管理する
+- アプリケーション更新用の継続的デプロイ ワークフローを実装する
 
 ## はじめに
 
 ### 前提条件チェックリスト
-- ✅ Azure Developer CLIがインストールされている ([インストールガイド](installation.md))
-- ✅ 次のコマンドでAZDの認証が完了している： `azd auth login`
-- ✅ システムにGitがインストールされている
-- ✅ Node.js 22 LTS (またはダウンロードしたテンプレートが要求するサポート対象のバージョン)
+- ✅ Azure Developer CLI がインストールされている ([インストールガイド](installation.md))
+- ✅ 次のコマンドで AZD の認証が完了している `azd auth login`
+- ✅ システムに Git がインストールされている
+- ✅ Node.js 22 LTS (またはダウンロードしたテンプレートで必要とされるサポート対象バージョン)
 - ✅ Visual Studio Code (推奨)
 
-続行する前に、リポジトリのルートからセットアップ検証ツールを実行してください：
+続行する前に、リポジトリのルートからセットアップ検証ツールを実行してください。
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### セットアップの確認
+### セットアップを確認する
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### 必要に応じてAzure CLIの認証を確認する
+### Azure CLI のオプション認証を確認する
 
 ```bash
 az account show
 ```
 
-### Node.jsのバージョンを確認する
+### Node.js のバージョンを確認する
 ```bash
 node --version
 ```
 
-## ステップ1：テンプレートの選択と初期化
+## ステップ 1：テンプレートを選択して初期化する
 
-まず、ReactフロントエンドとNode.js APIバックエンドを含む、人気のToDoアプリケーションテンプレートを使用します。
+まず、React フロントエンドと Node.js API バックエンドを含む、人気の ToDo アプリケーションテンプレートから始めましょう。
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### 何が行われたのか？
-- テンプレートコードがローカルディレクトリにダウンロードされました
-- サービス定義を含む `azure.yaml` ファイルが作成されました
-- インフラストラクチャコードが `infra/` ディレクトリに設定されました
-- 環境構成が作成されました
+### ここで実行されたこと
+- テンプレートコードがローカルディレクトリにダウンロードされた
+- サービス定義を含む `azure.yaml` ファイルが作成された
+- 次のディレクトリにインフラストラクチャコードが設定された `infra/` ディレクトリ
+- 環境構成が作成された
 
-## ステップ2：プロジェクト構造の確認
+## ステップ 2：プロジェクト構造を確認する
 
-azdによって作成されたものを確認しましょう：
+azd が作成したファイルを確認しましょう。
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-次のように表示されます：
+次のものが表示されます。
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,9 +135,9 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### 理解しておくべき主要ファイル
+### 理解しておくべき主なファイル
 
-**azure.yaml** - azdプロジェクトの中心となるファイル：
+**azure.yaml** - azd プロジェクトの中心となるファイル：
 ```bash
 # View the project configuration
 cat azure.yaml
@@ -142,23 +149,23 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## ステップ3：プロジェクトのカスタマイズ (任意)
+## ステップ 3：プロジェクトをカスタマイズする (任意)
 
-デプロイする前に、アプリケーションをカスタマイズできます：
+デプロイの前に、アプリケーションをカスタマイズできます。
 
-### フロントエンドの変更
+### フロントエンドを変更する
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-簡単な変更を加えます：
+簡単な変更を加えてみましょう。
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### 環境変数の構成
+### 環境変数を構成する
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-これら2つのカスタム値はローカルへの保存を示すだけです。標準テンプレートは `WEBSITE_TITLE` や `API_VERSION`を使用しないため、アプリは変わりません。上記のソースを直接編集する操作によって、表示されるタイトルが変わります。
+この 2 つのカスタム値は、ローカルに保存されるだけであることを示しています。標準テンプレートは `WEBSITE_TITLE` も `API_VERSION`も使用しないため、アプリには影響しません。上記のようにソースを明示的に編集すると、表示されるタイトルが変わります。
 
-## ステップ4：Azureへのデプロイ
+## ステップ 4：Azure にデプロイする
 
-いよいよ、すべてをAzureにデプロイします!
+いよいよ、すべてを Azure にデプロイします。!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### デプロイ中に何が起こるのか？
+### デプロイ中に行われること
 
-このワークフローでは、インフラストラクチャをプロビジョニングし、コードをパッケージ化/してデプロイします。正確な順序は、次の設定でカスタマイズできます： `workflows.up` （設定先： `azure.yaml`）。このテンプレートではプロビジョニングの後にデプロイを行います。すべてのテンプレートでフェーズの順序が同じだとは考えないでください。
+このワークフローではインフラストラクチャをプロビジョニングし、/コードをパッケージ化してデプロイします。正確な順序は `workflows.up` 内でカスタマイズできます。 `azure.yaml`このテンプレートでは、プロビジョニングの後にデプロイを行うよう指定されています。すべてのテンプレートで共通のフェーズ順序が適用されるとは限らないため、注意してください。
 
-### 期待される出力
+### 想定される出力
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## ステップ5：アプリケーションのテスト
+## ステップ 5：アプリケーションをテストする
 
-### アプリケーションへのアクセス
-デプロイ出力に表示されたURLをクリックするか、いつでも次のコマンドで取得できます：
+### アプリケーションにアクセスする
+デプロイ出力に表示された URL をクリックするか、いつでも次の方法で取得できます。
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### ToDoアプリのテスト
-1. **ToDo項目を追加する** - 「Add Todo」をクリックしてタスクを入力します
-2. <strong>完了としてマークする</strong> - 完了した項目にチェックを付けます
-3. <strong>項目を削除する</strong> - 不要になったToDoを削除します
+### ToDo アプリをテストする
+1. **ToDo 項目を追加する** - 「Add Todo」をクリックしてタスクを入力する
+2. <strong>完了としてマークする</strong> - 完了した項目にチェックを付ける
+3. <strong>項目を削除する</strong> - 不要になった ToDo を削除する
 
-### アプリケーションの監視
+### アプリケーションを監視する
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ デプロイの確認
+### ✅ デプロイを検証する
 
-次に進む前に、この簡単なチェックリストで実際にすべてが動作することを確認してください。「デプロイに成功した」ことが「アプリが動作する」ことを意味するとは限りません：
+先に進む前に、この簡単なチェックリストを確認して、すべてが実際に動作することを確かめてください。「デプロイ成功」が「アプリが動作する」ことを意味するとは限りません。
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**次の条件を満たしたらデプロイは確認済みです:**
-- ✅ `azd show` にアクセス可能なエンドポイントURLが表示される
-- ✅ ブラウザーでURLをエラーなく開ける
-- ✅ 主な機能が動作する (ToDoの追加/完了/削除)
-- ✅ `azd monitor --logs` に予期しないエラーがなく、リクエストが到着していることが表示される
+**次の状態になれば、デプロイは検証済みです:**
+- ✅ `azd show` アクセス可能なエンドポイント URL が表示される
+- ✅ URL をブラウザーで開いてもエラーが発生しない
+- ✅ 主要機能が動作する (ToDo の追加/完了/ToDo の削除)
+- ✅ `azd monitor --logs` 予期しないエラーなしでリクエストの到着が表示される
 
-いずれかの確認に失敗した場合は、次を参照してください： [第7章：トラブルシューティング](../chapter-07-troubleshooting/README.md).
+いずれかの確認に失敗した場合は、 [第7章：トラブルシューティング](../chapter-07-troubleshooting/README.md).
 
-## ステップ6：変更と再デプロイ
+## ステップ 6：変更を加えて再デプロイする
 
-変更を加えて、更新がどれほど簡単か確認しましょう：
+変更を加えて、どれほど簡単に更新できるか確認しましょう。
 
-### APIの変更
+### API を変更する
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-カスタムレスポンスヘッダーを追加します：
+カスタム応答ヘッダーを追加します。
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### コードの変更のみをデプロイする
+### コードの変更だけをデプロイする
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## ステップ7：複数の環境の管理
+## ステップ 7：複数の環境を管理する
 
-本番環境に反映する前に変更をテストするため、ステージング環境を作成します：
+運用環境に反映する前に変更をテストするため、ステージング環境を作成します。
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## ステップ8：リソースのクリーンアップ
+## ステップ 8：リソースをクリーンアップする
 
-試用が終わったら、継続的な課金を避けるためにクリーンアップします：
+試用が終わったら、継続的な料金を避けるためリソースをクリーンアップします。
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,13 +329,13 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## 従来型アプリとAI搭載アプリ：同じワークフロー
+## 従来型アプリと AI 搭載アプリ：同じワークフロー
 
-ここまでで従来型のWebアプリケーションをデプロイしました。では、Microsoft Foundry Modelsを利用したチャットアプリケーションのような、AI搭載アプリをデプロイする場合はどうでしょうか？
+従来型の Web アプリケーションをデプロイしました。では、Microsoft Foundry Models をバックエンドに使うチャットアプリケーションなど、AI 搭載アプリをデプロイする場合はどうでしょうか。
 
-うれしいことに、 **ワークフローは同じです.**
+朗報です。 **ワークフローは同じです.**
 
-| ステップ | 従来型ToDoアプリ | AIチャットアプリ |
+| 手順 | 従来型 ToDo アプリ | AI チャットアプリ |
 |------|-----------------|-------------|
 | 初期化 (空のディレクトリ) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | 認証 | `azd auth login` | `azd auth login` |
@@ -336,26 +343,26 @@ azd down --environment staging
 | 監視 | `azd monitor` | `azd monitor` |
 | クリーンアップ | `azd down --force --purge` | `azd down --force --purge` |
 
-ライフサイクルのコマンドは同じですが、前提条件は異なります。AIテンプレートでは、モデルへのアクセス、リージョンのクォータ、データ取り込み、追加の構成が必要になる場合があります。デプロイ前にそのREADMEを読んでください。 `azd up` では不足しているアクセス許可やクォータを補うことはできません。
+ライフサイクルのコマンドは同じですが、前提条件は異なります。AI テンプレートでは、モデルへのアクセス、リージョンのクォータ、データの取り込み、追加の構成が必要になる場合があります。デプロイ前に README を確認してください。 `azd up` 不足している権限やクォータを補うことはできません。
 
-これがazdの中心的な原則です： **あらゆるワークロードに同じワークフローを.** このチュートリアルで練習した初期化、デプロイ、監視、再デプロイ、クリーンアップのスキルは、AIアプリケーションやエージェントにも同様に適用できます。
+これが azd の基本原則です。 **1 つのワークフローで、あらゆるワークロードに対応.** このチュートリアルで練習した初期化、デプロイ、監視、再デプロイ、クリーンアップのスキルは、AI アプリケーションやエージェントにも同様に適用できます。
 
 ---
 
 ## 学んだこと
 
-おめでとうございます! 次のことを達成しました：
-- ✅ テンプレートからazdプロジェクトを初期化した
+おめでとうございます! 次のことを無事に完了しました。
+- ✅ テンプレートから azd プロジェクトを初期化した
 - ✅ プロジェクト構造と主要ファイルを確認した
-- ✅ フルスタックアプリケーションをAzureにデプロイした
+- ✅ フルスタックアプリケーションを Azure にデプロイした
 - ✅ コードを変更して再デプロイした
 - ✅ 複数の環境を管理した
 - ✅ リソースをクリーンアップした
 
 ## 🎯 スキル確認演習
 
-### 演習1：別のテンプレートをデプロイする (15分)
-<strong>目標</strong>: azd initとデプロイのワークフローを習得したことを示す
+### 演習 1：別のテンプレートをデプロイする (15 分)
+<strong>目標</strong>: azd init とデプロイのワークフローを習得したことを示す
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**達成基準:**
-- [ ] アプリケーションがエラーなくデプロイされる
-- [ ] ブラウザーでアプリケーションのURLにアクセスできる
-- [ ] アプリケーションが正しく動作する (ToDoの追加/削除)
-- [ ] すべてのリソースを正常にクリーンアップした
+**成功基準:**
+- [ ] エラーなしでアプリケーションがデプロイされる
+- [ ] ブラウザーでアプリケーションの URL にアクセスできる
+- [ ] アプリケーションが正しく動作する (ToDo の追加/ToDo の削除)
+- [ ] すべてのリソースを正常にクリーンアップできる
 
-### 演習2：構成をカスタマイズする (20分)
-<strong>目標</strong>: ローカル環境への値の保存を、実行時の構成と混同せずに練習する
+### 演習 2：構成をカスタマイズする (20 分)
+<strong>目標</strong>: ローカル環境値の保存を練習し、それをランタイム構成と混同しない
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,13 +405,13 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**達成基準:**
-- [ ] カスタム環境が正常に作成された
+**成功基準:**
+- [ ] カスタム環境が正常に作成される
 - [ ] 環境変数を設定し、取得できる
-- [ ] `azd env get-value APP_TITLE` が次の値を出力する： `My Custom Todo App`
-- [ ] コード/インフラストラクチャがこれらの値を使用しない限り、標準アプリが変わらない理由を説明できる
+- [ ] `azd env get-value APP_TITLE` 次を出力する `My Custom Todo App`
+- [ ] コードまたは/インフラストラクチャで使用されない限り、これらの値が標準アプリに影響しない理由を説明できる
 
-### 演習3：複数環境のワークフロー (25分)
+### 演習 3：複数環境のワークフロー (25 分)
 <strong>目標</strong>: 環境管理とデプロイ戦略を習得する
 
 ```bash
@@ -440,27 +447,27 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**達成基準:**
-- [ ] 異なる構成を持つ2つの環境が作成された
-- [ ] 両方の環境が正常にデプロイされた
-- [ ] 次のコマンドで環境を切り替えられる： `azd env select`
-- [ ] 環境変数が環境ごとに異なる
-- [ ] 両方の環境を正常にクリーンアップした
+**成功基準:**
+- [ ] 異なる構成の環境が 2 つ作成される
+- [ ] 両方の環境が正常にデプロイされる
+- [ ] を使って環境を切り替えられる `azd env select`
+- [ ] 環境ごとに環境変数が異なる
+- [ ] 両方の環境を正常にクリーンアップできる
 
-## 📊 学習の進捗
+## 📊 進捗状況
 
-<strong>所要時間</strong>: ~60〜90分  
+<strong>所要時間</strong>: ~60～90 分  
 <strong>習得したスキル</strong>:
-- ✅ テンプレートを使ったプロジェクトの初期化
-- ✅ Azureリソースのプロビジョニング
-- ✅ アプリケーションのデプロイワークフロー
+- ✅ テンプレートベースのプロジェクト初期化
+- ✅ Azure リソースのプロビジョニング
+- ✅ アプリケーションのデプロイ ワークフロー
 - ✅ 環境管理
 - ✅ 構成管理
 - ✅ リソースのクリーンアップとコスト管理
 
-<strong>次のレベルへ</strong>: 高度な構成パターンを学ぶために、 [構成ガイド](../chapter-03-configuration/configuration.md) に進む準備ができました!
+<strong>次のステップ</strong>: 次の内容に進む準備ができました： [構成ガイド](../chapter-03-configuration/configuration.md) 高度な構成パターンを学ぶ!
 
-## よくある問題のトラブルシューティング
+## 一般的な問題のトラブルシューティング
 
 ### 認証エラー
 ```bash
@@ -498,20 +505,20 @@ netstat -an | grep :3100
 
 ## 次のステップ
 
-初めてのプロジェクトが完了したので、次の発展的なトピックを学びましょう：
+初めてのプロジェクトを完了したら、次の高度なトピックを確認しましょう。
 
-### 1. インフラストラクチャのカスタマイズ
+### 1. インフラストラクチャをカスタマイズする
 - [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [データベースインフラストラクチャの追加](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+- [データベースのインフラストラクチャを追加する](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. CI/CDの設定
-- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - 完全なCI/CDワークフロー
-- [Azure Developer CLIドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - パイプライン構成
+### 2. CI をセットアップする/CD
+- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - CI の完全な/CD ワークフロー
+- [Azure Developer CLI のドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - パイプラインの構成
 
 ### 3. 本番環境のベストプラクティス
 - [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - セキュリティ、パフォーマンス、監視
 
-### 4. その他のテンプレートを探す
+### 4. さらにテンプレートを試す
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -528,31 +535,31 @@ azd init --template todo-python-mongo .
 ## その他のリソース
 
 ### 学習資料
-- [Azure Developer CLIドキュメント](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azureアーキテクチャセンター](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Developer CLI のドキュメント](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure アーキテクチャ センター](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### コミュニティとサポート
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure開発者コミュニティ](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Azure Developer CLI の GitHub](https://github.com/Azure/azure-dev)
+- [Azure Developer コミュニティ](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### テンプレートとサンプル
 - [公式テンプレートギャラリー](https://azure.github.io/awesome-azd/)
-- [コミュニティによるテンプレートの提供](https://github.com/Azure/awesome-azd)
-- [ToDoテンプレートのソース](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [コミュニティによるテンプレートの投稿](https://github.com/Azure/awesome-azd)
+- [ToDo テンプレートのソース](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**初めてのazdプロジェクトの完了おめでとうございます!** これで自信を持ってAzure上にすばらしいアプリケーションを構築し、デプロイする準備ができました。
+**初めての azd プロジェクトの完了、おめでとうございます!** これで、自信を持って Azure 上に素晴らしいアプリケーションを構築し、デプロイする準備ができました。
 
 ---
 
-**章ナビゲーション:**
-- **📚 コースホーム**: [初心者向けAZD](../../README.md)
+**章のナビゲーション:**
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [インストールとセットアップ](installation.md)
-- **➡️ 次へ**: [独自のアプリを使用する](bring-your-own-app.md)
+- **➡️ 次へ**: [既存のアプリを使用する](bring-your-own-app.md)
 - **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---

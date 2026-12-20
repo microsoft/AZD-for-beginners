@@ -14,11 +14,11 @@ Négy **alkalmazásmintát** és egy **infrastruktúra vázat** találunk:
 
 | Példa | Helyi megvalósítás | Tanulási fókusz | Szint |
 |---|---|---|---|
-| [Egyszerű Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Konténer telepítés, health checkek, naplók | Kezdő |
-| [Két szolgáltatásos mikroszolgáltatások](../../../examples/container-app/microservices) | Node.js gateway és csak-olvasás Python termékszolgáltatás, Dockerfile-ök, Bicep, `azure.yaml` | Belső HTTPS kommunikáció, önálló skálázás | Középhaladó |
-| [Adatbázis alkalmazás](../../../examples/database-app) | Flask olvasó API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL kapcsolódás, inicializálás, naplók | Középhaladó |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Helyi Python CLI, Azure OpenAI és Key Vault Bicep, kizárólag infrastruktúra `azure.yaml` | Modell ellátás, chat előzmények, token becslések | Középhaladó |
-| [Kiskereskedelmi infrastruktúra](../../../examples/retail-multiagent-arm-template) | ARM sablon, paraméterek, Bash telepítő script; csak **hello-world konténerek** | Infrastruktúra egy jövőbeli multi-agent alkalmazáshoz | Haladó |
+| [Egyszerű Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Konténertelepítés, probe-ok, naplók | Kezdő |
+| [Két szolgáltatásból álló mikroszolgáltatás-architektúra](../../../examples/container-app/microservices) | Node.js-átjáró és csak olvasásra szolgáló Python-termékszolgáltatás, Dockerfile-ok, Bicep, `azure.yaml` | Belső HTTPS-kommunikáció, egymástól független skálázás | Középhaladó |
+| [Adatbázis-alkalmazás](../../../examples/database-app) | Flask olvasási API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL-kapcsolat, inicializálás, naplók | Középhaladó |
+| [Azure OpenAI-csevegés](../../../examples/azure-openai-chat) | Helyi Python CLI, jelszó nélküli Foundry-fiók/projekt/modell Bicep, kizárólag infrastruktúra `azure.yaml` | Entra-hitelesítés, v1 Responses, csevegési előzmények | Középhaladó |
+| [Kiskereskedelmi infrastruktúra](../../../examples/retail-multiagent-arm-template) | ARM-sablon, paraméterek, Bash-telepítési szkript; **csak hello-world konténerek** | Infrastruktúra egy jövőbeli többügynökös alkalmazáshoz | Haladó |
 
 A [kiskereskedelmi forgatókönyv](retail-scenario.md) egy **architektúra tervrajz**, nem egy
 teljes multi-agent megvalósítás. Nem tartalmaz kiskereskedelmi ügynök kódot, chat felületet,
@@ -27,6 +27,20 @@ router API-t, kereső adat-pipeline-t, értékelő CLI-t, automatikus átváltá
 
 A [mikroszolgáltatások áttekintése](microservices/README.md) a futtatható
 két szolgáltatás mintára mutat; ez nem egy külön telepítési könyvtár.
+
+## Mit validáltak
+
+A [2026. december 10-i validációs feljegyzés](VALIDATION.md) sorolja fel a pontos ellenőrzéseket
+minden, az azd 1.40.2-t használó helyi alkalmazáshoz. Ezek közé tartoznak a valódi HTTP-ellenőrzések,
+a jelszó nélküli modellhívások, az SQL-adatmegőrzés és a felügyelt identitás ellenőrzései, valamint
+a szolgáltatások közötti telemetria ott, ahol megvalósították. A csevegőalkalmazás továbbra is egy
+Azure-t hívó helyi CLI, nem pedig hosztolt webalkalmazás.
+
+A Retail esetében sikeres készlet- és embedding-inferencia-bizonyítékok állnak rendelkezésre, de a
+teljes, több régióra kiterjedő váz továbbra is blokkolva van, és nem áll rendelkezésre működő ügynökalkalmazás.
+A teljes dev-container image build is sikeres, és dokumentált
+az alapértelmezett post-create csomaghálózati korlátozás. A forrás-buildet és az image
+buildet, az élő szolgáltatás ellenőrzését és a teljes Azure-telepítést különböző eredményekként kezelje.
 
 ## Ajánlott tanulási útvonal
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Várt eredmény: HTTP 200 és JSON, ami tartalmazza `"status": "healthy"`.
 Docker szükséges a helyi konténer építéshez.
 
-Chat esetén kövesse a [chat README](azure-openai-chat/README.md) útmutatót: használja
-`azd provision`, töltse be az API kulcsot a Key Vaultból a jelenlegi shellbe, telepítse
-`src/requirements.txt`, és futtassa `python src/chat.py`. Nincs hosztolt chat szolgáltatás.
+Csevegéshez kövesd a [csevegési README-t](azure-openai-chat/README.md): használd
+`azd provision`, töltsd be a nem titkos végpont/telepítési kimeneteit, jelentkezz be a következővel:
+Azure CLI, telepítsd `src/requirements.txt`, és futtasd `python src/chat.py`.
+Nincs hosztolt csevegőszolgáltatás, és nincs lekérendő API-kulcs.
 
 Kiskereskedelemhez használja az [ARM útmutatót](retail-multiagent-arm-template/README.md).
 Ez nem tartalmaz `azure.yaml` és **nem** telepíthető vagy törölhető `azd up`/`azd down` segítségével.
@@ -99,6 +114,14 @@ Karbantartóik felelősek a beállítási utasításokért, megvalósításért,
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Konverzációs MI példa |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java mikroszolgáltatások |
 
+**Upstream állapot ellenőrzése: 2026. december 10.:** a négy `todo-*` tárház
+és `contoso-chat` ebben a táblázatban szereplő **archiválva van**. Csak történelmi
+hivatkozásként tartsd meg őket, ne aktuális telepítési kiindulópontként. A másik öt tárház
+nem archiválták őket. A [rögzített utókövetés](VALIDATION.md#external-source-pins-and-validation-scope)
+11 befejezett komponensbuild-/tesztellenőrzést rögzít a 20-ból, beleértve az alternatív
+nyilvános csomagátviteli útvonalakat. Kilenc egység továbbra is blokkolva van; ezen külső
+alkalmazások egyike sem kapott új Azure-telepítést ebben az auditban.
+
 További projekteket talál a [AZD sablon galériában](https://azure.github.io/awesome-azd/).
 Ne feltételezze, hogy egy külső projekt támogatja `azd` anélkül, hogy ellenőrizné a jelenlegi README-t.
 
@@ -127,9 +150,11 @@ A négy AZD minta esetén futtassa ezt a **kiválasztott mintakönyvtárból**:
 azd down
 ```
 
-Nézze át a törlés megerősítést. Kiskereskedelem esetén csak az ön által létrehozott dedikált erőforráscsoportot törölje
-az ARM útmutató utasításai szerint. Ellenőrizze az Azure Cost Managementet
-a tisztítás után; a számlázási adatok késve érkezhetnek.
+Tekintse át a törlési felszólítást. Kiskereskedelmi használat esetén csak a dedikált erőforráscsoportot törölje
+amelyet az ARM-útmutatójában szereplő utasítások szerint hozott létre. A takarítás után ellenőrizze az Azure Cost Managementet
+; a számlázási adatok később is megérkezhetnek. Ellenőrizze, hogy a törlés befejeződött,
+és nem csupán el lett indítva. Ne távolítsa el az újrahasznált Foundry-projekteket, és ne törölje véglegesen a
+soft-delete állapotú elemeket külön tulajdonosi felülvizsgálat és kifejezett jóváhagyás nélkül.
 
 ## Közreműködés
 

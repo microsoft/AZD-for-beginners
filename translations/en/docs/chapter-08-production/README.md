@@ -12,6 +12,10 @@ This is an architectural reference, not a complete deployable production templat
 
 > **Foundry GA update (2026-11-09):** Use `azd >= 1.37.0` and the generally available `microsoft.foundry` 1.0 bundle for the Foundry workflow; evaluations are installed separately. See [release scope and migration](production-ai-practices.md#recent-release-changes-and-fixes) and the [authenticated pipeline example](production-ai-practices.md#cicd-pipeline-configuration). This is a documentation review, not live deployment validation or blanket GA status for optional preview features.
 
+> **Sample evidence (2026-12-10):** See the [azd 1.40.2 validation record](../../examples/VALIDATION.md)
+> for specific live application checks and remaining gaps. Those checks do not
+> establish production readiness, resilience, or deployment of the patterns here.
+
 ## Learning Objectives
 
 By completing this chapter, you will:

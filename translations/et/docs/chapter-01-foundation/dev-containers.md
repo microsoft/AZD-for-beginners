@@ -2,41 +2,41 @@
 
 **Peatüki navigeerimine:**
 - **📚 Kursuse avaleht**: [AZD algajatele](../../README.md)
-- **📖 Praegune peatükk**: Peatükk 1 - Alused ja kiire algus
-- **⬅️ Eelmine**: [Too omaenda rakendus](bring-your-own-app.md)
-- **🚀 Järgmine peatükk**: [Peatükk 2: AI-esmane arendus](../chapter-02-ai-development/README.md)
+- **📖 Praegune peatükk**: Peatükk 1 – alused ja kiire alustamine
+- **⬅️ Eelmine**: [Kasuta oma rakendust](bring-your-own-app.md)
+- **🚀 Järgmine peatükk**: [Peatükk 2: tehisintellektikeskne arendus](../chapter-02-ai-development/README.md)
 
-> Käskude ja konfiguratsiooni ülevaate siht: `azd 1.37.2` (november 2026). Konteineri ehitused ja Azure'i juurutused ei olnud osa sellest ülevaatest.
+> Käskude ja konfiguratsiooni ülevaatuse sihtkuupäev: `azd 1.37.2` (november 2026). Konteinerite koostamist ja Azure’i juurutusi selle ülevaatuse käigus ei tehtud.
 
 ## Sissejuhatus
 
-azd, õige keeleruntime'i, Dockeri ja Azure CLI paigaldamine iga masinasse on vaev—ning see on peamine põhjus, miks õpetus, mis "töötab minu masinas", ebaõnnestub kellelgi teisel. **Arenduskonteiner** lahendab selle, kirjeldades teie kogu tööriistakomplekti ühes failis. Igaüks, kes avab projekti VS Code'is või GitHub Codespaces'is, saab täpselt sama keskkonna, millel on juba azd paigaldatud. See õppetund näitab, kuidas see lisada.
+azd-i, sobiva keele käituskeskkonna, Dockeri ja Azure CLI installimine igasse arvutisse on tüütu töö – ja see on peamine põhjus, miks õpetus, mis „minu arvutis töötab“, teiste jaoks ebaõnnestub. Üks **arenduskonteiner** lahendab selle probleemi, kirjeldades kogu tööriistaahelat ühes failis. Kõik, kes avavad projekti VS Code’is või GitHub Codespacesis, saavad täpselt sama keskkonna, kuhu azd on juba installitud. Selles õppetükis näitame, kuidas see lisada.
 
 ## Õpieesmärgid
 
-Selle õppetunni lõpuks oskad sa:
-- Mõista, mis on arenduskonteiner ja miks see aitab azd kasutamisel
-- Lisada minimaalne `.devcontainer/devcontainer.json` projekti
-- Sisaldada azd, Azure CLI ja Docker Dev Container *funktsioonide* kaudu
-- Avada projekt GitHub Codespaces'is või VS Code'is
+Selle õppetüki lõpuks oskad:
+- selgitada, mis on arenduskonteiner ja miks see azd-i puhul kasulik on
+- lisada projektile minimaalse `.devcontainer/devcontainer.json` konfiguratsiooni
+- lisada Dev Containeri funktsioonide abil azd-i, Azure CLI ja Dockeri *funktsioonid*
+- avada projekti GitHub Codespacesis või VS Code’is
 
-## Õpi tulemused
+## Õpitulemused
 
-Õppetunni lõpetamisel saad:
-- Koostada `devcontainer.json` azd projektile
-- Lisada azd ja Azure tööriistad ilma käsitsi installeerimiseta
-- Käivitada `azd up` konteineri või Codespace'i sees
+Pärast selle õppetüki läbimist oskad:
+- luua azd-projekti jaoks `devcontainer.json` arenduskonteineri konfiguratsiooni
+- lisada azd-i ja Azure’i tööriistad ilma neid käsitsi installimata
+- käivitada `azd up` konteineris või Codespace’is
 
 ---
 
 ## Mis on arenduskonteiner?
 
-Arenduskonteiner on Dockeri-põhine arenduskeskkond, mida määratletakse teie hoidlas oleva `.devcontainer/devcontainer.json` failiga. Kui avate projekti:
+Arenduskonteiner on Dockeril põhinev arenduskeskkond, mis määratletakse sinu hoidlas oleva `.devcontainer/devcontainer.json` failiga. Projekti avamisel:
 
-- **VS Code** (Dev Containers laiendusega) ehitab konteineri ja ühendub sellega.
-- **GitHub Codespaces** ehitab sama konteineri pilves ja annab teile sirvijapõhise redaktori.
+- **VS Code** (koos Dev Containersi laiendusega) koostab konteineri ja ühendab sellega.
+- **GitHub Codespaces** koostab sama konteineri pilves ja pakub brauseripõhist redaktorit.
 
-Mõlemal juhul saavad kõik panustajad identsed tööriistad—pole vaja muretseda küsimuse üle "kas sa installeerisid azd?".
+Mõlemal juhul saavad kõik projekti kaasautorid identsed tööriistad – pole vaja uurida, kas keegi installis azd-i.
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## 1. samm: loo devcontainer fail
+## 1. samm: loo devcontainer-fail
 
-Loo `.devcontainer/devcontainer.json` oma projekti juurkausta:
+Loo fail `.devcontainer/devcontainer.json` projekti juurkaustas:
 
 ```json
 {
@@ -58,7 +58,7 @@ Loo `.devcontainer/devcontainer.json` oma projekti juurkausta:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -79,19 +79,23 @@ Mida iga osa teeb:
 
 | Võti | Eesmärk |
 |-----|---------|
-| `image` | Konteineri baasoperatsioonisüsteem |
-| `features` | Eelnevalt ehitatud installerid—siin: Azure CLI, **azd**, Docker ja Node.js |
-| `customizations.vscode.extensions` | Paigaldab automaatselt azd ja Bicep VS Code laiendused |
-| `forwardPorts` | Avab teie rakenduse pordi sirvijas nähtavaks |
-| `postCreateCommand` | Käivitub korra pärast konteineri ehitamist (siin tervislikkuse kontroll) |
+| `image` | Konteineri baassüsteem |
+| `features` | Eelnevalt koostatud installijad – siin Azure CLI, **azd**, Docker ja Node.js |
+| `customizations.vscode.extensions` | Installib automaatselt azd-i ja Bicepi VS Code’i laiendused |
+| `forwardPorts` | Teeb sinu rakenduse pordi brauseris kättesaadavaks |
+| `postCreateCommand` | Käivitub üks kord pärast konteineri koostamist (siin lihtne kontroll) |
 
-> Funktsiooni versioon (`azd:0`) ja paigaldatud CLI versioon on erinevad. Seadistage funktsiooni `version` valik väärtusele `"1.37.2"`, et fikseerida CLI versioon; ärge kasutage CLI versiooni funktsiooni märgendina.
+> Funktsiooni versioon (`azd:0`) ja installitud CLI versioon on erinevad. Määra funktsiooni `version` valik `"1.40.2"` CLI versiooni lukustamiseks; ära kasuta CLI versiooni funktsiooni sildina. Seda lukustust värskendati 10. detsembril 2026; ülaltoodud novembrikuine ülevaatus on endiselt ajalooline.
+
+Kursuse hoidlas kasutatakse avaldatud Python 3.15/Debian Bookwormi arenduspilti
+ja Node.js 26 LTS-i. Rakenduse pilte katsetati eraldi;
+see ei kinnita Codespacesi ega Dev Containersi funktsioonide täielikku koostamist.
 
 ---
 
-## 2. samm: sobitage funktsioon oma rakenduse keelega
+## 2. samm: sobita funktsioon oma rakenduse keelega
 
-Asendage `node` funktsioon teie rakenduse keelega:
+Asenda `node` funktsioon sellega, mida sinu rakendus kasutab:
 
 ```jsonc
 // Python project
@@ -107,54 +111,67 @@ Asendage `node` funktsioon teie rakenduse keelega:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Hoidke `docker-in-docker` lokaalse pildi ehitamise jaoks. Konfigureeritud kaug-ACR ehitus (`docker.remoteBuild: true`) on alternatiiv; hosti tüüp üksinda ei nõua alati kohalikku Dockerit.
+Jäta alles `docker-in-docker` kohalike piltide koostamisel. Konfigureeritud kaugkoostamine ACR-is (`docker.remoteBuild: true`) on samuti võimalik; ainuüksi hosti tüüp ei nõua alati kohalikku Dockerit.
 
 ---
 
-## 3. samm: avage see
+## 3. samm: ava see
 
-**VS Code'is:**
-1. Paigaldage **Dev Containers** laiendus.
-2. Avage projektikaust.
-3. Klõpsake, kui küsitakse, **Ava konteineris uuesti** (või käivitage *Dev Containers: Reopen in Container*).
+**VS Code’is:**
+1. Installi **Dev Containersi** laiendus.
+2. Ava projekti kaust.
+3. Klõpsa viibal **Ava konteineris uuesti** või käivita käsk (või käivita *Dev Containers: Ava konteineris uuesti*).
 
-**GitHub Codespaces'is:**
-1. Lükake hoidla GitHubi.
-2. Klõpsake **Code → Codespaces → Create codespace on main**.
-3. Oodake konteineri ehitamist—azd on terminalis valmis.
+**GitHub Codespacesis:**
+1. Lükka hoidla GitHubi üles.
+2. Klõpsa **Code → Codespaces → Create codespace on main**.
+3. Oota, kuni konteiner koostatakse – azd on terminalis kasutamiseks valmis.
+
+Kui hoidla loomisejärgne käsk ei saa TLS-i käepigistuse tõrke tõttu Pythoni pakette alla laadida,
+kontrolli esmalt oma võrguühendust ja organisatsiooni juhiseid.
+Kui usaldad avalikku Tsinghua PyPI peeglit ja sul on lubatud seda kasutada, võid
+proovida käsku konteineri terminalis üks kord uuesti, muutmata konteineri
+konfiguratsiooni:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Nii saadetakse paketipäringud kolmanda osapoole peeglisse ja TLS-i
+kontrollimine jääb sisselülitatuks. See on vabatahtlik abinõu, mitte kohustuslik toiming.
 
 ---
 
-## 4. samm: juurutamine konteineri sees
+## 4. samm: juuruta konteinerist
 
-Konteineril on azd eelinstalleeritud, nii et tavapärane töövoog lihtsalt toimib:
+Konteinerisse on azd juba installitud, seega tavaline töövoog lihtsalt toimib:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Miks `--use-device-code`?** Kaugkonteineris või Codespaces'is pole kohalikku sirvijat, kuhu suunata, seega on seadmekoodi sisselogimine usaldusväärne viis. Te peate sisestama brauseri vahekaardile koodi, et sisselogimine lõpuni viia.
+> **Miks `--use-device-code`?** Kaugkonteineris või Codespace’is pole ümbersuunamiseks kohalikku brauserit, mistõttu on seadmekoodiga sisselogimine usaldusväärne valik. Sisselogimise lõpuleviimiseks kleebid koodi brauseri vahekaardile.
 
 ---
 
-## Levinumad lõksud
+## Levinud probleemid
 
-| Lõks | Parandus |
+| Probleem | Lahendus |
 |---------|-----|
-| `azd up` ei saa pilti ehitada | Lisage `docker-in-docker` funktsioon |
-| Browseri sisselogimine jääb Codespaces'is seisma | Kasutage `azd auth login --use-device-code` |
-| Tööriistad erinevad meeskonnaliikmete vahel | Fikseerige CLI azd funktsiooni `version` valiku kaudu ja fikseerige keeleruntime'id |
-| Rakendus pole sirvijas saadaolev | Lisage pordi avamine `forwardPorts` kaudu |
+| `azd up` ei saa pilti koostada | Lisa `docker-in-docker` funktsioon |
+| Brauseris sisselogimine hangub Codespacesis | Kasuta `azd auth login --use-device-code` |
+| Meeskonnaliikmetel on erinevad tööriistad | Lukusta CLI versioon azd-funktsiooni `version` valiku abil ja lukusta keele käituskeskkondade versioonid |
+| Rakendus pole brauseris kättesaadav | Lisa port faili `forwardPorts` |
 
 ---
 
 ## Kokkuvõte
 
-- Arenduskonteiner teeb teie azd tööriistakomplekti kõigile reprodutseeritavaks.
-- Lisage azd, Azure CLI ja Docker Dev Container *funktsioonide* kaudu.
-- Sobitage keele funktsioon oma rakendusega ja hoidke `docker-in-docker` konteinerihostide jaoks.
-- Kasutage seadmekoodi sisselogimist, kui töötate Codespaces'is.
+- Arenduskonteiner muudab sinu azd-i tööriistaahela kõigi jaoks korratavaks.
+- Lisa azd, Azure CLI ja Docker Dev Containeri *funktsioonide abil*.
+- Sobita keelefunktsioon oma rakendusega ja jäta alles `docker-in-docker` konteinerihostide jaoks.
+- Kasuta Codespacesis töötades seadmekoodiga sisselogimist.
 
 ---
 
@@ -162,16 +179,16 @@ azd up
 
 | Suund | Ressurss |
 |-----------|----------|
-| **Eelmine** | [Too omaenda rakendus](bring-your-own-app.md) |
-| **Peatüki avaleht** | [Peatükk 1: Alused ja kiire algus](README.md) |
-| **Järgmine peatükk** | [Peatükk 2: AI-esmane arendus](../chapter-02-ai-development/README.md) |
+| **Eelmine** | [Kasuta oma rakendust](bring-your-own-app.md) |
+| **Peatüki avaleht** | [Peatükk 1: alused ja kiire alustamine](README.md) |
+| **Järgmine peatükk** | [Peatükk 2: tehisintellektikeskne arendus](../chapter-02-ai-development/README.md) |
 
 ## 📖 Seotud ressursid
 
-- [Paigaldamine ja seadistamine](installation.md)
-- [Käskude petutabel](../../resources/cheat-sheet.md)
-- [Ametlik Dev Containers spetsifikatsioon](https://containers.dev/)
-- [azd Dev Container funktsioon](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Installimine ja seadistamine](installation.md)
+- [Käskude spikker](../../resources/cheat-sheet.md)
+- [Dev Containersi ametlik spetsifikatsioon](https://containers.dev/)
+- [azd Dev Containeri funktsioon](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

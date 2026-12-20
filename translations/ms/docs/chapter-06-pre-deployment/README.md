@@ -1,23 +1,26 @@
-# Bab 6: Perancangan & Pengesahan Pra-Penyebaran
+# Bab 6: Perancangan & Pengesahan Sebelum Pelaksanaan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 2-4 jam bacaan; masa tambahan untuk makmal yang disesuaikan | **⭐ Kerumitan**: Pertengahan–Lanjutan
+**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱Tempoh**: 2–4 jam membaca; masa tambahan untuk makmal yang disesuaikan | **⭐ Kerumitan**: Pertengahan–Lanjutan
 
 ---
 
 ## Gambaran Keseluruhan
 
-Bab ini merangkumi langkah penting perancangan dan pengesahan sebelum menyebarkan aplikasi anda. Pelajari cara mengelakkan kesilapan mahal dengan perancangan kapasiti yang betul, pemilihan SKU, dan pemeriksaan prapenerbangan.
+Bab ini merangkumi langkah perancangan dan pengesahan penting sebelum melaksanakan aplikasi anda. Ketahui cara mengelakkan kesilapan yang merugikan melalui perancangan kapasiti, pemilihan SKU dan pemeriksaan prapelaksanaan yang betul.
 
-> Panduan arahan disemak berbanding rujukan `azd 1.37.2` yang dikeluarkan. Penyebaran awan tidak dijalankan. Pelajaran yang lebih panjang mengandungi serpihan ilustratif, bukan projek penyebaran tempatan lengkap.
+> **Skop semakan:** Panduan arahan bab telah disemak berdasarkan `azd 1.37.2`
+> pada bulan November. Pengesahan sampel berasingan pada bulan [pengesahan sampel Disember](../../examples/VALIDATION.md)
+> menggunakan `azd 1.40.2` dan menunjukkan bahawa pratonton dan kuota bukanlah tempahan kapasiti
+> Petikan pelajaran yang lebih panjang bukanlah projek pelaksanaan yang lengkap.
 
 ## Objektif Pembelajaran
 
-Dengan menyelesaikan bab ini, anda akan:
-- Jalankan pemeriksaan prapenerbangan sebelum penyebaran
-- Merancang kapasiti dan menganggar keperluan sumber
-- Memilih SKU yang sesuai untuk pengoptimuman kos
+Selepas melengkapkan bab ini, anda akan dapat:
+- Jalankan pemeriksaan prapelaksanaan sebelum pelaksanaan
+- Rancang kapasiti dan anggarkan keperluan sumber
+- Pilih SKU yang sesuai untuk pengoptimuman kos
 - Konfigurasikan Application Insights untuk pemantauan
-- Fahami corak koordinasi berbilang ejen dan keperluan penyebaran mereka
+- Fahami corak penyelarasan berbilang ejen dan keperluan pelaksanaannya
 
 ---
 
@@ -25,11 +28,11 @@ Dengan menyelesaikan bab ini, anda akan:
 
 | # | Pelajaran | Penerangan | Masa |
 |---|--------|-------------|------|
-| 1 | [Pemeriksaan Pra-Penerbangan](preflight-checks.md) | Sahihkan konfigurasi sebelum penyebaran | 15 min |
-| 2 | [Perancangan Kapasiti](capacity-planning.md) | Anggar keperluan sumber | 20 min |
-| 3 | [Pemilihan SKU](sku-selection.md) | Pilih tier harga yang sesuai | 15 min |
-| 4 | [Application Insights](application-insights.md) | Konfigurasikan pemantauan | 20 min |
-| 5 | [Corak Koordinasi](coordination-patterns.md) | Reka bentuk orkestrasinya ejen berbilang yang maju | 60-75 min |
+| 1 | [Pemeriksaan Prapelaksanaan](preflight-checks.md) | Sahkan konfigurasi sebelum pelaksanaan | 15 minit |
+| 2 | [Perancangan Kapasiti](capacity-planning.md) | Anggarkan keperluan sumber | 20 minit |
+| 3 | [Pemilihan SKU](sku-selection.md) | Pilih peringkat harga yang sesuai | 15 minit |
+| 4 | [Application Insights](application-insights.md) | Konfigurasikan pemantauan | 20 minit |
+| 5 | [Corak Penyelarasan](coordination-patterns.md) | Reka bentuk orkestrasi berbilang ejen lanjutan | 60–75 minit |
 
 ---
 
@@ -51,20 +54,20 @@ azd env get-values
 
 ---
 
-## ☑️ Senarai Semak Pra-Penyebaran
+## ☑️ Senarai Semak Sebelum Pelaksanaan
 
 ### Sebelum `azd provision`
 
 - [ ] Kuota disahkan untuk rantau
-- [ ] SKUs dipilih dengan sesuai
-- [ ] Anggaran kos disemak
-- [ ] Konvensyen penamaan konsisten
+- [ ] SKU dipilih dengan sewajarnya
+- [ ] Anggaran kos telah disemak
+- [ ] Konvensyen penamaan adalah konsisten
 - [ ] Keselamatan/RBAC dikonfigurasikan
 
 ### Sebelum `azd deploy`
 
 - [ ] Pemboleh ubah persekitaran ditetapkan
-- [ ] Rahsia dalam Key Vault
+- [ ] Rahsia disimpan dalam Key Vault
 - [ ] Rentetan sambungan disahkan
 - [ ] Pemeriksaan kesihatan dikonfigurasikan
 
@@ -72,12 +75,12 @@ azd env get-values
 
 ## 💰 Panduan Pemilihan SKU
 
-| Beban Kerja | Pembangunan | Pengeluaran |
+| Beban kerja | Pembangunan | Pengeluaran |
 |----------|-------------|------------|
-| Container Apps | Penggunaan | Penggunaan atau profil beban khusus, berdasarkan beban yang diukur |
+| Container Apps | Consumption | Consumption atau profil beban kerja khusus, berdasarkan beban yang diukur |
 | App Service | B1/B2 | P1v3+ |
-| model Azure OpenAI | Jenis penyebaran bayar-semasa yang disokong | Bayar-semasa atau jalur lebar terprovisian; bergantung model/rantau |
-| AI Search | Percuma/Asas dalam had | Tier Asas atau Standard saiz untuk indeks, replikasi, dan beban pertanyaan |
+| Model Azure OpenAI | Jenis pelaksanaan bayar mengikut penggunaan yang disokong | Bayar mengikut penggunaan atau daya pemprosesan yang diperuntukkan; model/bergantung pada rantau |
+| AI Search | Percuma/Basic dalam had yang ditetapkan | Peringkat Basic atau Standard yang disesuaikan untuk indeks, replika dan beban pertanyaan |
 
 ---
 
@@ -85,7 +88,7 @@ azd env get-values
 
 | Arah | Bab |
 |-----------|---------|
-| **Sebelumnya** | [Bab 5: Ejen Berbilang](../chapter-05-multi-agent/README.md) |
+| **Sebelumnya** | [Bab 5: Berbilang Ejen](../chapter-05-multi-agent/README.md) |
 | **Seterusnya** | [Bab 7: Penyelesaian Masalah](../chapter-07-troubleshooting/README.md) |
 
 ---
@@ -93,8 +96,8 @@ azd env get-values
 ## 📖 Sumber Berkaitan
 
 - [Panduan Konfigurasi](../chapter-03-configuration/configuration.md)
-- [Panduan Penyebaran](../chapter-04-infrastructure/deployment-guide.md)
-- [Isu Biasa](../chapter-07-troubleshooting/common-issues.md)
+- [Panduan Pelaksanaan](../chapter-04-infrastructure/deployment-guide.md)
+- [Isu Lazim](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

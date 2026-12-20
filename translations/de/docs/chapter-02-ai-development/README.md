@@ -1,43 +1,47 @@
-# Kapitel 2: AI-First Entwicklung
+# Kapitel 2: KI-First-Entwicklung
 
-**📚 Kurs**: [AZD Für Einsteiger](../../README.md) | **⏱️ Dauer**: 4-5 Stunden inklusive Workshop | **⭐ Komplexität**: Mittelstufe
+**📚 Kurs**: [AZD für Einsteiger](../../README.md) | **⏱️ Dauer**: 4–5 Stunden einschließlich Workshop | **⭐ Komplexität**: Mittel
 
 ---
 
-## Übersicht
+## Überblick
 
-Dieses Kapitel konzentriert sich auf die Bereitstellung KI-gestützter Anwendungen mit Azure Developer CLI und Microsoft Foundry-Diensten. Von einfachen KI-Chat-Apps bis zu intelligenten Agenten mit Tools.
+In diesem Kapitel geht es um die Bereitstellung KI-gestützter Anwendungen mithilfe der Azure Developer CLI und Microsoft-Foundry-Diensten. Von einfachen KI-Chat-Apps bis hin zu intelligenten Agenten mit Tools.
 
-> **Foundry GA-Update (2026-11-09):** Das `microsoft.foundry` 1.0 Bundle ist [allgemein verfügbar](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Verwenden Sie `azd >= 1.37.0`; Evaluierungen bleiben eine separate Installation. Der [Hosted-Agent Walkthrough](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) behandelt lokales Agent Inspector Testing und Remote-Code-Bereitstellung. Dies ist eine Dokumentationsprüfung, keine Live-Bereitstellungsvalidierung; optionale Vorschaufunktionen behalten ihren eigenen Status.
+> **Foundry-GA-Update (2026-11-09):** Das `microsoft.foundry` 1.0-Bundle ist [allgemein verfügbar](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Verwenden Sie `azd >= 1.37.0`; Evaluierungen müssen weiterhin separat installiert werden. Der [Leitfaden zum gehosteten Agenten](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) behandelt lokale Tests mit Agent Inspector und die Bereitstellung von Code in der Cloud. Dies ist eine Dokumentationsprüfung, keine Validierung einer Live-Bereitstellung; optionale Vorschaufunktionen behalten ihren jeweiligen Status.
+
+> **Beispielnachweis (2026-12-10):** Der [Validierungsbericht zu azd 1.40.2](../../examples/VALIDATION.md)
+> umfasst die kennwortlose lokale Inferenz über die Chat-CLI. Damit werden weder der
+> Leitfaden zum gehosteten Agenten, Evaluierungen noch vollständige externe RAG/Agentenanwendungen validiert.
 
 ## Lernziele
 
-Nach Abschluss dieses Kapitels werden Sie:
-- KI-Anwendungen mit vorgefertigten AZD-Vorlagen bereitstellen
-- Die Microsoft Foundry-Integration mit AZD verstehen
-- Das GA-Bundle installieren und einen gehosteten Agenten lokal testen, bevor der Quellcode in Foundry bereitgestellt wird
-- `azure.yaml`, Evaluierungsassets und Cleanup von neuen gegenüber wiederverwendeten Projekten überprüfen
+Nach Abschluss dieses Kapitels können Sie:
+- KI-Anwendungen mithilfe vorgefertigter AZD-Vorlagen bereitstellen
+- Die Integration von Microsoft Foundry in AZD verstehen
+- Das GA-Bundle installieren und einen gehosteten Agenten lokal testen, bevor Sie seinen Quellcode in Foundry bereitstellen
+- Überprüfen `azure.yaml`, Evaluierungsressourcen und die Bereinigung neuer und wiederverwendeter Projekte
 - KI-Agenten mit Tools konfigurieren und anpassen
-- RAG (Retrieval-Augmented Generation) Anwendungen bereitstellen
+- RAG-Anwendungen bereitstellen (Retrieval-Augmented Generation) Anwendungen
 
 ---
 
 ## 📚 Lektionen
 
-| # | Lektion | Beschreibung | Zeit |
+| # | Lektion | Beschreibung | Dauer |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | GA-Bundle, gehosteter Agent lokal-zu-Cloud Workflow und Evaluierungen | 60 min |
-| 2 | [Handbuch KI-Agenten](agents.md) | Intelligente Agenten mit Tools bereitstellen | 45 min |
-| 3 | [KI Modellbereitstellung](ai-model-deployment.md) | KI-Modelle bereitstellen und konfigurieren | 30 min |
-| 4 | [KI Workshop Labor](ai-workshop-lab.md) | Praktisch: Eine Vorlage erkunden und Ihre Umwandlung planen | 2-3 Stunden |
+| 1 | [Microsoft-Foundry-Integration](microsoft-foundry-integration.md) | GA-Bundle, Workflow für gehostete Agenten von lokal bis zur Cloud und Evaluierungen | 60 Min. |
+| 2 | [Leitfaden zu KI-Agenten](agents.md) | Intelligente Agenten mit Tools bereitstellen | 45 Min. |
+| 3 | [Bereitstellung von KI-Modellen](ai-model-deployment.md) | KI-Modelle bereitstellen und konfigurieren | 30 Min. |
+| 4 | [KI-Workshop-Lab](ai-workshop-lab.md) | Praktische Übung: Eine Vorlage erkunden und die Umstellung planen | 2–3 Stunden |
 
 ---
 
 ## 🚀 Schnellstart
 
-Wählen Sie eine Option in einem neuen leeren Verzeichnis. Das angehängte `.` initialisiert das aktuelle Verzeichnis; ansonsten kann AZD ein Unterverzeichnis erstellen, ohne das Arbeitsverzeichnis Ihrer Shell zu ändern.
+Wählen Sie eine Option in einem neuen, leeren Verzeichnis. Der abschließende `.` initialisiert das aktuelle Verzeichnis; andernfalls kann AZD ein Unterverzeichnis erstellen, ohne das Arbeitsverzeichnis Ihrer Shell zu ändern.
 
-Für den **GA hosted-agent Code-Bereitstellungspfad** beginnen Sie mit dem [geführten Walkthrough](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Es erfordert AZD 1.37.0+, aktuelle uv, Python 3.13+, Foundry-Berechtigungen und Modellkontingent. Die unten aufgeführten vollständigen Anwendungsvorlagen sind Alternativen, keine Voraussetzungen für diesen Walkthrough.
+Für den **GA-Bereitstellungspfad für gehosteten Agentencode**, beginnen Sie mit dem [geführten Rundgang](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Dafür benötigen Sie AZD 1.37.0 oder höher, eine aktuelle Version von uv, Python 3.13 oder höher, Foundry-Berechtigungen und Modellkontingent. Die vollständigen Anwendungsvorlagen unten sind Alternativen und keine Voraussetzungen für diesen Rundgang.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,27 +59,27 @@ azd up
 
 ---
 
-## 🤖 Vorgestellte KI-Vorlagen
+## 🤖 Ausgewählte KI-Vorlagen
 
 | Vorlage | Beschreibung | Dienste |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG-Chat mit Zitaten | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG-Chat mit Quellenangaben | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | KI-Agent mit Tools | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Basis-KI-Chat | OpenAI + Container Apps |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Einfacher KI-Chat | OpenAI + Container Apps |
 
 ---
 
-## 💰 Kostenbewusstsein
+## 💰 Kostenhinweise
 
-Dies sind illustrative Bereiche, keine verbindlichen Angaben oder Obergrenzen; Modellverkehr, Search/Compute SKUs, Region und optionale Funktionen können diese überschreiten. Überprüfen Sie vor der Bereitstellung die aktuellen Preisinformationen Ihres gewählten Beispiels.
+Dies sind beispielhafte Preisspannen, keine Angebote oder Obergrenzen; Modell-Traffic, Search/Compute-SKUs, Region und optionale Funktionen können höhere Kosten verursachen. Prüfen Sie vor der Bereitstellung die aktuellen Preisangaben für das ausgewählte Beispiel.
 
-| Umgebung | Geschätzte Monatliche Kosten |
-|-------------|---------------------------|
-| Entwicklung | 80-150 $ |
-| Staging | 150-300 $ |
-| Produktion | 300-3.500+ $ |
+| Umgebung | Geschätzte monatliche Kosten |
+|-------------|----------------------|
+| Entwicklung | $80-150 |
+| Staging | $150-300 |
+| Produktion | $300-3,500+ |
 
-**Bereinigung:** Überprüfen Sie `azd down` vor der Bestätigung: Für ein neu erstelltes Foundry-Projekt werden die Ressourcengruppe und alles darin gelöscht. Für ein wiederverwendetes Foundry-Projekt bleiben das Projekt und die Agent-Ressourcen erhalten; folgen Sie der [Anleitungsbereinigung](microsoft-foundry-integration.md#7-clean-up-deliberately), um unerwünschte Ressourcen separat zu entfernen.
+**Bereinigung:** Prüfen Sie `azd down` vor der Bestätigung: Bei einem neu erstellten Foundry-Projekt werden die Ressourcengruppe und alle darin enthaltenen Ressourcen gelöscht. Bei einem wiederverwendeten Foundry-Projekt bleiben das Projekt und die Agentenressourcen erhalten; folgen Sie den [Anweisungen zur Bereinigung im Rundgang](microsoft-foundry-integration.md#7-clean-up-deliberately) , um unerwünschte Ressourcen separat zu entfernen.
 
 ---
 
@@ -85,14 +89,14 @@ Dies sind illustrative Bereiche, keine verbindlichen Angaben oder Obergrenzen; M
 |-----------|---------|
 | **Zurück** | [Kapitel 1: Grundlagen](../chapter-01-foundation/README.md) |
 | **Weiter** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
-| **Springe zu** | [Kapitel 8: Produktionsmuster](../chapter-08-production/README.md) |
+| **Überspringen zu** | [Kapitel 8: Produktionsmuster](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Verwandte Ressourcen
 
-- [KI-Fehlerbehebung](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Praxis der KI-Produktion](../chapter-08-production/production-ai-practices.md)
+- [Fehlerbehebung bei KI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [KI-Praktiken für den Produktionseinsatz](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

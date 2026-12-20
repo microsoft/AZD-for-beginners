@@ -27,13 +27,13 @@ membutuhkan penyimpanan persisten bersama. API ini tidak memiliki autentikasi at
 
 ## Prasyarat
 
-- [azd stabil terbaru](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (rilis yang diterbitkan saat tinjauan: 1.37.2).
+- [azd stabil saat ini](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (rilis yang divalidasi pada saat peninjauan, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) untuk verifikasi.
-- Docker dengan daemon-nya berjalan; diperlukan untuk pembangunan gambar lokal default.
-- Langganan Azure, izin pembuatan sumber daya, dan kuota regional Container Apps.
-- Bash untuk perintah di bawah (atau PowerShell setara).
-- Python 3.11 untuk pengembangan lokal opsional.
+- Docker dengan daemon yang sedang berjalan; diperlukan untuk pembuatan image lokal default.
+- Langganan Azure, izin untuk membuat sumber daya dan menetapkan peran, serta kuota regional Container Apps.
+- Bash untuk perintah di bawah ini (atau PowerShell yang setara).
+- Python 3.15 untuk pengembangan lokal opsional.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Penyediaan awal menggunakan gambar hello-world publik yang mendengarkan di port 
 penyebaran layanan, yang mengganti gambar, ingress, dan probes ke port 8000.
 Jangan hapus parameter penyebaran tersebut.
 
+Untuk integrasi, input Bicep utama tetap `environmentName`, `location`,
+dan opsional `apiImage`. `main.parameters.json` mengikatnya ke `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, dan `SERVICE_API_IMAGE_NAME` (dengan fallback bootstrap).
+Deployment layanan menggunakan output utama `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, dan `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Gunakan `API_NAME`, `API_ENDPOINT`, dan `AZURE_RESOURCE_GROUP` untuk verifikasi.
+Tidak ada kredensial atau parameter provisi baru yang disediakan pengguna.
+
 ## Verifikasi CRUD
 
 Jalankan yang berikut secara berurutan selama replika yang sama tetap aktif:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Berhasil: POST 201, baca/PUT 200, DELETE 204 tanpa badan, lalu item hilang 404.
-JSON yang tidak berbentuk objek atau nama kosong mengembalikan 400.
-Jika sebuah item menghilang di antara permintaan, periksa adanya restart atau skala ke nol;
-ini adalah batasan sengaja dalam memori, bukan penyimpanan permanen.
+Berhasil: POST 201, pembacaan/PUT 200, DELETE 204 tanpa isi, lalu item yang tidak ditemukan 404.
+Format tidak valid/JSON non-objek, sebuah nilai kosong/nama non-string, atau deskripsi non-string
+menghasilkan 400. Permintaan tidak valid tidak membuat atau mengubah item.
+Jika item hilang di antara permintaan, periksa apakah terjadi mulai ulang atau penskalaan hingga nol;
+ini adalah keterbatasan dalam memori yang disengaja, bukan persistensi.
 
 | Endpoint | Metode |
 |---|---|
@@ -115,6 +124,12 @@ gunakan Container Apps/Log Analytics untuk log stdout.
 Edit `infra/app/api.bicep` untuk CPU/memori, batasan replika, atau aturan skala, lalu
 jalankan `azd up`. Default adalah 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika, dan
 ambang HTTP 50 permintaan bersamaan. Skala ke nol dapat menambah latensi cold-start.
+
+Kata sandi admin registry dinonaktifkan. Aplikasi mengambil image privat menggunakan
+identitas terkelolanya sendiri dan penetapan dengan cakupan registry `AcrPull` penetapan. Pertahankan identitas
+dan penetapan peran bersama modul aplikasi saat menyesuaikan contoh ini.
+Nama lingkungan dibatasi hingga 25 karakter agar nama aplikasi yang dihasilkan sesuai dengan
+batas 32 karakter Container Apps.
 
 Arbitrer `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, atau
 Nilai `SCALE_TO_ZERO_TIMEOUT` **tidak terhubung ke template atau aplikasi ini**.
@@ -144,6 +159,7 @@ Dari direktori contoh ini:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Atau bangun dan jalankan image sebenarnya:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Hasil uji sumber yang diharapkan: lima pengujian lulus. Pengujian tersebut mencakup CRUD, JSON yang malformed,
+input tidak valid tanpa mutasi, pemeriksaan kesehatan, dan rute yang tidak ditemukan. Image berjalan sebagai
+pengguna non-root dengan satu worker Gunicorn; jangan menambah jumlah worker tanpa mengganti
+dictionary lokal proses. Lihat [panduan pengujian versi dan HTTP](../README.md#versions-and-local-regression-checks)
+untuk rilis yang versinya dikunci, referensi resmi, konfigurasi mirror, dan pengujian dalam container nyata.
 
 Untuk perubahan kode saja setelah penyebaran pertama, jalankan `azd deploy api`.
 Untuk perubahan Bicep, jalankan `azd up` untuk mengatur ulang dan menyebarkan.

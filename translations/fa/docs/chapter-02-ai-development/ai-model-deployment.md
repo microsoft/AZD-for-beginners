@@ -1,45 +1,58 @@
-# استقرار مدل هوش مصنوعی با Azure Developer CLI
+# استقرار مدل‌های هوش مصنوعی با Azure Developer CLI
 
-**هدایت فصل:**
-- **📚 صفحه اصلی دوره**: [AZD برای مبتدیان](../../README.md)
-- **📖 فصل جاری**: فصل ۲ - توسعه با اولویت هوش مصنوعی
+**پیمایش فصل‌ها:**
+- **📚 صفحهٔ اصلی دوره**: [AZD برای مبتدیان](../../README.md)
+- **📖 فصل فعلی**: فصل ۲ - توسعهٔ هوش مصنوعی‌محور
 - **⬅️ قبلی**: [عامل‌های هوش مصنوعی](agents.md)
-- **➡️ بعدی**: [آزمایشگاه کارگاهی هوش مصنوعی](ai-workshop-lab.md)
+- **➡️ بعدی**: [کارگاه عملی هوش مصنوعی](ai-workshop-lab.md)
 - **🚀 فصل بعدی**: [فصل ۳: پیکربندی](../chapter-03-configuration/configuration.md)
 
-این راهنما دستورالعمل‌های کامل برای استقرار مدل‌های هوش مصنوعی با استفاده از قالب‌های AZD ارائه می‌دهد که از انتخاب مدل تا الگوهای استقرار در محیط تولید را شامل می‌شود.
+این راهنما دستورالعمل‌های جامعی برای استقرار مدل‌های هوش مصنوعی با استفاده از قالب‌های AZD ارائه می‌دهد و همه‌چیز را از انتخاب مدل تا الگوهای استقرار در محیط تولید پوشش می‌دهد.
 
-> **بررسی انتشار (۲۰۲۶-۱۱-۰۴):** تغییرات مرتبط در CLI در برابر `azd` `1.37.2` بررسی شده‌اند؛ دسترسی به مدل، نسخه‌ها و سهمیه همچنان به منطقه و اشتراک وابسته است. `azd deploy --timeout <seconds>` پنجره استقرار سرویس را کنترل می‌کند، تضمینی برای فعال‌سازی عامل نیست. نکات انتشار جاری و راهنمای مهاجرت هوش مصنوعی را ببینید [در اینجا](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **بازبینی انتشار (2026-11-04):** تغییرات مرتبط CLI با این موارد بازبینی شدند: `azd` `1.37.2`؛ دسترس‌پذیری مدل، نسخه‌ها و سهمیه به منطقه و اشتراک بستگی دارند. `azd deploy --timeout <seconds>` بازهٔ استقرار سرویس را کنترل می‌کند، نه اینکه فعال‌شدن عامل را تضمین کند. ببینید [یادداشت‌های انتشار فعلی و راهنمای مهاجرت هوش مصنوعی](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **به‌روزرسانی مدل‌ها (2026-12-10):** نمونه‌های زیر از مدل‌های GA تأییدشده در کاتالوگ استفاده می‌کنند،
+> نه نسخه‌های GPT-4.1 که اکنون با برچسب `Legacy`مشخص شده‌اند. چرخهٔ عمر را بررسی کنید **و** SKU/پیش از بررسی
+> هر استقرار؛ نسخه‌های قدیمی، منسوخ‌شده و بازنشسته را کنار بگذارید. برای یک
+> پروژهٔ بدون گذرواژه و کلاینت v1 فعلی، از
+> [نمونهٔ گفت‌وگوی محلی](../../examples/azure-openai-chat/README.md).
 
 ## فهرست مطالب
 
-- [استراتژی انتخاب مدل](#model-selection-strategy)
+- [راهبرد انتخاب مدل](#model-selection-strategy)
 - [پیکربندی AZD برای مدل‌های هوش مصنوعی](#azd-configuration-for-ai-models)
 - [الگوهای استقرار](#deployment-patterns)
 - [مدیریت مدل](#model-management)
-- [ملاحظات تولید](#production-considerations)
-- [نظارت و قابلیت مشاهده](#monitoring-and-observability)
+- [ملاحظات محیط تولید](#production-considerations)
+- [پایش و مشاهده‌پذیری](#monitoring-and-observability)
 
-## استراتژی انتخاب مدل
+## راهبرد انتخاب مدل
 
 ### مدل‌های Azure OpenAI در Microsoft Foundry
 
-مدل مناسب برای مورد استفاده خود را انتخاب کنید:
+مدل مناسب مورد استفادهٔ خود را انتخاب کنید:
 
-استقرار مدل‌ها را در Bicep (در زیر) اعلام کنید، نه در تنظیمات تصادفی `services.*.config.AZURE_OPENAI_MODELS`. AZD چنین تنظیمی را به عنوان فهرست منابع مدل تفسیر نمی‌کند. `project` یک سرویس به منبع برنامه اشاره می‌کند، نه دایرکتوری `infra/` آن.
+استقرار مدل‌ها را در Bicep تعریف کنید (در ادامه)، نه در `services.*.config.AZURE_OPENAI_MODELS` تنظیمات دلخواه. AZD چنین تنظیمی را به‌عنوان فهرستی از منابع مدل تفسیر نمی‌کند. یک `project` به کد منبع برنامه اشاره می‌کند، نه به `infra/` پوشهٔ آن.
 
-مثال‌ها از نسخه منتشر شده `gpt-4.1-mini` **`2025-04-14`** و نسخه جاسازی **`1`** استفاده می‌کنند. قبل از فراهم‌سازی، تأیید کنید نسخه مدل و SKU استقرار در منطقه/حساب هدف پشتیبانی می‌شوند.
+در نمونه‌ها از `gpt-5.4-mini` نسخهٔ **`2026-03-17`**, `gpt-6.1-sol` نسخه
+**`2026-09-29`**, و نسخهٔ embedding استفاده شده است **`1`**. در زمان بازبینی، این مدل‌ها به‌عنوان
+`GenerallyAvailable` در East US 2 فهرست شده بودند. نسخهٔ دقیق هر مدل را تأیید کنید
+و SKU استقرار را در منطقه و/حساب خود پیش از فراهم‌سازی بررسی کنید.
 
 ### برنامه‌ریزی ظرفیت مدل
 
-| نوع مدل | مورد استفاده | تقاضای توکن مثال | ملاحظات هزینه |
+| نوع مدل | مورد استفاده | تقاضای توکنی نمونه | ملاحظات هزینه |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | چت، سوال و جواب | ۱۰,۰۰۰-۵۰,۰۰۰ TPM | بررسی هزینه و کیفیت برای بار کاری شما |
-| gpt-4.1 | کارهای پیچیده | ۲۰,۰۰۰-۱۰۰,۰۰۰ TPM | ارزیابی بهبود کیفیت نسبت به هزینه توکن |
-| text-embedding-3-large | جستجو، RAG | ۳۰,۰۰۰-۱۲۰,۰۰۰ TPM | لحاظ ورودی و ترافیک پرس‌وجو |
-| Whisper | تبدیل گفتار به متن | برنامه‌ریزی با توجه به مدت زمان صدا و محدودیت درخواست‌ها | فرمول ظرفیت TPM مدل متنی را اعمال نکنید |
+| gpt-5.4-mini | گفت‌وگو، پرسش‌وپاسخ | ۱۰٬۰۰۰ تا ۵۰٬۰۰۰ TPM | هزینه و کیفیت را برای بار کاری خود محک بزنید |
+| gpt-6.1-sol | کارهای پیچیده | ۲۰٬۰۰۰ تا ۱۰۰٬۰۰۰ TPM | بهبود کیفیت را در برابر هزینهٔ توکن ارزیابی کنید |
+| text-embedding-3-large | جست‌وجو، RAG | ۳۰٬۰۰۰ تا ۱۲۰٬۰۰۰ TPM | حجم ورود داده و همچنین ترافیک پرس‌وجو را در نظر بگیرید |
+| Whisper | گفتار به متن | برنامه‌ریزی را بر اساس مدت صدا و محدودیت درخواست‌ها انجام دهید | فرمول ظرفیت TPM مدل متنی را به کار نبرید |
 
-TPM به معنای توکن در دقیقه است. برای این استقرارهای متن استاندارد، ARM `sku.capacity` در واحدهای **۱,۰۰۰ TPM** است، نه TPM تکی (ظرفیت `10` به معنای ۱۰,۰۰۰ TPM است). نسبت‌های RPM به TPM بسته به نوع مدل/استقرار متفاوتند؛ هر دو محدودیت را در برابر [مستندات سهمیه](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic) بررسی کنید. این بازه‌ها مثال‌اند، توصیه سایزدهی نیستند.
+TPM به معنی توکن در دقیقه است. ARM `sku.capacity` از **واحدهای ویژهٔ/SKU مدل استفاده می‌کند،**,
+نه TPM خام. فرض نکنید که هر واحد همیشه معادل ۱٬۰۰۰ TPM برای یک مدل استدلالی جدید است.
+مقدار TPM به‌ازای هر واحد و RPM به‌ازای هر واحد را با
+[مستندات سهمیه](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+بررسی کنید. این بازه‌ها تقاضای نمونه‌اند، نه توصیه‌ای برای تعیین اندازهٔ ظرفیت.
 
 ## پیکربندی AZD برای مدل‌های هوش مصنوعی
 
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-این یک **نمونه زیرساخت توسعه با دامنه گروه منابع** است، نه قالب کامل برنامه AZD. حساب اجازه دسترسی به شبکه عمومی را می‌دهد و نیازمند احراز هویت Entra ID/RBAC (`Cognitive Services OpenAI User` برای فراخوان‌ها) است. تولید به نقطه پایانی خصوصی، DNS و اتصال برنامه در فصل ۸ نیاز دارد. AZD همچنین به نقشه‌برداری قالب/پارامتر اصلی و منابع میزبان برنامه نیاز دارد؛ برای استقرار کامل از نمونه کاری استفاده کنید.
+این نمونه‌ای از زیرساخت با دامنهٔ گروه منابع است که برای **توسعه**, در نظر گرفته شده، نه یک قالب کامل برنامهٔ AZD. حساب اجازهٔ دسترسی به شبکهٔ عمومی را می‌دهد و به احراز هویت با Entra ID/و RBAC (`Cognitive Services OpenAI User` برای فراخواننده‌ها نیاز دارد). محیط تولید به نقطهٔ پایانی خصوصی، DNS و اتصال برنامه نیاز دارد که در فصل ۸ توضیح داده شده‌اند. AZD همچنین به نگاشت پارامترهای قالب اصلی/و منابع میزبان برنامه نیاز دارد؛ برای استقرار کامل از یک نمونهٔ آماده استفاده کنید.
 
 ### متغیرهای محیطی
 
-محیط برنامه خود را پیکربندی کنید:
+محیط برنامهٔ خود را پیکربندی کنید:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-این‌ها نام‌های تعریف شده توسط برنامه هستند؛ آن‌ها را در پیکربندی میزبان خود داشته باشید. نقطه پایانی Azure OpenAI v1 که در بررسی سلامت زیر استفاده می‌شود، پارامتر کوئری قدیمی `api-version` را نیاز ندارد؛ کلاینت‌های قدیمی‌تر `AzureOpenAI` آن را می‌خواهند، پس از API استفاده شده توسط برنامه خود پیروی کنید.
+این نام‌ها را برنامه تعریف می‌کند؛ آن‌ها را به پیکربندی میزبان خود متصل کنید. نقطهٔ پایانی v1 مربوط به Azure OpenAI که در بررسی سلامت زیر استفاده شده، به پارامتر `api-version` نیاز ندارد؛ کلاینت‌های قدیمی‌تر `AzureOpenAI` به آن نیاز دارند، پس از نسل API مورد استفادهٔ برنامهٔ خود پیروی کنید.
 
 ## الگوهای استقرار
 
-### الگو ۱: استقرار تک منطقه‌ای
+### الگوی ۱: استقرار در یک منطقه
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-بهترین برای:
+مناسب برای:
 - توسعه و آزمایش
-- برنامه‌های بازار تک
+- برنامه‌های تک‌بازاری
 - بهینه‌سازی هزینه
 
-### الگو ۲: استقرار چند منطقه‌ای
+### الگوی ۲: استقرار چندمنطقه‌ای
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-خصوصیات/SKU حساب حذف شده باید فراهم شود؛ این تکه به این شکل استقرارپذیر نیست. مدل‌ها در هر حساب مستقر کنید و کنترل‌های مسیر‌یابی/تحمل خطا و محل داده را جداگانه پیاده‌سازی کنید.
+ویژگی‌های حذف‌شدهٔ حساب/باید شامل SKU باشند؛ این قطعه به شکل فعلی قابل استقرار نیست. مدل‌ها را در هر حساب مستقر کنید و مسیریابی را پیاده‌سازی کنید/و کنترل‌های جابه‌جایی در زمان خرابی و محل نگهداری داده را جداگانه اعمال کنید.
 
-بهترین برای:
+مناسب برای:
 - برنامه‌های جهانی
-- نیازمندی‌های دسترسی بالا
+- نیازمندی‌های دسترس‌پذیری بالا
 - توزیع بار
 
-### الگو ۳: استقرار ترکیبی
+### الگوی ۳: استقرار ترکیبی
 
-مدل‌های Microsoft Foundry را با سایر سرویس‌های هوش مصنوعی ترکیب کنید:
+مدل‌های Microsoft Foundry را با دیگر سرویس‌های هوش مصنوعی ترکیب کنید:
 
-بخش‌های زیر فرض می‌کنند نام‌ها و `location` توسط قالب شامل فراهم شده‌اند.
+قطعه‌های زیر فرض می‌کنند که نام‌ها و `location` به‌وسیلهٔ قالب دربرگیرنده فراهم شده‌اند.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### کنترل نسخه
 
-نسخه‌های مدل را در پیکربندی برنامه یا زیرساخت به عنوان کد خود دنبال کنید. این JSON یک **مثال تعریف‌شده توسط برنامه** است، نه طرح AZD ساخته‌شده؛ باید پشتیبان پیاده‌سازی و به طور صریح مستقر شود:
+نسخه‌های مدل را در پیکربندی برنامه یا IaC خود پیگیری کنید. این JSON نمونه‌ای است که **برنامه تعریف کرده است**, و طرح‌وارهٔ داخلی مدل AZD نیست؛ باید یک نسخهٔ جایگزین را صریحاً پیاده‌سازی و مستقر کنید:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -221,7 +234,7 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### به‌روزرسانی مدل‌ها
 
-از هوک AZD برای بررسی فقط خواندنی دسترسی استفاده کنید، سپس IaC را به‌روزرسانی و مستقر کنید:
+از یک هوک AZD برای بررسی دسترس‌پذیریِ فقط‌خواندنی استفاده کنید، سپس IaC را به‌روزرسانی و فراهم‌سازی کنید:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-اجرای `azd up` **خارج از** هوک برای اعمال تغییرات زیرساخت مدل و استقرار کد. هرگز `azd deploy` را از هوک `predeploy` فراخوانی نکنید: این هوک را به صورت بازگشتی فعال می‌کند. `azd deploy --timeout 1800` زمان اجرای استقرار برنامه را تمدید می‌کند؛ منابع Bicep را به‌روزرسانی نمی‌کند.
+اجرا کنید `azd up` **بیرون از** هوک، تا زیرساخت مدلِ تغییریافته را اعمال و کد را مستقر کنید. هرگز `azd deploy` را از یک `predeploy` هوک اجرا نکنید: این کار همان هوک را به‌صورت بازگشتی راه‌اندازی می‌کند. `azd deploy --timeout 1800` مهلت زمانی استقرار برنامه را افزایش می‌دهد؛ منابع Bicep را به‌روزرسانی نمی‌کند.
 
-### آزمایش A/B
+### آزمون A/B
 
-منبع مثال زیر نام استقرار و ظرفیت را انتخاب می‌کند؛ **یک** استقرار ایجاد می‌کند، نه آزمایش A/B. برای یک آزمایش واقعی، دو منبع استقرار متمایز فراهم کنید، یک بخش کنترل شده از درخواست‌ها را به هر یک مسیریابی کرده و کیفیت، تأخیر و هزینه را مقایسه کنید. فرض بر `openAi` از مثال حساب است:
+منبع نمونهٔ زیر نام استقرار و ظرفیت را انتخاب می‌کند؛ این منبع ایجادکنندهٔ **یک** استقرار است، نه یک آزمون A/B. برای یک آزمایش واقعی، دو منبع استقرار مجزا فراهم کنید، سهم کنترل‌شده‌ای از درخواست‌ها را به هرکدام هدایت کنید و کیفیت، تأخیر و هزینه را مقایسه کنید. این نمونه فرض می‌کند که `openAi` از نمونهٔ حساب وجود دارد:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## ملاحظات تولید
+## ملاحظات محیط تولید
 
 ### برنامه‌ریزی ظرفیت
 
-ظرفیت مورد نیاز را بر اساس الگوهای استفاده محاسبه کنید:
+ظرفیت موردنیاز را بر اساس الگوهای استفاده محاسبه کنید:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-خروجی مورد انتظار: `Required capacity: 9100 TPM`. با واحدهای ظرفیت ۱۰۰۰ TPM، به حداقل `10` گرد کنید، سپس تخمین نرخ محدودیت RPM مدل و سرویس را بررسی کنید (شامل بودجه خروجی درخواستی). این تخمین تقاضای توکن تضمینی در برابر محدودیت نیست.
+خروجی مورد انتظار: `Required capacity: 9100 TPM`. بر مقدار مستندشدهٔ/TPM به‌ازای هر واحدِ
+SKU مدل انتخاب‌شده تقسیم کنید، رو به بالا گرد کنید و RPM و برآورد نرخ محدودسازی سرویس را بررسی کنید؛
+از جمله بودجهٔ خروجی درخواستی. این برآورد تضمین نمی‌کند که محدودسازی رخ ندهد.
 
-### پیکربندی مقیاس خودکار
+### پیکربندی مقیاس‌گذاری خودکار
 
-مقیاس خودکار را برای Container Apps پیکربندی کنید:
+مقیاس‌گذاری خودکار را برای Container Apps پیکربندی کنید:
 
-**منبع جزئی:** تنظیمات `template.scale` را در یک Container App کامل با مکان، محیط مدیریت شده، تصویر کانتینر، منابع و ورودی ادغام کنید. افزایش تکثیرها ظرفیت مدل را افزایش نمی‌دهد.
+**منبع ناقص است؛:** این `template.scale` تنظیمات را با یک Container App کامل، شامل مکان، محیط مدیریت‌شده، تصویر کانتینر، منابع و ورودی، ادغام کنید. افزایش نمونه‌های تکثیرشده سهمیهٔ مدل را افزایش نمی‌دهد.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### بهینه‌سازی هزینه
 
-کنترل هزینه را پیاده‌سازی کنید:
+کنترل‌های هزینه را پیاده‌سازی کنید:
 
-**منبع بودجه مثال:** `budgetStartDate` را به اولین روز ماه جاری در UTC (برای مثال `2026-11-01T00:00:00Z` برای این بازبینی) تعریف کنید و آدرس تماس را جایگزین کنید. شروع باید با محدودیت‌های تاریخ سرویس هماهنگ باشد. بودجه‌ها روی داده‌های صورتحساب تأخیردار هشدار می‌دهند؛ هزینه را متوقف نمی‌کنند.
+**منبع بودجهٔ نمونه؛:** تعریف کنید `budgetStartDate` به‌عنوان روز اول ماه جاری بر حسب UTC، (برای نمونه، `2026-11-01T00:00:00Z` در این بازبینی)و نشانی تماس را جایگزین کنید. تاریخ شروع باید با محدودیت‌های تاریخ فعلی سرویس مطابقت داشته باشد. بودجه‌ها دربارهٔ داده‌های صورتحساب با تأخیر هشدار می‌دهند؛ هزینه‌کرد را متوقف نمی‌کنند.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## نظارت و قابلیت مشاهده
+## پایش و مشاهده‌پذیری
 
 ### یکپارچه‌سازی Application Insights
 
-نظارت بر بارهای کاری هوش مصنوعی را پیکربندی کنید:
+پایش بارهای کاری هوش مصنوعی را پیکربندی کنید:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-بخش منبع فرض می‌کند `applicationInsightsName`، `location` و یک `logAnalyticsWorkspace` موجود است. نظارت را فراهم می‌کند، اما برنامه را اندازه‌گیری نمی‌کند یا معیارهای سفارشی ایجاد نمی‌کند.
+قطعهٔ منبع فرض می‌کند که `applicationInsightsName`, `location`و یک `logAnalyticsWorkspace`موجود است. این قطعه منابع پایش را فراهم می‌کند، اما برنامه را ابزارگذاری نمی‌کند یا سنجه‌های سفارشی نمی‌سازد.
 
-### معیارهای سفارشی
+### سنجه‌های سفارشی
 
-معیارهای مخصوص هوش مصنوعی را دنبال کنید:
+سنجه‌های ویژهٔ هوش مصنوعی را پیگیری کنید:
 
-از توزیع [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python) پشتیبانی شده استفاده کنید، نه SDK قدیمی `applicationinsights` Python. `azure-monitor-opentelemetry` را نصب، `APPLICATIONINSIGHTS_CONNECTION_STRING` را پیکربندی و یکبار در زمان شروع مقداردهی اولیه کنید:
+از توزیع پشتیبانی‌شدهٔ [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)استفاده کنید، نه از `applicationinsights` Python SDK قدیمی. نصب کنید `azure-monitor-opentelemetry`، پیکربندی کنید `APPLICATIONINSIGHTS_CONNECTION_STRING`و هنگام راه‌اندازی، یک‌بار مقداردهی اولیه کنید:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-این نمونه انتشار ویژگی‌ها را نشان می‌دهد، نه اندازه‌گیری واقعی فراخوان مدل. درخواست واقعی را در یک span بپیچید تا مدت آن اندازه‌گیری شود؛ `dependencies`/`traces` را در Application Insights بررسی کنید. هیچ پرامپت، پاسخ، کلید یا پیام خطای خام حاوی داده حساس ارسال نکنید.
+این نمونه ارسال ویژگی‌ها را نشان می‌دهد، نه ابزارگذاری واقعی فراخوانی مدل. درخواست واقعی را در یک span قرار دهید تا مدت‌زمان آن اندازه‌گیری شود؛ `dependencies`/`traces` را در Application Insights بررسی کنید. اعلان‌ها، پاسخ‌ها، کلیدها یا پیام‌های خام استثنا که حاوی دادهٔ حساس هستند ارسال نکنید.
 
-### بررسی سلامت
+### بررسی‌های سلامت
 
-نظارت سلامت سرویس هوش مصنوعی را پیاده‌سازی کنید:
+پایش سلامت سرویس هوش مصنوعی را پیاده‌سازی کنید:
 
-نصب `fastapi`، `uvicorn`، `httpx` و `azure-identity`. متغیرهای endpoint/deployment بالا را تنظیم کنید و به caller `Cognitive Services OpenAI User` اعطا کنید. این **probe آمادگی** از محور داده v1 Azure OpenAI با Entra ID استفاده می‌کند؛ این یک درخواست مدل قابل هزینه است. پس از ذخیره با `uvicorn health:app` اجرا کنید به عنوان `health.py`. از یک بررسی سبُک جداگانه برای زنده بودن استفاده کنید، نتایج آمادگی را محدود به نرخ/کش کنید و این مسیر را بدون کنترل‌های دسترسی به صورت عمومی در دسترس قرار ندهید.
+نصب کنید `fastapi`, `uvicorn`, `httpx`، و `azure-identity`. نقطهٔ پایانی را تنظیم کنید/و به فراخواننده مجوز `Cognitive Services OpenAI User`بدهید. این **کاوشگر آمادگی** از صفحهٔ دادهٔ Azure OpenAI v1 همراه با Entra ID استفاده می‌کند؛ فراخوانی مدلِ مشمول هزینه انجام می‌دهد. پس از ذخیره با نام `uvicorn health:app` اجرا کنید `health.py`. از یک بررسی سبک‌وزن و جداگانه برای زنده‌بودن استفاده کنید، نتایج آمادگی را محدودسازی نرخ کنید،/و این مسیر را بدون کنترل دسترسی به‌صورت عمومی در دسترس قرار ندهید.
 
 ```python
 # health.py
@@ -441,39 +456,43 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-انتظار می‌رود: `GET /health/ai-models` زمانی که دپلوی چت پیکربندی شده قابل استفاده است `200 {"status":"healthy"}` را برگرداند، یا `503` را بدون افشای جزئیات بالادستی. فهرست کردن دپلوی‌ها یک عملیات صفحه مدیریت است و پروب سلامت محور داده معتبر نیست.
+انتظار می‌رود: `GET /health/ai-models` برگرداند `200 {"status":"healthy"}` وقتی استقرار گفت‌وگوی پیکربندی‌شده قابل استفاده باشد، یا `503` بدون افشای جزئیات بالادستی. فهرست‌کردن استقرارها عملیاتی در صفحهٔ مدیریت است و کاوشگر سلامت معتبر برای صفحهٔ داده نیست.
 
-## مراحل بعدی
+## گام‌های بعدی
 
-1. **مرور [راهنمای یکپارچه‌سازی Microsoft Foundry](microsoft-foundry-integration.md)** برای الگوهای یکپارچه‌سازی سرویس
-2. **تکمیل [آزمایشگاه کارگاه AI](ai-workshop-lab.md)** برای تجربه عملی
-3. **پیاده‌سازی [تمرین‌های AI در تولید](../chapter-08-production/production-ai-practices.md)** برای استقرارهای سازمانی
-4. **کاوش [راهنمای عیب‌یابی AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** برای مشکلات رایج
+1. **مرور کنید [راهنمای یکپارچه‌سازی Microsoft Foundry](microsoft-foundry-integration.md)** را برای الگوهای یکپارچه‌سازی سرویس
+2. **تکمیل کنید [کارگاه عملی هوش مصنوعی](ai-workshop-lab.md)** را برای تجربهٔ عملی
+3. **پیاده‌سازی کنید [رویه‌های هوش مصنوعی محیط تولید](../chapter-08-production/production-ai-practices.md)** را برای استقرارهای سازمانی
+4. **بررسی کنید [راهنمای عیب‌یابی هوش مصنوعی](../chapter-07-troubleshooting/ai-troubleshooting.md)** را برای مشکلات رایج
 
 ## منابع
 
-- [دسترسی مدل‌های Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [دسترس‌پذیری مدل‌های Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [مستندات Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [مقیاس‌پذیری Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [بهینه‌سازی هزینه مدل AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [مقیاس‌گذاری Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [بهینه‌سازی هزینهٔ مدل‌های هوش مصنوعی](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**ناوبری فصل:**
-- **📚 صفحه اصلی دوره**: [AZD برای مبتدیان](../../README.md)
-- **📖 فصل فعلی**: فصل ۲ - توسعه هوش مصنوعی در اولویت
-- **⬅️ قبلی**: [عوامل هوش مصنوعی](agents.md)
-- **➡️ بعدی**: [آزمایشگاه کارگاه AI](ai-workshop-lab.md)
+**پیمایش فصل‌ها:**
+- **📚 صفحهٔ اصلی دوره**: [AZD برای مبتدیان](../../README.md)
+- **📖 فصل فعلی**: فصل ۲ - توسعهٔ هوش مصنوعی‌محور
+- **⬅️ قبلی**: [عامل‌های هوش مصنوعی](agents.md)
+- **➡️ بعدی**: [کارگاه عملی هوش مصنوعی](ai-workshop-lab.md)
 - **🚀 فصل بعدی**: [فصل ۳: پیکربندی](../chapter-03-configuration/configuration.md)
 
 ---

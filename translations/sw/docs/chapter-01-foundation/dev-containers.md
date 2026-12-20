@@ -1,42 +1,42 @@
-# Dev Containers & GitHub Codespaces kwa azd
+# Dev Containers na GitHub Codespaces kwa azd
 
-**Uchaguzi wa Sura:**
-- **📚 Kwanza Kwenye Kozi**: [AZD Kwa Waanzilishi](../../README.md)
-- **📖 Sura ya Sasa**: Sura 1 - Msingi & Mwanzo wa Haraka
-- **⬅️ Iliyopita**: [Leta Programu Yako](bring-your-own-app.md)
-- **🚀 Sura Iliyofuata**: [Sura 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/README.md)
+**Urambazaji wa Sura:**
+- **📚 Ukurasa Mkuu wa Kozi**: [AZD kwa Wanaoanza](../../README.md)
+- **📖 Sura ya Sasa**: Sura ya 1 - Misingi na Mwanzo wa Haraka
+- **⬅️ Iliyotangulia**: [Leta Programu Yako Mwenyewe](bring-your-own-app.md)
+- **🚀 Sura Inayofuata**: [Sura ya 2: Uendelezaji Unaotanguliza AI](../chapter-02-ai-development/README.md)
 
-> Malengo ya ukaguzi wa amri na usanidi: `azd 1.37.2` (Novemba 2026). Ujenzi wa kontena na usambazaji wa Azure haukufanywa kama sehemu ya ukaguzi huu.
+> Lengo la ukaguzi wa amri na usanidi: `azd 1.37.2` (Novemba 2026). Miundo ya kontena na uwekaji wa Azure havikutekelezwa kama sehemu ya ukaguzi huu.
 
 ## Utangulizi
 
-Kusakinisha azd, mazingira sahihi ya lugha, Docker, na Azure CLI kwenye kila mashine ni kazi ngumu—na ndiyo sababu nambari ya mafunzo inayosema "inafanya kazi kwenye mashine yangu" kushindwa kwa mtu mwingine. **dev container** inatatua hili kwa kuelezea zana zako zote katika faili moja. Yeye yeyote anayefungua mradi katika VS Code au GitHub Codespaces hupata mazingira sawa kabisa, na azd tayari imewekwa. Somo hili linaonyesha jinsi ya kuongeza moja.
+Kusakinisha azd, mazingira sahihi ya utekelezaji wa lugha, Docker na Azure CLI kwenye kila mashine ni kazi ngumu—na ndiyo sababu kuu inayofanya mafunzo ambayo "yanafanya kazi kwenye mashine yangu" yashindwe kwa mtu mwingine. Kontena la **maendeleo** hutatua tatizo hili kwa kueleza mnyororo mzima wa zana zako katika faili moja. Mtu yeyote anayefungua mradi katika VS Code au GitHub Codespaces hupata mazingira yaleyale kabisa, huku azd ikiwa tayari imesakinishwa. Somo hili linakuonyesha jinsi ya kuongeza moja.
 
 ## Malengo ya Kujifunza
 
-Mwisho wa somo hili, utakuwa umejifunza:
-- Kuelewa dev container ni nini na kwanini husaidia na azd
-- Ongeza `.devcontainer/devcontainer.json` yenye vipengele vya chini kwa mradi
-- Jumuisha azd, Azure CLI, na Docker kupitia vipengele vya Dev Container
-- Fungua mradi katika GitHub Codespaces au VS Code
+Mwisho wa somo hili, utaweza:
+- Kuelewa kontena la maendeleo ni nini na kwa nini linasaidia kutumia azd
+- Kuongeza `.devcontainer/devcontainer.json` ndogo kabisa kwenye mradi
+- Kujumuisha azd, Azure CLI na Docker kupitia *vipengele*
+- Kufungua mradi katika GitHub Codespaces au VS Code
 
 ## Matokeo ya Kujifunza
 
 Baada ya kukamilisha somo hili, utaweza:
 - Kuandika `devcontainer.json` kwa mradi wa azd
-- Ongeza azd na zana za Azure bila usakinishaji wa mikono
-- Endesha `azd up` kutoka ndani ya kontena au Codespace
+- Kuongeza azd na zana za Azure bila kuzisakinisha mwenyewe
+- Kuendesha `azd up` ndani ya kontena au Codespace
 
 ---
 
-## Dev Container ni Nini?
+## Kontena la Maendeleo ni Nini?
 
-Dev container ni mazingira ya maendeleo yaliyotegemea Docker yanayobainishwa na faili ya `.devcontainer/devcontainer.json` katika hifadhidata yako. Unapofungua mradi:
+Kontena la maendeleo ni mazingira ya uendelezaji yanayotegemea Docker, yanayofafanuliwa na faili ya `.devcontainer/devcontainer.json` katika hazina yako. Unapofungua mradi:
 
-- **VS Code** (ikiwa na ugani wa Dev Containers) hujenga kontena na kuungana nayo.
-- **GitHub Codespaces** hujenga kontena sawa katika wingu na kukupa mhariri wa kivinjari.
+- **VS Code** (ikiwa na kiendelezi cha Dev Containers) huunda kontena na kuunganisha nayo.
+- **GitHub Codespaces** huunda kontena hilohilo katika wingu na kukupa kihariri kinachotumika kupitia kivinjari.
 
-Kwa njia yoyote ile, kila mshiriki hupata zana sawa—hakuna shida ya "je, umeweka azd?".
+Kwa vyovyote vile, kila mchangiaji hupata zana zinazofanana—hakuna tena utatuzi wa matatizo wa "je, ulisakinisha azd?".
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## Hatua 1: Unda faili ya devcontainer
+## Hatua ya 1: Unda Faili ya devcontainer
 
-Unda `.devcontainer/devcontainer.json` kwenye mzizi wa mradi wako:
+Unda `.devcontainer/devcontainer.json` katika mzizi wa mradi wako:
 
 ```json
 {
@@ -58,7 +58,7 @@ Unda `.devcontainer/devcontainer.json` kwenye mzizi wa mradi wako:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Unda `.devcontainer/devcontainer.json` kwenye mzizi wa mradi wako:
 }
 ```
 
-Kila sehemu hufanya nini:
+Kazi ya kila sehemu:
 
-| Kikasha | Kusudi |
+| Kipengele | Kazi |
 |-----|---------|
-| `image` | Mfumo wa uendeshaji wa msingi kwa kontena |
-| `features` | Wasakinishaji walio tayari—hapa: Azure CLI, **azd**, Docker, na Node.js |
-| `customizations.vscode.extensions` | Huweka moja kwa moja nyongeza za azd na Bicep VS Code |
-| `forwardPorts` | Huonyesha bandari ya programu yako kwa kivinjari chako |
-| `postCreateCommand` | Inakimbia mara moja baada ya kontena kujengwa (hapa, ukaguzi wa busara) |
+| `image` | Mfumo wa uendeshaji wa msingi wa kontena |
+| `features` | Visakinishi vilivyojengwa awali—hapa: Azure CLI, **azd**, Docker na Node.js |
+| `customizations.vscode.extensions` | Husakinisha kiotomatiki viendelezi vya VS Code vya azd na Bicep |
+| `forwardPorts` | Huweka mlango wa programu yako wazi ili uweze kuifikia kupitia kivinjari |
+| `postCreateCommand` | Huendeshwa mara moja baada ya kontena kujengwa (hapa, ukaguzi wa msingi wa utendaji) |
 
-> Toleo la kipengele (`azd:0`) na toleo la CLI lililosakinishwa ni tofauti. Weka chaguo la kipengele la `version` kwa `"1.37.2"` ili kufunga CLI; usitumie toleo la CLI kama lebo ya kipengele.
+> Toleo la kipengele (`azd:0`) na toleo la CLI lililosakinishwa ni vitu tofauti. Weka chaguo la `version` kipengele kuwa `"1.40.2"` ili kubainisha toleo la CLI; usitumie toleo la CLI kama lebo ya kipengele. Toleo hili lililobainishwa lilisasishwa tarehe 10 Desemba 2026; ukaguzi wa Novemba uliotajwa hapo juu bado ni wa kihistoria.
+
+Hazina ya kozi hutumia Python 3.15 iliyochapishwa/picha ya uendelezaji ya Debian Bookworm
+na Node.js 26 LTS. Picha za programu zilijaribiwa kivyake;
+hii haithibitishi kuwa muundo kamili wa Codespaces au kipengele cha Dev Containers umejengwa.
 
 ---
 
-## Hatua 2: Linganisha Kipengele kwa Lugha ya Programu Yako
+## Hatua ya 2: Linganisha Kipengele na Lugha ya Programu Yako
 
-Badilisha kipengele cha `node` kwa kile lugha programu yako inatumia:
+Badilisha kipengele cha `node` na kile kinachotumiwa na programu yako:
 
 ```jsonc
 // Python project
@@ -107,71 +111,84 @@ Badilisha kipengele cha `node` kwa kile lugha programu yako inatumia:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Hifadhi `docker-in-docker` wakati wa kujenga picha ktk eneo la kazi. Ujenzi wa ACR ya mbali uliosanidiwa (`docker.remoteBuild: true`) ni mbadala; aina ya mwenyeji peke yake haihitaji Docker wa ndani kila wakati.
+Tumia `docker-in-docker` unapojenga picha ndani ya kompyuta yako. Kujenga kupitia ACR ya mbali iliyosanidiwa (`docker.remoteBuild: true`) ni njia nyingine; aina ya mashine mwenyeji pekee haihitaji kila wakati Docker ya ndani.
 
 ---
 
-## Hatua 3: Ifungue
+## Hatua ya 3: Ifungue
 
 **Katika VS Code:**
-1. Sakinisha ugani wa **Dev Containers**.
+1. Sakinisha kiendelezi cha **Dev Containers** .
 2. Fungua folda ya mradi.
-3. Bofya **Reopen in Container** wakati utaombwa (au endesha *Dev Containers: Reopen in Container*).
+3. Bofya **Fungua Upya katika Kontena** unapoulizwa (au endesha *Dev Containers: Fungua Upya katika Kontena*).
 
 **Katika GitHub Codespaces:**
-1. Suma hifadhidata kwenye GitHub.
-2. Bofya **Code → Codespaces → Create codespace on main**.
-3. Subiri kontena lijengwe—azd iko tayari katika terminal.
+1. Pakia hazina kwenye GitHub.
+2. Bofya **Code → Codespaces → Unda codespace kwenye main**.
+3. Subiri kontena lijengwe—azd itakuwa tayari kwenye terminal.
+
+Ikiwa amri ya baada ya kuunda ya hazina haiwezi kupakua vifurushi vya Python kwa sababu
+ya hitilafu ya TLS wakati wa kuanzisha muunganisho, kwanza kagua mtandao wako na mwongozo wa shirika lako.
+Ikiwa unaamini kioo cha umma cha Tsinghua PyPI na umeruhusiwa kukitumia, unaweza
+kujaribu tena amri mara moja kwenye terminal ya kontena bila kubadilisha usanidi wa
+kontena:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Hii hutuma maombi ya vifurushi kwenye kioo hicho cha mtu mwingine na huacha uthibitishaji wa TLS
+ukiwa umewashwa. Hii ni njia ya hiari ya kutatua tatizo, si sharti.
 
 ---
 
-## Hatua 4: Sambaza Kutoka Ndani ya Kontena
+## Hatua ya 4: Sambaza Kutoka Ndani ya Kontena
 
-Kontena ina azd tayari imewekwa, kwa hivyo mtiririko wa kawaida hufanya kazi:
+azd tayari imesakinishwa kwenye kontena, kwa hiyo utaratibu wa kawaida hufanya kazi moja kwa moja:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Kwa nini `--use-device-code`?** Katika kontena ya mbali au Codespace hakuna kivinjari cha ndani cha kuelekeza, kwa hivyo kuingia kwa kifaa ni njia ya kuaminika. Utaweka nambari kwenye kichupo cha kivinjari kumaliza kuingia.
+> **Kwa nini `--use-device-code`?** Katika kontena la mbali au Codespace hakuna kivinjari cha ndani cha kuelekezwa, kwa hiyo kuingia kwa kutumia msimbo wa kifaa ndiyo njia ya kuaminika. Utabandika msimbo kwenye kichupo cha kivinjari ili kukamilisha kuingia.
 
 ---
 
-## Makosa ya Kawaida
+## Matatizo ya Kawaida
 
 | Tatizo | Suluhisho |
 |---------|-----|
-| `azd up` haiwezi kujenga picha | Ongeza kipengele cha `docker-in-docker` |
-| Kuingia kivinjari kusimamaa katika Codespaces | Tumia `azd auth login --use-device-code` |
-| Zana zinatofautiana kati ya wanateamu | Funga CLI kupitia chaguo la kipengele cha azd `version` na fungua mazingira ya lugha |
-| Programu haifikiwi kwenye kivinjari | Ongeza bandari kwa `forwardPorts` |
+| `azd up` haiwezi kujenga picha | Ongeza kipengele cha `docker-in-docker` feature |
+| Kuingia kwa kivinjari kunakwama katika Codespaces | Tumia `azd auth login --use-device-code` |
+| Zana zinatofautiana kati ya washiriki wa timu | Bainisha toleo la CLI kupitia chaguo la kipengele cha azd la `version` na ubainishe matoleo ya mazingira ya utekelezaji wa lugha |
+| Programu haipatikani kwenye kivinjari | Ongeza mlango kwenye `forwardPorts` |
 
 ---
 
 ## Muhtasari
 
-- Dev container hufanya zana zako za azd zirudiwe kwa kila mtu.
-- Ongeza azd, Azure CLI, na Docker kupitia vipengele vya Dev Container.
-- Linganisha kipengele cha lugha kwa programu yako na hifadhi `docker-in-docker` kwa wenyeji wa kontena.
-- Tumia kuingia kwa njia ya kifaa unapoendesha ndani ya Codespaces.
+- Kontena la maendeleo hufanya mnyororo wa zana za azd uweze kurudiwa kwa kila mtu.
+- Ongeza azd, Azure CLI na Docker kupitia vipengele vya Dev Container *vipengele*.
+- Linganisha kipengele cha lugha na programu yako na utumie `docker-in-docker` kwa mashine zinazoendesha kontena.
+- Tumia kuingia kwa msimbo wa kifaa unapoendesha ndani ya Codespaces.
 
 ---
 
-## 🔗 Uchaguzi wa Ku-navige
+## 🔗 Urambazaji
 
 | Mwelekeo | Rasilimali |
 |-----------|----------|
-| **Iliyopita** | [Leta Programu Yako](bring-your-own-app.md) |
-| **Kwanza Kwenye Sura** | [Sura 1: Msingi & Mwanzo wa Haraka](README.md) |
-| **Sura Iliyofuata** | [Sura 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/README.md) |
+| **Iliyotangulia** | [Leta Programu Yako Mwenyewe](bring-your-own-app.md) |
+| **Ukurasa Mkuu wa Sura** | [Sura ya 1: Misingi na Mwanzo wa Haraka](README.md) |
+| **Sura Inayofuata** | [Sura ya 2: Uendelezaji Unaotanguliza AI](../chapter-02-ai-development/README.md) |
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Ufungaji & Usanidi](installation.md)
-- [Orodha ya Amri](../../resources/cheat-sheet.md)
-- [Maelezo Rasmi ya Dev Containers](https://containers.dev/)
-- [Kipengele cha azd Dev Container](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Usakinishaji na Usanidi](installation.md)
+- [Orodha ya Marejeo ya Amri](../../resources/cheat-sheet.md)
+- [Vipimo Rasmi vya Dev Containers](https://containers.dev/)
+- [Kipengele cha Dev Container cha azd](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

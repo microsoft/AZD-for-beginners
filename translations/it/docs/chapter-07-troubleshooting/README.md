@@ -1,38 +1,41 @@
-# Capitolo 7: Risoluzione problemi e Debug
+# Capitolo 7: Risoluzione dei problemi e debug
 
-**📚 Corso**: [AZD Per Principianti](../../README.md) | **⏱️ Durata**: 1-1.5 ore | **⭐ Difficoltà**: Intermedio
+**📚 Corso**: [AZD For Beginners](../../README.md) | **⏱️ Durata**: 1-1,5 ore | **⭐ Complessità**: Intermedio
 
 ---
 
 ## Panoramica
 
-Questo capitolo ti aiuta a diagnosticare e risolvere problemi comuni quando lavori con Azure Developer CLI. Dai fallimenti di distribuzione ai problemi specifici dell'AI.
+Questo capitolo ti aiuta a diagnosticare e risolvere i problemi più comuni durante l'utilizzo di Azure Developer CLI, dagli errori di distribuzione ai problemi specifici dell'IA.
 
-> Guida ai comandi verificata rispetto alla versione ufficiale di `azd 1.37.2`. Le distribuzioni cloud non sono state eseguite. Sostituisci i nomi e gli ID delle risorse di esempio prima di usare i comandi.
+> **Ambito della revisione:** Le indicazioni sui comandi del capitolo sono state verificate rispetto a `azd 1.37.2`
+> a novembre. La [convalida separata degli esempi di dicembre](../../examples/VALIDATION.md)
+> utilizza `azd 1.40.2` e registra gli errori e i limiti effettivi dei servizi.
+> Sostituisci i nomi e gli ID di risorse di esempio; non pubblicare mai dati diagnostici privati non anonimizzati.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Completando questo capitolo, potrai:
-- Diagnosticare i fallimenti comuni nelle distribuzioni AZD
-- Debuggare problemi di autenticazione e permessi
-- Risolvere problemi di connettività ai servizi AI
-- Usare Azure Portal e CLI per la risoluzione dei problemi
+Al termine di questo capitolo, sarai in grado di:
+- Diagnosticare gli errori di distribuzione più comuni di AZD
+- Eseguire il debug dei problemi di autenticazione e autorizzazione
+- Risolvere i problemi di connettività dei servizi di IA
+- Usare il portale di Azure e l'interfaccia della riga di comando per la risoluzione dei problemi
 
 ---
 
 ## 📚 Lezioni
 
-| # | Lezione | Descrizione | Tempo |
+| # | Lezione | Descrizione | Durata |
 |---|--------|-------------|------|
-| 1 | [Problemi Comuni](common-issues.md) | Problemi frequentemente riscontrati | 30 min |
-| 2 | [Guida al Debugging](debugging.md) | Strategie di debugging passo-passo | 45 min |
-| 3 | [Risoluzione Problemi AI](ai-troubleshooting.md) | Problemi specifici AI | 30 min |
+| 1 | [Problemi comuni](common-issues.md) | Problemi riscontrati di frequente | 30 min |
+| 2 | [Guida al debug](debugging.md) | Strategie di debug passo passo | 45 min |
+| 3 | [Risoluzione dei problemi dell'IA](ai-troubleshooting.md) | Problemi specifici dell'IA | 30 min |
 
 ---
 
-## 🚨 Soluzioni Veloci
+## 🚨 Soluzioni rapide
 
-### Problemi di Autenticazione
+### Problemi di autenticazione
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Fallimenti di Provisioning
+### Errori di provisioning
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Conflitti di Risorse
-Ispeziona prima le risorse esistenti e gli errori di distribuzione. Non eliminare un ambiente condiviso o di produzione per risolvere un conflitto di nomi. Per un **nuovo ambiente usa e getta**, usa un nome unico:
+### Conflitti tra risorse
+Esamina prima la risorsa esistente e gli errori di distribuzione. Non eliminare un ambiente condiviso o di produzione per risolvere un conflitto di nomi. Per un **nuovo ambiente temporaneo**, usa un nome univoco:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Quota Superata
+### Quota superata
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Cambiare `AZURE_LOCATION` non sposta le risorse esistenti e può causare conflitti di localizzazione alla ridistribuzione.
+La modifica di `AZURE_LOCATION` non sposta le risorse esistenti e può causare conflitti di località durante una nuova distribuzione.
 
 ---
 
-## 📋 Riferimento Codici di Errore
+## 📋 Riferimento ai codici di errore
 
 | Errore | Causa | Soluzione |
 |-------|-------|----------|
-| `AuthenticationError` | Non loggato | `azd auth login` |
+| `AuthenticationError` | Accesso non effettuato | `azd auth login` |
 | `ResourceNotFound` | Risorsa mancante | Controlla i nomi delle risorse |
-| `QuotaExceeded` | Limiti sottoscrizione | Richiedi aumento quota |
-| `InvalidTemplate` | Errore sintassi Bicep | `az bicep build` |
-| `Conflict` | Risorsa esistente | Usa un nome nuovo o elimina |
-| `Forbidden` | Permessi insufficienti | Controlla i ruoli RBAC |
+| `QuotaExceeded` | Limiti della sottoscrizione | Richiedi un aumento della quota |
+| `InvalidTemplate` | Errore di sintassi Bicep | `az bicep build` |
+| `Conflict` | La risorsa esiste già | Usa un nuovo nome o elimina la risorsa |
+| `Forbidden` | Autorizzazioni insufficienti | Controlla i ruoli RBAC |
 
 ---
 
-## 🔄 Reset e Recupero
+## 🔄 Reimpostazione e ripristino
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Il reset completo elimina dati e può cambiare gli endpoint. Esegui un backup prima e rivedi le richieste di eliminazione interattive. `--force --purge` è appropriato solo per ambienti usa e getta quando si intende un'eliminazione irreversibile.
+La reimpostazione completa elimina i dati e può modificare gli endpoint. Esegui prima un backup e controlla le richieste di conferma interattive prima di eliminare. `--force --purge` è appropriato solo per ambienti temporanei quando si intende procedere con un'eliminazione irreversibile.
 
 ---
 
@@ -101,16 +104,16 @@ Il reset completo elimina dati e può cambiare gli endpoint. Esegui un backup pr
 
 | Direzione | Capitolo |
 |-----------|---------|
-| **Precedente** | [Capitolo 6: Pre-Distribuzione](../chapter-06-pre-deployment/README.md) |
+| **Precedente** | [Capitolo 6: Preparazione alla distribuzione](../chapter-06-pre-deployment/README.md) |
 | **Successivo** | [Capitolo 8: Produzione](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Verifiche Pre-Distribuzione](../chapter-06-pre-deployment/preflight-checks.md)
-- [Guida alla Configurazione](../chapter-03-configuration/configuration.md)
-- [Issue GitHub AZD](https://github.com/Azure/azure-dev/issues)
+- [Controlli prima della distribuzione](../chapter-06-pre-deployment/preflight-checks.md)
+- [Guida alla configurazione](../chapter-03-configuration/configuration.md)
+- [Segnalazioni GitHub di AZD](https://github.com/Azure/azure-dev/issues)
 
 ---
 

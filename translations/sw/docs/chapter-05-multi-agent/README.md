@@ -1,22 +1,24 @@
-# Sura ya 5: Suluhisho za AI za Wakala Wengi
+# Sura ya 5: Suluhisho za AI za Mawakala Wengi
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Masaa 2-3 | **⭐ Ugumu**: Wa Juu
+**📚 Kozi**: [AZD For Beginners](../../README.md) | **⏱Muda**: saa 2–3 | **⭐ Utata**: Ya juu
 
 ---
 
 ## Muhtasari
 
-Sura hii inajumuisha mifumo ya usanifu wa wakala wengi wa hali ya juu, uratibu wa mawakala, na uanzishaji wa AI tayari kwa uzalishaji kwa hali ngumu.
+Sura hii inashughulikia mifumo ya hali ya juu ya usanifu wa mawakala wengi, uratibu wa mawakala na kazi ya usanifu inayohitajika kwa ajili ya uwekaji wa mifumo katika uzalishaji.
 
-> Mwongozo wa amri uliohakikiwa dhidi ya marejeleo ya `azd 1.37.2` yaliyoachiliwa. Usambazaji wa mawingu haukujumuishwa.
+> **Wigo wa mapitio:** Mwongozo wa amri za sura ulipitiwa kulingana na `azd 1.37.2`
+> mwezi Novemba. Uthibitishaji wa sampuli ya [Desemba](../../examples/VALIDATION.md)
+> hutumia `azd 1.40.2`; miito ya modeli ya rejareja haithibitishi kuwa kuna programu ya mawakala wengi inayofanya kazi.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utaweza:
-- Kuelewa mifumo ya usanifu wa wakala wengi
-- Kusambaza mifumo ya mawakala wa AI walioratibika
+Baada ya kukamilisha sura hii, utaweza:
+- Kuelewa mifumo ya usanifu wa mawakala wengi
+- Kuweka mifumo ya mawakala wa AI wanaoratibiwa
 - Kutekeleza mawasiliano kati ya mawakala
-- Kujenga suluhisho za wakala wengi tayari kwa uzalishaji
+- Kutambua mahitaji ya utekelezaji na uendeshaji kabla ya kupeleka mfumo katika uzalishaji
 
 ---
 
@@ -24,11 +26,11 @@ Kwa kumaliza sura hii, utaweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Misingi ya Wakala Wengi](multi-agent-basics.md) | Vitendo: anzisha programu ya wakala wengi inayofanya kazi kwa kutumia `azd up` | Dakika 45 |
-| 2 | [Mifumo ya Uratibu](../chapter-06-pre-deployment/coordination-patterns.md) | Mikakati ya uratibu wa wakala (inaendelea katika Sura ya 6) | Dakika 30 |
-| 3 | [Usambazaji wa Templeti ya ARM](../../examples/retail-multiagent-arm-template/README.md) | Mfano wa usambazaji wa bonyeza moja | Dakika 30 |
+| 1 | [Misingi ya Mawakala Wengi](multi-agent-basics.md) | Jaribio la vitendo: peleka programu ya mawakala wengi inayofanya kazi ukitumia `azd up` | dakika 45 |
+| 2 | [Mifumo ya Uratibu](../chapter-06-pre-deployment/coordination-patterns.md) | Mikakati ya kuratibu mawakala (inaendelea katika Sura ya 6) | dakika 30 |
+| 3 | [Uwekaji kwa kutumia Kiolezo cha ARM](../../examples/retail-multiagent-arm-template/README.md) | Mfumo wa msingi wa miundombinu na ukaguzi wa modeli sanisi; hakuna programu ya wakala | Hutegemea mpango |
 
-> **Anza na Somo 1.** Ndilo somo pekee la vitendo kamili, linaweza kusambazwa katika sura hii. Somo la 2 lipo katika Sura 6 (linashirikiana na upangaji wa kabla ya usambazaji), na [Suluhisho la Wakala Wengi la Rejareja](../../examples/retail-scenario.md) ni ramani ya usanifu—marejeleo ya muundo, si templeti ya amri moja.
+> **Anza na Somo la 1.** Hili ndilo somo pekee katika sura hii linalotoa mazoezi kamili ya vitendo na linaloweza kupelekwa. Somo la 2 linaendelea katika Sura ya 6 (linashirikiwa na upangaji wa kabla ya uwekaji), na [Suluhisho la Mawakala Wengi la Rejareja](../../examples/retail-scenario.md) ni mwongozo wa usanifu—marejeleo ya muundo, si kiolezo cha kutekeleza kwa amri moja.
 
 ---
 
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Njia gani?** Tumia `azd init --template` kuanza na sampuli inayofanya kazi. Tumia `azd ai agent init` kwa maingiliano, au `azd ai agent init --template <path-to-azure.yaml>` ili kukubali mradi wa wakala wa sasa. Angalia [marejeleo ya AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) kwa mahitaji ya toleo na uhamisho wa tathmini.
+> **Ni mbinu ipi?** Tumia `azd init --template` ili uanze na sampuli inayofanya kazi. Tumia `azd ai agent init` kwa njia ya maingiliano, au `azd ai agent init --template <path-to-azure.yaml>` ili kutumia mradi wa sasa wa mawakala. Tazama [Marejeleo ya AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) kwa mahitaji ya toleo na uhamishaji wa tathmini.
 
-Endesha mbadala hizi katika folda tofauti tupu. Mchakato wa GA Foundry unahitaji `azd >= 1.37.0`; mtiririko wake wa maingiliano hauundaji bomba la huduma maalum ya Service Bus katika somo la uratibu. Kwa majaribio ya ndani, usambazaji wa msimbo, na usafishaji wa miradi mipya dhidi ya ile inayotumika tena, fuata [mwongozo wa wakala aliyehifadhiwa](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Tekeleza njia hizi mbadala katika folda tofauti zilizo tupu. Mchakato wa Foundry wa GA unahitaji `azd >= 1.37.0`; mtiririko wake wa maingiliano hautengenezi bomba maalum la Service Bus katika somo la uratibu. Kwa majaribio ya ndani, uwekaji wa msimbo na usafishaji wa miradi mipya dhidi ya iliyotumika tena, fuata [mwongozo wa wakala unaopangishwa](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Usanifu wa Wakala Wengi
+## 🤖 Usanifu wa Mawakala Wengi
 
 ```mermaid
 graph TD
@@ -61,41 +63,43 @@ graph TD
 
 ---
 
-## 🎯 Suluhisho Lililochaguliwa: Wakala Wengi wa Rejareja
+## 🎯 Suluhisho Lililoangaziwa: Mawakala Wengi wa Rejareja
 
-Suluhisho la [Wakala Wengi wa Biashara Ndogo](../../examples/retail-scenario.md) linaonyesha:
+Suluhisho la [Mawakala Wengi la Rejareja](../../examples/retail-scenario.md) linapendekeza
+usanifu ufuatao; mawakala hawa hawajatekelezwa na
+kontena zake za mfano:
 
-- **Wakala wa Mteja**: Hutatua mwingiliano na mapendeleo ya mtumiaji
-- **Wakala wa Hesabu**: Husimamia hisa na usindikaji wa maagizo
-- **Mpangiliaji**: Huandalia ushirikiano kati ya mawakala
-- **Kumbukumbu Iliyoshirikiwa**: Usimamizi wa muktadha kati ya mawakala
+- **Wakala wa Mteja**: Hushughulikia mwingiliano na mapendeleo ya watumiaji
+- **Wakala wa Orodha ya Bidhaa**: Husimamia hesabu ya bidhaa na uchakataji wa maagizo
+- **Mratibu**: Huratibu mawasiliano kati ya mawakala
+- **Kumbukumbu ya Pamoja**: Usimamizi wa muktadha kati ya mawakala
 
-### Huduma Zinazotumiwa
+### Huduma Zinazotumika
 
-| Huduma | Kusudi |
+| Huduma | Madhumuni |
 |---------|---------|
 | Miundo ya Microsoft Foundry | Uelewa wa lugha |
 | Azure AI Search | Katalogi ya bidhaa |
-| Cosmos DB | Hali na kumbukumbu ya wakala |
-| Container Apps | Ukaribishaji wa wakala |
+| Cosmos DB | Hali na kumbukumbu za mawakala |
+| Container Apps | Upangishaji wa mawakala |
 | Application Insights | Ufuatiliaji |
 
 ---
 
-## 🔗 Uelekezaji
+## 🔗 Urambazaji
 
-| Mwongozo | Sura |
+| Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyopita** | [Sura ya 4: Miundombinu](../chapter-04-infrastructure/README.md) |
-| **Ifuatayo** | [Sura ya 6: Kabla ya Uwekaji](../chapter-06-pre-deployment/README.md) |
+| **Iliyotangulia** | [Sura ya 4: Miundombinu](../chapter-04-infrastructure/README.md) |
+| **Inayofuata** | [Sura ya 6: Kabla ya Uwekaji](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Vyanzo Vinavyohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Mwongozo wa Wakala wa AI](../chapter-02-ai-development/agents.md)
-- [Mila za AI za Uzalishaji](../chapter-08-production/production-ai-practices.md)
-- [Utatua wa Matatizo ya AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Mwongozo wa Mawakala wa AI](../chapter-02-ai-development/agents.md)
+- [Mbinu za AI za Uzalishaji](../chapter-08-production/production-ai-practices.md)
+- [Utatuzi wa Matatizo ya AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

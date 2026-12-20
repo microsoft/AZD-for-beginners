@@ -1,21 +1,23 @@
-# Rozdział 3: Konfiguracja i Uwierzytelnianie
+# Rozdział 3: Konfiguracja i uwierzytelnianie
 
-**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 90-150 minut łącznie z praktyką integracji | **⭐ Poziom trudności**: Średniozaawansowany
+**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 90–150 minut, wliczając ćwiczenia integracyjne | **⭐ Poziom trudności**: Średniozaawansowany
 
 ---
 
 ## Przegląd
 
-Ten rozdział obejmuje konfigurację środowiska, wzorce uwierzytelniania oraz najlepsze praktyki bezpieczeństwa dla wdrożeń Azure Developer CLI.
+Ten rozdział omawia konfigurację środowiska, wzorce uwierzytelniania i najlepsze praktyki w zakresie bezpieczeństwa podczas wdrażania za pomocą Azure Developer CLI.
 
-> Cel przeglądu poleceń i konfiguracji: `azd 1.37.2` (listopad 2026). Podczas przeglądu nie przeprowadzono rzeczywistego uruchomienia provisioning w Azure.
+> **Zakres przeglądu:** Polecenia z rozdziału zostały zweryfikowane pod kątem `azd 1.37.2` w listopadzie.
+> Osobna [grudniowa walidacja przykładowa](../../examples/VALIDATION.md) wykorzystuje
+> `azd 1.40.2` i obejmuje wybrane kontrole na żywo w Azure, a nie każdy fragment lekcji.
 
-## Cele nauki
+## Cele nauczania
 
-Po ukończeniu tego rozdziału będziesz potrafił:
+Po ukończeniu tego rozdziału będziesz potrafić:
 - Opanować hierarchię konfiguracji AZD
 - Zarządzać wieloma środowiskami (dev, staging, prod)
-- Wdrażać bezpieczne uwierzytelnianie za pomocą zarządzanych tożsamości
+- Wdrażać bezpieczne uwierzytelnianie za pomocą tożsamości zarządzanych
 - Konfigurować ustawienia specyficzne dla środowiska
 
 ---
@@ -24,14 +26,14 @@ Po ukończeniu tego rozdziału będziesz potrafił:
 
 | # | Lekcja | Opis | Czas |
 |---|--------|-------------|------|
-| 1 | [Przewodnik konfiguracji](configuration.md) | Ustawienie i zarządzanie środowiskiem | 30 min |
-| 2 | [Uwierzytelnianie i bezpieczeństwo](authsecurity.md) | Wzorce zarządzanej tożsamości i RBAC | 30 min |
+| 1 | [Przewodnik po konfiguracji](configuration.md) | Konfiguracja i zarządzanie środowiskiem | 30 min |
+| 2 | [Uwierzytelnianie i bezpieczeństwo](authsecurity.md) | Wzorce tożsamości zarządzanej i RBAC | 30 min |
 
 ---
 
 ## 🚀 Szybki start
 
-Uruchom z katalogu głównego **już zainicjowanej aplikacji azd**, nie z repozytorium kursu. Użyj nieużywanych nazw środowisk, jeśli te już istnieją.
+Uruchom polecenie z katalogu głównego **już zainicjowanej aplikacji azd**, a nie repozytorium kursu. Jeśli te nazwy środowisk już istnieją, użyj innych.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` służy jako przykład: wpływa na infrastrukturę tylko wtedy, gdy twój szablon wyraźnie go wykorzystuje. Zwykłe wartości `azd env set` są zapisywane lokalnie w postaci zwykłego tekstu; nie są to bezpieczne magazyny sekretów.
+`SKU_NAME` ma charakter poglądowy: wpływa na infrastrukturę tylko wtedy, gdy szablon jawnie z niego korzysta. Zwykłe `azd env set` wartości są zapisywane lokalnie w postaci zwykłego tekstu; nie jest to bezpieczne miejsce do przechowywania wpisów tajnych.
 
 ---
 
 ## 🔧 Hierarchia konfiguracji
 
-Trzy różne powierzchnie konfiguracji utrzymuj oddzielnie: globalne preferencje (`azd config`), struktura projektu (`azure.yaml`) oraz wartości dla konkretnego środowiska (`azd env`). Flagi nadpisują tylko te ustawienia, które faktycznie obsługują; nie istnieje uniwersalna nakładka dowolnych zmiennych środowiskowych na `azure.yaml` lub Bicep.
+Rozróżniaj trzy różne obszary konfiguracji: preferencje globalne (`azd config`), strukturę projektu (`azure.yaml`), a także wartości przypisane do poszczególnych środowisk (`azd env`). Flagi nadpisują tylko te ustawienia, które faktycznie obsługują; nie istnieje uniwersalne nakładanie dowolnych zmiennych środowiskowych na `azure.yaml` ani Bicep.
 
 ---
 
-## 🔐 Najlepsze praktyki bezpieczeństwa
+## 🔐 Najlepsze praktyki w zakresie bezpieczeństwa
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,12 +88,12 @@ az login
 
 | Kierunek | Rozdział |
 |-----------|---------|
-| **Poprzedni** | [Rozdział 2: Rozwój AI](../chapter-02-ai-development/README.md) |
+| **Poprzedni** | [Rozdział 2: Tworzenie aplikacji z użyciem AI](../chapter-02-ai-development/README.md) |
 | **Następny** | [Rozdział 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Powiązane zasoby
+## 📖 Powiązane materiały
 
 - [Kontrole przed wdrożeniem](../chapter-06-pre-deployment/README.md)
 - [Rozwiązywanie problemów](../chapter-07-troubleshooting/common-issues.md)

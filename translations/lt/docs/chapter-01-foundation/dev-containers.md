@@ -1,42 +1,42 @@
-# Dev konteineriai ir GitHub Codespaces skirti azd
+# „Dev Containers“ ir „GitHub Codespaces“ naudojant azd
 
-**Skyrių navigacija:**
+**Skyriaus navigacija:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 1 skyrius - Pagrindai ir greitas pradėjimas
-- **⬅️ Ankstesnis**: [Atsinešk savo aplikaciją](bring-your-own-app.md)
-- **🚀 Kitas skyrius**: [2 skyrius: AI pirmasis kūrimas](../chapter-02-ai-development/README.md)
+- **📖 Dabartinis skyrius**: 1 skyrius – pagrindai ir greita pradžia
+- **⬅️ Ankstesnis**: [Naudokite savo programą](bring-your-own-app.md)
+- **🚀 Kitas skyrius**: [2 skyrius: dirbtiniu intelektu grindžiamas kūrimas](../chapter-02-ai-development/README.md)
 
-> Komandų ir konfigūracijos peržiūros tikslas: `azd 1.37.2` (2026 m. lapkritis). Konteinerių kūrimai ir Azure diegimai nebuvo atlikti šios peržiūros metu.
+> Komandų ir konfigūracijos peržiūros data: `azd 1.37.2` (2026 m. lapkritis). Peržiūrint nebuvo kuriami konteineriai ir diegiama į Azure.
 
-## Įžanga
+## Įvadas
 
-Įdiegti azd, tinkamą programavimo kalbos vykdymo aplinką, Docker ir Azure CLI kiekviename kompiuteryje – tai varginantis darbas, ir tai pagrindinė priežastis, kodėl pamoka, kuri „veikia mano kompiuteryje“, nepavyksta kažkam kitam. **Dev konteineris** tai išsprendžia aprašydamas visą jūsų įrankių grandinę faile. Kiekvienas, atidaręs projektą VS Code arba GitHub Codespaces, gauna tą pačią aplinką su iš anksto įdiegta azd. Ši pamoka parodys, kaip pridėti tokį konteinerį.
+Kiekviename kompiuteryje įdiegti azd, reikiamą programavimo kalbos vykdymo aplinką, Docker ir Azure CLI – varginantis darbas ir pagrindinė priežastis, kodėl mokomoji medžiaga, kuri „veikia mano kompiuteryje“, neveikia kitiems. Šią problemą išsprendžia vienas **kūrimo aplinkos konteineris** – visą įrankių grandinę galima aprašyti viename faile. Kiekvienas, atidaręs projektą naudodamas VS Code arba GitHub Codespaces, gauna visiškai tokią pačią aplinką, kurioje azd jau įdiegtas. Šioje pamokoje parodysime, kaip jį pridėti.
 
 ## Mokymosi tikslai
 
-Pamokos pabaigoje jūs:
-- Suprasite, kas yra dev konteineris ir kaip jis padeda naudojant azd
-- Pridėsite minimalų `.devcontainer/devcontainer.json` į projektą
-- Įtrauksite azd, Azure CLI ir Docker per Dev Container *features*
-- Atidarysite projektą GitHub Codespaces arba VS Code aplinkoje
+Baigę šią pamoką, galėsite:
+- Suprasti, kas yra kūrimo aplinkos konteineris ir kuo jis naudingas naudojant azd
+- Pridėti minimalų `.devcontainer/devcontainer.json` į projektą
+- Naudojant „Dev Container“ funkcijas pridėti azd, Azure CLI ir Docker *funkcijas*
+- Atidaryti projektą naudojant „GitHub Codespaces“ arba VS Code
 
-## Išmokimo rezultatai
+## Mokymosi rezultatai
 
-Baigę pamoką galėsite:
-- Rašyti `devcontainer.json` azd projektui
-- Pridėti azd ir Azure įrankius be rankinių įdiegimų
-- Vykdyti `azd up` iš konteinerio arba Codespace aplinkos
+Baigę šią pamoką galėsite:
+- Sukurti `devcontainer.json` azd projektui
+- Pridėti azd ir Azure įrankius jų neįdiegiant rankiniu būdu
+- Paleisti `azd up` konteineryje arba „Codespace“ aplinkoje
 
 ---
 
-## Kas yra Dev konteineris?
+## Kas yra kūrimo aplinkos konteineris?
 
-Dev konteineris yra Docker pagrindu sukurta vystymo aplinka, aprašyta `.devcontainer/devcontainer.json` faile jūsų saugykloje. Kai atidarote projektą:
+Kūrimo aplinkos konteineris – tai Docker pagrindu sukurta kūrimo aplinka, aprašyta jūsų saugykloje esančiame `.devcontainer/devcontainer.json` faile. Atidarius projektą:
 
-- **VS Code** (su Dev Containers plėtiniu) sukuria konteinerį ir prijungiasi prie jo.
-- **GitHub Codespaces** sukuria tą patį konteinerį debesyje ir suteikia naršyklės pagrindu veikiantį redaktorių.
+- **VS Code** (su „Dev Containers“ plėtiniu) sukuria konteinerį ir prie jo prijungia.
+- **„GitHub Codespaces“** sukuria tą patį konteinerį debesyje ir pateikia naršyklėje veikiantį redaktorių.
 
-Bet kuriuo atveju, kiekvienas dalyvis gauna identiškus įrankius – jokių problemų, ar įdiegė azd.
+Abiem atvejais kiekvienas projekto dalyvis gauna tuos pačius įrankius – nebereikia aiškintis, ar įdiegėte azd.
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## 1 žingsnis: sukurti devcontainer failą
+## 1 žingsnis: sukurkite devcontainer failą
 
-Sukurkite `.devcontainer/devcontainer.json` savo projekto šaknyje:
+Sukurkite `.devcontainer/devcontainer.json` projekto šakniniame kataloge:
 
 ```json
 {
@@ -58,7 +58,7 @@ Sukurkite `.devcontainer/devcontainer.json` savo projekto šaknyje:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Sukurkite `.devcontainer/devcontainer.json` savo projekto šaknyje:
 }
 ```
 
-Ką atlieka kiekviena dalis:
+Ką daro kiekviena dalis:
 
 | Raktas | Paskirtis |
 |-----|---------|
-| `image` | Konteinerio bazinė OS |
-| `features` | Iš anksto paruošti diegėjai – čia: Azure CLI, **azd**, Docker ir Node.js |
-| `customizations.vscode.extensions` | Automatiškai įdiegia azd ir Bicep VS Code plėtinius |
-| `forwardPorts` | Atveria jūsų aplikacijos portą naršyklėje |
-| `postCreateCommand` | Vykdomas vieną kartą po konteinerio sukūrimo (čia – patikrinimas) |
+| `image` | Pagrindinė konteinerio OS |
+| `features` | Iš anksto paruošti diegimo įrankiai – šiuo atveju: Azure CLI, **azd**, Docker ir Node.js |
+| `customizations.vscode.extensions` | Automatiškai įdiegia azd ir „Bicep“ plėtinius, skirtus VS Code |
+| `forwardPorts` | Padaro jūsų programos prievadą pasiekiamą naršyklėje |
+| `postCreateCommand` | Paleidžiama vieną kartą, sukūrus konteinerį (šiuo atveju – patikra, ar viskas veikia) |
 
-> Funkcijos versija (`azd:0`) ir įdiegta CLI versija yra skirtingos. Nustatykite funkcijos `version` opciją kaip `"1.37.2"`, kad užrakintumėte CLI versiją; nenaudokite funkcijos žymės kaip CLI versijos.
+> Funkcijos versija (`azd:0`) ir įdiegtos CLI versija skiriasi. Nustatykite funkcijos `version` parinktį į `"1.40.2"` – taip užfiksuosite CLI versiją; nenaudokite CLI versijos kaip funkcijos žymos. Ši versija atnaujinta 2026 m. gruodžio 10 d.; anksčiau nurodyta lapkričio mėnesio peržiūra lieka istorinė.
+
+Kurso saugykloje naudojamas paskelbtas Python 3.15/kūrimo atvaizdas su Debian Bookworm
+ir Node.js 26 LTS. Programų atvaizdai buvo išbandyti atskirai;
+tai nepatvirtina, kad buvo sukurta visa „Codespaces“ arba „Dev Containers“ funkcijų aplinka.
 
 ---
 
-## 2 žingsnis: suderinkite funkciją su savo aplikacijos kalba
+## 2 žingsnis: pritaikykite funkciją programos kalbai
 
-Pakeiskite `node` funkciją į tą, kurią naudoja jūsų aplikacija:
+Pakeiskite `node` funkciją į tą, kurią naudoja jūsų programa:
 
 ```jsonc
 // Python project
@@ -107,71 +111,84 @@ Pakeiskite `node` funkciją į tą, kurią naudoja jūsų aplikacija:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Išlaikykite `docker-in-docker` lokalų statymą, kai kuriate atvaizdus lokalioje aplinkoje. Konfigūruotas nuotolinis ACR kūrimas (`docker.remoteBuild: true`) yra alternatyva; pagal šeimininko tipą automatinių Docker nereikia visada.
+Palikite `docker-in-docker` kai atvaizdus kuriate vietoje. Sukonfigūruotas nuotolinis ACR kūrimas (`docker.remoteBuild: true`) yra alternatyva; vien pagrindinio kompiuterio tipas ne visada reiškia, kad reikia naudoti vietinį Docker.
 
 ---
 
-## 3 žingsnis: atidarykite projektą
+## 3 žingsnis: atidarykite aplinką
 
-**VS Code aplinkoje:**
-1. Įdiekite **Dev Containers** plėtinį.
-2. Atidarykite projekto katalogą.
-3. Paspauskite **Reopen in Container**, kai pasirodo raginimas (arba paleiskite *Dev Containers: Reopen in Container* komandą).
+**VS Code:**
+1. Įdiekite **„Dev Containers“** plėtinį.
+2. Atidarykite projekto aplanką.
+3. Spustelėkite **Atidaryti iš naujo konteineryje** paraginus tai padaryti (arba paleiskite komandą *„Dev Containers“: atidaryti iš naujo konteineryje*).
 
-**GitHub Codespaces aplinkoje:**
+**„GitHub Codespaces“:**
 1. Nusiųskite saugyklą į GitHub.
-2. Paspauskite **Code → Codespaces → Create codespace on main**.
-3. Palaukite, kol konteineris bus sukurtas – azd bus paruoštas terminale.
+2. Spustelėkite **Code → Codespaces → Create codespace on main**.
+3. Palaukite, kol bus sukurtas konteineris – azd bus paruoštas terminale.
+
+Jei saugyklos komanda, paleidžiama po sukūrimo, negali atsisiųsti Python paketų dėl
+TLS rankos paspaudimo klaidos, pirmiausia patikrinkite tinklą ir savo organizacijos rekomendacijas.
+Jei pasitikite viešu Tsinghua PyPI veidrodžiu ir turite leidimą juo naudotis, galite
+dar kartą paleisti komandą konteinerio terminale, nekeisdami konteinerio
+konfigūracijos:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Taip paketų užklausos siunčiamos į trečiosios šalies veidrodį, o TLS
+tikrinimas lieka įjungtas. Tai pasirenkamas sprendimas, o ne būtinas veiksmas.
 
 ---
 
-## 4 žingsnis: diegimas iš konteinerio viduje
+## 4 žingsnis: diekite iš konteinerio
 
-Konteineryje iš anksto įdiegtas azd, tad įprasta darbo eiga veikia iš karto:
+azd jau įdiegtas konteineryje, todėl įprasta darbo eiga veikia iš karto:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Kodėl `--use-device-code`?** Nuotoliniame konteineryje arba Codespace nėra vietinės naršyklės, todėl patikimiausias būdas yra prisijungimas naudojant įrenginio kodą. Turėsite įvesti kodą naršyklės lange, kad užbaigtumėte prisijungimą.
+> **Kodėl `--use-device-code`?** Nuotoliniame konteineryje arba „Codespace“ aplinkoje nėra vietinės naršyklės, į kurią būtų galima nukreipti, todėl patikimiausias būdas prisijungti – naudojant įrenginio kodą. Norėdami užbaigti prisijungimą, įklijuosite kodą naršyklės skirtuke.
 
 ---
 
-## Dažnos klaidos
+## Dažniausios problemos
 
-| Klaida | Sprendimas |
+| Problema | Sprendimas |
 |---------|-----|
 | `azd up` nepavyksta sukurti atvaizdo | Pridėkite `docker-in-docker` funkciją |
-| Naršyklės prisijungimas stringa Codespaces | Naudokite `azd auth login --use-device-code` |
-| Skirtingi įrankiai tarp komandos narių | Užrakinkite CLI per azd funkcijos `version` opciją ir užrakinkite kalbos vykdymo aplinkas |
-| Aplikacija neprieinama naršyklėje | Pridėkite portą prie `forwardPorts` |
+| Prisijungimas per naršyklę „Codespaces“ aplinkoje stringa | Naudokite `azd auth login --use-device-code` |
+| Komandos nariai naudoja skirtingus įrankius | Užfiksuokite CLI versiją naudodami azd funkcijos `version` parinktį ir užfiksuokite programavimo kalbų vykdymo aplinkų versijas |
+| Programa nepasiekiama naršyklėje | Pridėkite prievadą prie `forwardPorts` |
 
 ---
 
 ## Santrauka
 
-- Dev konteineris padaro jūsų azd įrankių grandinę atkuriamą visiems.
-- Pridėkite azd, Azure CLI ir Docker per Dev Container *features*.
-- Suderinkite kalbos funkciją su savo aplikacija ir išlaikykite `docker-in-docker` konteinerio šeimininkams.
-- Vykdant Codespaces naudokite įrenginio kodo prisijungimą.
+- Kūrimo aplinkos konteineris užtikrina, kad visi galėtų atkurti tą pačią azd įrankių grandinę.
+- Pridėkite azd, Azure CLI ir Docker naudodami „Dev Container“ *funkcijas*.
+- Pasirinkite programos kalbą atitinkančią funkciją ir palikite `docker-in-docker` konteineriuose veikiantiems pagrindiniams kompiuteriams.
+- Naudodami „Codespaces“ prisijunkite įrenginio kodu.
 
 ---
 
 ## 🔗 Navigacija
 
-| Kryptis | Ištekliai |
+| Kryptis | Išteklius |
 |-----------|----------|
-| **Ankstesnis** | [Atsinešk savo aplikaciją](bring-your-own-app.md) |
-| **Skyriaus pradžia** | [1 skyrius: Pagrindai ir greitas pradėjimas](README.md) |
-| **Kitas skyrius** | [2 skyrius: AI pirmasis kūrimas](../chapter-02-ai-development/README.md) |
+| **Ankstesnis** | [Naudokite savo programą](bring-your-own-app.md) |
+| **Skyriaus pradžia** | [1 skyrius: pagrindai ir greita pradžia](README.md) |
+| **Kitas skyrius** | [2 skyrius: dirbtiniu intelektu grindžiamas kūrimas](../chapter-02-ai-development/README.md) |
 
 ## 📖 Susiję ištekliai
 
-- [Įdiegimas ir nustatymas](installation.md)
+- [Diegimas ir sąranka](installation.md)
 - [Komandų atmintinė](../../resources/cheat-sheet.md)
-- [Oficiali Dev Containers specifikacija](https://containers.dev/)
-- [azd Dev Container funkcija](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Oficiali „Dev Containers“ specifikacija](https://containers.dev/)
+- [azd kūrimo aplinkos konteinerio funkcija](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

@@ -1,284 +1,308 @@
 # Flask a Azure SQL na App Service
 
-**Úroveň:** Středně pokročilý · **Doba:** 30–60 minut včetně předpokladů
+**Úroveň:** Středně pokročilá · **Čas:** 30–60 minut po splnění předpokladů
 
-Tento příklad nasazuje Python Flask read API na **Linux App Service** a základní
-Azure SQL databázi. Zdrojové kódy, Bicep a konfigurace azd jsou zahrnuty. Jedná se o
-výukovou aplikaci, nikoli o produkčně připravenou databázovou architekturu.
+Nasaďte rozhraní API Flask pouze pro čtení pomocí Azure Developer CLI (`azd`). Tento příklad používá
+tokeny Microsoft Entra místo hesel SQL. Spravovaná identita je identita Azure
+přiřazená vaší aplikaci; Azure poskytuje její přihlašovací údaje.
+
+Tentýž **Dockerfile funguje lokálně i v Linux App Service**. Na rozdíl od zdrojového/ZIP
+nasazení se tím nainstaluje skutečný systémový ovladač Microsoft SQL ODBC a také
+balíčky Pythonu. Nejsou potřeba žádná hesla, klíče API ani přihlašovací údaje správce registru
+vyžadovány.
 
 ## Co se naučíte
 
-- Poskytovat App Service, SQL a monitorovací zdroje pomocí Bicep.
-- Konfigurovat šifrované SQL připojení bez ukládání přihlašovacích údajů.
-- Inicializovat schéma před spuštěním workerů Gunicorn.
-- Ověřit načtená data, odpovědi v případě nenalezení a zdraví databáze.
+Zřídíte infrastrukturu, inicializujete databázi jako nasazovacího
+správce a poté spustíte API pod samostatnou identitou pouze pro čtení.
+
+Také rozlišíte chybějící produkt (404) od výpadku databáze (503 na
+endpointu připravenosti), a spustíte místní testy bez předplatného Azure.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Zdroje: dedikovaná skupina zdrojů, plán B1 Linux App Service, Python 3.11 Web
-App, SQL server a základní databáze 2 GB, Application Insights a Log Analytics.
-Web App používá **nasazení ze zdroje/ZIP a instalaci závislostí Oryx**;
-`azd deploy` nesestavuje ani nenasazuje volitelný Dockerfile.
+Zdroje: vyhrazená skupina prostředků, plán App Service B1 pro Linux, kontejnerová webová aplikace,
+základní Azure Container Registry, uživatelem přiřazená spravovaná identita, SQL pouze pro Entra
+server, základní databáze SQL o velikosti 2 GB, Application Insights a Log Analytics.
 
 ## Předpoklady
 
-- Aktuální stabilní verzi [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (publikované vydání v době recenze: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) pro ověření.
-- Azure předplatné, oprávnění k vytvoření uvedených zdrojů a regionální kvóta.
-- Python **3.11** pro lokální vývoj; uložený `pyodbc==5.0.1` může vyžadovat
-  nativní build nástroje na novějších verzích Pythonu.
-- Microsoft ODBC Driver 18 (nebo 17) pro SQL Server na lokálních strojích. `pip install
-  pyodbc` neinstaluje systémový ovladač. Viz
-  [Instalace ODBC](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker jen pokud testujete volitelný kontejner lokálně.
+Pro nasazení nainstalujte níže uvedené nástroje. Docker musí používat linuxové kontejnery.
+Hostitelský Python spouští pouze hooky nasazení využívající standardní knihovnu; nepotřebuje
+Flask, pyodbc ani lokálně nainstalovaný ovladač ODBC.
 
-```bash
+Použijte **stejný účet Azure, tenant a předplatné** pro `az` a `azd`.
+Výchozí šablona očekává lidského uživatele pro nasazení, nikoli instanční objekt služby CI.
+
+• **Azure Developer CLI:** Stabilní `azd` **1.40.1 nebo novější**, s podporou nasazování kontejnerů v App Service.
+• **Azure CLI:** Přihlaste se pomocí identity, kterou lze nastavit jako správce SQL Entra.
+• **Docker:** Sestavujte a spouštějte Linux `amd64` kontejnery, a to i na vývojových počítačích ARM.
+• **Python:** Python 3.10+ na hostiteli pro háčky; image aplikace používá **3.15.3**, nejnovější stabilní verzi ověřenou dne 2026-12-10.
+• **PowerShell 7:** Vyžadováno pro háčky azd ve Windows. Háčky POSIX používají `sh` a `python3`.
+• **Oprávnění Azure:** Vytváření prostředků plus `Microsoft.Authorization/roleAssignments/write`, například Contributor a Role Based Access Control Administrator v rozsahu nasazení. Zřizování přiřazuje aplikaci roli AcrPull omezenou na ACR a nasazovateli roli AcrPush.
+• **Sítě:** Zjistěte veřejnou odchozí adresu IPv4 svého počítače. VPN nebo firemní proxy mohou změnit adresu, kterou vidí SQL.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Použijte stejné předplatné v obou nástrojích. Níže uvedené příkazy jsou pro Bash.
+Závislosti Pythonu jsou připnuty ke stabilním vydáním ověřeným dne 10. 12. 2026:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 a
+microsoft-opentelemetry 1.6.0. Obraz používá Debian 13 (Trixie), podporovaný
+Microsoft ODBC Driver 18 a instaluje aktuální `msodbcsql18` balíček z
+úložiště Microsoftu pro Debian 13. Sestavení přijímá licenční smlouvu EULA daného ovladače.
+Sestavení Dockeru ve výchozím nastavení používá veřejný index PyPI; `PYTHON_PACKAGE_INDEX` je
+volitelný argument sestavení pro důvěryhodné zrcadlo balíčků organizace dostupné přes HTTPS.
+Nikdy nevkládejte přihlašovací údaje k zrcadlu do argumentů sestavení.
 
-## Nasazení
+## Nasazení a inicializace
 
-Z kořenového adresáře repozitáře:
+Následující příkazy používají PowerShell z kořene repozitáře. Svou vlastní
+veřejnou IPv4 adresu sdělte soukromě; nevkládejte informace o účtu ani tokeny do
+Gitu, hlášení ani protokolů. `azd` ukládá hodnoty prostředí do ignorovaného `.azure`
+adresáře.
 
-```bash
-cd examples/database-app
+Zřizování mění prostředky Azure a vytváří zdokumentovaná přiřazení rolí.
+Před spuštěním zkontrolujte šablonu a její dopady na náklady.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Vyberte podporovaný region. `sqlAdminLogin` má výchozí hodnotu `sqladmin`; požadovaný
-`sqlAdminPassword` je zabezpečený parametr. Zadejte silné heslo, když budete vyzváni.
-Uchovávejte nasazovací přihlašovací údaje mimo Git a hlášení chyb. Aktuální interpolace
-připojovacího řetězce očekává heslo bez oddělovačů připojovacího řetězce, jako jsou
-`;`; upravte escapování před použitím takových hodnot.
+Po výzvě vyberte podporovanou oblast. `AZURE_PRINCIPAL_ID`, kterou poskytuje azd,
+se stane správcem SQL Entra. Ověřování pomocí hesla SQL je zakázáno.
+Zřizování ponechá odkaz na obraz kontejneru ve stavu čekání; web začne poskytovat
+aplikaci až poté, co `azd deploy` sestaví, odešle a vybere její obraz.
 
-Bicep nastavuje spouštěcí příkaz, který spouští `init_database()` **před** Gunicornem
-začínají pracovníci. To je nutné, protože import `app:app` neprovádí
-Pythonův blok `if __name__ == '__main__'`. Na nové databázi inicializace
-vytvoří `products` a vloží pět řádků. Je to jednoduchý ukázkový základ, nikoli
-souběžný migrační rámec; použijte správné migrace před rozšířením instancí.
+Tento `postprovision` hook:
 
-Aplikace vybere instalovaný Microsoft ODBC Driver 18, pak 17, pokud připojovací
-řetězec explicitně nejmenuje ovladač. Pokud žádný neexistuje, spuštění skončí
-chybnou instalací. Ověřte dostupnost ovladače ve vybraném
-běhovém prostředí App Service namísto toho, abyste to jen předpokládali.
+1. Vytvoří lokální kopii obrazu aplikace s jedinečným tagem.
+2. Získá přístupový token s oborem SQL z vaší relace Azure CLI pomocí
+   zřízeného předplatného.
+3. Předá tento token krátkodobému kontejneru na **standardním vstupu**, nikoli jako argumenty příkazu,
+   souboru prostředí, vrstvě obrazu ani výstupech nasazení.
+4. Vytvoří `dbo.products` a naplní ji pěti řádky pouze tehdy, když je tabulka prázdná.
+5. Vytvoří omezeného uživatele databáze pro spravovanou identitu aplikace a udělí mu oprávnění
+   **SELECT pouze na `dbo.products` pouze**. Explicitní vytvoření na základě SID nevyžaduje
+   oprávnění ke čtení adresáře pro identitu serveru SQL. U `TYPE = E`
+   spravovaných identit toto SID kóduje **ID klienta**, nikoli její
+   ID objektu/ID objektu zabezpečení. Hook čte `WEB_IDENTITY_CLIENT_ID`; aplikace vybírá
+   stejnou identitu prostřednictvím `AZURE_CLIENT_ID`. ID objektů zabezpečení jsou nadále správná pro
+   přiřazení rolí Azure, ale pro toto SID SQL se nesmějí používat.
+6. Provede potvrzení transakce atomicky, nebo při selhání vrátí změny zpět, a poté odstraní svůj kontejner a
+   obraz s jedinečným tagem. Transakční aplikační zámek serializuje spuštění inicializace.
+   Vlastnictví transakce zůstává na straně ODBC (`autocommit=False` a
+   `commit()`/`rollback()`); nepřidává se žádný explicitní příkaz SQL `BEGIN TRANSACTION` navíc.
+   Úspěch se zaznamená až po dokončení potvrzení transakce a uzavření připojení.
 
-## Ověření
+Aplikace při spuštění nikdy neinicializuje schéma ani nevkládá počáteční data a nemá žádná DDL/zápisová
+oprávnění. Gunicorn pouze obsluhuje požadavky. Bootstrap krátce opakuje pokusy o dosažení připravenosti SQL
+Pokud se to nezdaří, zkontrolujte svou identitu CLI, správce SQL Entra a
+adresu firewallu a zkuste to znovu:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Očekáváno:
+Odstranění/výměna identity aplikace tiše nepřevede existujícího
+uživatele SQL: inicializace selže, aby správce mohl tohoto uživatele nejprve zkontrolovat.
+Migrace ze starší verze tohoto příkladu založené na heslech by měla použít
+**nové prostředí azd**; převod ověřování a uživatelů existujícího serveru
+je samostatná administrativní migrace.
 
-- `/` vrací informace o koncovém bodu.
-- `/health` vrací 200 s `{"status":"healthy","database":"connected"}`.
-- `/products` vrací pět semenných produktů na nové databázi.
-- `/products/1` vrací Laptop s cenou 1299.99.
-- Neexistující produkt vrací 404 s `{"error":"Product not found"}`.
+## Ověřte nasazené API
 
-API je pouze pro čtení. Není zde žádná trasa POST/PUT/DELETE ani uživatelské rozhraní prohlížeče.
-Selhání připojení k databázi vrací 503 z `/health`; není to úspěch.
+Po nasazení zavolejte níže uvedené endpointy. API nemá uživatelské rozhraní v prohlížeči ani zápisové
+trasy. Prázdná tabulka je v pořádku; v nedotčené databázi byste měli vidět pět
+produktů.
 
-## Soubory a konfigurace
+`/health` ověřuje, že aplikace dokáže provádět dotazy nad **skutečnou tabulkou products**, nejen
+otevřít připojení. Odhalí proto chybějící schéma a chybějící oprávnění SELECT
+stejně jako chyby připojení.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` je předáván jako zabezpečený parametr Bicep modulu Web App
-a ukládán v nastavení App Service, nikoli v výstupech nasazení.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` konfiguruje export protokolů.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` umožňuje instalaci závislostí na straně serveru.
-Nastavení libovolných hodnot `azd env` automaticky nemění nastavení aplikace.
+Očekává se: home 200; health 200 s `status: healthy`; pěti produkty; Laptop s cenou
+1299.99; neexistující ID 404. Selhání databáze vrátí health 503 a query 500,
+s obecnými chybami, které neprozrazují podrobnosti o připojení/účtu.
 
-Pravidlo `0.0.0.0` firewallu SQL umožňuje připojení z **Azure služeb,
-včetně předplatných jiných zákazníků**, podléhajících SQL autentizaci. Není
-omezeno na tuto aplikaci nebo předplatné. Veřejný přístup SQL je povolen.
-Použijte scoped networking a aplikační totožnost bez oprávnění admina před nasazením do produkce.
+## Místní validace bez Azure
 
-## Lokální vývoj
+Tyto příkazy sestaví skutečné běhové prostředí a spustí jednotkové testy standardní knihovny.
+Testy simulují připojení k SQL a přihlašovací údaje, **nikoli** směrování Flasku ani
+serializaci odpovědí. Přihlášení k Azure, služba SQL, tajný údaj ani cíl telemetrie nejsou
+zapotřebí.
 
-Použijte Python 3.11 a nainstalovaný Microsoft SQL ODBC ovladač:
+Následující HTTP fixture výslovně používá **mockované SQL**: ověřuje Gunicorn a
+kontrakt HTTP, nikoli ověřování Azure SQL ani syntaxi SQL. Testovací soubory jsou vyloučeny
+z obrazu aplikace.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+Pro živou lokální kontrolu HTTP zvolte jedinečný název kontejneru a nepoužívaný port:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Chvíli počkejte, než se Gunicorn spustí, a teprve potom odesílejte požadavky. Chcete-li ověřit selhání,
+spusťte image běžným způsobem **bez nastavení SQL**: `/` zůstává na hodnotě 200 a `/health`
+vrací stav 503. Záměrně neexistuje žádný přepínač za běhu, který by povoloval falešnou databázi.
+
+Zkompilujte infrastrukturu bez zajišťování prostředků:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Lokální vývoj se skutečným SQL
+
+Pro nativní vývoj použijte nainstalovaný Python 3.15 a Microsoft ODBC Driver 18.
+Aplikace používá vaši identitu Azure CLI, když `AZURE_CLIENT_ID` není nastavena. Azure nastavuje
+tuto proměnnou na přiřazenou spravovanou identitu v nasazeném kontejneru.
+
+Přihlaste se jako zřízený správce SQL Entra nebo požádejte správce
+aby vytvořil samostatný účet vývojáře s odpovídajícími oprávněními k databázi. Ujistěte se
+že pravidlo brány firewall pro vývojáře odpovídá vaší aktuální odchozí adrese.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Nahraďte zástupné symboly bezpečně. Kopírovaný `.env` soubor **není automaticky načten**
-touto aplikací. Místo toho exportujte proměnné ve vašem aktuálním shellu.
-Pro Azure SQL z notebooku umožněte dočasně pouze vaši veřejnou IP:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Po testování pravidlo odstraňte:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Volitelný test kontejneru z tohoto ukázkového adresáře:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-Tento image instaluje Driver 18 pomocí balíčkového repozitáře Debian 12 odpovídajícího jeho
-základu Bookworm, jednorázově inicializuje databázi a pak spustí Gunicorn.
+`.env.sample` je odkazem, **nenačítá se automaticky**. Aplikace vytvoří
+šifrovaný připojovací řetězec z oddělených nastavení názvu hostitele/databáze a poskytne
+pro každé připojení nový přístupový token Entra. Sdružování připojení ODBC je zakázáno, aby se
+uzavřená připojení ověřená tokenem neočekávaně znovu nepoužívala.
 
 ## Monitorování a řešení problémů
 
-Povolte a sledujte aplikační protokoly filesystému App Service při diagnostice spuštění:
+Aplikace používá **Microsoft OpenTelemetry Distro**, nyní doporučované službou
+Microsoft Learn pro novou instrumentaci v Pythonu a migrace z OpenCensus.
+Inicializuje se před Flaskem a vybírá pouze pojmenovaný `database_app` protokolovací záznamník.
+Nastavení Application Insights se předávají prostřednictvím infrastruktury, nikoli ukládáním do repozitáře
+připojovacích řetězců nebo vypisováním výstupů nasazení.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Automatická telemetrie požadavků Flasku a pojmenované aplikační protokoly jsou povoleny, když
+`APPLICATIONINSIGHTS_CONNECTION_STRING` je k dispozici. To **ne** konfiguruje
+auditování SQL, závislostní spany SQL, upozornění ani privátní síťové připojení. Lokální testy
+ponechávají telemetrii vypnutou. Neinicializujte distribuce Microsoft i Azure Monitor
+v jednom procesu ani nepovolujte duplicitní automatickou instrumentaci App Service.
 
-Tento kód exportuje **protokolové stopy** aplikace prostřednictvím starého OpenCensus handleru.
-Nezprostředkovává automatické trasování Flask požadavků/závislostí, Live Metrics,
-SQL auditing, diagnostická nastavení či upozornění. Ty vyžadují samostatné nastavení.
-Pro novou instrumentaci preferujte Azure Monitor OpenTelemetry.
-
-V Application Insights Logs po provedení API požadavků:
+Po požadavcích zkontrolujte protokoly Application Insights, počítejte s prodlevou při ingestování:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Povolení prodlevy při ingestování. Aktivita tabulky požadavků nebo Live Metrics není kritériem dokončení
-této pouze pro protokoly instrumentace.
+• **Nasazení image se nezdařilo:** Zkontrolujte verzi azd, Docker, výstup endpointu ACR a propagaci přiřazení role v registru. Opakujte `azd deploy` po propagaci; nepovolujte hesla správce registru.
+• **Chyby ODBC:** Image nainstaluje Driver 18 a `libgssapi-krb5-2`. Nativní vývoj potřebuje stejný podporovaný ovladač; samotná instalace pyodbc nestačí.
+• **Selhání bootstrapu:** Ověřte, že identita CLI a předplatné odpovídají azd, zkontrolujte `SQL_CLIENT_IP`, poté znovu spusťte hook. Hook záměrně potlačuje nezpracované výjimky přihlašovacích údajů/výjimky ovladače.
+  Selhání uvádějí pouze SQLSTATE a číselné kódy chyb SQL, nikdy zprávu
+  ovladače. SQLSTATE `42000` s kódem SQL `40615` označuje blokování firewallem SQL.
+  Veřejnou IP adresu, kterou zjistí služba HTTPS pro zjištění IP použitá přes proxy, může být odlišná od odchozí adresy
+  IP adresy používané odchozím připojením SQL/TDS. Ověřte skutečnou
+  výstupní adresu klienta SQL soukromým způsobem a povolte pouze tuto konkrétní adresu IPv4;
+  nikdy kvůli řešení potíží nerozšiřujte pravidla firewallu na všechny klientské adresy.
+• **Kontrola stavu 503:** Zkontrolujte schéma, SID obsaženého uživatele, oprávnění SELECT a firewall SQL. Nikdy nevypínejte ověřování TLS, abyste obešli chybu připojení.
+  Provozní protokoly obsahují pouze SQLSTATE a číselné kódy SQL. V případě selhání přihlášení
+  ověřte, že SID SQL kóduje **ID klienta**.
+  Bootstrap záměrně odmítne existujícího uživatele s jiným SID; správce
+  musí tohoto ukázkového uživatele zkontrolovat a znovu vytvořit, místo aby jej bez upozornění
+  přemapoval.
+• **Změny schématu:** Aktualizujte administrativní bootstrap/migrace a znovu spusťte hook. `azd deploy` samotné záměrně nemohou změnit schéma.
 
-- **Chybějící ovladač:** zkontrolujte `pyodbc.drivers()` v runtime a nainstalujte
-  podporovaný Microsoft ODBC ovladač. Pouhý Python balíček nestačí.
-- **Selhání připojení:** zkontrolujte SQL nastavení, přihlašovací údaje, firewall a vybrané
-  předplatné. Nezakazujte šifrování, aby jste chybu obešli.
-- **Chybějící tabulka produktů:** potvrďte, že Bicep startovací příkaz byl nasazen;
-  spuštění `gunicorn app:app` samotného vynechává inicializaci.
-- **Selhání sestavení balíčku:** použijte Python 3.11 nebo zajistěte natívní build požadavky.
-- **Data s nulovou cenou:** nula je platná desetinná cena; musí se serializovat jako 0.0,
-  nikoli `null`.
+## Cvičení, náklady a úklid
 
-## Praktická cvičení
+Zkuste chybějící ID produktu a potom pomocí SQL Query nastavte cenu produktu na nulu
+Editor jako správce. `/products/1` by měl vrátit `0.0`, nikoli `null`.
+Poté obnovte původní cenu. Neprovádějte testy na produkčních datech.
 
-### Cvičení 1: Ověření chování při chybějícím produktu
+B1 App Service, Basic SQL a Basic ACR jsou průběžně zpoplatněné; u Log Analytics
+mohou příjem a ukládání dat zvýšit náklady. Zastavení webové aplikace nezastaví u App Service účtování
+plánových poplatků. Podívejte se na [kalkulačku cen](https://azure.microsoft.com/pricing/calculator/).
 
-**Výchozí bod:** nasazené API a `WEB_URL` výše.
-**Cíl:** rozlišit chybějící řádek od poškozené databáze.
-Požádejte `/health` a `/products/999` pomocí výše uvedených příkazů.
-**Kritéria úspěchu / odpověď:** health 200, neexistující produkt 404 (nikoli 500 nebo 503).
-**Běžný problém:** předpoklad, že odpověď „nenalezeno“ znamená poškození SQL připojení.
+**Výukové zkratky:** Veřejné síťové připojení SQL je povoleno. `AllowAzureServices`
+umožňuje provoz pocházející z Azure z předplatných jiných zákazníků a také
+tuto aplikaci; stále se na ni vztahuje autorizace Entra. `DeveloperBootstrap` umožňuje vaší
+jedné zadané IP adrese a přetrvává, takže opětovné spuštění bootstrapu/funguje pro místní vývoj.
+Až toto pravidlo přestanete potřebovat, odeberte ho nebo pomocí azd odeberte celý ukázkový projekt.
+Produkční prostředí také vyžaduje ověřování API, soukromé/síťové připojení s omezeným rozsahem, formální
+migrace, kontrolu observability, zálohování/testování obnovy a aktualizace závislostí.
 
-### Cvičení 2: Změna nasazené hodnoty
-
-**Výchozí bod:** Azure SQL Query Editor, připojený k vzorové databázi.
-**Cíl:** ukázat, že data API jsou uložena v SQL, nikoliv v paměti procesu.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Požádejte `${WEB_URL}/products/1`. **Kritéria úspěchu:** cena je `0.0`, nikoli `null`.
-Hodnotu obnovte:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Běžný problém:** úprava Python seed listu neaktualizuje řádky již v SQL.
-Nepoužívejte cvičení se schématem/databází na produkční databázi.
-
-### Cvičení 3: Přidání čtecího koncového bodu počtu
-
-**Výchozí bod:** `src/web/app.py`.
-**Cíl:** rozšířit API o agregační dotaz bez parametrů.
-Přidejte to před blokem `if __name__ == '__main__':`:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Spusťte `azd deploy web`, poté požádejte `${WEB_URL}/product-count`.
-**Kritéria úspěchu:** 200 s `{"count":5}` na nedotčené semenné databázi.
-**Běžný problém:** změna trasy, ale zapomenuté nové nasazení.
-Pro produkci přidejte ošetření chyb/testy; toto krátké cvičení se zaměřuje na dotaz.
-
-## Náklady, produkční mezery a úklid
-
-B1 App Service a Basic databáze jsou účtovány během doby, kdy jsou přiděleny. Zastavení
-Web App **nezastaví** účtování plánu App Service. Protokoly a úložiště mohou přidat náklady.
-Použijte [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
-pro aktuální regionální ceny. Přechod na F1 také vyžaduje deaktivaci `alwaysOn`;
-není to náhrada na jeden řádek. SQL serverless není automaticky zdarma.
-
-Produkční práce zahrnuje aplikaci identity s nejmenšími oprávněními (ne admin SQL),
-autentizaci/autorizaci, privátní síť, bezpečné migrace, přehled spojení a životního cyklu,
-telemetry, auditing, upozornění, testy a postupy obnovy.
-Redis caching a další tabulky jsou nápady pro vývoj, nikoli implementovaná cvičení.
-
-Ze tohoto ukázkového adresáře:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Zkontrolujte výzvu k odstranění a ověřte, že je dedikovaná resource skupina odstraněna.
-Neodstraňujte skupiny obsahující nesouvisející data.
+Zkontrolujte výzvu k odstranění a odstraňte pouze prostředky vyhrazené pro ukázku.
+Odeberte vlastní místní testovací image pomocí `docker image rm database-app:local`.
 
-[Container examples](../../../../examples/container-app) ·
-[AI development](../../docs/chapter-02-ai-development/README.md) ·
-[Course home](../../README.md) · [Report an issue](https://github.com/microsoft/AZD-for-beginners/issues)
+## Oficiální reference
+
+Implementace byla posouzena na základě těchto zdrojů dne **2026-12-10**.
+Nasazení do cloudu, ověřování Entra/oprávnění a příjem telemetrie stále
+vyžadují k ověření skutečné předplatné; místní mocky to nedokazují.
+
+• [Stabilní verze Pythonu](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: nastavení Pythonu](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Zdrojový kód distribuce Microsoft OpenTelemetry](https://github.com/microsoft/opentelemetry-distro-python)
+• [Kontejnery App Service s azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [Hooky azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [ODBC Driver 18 v Linuxu](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [Přístupové tokeny Entra pro ODBC](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER se SID a TYPE](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Konfigurace Entra pro Azure SQL](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Příklady kontejnerů](../../../../examples/container-app) · [Domovská stránka kurzu](../../README.md)
 
 ---
 

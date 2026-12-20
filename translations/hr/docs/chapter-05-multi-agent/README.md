@@ -1,34 +1,36 @@
-# Poglavlje 5: Višestruka AI rješenja s agentima
+# Poglavlje 5: Rješenja s više agenata umjetne inteligencije
 
-**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2-3 sata | **⭐ Kompleksnost**: Napredno
+**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2–3 sata | **⭐ Složenost**: Napredno
 
 ---
 
 ## Pregled
 
-Ovo poglavlje pokriva napredne obrasce višestruke arhitekture agenata, koordinaciju agenata i AI implementacije spremne za proizvodnju u složenim scenarijima.
+Ovo poglavlje obrađuje napredne obrasce arhitekture s više agenata, orkestraciju agenata i projektantski rad potreban za produkcijske implementacije.
 
-> Smjernice za naredbe pregledane su u odnosu na objavljenu referencu `azd 1.37.2`. Implementacije u oblaku nisu izvršene.
+> **Opseg pregleda:** Smjernice za naredbe u ovom poglavlju pregledane su prema `azd 1.37.2`
+> u studenome. Primjer za [prosinačku provjeru valjanosti uzorka](../../examples/VALIDATION.md)
+> koristi `azd 1.40.2`; pozivi modela za maloprodaju ne potvrđuju da funkcionalna aplikacija s više agenata radi.
 
 ## Ciljevi učenja
 
-Završetkom ovog poglavlja ćete:
-- Razumjeti obrasce arhitekture višestrukih agenata
-- Implementirati koordinirane AI sustave agenata
-- Provoditi komunikaciju među agentima
-- Izgraditi rješenja višestrukih agenata spremna za proizvodnju
+Po završetku ovog poglavlja moći ćete:
+- Razumjeti obrasce arhitekture s više agenata
+- Implementirati koordinirane sustave agenata umjetne inteligencije
+- Implementirati komunikaciju između agenata
+- Prepoznati zahtjeve za implementaciju i rad prije produkcije
 
 ---
 
 ## 📚 Lekcije
 
-| # | Lekcija | Opis | Vrijeme |
+| # | Lekcija | Opis | Trajanje |
 |---|--------|-------------|------|
-| 1 | [Osnove višestrukih agenata](multi-agent-basics.md) | Praktično: implementirajte radnu aplikaciju s višestrukim agentima koristeći `azd up` | 45 min |
-| 2 | [Obrasci koordinacije](../chapter-06-pre-deployment/coordination-patterns.md) | Strategije orkestracije agenata (nastavlja se u Poglavlju 6) | 30 min |
-| 3 | [Implementacija ARM predloška](../../examples/retail-multiagent-arm-template/README.md) | Primjer implementacije jednim klikom | 30 min |
+| 1 | [Osnove sustava s više agenata](multi-agent-basics.md) | Praktični rad: implementirajte funkcionalnu aplikaciju s više agenata pomoću `azd up` | 45 min |
+| 2 | [Obrasci koordinacije](../chapter-06-pre-deployment/coordination-patterns.md) | Strategije orkestracije agenata (nastavlja se u 6. poglavlju) | 30 min |
+| 3 | [Implementacija ARM predloška](../../examples/retail-multiagent-arm-template/README.md) | Predložak infrastrukture i sintetičke provjere modela; ne uključuje aplikaciju agenata | Ovisi o planu |
 
-> **Započnite s Lekcijom 1.** To je jedina u potpunosti praktična i implementabilna lekcija u ovom poglavlju. Lekcija 2 nalazi se u Poglavlju 6 (dijeli se s planiranjem prije implementacije), a [Retail Multi-Agent Solution](../../examples/retail-scenario.md) je arhitektonski nacrt—referenca za dizajn, a ne predložak jednim naredbom.
+> **Započnite s 1. lekcijom.** To je jedina lekcija u ovom poglavlju koja je u potpunosti praktična i može se implementirati. 2. lekcija nalazi se u 6. poglavlju (dijeli se s planiranjem prije implementacije), a [Rješenje Retail Multi-Agent](../../examples/retail-scenario.md) nacrt je arhitekture — referenca za dizajn, a ne predložak koji se pokreće jednom naredbom.
 
 ---
 
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Koji pristup?** Koristite `azd init --template` za početak s radnim uzorkom. Koristite `azd ai agent init` interaktivno ili `azd ai agent init --template <path-to-azure.yaml>` za usvajanje postojećeg projekta agenata. Pogledajte [AZD AI CLI referencu](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) za zahtjeve verzije i migraciju evaluacije.
+> **Koji pristup?** Upotrijebite `azd init --template` za početak s funkcionalnim primjerom. Upotrijebite `azd ai agent init` interaktivno ili `azd ai agent init --template <path-to-azure.yaml>` za usvajanje aktualnog projekta agenta. Pogledajte [referencu za AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) zahtjeva za verziju i migracije evaluacije.
 
-Pokrenite ove alternative u zasebnim praznim mapama. GA Foundry tijek zahtijeva `azd >= 1.37.0`; njegov interaktivni tijek ne generira prilagođeni Service Bus proces u lekciji koordinacije. Za lokalno testiranje, implementaciju koda i čišćenje novih u odnosu na ponovno korištene projekte, slijedite [vodstvo za hostirane agente](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Pokrenite ove alternative u zasebnim praznim mapama. Tijek rada GA Foundry zahtijeva `azd >= 1.37.0`; njegov interaktivni tijek ne generira prilagođeni cjevovod Service Bus u lekciji o koordinaciji. Za lokalno testiranje, implementaciju koda i čišćenje novih i ponovno upotrijebljenih projekata slijedite [vodič za hostirani agent](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Arhitektura višestrukih agenata
+## 🤖 Arhitektura s više agenata
 
 ```mermaid
 graph TD
@@ -61,24 +63,26 @@ graph TD
 
 ---
 
-## 🎯 Izdvojeno rješenje: Maloprodajni višestruki agent
+## 🎯 Istaknuto rješenje: Retail Multi-Agent
 
-Rješenje [Maloprodajni Višestruki Agent](../../examples/retail-scenario.md) prikazuje:
+Rješenje [Retail Multi-Agent](../../examples/retail-scenario.md) predlaže
+sljedeću arhitekturu; ti agenti nisu implementirani u njegovim zamjenskim
+spremnicima:
 
-- **Agent Kupca**: Rukuje korisničkim interakcijama i preferencijama
-- **Agent Zaliha**: Upravljanje zalihama i obrada narudžbi
-- **Orkestrator**: Koordinira između agenata
-- **Zajednička memorija**: Upravljanje kontekstom između agenata
+- **Agent za korisnike**: Obrađuje interakcije s korisnicima i njihove preferencije
+- **Agent za zalihe**: Upravlja zalihama i obradom narudžbi
+- **Orkestrator**: Koordinira rad agenata
+- **Zajednička memorija**: Upravljanje kontekstom među agentima
 
 ### Korištene usluge
 
-| Usluga | Svrha |
+| Usluga | Namjena |
 |---------|---------|
-| Microsoft Foundry Models | Razumijevanje jezika |
+| Modeli Microsoft Foundry | Razumijevanje jezika |
 | Azure AI Search | Katalog proizvoda |
 | Cosmos DB | Stanje i memorija agenata |
-| Container Apps | Hosting agenata |
-| Application Insights | Praćenje |
+| Container Apps | Udomljavanje agenata |
+| Application Insights | Nadzor |
 
 ---
 
@@ -87,15 +91,15 @@ Rješenje [Maloprodajni Višestruki Agent](../../examples/retail-scenario.md) pr
 | Smjer | Poglavlje |
 |-----------|---------|
 | **Prethodno** | [Poglavlje 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
-| **Sljedeće** | [Poglavlje 6: Pred Implementaciju](../chapter-06-pre-deployment/README.md) |
+| **Sljedeće** | [Poglavlje 6: Prije implementacije](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Povezani resursi
 
-- [Vodič za AI Agente](../chapter-02-ai-development/agents.md)
-- [Prakse proizvodnje AI](../chapter-08-production/production-ai-practices.md)
-- [Rješavanje problema AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Vodič za AI agente](../chapter-02-ai-development/agents.md)
+- [Prakse za produkcijsku umjetnu inteligenciju](../chapter-08-production/production-ai-practices.md)
+- [Rješavanje problema s umjetnom inteligencijom](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

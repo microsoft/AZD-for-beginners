@@ -1,51 +1,55 @@
-# Capitolul 8: Modele de Producție și Enterprise
+# Capitolul 8: Modele pentru producție și companii
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 2-3 ore | **⭐ Complexitate**: Avansat
+**📚 Curs**: [AZD pentru începători](../../README.md) | **⏱️ Durată**: 2–3 ore | **⭐ Complexitate**: Avansat
 
 ---
 
 ## Prezentare generală
 
-Acest capitol acoperă modele de implementare pregătite pentru mediul enterprise, întărirea securității, monitorizarea și optimizarea costurilor pentru sarcini AI în producție.
+Acest capitol prezintă modele de implementare pregătite pentru mediul enterprise, consolidarea securității, monitorizarea și optimizarea costurilor pentru sarcinile de lucru AI de producție.
 
-Acesta este un referențial arhitectural, nu un șablon complet de producție deployabil. Exemplele omit detalii de integrare care trebuie furnizate și testate în propria dvs. aplicație; parcurgerea listei de verificare nu certifică pregătirea pentru producție.
+Acesta este un material de referință arhitecturală, nu un șablon complet, implementabil în producție. Exemplele omit detalii de integrare care trebuie furnizate și testate în propria aplicație; parcurgerea listei de verificare nu certifică faptul că aplicația este pregătită pentru producție.
 
-> **Actualizare Foundry GA (2026-11-09):** Folosiți `azd >= 1.37.0` și pachetul `microsoft.foundry` 1.0 disponibil în mod general pentru fluxul de lucru Foundry; evaluările se instalează separat. Consultați [scopul lansării și migrarea](production-ai-practices.md#recent-release-changes-and-fixes) și [exemplul de pipeline autentificat](production-ai-practices.md#cicd-pipeline-configuration). Aceasta este o revizuire a documentației, nu o validare în timp real a implementării sau un statut general GA pentru funcționalități opționale în previzualizare.
+> **Actualizare Foundry GA (2026-11-09):** Utilizați `azd >= 1.37.0` și pachetul disponibil în general `microsoft.foundry` 1.0 pentru fluxul de lucru Foundry; evaluările se instalează separat. Consultați [domeniul de aplicare al versiunii și migrarea](production-ai-practices.md#recent-release-changes-and-fixes) și [exemplul de conductă autentificată](production-ai-practices.md#cicd-pipeline-configuration). Aceasta este o revizuire a documentației, nu o validare a unei implementări live și nici o confirmare generală a disponibilității GA pentru funcționalitățile opționale în versiune preliminară.
 
-## Obiectivele de învățare
+> **Dovezi din exemple (2026-12-10):** Consultați [înregistrarea de validare azd 1.40.2](../../examples/VALIDATION.md)
+> pentru verificări specifice ale aplicației live și lacunele rămase. Aceste verificări nu
+> demonstrează că aplicația este pregătită pentru producție, că este rezilientă sau că modelele prezentate aici au fost implementate.
 
-Parcurgând acest capitol, veți:
-- Implementa aplicații reziliente multi-regiune
-- Implementa modele enterprise de securitate
-- Configura monitorizare cuprinzătoare
+## Obiective de învățare
+
+După parcurgerea acestui capitol, veți putea:
+- Implementa aplicații reziliente în mai multe regiuni
+- Implementa modele de securitate pentru mediul enterprise
+- Configura monitorizarea cuprinzătoare
 - Optimiza costurile la scară
-- Configura pipeline-uri CI/CD cu AZD
+- Configura conducte CI/CD cu AZD
 
 ---
 
 ## 📚 Lecții
 
-| # | Lecție | Descriere | Timp |
+| # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Practici AI de Producție](production-ai-practices.md) | Modele de implementare enterprise | 90 min |
+| 1 | [Practici AI pentru producție](production-ai-practices.md) | Modele de implementare pentru mediul enterprise | 90 min |
 
 ---
 
-## 🚀 Lista de verificare pentru producție
+## 🚀 Listă de verificare pentru producție
 
-- [ ] Implementare multi-regiune pentru reziliență
+- [ ] Implementare în mai multe regiuni pentru reziliență
 - [ ] Identitate gestionată pentru autentificare (fără chei)
 - [ ] Application Insights pentru monitorizare
-- [ ] Bugete de cost și alerte configurate
-- [ ] Scanare de securitate activată
-- [ ] Integrare pipeline CI/CD
-- [ ] Plan de recuperare după dezastru
+- [ ] Bugete și alerte de cost configurate
+- [ ] Scanarea de securitate activată
+- [ ] CI/Integrarea conductelor CD
+- [ ] Plan de recuperare în caz de dezastru
 
 ---
 
 ## 🏗️ Modele arhitecturale
 
-### Model 1: Microservicii AI
+### Modelul 1: AI cu microservicii
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Model 2: AI Event-Driven
+### Modelul 2: AI bazată pe evenimente
 
 ```mermaid
 graph LR
@@ -85,18 +89,18 @@ properties: {
 
 ## 💰 Optimizarea costurilor
 
-| Strategie | Principala constrângere |
+| Strategie | Constrângere principală |
 |----------|---------|
-| Scalare la zero (Container Apps) | Necesită un declanșator potrivit; alte servicii încă generează costuri |
-| Folosirea nivelurilor de consum pentru dezvoltare | Comparați prețurile serviciului selecționat și sarcina de lucru |
-| Scalare programată | Scalați prin infrastructură/automatizare acceptată |
-| Rezervări/capacitate provizionată | Doar dacă este acceptată; angajamentele pot crește costurile inactivității |
+| Scalare la zero (Container Apps) | Necesită un declanșator adecvat; celelalte servicii continuă să genereze costuri |
+| Utilizați nivelurile cu plata în funcție de consum pentru dezvoltare | Comparați prețurile serviciilor selectate și sarcina de lucru |
+| Scalare programată | Scalare prin infrastructură acceptată/automatizare |
+| Rezervări/capacitate alocată | Numai dacă sunt acceptate; angajamentele pot crește costurile de inactivitate |
 
-Folosiți [modelul complet de buget pentru resurse](production-ai-practices.md#2-cost-monitoring-and-budgets) cu o dată de început validă, domeniul facturării, destinatarii și permisiunile. Un buget trimite alerte; nu limitează cheltuielile. Economiile depind de utilizarea măsurată și nu sunt procente garantate.
+Utilizați [modelul complet de resursă pentru buget](production-ai-practices.md#2-cost-monitoring-and-budgets) cu o dată de început validă, un domeniu de facturare, destinatari și permisiuni. Un buget trimite alerte; nu limitează cheltuielile. Economiile depind de utilizarea măsurată și nu sunt garantate ca procent.
 
 ---
 
-## 📊 Configurare monitorizare
+## 📊 Configurarea monitorizării
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,16 +120,16 @@ az monitor metrics list --resource <resource-id>
 | Direcție | Capitol |
 |-----------|---------|
 | **Anterior** | [Capitolul 7: Depanare](../chapter-07-troubleshooting/README.md) |
-| **Curs Finalizat** | [Pagina principală a cursului](../../README.md) |
+| **Curs finalizat** | [Pagina principală a cursului](../../README.md) |
 
 ---
 
 ## 📖 Resurse conexe
 
-- [Ghid Agenți AI](../chapter-02-ai-development/agents.md)
+- [Ghidul agenților AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Soluții Multi-Agent](../chapter-05-multi-agent/README.md)
-- [Exemplu Microservicii](../../examples/microservices/README.md)
+- [Soluții multi-agent](../chapter-05-multi-agent/README.md)
+- [Exemplu de microservicii](../../examples/microservices/README.md)
 
 ---
 

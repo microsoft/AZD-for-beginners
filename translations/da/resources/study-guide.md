@@ -1,291 +1,311 @@
-# Studievejledning - Omfattende læringsmål
+# Studievejledning – omfattende læringsmål
 
-**Navigering i læringsforløb**
-- **📚 Kursusforside**: [AZD For Beginners](../README.md)
-- **📖 Start læring**: [Kapitel 1: Grundlag & Hurtig start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Fremskridtssporing**: [Kursusfuldførelse](../README.md#-course-completion--certification)
+**Navigation i læringsforløbet**
+- **📚 Kursusforside**: [AZD for begyndere](../README.md)
+- **📖 Begynd at lære**: [Kapitel 1: Grundlag og hurtig start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Fremgangssporing**: [Kursusafslutning](../README.md#-course-completion--certification)
 
 ## Introduktion
 
-Denne omfattende studievejledning giver strukturerede læringsmål, nøglebegreber, praktiske øvelser og vurderingsmaterialer for at hjælpe dig med at mestre Azure Developer CLI (azd). Brug denne vejledning til at følge dit fremskridt og sikre, at du har dækket alle væsentlige emner.
+Denne omfattende studievejledning indeholder strukturerede læringsmål, nøglebegreber, øvelser og evalueringsmateriale, som kan hjælpe dig med at mestre Azure Developer CLI (azd). Brug vejledningen til at følge dine fremskridt og sikre, at du har gennemgået alle de væsentlige emner.
 
 ## Læringsmål
 
-Ved at gennemføre denne studievejledning vil du:
-- Mestre alle grundlæggende og avancerede koncepter om Azure Developer CLI
-- Udvikle praktiske færdigheder i at implementere og administrere Azure-applikationer
-- Opbygge tillid til fejlfinding og optimering af implementeringer
-- Forstå produktionsklare implementeringsmetoder og sikkerhedsovervejelser
+Når du har gennemført denne studievejledning, vil du kunne:
+- Mestre alle grundlæggende og avancerede begreber i Azure Developer CLI
+- Udvikle praktiske færdigheder i implementering og administration af Azure-programmer
+- Opbygge sikkerhed i fejlfinding og optimering af implementeringer
+- Forstå produktionsklare implementeringsmetoder og sikkerhedshensyn
 
 ## Læringsresultater
 
-Efter at have gennemført alle afsnit i denne studievejledning vil du kunne:
-- Designe, implementere og administrere komplette applikationsarkitekturer ved hjælp af azd
-- Implementere omfattende overvågnings-, sikkerheds- og omkostningsoptimeringsstrategier
-- Selvstændigt fejlsøge komplekse implementeringsproblemer
+Når du har gennemført alle afsnit i denne studievejledning, vil du kunne:
+- Designe, implementere og administrere komplette programarkitekturer ved hjælp af azd
+- Implementere omfattende strategier for overvågning, sikkerhed og omkostningsoptimering
+- Fejlfinde komplekse implementeringsproblemer på egen hånd
 - Oprette brugerdefinerede skabeloner og bidrage til azd-fællesskabet
 
-## 8-kapitel læringsstruktur
+## Læringsstruktur med 8 kapitler
 
-### Kapitel 1: Grundlag & Hurtig start (Uge 1)
-**Varighed**: 30-45 minutter | **Kompleksitet**: ⭐
+Brug den [daterede eksempelpåvisning](../examples/VALIDATION.md) sammen med
+denne vejledning. December-baselineversionen er **azd 1.40.2**; Foundry-pakkens
+**minimumsversion på 1.37.0** er ikke en påstand om den nyeste version. En smoke-test er en lille kontrol
+af en reel, kørende tjeneste, f.eks. dens sundhedssvar. En vellykket build
+beviser ikke i sig selv, at tjenesten implementeres eller fungerer.
+
+Begynd med [læringsforløbet for den lokale applikation](../examples/README.md#recommended-learning-path).
+Brug genererede input og Microsoft Entra-identitetsgodkendelse, ikke gemte API
+nøgler eller reelle kundedata. Retail-skeletprojektet og de eksterne projekter har
+separate begrænsninger for implementering, pakkenetværk og udrulning; brug deres
+registrerede dokumentation til at vælge en øvelse i stedet for at antage, at alle eksempler er
+klar til at køre uændret.
+
+### Kapitel 1: Grundlag og hurtig start (Uge 1)
+**Varighed**: 75-120 minutter, inklusive den første implementering | **Kompleksitet**: ⭐
 
 #### Læringsmål
-- Forstå kernekoncepterne og terminologien i Azure Developer CLI
-- Installere og konfigurere AZD succesfuldt på din udviklingsplatform
-- Implementere din første applikation ved brug af en eksisterende skabelon
-- Navigere effektivt i AZD's kommandolinjegrænseflade
+- Forstå de grundlæggende begreber og den centrale terminologi i Azure Developer CLI
+- Installer og konfigurer AZD på din udviklingsplatform
+- Implementer din første applikation ved hjælp af en eksisterende skabelon
+- Brug AZD-kommandolinjegrænsefladen effektivt
 
-#### Nøglebegreber at mestre
-- AZD projektstruktur og komponenter (azure.yaml, infra/, src/)
+#### Vigtige begreber at mestre
+- AZD-projektets struktur og komponenter (azure.yaml, infra/, src/)
 - Skabelonbaserede implementeringsarbejdsgange
 - Grundlæggende miljøkonfiguration
-- Ressourcegruppe- og abonnementshåndtering
+- Administration af ressourcegrupper og abonnementer
 
 #### Praktiske øvelser
-1. **Installationsverifikation**: Installer AZD og verificer med `azd version`
-2. **Første implementering**: Implementer todo-nodejs-mongo-skabelonen succesfuldt
+1. **Kontrol af installation**: Installer AZD, og bekræft installationen med `azd version`
+2. **Første implementering**: Implementer [den lokale Flask-API](../../../examples/container-app/simple-flask-api) og bekræft dens sundheds- og CRUD-svar; start ikke med de arkiverede todo-skabeloner
 3. **Miljøopsætning**: Konfigurer dine første miljøvariabler
-4. **Ressourceundersøgelse**: Naviger i implementerede ressourcer i Azure-portalen
+4. **Udforskning af ressourcer**: Gå til de implementerede ressourcer i Azure Portal
+5. **Udviklingsmiljø**: Kontrollér `azd version` i [dev-containeren](../docs/chapter-01-foundation/dev-containers.md); skeln mellem succesfuld image-build og opsætning efter oprettelse samt interaktiv opstart
+6. **Kontrol af oprydning**: Gennemgå `azd down` for det valgte miljø, og bekræft, at dets ressourcer forsvinder; slet eller ryd ikke automatisk op i genbrugte projekter
 
-#### Vurderingsspørgsmål
-- Hvad er kernekomponenterne i et AZD-projekt?
-- Hvordan initialiserer du et nyt projekt ud fra en skabelon?
+#### Evalueringsspørgsmål
+- Hvilke komponenter indgår grundlæggende i et AZD-projekt?
+- Hvordan initialiserer du et nyt projekt fra en skabelon?
 - Hvad er forskellen mellem `azd up` og `azd deploy`?
 - Hvordan administrerer du flere miljøer med AZD?
 
 ---
 
-### Kapitel 2: AI-første udvikling (Uge 2)
-**Varighed**: 4-5 timer inkl. workshop | **Kompleksitet**: ⭐⭐
+### Kapitel 2: AI-først-udvikling (Uge 2)
+**Varighed**: 4-5 timer, inklusive workshoppen | **Kompleksitet**: ⭐⭐
 
 #### Læringsmål
-- Integrere Microsoft Foundry-tjenester med AZD-arbejdsgange
-- Brug GA `microsoft.foundry`-pakken med AZD 1.37.0+ for udvikling med hostet agent
-- Implementere og konfigurere AI-drevne applikationer
-- Forstå implementeringsmønstre for RAG (Retrieval-Augmented Generation)
-- Administrere AI-modelimplementeringer og skaleringsstrategier
+- Integrer Microsoft Foundry-tjenester i AZD-arbejdsgange
+- Brug GA `microsoft.foundry` pakken med AZD 1.37.0+ til udvikling af hostede agenter
+- Implementer og konfigurer AI-drevne applikationer
+- Forstå RAG (Retrieval-Augmented Generation) implementeringsmønstre
+- Administrer AI-modelimplementeringer og skalering
 
-#### Nøglebegreber at mestre
-- Microsoft Foundry Models service integration og API-administration
-- AI Search-konfiguration og vektorindeksering
+#### Vigtige begreber at mestre
+- Integration af Microsoft Foundry Models-tjenesten og API-administration
+- Konfiguration af AI Search og vektorindeksering
 - Strategier for modelimplementering og kapacitetsplanlægning
-- AI-applikationsovervågning og performanceoptimering
-- Lokal Agent Inspector versus cloud logs, kildekodeimplementering og evalueringsressourcer i versionkontrol
+- Overvågning af AI-applikationer og optimering af ydeevne
+- Lokal Agent Inspector sammenlignet med cloud-spor, implementering af kildekode og evalueringsaktiver i versionsstyring
 
 #### Praktiske øvelser
-1. **AI Chat Implementering**: Implementer azure-search-openai-demo-skabelonen
-2. **RAG-implementering**: Konfigurer dokumentindeksering og hentning
-3. **Modelkonfiguration**: Opsæt flere AI-modeller med forskellige formål
+1. **Adgangskodefri chat**: Følg [den lokale chat-CLI](../../../examples/azure-openai-chat) for at klargøre dens dedikerede ressourcer og bekræfte et syntetisk svar og samtalehistorik
+2. **Valgfrit RAG-projekt**: Gennemgå [implementeringsplanen for Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) før du indekserer genererede dokumenter; build af backend-imaget bekræfter ikke, at hele applikationen fungerer
+3. **Modelkonfiguration**: Konfigurer flere AI-modeller til forskellige formål
 4. **AI-overvågning**: Implementer Application Insights til AI-arbejdsbelastninger
-5. **GA Hosted Agent**: Følg [hosted-agent gennemgangen](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); sammenlign lokale og cloud-svar, gennemgå et evalueringsresultat, og verificer oprydningsejerskab
+5. **GA-hostet agent**: Følg [gennemgangen af den hostede agent](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); sammenlign lokale og cloud-svar, gennemgå et evalueringsresultat, og kontrollér, hvem der har ansvaret for oprydning
 
-#### Vurderingsspørgsmål
+#### Evalueringsspørgsmål
 - Hvordan konfigurerer du Microsoft Foundry Models-tjenester i en AZD-skabelon?
-- Hvad er nøglekomponenterne i en RAG-arkitektur?
-- Hvordan administrerer du AI-modelkapacitet og skalering?
+- Hvad er de vigtigste komponenter i en RAG-arkitektur?
+- Hvordan administrerer du kapacitet og skalering for AI-modeller?
 - Hvilke overvågningsmålinger er vigtige for AI-applikationer?
-- Hvilke udvidelser indgår i `microsoft.foundry`, og hvorfor installeres evalueringer separat?
-- Hvorfor medfører lokale agenttests stadig omkostninger for Azure-modeller?
-- Hvad efterlader `azd down`, når du genbruger et eksisterende Foundry-projekt?
+- Hvilke udvidelser er inkluderet i `microsoft.foundry`, og hvorfor installeres evalueringer separat?
+- Hvorfor medfører lokale agenttests stadig Azure-modelomkostninger?
+- Hvad efterlader `azd down` når du genbruger et eksisterende Foundry-projekt?
+- Hvorfor beviser en fungerende lokal chat-CLI ikke, at en hostet agent eller RAG-applikation er blevet implementeret?
 
 ---
 
-### Kapitel 3: Konfiguration & Godkendelse (Uge 3)
-**Varighed**: 45-60 minutter | **Kompleksitet**: ⭐⭐
+### Kapitel 3: Konfiguration og godkendelse (Uge 3)
+**Varighed**: 90-150 minutter, inklusive integrationsøvelser | **Kompleksitet**: ⭐⭐
 
 #### Læringsmål
-- Mestre miljøkonfigurations- og administrationsstrategier
-- Implementere sikre godkendelsesmønstre og managed identity
+- Mestre strategier for miljøkonfiguration og -administration
+- Implementere sikre godkendelsesmønstre og administreret identitet
 - Organisere ressourcer med passende navngivningskonventioner
-- Konfigurere multi-miljøimplementeringer (dev, staging, prod)
+- Konfigurere implementeringer på tværs af flere miljøer (dev, staging, prod)
 
-#### Nøglebegreber at mestre
+#### Vigtige begreber at mestre
 - Miljøhierarki og konfigurationsprioritet
-- Managed identity og service principal godkendelse
-- Key Vault-integration til hemmelighedshåndtering
-- Miljøspecifik parametrehåndtering
+- Administreret identitet og godkendelse med tjenesteprincipal
+- Key Vault-integration til administration af hemmeligheder
+- Administration af miljøspecifikke parametre
 
 #### Praktiske øvelser
-1. **Multi-miljøopsætning**: Konfigurer dev-, staging- og prod-miljøer
-2. **Sikkerhedskonfiguration**: Implementer managed identity-godkendelse
-3. **Hemmelighedshåndtering**: Integrer Azure Key Vault for følsomme data
-4. **Parameterhåndtering**: Opret miljøspecifikke konfigurationer
+1. **Opsætning af flere miljøer**: Konfigurer dev-, staging- og prod-miljøer
+2. **Sikkerhedskonfiguration**: Implementer godkendelse med administreret identitet
+3. **Administration af hemmeligheder**: Integrer Azure Key Vault til følsomme data
+4. **Parameteradministration**: Opret miljøspecifikke konfigurationer
 
-#### Vurderingsspørgsmål
+#### Evalueringsspørgsmål
 - Hvordan konfigurerer du forskellige miljøer med AZD?
-- Hvad er fordelene ved at bruge managed identity fremfor service principals?
-- Hvordan håndterer du sikkert applikationshemmeligheder?
+- Hvad er fordelene ved at bruge administreret identitet frem for tjenesteprincipaler?
+- Hvordan administrerer du applikationshemmeligheder sikkert?
 - Hvad er konfigurationshierarkiet i AZD?
 
 ---
 
-### Kapitel 4: Infrastruktur som kode & implementering (Uge 4-5)
-**Varighed**: 1-1,5 timer | **Kompleksitet**: ⭐⭐⭐
+### Kapitel 4: Infrastruktur som kode og implementering (Uge 4-5)
+**Varighed**: 2-3 timers læsning; afsæt ekstra tid til implementering | **Kompleksitet**: ⭐⭐⭐
 
 #### Læringsmål
-- Oprette og tilpasse Bicep infrastrukturskabeloner
-- Implementere avancerede implementeringsmønstre og workflows
-- Forstå ressourcetildelingsstrategier
-- Designe skalerbare multi-service arkitekturer
+- Oprette og tilpasse Bicep-infrastrukturskabeloner
+- Implementere avancerede implementeringsmønstre og -arbejdsgange
+- Forstå strategier for klargøring af ressourcer
+- Designe skalerbare arkitekturer med flere tjenester
 
-- Implementere containeriserede applikationer ved hjælp af Azure Container Apps og AZD
+- Implementere containeriserede applikationer med Azure Container Apps og AZD
 
 
-#### Nøglebegreber at mestre
-- Bicep skabelonstruktur og bedste praksis
-- Ressourceafhængigheder og implementeringsrækkefølge
+#### Vigtige begreber at mestre
+- Bicep-skabelonens struktur og bedste praksis
+- Ressourceafhængigheder og rækkefølge for implementering
 - Parameterfiler og skabelonmodularitet
-- Brugerdefinerede hooks og implementeringsautomatisering
-- Container app-implementeringsmønstre (hurtig start, produktion, mikrotjenester)
+- Brugerdefinerede hooks og automatisering af implementering
+- Mønstre for implementering af containerapps (hurtig start, produktion, mikrotjenester)
 
 #### Praktiske øvelser
-1. **Brugerdefineret skabelonoprettelse**: Byg en multi-service applikationsskabelon
-2. **Bicep-mesterskab**: Opret modulære, genanvendelige infrastrukturelementer
-3. **Implementeringsautomatisering**: Implementer pre/post implementeringshooks
-4. **Arkitekturdesign**: Implementer kompleks mikrotjenestearkitektur
-5. **Container App-implementering**: Implementer eksemplerne [Simple Flask API](../../../examples/container-app/simple-flask-api) og [Microservices Architecture](../../../examples/container-app/microservices) med AZD
+1. **Oprettelse af brugerdefinerede skabeloner**: Byg en skabelon til en applikation med flere tjenester
+2. **Avanceret Bicep**: Opret modulære, genanvendelige infrastrukturkomponenter
+3. **Automatisering af implementering**: Implementer hooks før/og efter implementering
+4. **Arkitekturdesign**: Implementer en kompleks mikrotjenestearkitektur
+5. **Implementering af containerapp**: Implementer [Simple Flask API](../../../examples/container-app/simple-flask-api) og [Microservices Architecture](../../../examples/container-app/microservices) eksemplerne med AZD
 
-#### Vurderingsspørgsmål
+#### Evalueringsspørgsmål
 - Hvordan opretter du brugerdefinerede Bicep-skabeloner til AZD?
-- Hvad er bedste praksis for organisering af infrastrukturskode?
-- Hvordan håndterer du ressourcers afhængigheder i skabeloner?
+- Hvad er den bedste praksis for organisering af infrastrukturkode?
+- Hvordan håndterer du ressourceafhængigheder i skabeloner?
 - Hvilke implementeringsmønstre understøtter opdateringer uden nedetid?
 
 ---
 
-### Kapitel 5: Multi-agent AI-løsninger (Uge 6-7)
+### Kapitel 5: AI-løsninger med flere agenter (Uge 6-7)
 **Varighed**: 2-3 timer | **Kompleksitet**: ⭐⭐⭐⭐
 
 #### Læringsmål
-- Designe og implementere multi-agent AI-arkitekturer
-- Orkestrere agentkoordinering og kommunikation
-- Implementere produktionsklare AI-løsninger med overvågning
-- Forstå agentspecialisering og workflow-mønstre
-- Integrere containeriserede mikrotjenester som del af multi-agent løsninger
+- Designe og implementere AI-arkitekturer med flere agenter
+- Orkestrere agenternes koordinering og kommunikation
+- Identificere det implementerings- og overvågningsarbejde, der kræves før produktion
+- Forstå agentspecialisering og arbejdsgangsmønstre
+- Integrere containeriserede mikrotjenester som en del af løsninger med flere agenter
 
-#### Nøglebegreber at mestre
-- Multi-agent arkitektur mønstre og designprincipper
-- Agentkommunikationsprotokoller og datatrafik
-- Load balancing og skaleringsstrategier for AI-agenter
-- Produktionsovervågning for multi-agent systemer
-- Service-til-service kommunikation i containeriserede miljøer
+#### Vigtige begreber at mestre
+- Arkitekturmønstre for flere agenter og designprincipper
+- Agentkommunikationsprotokoller og dataflow
+- Strategier for belastningsfordeling og skalering af AI-agenter
+- Produktionsovervågning af systemer med flere agenter
+- Kommunikation mellem tjenester i containeriserede miljøer
 
 #### Praktiske øvelser
-1. **Detailarkitekturgennemgang**: Analyser retail blueprint og identificér hvilke applikationskomponenter der skal implementeres før deployment
-2. **Agenttilpasning**: Ændr Customer- og Inventory-agenters adfærd
-3. **Arkitekturskalering**: Implementer load balancing og autoskalering
-4. **Produktionsovervågning**: Opsæt omfattende overvågning og alarmfunktioner
-5. **Mikrotjenesteintegration**: Udvid [Microservices Architecture](../../../examples/container-app/microservices) eksemplet til at understøtte agentbaserede workflows
+1. **Gennemgang af retail-arkitektur**: Analyser retail-blueprintet, og identificer, hvilke applikationskomponenter der skal implementeres før udrulning
+2. **Agentdesign**: Beskriv Customer- og Inventory-agenternes adfærd som implementeringsarbejde; retail-containerne indeholder ingen agentkode
+3. **Skalering af arkitektur**: Udarbejd tests af belastningsfordeling og failover i stedet for at antage, at de følger med
+4. **Produktionsovervågning**: Definer krav til overvågning og alarmering; klargøring af Application Insights instrumenterer ikke en applikation
+5. **Integration af mikrotjenester**: Udvid [Microservices Architecture](../../../examples/container-app/microservices) eksemplet, så det understøtter agentbaserede arbejdsgange
+6. **Valgfri modeltest**: Gennemgå retail-projektets [syntetiske inferenskontrol](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) efter særskilt godkendt klargøring; alle fire implementeringer er påkrævet, og modelinferens er ikke en ende-til-ende-test af en agent
 
-#### Vurderingsspørgsmål
-- Hvordan designer du effektive multi-agent kommunikationsmønstre?
-- Hvad er nøgleovervejelser for skalering af AI-agent arbejdsbelastninger?
-- Hvordan overvåger og fejlsøger du multi-agent AI-systemer?
+#### Evalueringsspørgsmål
+- Hvordan designer du effektive kommunikationsmønstre for flere agenter?
+- Hvad er de vigtigste overvejelser ved skalering af AI-agenters arbejdsbelastninger?
+- Hvordan overvåger og fejlsøger du AI-systemer med flere agenter?
 - Hvilke produktionsmønstre sikrer pålidelighed for AI-agenter?
 
 ---
 
-### Kapitel 6: Validering & Planlægning før implementering (Uge 8)
-**Varighed**: 1 time | **Kompleksitet**: ⭐⭐
+### Kapitel 6: Validering og planlægning før implementering (Uge 8)
+**Varighed**: 2-4 timers læsning; afsæt ekstra tid til tilpassede laboratorieøvelser | **Kompleksitet**: ⭐⭐
 
 #### Læringsmål
-- Udfør omfattende kapacitetsplanlægning og ressourcevalidering
-- Vælg optimale Azure SKU'er for omkostningseffektivitet
-- Implementer automatiske pre-flight checks og validering
-- Planlæg implementeringer med omkostningsoptimeringsstrategier
+- Udføre omfattende kapacitetsplanlægning og ressourcevalidering
+- Vælge optimale Azure-SKU'er med fokus på omkostningseffektivitet
+- Implementere automatiserede kontroller og validering før flyvning
+- Planlægge implementeringer med strategier for omkostningsoptimering
 
-#### Nøglebegreber at mestre
-- Azure ressourcekvoter og kapacitetsbegrænsninger
-- SKU-udvælgelseskriterier og omkostningsoptimering
-- Automatiserede valideringsscripts og testning
-- Implementeringsplanlægning og risikovurdering
+#### Vigtige begreber at mestre
+- Azure-ressourcekvoter og kapacitetsbegrænsninger
+- Kriterier for valg af SKU og omkostningsoptimering
+- Automatiserede valideringsscripts og test
+- Planlægning af implementering og risikovurdering
 
 #### Praktiske øvelser
-1. **Kapacitetsanalyse**: Analyser ressourcekrav til dine applikationer
-2. **SKU-optimering**: Sammenlign og vælg omkostningseffektive servicelag
-3. **Valideringsautomatisering**: Implementer pre-deployment tjekscripts
-4. **Omkostningsplanlægning**: Opret estimater og budgetter for implementeringsomkostninger
+1. **Kapacitetsanalyse**: Analyser ressourcekravene til dine applikationer
+2. **SKU-optimering**: Sammenlign og vælg omkostningseffektive tjenesteniveauer
+3. **Automatisering af validering**: Implementer kontrolscripts før implementering
+4. **Omkostningsplanlægning**: Udarbejd estimater og budgetter for implementeringsomkostninger
 
-#### Vurderingsspørgsmål
+#### Evalueringsspørgsmål
 - Hvordan validerer du Azure-kapacitet før implementering?
-- Hvilke faktorer påvirker SKU-udvælgelsesbeslutninger?
-- Hvordan automatiserer du pre-deployment validering?
+- Hvilke faktorer påvirker valget af SKU?
+- Hvordan automatiserer du validering før implementering?
 - Hvilke strategier hjælper med at optimere implementeringsomkostninger?
+- Hvorfor kan ARM-validering og tilgængelig modelkvote bestå, selvom en tjeneste stadig afviser klargøringen?
+- Hvad skal du gøre, når Azure rapporterer en begrænsning på kontoniveau for klargøring i stedet for kapacitetsmangel?
 
 ---
 
-### Kapitel 7: Fejlfinding & Debugging (Uge 9)
+### Kapitel 7: Fejlfinding og fejlretning (Uge 9)
 **Varighed**: 1-1,5 timer | **Kompleksitet**: ⭐⭐
 
 #### Læringsmål
-- Udvikle systematiske debuggingmetoder til AZD-implementeringer
-- Løse almindelige implementerings- og konfigurationsproblemer
-- Debugge AI-specifikke problemer og performanceudfordringer
-- Implementere overvågning og alarmering for proaktiv fejldetektion
+- Udvikle systematiske fejlfindingsmetoder for AZD-implementeringer
+- Løse almindelige problemer med implementering og konfiguration
+- Fejlfinde AI-specifikke problemer og problemer med ydeevnen
+- Implementere overvågning og alarmering til proaktiv registrering af problemer
 
-#### Nøglebegreber at mestre
-- Diagnostiske teknikker og logningsstrategier
-- Almindelige fejlpatterns og deres løsninger
-- Performanceovervågning og optimering
-- Beredskabs- og genopretningsprocedurer
+#### Vigtige begreber at mestre
+- Diagnosticeringsteknikker og logningsstrategier
+- Almindelige fejlmønstre og deres løsninger
+- Overvågning og optimering af ydeevne
+- Procedurer for hændelseshåndtering og gendannelse
 
 #### Praktiske øvelser
-1. **Diagnostiske færdigheder**: Øv dig på bevidst fejlbehæftede implementeringer
+1. **Diagnostiske færdigheder**: Øv dig med implementeringer, der bevidst er ødelagt
 2. **Loganalyse**: Brug Azure Monitor og Application Insights effektivt
-3. **Performanceoptimering**: Optimer langsomt kørende applikationer
-4. **Genopretningsprocedurer**: Implementer backup og katastrofegenoprettelse
+3. **Justering af ydeevne**: Optimer applikationer med langsom ydeevne
+4. **Gendannelsesprocedurer**: Implementer sikkerhedskopiering og nødberedskab
+5. **Sikker håndtering af fejl**: Fjern private oplysninger fra diagnostikdata; stop, og kontakt Azure-support ved en tjenestesidebegrænsning for klargøring i stedet for at ændre identiteter, områder eller API'er for at omgå den
 
-#### Vurderingsspørgsmål
-- Hvad er de mest almindelige AZD-implementeringsfejl?
-- Hvordan debugger du godkendelses- og tilladelsesproblemer?
-- Hvilke overvågningsstrategier hjælper med at forhindre produktionsproblemer?
-- Hvordan optimerer du applikationsperformance i Azure?
+#### Evalueringsspørgsmål
+- Hvad er de mest almindelige fejl ved AZD-implementering?
+- Hvordan fejlsøger du problemer med godkendelse og tilladelser?
+- Hvilke overvågningsstrategier hjælper med at forebygge produktionsproblemer?
+- Hvordan optimerer du applikationers ydeevne i Azure?
 
 ---
 
-### Kapitel 8: Produktions- & Enterprise-mønstre (Uge 10-11)
+### Kapitel 8: Produktions- og virksomhedsmønstre (Uge 10-11)
 **Varighed**: 2-3 timer | **Kompleksitet**: ⭐⭐⭐⭐
 
 #### Læringsmål
-- Implementere enterprise-grade implementeringsstrategier
-- Designe sikkerhedsmønstre og compliance-rammer
-- Etablere overvågning, governance og omkostningsstyring
-- Oprette skalerbare CI/CD pipelines med AZD-integration
-- Anvende bedste praksis for produktionscontainerapp-implementeringer (sikkerhed, overvågning, omkostninger, CI/CD)
+- Implementere implementeringsstrategier i virksomhedsklasse
+- Designe sikkerhedsmønstre og rammer for overholdelse af regler
+- Etablere overvågning, styring og omkostningsadministration
+- Oprette skalerbare CI/CD-pipelines med AZD-integration
+- Anvende bedste praksis for implementering af containerapps i produktion (sikkerhed, overvågning, omkostninger, CI/CD)
 
-#### Nøglebegreber at mestre
-- Enterprise sikkerheds- og compliancekrav
-- Governance-rammer og implementering af politikker
-- Avanceret overvågning og omkostningsstyring
+#### Vigtige begreber at mestre
+- Krav til virksomhedssikkerhed og overholdelse af regler
+- Styringsrammer og implementering af politikker
+- Avanceret overvågning og omkostningsadministration
 - CI/CD-integration og automatiserede implementeringspipelines
-- Blue-green og canary deployment-strategier for containeriserede arbejdsbelastninger
+- Blue-green- og canary-implementeringsstrategier for containeriserede arbejdsbelastninger
 
 #### Praktiske øvelser
-1. **Enterprise-sikkerhed**: Implementer omfattende sikkerhedsmønstre
-2. **Governance-rammeværk**: Opsæt Azure Policy og ressourceadministration
+1. **Virksomhedssikkerhed**: Implementer omfattende sikkerhedsmønstre
+2. **Styringsramme**: Konfigurer Azure Policy og ressourceadministration
 3. **Avanceret overvågning**: Opret dashboards og automatiseret alarmering
 4. **CI/CD-integration**: Byg automatiserede implementeringspipelines
-5. **Produktionscontainerapps**: Anvend sikkerhed, overvågning og omkostningsoptimering på [Microservices Architecture](../../../examples/container-app/microservices) eksemplet
+5. **Container Apps til produktion**: Anvend sikkerhed, overvågning og omkostningsoptimering på [Mikroservicearkitektur](../../../examples/container-app/microservices) eksempel
 
-#### Vurderingsspørgsmål
-- Hvordan implementerer du enterprise-sikkerhed i AZD-implementeringer?
-- Hvilke governance-mønstre sikrer compliance og omkostningskontrol?
-- Hvordan designer du skalerbar overvågning for produktionssystemer?
+#### Evalueringsspørgsmål
+- Hvordan implementerer du virksomhedssikkerhed i AZD-udrulninger?
+- Hvilke styringsmønstre sikrer overholdelse af regler og omkostningskontrol?
+- Hvordan designer du skalerbar overvågning af produktionssystemer?
 - Hvilke CI/CD-mønstre fungerer bedst med AZD-arbejdsgange?
 
 #### Læringsmål
-- Forstå Azure Developer CLI grundlæggende og kernekoncepter
-- Installere og konfigurere azd på dit udviklingsmiljø med succes
-- Gennemføre din første implementering med en eksisterende skabelon
-- Navigere i azd-projektstrukturen og forstå nøglekomponenter
+- Forstå grundprincipperne og kernebegreberne i Azure Developer CLI
+- Installer og konfigurer azd korrekt i dit udviklingsmiljø
+- Gennemfør din første udrulning ved hjælp af en eksisterende skabelon
+- Naviger i azd-projektstrukturen, og forstå de vigtigste komponenter
 
-#### Nøglebegreber at mestre
+#### Vigtige begreber, du skal beherske
 - Skabeloner, miljøer og tjenester
-- azure.yaml konfigurationsstruktur
+- Strukturen i konfigurationen af azure.yaml
 - Grundlæggende azd-kommandoer (init, up, down, deploy)
-- Principper for Infrastruktur som kode
-- Azure-godkendelse og -autorisation
+- Principper for Infrastructure as Code
+- Godkendelse og autorisation i Azure
 
 #### Praktiske øvelser
 
@@ -299,17 +319,17 @@ Efter at have gennemført alle afsnit i denne studievejledning vil du kunne:
 5. Explore available templates: azd template list
 ```
 
-**Øvelse 1.2: Første implementering**
+**Øvelse 1.2: Første udrulning**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Øvelse 1.3: Analyse af projektstruktur**
+**Øvelse 1.3: Analyse af projektstrukturen**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvad er de tre kernekoncepter i azd-arkitekturen?
-2. Hvad er formålet med azure.yaml-filen?
-3. Hvordan hjælper miljøer med at administrere forskellige implementeringsmål?
+#### Spørgsmål til selvevaluering
+1. Hvad er de tre centrale begreber i azd-arkitekturen?
+2. Hvad er formålet med filen azure.yaml?
+3. Hvordan hjælper miljøer med at administrere forskellige udrulningsmål?
 4. Hvilke godkendelsesmetoder kan bruges med azd?
-5. Hvad sker der, når du kører `azd up` første gang?
+5. Hvad sker der, når du kører `azd up` for første gang?
 
 ---
 
-## Fremskridtssporing og vurderingsramme
+## Ramme for fremdriftssporing og evaluering
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -355,31 +375,31 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvordan håndterer azd prioritering af miljøvariabler?
-2. Hvad er implementeringshooks, og hvornår bør du bruge dem?
+#### Spørgsmål til selvevaluering
+1. Hvordan håndterer azd prioritetsrækkefølgen for miljøvariabler?
+2. Hvad er udrulningshooks, og hvornår bør du bruge dem?
 3. Hvordan konfigurerer du forskellige SKU'er til forskellige miljøer?
-4. Hvad er sikkerhedsmæssige konsekvenser af forskellige godkendelsesmetoder?
-5. Hvordan håndterer du hemmeligheder og følsomme konfigurationsdata?
+4. Hvilke sikkerhedsmæssige konsekvenser har de forskellige godkendelsesmetoder?
+5. Hvordan administrerer du hemmeligheder og følsomme konfigurationsdata?
 
-### Modul 3: Implementering og tildeling (Uge 4)
+### Modul 3: Udrulning og klargøring (Uge 4)
 
 #### Læringsmål
-- Mestre implementeringsarbejdsgange og bedste praksis
-- Forstå infrastruktur som kode med Bicep-skabeloner
-- Implementere komplekse multi-service arkitekturer
-- Optimere implementeringsperformance og pålidelighed
+- Behersk udrulningsarbejdsgange og bedste praksis
+- Forstå Infrastructure as Code med Bicep-skabeloner
+- Implementer komplekse arkitekturer med flere tjenester
+- Optimer udrulningens ydeevne og pålidelighed
 
-#### Nøglebegreber at mestre
-- Bicep skabelonstruktur og moduler
+#### Vigtige begreber, du skal beherske
+- Struktur og moduler i Bicep-skabeloner
 - Ressourceafhængigheder og rækkefølge
-- Implementeringsstrategier (blue-green, rolling updates)
-- Multi-region implementeringer
-- Database-migrationer og datastyring
+- Udrulningsstrategier (blue-green, løbende opdateringer)
+- Udrulninger i flere regioner
+- Databasemigreringer og dataadministration
 
 #### Praktiske øvelser
 
-**Øvelse 3.1: Tilpasset Infrastruktur**
+**Øvelse 3.1: Tilpasset infrastruktur**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Øvelse 3.2: Multi-Service Applikation**
+**Øvelse 3.2: Applikation med flere tjenester**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Øvelse 3.3: Databaseintegration**
+**Øvelse 3.3: Databasintegration**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -409,29 +429,29 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvad er fordelene ved at bruge Bicep fremfor ARM-skabeloner?
-2. Hvordan håndterer du database-migrationer i azd-udrulninger?
+#### Spørgsmål til selvevaluering
+1. Hvilke fordele har Bicep frem for ARM-skabeloner?
+2. Hvordan håndterer du databasemigreringer i azd-udrulninger?
 3. Hvilke strategier findes der for udrulninger uden nedetid?
-4. Hvordan styrer du afhængigheder mellem tjenester?
-5. Hvad er overvejelserne ved udrulninger på tværs af flere regioner?
+4. Hvordan administrerer du afhængigheder mellem tjenester?
+5. Hvilke overvejelser er vigtige ved udrulninger i flere regioner?
 
-### Modul 4: Forudgående Validering (Uge 5)
+### Modul 4: Validering før udrulning (Uge 5)
 
 #### Læringsmål
-- Implementere omfattende forudgående tjek før udrulning
-- Mestre kapacitetsplanlægning og ressourcetjek
+- Implementer omfattende kontroller før udrulning
+- Behersk kapacitetsplanlægning og ressourc validering
 - Forstå valg af SKU og omkostningsoptimering
-- Bygge automatiserede validerings-pipelines
+- Byg automatiserede valideringspipelines
 
-#### Centrale Begreber at Mestre
-- Azure resource kvoter og begrænsninger
-- Kriterier for valg af SKU og omkostningskonsekvenser
-- Automatiserede valideringsscripts og værktøjer
+#### Vigtige begreber, du skal beherske
+- Azure-ressourcekvoter og -begrænsninger
+- Kriterier for valg af SKU og omkostningsmæssige konsekvenser
+- Automatiserede valideringsscripts og -værktøjer
 - Metoder til kapacitetsplanlægning
-- Performance-test og optimering
+- Ydeevnetest og optimering
 
-#### Øvelsesopgaver
+#### Praktiske øvelser
 
 **Øvelse 4.1: Kapacitetsplanlægning**
 ```text
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Øvelse 4.2: Pre-flight Validering**
+**Øvelse 4.2: Validering før start**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Øvelse 4.3: SKU Optimering**
+**Øvelse 4.3: Optimering af SKU**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -463,31 +483,31 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvilke faktorer bør påvirke beslutninger ved valg af SKU?
-2. Hvordan validerer du Azure-ressourcers tilgængelighed før udrulning?
-3. Hvad er de centrale komponenter i et pre-flight tjek system?
-4. Hvordan estimerer og kontrollerer du udrulningsomkostninger?
-5. Hvilken overvågning er essentiel for kapacitetsplanlægning?
+#### Spørgsmål til selvevaluering
+1. Hvilke faktorer bør påvirke valget af SKU?
+2. Hvordan validerer du tilgængeligheden af Azure-ressourcer før udrulning?
+3. Hvilke nøglekomponenter indgår i et system til kontrol før start?
+4. Hvordan estimerer og styrer du udrulningsomkostninger?
+5. Hvilken overvågning er afgørende for kapacitetsplanlægning?
 
-### Modul 5: Fejlfinding og Debugging (Uge 6)
+### Modul 5: Fejlfinding og debugging (Uge 6)
 
 #### Læringsmål
-- Mestre systematiske metoder til fejlfinding
-- Udvikle ekspertise i debugging af komplekse udrulningsproblemer
-- Implementere omfattende overvågning og alarmering
-- Bygge procedurer for hændelsesrespons og genopretning
+- Behersk systematiske fejlfindingsmetoder
+- Opbyg ekspertise i debugging af komplekse udrulningsproblemer
+- Implementer omfattende overvågning og alarmering
+- Udarbejd procedurer for hændelsesberedskab og gendannelse
 
-#### Centrale Begreber at Mestre
-- Almindelige fejludrulningsmønstre
-- Loganalyse og korrelationsmetoder
-- Performance-overvågning og optimering
-- Sikkerhedshændelsesdetektion og respons
-- Katastrofegenopretning og forretningskontinuitet
+#### Vigtige begreber, du skal beherske
+- Almindelige mønstre for udrulningsfejl
+- Teknikker til loganalyse og korrelation
+- Ydeevneovervågning og optimering
+- Registrering af sikkerhedshændelser og reaktion på dem
+- Katastrofeberedskab og forretningskontinuitet
 
-#### Øvelsesopgaver
+#### Praktiske øvelser
 
-**Øvelse 5.1: Fejlfinding Scenarier**
+**Øvelse 5.1: Fejlfindingsscenarier**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Øvelse 5.2: Overvågningsimplementering**
+**Øvelse 5.2: Implementering af overvågning**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Øvelse 5.3: Hændelsesrespons**
+**Øvelse 5.3: Hændelsesberedskab**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -517,31 +537,31 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvad er den systematiske tilgang til fejlfinding i azd-udrulninger?
-2. Hvordan korrelerer du logs på tværs af flere tjenester og ressourcer?
-3. Hvilke overvågningsmålinger er mest kritiske for tidlig problemopdagelse?
-4. Hvordan implementerer du effektive katastrofe-gendannelsesprocedurer?
-5. Hvad er nøglekomponenterne i en hændelsesresponsplan?
+#### Spørgsmål til selvevaluering
+1. Hvad er den systematiske tilgang til fejlfinding af azd-udrulninger?
+2. Hvordan korrelerer du logfiler på tværs af flere tjenester og ressourcer?
+3. Hvilke overvågningsmålinger er vigtigst for tidlig problemregistrering?
+4. Hvordan implementerer du effektive procedurer for katastrofeberedskab?
+5. Hvilke nøglekomponenter indgår i en plan for hændelsesberedskab?
 
-### Modul 6: Avancerede Emner og Bedste Praksis (Uge 7-8)
+### Modul 6: Avancerede emner og bedste praksis (Uge 7-8)
 
 #### Læringsmål
-- Implementere enterprise-grade udrulningsmønstre
-- Mestre CI/CD-integration og automatisering
-- Udvikle tilpassede skabeloner og bidrage til community
-- Forstå avancerede sikkerheds- og compliance krav
+- Implementer udrulningsmønstre i virksomhedsklassen
+- Behersk CI/CD-integration og automatisering
+- Udvikl tilpassede skabeloner, og bidrag til fællesskabet
+- Forstå avancerede krav til sikkerhed og overholdelse af regler
 
-#### Centrale Begreber at Mestre
-- CI/CD pipeline integrationsmønstre
-- Tilpasset skabelonudvikling og distribution
-- Enterprise governance og compliance
+#### Vigtige begreber, du skal beherske
+- CI/Mønstre for integration af CD-pipelines
+- Udvikling og distribution af tilpassede skabeloner
+- Virksomhedsstyring og overholdelse af regler
 - Avancerede netværks- og sikkerhedskonfigurationer
-- Performanceoptimering og omkostningsstyring
+- Ydeevneoptimering og omkostningsstyring
 
-#### Øvelsesopgaver
+#### Praktiske øvelser
 
-**Øvelse 6.1: CI/CD Integration**
+**Øvelse 6.1: CI/CD-integration**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Øvelse 6.2: Tilpasset Skabelonudvikling**
+**Øvelse 6.2: Udvikling af tilpassede skabeloner**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Øvelse 6.3: Enterprise Implementering**
+**Øvelse 6.3: Implementering i en virksomhed**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,295 +591,295 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Selv-vurderingsspørgsmål
-1. Hvordan integrerer du azd i eksisterende CI/CD workflows?
-2. Hvad er nøgleovervejelser ved udvikling af tilpassede skabeloner?
-3. Hvordan implementerer du governance og compliance i azd-udrulninger?
-4. Hvad er bedste praksis for enterprise-skala udrulninger?
-5. Hvordan bidrager du effektivt til azd-community?
+#### Spørgsmål til selvevaluering
+1. Hvordan integrerer du azd i eksisterende CI/CD-arbejdsgange?
+2. Hvilke vigtige overvejelser gælder for udvikling af tilpassede skabeloner?
+3. Hvordan implementerer du styring og overholdelse af regler i azd-udrulninger?
+4. Hvad er bedste praksis for udrulninger i virksomhedsskala?
+5. Hvordan bidrager du effektivt til azd-fællesskabet?
 
-## Praktiske Projekter
+## Praktiske projekter
 
-### Projekt 1: Personlig Portfolio Hjemmeside
+### Projekt 1: Personlig porteføljehjemmeside
 **Kompleksitet**: Begynder  
 **Varighed**: 1-2 uger
 
-Byg og udrul en personlig portfolio hjemmeside med:
-- Statisk hjemmeside-hosting på Azure Storage
-- Tilpasning af domænekonfiguration
+Byg og udrul en personlig porteføljehjemmeside ved hjælp af:
+- Statisk webstedshosting på Azure Storage
+- Konfiguration af brugerdefineret domæne
 - CDN-integration for global ydeevne
 - Automatiseret udrulningspipeline
 
 **Leverancer**:
-- Fungerende hjemmeside udrullet på Azure
-- Tilpasset azd-skabelon til portfolio-udrulninger
+- Fungerende websted udrullet på Azure
+- Tilpasset azd-skabelon til udrulning af porteføljewebsteder
 - Dokumentation af udrulningsprocessen
-- Omkostningsanalyse og optimeringsanbefalinger
+- Omkostningsanalyse og anbefalinger til optimering
 
 ### Projekt 2: Opgavestyringsapplikation
-**Kompleksitet**: Mellem  
+**Kompleksitet**: Mellemniveau  
 **Varighed**: 2-3 uger
 
-Opret en full-stack opgavestyringsapplikation med:
-- React frontend udrullet på App Service
-- Node.js API backend med autentifikation
-- PostgreSQL database med migrationer
-- Application Insights overvågning
+Opret en opgavestyringsapplikation med fuld stak, der indeholder:
+- React-frontend udrullet til App Service
+- Node.js-API-backend med godkendelse
+- PostgreSQL-database med migreringer
+- Application Insights-overvågning
 
 **Leverancer**:
-- Fuldt færdig applikation med brugerautentifikation
-- Databaseskema og migrationsscripts
-- Overvågningsdashboard og alarmregler
-- Konfiguration til multi-miljø udrulning
+- Komplet applikation med brugergodkendelse
+- Databaseskema og migreringsscripts
+- Overvågningsdashboards og alarmeringsregler
+- Konfiguration til udrulning i flere miljøer
 
-### Projekt 3: Microservices E-handelsplatform
+### Projekt 3: E-handelsplatform med mikroservices
 **Kompleksitet**: Avanceret  
 **Varighed**: 4-6 uger
 
-Design og implementer en microservices-baseret e-handelsplatform:
+Design og implementer en e-handelsplatform baseret på mikroservices:
 - Flere API-tjenester (katalog, ordrer, betalinger, brugere)
-- Message queue integration med Service Bus
-- Redis cache for ydeevneoptimering
+- Integration af meddelelseskø med Service Bus
+- Redis-cache til optimering af ydeevne
 - Omfattende logning og overvågning
 
-**Referenceeksempel**: Se [Microservices Architecture](../../../examples/container-app/microservices) for et læringseksempel med to tjenester og udrulningsvejledning. Køer, persistens, autentifikation, betalingsbehandling og produktionstilpasning er separate projektarbejder.
+**Referenceeksempel**: Se [Mikroservicearkitektur](../../../examples/container-app/microservices) for et læringseksempel med to tjenester og en udrulningsvejledning. Køer, persistens, godkendelse, betalingsbehandling og produktionsklargøring er separate projektopgaver.
 
 **Leverancer**:
-- Fuldstændig microservices arkitektur
-- Kommunikationsmønstre mellem tjenester
-- Performance test og optimering
-- Produktionsklar sikkerhedsimplementering
+- Komplet mikroservicearkitektur
+- Mønstre for kommunikation mellem tjenester
+- Ydeevnetest og optimering
+- Sikkerhedsimplementering klar til produktion
 
-## Vurdering og Certificering
+## Evaluering og certificering
 
-### Videnstjek
+### Vidensprøver
 
-Gennemfør disse vurderinger efter hvert modul:
+Gennemfør disse evalueringer efter hvert modul:
 
-**Modul 1 Vurdering**: Grundlæggende koncepter og installation
-- Multiple choice spørgsmål om kernekoncepter
-- Praktiske installations- og konfigurationsopgaver
-- Simpel udrulningsøvelse
+**Evaluering af modul 1**: Grundlæggende begreber og installation
+- Flervalgsspørgsmål om kernebegreber
+- Praktiske opgaver i installation og konfiguration
+- Enkel udrulningsøvelse
 
-**Modul 2 Vurdering**: Konfiguration og miljøer
-- Scenarier for miljøstyring
-- Fejlsøgningsøvelser for konfiguration
+**Evaluering af modul 2**: Konfiguration og miljøer
+- Scenarier for miljøadministration
+- Øvelser i fejlfinding af konfiguration
 - Implementering af sikkerhedskonfiguration
 
-**Modul 3 Vurdering**: Udrulning og provisionering
-- Udfordringer i infrastrukturdesign
-- Scenarier for multi-service udrulning
-- Performanceoptimeringsøvelser
+**Evaluering af modul 3**: Udrulning og klargøring
+- Udfordringer inden for infrastrukturdesign
+- Scenarier for udrulning af flere tjenester
+- Øvelser i ydeevneoptimering
 
-**Modul 4 Vurdering**: Forudgående validering
-- Case-studier for kapacitetsplanlægning
+**Evaluering af modul 4**: Validering før udrulning
+- Casestudier i kapacitetsplanlægning
 - Scenarier for omkostningsoptimering
-- Implementering af valideringspipelines
+- Implementering af valideringspipeline
 
-**Modul 5 Vurdering**: Fejlfinding og debugging
-- Problemdiagnoseøvelser
-- Overvågningsimplementeringsopgaver
-- Simulationer af hændelsesrespons
+**Evaluering af modul 5**: Fejlfinding og debugging
+- Øvelser i problemdiagnosticering
+- Opgaver i implementering af overvågning
+- Simuleringer af hændelsesberedskab
 
-**Modul 6 Vurdering**: Avancerede emner
-- Design af CI/CD pipelines
+**Evaluering af modul 6**: Avancerede emner
+- CI/Design af CD-pipeline
 - Udvikling af tilpassede skabeloner
-- Scenarier for enterprise arkitektur
+- Scenarier for virksomhedsarkitektur
 
-### Finale Capstone Projekt
+### Afsluttende hovedprojekt
 
-Design og implementer en komplet løsning, der demonstrerer mestring af alle koncepter:
+Design og implementer en komplet løsning, der demonstrerer beherskelse af alle begreber:
 
 **Krav**:
-- Multi-tier applikationsarkitektur
+- Applikationsarkitektur med flere lag
 - Flere udrulningsmiljøer
 - Omfattende overvågning og alarmering
-- Implementering af sikkerhed og compliance
-- Omkostningsoptimering og performance tuning
-- Kompletdokumentation og driftsvejledninger
+- Implementering af sikkerhed og overholdelse af regler
+- Omkostningsoptimering og justering af ydeevne
+- Komplet dokumentation og driftsvejledninger
 
 **Evalueringskriterier**:
-- Teknisk implementeringskvalitet
-- Dokumentationsfuldstændighed
+- Kvaliteten af den tekniske implementering
+- Dokumentationens fuldstændighed
 - Overholdelse af sikkerhed og bedste praksis
-- Performance- og omkostningsoptimering
-- Fejlfinding og overvågnings effektivitet
+- Optimering af ydeevne og omkostninger
+- Effektivitet af fejlfinding og overvågning
 
-## Studie Ressourcer og Referencer
+## Læringsressourcer og referencer
 
-### Officiel Dokumentation
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+### Officiel dokumentation
+- [Dokumentation til Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Bicep-dokumentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Community Ressourcer
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organisation](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+### Fællesskabsressourcer
+- [AZD-skabelongalleri](https://azure.github.io/awesome-azd/)
+- [GitHub-organisationen Azure-Samples](https://github.com/Azure-Samples)
+- [GitHub-arkivet for Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Øvelsesmiljøer
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Gratis Azure-konto](https://azure.microsoft.com/free/)
+- [Gratis niveau i Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
-### Yderligere Værktøjer
+### Yderligere værktøjer
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Azure Tools-udvidelsespakke](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Studieplan Anbefalinger
+## Anbefalinger til studieplan
 
 ### Fuldtidsstudie (8 uger)
-- **Uger 1-2**: Moduler 1-2 (Kom godt i gang, Konfiguration)
-- **Uger 3-4**: Moduler 3-4 (Udrulning, Forudgående validering)
-- **Uger 5-6**: Moduler 5-6 (Fejlfinding, Avancerede emner)
-- **Uger 7-8**: Praktiske projekter og afsluttende vurdering
+- **Uge 1-2**: Modul 1-2 (Kom godt i gang, konfiguration)
+- **Uge 3-4**: Modul 3-4 (Udrulning, validering før udrulning)
+- **Uge 5-6**: Modul 5-6 (Fejlfinding, avancerede emner)
+- **Uge 7-8**: Praktiske projekter og afsluttende evaluering
 
 ### Deltidsstudie (16 uger)
-- **Uger 1-4**: Modul 1 (Kom godt i gang)
-- **Uger 5-7**: Modul 2 (Konfiguration og miljøer)
-- **Uger 8-10**: Modul 3 (Udrulning og provisionering)
-- **Uger 11-12**: Modul 4 (Forudgående validering)
-- **Uger 13-14**: Modul 5 (Fejlfinding og debugging)
-- **Uger 15-16**: Modul 6 (Avancerede emner og vurdering)
+- **Uge 1-4**: Modul 1 (Kom godt i gang)
+- **Uge 5-7**: Modul 2 (Konfiguration og miljøer)
+- **Uge 8-10**: Modul 3 (Udrulning og klargøring)
+- **Uge 11-12**: Modul 4 (Validering før udrulning)
+- **Uge 13-14**: Modul 5 (Fejlfinding og debugging)
+- **Uge 15-16**: Modul 6 (Avancerede emner og evaluering)
 
 ---
 
-## Fremdriftssporing og Vurderingsramme
+## Ramme for fremdriftssporing og evaluering
 
-### Tjekliste for Kapitelgennemførelse
+### Tjekliste til gennemførelse af kapitler
 
-Følg din fremgang gennem hvert kapitel med disse målbare resultater:
+Følg din fremdrift gennem hvert kapitel ved hjælp af disse målbare resultater:
 
-#### 📚 Kapitel 1: Grundlag & Hurtigstart
-- [ ] **Installation Fuldført**: AZD installeret og verificeret på din platform
-- [ ] **Første Udrulning**: Skabelonen todo-nodejs-mongo udrullet med succes
-- [ ] **Miljøopsætning**: Konfigurerede de første miljøvariabler
-- [ ] **Ressourcenavigation**: Udforskede udrullede ressourcer i Azure Portal
-- [ ] **Kommandomestre**: Behersker grundlæggende AZD kommandoer
+#### 📚 Kapitel 1: Grundlag og hurtig start
+- [ ] **Installation gennemført**: AZD installeret og verificeret på din platform
+- [ ] **Første udrulning**: Skabelonen todo-nodejs-mongo blev udrullet
+- [ ] **Miljøopsætning**: De første miljøvariabler blev konfigureret
+- [ ] **Navigation blandt ressourcer**: Udrullede ressourcer blev undersøgt i Azure Portal
+- [ ] **Beherskelse af kommandoer**: Fortrolig med grundlæggende AZD-kommandoer
 
-#### 🤖 Kapitel 2: AI-første Udvikling  
-- [ ] **AI Skabelon Udrulning**: azure-search-openai-demo udrullet med succes
-- [ ] **RAG Implementering**: Konfigurerede dokumentindeksering og hentning
-- [ ] **Modelkonfiguration**: Opsatte flere AI-modeller med forskellige formål
-- [ ] **AI Overvågning**: Implementerede Application Insights til AI-arbejdsbelastninger
-- [ ] **Performanceoptimering**: Optimerede AI-applikationens ydeevne
+#### 🤖 Kapitel 2: AI-først-udvikling  
+- [ ] **Udrulning af AI-skabelon**: azure-search-openai-demo blev udrullet
+- [ ] **RAG-implementering**: Dokumentindeksering og hentning blev konfigureret
+- [ ] **Modelkonfiguration**: Flere AI-modeller med forskellige formål blev konfigureret
+- [ ] **AI-overvågning**: Application Insights blev implementeret til AI-arbejdsbelastninger
+- [ ] **Ydeevneoptimering**: AI-applikationens ydeevne blev finjusteret
 
-#### ⚙️ Kapitel 3: Konfiguration & Autentifikation
-- [ ] **Multi-miljøopsætning**: Konfigurerede dev, staging og prod miljøer
-- [ ] **Sikkerhedsimplementering**: Opsatte managed identity autentifikation
-- [ ] **Secrets Management**: Integrerede Azure Key Vault til følsomme data
-- [ ] **Parameterstyring**: Oprettede miljøspecifikke konfigurationer
-- [ ] **Autentifikationsbeherskelse**: Implementerede sikre adgangsmønstre
+#### ⚙️ Kapitel 3: Konfiguration og godkendelse
+- [ ] **Opsætning af flere miljøer**: Miljøerne dev, staging og prod blev konfigureret
+- [ ] **Implementering af sikkerhed**: Godkendelse med administreret identitet blev konfigureret
+- [ ] **Håndtering af hemmeligheder**: Azure Key Vault blev integreret til følsomme data
+- [ ] **Parameteradministration**: Miljøspecifikke konfigurationer blev oprettet
+- [ ] **Beherskelse af godkendelse**: Sikre adgangsmønstre blev implementeret
 
-#### 🏗️ Kapitel 4: Infrastruktur som kode & Udrulning
-- [ ] **Tilpasset Skabelonskabelse**: Byggede en multi-service applikationsskabelon
-- [ ] **Bicep Beherskelse**: Skabte modulære, genanvendelige infrastrukturkomponenter
-- [ ] **Automatiseret Udrulning**: Implementerede pre/post udrulningshooks
-- [ ] **Arkitekturdesign**: Udrullede kompleks microservices arkitektur
-- [ ] **Skabelonsoptimering**: Optimerede skabeloner for ydeevne og omkostninger
+#### 🏗️ Kapitel 4: Infrastructure as Code og udrulning
+- [ ] **Oprettelse af tilpasset skabelon**: En applikationsskabelon med flere tjenester blev opbygget
+- [ ] **Beherskelse af Bicep**: Modulære, genanvendelige infrastrukturkomponenter blev oprettet
+- [ ] **Automatisering af udrulning**: Hooks før/og efter udrulning blev implementeret
+- [ ] **Arkitekturdesign**: En kompleks mikroservicearkitektur blev udrullet
+- [ ] **Optimering af skabeloner**: Skabeloner blev optimeret med hensyn til ydeevne og omkostninger
 
-#### 🎯 Kapitel 5: Multi-Agent AI Løsninger
-- [ ] **Retail Arkitektur Gennemgang**: Identificerede manglende applikationskomponenter og planlagde deres implementering og validering
-- [ ] **Agenttilpasning**: Ændrede Customer og Inventory agentopførsler
-- [ ] **Arkitekturskalering**: Implementerede load balancing og autoskalering
-- [ ] **Produktionsovervågning**: Opsatte omfattende overvågning og alarmering
-- [ ] **Performance Tuning**: Optimerede multi-agent systemets ydeevne
+#### 🎯 Kapitel 5: AI-løsninger med flere agenter
+- [ ] **Gennemgang af detailhandelsarkitektur**: Manglende applikationskomponenter blev identificeret, og deres implementering og validering blev planlagt
+- [ ] **Tilpasning af agenter**: Adfærden for Customer- og Inventory-agenterne blev ændret
+- [ ] **Skalering af arkitektur**: Belastningsfordeling og automatisk skalering blev implementeret
+- [ ] **Produktionsovervågning**: Omfattende overvågning og alarmering blev konfigureret
+- [ ] **Ydeevnejustering**: Ydeevnen for systemet med flere agenter blev optimeret
 
-#### 🔍 Kapitel 6: Forudgående Validering & Planlægning
-- [ ] **Kapacitetsanalyse**: Analyserede ressourcebehov for applikationer
-- [ ] **SKU Optimering**: Valgte omkostningseffektive servicelag
-- [ ] **Valideringsautomatisering**: Implementerede pre-udrulnings tjekscripts
-- [ ] **Omkostningsplanlægning**: Lavede estimater og budgetter for udrulningsomkostninger
+#### 🔍 Kapitel 6: Validering og planlægning før udrulning
+- [ ] **Kapacitetsanalyse**: Analyserede ressourcekrav for applikationer
+- [ ] **SKU-optimering**: Valgte omkostningseffektive serviceniveauer
+- [ ] **Valideringsautomatisering**: Implementerede kontrolscripts før udrulning
+- [ ] **Omkostningsplanlægning**: Udarbejdede estimater over udrulningsomkostninger og budgetter
 - [ ] **Risikovurdering**: Identificerede og afbødede udrulningsrisici
 
-#### 🚨 Kapitel 7: Fejlfinding & Debugging
-- [ ] **Diagnostiske færdigheder**: Debuggede bevidst fejlbehæftede udrulninger
+#### 🚨 Kapitel 7: Fejlfinding og debugging
+- [ ] **Diagnostiske færdigheder**: Fejlfindede med succes bevidst fejlbehæftede udrulninger
 - [ ] **Loganalyse**: Brugte Azure Monitor og Application Insights effektivt
-- [ ] **Performanceoptimering**: Optimerede langsomt ydende applikationer
-- [ ] **Genopretningsprocedurer**: Implementerede backup og katastrofegenopretning
-- [ ] **Overvågningsopsætning**: Oprettede proaktiv overvågning og alarmering
+- [ ] **Ydelsesjustering**: Optimerede applikationer med langsom ydeevne
+- [ ] **Gendannelsesprocedurer**: Implementerede sikkerhedskopiering og katastrofeberedskab
+- [ ] **Opsætning af overvågning**: Oprettede proaktiv overvågning og alarmering
 
-#### 🏢 Kapitel 8: Produktion & Enterprise Mønstre
-- [ ] **Enterprise Sikkerhed**: Implementerede omfattende sikkerhedsmønstre
-- [ ] **Governance Rammeværk**: Opsatte Azure Policy og ressourcestyring
-- [ ] **Avanceret Overvågning**: Oprettede dashboards og automatiseret alarmering
-- [ ] **CI/CD Integration**: Byggede automatiserede udrulningspipelines
-- [ ] **Compliance Implementering**: Opfyldte enterprise compliance krav
+#### 🏢 Kapitel 8: Produktions- og virksomhedsmønstre
+- [ ] **Virksomhedssikkerhed**: Implementerede omfattende sikkerhedsmønstre
+- [ ] **Governance-rammeværk**: Konfigurerede Azure Policy og ressourcestyring
+- [ ] **Avanceret overvågning**: Oprettede dashboards og automatiseret alarmering
+- [ ] **CI/CD-integration**: Opbyggede automatiserede udrulningspipelines
+- [ ] **Implementering af compliance**: Opfyldte krav til virksomhedens compliance
 
-### Lærings Tidslinje og Milepæle
+### Læringsplan og milepæle
 
-#### Uge 1-2: Grundlæggende Fundament
-- **Milepæl**: Udrul første AI-applikation ved brug af AZD
-- **Validering**: Fungerende applikation tilgængelig via offentlig URL
-- **Færdigheder**: Grundlæggende AZD workflows og AI service integration
+#### Uge 1-2: Opbygning af grundlag
+- **Milepæl**: Udrul den første AI-applikation med AZD
+- **Validering**: Fungerende applikation tilgængelig via en offentlig URL
+- **Færdigheder**: Grundlæggende AZD-arbejdsgange og integration af AI-tjenester
 
-#### Uge 3-4: Konfigurationsbeherskelse
-- **Milepæl**: Multi-miljø udrulning med sikker autentifikation
+#### Uge 3-4: Suveræn konfiguration
+- **Milepæl**: Udrulning i flere miljøer med sikker autentificering
 - **Validering**: Samme applikation udrullet til dev/staging/prod
-- **Færdigheder**: Miljøstyring og sikkerhedsimplementering
+- **Færdigheder**: Miljøstyring og implementering af sikkerhed
 
-#### Uge 5-6: Infrastruktur Ekspertise
-- **Milepæl**: Tilpasset skabelon for kompleks multi-service applikation
+#### Uge 5-6: Ekspertise i infrastruktur
+- **Milepæl**: Tilpasset skabelon til en kompleks applikation med flere tjenester
 - **Validering**: Genanvendelig skabelon udrullet af et andet teammedlem
-- **Færdigheder**: Bicep beherskelse og infrastrukturautomatisering
+- **Færdigheder**: Bicep-mestring og infrastrukturautomatisering
 
-#### Uge 7-8: Avanceret AI Implementering
-- **Milepæl**: Produktionsklar multi-agent AI-løsning
-- **Validering**: System håndterer reel belastning med overvågning
-- **Færdigheder**: Multi-agent orkestrering og performanceoptimering
+#### Uge 7-8: Avanceret AI-implementering
+- **Milepæl**: Produktionsklar AI-løsning med flere agenter
+- **Validering**: System, der håndterer belastning fra den virkelige verden med overvågning
+- **Færdigheder**: Orkestrering af flere agenter og ydeevneoptimering
 
 #### Uge 9-10: Produktionsparathed
-- **Milepæl**: Enterprise-grade udrulning med fuld compliance
-- **Validering**: Godkendes ved sikkerhedsrevision og omkostningsoptimeringsaudit
+- **Milepæl**: Udrulning i virksomhedsklasse med fuld compliance
+- **Validering**: Består sikkerhedsgennemgang og revision af omkostningsoptimering
 - **Færdigheder**: Governance, overvågning og CI/CD-integration
 
-### Vurdering og Certificering
+### Vurdering og certificering
 
-#### Metoder Til Videnvalidering
-1. **Praktiske implementeringer**: Arbejdende applikationer for hvert kapitel
-2. **Kodegennemgange**: Skabelon- og konfigurationskvalitetsvurdering
-3. **Problemløsning**: Fejlfinding scenarier og løsninger
-4. **Peer-undervisning**: Forklar koncepter til andre lærende
-5. **Samfundsbidrag**: Del skabeloner eller forbedringer
+#### Metoder til validering af viden
+1. **Praktiske udrulninger**: Fungerende applikationer for hvert kapitel
+2. **Kodegennemgange**: Vurdering af skabelon- og konfigurationskvalitet
+3. **Problemløsning**: Fejlfindingsscenarier og løsninger
+4. **Undervisning af ligestillede**: Forklar begreber for andre deltagere
+5. **Bidrag til fællesskabet**: Del skabeloner eller forbedringer
 
-#### Professionelle udviklingsresultater
-- **Porteføljeprojekter**: Læringsimplementeringer og arkitekturopgaver; produktionsklarhed kræver separat implementering og gennemgang
-- **Tekniske færdigheder**: Branchestandard AZD og AI implementeringsekspertise
+#### Resultater af faglig udvikling
+- **Portfolio-projekter**: Læringsudrulninger og arkitekturøvelser; produktionsparathed kræver separat implementering og gennemgang
+- **Tekniske færdigheder**: Ekspertise i AZD og AI-udrulning efter branchestandard
 - **Problemløsningsevner**: Selvstændig fejlfinding og optimering
-- **Samfundsgenkendelse**: Aktiv deltagelse i Azure-udviklersamfundet
-- **Karrierefremme**: Færdigheder direkte anvendelige til cloud- og AI-roller
+- **Anerkendelse i fællesskabet**: Aktiv deltagelse i Azure-udviklerfællesskabet
+- **Karriereudvikling**: Færdigheder, der kan anvendes direkte i cloud- og AI-roller
 
-#### Succeskriterier
-- **Implementeringssuccesrate**: >95% succesfulde implementeringer
+#### Succesmålinger
+- **Udrulningssuccesrate**: >95 % vellykkede udrulninger
 - **Fejlfindingstid**: <30 minutter for almindelige problemer
-- **Ydelsesoptimering**: Dokumenterede forbedringer inden for omkostninger og ydeevne
-- **Sikkerhedsgennemgang**: Dokumenter kontroller og resterende huller i forhold til din organisations krav; gennemførelse af kurset certificerer ikke overholdelse
-- **Vidensdeling**: Evne til at vejlede andre udviklere
+- **Ydeevneoptimering**: Målbare forbedringer af omkostninger og ydeevne
+- **Sikkerhedsgennemgang**: Dokumentér kontroller og resterende mangler i forhold til din organisations krav; gennemførelse af kurset certificerer ikke compliance
+- **Videnoverførsel**: Evne til at vejlede andre udviklere
 
-### Kontinuerlig læring og samfundsengagement
+### Kontinuerlig læring og engagement i fællesskabet
 
 #### Hold dig opdateret
-- **Azure-opdateringer**: Følg Azure Developer CLI udgivelsesnoter
-- **Samfundsbegivenheder**: Deltag i Azure- og AI-udviklerevents
-- **Dokumentation**: Bidrag til fællesskabsdokumentation og eksempler
-- **Feedback-løkke**: Giv feedback på kursusindhold og Azure-tjenester
+- **Azure-opdateringer**: Følg versionsbemærkningerne til Azure Developer CLI
+- **Arrangementer i fællesskabet**: Deltag i arrangementer for Azure- og AI-udviklere
+- **Dokumentation**: Bidrag til dokumentation og eksempler i fællesskabet
+- **Feedbacksløjfe**: Giv feedback på kursusindhold og Azure-tjenester
 
 #### Karriereudvikling
-- **Professionelt netværk**: Forbind med Azure- og AI-eksperter
-- **Talermuligheder**: Præsenter læring ved konferencer eller meetups
-- **Open source-bidrag**: Bidrag til AZD-skabeloner og værktøjer
-- **Mentorskab**: Vejled andre udviklere i deres AZD-læringsrejse
+- **Professionelt netværk**: Få kontakt til Azure- og AI-eksperter
+- **Muligheder for at holde oplæg**: Præsenter din læring på konferencer eller meetups
+- **Bidrag til open source**: Bidrag til AZD-skabeloner og -værktøjer
+- **Mentorordning**: Vejled andre udviklere på deres AZD-læringsrejse
 
 ---
 
 **Kapitelnavigation:**
-- **📚 Kursushjem**: [AZD For Beginners](../README.md)
-- **📖 Begynd at lære**: [Kapitel 1: Fundament & Hurtig start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Fremskridtssporing**: Følg din fremgang gennem det omfattende 8-kapitel læringssystem
-- **🤝 Fællesskab**: [Azure Discord](https://discord.gg/microsoft-azure) til support og diskussion
+- **📚 Kursusforside**: [AZD for begyndere](../README.md)
+- **📖 Begynd at lære**: [Kapitel 1: Grundlag og hurtig start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Fremskridtssporing**: Følg dine fremskridt gennem det omfattende læringsforløb med 8 kapitler
+- **🤝 Fællesskab**: [Azure Discord](https://discord.gg/microsoft-azure) for support og diskussion
 
-**Studie fremskridtssporing**: Brug denne strukturerede guide til at mestre Azure Developer CLI gennem progressiv, praktisk læring med målbare resultater og professionelle udviklingsfordele.
+**Sporing af studieforløb**: Brug denne strukturerede vejledning til at mestre Azure Developer CLI gennem gradvis, praktisk læring med målbare resultater og fordele for din faglige udvikling.
 
 ---
 

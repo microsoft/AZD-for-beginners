@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 El catálogo de productos contiene cinco productos fijos en memoria. No hay **manejadores POST,
@@ -29,10 +29,10 @@ para la autorización de la aplicación.
 
 ## Requisitos previos
 
-Completa primero el [API Flask único](../../../../../examples/container-app/simple-flask-api).
-Instala una versión estable actual de azd (versión publicada en el momento de la revisión: 1.37.2), Azure CLI,
-y Docker con el daemon en ejecución. Necesitas una suscripción a Azure, recurso
-permisos de creación y cuota regional de Container Apps.
+Completa la [única API de Flask](../../../../../examples/container-app/simple-flask-api) primero.
+Instala una versión estable actual de azd (versión validada el 2026-12-10: 1.40.1), Azure CLI,
+y Docker con el daemon en ejecución. Necesitas una suscripción de Azure y permisos sobre recursos
+creación y asignación de roles, además de cuota regional de Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ descargar imágenes inexistentes de un registro vacío. Los módulos Bicep espec
 y los archivos de parámetros las reemplazan con imágenes construidas y puertos/probes de la aplicación durante
 `azd deploy`. Los parámetros principales mantienen los nombres de imagen publicados para la provisión posterior.
 
+Para la integración, las entradas principales siguen siendo `environmentName`, `location`,
+`apiGatewayImage`, y `productServiceImage`. Los valores de imagen se asignan a
+`SERVICE_API_GATEWAY_IMAGE_NAME` y `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Los parámetros del servicio consumen `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, y `PRODUCT_SERVICE_HOST` salidas. El punto de conexión del registro
+es `AZURE_CONTAINER_REGISTRY_ENDPOINT`; el punto de conexión público de verificación es
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` es una URL HTTPS interna.
+No hay credenciales ni parámetros de aprovisionamiento nuevos proporcionados por el usuario.
+
 ## Servicios y red
 
 | Servicio | Endpoints expuestos | Recursos predeterminados |
@@ -85,9 +95,11 @@ redireccionamiento; HTTPS coincide con el ingreso configurado. Un nombre DNS cor
 **nombre real de la Container App**, no con la clave lógica del servicio `product-service`.
 No intentes llamar directamente a la URL interna desde tu laptop.
 
-El gateway tiene un tiempo de espera de cinco segundos para llamadas al producto. Los IDs de producto faltantes
-se propagan como 404; fallos de transporte/otros fallos de backend devuelven 503. El gateway
-`/health` solo verifica el gateway, no la disponibilidad del backend.
+Los ID de producto no encontrados
+se propagan como 404; los fallos de transporte/otros fallos del backend devuelven 503. El gateway
+`/health` solo comprueba el gateway, no la disponibilidad del backend.
+Las respuestas no exponen las direcciones del backend ni los detalles de las excepciones. El JSON mal formado
+devuelve 400, un cuerpo JSON demasiado grande devuelve 413 y las rutas desconocidas devuelven 404 en formato JSON.
 
 ## Archivos y configuración
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-La imagen de Node usa Node 22; la imagen de Python usa Python 3.11. Ambas se enlazan a
-`0.0.0.0`. Ingress/probes usan el puerto 8080 (gateway) y 8000 (producto), respectivamente.
+La imagen de Node usa Node 26 LTS; la imagen de Python usa Python 3.15, que cumple el requisito de
+Microsoft OpenTelemetry 1.6.0 `Python >=3.10` requisito.
+`0.0.0.0`. Las sondas de Ingress usan el puerto 8080/sondas usan el puerto 8080 (puerta de enlace) y 8000 (producto), respectivamente.
+Las extracciones privadas de imágenes usan identidades administradas independientes con ámbito del registro `AcrPull`,
+no contraseñas de administrador del registro. La cuenta de administrador del registro está deshabilitada.
+
+Para las pruebas de regresión del código fuente, usa Python 3.15 y Node.js 26.12.1 o una versión posterior de la serie 26.x en local:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Se espera que pasen seis pruebas del producto y ocho resultados de pruebas de Node. Las pruebas de la pasarela
+ponen a prueba un backend local, incluidos los tiempos de espera agotados, las desconexiones, los errores 500 del backend,
+los errores 404, los ID no válidos, el JSON malformado y las entradas demasiado grandes. No necesitan credenciales de Azure.
+Las regresiones con la telemetría habilitada también prueban los SDK reales en procesos nuevos, capturando
+spans localmente en lugar de enviarlos a Azure.
+Consulta la [guía de versiones y pruebas HTTP](../README.md#versions-and-local-regression-checks)
+para conocer las versiones estables exactas, las fuentes oficiales y los argumentos opcionales de compilación para el mirror de paquetes.
 
 ## Desarrollo local con Docker
 
@@ -129,9 +164,10 @@ desde un contenedor para alcanzar al otro**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` abre una vista del portal; no transmite registros del terminal.
-El SDK de Node recopila solicitudes/dependencias del gateway. `AzureLogHandler` de Python
-exporta **rastros de logs**, no solicitudes automáticas de Flask, dependencias SQL ni rastros
-distribuidos completos. OpenCensus es un SDK legado; preferir Azure Monitor OpenTelemetry
-al extender este ejemplo.
+`azd monitor --logs` abre una vista del portal; no transmite registros de terminal.
+El SDK de Node debe iniciarse **antes de cargar Express y Axios**. Application
+Insights 3.17.1 admite el entorno de ejecución probado de Node.js 26.15.0 (su rango de versiones del motor de Node 26
+es `^26.12.1`). Las anulaciones de npm mantienen deliberadamente su exportador en
+`1.0.0-beta.47`, en consonancia con la dependencia de Azure Monitor 1.21.0, y la API de OpenTelemetry
+en `1.9.1`, dentro del rango de pares del SDK 2.x. El exportador `beta.48` introduce dependencias del SDK 3.x
+; permitir ambas generaciones de API en este grafo provocó errores de registro
+y un proveedor de trazas que no hacía nada. Mantén estas restricciones de compatibilidad hasta que
+una actualización del SDK supere la prueba de regresión de telemetría habilitada.
+La anulación de la instrumentación HTTP fija `@opentelemetry/instrumentation-http` a
+`0.222.0` para corregir [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Esta versión redacta los parámetros de consulta sensibles conocidos, como las credenciales de URL firmadas, de los intervalos de solicitudes entrantes.
+La prueba de regresión de telemetría comprueba esta
+redacción y conserva los parámetros de consulta no sensibles.
+
+El SDK de Node recopila las solicitudes de la puerta de enlace/y las dependencias. Python usa la distribución compatible
+`microsoft-opentelemetry` la distribución, no OpenCensus, ya obsoleto. Antes de crear Flask,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+configura la instrumentación automática de solicitudes de Flask, la instrumentación de dependencias compatibles
+y los registros de la aplicación. Importa `Flask` **después** de esa llamada: el
+instrumentador sustituye `flask.Flask`, por lo que una llamada anterior `from flask import Flask`
+mantiene una clase sin instrumentar aunque funcionen el registro y las dependencias HTTP.
+La distribución lee
+`APPLICATIONINSIGHTS_CONNECTION_STRING` del entorno, inyectado como un
+secreto de Container Apps mediante Bicep. No se inicia ningún exportador de telemetría cuando ese valor
+está ausente, por lo que las pruebas locales funcionan sin conexión. La instrumentación de Node y Python debería
+propagar el contexto de traza estándar; la ingesta en Azure y la correlación entre servicios
+aún requieren verificación en la implementación.
+
+Los spans HTTP SERVER entrantes deberían rellenar `requests`; los HTTP CLIENT salientes
+los spans rellenan `dependencies`. Python `logger.info` los mensajes rellenan `traces`,
+no `requests`, incluso cuando su texto dice “Request”. Gateway `console.log`
+los mensajes siguen siendo registros de stdout; la telemetría de consola no está habilitada. El muestreo y
+el retraso de ingesta hacen que estas tablas no necesariamente tengan el mismo número de filas.
+Un entorno de ejecución no configurado `OTEL_SERVICE_NAME` genera un rol alternativo como
+`unknown_service:python3.15`; esto por sí solo no significa que el rastreo de solicitudes esté fallando.
+Esa variable del entorno de ejecución no se inyecta actualmente mediante Bicep ni se asigna desde azd env.
 
 En Application Insights Logs, genera solicitudes e inspecciona:
 
@@ -234,20 +302,24 @@ horas de réplicas, solicitudes, registro y retención de logs en la
 [calculadora de precios de Azure](https://azure.microsoft.com/pricing/calculator/).
 Elimina recursos de aprendizaje de inmediato.
 
-El trabajo en producción incluye autenticación/autorización, identidades gestionadas con ámbito,
-datos persistentes, validación de entrada/respuesta, instrumentación soportada para observabilidad,
-pruebas de carga/fallo, CI/CD, alertas y procedimientos de recuperación. Agregar un servicio de órdenes,
-cola o base de datos es una tarea separada de implementación, no un ejercicio terminado ni una
-característica ya disponible aquí.
+El trabajo de producción incluye autenticación/autorización, identidades administradas con alcance limitado,
+datos persistentes, validación de entradas/y respuestas, verificación de la observabilidad,
+de carga y/de fallos, CI/CD, alertas y procedimientos de recuperación. Añadir un servicio de pedidos,
+una cola o una base de datos es una tarea de implementación independiente, no un ejercicio terminado
+ni una función que ya esté disponible aquí.
 
 ## Solución de problemas y limpieza
 
-- **Imagen no encontrada durante la primera provisión:** bootstrap debe usar la imagen pública;
-  verifica los valores predeterminados del parámetro de imagen principal y los mapeos del módulo de despliegue.
-- **503 productos:** revisa logs del producto, revisión de imagen y URL HTTPS interna inyectada.
-- **404 ruta inesperada:** la API del producto es solo lectura; verifica la ruta, no un manejador CRUD inexistente.
-- **Sin telemetría:** inspecciona las cadenas de conexión en tiempo de ejecución sin exponerlas y
-  permite el retraso de ingestión. Las tablas de solicitudes de Python no se rellenan con su manejador de logs.
+- **Imagen no encontrada durante el primer aprovisionamiento:** el proceso de bootstrap debe usar la imagen pública;
+  verifique los valores predeterminados del parámetro de imagen principal y las asignaciones del módulo de implementación.
+- **Productos 503:** revise los registros del producto, la revisión de la imagen y la URL HTTPS interna inyectada.
+- **Ruta inesperada 404:** la API del producto es de solo lectura; verifique la ruta, no un controlador CRUD inexistente.
+- **Sin telemetría:** inspeccione las cadenas de conexión en tiempo de ejecución sin exponerlas y
+  permita un retraso en la ingesta. Confirme que la variable de entorno de la cadena de conexión está
+  presente antes del inicio; las ejecuciones locales dejan la telemetría deshabilitada intencionalmente.
+  con
+  con `npm ci`; las generaciones mixtas de la API de OpenTelemetry pueden deshabilitar silenciosamente el
+  proveedor de Node. Los registros de trazas por sí solos no demuestran que esté instrumentado el manejo de solicitudes de Flask.
 
 Desde este directorio ejemplo:
 

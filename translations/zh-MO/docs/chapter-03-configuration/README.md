@@ -1,21 +1,23 @@
 # 第 3 章：設定與驗證
 
-**📚 課程**: [適合初學者的 AZD](../../README.md) | **⏱️ 時長**: 包括整合實踐在內，共 90-150 分鐘 | **⭐ 難度**: 中級
+**📚 課程**: [AZD For Beginners](../../README.md) | **⏱️ 時長**: 90 至 150 分鐘，包括整合練習 | **⭐ ⭐ 難度**: 中級
 
 ---
 
 ## 概覽
 
-本章涵蓋 Azure Developer CLI 部署的環境設定、驗證模式及安全最佳實踐。
+本章涵蓋 Azure Developer CLI 部署的環境設定、驗證模式及安全最佳做法。
 
-> 命令及設定審查目標：`azd 1.37.2`（2026 年 11 月）。審查期間未執行即時 Azure 資源佈建。
+> **審閱範圍:** 本章指令已於 `azd 1.37.2` 11 月進行審閱。
+> 另行進行的 [12 月樣本驗證](../../examples/VALIDATION.md) 採用
+> `azd 1.40.2` ，並包括部分 Azure 即時檢查，而非每個課程片段。
 
 ## 學習目標
 
 完成本章後，你將能夠：
 - 掌握 AZD 設定階層
-- 管理多個環境（開發、預備、正式）
-- 使用受管理身分實作安全驗證
+- 管理多個環境 (開發、預備、正式)
+- 使用受控識別實作安全驗證
 - 設定環境專屬設定
 
 ---
@@ -25,13 +27,13 @@
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
 | 1 | [設定指南](configuration.md) | 環境設定與管理 | 30 分鐘 |
-| 2 | [驗證與安全性](authsecurity.md) | 受管理身分與 RBAC 模式 | 30 分鐘 |
+| 2 | [驗證與安全性](authsecurity.md) | 受控識別與 RBAC 模式 | 30 分鐘 |
 
 ---
 
 ## 🚀 快速入門
 
-請在<strong>已初始化的 azd 應用程式</strong>根目錄執行，而非在課程儲存庫中執行。如果以下環境名稱已存在，請使用未被佔用的名稱。
+請從 **已初始化的 azd 應用程式**, 的根目錄執行，而非從課程儲存庫執行。如果這些環境名稱已存在，請使用尚未使用的名稱。
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` 僅供示範：只有在範本明確使用它時，才會影響基礎結構。一般的 `azd env set` 值會以純文字儲存在本機；它們並非安全的秘密儲存方式。
+`SKU_NAME` 僅作示例：只有在範本明確使用它時，它才會影響基礎架構。一般 `azd env set` 值會以純文字形式儲存在本機；它們並非安全的秘密資料儲存空間。
 
 ---
 
 ## 🔧 設定階層
 
-請將三種不同的設定介面分開處理：全域偏好設定（`azd config`）、專案結構（`azure.yaml`）及各環境的值（`azd env`）。旗標只會覆寫其實際支援的設定；不存在可將任意環境變數普遍套用到 `azure.yaml` 或 Bicep 的疊加機制。
+請將三種不同的設定介面分開處理：全域偏好設定 (`azd config`)、專案結構 (`azure.yaml`)，以及每個環境的值 (`azd env`)。旗標只會覆寫其實際支援的設定；不會將任意環境變數通用地疊加至 `azure.yaml` 或 Bicep。
 
 ---
 
-## 🔐 安全最佳實踐
+## 🔐 安全最佳做法
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -87,7 +89,7 @@ az login
 | 方向 | 章節 |
 |-----------|---------|
 | <strong>上一章</strong> | [第 2 章：AI 開發](../chapter-02-ai-development/README.md) |
-| <strong>下一章</strong> | [第 4 章：基礎結構](../chapter-04-infrastructure/README.md) |
+| <strong>下一章</strong> | [第 4 章：基礎架構](../chapter-04-infrastructure/README.md) |
 
 ---
 

@@ -28,12 +28,12 @@ yêu cầu bộ nhớ lưu trữ bền dùng chung. API không có xác thực h
 ## Yêu cầu trước
 
 - [azd ổn định hiện tại](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (phiên bản công bố tại thời điểm xem xét: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) để kiểm tra.
-- Docker với daemon đang chạy; cần thiết cho việc xây dựng ảnh cục bộ mặc định.
-- Tài khoản Azure, quyền tạo tài nguyên và hạn ngạch khu vực Container Apps.
-- Bash cho các lệnh dưới đây (hoặc PowerShell tương đương).
-- Python 3.11 cho phát triển cục bộ tùy chọn.
+  (bản phát hành đã được xác thực tại thời điểm đánh giá, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) để xác minh.
+- Docker với daemon đang chạy; cần có Docker để xây dựng hình ảnh cục bộ theo mặc định.
+- Đăng ký Azure, quyền tạo tài nguyên và gán vai trò, cùng hạn ngạch Container Apps theo khu vực.
+- Bash để chạy các lệnh bên dưới (hoặc PowerShell tương đương).
+- Python 3.15 để phát triển cục bộ tùy chọn.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Cấp phát ban đầu sử dụng ảnh hello-world công khai lắng nghe trê
 triển khai dịch vụ, chuyển ảnh, ingress và probes thành cổng 8000.
 Không xóa các tham số triển khai này.
 
+Để tích hợp, các đầu vào Bicep chính vẫn là `environmentName`, `location`,
+và tùy chọn `apiImage`. `main.parameters.json` liên kết chúng với `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, và `SERVICE_API_IMAGE_NAME` (với phương án dự phòng bootstrap).
+Việc triển khai dịch vụ sử dụng các đầu ra chính `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, và `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Sử dụng `API_NAME`, `API_ENDPOINT`, và `AZURE_RESOURCE_GROUP` để xác minh.
+Không có thông tin xác thực hoặc tham số cấp phát mới nào do người dùng cung cấp.
+
 ## Xác minh CRUD
 
 Chạy các lệnh sau theo thứ tự trong khi bản sao cùng hoạt động:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Thành công: POST 201, đọc/PUT 200, DELETE 204 không có nội dung, sau đó 404 cho mục mất.
-JSON bị sai định dạng/không phải đối tượng hoặc tên rỗng trả về 400.
-Nếu một mục biến mất giữa các yêu cầu, kiểm tra khởi động lại hoặc thu nhỏ về 0;
-đây là giới hạn bộ nhớ trong do thiết kế, không phải lưu trữ bền.
+Thành công: POST 201, các lần đọc/PUT 200, DELETE 204 không có nội dung, sau đó mục không tồn tại trả về 404.
+Không đúng định dạng/JSON không phải đối tượng, tên rỗng/tên không phải chuỗi hoặc mô tả không phải chuỗi
+trả về 400. Các yêu cầu không hợp lệ không tạo hoặc sửa đổi mục.
+Nếu một mục biến mất giữa các yêu cầu, hãy kiểm tra xem dịch vụ có khởi động lại hoặc giảm quy mô về 0 hay không;
+đây là hạn chế có chủ ý của việc lưu trong bộ nhớ, không phải lưu trữ lâu dài.
 
 | Điểm cuối | Phương thức |
 |---|---|
@@ -115,6 +124,12 @@ sử dụng Container Apps/Log Analytics để xem nhật ký stdout.
 Chỉnh sửa `infra/app/api.bicep` cho CPU/bộ nhớ, giới hạn bản sao hoặc quy tắc scale, sau đó
 chạy `azd up`. Mặc định là 0.5 vCPU, 1 GiB, tối thiểu 0 / tối đa 1 bản sao, và
 ngưỡng HTTP 50 yêu cầu đồng thời. Thu nhỏ về 0 có thể gây độ trễ khởi động lạnh.
+
+Mật khẩu quản trị viên của Registry bị vô hiệu hóa. Ứng dụng tải các image riêng tư bằng
+danh tính được quản lý riêng của mình và một phân quyền trong phạm vi registry `AcrPull` được gán. Hãy giữ danh tính
+và phân công vai trò cùng với mô-đun ứng dụng khi điều chỉnh ví dụ này.
+Tên môi trường bị giới hạn ở 25 ký tự để tên ứng dụng được tạo ra phù hợp với giới hạn
+32 ký tự của Container Apps.
 
 Giá trị `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` hoặc
 `SCALE_TO_ZERO_TIMEOUT` tự do **không được kết nối với mẫu hoặc ứng dụng này**.
@@ -144,6 +159,7 @@ Từ thư mục ví dụ này:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Hoặc xây dựng và chạy ảnh thực tế:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Kết quả kiểm thử mã nguồn dự kiến: năm bài kiểm thử đạt. Chúng bao gồm CRUD, JSON sai định dạng,
+đầu vào không hợp lệ mà không làm thay đổi trạng thái, tình trạng hoạt động và các route không tồn tại. Image chạy dưới quyền một
+người dùng không phải root với một worker Gunicorn; không tăng số worker nếu chưa thay thế
+từ điển cục bộ trong tiến trình. Xem [hướng dẫn kiểm thử phiên bản và HTTP](../README.md#versions-and-local-regression-checks)
+để biết các bản phát hành được ghim phiên bản, tài liệu tham khảo chính thức, cấu hình mirror và kiểm thử container thực tế.
 
 Với các thay đổi chỉ trong code sau khi triển khai lần đầu, chạy `azd deploy api`.
 Với thay đổi Bicep, chạy `azd up` để cấp lại và triển khai.

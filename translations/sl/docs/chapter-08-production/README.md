@@ -1,25 +1,29 @@
-# Poglavje 8: Produkcijski in podjetniški vzorci
+# 8. poglavje: Produkcija in vzorci za podjetja
 
-**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 2-3 ure | **⭐ Kompleksnost**: Napredno
+**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 2–3 ure | **⭐ Zahtevnost**: Napredno
 
 ---
 
 ## Pregled
 
-To poglavje zajema vzorce uvajanja, pripravljenih za podjetja, utrjevanje varnosti, nadzor in optimizacijo stroškov za produkcijske AI delovne obremenitve.
+To poglavje obravnava vzorce uvajanja, pripravljene za uporabo v podjetjih, utrjevanje varnosti, spremljanje in optimizacijo stroškov za produkcijske delovne obremenitve umetne inteligence.
 
-To je arhitekturni referenčni material, ne popolna predloga za produkcijo, ki je pripravljena za uvajanje. Primeri izpuščajo podrobnosti integracije, ki jih morate zagotoviti in preizkusiti v svoji aplikaciji; branje kontrolnega seznama ne potrjuje pripravljenosti za produkcijo.
+To je arhitekturni referenčni dokument, ne popolna predloga za uvajanje v produkcijo. Primeri ne vključujejo podrobnosti integracije, ki jih morate zagotoviti in preizkusiti v svoji aplikaciji; pregled kontrolnega seznama ne potrjuje pripravljenosti za produkcijo.
 
-> **Posodobitev Foundry GA (2026-11-09):** Uporabite `azd >= 1.37.0` in splošno dostopen paket `microsoft.foundry` 1.0 za Foundry potek dela; ocene se namestijo ločeno. Oglejte si [obseg izdaje in migracijo](production-ai-practices.md#recent-release-changes-and-fixes) in [primer overjenega poteka](production-ai-practices.md#cicd-pipeline-configuration). To je pregled dokumentacije, ne preverjanje uvajanja v živo ali splošni status GA za neobvezne predogledne funkcije.
+> **Posodobitev Foundry GA (2026-11-09):** Uporabite `azd >= 1.37.0` in splošno razpoložljivi `microsoft.foundry` paket 1.0 za potek dela Foundry; ocenjevanja se namestijo ločeno. Glejte [obseg izdaje in navodila za migracijo](production-ai-practices.md#recent-release-changes-and-fixes) ter [primer overjenega cevovoda](production-ai-practices.md#cicd-pipeline-configuration). To je pregled dokumentacije, ne preverjanje delujoče uvedbe ali splošna potrditev statusa GA za neobvezne funkcije v predogledu.
+
+> **Primer dokazil (2026-12-10):** Glejte [zapis preverjanja azd 1.40.2](../../examples/VALIDATION.md)
+> za konkretna preverjanja delujoče aplikacije in preostale pomanjkljivosti. Ta preverjanja ne
+> potrjujejo pripravljenosti za produkcijo, odpornosti ali uvedbe tukaj opisanih vzorcev.
 
 ## Cilji učenja
 
-Z dokončanjem tega poglavja boste:
-- Uvajali aplikacije z večregijskim odpornim delovanjem
-- Izvajali varnostne vzorce za podjetja
-- Konfigurirali celovit nadzor
-- Optimizirali stroške v obsegu
-- Nastavili CI/CD cevovode z AZD
+Po zaključku tega poglavja boste znali:
+- Uvajati aplikacije, odporne na napake v več regijah
+- Uvajati varnostne vzorce za podjetja
+- Konfigurirati celovito spremljanje
+- Optimizirati stroške pri velikem obsegu
+- Nastaviti cevovode CI/CD z AZD
 
 ---
 
@@ -27,25 +31,25 @@ Z dokončanjem tega poglavja boste:
 
 | # | Lekcija | Opis | Čas |
 |---|--------|-------------|------|
-| 1 | [Produkcijske AI prakse](production-ai-practices.md) | Podjetniški vzorci uvajanja | 90 min |
+| 1 | [Prakse za produkcijsko umetno inteligenco](production-ai-practices.md) | Vzorci uvajanja za podjetja | 90 min |
 
 ---
 
 ## 🚀 Kontrolni seznam za produkcijo
 
-- [ ] Večregijsko uvajanje za odpornost
-- [ ] Upravljana identiteta za avtentikacijo (brez ključev)
-- [ ] Application Insights za nadzor
-- [ ] Nastavljeni proračuni stroškov in opozorila
+- [ ] Uvajanje v več regijah za odpornost
+- [ ] Upravljana identiteta za preverjanje pristnosti (brez ključev)
+- [ ] Application Insights za spremljanje
+- [ ] Konfigurirani proračuni in opozorila glede stroškov
 - [ ] Omogočeno varnostno pregledovanje
-- [ ] Integracija CI/CD cevovoda
-- [ ] Načrt za obnovo po katastrofi
+- [ ] CI/Integracija cevovoda CD
+- [ ] Načrt za obnovitev po katastrofi
 
 ---
 
 ## 🏗️ Arhitekturni vzorci
 
-### Vzorec 1: AI mikro-storitve
+### Vzorec 1: Mikrostoritve z umetno inteligenco
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Vzorec 2: Dogodkovno vodena AI
+### Vzorec 2: Umetna inteligenca, vodena z dogodki
 
 ```mermaid
 graph LR
@@ -87,16 +91,16 @@ properties: {
 
 | Strategija | Glavna omejitev |
 |----------|---------|
-| Preklop na ničlo (Container Apps) | Zahteva primern sprožilec; druge storitve še vedno povzročajo stroške |
-| Uporaba nivojev porabe za razvoj | Primerjava cen izbrane storitve in delovne obremenitve |
-| Načrtovano skaliranje | Skaliranje preko podprte infrastrukture/avtomatizacije |
-| Rezervacije/rezerve z zmogljivostjo | Samo če je podprto; obveznosti lahko povečajo stroške med mirovanjem |
+| Prilagajanje na nič (Container Apps) | Zahteva ustrezen sprožilec; pri drugih storitvah stroški še vedno nastajajo |
+| Za razvoj uporabite cenovne ravni glede na porabo | Primerjajte cene izbranih storitev in delovno obremenitev |
+| Načrtovano prilagajanje | Prilagajanje prek podprte infrastrukture/avtomatizacija |
+| Rezervacije/vnaprej zagotovljena zmogljivost | Samo pri podprti storitvi; obveznosti lahko povečajo stroške neizkoriščenih virov |
 
-Uporabite [popolni vzorec proračuna virov](production-ai-practices.md#2-cost-monitoring-and-budgets) z veljavnim začetnim datumom, obsegom obračuna, prejemniki in dovoljenji. Proračun pošilja opozorila; ne omejuje porabe. Prihranki so odvisni od izmerjene uporabe in niso zagotovljeni deleži.
+Uporabite [celovit vzorec za vir proračuna](production-ai-practices.md#2-cost-monitoring-and-budgets) z veljavnim datumom začetka, obsegom obračunavanja, prejemniki in dovoljenji. Proračun pošilja opozorila, vendar ne omejuje porabe. Prihranki so odvisni od izmerjene izkoriščenosti in niso zagotovljeni v določenem odstotku.
 
 ---
 
-## 📊 Nastavitev nadzora
+## 📊 Nastavitev spremljanja
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -111,21 +115,21 @@ az monitor metrics list --resource <resource-id>
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Poglavje |
 |-----------|---------|
-| **Prejšnje** | [Poglavje 7: Odpravljanje težav](../chapter-07-troubleshooting/README.md) |
-| **Zaključek tečaja** | [Domača stran tečaja](../../README.md) |
+| **Prejšnje** | [7. poglavje: Odpravljanje težav](../chapter-07-troubleshooting/README.md) |
+| **Tečaj zaključen** | [Začetna stran tečaja](../../README.md) |
 
 ---
 
-## 📖 Sorodni viri
+## 📖 Povezani viri
 
-- [Vodnik za AI agente](../chapter-02-ai-development/agents.md)
+- [Vodnik za agente umetne inteligence](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 - [Rešitve z več agenti](../chapter-05-multi-agent/README.md)
-- [Primer mikro-storitev](../../examples/microservices/README.md)
+- [Primer mikrostoritev](../../examples/microservices/README.md)
 
 ---
 

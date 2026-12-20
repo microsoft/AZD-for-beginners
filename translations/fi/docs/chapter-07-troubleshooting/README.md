@@ -1,22 +1,25 @@
-# Luku 7: Vianmääritys ja debuggaus
+# Luku 7: Vianmääritys ja virheenkorjaus
 
-**📚 Kurssi**: [AZD aloittelijoille](../../README.md) | **⏱️ Kesto**: 1-1,5 tuntia | **⭐ Vaativuus**: Keskitaso
+**📚 Kurssi**: [AZD aloittelijoille](../../README.md) | **⏱Kesto**: 1–1,5 tuntia | **⭐ Vaativuus**: Keskitaso
 
 ---
 
 ## Yleiskatsaus
 
-Tämä luku auttaa sinua diagnosoimaan ja ratkaisemaan yleisiä ongelmia Azure Developer CLI:n kanssa työskennellessä. Julkaisujen epäonnistumisista AI-spesifisiin ongelmiin.
+Tämä luku auttaa diagnosoimaan ja ratkaisemaan yleisiä ongelmia Azure Developer CLI:tä käytettäessä. Aiheita ovat esimerkiksi käyttöönoton epäonnistumiset ja tekoälyyn liittyvät ongelmat.
 
-> Komentojen ohjeistus tarkistettu julkaistuun `azd 1.37.2` viitteeseen. Pilvijulkaisuja ei suoritettu. Vaihda esimerkkiresurssien nimet ja tunnukset ennen komentojen käyttöä.
+> **Tarkistuksen laajuus:** Luvun komento-ohjeet tarkistettiin vertaamalla niitä komentoon `azd 1.37.2`
+> marraskuussa. Erillinen [joulukuun esimerkkien validointi](../../examples/VALIDATION.md)
+> käyttää `azd 1.40.2` ja kirjaa todelliset palveluvirheet ja rajat.
+> Korvaa esimerkkien resurssien nimet ja tunnukset; älä koskaan julkaise suojaamattomia yksityisiä diagnostiikkatietoja.
 
 ## Oppimistavoitteet
 
-Tämän luvun suorittamalla sinä:
-- Diagnosoit yleisimmät AZD-julkaisuvirheet
-- Debuggaat todennus- ja käyttöoikeusongelmia
-- Ratkaiset AI-palveluiden yhteysongelmat
-- Käytät Azure Portalia ja CLI:tä vianmääritykseen
+Tämän luvun suoritettuasi osaat:
+- diagnosoida AZD-käyttöönottojen yleisiä epäonnistumisia
+- selvittää todennukseen ja käyttöoikeuksiin liittyviä ongelmia
+- ratkaista tekoälypalvelujen yhteysongelmia
+- käyttää Azure-portaalia ja CLI:tä vianmääritykseen
 
 ---
 
@@ -25,14 +28,14 @@ Tämän luvun suorittamalla sinä:
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
 | 1 | [Yleiset ongelmat](common-issues.md) | Usein esiintyvät ongelmat | 30 min |
-| 2 | [Debuggausopas](debugging.md) | Vianmäärityksen vaiheittaiset strategiat | 45 min |
-| 3 | [AI-vianmääritys](ai-troubleshooting.md) | AI-spesifiset ongelmat | 30 min |
+| 2 | [Virheenkorjausopas](debugging.md) | Vaiheittaiset virheenkorjausstrategiat | 45 min |
+| 3 | [Tekoälyn vianmääritys](ai-troubleshooting.md) | Tekoälyyn liittyvät ongelmat | 30 min |
 
 ---
 
-## 🚨 Nopeita korjauksia
+## 🚨 Pikakorjaukset
 
-### Toimintatunnistusongelmat
+### Todennusongelmat
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,42 +46,42 @@ az login
 azd auth login --check-status
 ```
 
-### Julkaisun epäonnistumiset
+### Resurssien provisioinnin epäonnistumiset
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Resurssien ristiriidat
-Tarkastele ensin olemassa olevaa resurssia ja julkaisuvirheitä. Älä poista jaettua tai tuotantoympäristöä nimen ristiriidan ratkaisemiseksi. Uudessa **kertakäyttöisessä ympäristössä** käytä ainutlaatuista nimeä:
+### Resurssiristiriidat
+Tarkista ensin olemassa oleva resurssi ja käyttöönoton virheet. Älä poista jaettua tai tuotantoympäristöä nimiristiriidan ratkaisemiseksi. Jos kyseessä on **uusi kertakäyttöinen ympäristö**, käytä yksilöllistä nimeä:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Kiintiön ylittyminen
+### Kiintiö ylitetty
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Muutokset `AZURE_LOCATION` eivät siirrä olemassa olevia resursseja ja voivat aiheuttaa sijaintiristiriitoja uudelleenjulkaisun yhteydessä.
+Muuttaminen `AZURE_LOCATION` ei siirrä olemassa olevia resursseja ja voi aiheuttaa sijaintiristiriitoja uudelleenkäyttöönotossa.
 
 ---
 
-## 📋 Virhekoodiviite
+## 📋 Virhekoodien viite
 
 | Virhe | Syy | Ratkaisu |
 |-------|-------|----------|
 | `AuthenticationError` | Ei kirjautunut sisään | `azd auth login` |
-| `ResourceNotFound` | Resurssi puuttuu | Tarkista resurssin nimet |
-| `QuotaExceeded` | Tilauksen rajoitukset | Pyydä kiintiön korotusta |
+| `ResourceNotFound` | Resurssi puuttuu | Tarkista resurssien nimet |
+| `QuotaExceeded` | Tilausrajoitukset | Pyydä kiintiön korotusta |
 | `InvalidTemplate` | Bicep-syntaksivirhe | `az bicep build` |
-| `Conflict` | Resurssi on olemassa | Käytä uutta nimeä tai poista |
-| `Forbidden` | Puutteelliset käyttöoikeudet | Tarkista RBAC-roolit |
+| `Conflict` | Resurssi on jo olemassa | Käytä uutta nimeä tai poista resurssi |
+| `Forbidden` | Riittämättömät käyttöoikeudet | Tarkista RBAC-roolit |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Kovalla nollauksella poistetaan data ja voi muuttaa päätepisteitä. Tee varmuuskopio ensin ja tarkista vuorovaikutteiset poiston vahvistukset. `--force --purge` sopii ainoastaan kertakäyttöisiin ympäristöihin silloin, kun peruuttamaton poisto on tarkoitus.
+Täysi nollaus poistaa tietoja ja voi muuttaa päätepisteitä. Tee ensin varmuuskopio ja tarkista vuorovaikutteiset poistokehotteet. `--force --purge` soveltuu vain kertakäyttöisiin ympäristöihin, kun tarkoituksena on tehdä peruuttamaton poisto.
 
 ---
 
@@ -101,16 +104,16 @@ Kovalla nollauksella poistetaan data ja voi muuttaa päätepisteitä. Tee varmuu
 
 | Suunta | Luku |
 |-----------|---------|
-| **Edellinen** | [Luku 6: Ennen julkaisua](../chapter-06-pre-deployment/README.md) |
+| **Edellinen** | [Luku 6: Ennen käyttöönottoa](../chapter-06-pre-deployment/README.md) |
 | **Seuraava** | [Luku 8: Tuotanto](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Aiheeseen liittyviä resursseja
 
-- [Julkaisun ennakkotarkistukset](../chapter-06-pre-deployment/preflight-checks.md)
-- [Konfigurointiohje](../chapter-03-configuration/configuration.md)
-- [AZD GitHub-ongelmat](https://github.com/Azure/azure-dev/issues)
+- [Käyttöönottoa edeltävät tarkistukset](../chapter-06-pre-deployment/preflight-checks.md)
+- [Määritysopas](../chapter-03-configuration/configuration.md)
+- [AZD:n GitHub-ongelmat](https://github.com/Azure/azure-dev/issues)
 
 ---
 

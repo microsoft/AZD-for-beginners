@@ -1,51 +1,64 @@
-# AI Model Deployment wit Azure Developer CLI
+# Deploy AI Model wit Azure Developer CLI
 
-**Chapta Navigation:**
+**Chapter Navigation:**
 - **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapta**: Chapta 2 - AI-First Development
+- **📖 Chapter Wey You Dey Now**: Chapter 2 - AI-First Development
 - **⬅️ Previous**: [AI Agents](agents.md)
 - **➡️ Next**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Next Chapta**: [Chapta 3: Configuration](../chapter-03-configuration/configuration.md)
+- **🚀 Next Chapter**: [Chapter 3: Configuration](../chapter-03-configuration/configuration.md)
 
-Dis guide dey provide full instructions for deploying AI models by using AZD templates, e cover everything from model choice reach production deployment patterns.
+Dis guide give complete instruction on how to deploy AI models wit AZD templates, from choosing model reach production deployment patterns.
 
-> **Release review (2026-11-04):** Dem review related CLI changes for `azd` `1.37.2`; model availability, versions, and quota still dey depend on region and subscription. `azd deploy --timeout <seconds>` control the service deployment window, no be guarantee say agent go activate. See [current release notes and AI migration guidance](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Release review (2026-11-04):** Dem review di related CLI changes against `azd` `1.37.2`; model availability, versions, and quota still depend on region and subscription. `azd deploy --timeout <seconds>` controls di service deployment window; e no guarantee say agent go activate. See [current release notes and AI migration guidance](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Model refresh (2026-12-10):** Di examples wey dey below use GA models wey catalog don verify,
+> no be GPT-4.1 versions wey dem don label now `Legacy`. Check lifecycle **and** SKU/quota before
+> each deployment; no include legacy, deprecated, and retired versions. For complete
+> passwordless project and current v1 client, use di
+> [local chat sample](../../examples/azure-openai-chat/README.md).
 
 ## Table of Contents
 
-- [Model Selection Strategy](#model-selection-strategy)
+- [How to Choose Model](#model-selection-strategy)
 - [AZD Configuration for AI Models](#azd-configuration-for-ai-models)
 - [Deployment Patterns](#deployment-patterns)
 - [Model Management](#model-management)
 - [Production Considerations](#production-considerations)
 - [Monitoring and Observability](#monitoring-and-observability)
 
-## Model Selection Strategy
+## How to Choose Model
 
-### Azure OpenAI Models for Microsoft Foundry
+### Azure OpenAI Models in Microsoft Foundry
 
-Make sure say you pick correct model for your use case:
+Choose di correct model for wetin you wan do:
 
-Talk model deployments for Bicep (wey dey below), no for just any `services.*.config.AZURE_OPENAI_MODELS` settings. AZD no go treat this kind setting as list of model resources. Service `project` dey point application source, no be the `infra/` directory.
+Declare model deployments inside Bicep (wey dey), no be inside any kind of `services.*.config.AZURE_OPENAI_MODELS` settings. AZD no dey treat dat kind setting as list of model resources. Di service `project` dey point to application source, no be im `infra/` directory.
 
-The examples dem use the published `gpt-4.1-mini` version **`2025-04-14`** and embedding version **`1`**. Make sure say the model version and deployment SKU dey your target region/account before you provision am.
+Di examples use `gpt-5.4-mini` version **`2026-03-17`**, `gpt-6.1-sol` version
+**`2026-09-29`**, and embedding version **`1`**. Dem list dem as
+`GenerallyAvailable` for East US 2 wen dem do di review. Confirm each exact model version
+and deployment SKU for your region/account before you provision am.
 
-### Model Capacity Planning
+### Plan Model Capacity
 
-| Model Type | Use Case | Illustrative Token Demand | Cost Considerations |
+| Model Type | Wetin You Go Use Am Do | Example Token Demand | Cost Considerations |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, Q&A | 10,000-50,000 TPM | Check cost and quality for your work |
-| gpt-4.1 | Complex tasks | 20,000-100,000 TPM | Weigh quality gains against token cost |
-| text-embedding-3-large | Search, RAG | 30,000-120,000 TPM | Consider ingestion plus query traffic |
-| Whisper | Speech-to-text | Plan with audio duration and request limits | No use text-model TPM capacity formula |
+| gpt-5.4-mini | Chat, Q&A | 10,000-50,000 TPM | Check cost and quality for your workload |
+| gpt-6.1-sol | Complex tasks | 20,000-100,000 TPM | Check whether quality improvement worth di token cost |
+| text-embedding-3-large | Search, RAG | 30,000-120,000 TPM | Remember say ingestion and query traffic both dey count |
+| Whisper | Speech-to-text | Plan based on audio length and request limits | No use text-model TPM capacity formula |
 
-TPM mean tokens per minute. For these Standard text deployments, ARM `sku.capacity` dey in **1,000-TPM units**, no be individual TPM (capacity `10` mean 10,000 TPM). RPM-to-TPM ratios fit change by model/deployment type; confirm both limits wit the [quota documentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). These na examples, no be sizing advice.
+TPM mean tokens per minute. ARM `sku.capacity` dey use **model/SKU-specific units**,
+no be raw TPM. No assume say one unit always mean 1,000 TPM for modern reasoning
+model. Check both TPM-per-unit and RPM-per-unit against di
+[quota documentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Dis ranges na example demand, dem no be sizing recommendations.
 
 ## AZD Configuration for AI Models
 
-### Bicep Template Configuration
+### Set Up Bicep Template
 
-Arrange model deployments wit Bicep templates:
+Create model deployments through Bicep templates:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,20 +121,20 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-This one na resource-group-scoped **development infrastructure example**, no be complete AZD app template. The account allow public network access and need Entra ID/RBAC authentication (`Cognitive Services OpenAI User` for callers). Production need private endpoint, DNS, and application connectivity wey dey inside Chapta 8. AZD also need main template/parameter mapping and application-host resources; use working sample for full deployment.
+Dis na resource-group-scoped **example of development infrastructure**, no be complete AZD application template. Di account allow public network access and require Entra ID/RBAC authentication (`Cognitive Services OpenAI User` for callers). Production need di private endpoint, DNS, and application connectivity wey Chapter 8 describe. AZD still need main template/parameter mapping and application-host resources; use working sample for complete deployment.
 
 ### Environment Variables
 
-Configure your application environment:
+Set up your application environment:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-These na application-defined names; connect dem to your host configuration. The Azure OpenAI v1 endpoint used by the health check below no need the dated `api-version` query parameter; older `AzureOpenAI` clients need am, so follow API generation wey your app dey use.
+Na your application define dis names; connect dem to your host configuration. Di Azure OpenAI v1 endpoint wey di health check below use no need di dated `api-version` query parameter; older `AzureOpenAI` clients need am, so follow di API generation wey your application use.
 
 ## Deployment Patterns
 
@@ -135,13 +148,13 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Best for:
+E good for:
 - Development and testing
-- Single-market applications
-- Cost optimization
+- Applications for one market
+- Reduce cost
 
 ### Pattern 2: Multi-Region Deployment
 
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-The omitted account properties/SKU must e put; dis fragment no fit deploy as e be. Deploy models for each account and put routing/failover and data-residency controls separately.
+Di account properties wey dem leave out/SKU must dey supplied; you no fit deploy dis fragment as e dey written. Deploy models for each account and implement routing/failover and data-residency controls separately.
 
-Best for:
+E good for:
 - Global applications
 - High availability requirements
-- Load distribution
+- Spread load
 
 ### Pattern 3: Hybrid Deployment
 
 Combine Microsoft Foundry Models wit other AI services:
 
-The following fragments assume names and `location` dey inside the containing template.
+Di fragments wey follow assume say di containing template go supply names and `location` .
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Version Control
 
-Track model versions for your application's configuration or IaC. This JSON na **application-defined example**, no be built-in AZD model schema; fallback must dey and e must deploy clearly:
+Track model versions inside your application's configuration or IaC. Dis JSON na **example wey application define**, no be AZD model schema wey dey built-in; you must implement and deploy fallback by yourself:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -221,7 +234,7 @@ Track model versions for your application's configuration or IaC. This JSON na *
 
 ### Model Updates
 
-Use AZD hook for read-only availability check, then update IaC and provision am:
+Use AZD hook to check availability without changing anything, then update IaC and provision am:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Run `azd up` **outside** the hook to apply changed model infrastructure and deploy code. No ever call `azd deploy` from `predeploy` hook: e go trigger the same hook recursively. `azd deploy --timeout 1800` extend application deployment timeout; e no dey update Bicep resources.
+Run `azd up` **outside** di hook to apply changed model infrastructure and deploy code. No ever call `azd deploy` from `predeploy` hook: e go trigger di same hook again and again. `azd deploy --timeout 1800` e extend application deployment timeout; e no update Bicep resources.
 
-### A/B Testing
+### An/B Test
 
-The example resource below choose deployment name and capacity; e go create **one** deployment, no be A/B test. For real experiment, provide two different deployment resources, send small portion of requests to each, then compare quality, latency, and cost. E assume `openAi` from account example:
+Di resource below na example wey choose deployment name and capacity; e create **one** deployment, no be A/B test. To do real experiment, provision two different deployment resources, send controlled part of requests go each one, then compare quality, latency, and cost. E assume `openAi` from di account example:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -263,9 +276,9 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ## Production Considerations
 
-### Capacity Planning
+### Plan Capacity
 
-Calculate capacity needed based on usage:
+Calculate di capacity wey you need based on usage patterns:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Expected output: `Required capacity: 9100 TPM`. Wit 1,000-TPM capacity units, round up to at least `10`, then confirm model-specific RPM and service rate-limit estimate (including output budget). This token-demand estimate no be guarantee say e no go fit get throttled.
+Expected output: `Required capacity: 9100 TPM`. Divide am by di selected model/SKU's
+documented TPM-per-unit, round am up, and check RPM and service rate-limit estimation,
+including di output budget wey dem request. Dis estimate no guarantee say throttling no go happen.
 
 ### Auto-scaling Configuration
 
-Configure auto-scaling for Container Apps:
+Set up auto-scaling for Container Apps:
 
-**Partial resource:** merge `template.scale` settings into complete Container App with location, managed environment, container image, resources, and ingress. Scaling replicas no dey increase model quota.
+**Partial resource:** merge di `template.scale` settings inside complete Container App wey get location, managed environment, container image, resources, and ingress. Scaling replicas no dey increase model quota.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Cost Optimization
+### Reduce Cost
 
-Implement cost controls:
+Set up cost controls:
 
-**Illustrative budget resource:** set `budgetStartDate` as first day of current month in UTC (for example `2026-11-01T00:00:00Z` for this review), and change contact address. The start must satisfy service current date rules. Budgets alert on delayed billing data; dem no dey stop spending.
+**Example budget resource:** set `budgetStartDate` as di first day of di current month for UTC (for example `2026-11-01T00:00:00Z` for dis review), and change di contact address. Di start date must follow di service's current date rules. Budgets alert you when billing data late; dem no stop spending.
 
 ```bicep
 param budgetStartDate string
@@ -370,9 +385,9 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 
 ## Monitoring and Observability
 
-### Application Insights Integration
+### Connect Application Insights
 
-Configure monitoring for AI workloads:
+Set up monitoring for AI workloads:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-The resource fragment assume `applicationInsightsName`, `location`, and existing `logAnalyticsWorkspace`. E dey set monitoring, but e no instrument the app or create custom metrics.
+Di resource fragment assume say `applicationInsightsName`, `location`, and say one `logAnalyticsWorkspace`dey already exist. E set up monitoring, but e no add instrumentation to di app or create custom metrics.
 
 ### Custom Metrics
 
-Track AI-specific metrics:
+Track metrics wey concern AI:
 
-Use the supported [Azure Monitor OpenTelemetry distribution](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), no the old `applicationinsights` Python SDK. Install `azure-monitor-opentelemetry`, configure `APPLICATIONINSIGHTS_CONNECTION_STRING`, and initialize one time at startup:
+Use di supported [Azure Monitor OpenTelemetry distribution](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), no be di old `applicationinsights` Python SDK. Install `azure-monitor-opentelemetry`, configure `APPLICATIONINSIGHTS_CONNECTION_STRING`, and initialize am once when di app start:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-This one show how to emit attribute, no be real model-call instrumentation. Wrap real request inside span to measure how long e take; check `dependencies`/`traces` in Application Insights. No send prompts, responses, keys, or raw error messages wey get sensitive data.
+Dis show how to emit attributes, e no be real model-call instrumentation. Put di real request inside span to measure how long e take; check `dependencies`/`traces` inside Application Insights. No send prompts, responses, keys, or raw exception messages wey get sensitive information.
 
 ### Health Checks
 
-Set up AI service health monitoring:
+Set up health monitoring for AI service:
 
-Install `fastapi`, `uvicorn`, `httpx`, and `azure-identity`. Set endpoint/deployment variables above and give caller `Cognitive Services OpenAI User`. Dis **readiness probe** use Azure OpenAI v1 data plane wit Entra ID; e make billable model call. Run wit `uvicorn health:app` afta you save am as `health.py`. Use separate small liveness check, rate-limit/cache readiness results, and no expose this route public without access control.
+Install `fastapi`, `uvicorn`, `httpx`, and `azure-identity`. Set di endpoint/deployment variables wey dey above and give di caller `Cognitive Services OpenAI User`. Dis **readiness probe** use Azure OpenAI v1 data plane wit Entra ID; e make model call wey you go pay for. Run am wit `uvicorn health:app` after you save am as `health.py`. Use separate lightweight liveness check, rate-limit/cache readiness results, and no make dis route public without access controls.
 
 ```python
 # health.py
@@ -441,24 +456,28 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Expected: `GET /health/ai-models` go return `200 {"status":"healthy"}` when the chat deployment configured dey usable, or `503` without reveal upstream details. Listing deployments na management-plane operation and no be valid data-plane health probe.
+Expected: `GET /health/ai-models` returns `200 {"status":"healthy"}` when di configured chat deployment dey ready to use, or `503` without revealing upstream details. Listing deployments na management-plane operation, e no be valid data-plane health probe.
 
 ## Next Steps
 
-1. **Look the [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** for service integration patterns
-2. **Finish the [AI Workshop Lab](ai-workshop-lab.md)** for hands-on experience
-3. **Use the [Production AI Practices](../chapter-08-production/production-ai-practices.md)** for enterprise deployments
-4. **Explore the [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md)** for common wahala
+1. **Read di [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** to learn service integration patterns
+2. **Finish di [AI Workshop Lab](ai-workshop-lab.md)** to get hands-on experience
+3. **Implement [Production AI Practices](../chapter-08-production/production-ai-practices.md)** for enterprise deployments
+4. **Check di [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md)** for common problems
 
 ## Resources
 
@@ -469,12 +488,12 @@ Expected: `GET /health/ai-models` go return `200 {"status":"healthy"}` when the 
 
 ---
 
-**Chapta Navigation:**
+**Chapter Navigation:**
 - **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapta**: Chapta 2 - AI-First Development
+- **📖 Chapter Wey You Dey Now**: Chapter 2 - AI-First Development
 - **⬅️ Previous**: [AI Agents](agents.md)
 - **➡️ Next**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Next Chapta**: [Chapta 3: Configuration](../chapter-03-configuration/configuration.md)
+- **🚀 Next Chapter**: [Chapter 3: Configuration](../chapter-03-configuration/configuration.md)
 
 ---
 

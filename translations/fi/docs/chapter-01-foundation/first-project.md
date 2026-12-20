@@ -1,54 +1,61 @@
-# Ensimmäinen projektisi - Käytännön opas
+# Ensimmäinen projektisi – käytännön opas
 
 **Luvun navigointi:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 1 - Perusta & Nopeasti alkuun
-- **⬅️ Edellinen**: [Asennus & määritys](installation.md)
-- **➡️ Seuraava**: [Oma sovellus mukaan](bring-your-own-app.md)
-- **🚀 Seuraava luku**: [Luku 2: AI-Ensisijainen kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../../README.md)
+- **📖 Nykyinen luku**: Luku 1 – perusteet ja pika-aloitus
+- **⬅️ Edellinen**: [Asennus ja määritys](installation.md)
+- **➡️ Seuraava**: [Käytä omaa sovellustasi](bring-your-own-app.md)
+- **🚀 Seuraava luku**: [Luku 2: Tekoäly ensin -kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Johdanto
 
-Tervetuloa ensimmäiseen Azure Developer CLI -projektiisi! Julkaiset todo-sovelluksen, jossa on React-käyttöliittymä, Node.js API ja Azure Cosmos DB. Malli säilyttää historiallisen nimen `todo-nodejs-mongo`; sen nykyinen infrastruktuuri käyttää Cosmos DB:tä NoSQL-tietokantana, joten tarkista ladattu README ja `infra/` äläkä päättele tietokanta-API:a nimen perusteella.
+Tervetuloa ensimmäiseen Azure Developer CLI -projektiisi! Otat käyttöön todo-sovelluksen, jossa on React-käyttöliittymä, Node.js-rajapinta ja Azure Cosmos DB. Mallipohjan historiallinen nimi on `todo-nodejs-mongo`; sen nykyinen infrastruktuuri käyttää Cosmos DB:tä NoSQL:lle, joten tutustu ladattuun README-tiedostoon ja `infra/` älä päättele tietokantarajapintaa nimestä.
 
-> Tarkistettu `azd 1.37.2` ja julkisen mallin mukaan marraskuussa 2026. Alla olevat esimerkit käyttävät Bashia; JSON-poiminta vaatii myös `jq`. Azure-julkaisuista aiheutuu kustannuksia eikä niitä ajettu tämän tarkistuksen aikana.
+> Tarkistettu seuraavien perusteella: `azd 1.37.2` ja julkinen mallipohja marraskuussa 2026. Esimerkeissä käytetään Bashia; JSON-tietojen poimintaan tarvitaan lisäksi `jq`. Azure-käyttöönotosta aiheutuu kuluja, eikä sitä suoritettu tämän tarkistuksen aikana.
+
+> **Ilmoitus arkistoidusta mallipohjasta (2026-12-10):** Ulkoiset `todo-*` tietovarastot
+> tässä historiallisessa esittelyssä ovat nyt arkistoituja. Niiden riippuvuuksien/ajonaikaisen ympäristön
+> yhteensopivuutta ei ole varmennettu tämän kurssin nykyisillä esimerkkitesteillä. Jos haluat tehdä
+> ylläpidetyn ensikäyttöönoton, seuraa
+> [paikallisen Flask-rajapinnan esittelyä](../../examples/container-app/simple-flask-api/README.md).
+> Älä pidä alla olevia vanhemman mallipohjan komentoja nykyisin suositeltuna toimintatapana.
 
 ## Oppimistavoitteet
 
-Tämän opastuksen suorittamalla:
-- Hallitset azd-projektin aloitustyönkulun käyttäen malleja
-- Ymmärrät Azure Developer CLI -projektin rakenteen ja määritystiedostot
-- Suoritat täydellisen sovellusjulkaisun Azureen infrastruktuurin provisioinnilla
-- Toteutat sovelluspäivitykset ja uudelleenjulkaisustrategiat
-- Hallitset useita kehitys- ja staging-ympäristöjä
-- Käytät resurssien siivous- ja kustannusten hallintakäytänteitä
+Tämän opastuksen suoritettuasi osaat:
+- hallita azd-projektin alustamisen työnkulun mallipohjien avulla
+- ymmärtää Azure Developer CLI -projektirakenteen ja määritystiedostot
+- ottaa sovelluksen kokonaan käyttöön Azuressa infrastruktuurin valmistelun kanssa
+- toteuttaa sovelluspäivityksiä ja uudelleenkäyttöönottoja
+- hallita useita kehitys- ja testausympäristöjä
+- soveltaa resurssien siivous- ja kustannustenhallintakäytäntöjä
 
 ## Oppimistulokset
 
-Suoritettuasi osaat:
-- Itsenäisesti alustaa ja konfiguroida azd-projekteja malleista
-- Navigoida ja muokata azd-projektin rakennetta tehokkaasti
-- Julkaista täystekniset sovellukset Azureen yhdellä komennolla
-- Ratkaista yleisiä julkaisun ongelmia ja todennusongelmia
-- Hallita useita Azure-ympäristöjä eri julkaisuvaiheisiin
-- Toteuttaa jatkuvan julkaisun työnkulkuja sovelluspäivityksille
+Opastuksen suoritettuasi osaat:
+- alustaa ja määrittää azd-projekteja mallipohjista itsenäisesti
+- selata ja muokata azd-projektien rakenteita tehokkaasti
+- ottaa täyden pinon sovelluksia käyttöön Azuressa yksittäisillä komennoilla
+- ratkaista yleisiä käyttöönotto- ja tunnistautumisongelmia
+- hallita useita Azure-ympäristöjä käyttöönoton eri vaiheita varten
+- toteuttaa sovelluspäivitysten jatkuvan käyttöönoton työnkulkuja
 
 ## Aloittaminen
 
-### Esivaatimusten tarkistuslista
-- ✅ Azure Developer CLI asennettuna ([Asennusopas](installation.md))
-- ✅ AZD-todennus suoritettu `azd auth login`
-- ✅ Git asennettuna järjestelmääsi
-- ✅ Node.js 22 LTS (tai ladatun mallin vaatima tuettu versio)
-- ✅ Visual Studio Code (suositus)
+### Edellytysten tarkistuslista
+- ✅ Azure Developer CLI asennettu ([Asennusopas](installation.md))
+- ✅ AZD-tunnistautuminen suoritettu komennolla `azd auth login`
+- ✅ Git asennettu järjestelmääsi
+- ✅ Node.js 22 LTS (tai ladatun mallipohjan edellyttämä tuettu versio)
+- ✅ Visual Studio Code (suositellaan)
 
-Ennen jatkamista suorita määrityksen tarkistaja repositorion juuresta:
+Suorita ennen jatkamista asennuksen tarkistin tietovaraston juurihakemistosta:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Tarkista määrityksesi
+### Tarkista asennus
 ```bash
 # Check azd installation
 azd version
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Tarkista valinnainen Azure CLI -todennus
+### Tarkista valinnainen Azure CLI -tunnistautuminen
 
 ```bash
 az account show
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Vaihe 1: Valitse ja alusta malli
+## Vaihe 1: Valitse ja alusta mallipohja
 
-Aloitetaan suosituilla todo-sovelluksen mallilla, joka sisältää React-käyttöliittymän ja Node.js API-backendin.
+Aloitetaan suositulla todo-sovellusmallipohjalla, johon sisältyvät React-käyttöliittymä ja Node.js-rajapinnan taustajärjestelmä.
 
 ```bash
 # Browse available templates
@@ -88,12 +95,12 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Mitä juuri tapahtui?
-- Mallikoodi ladattiin paikalliseen hakemistoosi
-- Luotiin `azure.yaml`-tiedosto palvelumääritelmillä
-- Määritykset infrastruktuurikoodille `infra/` -hakemistossa
-- Luotiin ympäristön määritys
+- Mallipohjan koodi ladattiin paikalliseen hakemistoosi
+- Luotiin `azure.yaml` tiedosto, jossa määritellään palvelut
+- Infrastruktuurikoodi luotiin hakemistoon `infra/` -hakemisto
+- Ympäristön määritystiedosto luotiin
 
-## Vaihe 2: Tutki projektirakennetta
+## Vaihe 2: Tutustu projektin rakenteeseen
 
 Tarkastellaan, mitä azd loi:
 
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Näet seuraavat:
+Sinun pitäisi nähdä:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,23 +135,23 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Ymmärrettävät keskeiset tiedostot
+### Tärkeät tiedostot
 
-**azure.yaml** - azd-projektisi ydin:
+**azure.yaml** – azd-projektisi ydin:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Infrastruktuurin määrittely:
+**infra/main.bicep** – infrastruktuurin määritelmä:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Vaihe 3: Mukauta projektiasi (valinnainen)
+## Vaihe 3: Mukauta projektia (Valinnainen)
 
-Ennen julkaisua voit mukauttaa sovellusta:
+Voit mukauttaa sovellusta ennen käyttöönottoa:
 
 ### Muokkaa käyttöliittymää
 ```bash
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Nämä kaksi mukautettua arvoa näyttävät paikallisesti tallennetun sisällön. Malli ei käytä `WEBSITE_TITLE` tai `API_VERSION`, joten ne eivät vaikuta sovellukseen. Yllä oleva suora muutos muuttaa näytettävää otsikkoa.
+Nämä kaksi mukautettua arvoa osoittavat vain paikallisen tallennuksen. Vakio-mallipohja ei käytä arvoja `WEBSITE_TITLE` tai `API_VERSION`, joten ne eivät muuta sovellusta. Yllä oleva nimenomainen lähdekoodimuutos vaihtaa näytettävän otsikon.
 
-## Vaihe 4: Julkaise Azureen
+## Vaihe 4: Ota käyttöön Azuressa
 
-Nyt jännittävä osa – julkaise kaikki Azureen!
+Nyt päästään jännittävään vaiheeseen – otetaan kaikki käyttöön Azuressa!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### Mitä julkaisun aikana tapahtuu?
+### Mitä käyttöönoton aikana tapahtuu?
 
-Työnkulku provisioi infrastruktuurin ja pakkaa/julkaisee koodin. Tarkka järjestys voidaan mukauttaa `workflows.up` avulla `azure.yaml`; tässä mallissa provisiointi tapahtuu ennen julkaisua. Älä luota yhteen universaaliin vaihejärjestykseen kaikille malleille.
+Työnkulku valmistelee infrastruktuurin ja pakkaa/koodin käyttöönottoa varten. Tarkkaa järjestystä voi mukauttaa asetuksella `workflows.up` tiedostossa `azure.yaml`; tämä mallipohja määrittää ensin valmistelun ja sitten käyttöönoton. Älä oleta kaikkien mallipohjien noudattavan samaa vaiheiden järjestystä.
 
 ### Odotettu tulos
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Vaihe 5: Testaa sovellustasi
+## Vaihe 5: Testaa sovelluksesi
 
-### Pääsy sovellukseesi
-Klikkaa julkaisun lopussa annettua URL-osoitetta tai hae sitä milloin tahansa:
+### Avaa sovelluksesi
+Napsauta käyttöönoton tulosteessa olevaa URL-osoitetta tai hae se milloin tahansa:
 ```bash
 # Get application endpoints
 azd show
@@ -214,9 +221,9 @@ azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
 ### Testaa Todo-sovellus
-1. **Lisää todo-kohta** - Klikkaa "Add Todo" ja syötä tehtävä
-2. **Merkitse valmiiksi** - Ruksaa suoritetut kohteet
-3. **Poista kohteita** - Poista ei enää tarpeelliset todo:t
+1. **Lisää tehtävä** – Napsauta ”Add Todo” ja kirjoita tehtävä
+2. **Merkitse valmiiksi** – Merkitse valmiit tehtävät valituiksi
+3. **Poista tehtäviä** – Poista tehtävät, joita et enää tarvitse
 
 ### Seuraa sovellustasi
 ```bash
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Vahvista julkaisusi
+### ✅ Varmista käyttöönotto
 
-Ennen jatkamista käy tämä pikainen tarkistuslista läpi varmistaaksesi, että kaikki todella toimii–älä oleta "julkaisu onnistui" tarkoittavan "sovellus toimii":
+Käy tämä nopea tarkistuslista läpi ennen jatkamista ja varmista, että kaikki todella toimii – älä oleta, että ”käyttöönotto onnistui” tarkoittaa ”sovellus toimii”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,19 +254,19 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Julkaisu on vahvistettu, kun:**
-- ✅ `azd show` listaa saavutettavan päätepisteen URL-osoitteen
-- ✅ URL aukeaa selaimessa ilman virheitä
-- ✅ Perustoiminnot toimivat (lisää/merkitse valmis/poista todo)
+**Käyttöönotto on varmennettu, kun:**
+- ✅ `azd show` näyttää tavoitettavissa olevan päätepisteen URL-osoitteen
+- ✅ URL-osoite avautuu selaimessa virheittä
+- ✅ Keskeiset ominaisuudet toimivat (lisää/merkitse valmiiksi/poista tehtävä)
 - ✅ `azd monitor --logs` näyttää saapuvat pyynnöt ilman odottamattomia virheitä
 
-Jos joku tarkistus epäonnistuu, siirry [Luku 7: Vianmääritys](../chapter-07-troubleshooting/README.md).
+Jos jokin tarkistus epäonnistuu, siirry kohtaan [Luku 7: Vianmääritys](../chapter-07-troubleshooting/README.md).
 
-## Vaihe 6: Tee muutoksia ja julkaise uudelleen
+## Vaihe 6: Tee muutoksia ja ota uudelleen käyttöön
 
-Tehdään muutos ja katsotaan, kuinka helppoa päivitys on:
+Tehdään muutos ja katsotaan, miten helposti päivitys onnistuu:
 
-### Muokkaa API:a
+### Muokkaa rajapintaa
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
@@ -271,7 +278,7 @@ Lisää mukautettu vastausotsake:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Julkaise vain koodimuutokset
+### Ota käyttöön vain koodimuutokset
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -281,7 +288,7 @@ azd deploy
 
 ## Vaihe 7: Hallitse useita ympäristöjä
 
-Luo staging-ympäristö testataksesi muutoksia ennen tuotantoon vientiä:
+Luo testiympäristö, jossa voit testata muutoksia ennen tuotantoon vientiä:
 
 ```bash
 # Create a new staging environment
@@ -310,7 +317,7 @@ azd show
 
 ## Vaihe 8: Siivoa resurssit
 
-Kun olet valmis kokeilujen kanssa, siivoa resurssit välttääksesi jatkuvat kustannukset:
+Kun olet lopettanut kokeilun, siivoa resurssit jatkuvien kulujen välttämiseksi:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassinen sovellus vs. AI-pohjainen sovellus: Sama työnkulku
+## Perinteinen sovellus ja tekoälysovellus: sama työnkulku
 
-Julkaisit juuri perinteisen web-sovelluksen. Mutta entä jos haluaisit julkaista AI-pohjaisen sovelluksen, esimerkiksi Microsoft Foundry -mallien tukeman chat-sovelluksen?
+Otit juuri käyttöön perinteisen verkkosovelluksen. Entä jos haluaisitkin ottaa käyttöön tekoälysovelluksen – esimerkiksi Microsoft Foundry -malleihin perustuvan keskustelusovelluksen?
 
-Hyvä uutinen: **työnkulku on identtinen.**
+Hyvä uutinen: **työnkulku on sama.**
 
-| Vaihe | Klassinen Todo-sovellus | AI Chat -sovellus |
+| Vaihe | Perinteinen Todo-sovellus | Tekoälypohjainen keskustelusovellus |
 |------|-----------------|-------------|
 | Alusta (tyhjä hakemisto) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Todennus | `azd auth login` | `azd auth login` |
-| Julkaisu | `azd up` | `azd up` |
-| Seuranta | `azd monitor` | `azd monitor` |
-| Siivous | `azd down --force --purge` | `azd down --force --purge` |
+| Tunnistaudu | `azd auth login` | `azd auth login` |
+| Ota käyttöön | `azd up` | `azd up` |
+| Seuraa | `azd monitor` | `azd monitor` |
+| Siivoa | `azd down --force --purge` | `azd down --force --purge` |
 
-Elinkaaren komennot ovat samat, mutta esivaatimukset eroavat. AI-malli voi vaatia mallin käyttöoikeutta, alueellista kiintiötä, tietojen syöttöä ja lisämäärityksiä. Lue sen README ennen julkaisua; `azd up` ei voi toimittaa puuttuvia oikeuksia tai kiintiötä.
+Elinkaarikomennot ovat samat, mutta edellytykset vaihtelevat. Tekoälymallipohja voi edellyttää mallin käyttöoikeutta, alueellista kiintiötä, tietojen käsittelyä ja lisämäärityksiä. Lue README ennen käyttöönottoa; `azd up` ei voi antaa puuttuvia käyttöoikeuksia tai kiintiötä.
 
-Tämä on azd:n keskeinen periaate: **yksi työnkulku, kaikki kuormitukset.** Tämän opastuksen opit – alustus, julkaisu, seuranta, uudelleenjulkaisu ja siivous – pätevät yhtä lailla AI-sovelluksiin ja -agentteihin.
+Tämä on azd:n keskeinen periaate: **yksi työnkulku, mikä tahansa kuormitus.** Tässä opastuksessa harjoittelemasi taidot – alustus, käyttöönotto, seuranta, uudelleenkäyttöönotto ja siivous – pätevät yhtä lailla tekoälysovelluksiin ja agentteihin.
 
 ---
 
 ## Mitä opit
 
 Onnittelut! Olet onnistuneesti:
-- ✅ Aloittanut azd-projektin mallista
-- ✅ Tutkinut projektirakennetta ja keskeisiä tiedostoja
-- ✅ Julkaissut täysteknisen sovelluksen Azureen
-- ✅ Tehnyt koodimuutoksia ja julkaissut uudelleen
-- ✅ Hallinnut useita ympäristöjä
-- ✅ Siivonnut resurssit
+- ✅ alustanut azd-projektin mallipohjasta
+- ✅ tutustunut projektin rakenteeseen ja tärkeisiin tiedostoihin
+- ✅ ottanut täyden pinon sovelluksen käyttöön Azuressa
+- ✅ muuttanut koodia ja ottanut sen uudelleen käyttöön
+- ✅ hallinnut useita ympäristöjä
+- ✅ siivonnut resurssit
 
-## 🎯 Taitojen vahvistamisharjoitukset
+## 🎯 Taitojen harjoitustehtävät
 
-### Harjoitus 1: Julkaise eri malli (15 minuuttia)
-**Tavoite**: Näytä hallitsevasi azd init ja julkaisun työnkulku
+### Harjoitus 1: Ota käyttöön toinen mallipohja (15 minuuttia)
+**Tavoite**: Osoita, että hallitset azd init -komennon ja käyttöönottotyönkulun
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Onnistumiskriteerit:**
-- [ ] Sovellus julkaistaan ilman virheitä
-- [ ] Sovelluksen URL-osoitteeseen pääsee selaimella
-- [ ] Sovellus toimii oikein (lisää/poista todoja)
-- [ ] Kaikki resurssit siivottu onnistuneesti
+- [ ] Sovellus otetaan käyttöön virheittä
+- [ ] Sovelluksen URL-osoite avautuu selaimessa
+- [ ] Sovellus toimii oikein (lisää/poista tehtäviä)
+- [ ] Kaikki resurssit on siivottu onnistuneesti
 
-### Harjoitus 2: Mukauta määritystä (20 minuuttia)
-**Tavoite**: Harjoittele paikallista ympäristöarvojen tallennusta ilman virheellistä tulkintaa suoritusajan määritykseksi
+### Harjoitus 2: Mukauta määrityksiä (20 minuuttia)
+**Tavoite**: Harjoittele ympäristöarvojen tallentamista paikallisesti sekoittamatta sitä ajonaikaiseen määritykseen
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -402,10 +409,10 @@ azd env get-value APP_TITLE
 - [ ] Mukautettu ympäristö luotu onnistuneesti
 - [ ] Ympäristömuuttujat asetettu ja haettavissa
 - [ ] `azd env get-value APP_TITLE` tulostaa `My Custom Todo App`
-- [ ] Osaat selittää, miksi nämä arvot eivät muuta mallisovellusta, ellei koodi/infrastruktuuri ota niitä käyttöön
+- [ ] Osaat selittää, miksi nämä arvot eivät muuta vakiosovellusta, ellei koodi tai/infrastruktuuri käytä niitä
 
-### Harjoitus 3: Moniympäristöinen työnkulku (25 minuuttia)
-**Tavoite**: Hallitse ympäristöjen hallintaa ja julkaisustrategioita
+### Harjoitus 3: Usean ympäristön työnkulku (25 minuuttia)
+**Tavoite**: Hallitse ympäristöjen hallinta- ja käyttöönottostrategiat
 
 ```bash
 # Create dev environment
@@ -441,28 +448,28 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Onnistumiskriteerit:**
-- [ ] Kaksi eri konfiguraatioilla varustettua ympäristöä luotu
-- [ ] Molemmat ympäristöt julkaistu onnistuneesti
-- [ ] Voit vaihtaa ympäristöjen välillä käyttäen `azd env select`
-- [ ] Ympäristömuuttujat eroavat ympäristöittäin
-- [ ] Puhdistus onnistui molemmissa ympäristöissä
+- [ ] Kaksi ympäristöä luotu eri määrityksillä
+- [ ] Molemmat ympäristöt otettu käyttöön onnistuneesti
+- [ ] Osaat vaihtaa ympäristöjen välillä komennolla `azd env select`
+- [ ] Ympäristömuuttujat eroavat ympäristöjen välillä
+- [ ] Molemmat ympäristöt siivottu onnistuneesti
 
 ## 📊 Edistymisesi
 
-**Käytetty aika**: ~60-90 minuuttia  
+**Käytetty aika**: ~60–90 minuuttia  
 **Hankitut taidot**:
-- ✅ Mallipohjainen projektin alustus
-- ✅ Azuren resurssien provisiointi
-- ✅ Sovellusten käyttöönoton työnkulut
-- ✅ Ympäristön hallinta
-- ✅ Konfiguraation hallinta
-- ✅ Resurssien puhdistus ja kustannusten hallinta
+- ✅ Mallipohjaisen projektin alustaminen
+- ✅ Azure-resurssien valmistelu
+- ✅ Sovellusten käyttöönottotyönkulut
+- ✅ Ympäristöjen hallinta
+- ✅ Määritysten hallinta
+- ✅ Resurssien siivous ja kustannusten hallinta
 
-**Seuraava taso**: Olet valmis [Konfiguraatio-oppaaseen](../chapter-03-configuration/configuration.md) oppimaan edistyneitä konfiguraatiokuvioita!
+**Seuraava taso**: Olet valmis tutustumaan [Määritysopas](../chapter-03-configuration/configuration.md) ja oppimaan edistyneitä määritysmalleja!
 
-## Yleiset ongelmat ja niiden ratkaisut
+## Yleisten ongelmien vianmääritys
 
-### Todennusvirheet
+### Tunnistautumisvirheet
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Käyttöönoton epäonnistumiset
+### Käyttöönottovirheet
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Resurssien nimikonfliktit
+### Resurssien nimiristiriidat
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Portti/verkkovirheet
+### Portti-/Verkko-ongelmat
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-Nyt kun olet suorittanut ensimmäisen projektisi, tutustu näihin edistyneisiin aiheisiin:
+Nyt kun olet saanut ensimmäisen projektisi valmiiksi, tutustu näihin edistyneisiin aiheisiin:
 
-### 1. Räätälöi infrastruktuuri
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
+### 1. Mukauta infrastruktuuria
+- [Infrastruktuuri koodina](../chapter-04-infrastructure/provisioning.md)
 - [Lisää tietokantainfrastruktuuri](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Ota käyttöön CI/CD
-- [Käyttöönoton opas](../chapter-04-infrastructure/deployment-guide.md) - Täydelliset CI/CD-työnkulut
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Putken konfigurointi
+### 2. Ota käyttöön jatkuva integrointi/ja toimitus
+- [Käyttöönotto-opas](../chapter-04-infrastructure/deployment-guide.md) – Täydelliset jatkuvan integroinnin/ja toimituksen työnkulut
+- [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Putken määritys
 
 ### 3. Tuotannon parhaat käytännöt
-- [Käyttöönoton opas](../chapter-04-infrastructure/deployment-guide.md) - Turvallisuus, suorituskyky ja seuranta
+- [Käyttöönotto-opas](../chapter-04-infrastructure/deployment-guide.md) – Tietoturva, suorituskyky ja seuranta
 
-### 4. Tutustu lisää malleja
+### 4. Tutustu muihin mallipohjiin
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -528,32 +535,32 @@ azd init --template todo-python-mongo .
 ## Lisäresurssit
 
 ### Oppimateriaalit
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Yhteisö ja tuki
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Azure Developer CLI GitHubissa](https://github.com/Azure/azure-dev)
+- [Azure-kehittäjäyhteisö](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Mallit ja esimerkit
-- [Virallinen malligalleria](https://azure.github.io/awesome-azd/)
-- [Yhteisön mallipanos](https://github.com/Azure/awesome-azd)
-- [Todo-mallin lähde](https://github.com/Azure-Samples/todo-nodejs-mongo)
-
----
-
-**Onnittelut ensimmäisen azd-projektisi suorittamisesta!** Olet nyt valmis rakentamaan ja ottamaan käyttöön upeita sovelluksia Azurella luottavaisin mielin.
+### Mallipohjat ja esimerkit
+- [Virallinen mallipohjavalikoima](https://azure.github.io/awesome-azd/)
+- [Yhteisön mallipohjat](https://github.com/Azure/awesome-azd)
+- [Todo-mallipohjan lähdekoodi](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Lukuvalikko:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 1 - Perusteet ja pikakäynnistys
-- **⬅️ Edellinen**: [Asennus ja käyttöönotto](installation.md)
-- **➡️ Seuraava**: [Oma sovellus mukaan](bring-your-own-app.md)
-- **🚀 Seuraava luku**: [Luku 2: AI-ensimmäinen kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Onnittelut ensimmäisen azd-projektisi valmistumisesta!** Olet nyt valmis rakentamaan ja ottamaan upeita sovelluksia käyttöön Azuressa luottavaisin mielin.
+
+---
+
+**Luvun navigointi:**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../../README.md)
+- **📖 Nykyinen luku**: Luku 1 – perusteet ja pika-aloitus
+- **⬅️ Edellinen**: [Asennus ja määritys](installation.md)
+- **➡️ Seuraava**: [Käytä omaa sovellustasi](bring-your-own-app.md)
+- **🚀 Seuraava luku**: [Luku 2: Tekoäly ensin -kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

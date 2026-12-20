@@ -27,13 +27,13 @@ vyžaduje sdílené perzistentní úložiště. API nemá autentizaci ani autori
 
 ## Požadavky
 
-- [Aktuální stabilní azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (v době revize vydaná verze: 1.37.2).
+- [Aktuální stabilní verze azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (ověřené vydání v době kontroly, 10. 12. 2026: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) pro ověření.
-- Docker s běžícím démonem; je vyžadován pro výchozí lokální build image.
-- Azure předplatné, oprávnění k vytváření zdrojů a regionální kvótu pro Container Apps.
+- Docker se spuštěným démonem; je vyžadován pro výchozí místní sestavení image.
+- Předplatné Azure, oprávnění k vytváření prostředků a přiřazování rolí a regionální kvóta pro Container Apps.
 - Bash pro níže uvedené příkazy (nebo ekvivalentní PowerShell).
-- Python 3.11 pro volitelný lokální vývoj.
+- Python 3.15 pro volitelný místní vývoj.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Původní provisioning používá veřejný hello-world image naslouchající na
 nasazení služby, které přepne image, ingress a sondy na port 8000.
 Tyto nasazovací parametry nemažte.
 
+Pro integraci zůstávají hlavními vstupy Bicep `environmentName`, `location`,
+a volitelné `apiImage`. `main.parameters.json` mapuje na `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, a `SERVICE_API_IMAGE_NAME` (s náhradní možností bootstrapu).
+Nasazení služby využívá hlavní výstupy `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, a `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Použijte `API_NAME`, `API_ENDPOINT`, a `AZURE_RESOURCE_GROUP` pro ověření.
+Nejsou potřeba žádné nové přihlašovací údaje dodané uživatelem ani parametry zřizování.
+
 ## Ověření CRUD
 
 Spusťte postupně následující, dokud je stejná replika aktivní:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Úspěch: POST 201, čtení/PUT 200, DELETE 204 bez těla, pak chybějící položka 404.
-Nesprávně formátovaný/nejde o JSON objekt nebo prázdné jméno vrací 400.
-Pokud položka zmizí mezi požadavky, zkontrolujte restart nebo scale-to-zero;
-je to záměrné omezení uchování v paměti, ne trvalé uložení.
+Úspěch: POST 201, čtení/PUT 200, DELETE 204 bez těla a poté chybějící položka 404.
+Neplatný/JSON, který není objektem, prázdný/název, který není řetězcem, nebo popis, který není řetězcem
+vracejí 400. Neplatné požadavky nevytvářejí položky ani je neupravují.
+Pokud položka mezi požadavky zmizí, zkontrolujte restart nebo škálování na nulu;
+jde o záměrné omezení ukládání pouze v paměti, nikoli o trvalé ukládání.
 
 | Endpoint | Metody |
 |---|---|
@@ -115,6 +124,12 @@ použijte Container Apps/Log Analytics pro stdout logy.
 Upravit `infra/app/api.bicep` pro CPU/paměť, limity replik nebo škálovací pravidla, pak
 spusťte `azd up`. Výchozí hodnoty jsou 0,5 vCPU, 1 GiB, minimum 0 / maximum 1 replika a
 HTTP práh 50 souběžných požadavků. Scale-to-zero může přidat latenci studeného startu.
+
+Hesla správce registru jsou zakázána. Aplikace stahuje soukromé image pomocí své
+vlastní spravované identity a přiřazení omezeného na registr `AcrPull` role. Identitu
+a přiřazení role ponechte spolu s modulem aplikace při úpravě tohoto příkladu.
+Názvy prostředí jsou omezeny na 25 znaků, aby se vygenerovaný název aplikace vešel do
+limitu 32 znaků v Container Apps.
 
 Libovolné hodnoty `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` nebo
 `SCALE_TO_ZERO_TIMEOUT` nejsou **propojeny s touto šablonou ani aplikací**.
@@ -144,6 +159,7 @@ Z tohoto adresáře příkladu:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Nebo sestavte a spusťte skutečný image:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Očekávaný výsledek testů zdrojového kódu: pět testů projde. Pokrývají operace CRUD, chybně formátovaný JSON,
+neplatný vstup bez změny stavu, kontrolu stavu a chybějící trasy. Obraz se spouští jako
+uživatel bez oprávnění root s jedním pracovníkem Gunicorn; nezvyšujte počet workerů, dokud nenahradíte
+Viz [průvodce verzemi a testováním HTTP](../README.md#versions-and-local-regression-checks)
+s připnutými vydáními, oficiálními referencemi, konfigurací zrcadel a testy ve skutečných kontejnerech.
 
 Pro změny pouze v kódu po prvním nasazení spusťte `azd deploy api`.
 Pro změny v Bicep spusťte `azd up` pro nové provisionování a nasazení.

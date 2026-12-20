@@ -1,373 +1,379 @@
 {
   "CODE_OF_CONDUCT.md": {
-    "original_hash": "763a733399ea9f55f6418d1efe13c12b",
-    "translation_date": "2025-09-09T21:20:38+00:00",
+    "original_hash": "9d45a586fce701502d173a7c10c71c8bd4f23e23d5a4a06e9d00eb57a9c11205",
+    "translation_date": "2026-12-20T14:01:49+00:00",
     "source_file": "CODE_OF_CONDUCT.md",
     "language_code": "tl"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "47aa6d19c47fcb6e5ed975fb3b3ef5bb",
-    "translation_date": "2026-11-09T17:07:53+00:00",
+    "original_hash": "28ac12297ce03b1234f6fbef1c0666607dc0962caa3e214a56f8b91cc632ef29",
+    "translation_date": "2026-12-20T14:01:44+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "tl"
   },
   "README.md": {
-    "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
-    "translation_date": "2026-11-16T22:31:06+00:00",
+    "original_hash": "e444b0ef94bb5dd0a907086b292cc4d3df9fdb4ce0cf3ffda0008614b5806656",
+    "translation_date": "2026-12-20T13:58:13+00:00",
     "source_file": "README.md",
     "language_code": "tl"
   },
   "SECURITY.md": {
-    "original_hash": "7229f7490ea61a04330b79651ac4d37e",
-    "translation_date": "2025-09-09T21:19:05+00:00",
+    "original_hash": "b02bf4e236e9335b27298a77688c751d18ca7e6052873d0d3d29eda37d0a72fa",
+    "translation_date": "2026-12-20T13:58:18+00:00",
     "source_file": "SECURITY.md",
     "language_code": "tl"
   },
   "SUPPORT.md": {
-    "original_hash": "9c10a6100800f7dbc6d07aa04e45a1ce",
-    "translation_date": "2026-11-09T16:59:36+00:00",
+    "original_hash": "2084c03978ae33daaa24106be1cffd0453c6835780da44307a97f1ab0a1cde40",
+    "translation_date": "2026-12-20T13:58:19+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "tl"
   },
   "changelog.md": {
-    "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
-    "translation_date": "2026-11-16T22:36:24+00:00",
+    "original_hash": "27e526e5fb677e249b66a74a00e8e75140afb5e39ca0e9e30748afb8052700d5",
+    "translation_date": "2026-12-20T14:01:43+00:00",
     "source_file": "changelog.md",
     "language_code": "tl"
   },
   "course-outline.md": {
-    "original_hash": "6680d785432a680c17011e9ed9f22a69",
-    "translation_date": "2026-11-16T22:38:01+00:00",
+    "original_hash": "c84b891b98d57cfb8b39b6c3497742eb382fbbc0a5473fb7296ee753131b9450",
+    "translation_date": "2026-12-20T14:01:44+00:00",
     "source_file": "course-outline.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/README.md": {
-    "original_hash": "4d8c632d428c659c0bc2aa5be0c37792",
-    "translation_date": "2026-11-09T17:52:51+00:00",
+    "original_hash": "7cec3c977b52566623c8f4738fb534a1813a79a03adab185f12e60ee0cf05c01",
+    "translation_date": "2026-12-20T14:07:40+00:00",
     "source_file": "docs/chapter-01-foundation/README.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/azd-basics.md": {
-    "original_hash": "edf4e3abc9f981212b54ebab3f416e44",
-    "translation_date": "2026-11-16T22:57:24+00:00",
+    "original_hash": "ef7f95efb9a1372f213530947b3f1c1fb7c43d5ad4c67e38189157f981ec0ae3",
+    "translation_date": "2026-12-20T14:07:02+00:00",
     "source_file": "docs/chapter-01-foundation/azd-basics.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/bring-your-own-app.md": {
-    "original_hash": "8d15677b11d2b439702213be8565897e",
-    "translation_date": "2026-11-09T17:55:13+00:00",
+    "original_hash": "a7ee85f130ddf5a6d7b628dbdc2357566e3efd31390406147650d8e0af7c1a0b",
+    "translation_date": "2026-12-20T14:07:58+00:00",
     "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/dev-containers.md": {
-    "original_hash": "39ed05544aa414353f6c5abb07e40a9d",
-    "translation_date": "2026-11-09T17:53:18+00:00",
+    "original_hash": "d1b88c0ec1e5c8c52530a93836fb44f6b26fdb060d65dec0d9e7a14a5a1b78f6",
+    "translation_date": "2026-12-20T14:07:57+00:00",
     "source_file": "docs/chapter-01-foundation/dev-containers.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/first-project.md": {
-    "original_hash": "a02b512d16367f948363b2cd4d0512f0",
-    "translation_date": "2026-11-09T17:52:36+00:00",
+    "original_hash": "39541f299c626cd9f4030d0e88195d1f0f505759eb76d4aae4e4055090ee9944",
+    "translation_date": "2026-12-20T14:07:30+00:00",
     "source_file": "docs/chapter-01-foundation/first-project.md",
     "language_code": "tl"
   },
   "docs/chapter-01-foundation/installation.md": {
-    "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
-    "translation_date": "2026-11-16T22:58:06+00:00",
+    "original_hash": "932650d7a79d035c2831e0b185b0510acf552b857cb0bf048eea04ebb787ca76",
+    "translation_date": "2026-12-20T14:07:59+00:00",
     "source_file": "docs/chapter-01-foundation/installation.md",
     "language_code": "tl"
   },
   "docs/chapter-02-ai-development/README.md": {
-    "original_hash": "1fd1cacdbeb46c66a77669e2bf598ec3",
-    "translation_date": "2026-11-16T22:50:23+00:00",
+    "original_hash": "4bc20ecca021f3c6b251f66ed4310db48629aaee53d33fa3814cdafdcc02d687",
+    "translation_date": "2026-12-20T14:06:18+00:00",
     "source_file": "docs/chapter-02-ai-development/README.md",
     "language_code": "tl"
   },
   "docs/chapter-02-ai-development/agents.md": {
-    "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
-    "translation_date": "2026-11-16T22:51:24+00:00",
+    "original_hash": "52791c758273c2f100cd902c648c18ebad9edf6788d937e44a951b4d30b1ea52",
+    "translation_date": "2026-12-20T14:06:19+00:00",
     "source_file": "docs/chapter-02-ai-development/agents.md",
     "language_code": "tl"
   },
   "docs/chapter-02-ai-development/ai-model-deployment.md": {
-    "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
-    "translation_date": "2026-11-09T17:41:52+00:00",
+    "original_hash": "31b7cb463c834678b6382cd6af20b6f74e83132bb19789fdaa1bf3e67a9531a1",
+    "translation_date": "2026-12-20T14:06:47+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
     "language_code": "tl"
   },
   "docs/chapter-02-ai-development/ai-workshop-lab.md": {
-    "original_hash": "b3775cedae34d50c9d3718b9d1e7fa8a",
-    "translation_date": "2026-11-09T17:37:16+00:00",
+    "original_hash": "f9cf9f507d6e953d480d1599a9b5b0daca42e0dd8b3f48dd80085b95e17d42d7",
+    "translation_date": "2026-12-20T14:06:18+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-workshop-lab.md",
     "language_code": "tl"
   },
   "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-    "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
-    "translation_date": "2026-11-16T22:52:52+00:00",
+    "original_hash": "3c82aa09c6d126a9457cabee831d5140afd9b8973039786f08be1fde849a1ca2",
+    "translation_date": "2026-12-20T14:06:19+00:00",
     "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
     "language_code": "tl"
   },
   "docs/chapter-03-configuration/README.md": {
-    "original_hash": "f36eecda6a798bb2c817436462a691de",
-    "translation_date": "2026-11-09T17:21:22+00:00",
+    "original_hash": "142213fc0c3f95d24b07c4a934123360d33c24d48f1c64cc1389cd73ccdc1da1",
+    "translation_date": "2026-12-20T14:05:28+00:00",
     "source_file": "docs/chapter-03-configuration/README.md",
     "language_code": "tl"
   },
   "docs/chapter-03-configuration/authsecurity.md": {
-    "original_hash": "ad161796874379c68557a1af62614191",
-    "translation_date": "2026-11-09T17:24:00+00:00",
+    "original_hash": "0aff2113cb64eba2f570a57f88b05a3b47492383cc44ce77fcf73e111118595a",
+    "translation_date": "2026-12-20T14:05:29+00:00",
     "source_file": "docs/chapter-03-configuration/authsecurity.md",
     "language_code": "tl"
   },
   "docs/chapter-03-configuration/configuration.md": {
-    "original_hash": "0f149d295e8d48938b1b8ff712ea0bf9",
-    "translation_date": "2026-11-09T17:25:40+00:00",
+    "original_hash": "8f0e1764d99914922c1f55ff22a55a0ba54bbdb36723a7013f03c038914e4353",
+    "translation_date": "2026-12-20T14:05:29+00:00",
     "source_file": "docs/chapter-03-configuration/configuration.md",
     "language_code": "tl"
   },
   "docs/chapter-04-infrastructure/README.md": {
-    "original_hash": "047082d5c9a97c4947646fd1b5e6f6a8",
-    "translation_date": "2026-11-09T17:25:51+00:00",
+    "original_hash": "8d18002b1bba9fcfa1b228173b8d7696b9b81e40f1f8f9883ebc11e1fb315860",
+    "translation_date": "2026-12-20T14:05:37+00:00",
     "source_file": "docs/chapter-04-infrastructure/README.md",
     "language_code": "tl"
   },
   "docs/chapter-04-infrastructure/custom-templates.md": {
-    "original_hash": "f82036ba18ad64cd0d486442b5e8e960",
-    "translation_date": "2026-11-09T17:29:03+00:00",
+    "original_hash": "30bb475fd983d4e5e8b8783d35cd194c8d21a711b7592e6005237f75b8659192",
+    "translation_date": "2026-12-20T14:05:39+00:00",
     "source_file": "docs/chapter-04-infrastructure/custom-templates.md",
     "language_code": "tl"
   },
   "docs/chapter-04-infrastructure/deployment-guide.md": {
-    "original_hash": "cd62de73e7727b070a01f797227101e3",
-    "translation_date": "2026-11-09T17:28:29+00:00",
+    "original_hash": "8d17889b23471f9b7e7941be457e97e2f907f28c69bcccf45a5b35ea11e576e2",
+    "translation_date": "2026-12-20T14:05:38+00:00",
     "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
     "language_code": "tl"
   },
   "docs/chapter-04-infrastructure/provisioning.md": {
-    "original_hash": "739307a27421be2830b2d8f4cabf5751",
-    "translation_date": "2026-11-09T17:27:28+00:00",
+    "original_hash": "421a2b82430947b6537bb9fb8c28cf8e5ec9525d35e778e767f8701d9ee28d35",
+    "translation_date": "2026-12-20T14:05:37+00:00",
     "source_file": "docs/chapter-04-infrastructure/provisioning.md",
     "language_code": "tl"
   },
   "docs/chapter-05-multi-agent/README.md": {
-    "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
-    "translation_date": "2026-11-16T22:48:04+00:00",
+    "original_hash": "ce722c2a7fd93ee821919babb5c09d4101f62348247e88c7034b990627b8855a",
+    "translation_date": "2026-12-20T14:05:51+00:00",
     "source_file": "docs/chapter-05-multi-agent/README.md",
     "language_code": "tl"
   },
   "docs/chapter-05-multi-agent/multi-agent-basics.md": {
-    "original_hash": "df4c2763597c44723e5e646dcac629ca",
-    "translation_date": "2026-11-16T22:49:25+00:00",
+    "original_hash": "5611e4e610cae5627a354d12eeba37d4346f2de5397a9e711fe893878c6ce0b0",
+    "translation_date": "2026-12-20T14:05:52+00:00",
     "source_file": "docs/chapter-05-multi-agent/multi-agent-basics.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/README.md": {
-    "original_hash": "b15d54054233a401323b0193e9de2df6",
-    "translation_date": "2026-11-09T17:44:33+00:00",
+    "original_hash": "8258410a5fc562434320f490a5d03299e2ea8c01a7605cf9be187f086b4c397e",
+    "translation_date": "2026-12-20T14:07:00+00:00",
     "source_file": "docs/chapter-06-pre-deployment/README.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/application-insights.md": {
-    "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
-    "translation_date": "2026-11-09T17:46:01+00:00",
+    "original_hash": "9eaa72a8a4f8cd33c56f1ffb0a1ac788c10ceee07fa2f6dddc1bae2bad4d7578",
+    "translation_date": "2026-12-20T14:07:01+00:00",
     "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/capacity-planning.md": {
-    "original_hash": "24dc8ed7255b51775c686de177743864",
-    "translation_date": "2026-11-09T17:42:25+00:00",
+    "original_hash": "c5a3bb16c89b0b1b6cbbed7a37da4f4cb456ef2ac1bae62e3133884e7d71c553",
+    "translation_date": "2026-12-20T14:06:47+00:00",
     "source_file": "docs/chapter-06-pre-deployment/capacity-planning.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-    "original_hash": "e08e96e19b5b229864c77cc69b608210",
-    "translation_date": "2026-11-16T22:54:11+00:00",
+    "original_hash": "b214f02d3689b59a9026cb7b714ba8cd5c9271391fa9905ec4df5ae81b3d10c6",
+    "translation_date": "2026-12-20T14:07:02+00:00",
     "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/preflight-checks.md": {
-    "original_hash": "293537365ec4b386ecdf20c381365d0c",
-    "translation_date": "2026-11-09T17:44:18+00:00",
+    "original_hash": "a8bf8d901c2d6f77b07c3a911081d5aa192bb41cd29b007213d13eaa1cc2d34d",
+    "translation_date": "2026-12-20T14:06:49+00:00",
     "source_file": "docs/chapter-06-pre-deployment/preflight-checks.md",
     "language_code": "tl"
   },
   "docs/chapter-06-pre-deployment/sku-selection.md": {
-    "original_hash": "3e2606e5164a74d761724a5e71758a4d",
-    "translation_date": "2026-11-09T17:43:32+00:00",
+    "original_hash": "852f7a3dd9bdb9a3e5170cea16c0d170108c1dc10da02838580d299dbfd44bae",
+    "translation_date": "2026-12-20T14:06:48+00:00",
     "source_file": "docs/chapter-06-pre-deployment/sku-selection.md",
     "language_code": "tl"
   },
   "docs/chapter-07-troubleshooting/README.md": {
-    "original_hash": "2e9e7554805d195e10123113b87acdc6",
-    "translation_date": "2026-11-09T17:31:43+00:00",
+    "original_hash": "1608dece3dfdd024b194a87c7954841fe7d50830503d9e6f46aaaf92ecab0f84",
+    "translation_date": "2026-12-20T14:06:03+00:00",
     "source_file": "docs/chapter-07-troubleshooting/README.md",
     "language_code": "tl"
   },
   "docs/chapter-07-troubleshooting/ai-troubleshooting.md": {
-    "original_hash": "0bb7e3e034048c280837e12e66840af2",
-    "translation_date": "2026-11-16T22:50:08+00:00",
+    "original_hash": "9e4f6a09446dac6a3c7723f8b0c012e354340ea65eda63b55ad02d81896e868f",
+    "translation_date": "2026-12-20T14:06:04+00:00",
     "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
     "language_code": "tl"
   },
   "docs/chapter-07-troubleshooting/common-issues.md": {
-    "original_hash": "d8cdb3ea7994b7da1f9ac0e5b2fbf473",
-    "translation_date": "2026-11-09T17:31:25+00:00",
+    "original_hash": "02bdc70782d5b1bc75946c01c022088952a6bdf80d117eddef2ea37173494b09",
+    "translation_date": "2026-12-20T14:05:53+00:00",
     "source_file": "docs/chapter-07-troubleshooting/common-issues.md",
     "language_code": "tl"
   },
   "docs/chapter-07-troubleshooting/debugging.md": {
-    "original_hash": "87089d6cf81625b4f92c7fad6be50fbc",
-    "translation_date": "2026-11-09T17:32:13+00:00",
+    "original_hash": "6be592209140ec3b799188b6ee8ada61e1af8029bdd7a32f206db3d6bc63f585",
+    "translation_date": "2026-12-20T14:06:03+00:00",
     "source_file": "docs/chapter-07-troubleshooting/debugging.md",
     "language_code": "tl"
   },
   "docs/chapter-08-production/README.md": {
-    "original_hash": "9ce42d1a39b37055cc2782efbfbda23c",
-    "translation_date": "2026-11-16T22:43:48+00:00",
+    "original_hash": "c2f4329369db9837d219dbfa082969f9b552b7d29ab2819c1a84b7f4bcfa06d8",
+    "translation_date": "2026-12-20T14:05:19+00:00",
     "source_file": "docs/chapter-08-production/README.md",
     "language_code": "tl"
   },
   "docs/chapter-08-production/production-ai-practices.md": {
-    "original_hash": "9fbedacd6668e71b42c90685832ae72c",
-    "translation_date": "2026-11-16T22:47:50+00:00",
+    "original_hash": "8f47717d00ec2a6a5701bab28ecceaffa0d2218d1506fee70dc254bf718aafab",
+    "translation_date": "2026-12-20T14:05:20+00:00",
     "source_file": "docs/chapter-08-production/production-ai-practices.md",
     "language_code": "tl"
   },
   "examples/README.md": {
-    "original_hash": "55ebabb511ae0cd2fb23c899b4dc8839",
-    "translation_date": "2026-11-09T17:16:10+00:00",
+    "original_hash": "5914ba7b15d5979dc3f762cf360e2c166c88e823057547a5bc8f429a5071d79d",
+    "translation_date": "2026-12-20T14:05:08+00:00",
     "source_file": "examples/README.md",
     "language_code": "tl"
   },
+  "examples/VALIDATION.md": {
+    "original_hash": "72b8680dbd0a6efb97109825a61ca4f32dcc8ae94a5ae83cb01ac3bfbbe443fb",
+    "translation_date": "2026-12-20T14:22:57+00:00",
+    "source_file": "examples/VALIDATION.md",
+    "language_code": "tl"
+  },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-    "translation_date": "2026-11-09T18:06:35+00:00",
+    "original_hash": "c9f26ff04a800fe1d9b338af59e7b19860e792fea651c0fd13d8b112a83c6349",
+    "translation_date": "2026-12-20T14:17:17+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "tl"
   },
   "examples/container-app/README.md": {
-    "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
-    "translation_date": "2026-11-09T18:02:18+00:00",
+    "original_hash": "fe7d69173e9385115320983d078eb918ea732d671a028a6d9d5a9a6fee2b3720",
+    "translation_date": "2026-12-20T14:09:44+00:00",
     "source_file": "examples/container-app/README.md",
     "language_code": "tl"
   },
   "examples/container-app/microservices/README.md": {
-    "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
-    "translation_date": "2026-11-09T18:08:40+00:00",
+    "original_hash": "735816d8ef5e28e97f2c4dd2599f441b18347582688d39e4a6355fadc588e62a",
+    "translation_date": "2026-12-20T14:18:44+00:00",
     "source_file": "examples/container-app/microservices/README.md",
     "language_code": "tl"
   },
   "examples/container-app/simple-flask-api/README.md": {
-    "original_hash": "d2c0058a4aae34b96af91eeec3240cfe",
-    "translation_date": "2026-11-09T18:09:10+00:00",
+    "original_hash": "69cd7a918fb378b6c0dd3021d1b1bd0ae3fd596e76862068d41f1b042d16a391",
+    "translation_date": "2026-12-20T14:19:20+00:00",
     "source_file": "examples/container-app/simple-flask-api/README.md",
     "language_code": "tl"
   },
   "examples/database-app/README.md": {
-    "original_hash": "6e4a05002613f86826171566f2b9a78f",
-    "translation_date": "2026-11-09T18:05:21+00:00",
+    "original_hash": "80637f4e1d90ff854e954123439156496830adfc7fdf8bea6174216227d19364",
+    "translation_date": "2026-12-20T14:15:09+00:00",
     "source_file": "examples/database-app/README.md",
     "language_code": "tl"
   },
   "examples/microservices/README.md": {
-    "original_hash": "62069bbc3d30c8355d43d08026ad2ec8",
-    "translation_date": "2026-11-09T18:03:10+00:00",
+    "original_hash": "dd99c81c0a422d7f176f7c621a944f691dac2f696db50ac80f682124a64ee139",
+    "translation_date": "2026-12-20T14:11:13+00:00",
     "source_file": "examples/microservices/README.md",
     "language_code": "tl"
   },
   "examples/retail-multiagent-arm-template/README.md": {
-    "original_hash": "80936e5750a2fff54e85231c0053f6ff",
-    "translation_date": "2026-11-09T18:02:56+00:00",
+    "original_hash": "5d2bd694a1223b8d45124fe5bc53bf625f3ce15427cf8a6ee3c43a85c0ae2082",
+    "translation_date": "2026-12-20T14:11:12+00:00",
     "source_file": "examples/retail-multiagent-arm-template/README.md",
     "language_code": "tl"
   },
   "examples/retail-scenario.md": {
-    "original_hash": "27369f6dd209756c431fe90643aec680",
-    "translation_date": "2026-11-09T17:17:03+00:00",
+    "original_hash": "85d9ff3caf05714f28a20fbe6d31c1158185744456c21b318ba8207b2c64ae88",
+    "translation_date": "2026-12-20T14:05:09+00:00",
     "source_file": "examples/retail-scenario.md",
     "language_code": "tl"
   },
   "resources/cheat-sheet.md": {
-    "original_hash": "48c1c3c2e2e9d6cd67232d606634a40b",
-    "translation_date": "2026-11-22T16:32:20+00:00",
+    "original_hash": "89ff13f0919d9a7630bf3220496d5744a34ec1278741780415ab85ec61e626c3",
+    "translation_date": "2026-12-20T14:04:22+00:00",
     "source_file": "resources/cheat-sheet.md",
     "language_code": "tl"
   },
   "resources/faq.md": {
-    "original_hash": "1f8cb1cf82acc313df97672ab50bda52",
-    "translation_date": "2026-11-16T22:39:01+00:00",
+    "original_hash": "82bc2c91881ad7ff5d51b1639a4fcbc404d5f426cdb2104f4e3c08cbfe852cfc",
+    "translation_date": "2026-12-20T14:01:50+00:00",
     "source_file": "resources/faq.md",
     "language_code": "tl"
   },
   "resources/glossary.md": {
-    "original_hash": "8cd3c5fbea5f5311a1b910d82bdd6805",
-    "translation_date": "2026-11-09T17:09:56+00:00",
+    "original_hash": "3f1e09c6891ed082f87713fa94c649cf172b50888c82aac985e77c33527e7b1d",
+    "translation_date": "2026-12-20T14:01:50+00:00",
     "source_file": "resources/glossary.md",
     "language_code": "tl"
   },
   "resources/study-guide.md": {
-    "original_hash": "01c1623df4017722e09e7293cf75a45c",
-    "translation_date": "2026-11-16T22:40:57+00:00",
+    "original_hash": "9bcb5375b341aafa9d78b405100990e4f9b37ae339e2d5b47524ab35c1f67344",
+    "translation_date": "2026-12-20T14:04:21+00:00",
     "source_file": "resources/study-guide.md",
     "language_code": "tl"
   },
   "workshop/README.md": {
-    "original_hash": "75fb5dac7deab10a5d8c26dbc4ca19cf",
-    "translation_date": "2026-11-09T17:15:18+00:00",
+    "original_hash": "26f30984c2c528dd48004c01a367b63506a6096b10ed67a5136559f1adf2c0ad",
+    "translation_date": "2026-12-20T14:04:23+00:00",
     "source_file": "workshop/README.md",
     "language_code": "tl"
   },
   "workshop/docs/index.md": {
-    "original_hash": "a1cbc39623d29f76aefe40099c5c890e",
-    "translation_date": "2026-11-09T17:58:26+00:00",
+    "original_hash": "7031258edda882a2f800f26e6c0c0ea3544175acd250d941bf51e597a4ad4bb6",
+    "translation_date": "2026-12-20T14:07:59+00:00",
     "source_file": "workshop/docs/index.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/0-Introduction.md": {
-    "original_hash": "c0c0378ad0a6a3a12a7d11fcf80fc736",
-    "translation_date": "2026-02-11T13:51:32+00:00",
+    "original_hash": "40228cd7e901881583ac94bf4d134736c7694f77ae626e2dc411ee74952959df",
+    "translation_date": "2026-12-20T14:08:11+00:00",
     "source_file": "workshop/docs/instructions/0-Introduction.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "f20b004501b01555b17f29e9efa804c6",
-    "translation_date": "2026-12-10T14:41:12+00:00",
+    "original_hash": "892f3e76b93c262e66ff9019e1d0af21cbcc0b4db431a823b0b67cd5e739d41c",
+    "translation_date": "2026-12-20T14:08:02+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/2-Validate-AI-Template.md": {
-    "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
-    "translation_date": "2026-12-10T14:40:09+00:00",
+    "original_hash": "3c4974ef260e523d3c78f67409f2a52fe411a9aa52ff7fcae54a9b9d2bb432d0",
+    "translation_date": "2026-12-20T14:08:00+00:00",
     "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/3-Deconstruct-AI-Template.md": {
-    "original_hash": "21fe23b8de674098843df9b0164f9bdd",
-    "translation_date": "2026-12-10T14:42:22+00:00",
+    "original_hash": "250b73939ca643eca0ad13eae516df3850a8cfd83cc56fb5a19cb9f69857d6c0",
+    "translation_date": "2026-12-20T14:08:03+00:00",
     "source_file": "workshop/docs/instructions/3-Deconstruct-AI-Template.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/4-Configure-AI-Template.md": {
-    "original_hash": "0a7300cae9a93a40e4836af62f277bff",
-    "translation_date": "2026-12-10T14:40:39+00:00",
+    "original_hash": "aeec276dfd5f11d6e77f7613ebf8c5bd0bec48f8b895d323189597ffc0385e8b",
+    "translation_date": "2026-12-20T14:08:01+00:00",
     "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/5-Customize-AI-Template.md": {
-    "original_hash": "f69fee352c338ad5d49112408910a0a1",
-    "translation_date": "2026-12-10T14:42:18+00:00",
+    "original_hash": "6ade7bddb55841aac8cb1d07500e16125aea27be16516c9d43669f68af206586",
+    "translation_date": "2026-12-20T14:08:02+00:00",
     "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/6-Teardown-Infrastructure.md": {
-    "original_hash": "b57566ff4c0aa41b71466064ed131d1c",
-    "translation_date": "2026-12-10T14:42:38+00:00",
+    "original_hash": "853429d6370ff9f53e9f2978ccb7808fad8729feb06d7d94da5ed5e0203d8975",
+    "translation_date": "2026-12-20T14:08:11+00:00",
     "source_file": "workshop/docs/instructions/6-Teardown-Infrastructure.md",
     "language_code": "tl"
   },
   "workshop/docs/instructions/7-Wrap-up.md": {
-    "original_hash": "22f0fbf7858d34354c39f82f1244a388",
-    "translation_date": "2026-12-10T14:40:31+00:00",
+    "original_hash": "b6a9fee7e408bebc5d29a59ed7360fcb5a951e33a00d0620c4a3daffca994545",
+    "translation_date": "2026-12-20T14:08:01+00:00",
     "source_file": "workshop/docs/instructions/7-Wrap-up.md",
     "language_code": "tl"
   }

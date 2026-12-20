@@ -1,40 +1,42 @@
-# פרק 1: יסוד והתחלה מהירה
+# פרק 1: יסודות והתחלה מהירה
 
-**📚 קורס**: [AZD למתחילים](../../README.md) | **⏱️ משך**: 75-120 דקות כולל הפריסה הראשונה; תרגילים נוספים אורכים יותר | **⭐ רמת קושי**: מתחילים
+**📚 קורס**: [AZD למתחילים](../../README.md) | **⏱משך**: 75–120 דקות, כולל הפריסה הראשונה; התרגילים הנוספים אורכים יותר | **⭐ רמת קושי**: מתחילים
 
 ---
 
 ## סקירה כללית
 
-פרק זה מציג את יסודות Azure Developer CLI (azd). תלמדו את המושגים הבסיסיים, תתקינו את הכלים ותפריסו את היישום הראשון שלכם לענן Azure.
+בפרק זה נכיר את Azure Developer CLI (azd) ואת יסודותיו. נלמד מושגי יסוד, נתקין את הכלים ונפרוס את היישום הראשון שלנו ב-Azure.
 
-> יעד סקירת פקודות והגדרות: `azd 1.37.2` (נובמבר 2026). פריסת Azure חיה לא התבצעה במהלך הסקירה.
+> **היקף הבדיקה:** פקודות הפרק נבדקו מול `azd 1.37.2` בנובמבר.
+> האימות הנפרד של [דוגמאות מדצמבר](../../examples/VALIDATION.md) משתמש ב-
+> `azd 1.40.2` וכולל בדיקות Azure חיות נבחרות, ולא את כל מקטעי השיעורים.
 
-## מטרות הלמידה
+## יעדי הלמידה
 
-בסיום פרק זה, תוכלו:
-- להבין מהו Azure Developer CLI ואיך הוא שונה מ- Azure CLI
+בסיום הפרק תוכלו:
+- להבין מהו Azure Developer CLI ובמה הוא שונה מ-Azure CLI
 - להתקין ולהגדיר את AZD בפלטפורמה שלכם
-- לפרוס את היישום הראשון שלכם ל-Azure באמצעות `azd up`
-- לנקות משאבים עם `azd down`
+- לפרוס את היישום הראשון שלכם ב-Azure באמצעות `azd up`
+- לנקות את המשאבים באמצעות `azd down`
 
 ---
 
 ## 📚 שיעורים
 
-| מספר | שיעור | תיאור | זמן |
+| # | שיעור | תיאור | זמן |
 |---|--------|-------------|------|
-| 1 | [יסודות AZD](azd-basics.md) | מושגים בסיסיים, מונחים ומבנה הפרויקט | 15 דקות |
-| 2 | [התקנה והגדרה](installation.md) | מדריכים מותאמים לפלטפורמה | 10 דקות |
-| 3 | [הפרויקט הראשון שלך](first-project.md) | מעשי: פריסת אפליקציית ווב ל-Azure | 20 דקות |
-| 4 | [הבא את האפליקציה שלך](bring-your-own-app.md) | הוספת azd לפרויקט קיים שיש לך | 15 דקות |
-| 5 | [מכולות פיתוח וקודספייס](dev-containers.md) | סביבות azd לשחזור באמצעות מכולות פיתוח | 15 דקות |
+| 1 | [יסודות AZD](azd-basics.md) | מושגי יסוד, מונחים ומבנה הפרויקט | 15 דקות |
+| 2 | [התקנה והגדרה](installation.md) | מדריכי התקנה ייעודיים לכל פלטפורמה | 10 דקות |
+| 3 | [הפרויקט הראשון שלכם](first-project.md) | התנסות מעשית: פריסת אפליקציית אינטרנט ב-Azure | 20 דקות |
+| 4 | [הביאו אפליקציה משלכם](bring-your-own-app.md) | הוספת azd לפרויקט קיים שלכם | 15 דקות |
+| 5 | [מכולות פיתוח ו-Codespaces](dev-containers.md) | סביבות azd שניתן לשחזר באמצעות מכולות פיתוח | 15 דקות |
 
 ---
 
-## ✅ התחילו כאן: אמתו את ההגדרה שלכם
+## ✅ התחילו כאן: אימות ההגדרה
 
-לפני שתתחילו, ודאו שהמחשב המקומי שלכם מוכן לתבנית פרק 1:
+לפני שמתחילים, ודאו שהמחשב המקומי שלכם מוכן לתבנית של פרק 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@
 bash ./validate-setup.sh
 ```
 
-אם הסקריפט מדווח על כלים חסרים, תקנו אותם תחילה ואז המשיכו בפרק.
+אם הסקריפט מדווח על כלים חסרים, התקינו אותם תחילה ורק אז המשיכו בפרק.
 
 ---
 
 ## 🚀 התחלה מהירה
+
+הריצו את פקודות Bash האלה משורש המאגר, כאשר Docker פועל. השתמשו ב-
+דוגמת Flask המקומית המתוחזקת; תבניות todo הישנות הועברו לארכיון.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+תגובה צפויה לבדיקת תקינות: HTTP 200 עם `"status": "healthy"`. היעזרו ב-
+[מדריך הדוגמה](../../../../examples/container-app/simple-flask-api) לבדיקות CRUD.
+ודאו שהמשאבים הוסרו ב-Azure; אל תשתמשו באפשרויות force או purge כברירת מחדל.
 
 ---
 
 ## ✅ קריטריוני הצלחה
 
-לאחר שתסיימו פרק זה, תוכלו:
+בסיום הפרק תוכלו:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,14 +101,14 @@ azd down --force --purge # Cleans up resources
 
 | כיוון | פרק |
 |-----------|---------|
-| **הבא** | [פרק 2: פיתוח מונחה AI](../chapter-02-ai-development/README.md) |
-| **דלג אל** | [פרק 3: הגדרות](../chapter-03-configuration/README.md) |
+| **הבא** | [פרק 2: פיתוח בגישת AI תחילה](../chapter-02-ai-development/README.md) |
+| **דילוג אל** | [פרק 3: הגדרות](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 משאבים קשורים
 
-- [גליון פקודות](../../resources/cheat-sheet.md)
+- [דף עזר לפקודות](../../resources/cheat-sheet.md)
 - [שאלות נפוצות](../../resources/faq.md)
 - [מילון מונחים](../../resources/glossary.md)
 

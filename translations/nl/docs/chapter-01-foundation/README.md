@@ -1,21 +1,23 @@
-# Hoofdstuk 1: Basis & Snelle Start
+# Hoofdstuk 1: Fundamenten en snel aan de slag
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 75-120 minuten inclusief de eerste implementatie; extra oefeningen duren langer | **⭐ Moeilijkheidsgraad**: Beginner
+**📚 Cursus**: [AZD voor beginners](../../README.md) | **⏱️ Duur**: 75-120 minuten inclusief de eerste implementatie; aanvullende oefeningen duren langer | **⭐ Complexiteit**: Beginnersniveau
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk introduceert de basisprincipes van Azure Developer CLI (azd). Je leert kernconcepten, installeert de tools, en zet je eerste applicatie in Azure uit.
+In dit hoofdstuk maak je kennis met Azure Developer CLI (azd) en de basisprincipes ervan. Je leert de belangrijkste concepten, installeert de tools en implementeert je eerste toepassing in Azure.
 
-> Doel van de opdracht- en configuratiereview: `azd 1.37.2` (november 2026). Live Azure provisioning werd tijdens de review niet uitgevoerd.
+> **Reikwijdte van de controle:** De opdrachten in dit hoofdstuk zijn gecontroleerd aan de hand van `azd 1.37.2` in november.
+> De afzonderlijke [validatie van het voorbeeld in december](../../examples/VALIDATION.md) gebruikt
+> `azd 1.40.2` en bevat een selectie van live controles in Azure, niet elk lesfragment.
 
 ## Leerdoelen
 
-Door dit hoofdstuk te voltooien, zul je:
-- Begrijpen wat Azure Developer CLI is en hoe het verschilt van Azure CLI
-- AZD op jouw platform installeren en configureren
-- Je eerste applicatie naar Azure implementeren met `azd up`
+Na het voltooien van dit hoofdstuk kun je:
+- Begrijpen wat Azure Developer CLI is en waarin het verschilt van Azure CLI
+- AZD op je platform installeren en configureren
+- Je eerste toepassing implementeren in Azure met `azd up`
 - Resources opruimen met `azd down`
 
 ---
@@ -24,17 +26,17 @@ Door dit hoofdstuk te voltooien, zul je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [AZD Basisprincipes](azd-basics.md) | Kernconcepten, terminologie en projectstructuur | 15 min |
-| 2 | [Installatie & Setup](installation.md) | Platform-specifieke installatiehandleidingen | 10 min |
-| 3 | [Je Eerste Project](first-project.md) | Praktijk: Implementeer een webapp naar Azure | 20 min |
-| 4 | [Gebruik Je Eigen App](bring-your-own-app.md) | Voeg azd toe aan een bestaand project dat je al hebt | 15 min |
-| 5 | [Dev Containers & Codespaces](dev-containers.md) | Reproduceerbare azd-omgevingen met dev containers | 15 min |
+| 1 | [AZD-basisprincipes](azd-basics.md) | Kernconcepten, terminologie en projectstructuur | 15 min |
+| 2 | [Installatie en configuratie](installation.md) | Installatiehandleidingen per platform | 10 min |
+| 3 | [Je eerste project](first-project.md) | Praktijkoefening: een web-app implementeren in Azure | 20 min |
+| 4 | [Je eigen app gebruiken](bring-your-own-app.md) | azd toevoegen aan een bestaand project | 15 min |
+| 5 | [Dev-containers en Codespaces](dev-containers.md) | Reproduceerbare azd-omgevingen met dev-containers | 15 min |
 
 ---
 
-## ✅ Begin Hier: Verifieer Je Setup
+## ✅ Begin hier: controleer je configuratie
 
-Voordat je begint, bevestig dat je lokale machine klaar is voor de template van hoofdstuk 1:
+Controleer voordat je begint of je lokale computer klaar is voor de sjabloon uit hoofdstuk 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Voordat je begint, bevestig dat je lokale machine klaar is voor de template van 
 bash ./validate-setup.sh
 ```
 
-Als het script ontbrekende tools meldt, los die dan eerst op en ga daarna verder met het hoofdstuk.
+Als het script ontbrekende tools meldt, installeer die dan eerst en ga daarna verder met het hoofdstuk.
 
 ---
 
-## 🚀 Snelle Start
+## 🚀 Snel aan de slag
+
+Voer deze Bash-opdrachten uit vanuit de hoofdmap van de repository terwijl Docker actief is. Gebruik het
+onderhouden lokale Flask-voorbeeldproject; de oudere todo-sjablonen zijn gearchiveerd.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Verwachte health-respons: HTTP 200 met `"status": "healthy"`. Volg de
+[handleiding bij het voorbeeld](../../../../examples/container-app/simple-flask-api) voor CRUD-controles.
+Controleer in Azure of de resources zijn verwijderd; gebruik force of purge niet standaard.
 
 ---
 
 ## ✅ Succescriteria
 
-Na het voltooien van dit hoofdstuk zou je in staat moeten zijn om:
+Na het voltooien van dit hoofdstuk kun je:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Richting | Hoofdstuk |
 |-----------|---------|
-| **Volgende** | [Hoofdstuk 2: AI-First Development](../chapter-02-ai-development/README.md) |
+| **Volgende** | [Hoofdstuk 2: AI-first ontwikkeling](../chapter-02-ai-development/README.md) |
 | **Overslaan naar** | [Hoofdstuk 3: Configuratie](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Gerelateerde Bronnen
+## 📖 Gerelateerde bronnen
 
-- [Command Cheat Sheet](../../resources/cheat-sheet.md)
-- [FAQ](../../resources/faq.md)
-- [Glossarium](../../resources/glossary.md)
+- [Spiekbrief met opdrachten](../../resources/cheat-sheet.md)
+- [Veelgestelde vragen](../../resources/faq.md)
+- [Woordenlijst](../../resources/glossary.md)
 
 ---
 

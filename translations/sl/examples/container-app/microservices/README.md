@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Katalog izdelkov vsebuje pet fiksnih izdelkov v pomnilniku. Ni **obdelovalcev POST, 
@@ -29,10 +29,10 @@ za avtorizacijo aplikacije.
 
 ## Predpogoji
 
-Najprej dokončajte [samostojni Flask API](../../../../../examples/container-app/simple-flask-api).
-Namestite trenutno stabilno različico azd (objavljena različica ob pregledu: 1.37.2), Azure CLI
-in Docker z zaganjanim demonom. Potrebujete Azure naročnino, dovoljenja za ustvarjanje
-virov in regionalno kvoto za Container Apps.
+Dokončajte [enotni API v Flasku](../../../../../examples/container-app/simple-flask-api) najprej.
+Namestite trenutno stabilno različico azd (preverjena izdaja na dan 10. 12. 2026: 1.40.1), Azure CLI,
+in Docker z zagnanim demonom. Potrebujete naročnino na Azure, dovoljenja za ustvarjanje virov
+in dodeljevanje vlog ter regionalno kvoto za Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ potegniti neobstoječih slik iz praznega registra. Moduli Bicep za posamezne sto
 in datoteke s parametri zamenjajo s slikanimi slikami in vhodnimi točkami/preizkusi aplikacij med
 `azd deploy`. Glavni parametri ohranijo objavljena imena slik za kasnejše zagotavljanje.
 
+Za integracijo ostajajo glavni vhodi `environmentName`, `location`,
+`apiGatewayImage`, in `productServiceImage`.
+`SERVICE_API_GATEWAY_IMAGE_NAME` in `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Parametri storitve uporabljajo `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, in `PRODUCT_SERVICE_HOST` izhode. Končna točka registra
+je `AZURE_CONTAINER_REGISTRY_ENDPOINT`; javna končna točka za preverjanje je
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` je notranji URL HTTPS.
+Uporabnik ne posreduje novih poverilnic ali parametrov za vzpostavitev.
+
 ## Storitve in omrežje
 
 | Storitev | Izpostavljene končne točke | Privzeti viri |
@@ -85,9 +95,11 @@ preusmeril, HTTPS pa ustreza konfiguriranemu vhodu. Kratko DNS ime mora ustrezat
 **dejanskemu imenu Container App**, ne logičnemu ključu storitve `product-service`.
 Ne poskušajte neposredno poklicati notranjega URL-ja iz vašega prenosnika.
 
-Prehod ima petsekundni časovni potek za klice izdelka. Manjkajoče ID-je izdelkov
-posreduje kot 404; napake pri prenosu/ostale napake zalednega sistema vrnejo 503. Prehod
-`/health` preverja samo prehod, ne pa zaledne razpoložljivosti.
+Prehod ima pri klicih za izdelke petsekundno časovno omejitev. Manjkajoči ID-ji izdelkov
+se obravnavajo kot 404; napake pri prenosu/druge napake zalednega sistema vrnejo 503. Prehod
+`/health` preverja samo prehod, ne pa razpoložljivosti zalednega sistema.
+Odgovori ne razkrivajo naslovov zalednih sistemov ali podrobnosti izjem. Nepravilno oblikovan JSON
+vrne 400, preveliko telo JSON vrne 413, neznane poti pa vrnejo JSON 404.
 
 ## Datoteke in konfiguracija
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Slika Node uporablja Node 22; slika Python pa Python 3.11. Oba se povežeta na
-`0.0.0.0`. Vhod/preizkusi uporabljajo vrata 8080 (prehod) oziroma 8000 (izdelek).
+Slika Node uporablja Node 26 LTS; slika Python uporablja Python 3.15, ki izpolnjuje
+Microsoft OpenTelemetry 1.6.0 `Python >=3.10` zahteve.
+`0.0.0.0`./Preverjanja Ingress uporabljajo vrata 8080 (prehod) in 8000 (izdelek), oziroma.
+Zasebni prenosi slik uporabljajo ločene upravljane identitete z obsegom, omejenim na register `AcrPull`,
+ne gesel skrbnika registra. Skrbniški račun registra je onemogočen.
+
+Za regresijske teste izvorne kode lokalno uporabite Python 3.15 in Node.js 26.12.1 ali novejšo izdajo 26.x:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Pričakovano: uspešno prestanih šest testov izdelka in osem rezultatov testov Node. Testi prehoda
+preizkušajo lokalno testno zaledno storitev, vključno s časovno omejitvijo, prekinitvijo povezave, napako 500 zaledne storitve,
+napako 404, neveljavnimi ID-ji, nepravilno oblikovanim JSON-om in prevelikim vhodom. Ne potrebujejo poverilnic za Azure.
+Regresijski testi z omogočeno telemetrijo preizkušajo tudi prave SDK-je v novih
+procesih, pri čemer lokalno zajemajo razpone, namesto da bi jih pošiljali v Azure.
+Oglejte si [vodnik za različice in teste HTTP](../README.md#versions-and-local-regression-checks)
+za natančne stabilne izdaje, uradne vire in izbirne argumente gradnje z zrcalom paketov.
 
 ## Lokalni razvoj z Dockerjem
 
@@ -129,9 +164,10 @@ iz ene posode, da dosežete drugo**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` odpre pogled portala; ne pretaka dnevniških zapisov terminala.
-Node SDK zbira zahteve/odvisnosti prehoda. Pythonov `AzureLogHandler`
-izvozi **sledi dnevnikov**, ne samodejnih Flask zahtev, SQL odvisnosti ali celotnih
-distribuiranih sledi. OpenCensus je zastareli SDK; raje uporabite Azure Monitor OpenTelemetry,
-ko razširite ta vzorec.
+`azd monitor --logs` odpre pogled portala; ne pretaka dnevnikov terminala.
+SDK za Node se mora zagnati **preden se naložita Express in Axios**. Application
+Insights 3.17.1 podpira preizkušeno okolje izvajanja Node.js 26.15.0 (razpon njegovega mehanizma Node 26
+je `^26.12.1`). Nadomestitve npm namerno ohranjajo njegov izvoznik na
+`1.0.0-beta.47`, kar ustreza odvisnosti Azure Monitor 1.21.0, in API-ju OpenTelemetry
+na `1.9.1`, znotraj razpona vrstnikov SDK 2.x. Izvoznik `beta.48` uvede odvisnosti SDK 3.x
+odvisnosti; dovoljevanje obeh generacij API-ja v tem grafu je povzročilo napake pri registraciji
+in ponudnika sledenja, ki ne počne ničesar. Te omejitve združljivosti ohranite, dokler
+posodobitev SDK-ja ne prestane regresijskega preizkusa omogočene telemetrije.
+Prepis instrumentacije HTTP določa različico `@opentelemetry/instrumentation-http` na
+`0.222.0` za odpravo [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Ta izdaja odstrani znane občutljive parametre poizvedbe, kot so podpisani URL-ji, katerih
+poverilnice se odstranijo iz prihajajočih razponov zahtevkov. Telemetrijska regresijska preverba preverja to redakcijo, hkrati pa ohranja neobčutljive parametre poizvedbe.
+to redakcijo, hkrati pa ohranja neobčutljive parametre poizvedbe.
+
+Node SDK zbira zahteve prehoda/in odvisnosti. Python uporablja podprto
+`microsoft-opentelemetry` distribucijo, ne opuščenega OpenCensus. Preden se ustvari Flask,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+nastavi samodejno instrumentacijo zahtev Flask, instrumentacijo podprtih odvisnosti
+in dnevnike aplikacije. Uvozite `Flask` **po** tem klicu: instrumentator
+zamenja `flask.Flask`, zato prejšnji `from flask import Flask`
+ohrani neinstrumentiran razred, tudi če beleženje in odvisnosti HTTP delujejo.
+Distribucija prebere
+`APPLICATIONINSIGHTS_CONNECTION_STRING` iz okolja, vbrizgano kot
+skrivnost Container Apps, ki jo vbrizga Bicep. Telemetrijski izvoznik se ne zažene, ko te vrednosti
+ni, zato lokalni testi delujejo brez povezave. Instrumentacija Node in Pythona bi morala
+posredovati standardni kontekst sledenja; vnos v Azure in korelacijo med storitvami
+je še treba preveriti pri uvajanju.
+
+Dohodne HTTP SERVER sledi bi morale zapolniti `requests`; odhodne HTTP CLIENT
+sledi zapolnijo `dependencies`. Python `logger.info` sporočila zapolnijo `traces`,
+ne `requests`, tudi kadar njihovo besedilo pravi »Request«. Sporočila prehoda `console.log`
+ostanejo dnevniki stdout; telemetrija konzole ni omogočena. Vzorčenje in
+zakasnitev pri vnosu pomenita, da te tabele nimajo nujno enakega števila vrstic.
+Če `OTEL_SERVICE_NAME` ni nastavljena, se uporabi nadomestna vloga, kot je
+`unknown_service:python3.15`; to samo po sebi ne pomeni, da sledenje zahtevam ne deluje.
+Ta spremenljivka izvajalnega okolja trenutno ni vbrizgana z Bicep niti preslikana iz azd env.
 
 V Application Insights Logs ustvarjajte zahteve in preglejte:
 
@@ -234,20 +302,24 @@ ure replik, zahteve, register in zadrževanje dnevnikov v
 [Azure ceniku](https://azure.microsoft.com/pricing/calculator/).
 Učinkovito izbrišite učne vire.
 
-Proizvodno delo vključuje preverjanje pristnosti/avtorizacije, obsegane upravljane identitete,
-trajne podatke, preverjanje vnosa/odziva, podprto instrumentiranje opazovanja,
-obremenitvene/napake teste, CI/CD, opozorila in postopke obnovitve. Dodajanje storitve naročila,
-vrste ali baze podatkov je ločena implementacijska naloga, ne končana
-vaja ali funkcija, ki je že tukaj na voljo.
+Delo v produkcijskem okolju vključuje preverjanje pristnosti/in avtorizacijo, upravljane identitete z omejenim obsegom,
+trajne podatke, vhodno/in izhodno preverjanje veljavnosti, preverjanje opazljivosti,
+obremenitveno/in testiranje odpovedi, CI/in CD, opozorila ter postopke obnovitve. Dodajanje naročila
+storitve, čakalne vrste ali podatkovne zbirke je ločena izvedbena naloga, ne dokončana
+vaja ali funkcija, ki je že na voljo tukaj.
 
 ## Odpravljanje težav in čiščenje
 
-- **Slika ni najdena med prvo zagonom:** bootstrap naj uporablja javno sliko;
-  preverite privzete glavne parametre slike in preslikave modulov namestitve.
-- **503 izdelkov:** preverite dnevnike izdelka, revizijo slike in vbrizgan notranji URL HTTPS.
-- **404 nepričakovana pot:** API za izdelek je samo za branje; preverite pot, ne neobstoječega upravljalnika CRUD.
-- **Brez telemetrije:** preglejte povezovalne nize med izvajanjem, ne da bi jih razkrivali, in
-  dovolite zamudo vnosa. Pythonove tabele zahtev niso napolnjene z njegovim upravljalcem dnevnikov.
+- **Slika ni bila najdena med prvo pripravo:** zagonski postopek naj uporabi javno sliko;
+  preverite privzete vrednosti parametra glavne slike in preslikave modula za uvajanje.
+- **Izdelki z napako 503:** preverite dnevnike izdelka, revizijo slike in vstavljeni interni URL HTTPS.
+- **404 – nepričakovana pot:** API izdelka je samo za branje; preverite pot, ne neobstoječega obdelovalnika CRUD.
+- **Brez telemetrije:** preglejte nize povezav med izvajanjem, ne da bi jih razkrili, in
+  upoštevajte zakasnitev pri sprejemu podatkov. Pred zagonom potrdite, da je spremenljivka okolja z nizom povezave
+  prisotna; pri lokalnih zagonih je telemetrija namerno onemogočena.
+  Ohranite zagon SDK pred uvozi ogrodja in namestite potrjeno datoteko z zaklenjenimi različicami
+  z `npm ci`; različne generacije API-ja OpenTelemetry lahko neopazno onemogočijo ponudnika
+  Node. Zapisovanje zgolj sledi ne dokazuje instrumentacije zahtev Flask.
 
 Iz tega imenika vzorca:
 

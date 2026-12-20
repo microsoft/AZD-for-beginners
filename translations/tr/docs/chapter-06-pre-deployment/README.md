@@ -1,23 +1,26 @@
-# Bölüm 6: Dağıtımdan Önce Planlama ve Doğrulama
+# Bölüm 6: Dağıtım Öncesi Planlama ve Doğrulama
 
-**📚 Kurs**: [Yeni Başlayanlar için AZD](../../README.md) | **⏱️ Süre**: 2-4 saat okuma; uyarlanmış laboratuvarlar için ek süre | **⭐ Zorluk**: Orta-Seviye–İleri
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱Süre**: 2-4 saat okuma; uyarlanmış laboratuvarlar için ek süre | **⭐ Karmaşıklık**: Orta-İleri
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm, uygulamanızı dağıtmadan önce temel planlama ve doğrulama adımlarını kapsar. Doğru kapasite planlaması, SKU seçimi ve ön kontrollerle maliyetli hatalardan kaçınmayı öğrenin.
+Bu bölümde, uygulamanızı dağıtmadan önce atmanız gereken temel planlama ve doğrulama adımları ele alınır. Doğru kapasite planlaması, SKU seçimi ve dağıtım öncesi kontrollerle maliyetli hatalardan kaçınmayı öğrenin.
 
-> Yayınlanmış `azd 1.37.2` referansına karşı kontrol edilmiş komut rehberi. Bulut dağıtımları gerçekleştirilmedi. Uzun dersler, tamamlanmış yerel dağıtım projeleri değil, örnek parçalardan oluşmaktadır.
+> **İnceleme kapsamı:** Bölümdeki komut yönergeleri, `azd 1.37.2`
+> Kasım ayında gözden geçirildi. Ayrı [Aralık ayı örnek doğrulaması](../../examples/VALIDATION.md)
+> şunu kullanır: `azd 1.40.2` ve önizlemelerin ve kotanın kapasite rezervasyonu olmadığını gösterir. Daha uzun ders parçaları eksiksiz dağıtım projeleri değildir.
+> Daha uzun ders parçaları eksiksiz dağıtım projeleri değildir.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak şunları yapabileceksiniz:
-- Dağıtımdan önce ön kontrolleri çalıştırmak
-- Kapasite planlaması yapmak ve kaynak gereksinimlerini tahmin etmek
-- Maliyet optimizasyonu için uygun SKU'ları seçmek
+Bu bölümü tamamladığınızda şunları yapabileceksiniz:
+- Dağıtımdan önce dağıtım öncesi kontrolleri çalıştırmak
+- Kapasiteyi planlamak ve kaynak gereksinimlerini tahmin etmek
+- Maliyetleri optimize etmek için uygun SKU'ları seçmek
 - İzleme için Application Insights'ı yapılandırmak
-- Çoklu ajan koordinasyon desenlerini ve bunların dağıtım gereksinimlerini anlamak
+- Çoklu ajan koordinasyon kalıplarını ve bunların dağıtım gereksinimlerini anlamak
 
 ---
 
@@ -25,11 +28,11 @@ Bu bölümü tamamlayarak şunları yapabileceksiniz:
 
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
-| 1 | [Ön Kontroller](preflight-checks.md) | Dağıtımdan önce yapılandırmayı doğrulama | 15 dk |
-| 2 | [Kapasite Planlaması](capacity-planning.md) | Kaynak gereksinimlerini tahmin etme | 20 dk |
-| 3 | [SKU Seçimi](sku-selection.md) | Uygun fiyatlandırma katmanlarını seçme | 15 dk |
-| 4 | [Application Insights](application-insights.md) | İzlemeyi yapılandırma | 20 dk |
-| 5 | [Koordinasyon Desenleri](coordination-patterns.md) | İleri seviye çoklu ajan orkestrasyon tasarımı | 60-75 dk |
+| 1 | [Dağıtım Öncesi Kontroller](preflight-checks.md) | Dağıtımdan önce yapılandırmayı doğrulama | 15 dakika |
+| 2 | [Kapasite Planlaması](capacity-planning.md) | Kaynak gereksinimlerini tahmin etme | 20 dakika |
+| 3 | [SKU Seçimi](sku-selection.md) | Uygun fiyatlandırma katmanlarını seçme | 15 dakika |
+| 4 | [Application Insights](application-insights.md) | İzlemeyi yapılandırma | 20 dakika |
+| 5 | [Koordinasyon Kalıpları](coordination-patterns.md) | Gelişmiş çoklu ajan orkestrasyonu tasarımı | 60-75 dakika |
 
 ---
 
@@ -51,41 +54,41 @@ azd env get-values
 
 ---
 
-## ☑️ Dağıtımdan Önce Kontrol Listesi
+## ☑️ Dağıtım Öncesi Kontrol Listesi
 
-### `azd provision` Öncesi
+### Öncesinde `azd provision`
 
-- [ ] Bölge için kota doğrulandı
+- [ ] Bölge kotası doğrulandı
 - [ ] SKU'lar uygun şekilde seçildi
 - [ ] Maliyet tahmini gözden geçirildi
-- [ ] İsimlendirme standardı tutarlı
+- [ ] Adlandırma kuralı tutarlı
 - [ ] Güvenlik/RBAC yapılandırıldı
 
-### `azd deploy` Öncesi
+### Öncesinde `azd deploy`
 
 - [ ] Ortam değişkenleri ayarlandı
-- [ ] Sırlar Key Vault'ta
+- [ ] Gizli bilgiler Key Vault'ta
 - [ ] Bağlantı dizeleri doğrulandı
-- [ ] Sağlık kontrolleri yapılandırıldı
+- [ ] Sağlık denetimleri yapılandırıldı
 
 ---
 
 ## 💰 SKU Seçim Kılavuzu
 
-| İş Yükü | Geliştirme | Üretim |
+| İş yükü | Geliştirme | Üretim |
 |----------|-------------|------------|
-| Container Apps | Tüketim | Ölçülen yük bazında tüketim veya özel iş yükü profili |
+| Container Apps | Tüketim | Ölçülen yüke bağlı olarak Tüketim veya ayrılmış iş yükü profili |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modelleri | Desteklenen kullanım bazlı dağıtım türü | Kullanım bazlı veya tahsis edilmiş throughput; model/bölgeye bağlı |
-| AI Search | Limitler dahilinde Ücretsiz/Temel | İndeks, replika ve sorgu yüküne göre Temel veya Standart katman |
+| Azure OpenAI modelleri | Desteklenen kullandıkça öde dağıtım türü | Kullandıkça öde veya sağlanan aktarım hızı; model/bölgeye bağlıdır |
+| AI Search | Ücretsiz/Sınırlar dahilinde Basic | Dizine, çoğaltmalara ve sorgu yüküne göre boyutlandırılmış Basic veya Standard katmanı |
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Gezinme
 
 | Yön | Bölüm |
 |-----------|---------|
-| **Önceki** | [Bölüm 5: Çoklu Ajan](../chapter-05-multi-agent/README.md) |
+| **Önceki** | [Bölüm 5: Çoklu Ajanlar](../chapter-05-multi-agent/README.md) |
 | **Sonraki** | [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/README.md) |
 
 ---

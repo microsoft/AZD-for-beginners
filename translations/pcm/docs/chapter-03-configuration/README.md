@@ -1,22 +1,24 @@
-# Chapter 3: Configuration & Authentication
+# Chapta 3: Configuration & Authentication
 
-**📚 Course**: [AZD For Beginners](../../README.md) | **⏱️ Duration**: 90-150 minutes wey include integration practice | **⭐ Complexity**: Intermediate
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Diureishon**: 90-150 minutes, include integration practice | **⭐ Complexity**: Intermediate
 
 ---
 
-## Overview
+## Ovaaview
 
-Dis chapter dey cover how to arrange environment configuration, authentication patterns, and security best practices for Azure Developer CLI deployments.
+Dis chapta cover environment configuration, authentication patterns, and security best practices for Azure Developer CLI deployments.
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Live Azure provisioning no run during review.
+> **Review scope:** Dem don review chapta commands against `azd 1.37.2` for November.
+> Di separate [December sample validation](../../examples/VALIDATION.md) dey use
+> `azd 1.40.2` and e include selected live Azure checks, no be every lesson fragment.
 
-## Learning Objectives
+## Wetín You Go Learn
 
-If you finish dis chapter, you go:
-- Master di AZD configuration hierarchy
+When you complete dis chapta, you go fit:
+- Sabi AZD configuration hierarchy well
 - Manage plenty environments (dev, staging, prod)
-- Implement secure authentication wit managed identities
-- Configure environment-specific settings
+- Set up secure authentication wit managed identities
+- Configure settings wey dey specific to each environment
 
 ---
 
@@ -24,14 +26,14 @@ If you finish dis chapter, you go:
 
 | # | Lesson | Description | Time |
 |---|--------|-------------|------|
-| 1 | [Configuration Guide](configuration.md) | How to setup and manage environment | 30 min |
+| 1 | [Configuration Guide](configuration.md) | Environment setup and management | 30 min |
 | 2 | [Authentication & Security](authsecurity.md) | Managed identity and RBAC patterns | 30 min |
 
 ---
 
 ## 🚀 Quick Start
 
-Run am from di root of an **already initialized azd application**, no di course repository. Use environment names wey nobody dey use if these ones don already dey.
+Run am from the root folder of one **azd application wey dem don initialize already**, no be from the course repository. Use environment names wey nobody don use if these ones already dey.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` na just example: e go affect infrastructure only if your template reason am well. Normal `azd env set` values dey save local local in plain text; no be secret for secure storage.
+`SKU_NAME` na example: e go affect infrastructure only if your template explicitly use am. Normal `azd env set` values dey save locally as plaintext; dem no be secure secret storage.
 
 ---
 
 ## 🔧 Configuration Hierarchy
 
-Make you keep three different configuration surfaces separate: global preferences (`azd config`), project structure (`azure.yaml`), and per-environment values (`azd env`). Flags go override only the settings wey dem really support; no be say any environment variable go just fit do overlay for `azure.yaml` or Bicep anyhow.
+Keep these three different configuration surfaces separate: global preferences (`azd config`)project structure (`azure.yaml`)and values for each environment (`azd env`). Flags go override only the settings wey dem actually support; no be every arbitrary environment variable dey overlay onto `azure.yaml` or Bicep.
 
 ---
 
@@ -86,14 +88,14 @@ az login
 
 | Direction | Chapter |
 |-----------|---------|
-| **Previous** | [Chapter 2: AI Development](../chapter-02-ai-development/README.md) |
-| **Next** | [Chapter 4: Infrastructure](../chapter-04-infrastructure/README.md) |
+| **Previous** | [Chapta 2: AI Development](../chapter-02-ai-development/README.md) |
+| **Next** | [Chapta 4: Infrastructure](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 Related Resources
 
-- [Pre-Deployment Checks](../chapter-06-pre-deployment/README.md)
+- [Checks Before Deployment](../chapter-06-pre-deployment/README.md)
 - [Troubleshooting](../chapter-07-troubleshooting/common-issues.md)
 
 ---

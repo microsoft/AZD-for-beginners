@@ -983,7 +983,6 @@ services:
 請參閱 [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) 範本。
 </details>
 
-
 <summary><strong>如何保護 AI 模型端點？</strong></summary>
 
 <strong>最佳做法</strong>：

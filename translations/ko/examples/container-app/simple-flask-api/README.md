@@ -28,12 +28,12 @@ flowchart LR
 ## 선행 조건
 
 - [현재 안정 버전 azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (검토 시점에 게시된 릴리스: 1.37.2).
-- 확인용 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Docker 및 데몬 실행 중; 기본 로컬 이미지 빌드에 필요합니다.
-- Azure 구독, 리소스 생성 권한 및 컨테이너 앱 지역 쿼터.
-- 아래 명령어용 Bash (또는 동등한 PowerShell).
-- 옵션인 로컬 개발용 Python 3.11.
+  (검토 시점에 검증된 릴리스, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) (검증용).
+- Docker 및 실행 중인 데몬. 기본 로컬 이미지 빌드에 필요합니다.
+- Azure 구독, 리소스 생성 및 역할 할당 권한, Container Apps 지역 할당량.
+- 아래 명령을 실행할 Bash (또는 이에 상응하는 PowerShell).
+- 선택적 로컬 개발을 위한 Python 3.15
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 이는 이미지, 인그레스, 프로브를 포트 8000으로 전환합니다.
 해당 배포 파라미터들은 삭제하지 마십시오.
 
+통합에 사용되는 주요 Bicep 입력은 여전히 `environmentName`, `location`,
+및 선택 사항인 `apiImage`. `main.parameters.json` 는 이를 `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, 그리고 `SERVICE_API_IMAGE_NAME` (부트스트랩 대체값 포함).
+서비스 배포에서는 주요 출력인 `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, 그리고 `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+검증에 사용할 항목은 `API_NAME`, `API_ENDPOINT`, 그리고 `AZURE_RESOURCE_GROUP` 입니다.
+새로 입력해야 하는 사용자 자격 증명이나 프로비저닝 매개변수는 없습니다.
+
 ## CRUD 검증
 
 동일 복제본이 활성 상태인 동안 다음 명령들을 순차적으로 실행하세요:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-성공: POST 201, 읽기/PUT 200, DELETE 204 (본문 없음) 이후 누락된 항목 404.
-형식 오류 또는 비객체 JSON, 또는 빈 이름은 400을 반환합니다.
-요청 간 항목이 사라지면 재시작 또는 0 스케일링을 확인하세요;
-이것은 영속성이 아닌 의도된 메모리 내 제한입니다.
+성공: POST 201, 읽기/PUT 200, 본문이 없는 DELETE 204, 이후 항목 없음 404.
+잘못된 형식의/객체가 아닌 JSON, 빈/문자열이 아닌 이름 또는 문자열이 아닌 설명
+400을 반환합니다. 잘못된 요청은 항목을 생성하거나 수정하지 않습니다.
+요청 사이에 항목이 사라진다면 재시작 또는 스케일 투 제로가 발생했는지 확인하세요.
+이는 지속성 문제라기보다 의도된 메모리 내 저장의 한계입니다.
 
 | 엔드포인트 | 메서드 |
 |---|---|
@@ -115,6 +124,12 @@ stdout 로그는 Container Apps/Log Analytics를 사용하세요.
 CPU/메모리, 복제본 한도, 또는 스케일 규칙을 위해 `infra/app/api.bicep` 를 편집한 후,
 `azd up` 를 실행하세요. 기본값은 0.5 vCPU, 1 GiB, 최소 0 / 최대 1 복제본, 
 HTTP 임계값은 50 동시 요청입니다. 스케일 투 제로는 콜드 스타트 지연을 추가할 수 있습니다.
+
+레지스트리 관리자 암호는 비활성화되어 있습니다. 앱은 비공개 이미지를 가져올 때 자체
+관리 ID와 레지스트리 범위로 지정된 `AcrPull` 할당을 사용합니다. ID와
+역할 할당을 이 예제에 맞게 수정할 때 앱 모듈에 함께 유지하세요.
+환경 이름은 최대 25자로 제한되므로 생성되는 앱 이름이
+Container Apps의 32자 제한에 맞습니다.
 
 임의의 `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, 또는 
 `SCALE_TO_ZERO_TIMEOUT` 값들은 **이 템플릿이나 앱에 연결되어 있지 않습니다**.
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+예상되는 소스 테스트 결과: 테스트 5개 통과. 테스트 범위는 CRUD, 잘못된 JSON,
+변경을 일으키지 않는 잘못된 입력, 상태 확인 및 누락된 경로입니다. 이미지는 Gunicorn 워커 하나를 사용하는 비루트 사용자로 실행됩니다. 워커 수를 늘리려면 먼저
+프로세스 로컬 딕셔너리를 교체해야 합니다. 자세한 내용은
+버전 및 HTTP 테스트 안내서 [버전 및 HTTP 테스트 안내서](../README.md#versions-and-local-regression-checks)
+버전 고정 릴리스, 공식 참조 자료, 미러 구성 및 실제 컨테이너 테스트를 확인하세요.
 
 최초 배포 후 코드 변경은 `azd deploy api` 를 실행하세요.
 Bicep 변경은 프로비저닝 및 배포를 위해 `azd up` 를 실행하세요.
@@ -208,7 +230,6 @@ def version():
   및 프로브가 일치하는지 확인하세요. 플레이스홀더는 Flask 포트에서 프로브를 받아서는 안 됩니다.
 - **403/권한 오류:** 구독 및 리소스 생성 권한을 확인하세요.
 - **항목이 사라짐:** 메모리 내 상태는 재시작/스케일-투-제로 시 초기화됩니다; 내구성을 위해 데이터베이스를 추가하세요.
-
 
 ## 정리 및 다음 단계
 

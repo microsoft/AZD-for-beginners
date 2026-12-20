@@ -1,51 +1,64 @@
-# نشر نموذج الذكاء الاصطناعي باستخدام Azure Developer CLI
+# نشر نماذج الذكاء الاصطناعي باستخدام Azure Developer CLI
 
-**التنقل في الفصل:**
+**التنقل بين الفصول:**
 - **📚 الصفحة الرئيسية للدورة**: [AZD للمبتدئين](../../README.md)
-- **📖 الفصل الحالي**: الفصل 2 - التطوير المعتمد على الذكاء الاصطناعي أولاً
+- **📖 الفصل الحالي**: الفصل 2 - التطوير المرتكز على الذكاء الاصطناعي
 - **⬅️ السابق**: [وكلاء الذكاء الاصطناعي](agents.md)
 - **➡️ التالي**: [مختبر ورشة عمل الذكاء الاصطناعي](ai-workshop-lab.md)
 - **🚀 الفصل التالي**: [الفصل 3: التكوين](../chapter-03-configuration/configuration.md)
 
-يقدم هذا الدليل تعليمات شاملة لنشر نماذج الذكاء الاصطناعي باستخدام قوالب AZD، بدءًا من اختيار النموذج وصولاً إلى أنماط النشر للإنتاج.
+يقدم هذا الدليل تعليمات شاملة لنشر نماذج الذكاء الاصطناعي باستخدام قوالب AZD، ويغطي كل شيء بدءًا من اختيار النموذج وصولًا إلى أنماط النشر في بيئة الإنتاج.
 
-> **مراجعة الإصدار (2026-11-04):** تم مراجعة التغييرات المتعلقة بـ CLI مقابل `azd` `1.37.2`؛ تظل توافر النماذج والإصدارات والحصص معتمدة على المنطقة والاشتراك. `azd deploy --timeout <seconds>` يتحكم في نافذة نشر الخدمة، وليس ضمان تنشيط الوكيل. راجع [ملاحظات الإصدار الحالية وإرشادات ترحيل الذكاء الاصطناعي](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **مراجعة الإصدار (2026-11-04):** تمت مراجعة تغييرات CLI ذات الصلة مقارنةً بـ `azd` `1.37.2`؛ ويظل توفر النماذج وإصداراتها والحصة النسبية معتمدًا على المنطقة والاشتراك. `azd deploy --timeout <seconds>` يتحكم في نافذة نشر الخدمة، وليس ضمانًا لتفعيل الوكيل. راجع [ملاحظات الإصدار الحالية وإرشادات ترحيل الذكاء الاصطناعي](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **تحديث النماذج (2026-12-10):** تستخدم الأمثلة أدناه نماذج GA تم التحقق منها في الكتالوج،
+> وليست إصدارات GPT-4.1 التي تحمل الآن تسمية `Legacy`دورة الحياة **و** SKU/قبل
+> كل عملية نشر؛ واستبعد الإصدارات القديمة والمتوقفة والمهملة. للحصول على مشروع كامل بلا كلمات مرور وعميل v1 حديث، استخدم
+> عينة الدردشة المحلية
+> [عينة الدردشة المحلية](../../examples/azure-openai-chat/README.md).
 
 ## جدول المحتويات
 
 - [استراتيجية اختيار النموذج](#model-selection-strategy)
 - [تكوين AZD لنماذج الذكاء الاصطناعي](#azd-configuration-for-ai-models)
 - [أنماط النشر](#deployment-patterns)
-- [إدارة النموذج](#model-management)
-- [الاعتبارات الإنتاجية](#production-considerations)
-- [المراقبة والقابلية للملاحظة](#monitoring-and-observability)
+- [إدارة النماذج](#model-management)
+- [اعتبارات الإنتاج](#production-considerations)
+- [المراقبة وقابلية الملاحظة](#monitoring-and-observability)
 
 ## استراتيجية اختيار النموذج
 
 ### نماذج Azure OpenAI في Microsoft Foundry
 
-اختر النموذج المناسب لحالتك:
+اختر النموذج المناسب لحالة الاستخدام:
 
-أعلن عن نشر النماذج في Bicep (أدناه)، وليس في إعدادات `services.*.config.AZURE_OPENAI_MODELS` عشوائية. لا يفسر AZD مثل هذا الإعداد كقائمة موارد نموذج. يشير `project` لخدمة إلى مصدر التطبيق، وليس إلى دليل `infra/` الخاص بها.
+صرّح بعمليات نشر النماذج في Bicep (أدناه)، وليس في `services.*.config.AZURE_OPENAI_MODELS` الإعدادات العشوائية. لا يفسر AZD مثل هذا الإعداد على أنه قائمة بموارد النماذج. إن `project` الخاصة بالخدمة تشير إلى مصدر التطبيق، وليس إلى `infra/` دليلها.
 
-تستخدم الأمثلة نسخة `gpt-4.1-mini` المنشورة **`2025-04-14`** وإصدار التضمين **`1`**. تحقق من أن إصدار النموذج وحزمة النشر مدعومان في منطقتك/حسابك الهدف قبل التجهيز.
+تستخدم الأمثلة `gpt-5.4-mini` الإصدار **`2026-03-17`**, `gpt-6.1-sol` الإصدار
+**`2026-09-29`**, وإصدار التضمين **`1`**. وقد أُدرجت باعتبارها
+`GenerallyAvailable` في East US 2 وقت المراجعة. تحقّق من إصدار النموذج المحدد
+ورمز SKU للنشر في منطقتك/وحسابك قبل التوفير.
 
-### تخطيط سعة النموذج
+### تخطيط سعة النماذج
 
 | نوع النموذج | حالة الاستخدام | الطلب التوضيحي على الرموز | اعتبارات التكلفة |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | الدردشة، الأسئلة والأجوبة | 10,000-50,000 رمز/دقيقة | الموازنة بين التكلفة والجودة لحمل العمل الخاص بك |
-| gpt-4.1 | المهام المعقدة | 20,000-100,000 رمز/دقيقة | تقييم مكاسب الجودة مقابل تكلفة الرموز |
-| text-embedding-3-large | البحث، RAG | 30,000-120,000 رمز/دقيقة | احتسب الإدخال بالإضافة إلى حركة المرور الاستعلامية |
-| Whisper | تحويل الكلام إلى نص | خطط باستخدام مدة الصوت وحدود الطلب | لا تطبق صيغة سعة رمز TPM لنموذج نصي |
+| gpt-5.4-mini | الدردشة، والأسئلة والأجوبة | 10,000-50,000 TPM | قارن التكلفة والجودة وفقًا لعبء العمل لديك |
+| gpt-6.1-sol | المهام المعقدة | 20,000-100,000 TPM | قيّم مكاسب الجودة مقابل تكلفة الرموز |
+| text-embedding-3-large | البحث، وRAG | 30,000-120,000 TPM | ضع في الحسبان حركة مرور الاستيعاب والاستعلامات |
+| Whisper | تحويل الكلام إلى نص | خطط بناءً على مدة الصوت وحدود الطلبات | لا تطبق معادلة سعة TPM الخاصة بالنماذج النصية |
 
-TPM تعني الرموز لكل دقيقة. لهذه النشرات النصية القياسية، يكون ARM `sku.capacity` بوحدات **1,000 رمز/دقيقة** وليس TPM فردية (السعة `10` تعني 10,000 رمز/دقيقة). تختلف نسب RPM إلى TPM بحسب نوع النموذج/النشر؛ تحقق من كلا الحدين مقابل [وثائق الحصة](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). هذه النطاقات أمثلة فقط وليست توصيات للحجم.
+تعني TPM عدد الرموز في الدقيقة. أما ARM `sku.capacity` فيستخدم **النموذج/وحدات خاصة برمز SKU،**,
+وليس TPM خامًا. لا تفترض أن الوحدة الواحدة تعني دائمًا 1,000 TPM لنموذج استدلال حديث.
+تحقّق من كلٍّ من TPM لكل وحدة وRPM لكل وحدة بالرجوع إلى
+[وثائق الحصة النسبية](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+هذه النطاقات توضيحية للطلب، وليست توصيات لتحديد الحجم.
 
 ## تكوين AZD لنماذج الذكاء الاصطناعي
 
 ### تكوين قالب Bicep
 
-أنشئ نشرات النموذج عبر قوالب Bicep:
+أنشئ عمليات نشر النماذج من خلال قوالب Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,20 +121,20 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-هذا مثال **للبنية التحتية للتطوير** محدود بمجموعة الموارد، وليس قالب تطبيق AZD كامل. الحساب يسمح بالوصول الشبكي العام ويتطلب مصادقة Entra ID/RBAC (`Cognitive Services OpenAI User` للمتصلين). يحتاج الإنتاج إلى نقطة نهاية خاصة وDNS واتصال التطبيق كما هو موضح في الفصل 8. يحتاج AZD أيضًا إلى قالب رئيسي / تعيين معلمات وموارد مضيف التطبيق؛ استخدم عينة عملية للنشر الكامل.
+هذا مثال لبنية تحتية محددة النطاق على مستوى مجموعة الموارد **لأغراض التطوير**, وليس قالب تطبيق AZD كاملًا. يسمح الحساب بالوصول إلى الشبكة العامة ويتطلب مصادقة Entra ID/باستخدام RBAC (`Cognitive Services OpenAI User` للمتصلين). يتطلب الإنتاج نقطة النهاية الخاصة وDNS واتصال التطبيق الموضح في الفصل 8. يحتاج AZD أيضًا إلى ربط معلمات القالب الرئيسي/وموارد مضيف التطبيق؛ استخدم عينة عاملة لنشر كامل.
 
 ### متغيرات البيئة
 
-قم بتكوين بيئة تطبيقك:
+هيّئ بيئة التطبيق:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-هذه أسماء معرفة من التطبيق؛ قم بربطها في تكوين المضيف الخاص بك. نقطة نهاية Azure OpenAI v1 المستخدمة في فحص الصحة أدناه لا تتطلب معامل استعلام `api-version` المؤرخ؛ يحتاج العملاء الأقدم `AzureOpenAI` لذلك، فاتبع توليد API المستخدم في تطبيقك.
+هذه أسماء يحددها التطبيق؛ اربطها بتكوين المضيف. لا تتطلب نقطة نهاية Azure OpenAI v1 المستخدمة في فحص السلامة أدناه `api-version` معلمة الاستعلام؛ بينما تتطلبها `AzureOpenAI` العملاء الأقدم، لذا اتبع جيل API الذي يستخدمه تطبيقك.
 
 ## أنماط النشر
 
@@ -135,12 +148,12 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-الأفضل لـ:
+الأنسب لـ:
 - التطوير والاختبار
-- التطبيقات ذات السوق الواحد
+- التطبيقات الموجهة إلى سوق واحدة
 - تحسين التكلفة
 
 ### النمط 2: النشر في مناطق متعددة
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-يجب توفير الخصائص / SKU للحساب المهملة؛ هذا المقطع لا يمكن نشره كما هو مكتوب. انشر النماذج في كل حساب وطبق التوجيه / الفشل والتحكم في مقيم البيانات بشكل منفصل.
+خصائص الحساب المحذوفة/يجب توفير SKU؛ فهذا الجزء غير قابل للنشر كما هو مكتوب. انشر النماذج في كل حساب ونفّذ التوجيه/والتجاوز عند الفشل وضوابط إقامة البيانات كلًّا على حدة.
 
-الأفضل لـ:
+الأنسب لـ:
 - التطبيقات العالمية
 - متطلبات التوفر العالي
-- توزيع الحِمل
+- توزيع الحمل
 
-### النمط 3: النشر الهجين
+### النمط 3: النشر المختلط
 
-دمج نماذج Microsoft Foundry مع خدمات الذكاء الاصطناعي الأخرى:
+اجمع بين نماذج Microsoft Foundry وخدمات الذكاء الاصطناعي الأخرى:
 
-تفترض المقاطع التالية أن الأسماء و `location` تم توفيرها بالقالب المحتوي.
+تفترض الأجزاء التالية أن الأسماء و `location` يتم توفيرهما بواسطة القالب الحاوي.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## إدارة النموذج
+## إدارة النماذج
 
 ### التحكم في الإصدارات
 
-تتبع إصدارات النموذج في تكوين تطبيقك أو IaC. هذا JSON هو **مثال معرف بواسطة التطبيق**، وليس مخطط نموذج مدمج بـ AZD؛ يجب تنفيذ خطة احتياطية ونشرها صراحة:
+تتبّع إصدارات النماذج في تكوين تطبيقك أو في البنية التحتية كتعليمة برمجية (IaC). هذا JSON مثال **يحدده التطبيق**, وليس مخطط نماذج مضمّنًا في AZD؛ يجب تنفيذ النموذج الاحتياطي ونشره صراحةً:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### تحديثات النموذج
+### تحديثات النماذج
 
-استخدم خطاف AZD لفحص التوفر للقراءة فقط، ثم حدّث IaC وجهزها:
+استخدم خطاف AZD للتحقق من التوفر للقراءة فقط، ثم حدّث IaC ووفّره:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-نفّذ `azd up` **خارج** الخطاف لتطبيق تغييرات البنية التحتية للنموذج ونشر الكود. لا تستدعي أبدًا `azd deploy` من خطاف `predeploy`: فإنه يؤدي إلى تكرار نفس الخطاف. `azd deploy --timeout 1800` يمدد مهلة نشر التطبيق؛ ولا يحدث موارد Bicep.
+شغّل `azd up` **خارج** الخطاف لتطبيق تغييرات بنية النماذج ونشر التعليمات البرمجية. لا تستدعِ مطلقًا `azd deploy` من `predeploy` خطاف: إذ يؤدي ذلك إلى تشغيل الخطاف نفسه بشكل متكرر. `azd deploy --timeout 1800` يوسّع مهلة نشر التطبيق؛ ولا يحدّث موارد Bicep.
 
-### اختبار A/B
+### اختبار/A/B
 
-المورد التوضيحي أدناه يختار اسم نشر وسعة؛ ينشئ **نشرًا واحدًا**، وليس اختبار A/B. للتجربة الحقيقية، جهز موردين نشر مميزين، ووجه جزءًا محكمًا من الطلبات لكل منهما، وقارن الجودة والزمن والتكلفة. يفترض `openAi` من مثال الحساب:
+يختار المورد التوضيحي أدناه اسم نشر وسعة؛ وينشئ **عملية نشر واحدة** وليس اختبار A/B. لإجراء تجربة فعلية، وفّر موردي نشر منفصلين، ووجّه نسبة مضبوطة من الطلبات إلى كلٍّ منهما، ثم قارن الجودة ووقت الاستجابة والتكلفة. ويفترض وجود `openAi` من مثال الحساب:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -265,7 +278,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ### تخطيط السعة
 
-احسب السعة المطلوبة بناءً على أنماط الاستخدام:
+احسب السعة المطلوبة استنادًا إلى أنماط الاستخدام:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-الناتج المتوقع: `Required capacity: 9100 TPM`. مع وحدات سعة 1,000 رمز/دقيقة، قرّب إلى الأعلى على الأقل إلى `10`، ثم تحقق من تقدير RPM والحدود الخاصة بالنموذج (بما في ذلك ميزانية الإخراج المطلوبة). هذا التقدير للطلب على الرموز ليس ضمانًا ضد التقييد.
+الناتج المتوقع: `Required capacity: 9100 TPM`. اقسم على/رمز SKU الخاص بالنموذج
+TPM الموثّق لكل وحدة، وقرّب الناتج إلى العدد الصحيح الأعلى، وتحقق من RPM وتقدير حدود معدل الخدمة،
+بما يشمل ميزانية الرموز المطلوبة للناتج. لا يضمن هذا التقدير عدم حدوث تقييد.
 
 ### تكوين التوسع التلقائي
 
-قم بتكوين التوسع التلقائي لتطبيقات الحاويات:
+هيّئ التوسع التلقائي لـ Container Apps:
 
-**مورد جزئي:** دمج إعدادات `template.scale` في تطبيق حاويات كامل مع الموقع، البيئة المُدارة، صورة الحاوية، الموارد، والوصول. زيادة النسخ لا تزيد حصة النموذج.
+**مورد جزئي:** ادمج `template.scale` الإعدادات مع تطبيق Container App مكتمل يتضمن الموقع والبيئة المُدارة وصورة الحاوية والموارد والدخول. لا يؤدي توسيع النسخ المتماثلة إلى زيادة حصة النموذج.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### تحسين التكاليف
+### تحسين التكلفة
 
-نفذ ضوابط التكلفة:
+طبّق ضوابط التكلفة:
 
-**مورد الميزانية التوضيحي:** عرّف `budgetStartDate` كأول يوم في الشهر الحالي بالتوقيت العالمي (مثلاً `2026-11-01T00:00:00Z` لهذه المراجعة)، واستبدل عنوان الاتصال. يجب أن يلبي البداية قيود تاريخ الخدمة الحالية. تنبه الميزانيات على تأخر بيانات الفوترة؛ لكنها لا توقف الإنفاق.
+**مورد ميزانية توضيحي:** حدّد `budgetStartDate` باعتباره اليوم الأول من الشهر الحالي وفق التوقيت العالمي المنسق (UTC) (على سبيل المثال `2026-11-01T00:00:00Z` لهذه المراجعة)، واستبدل عنوان جهة الاتصال. يجب أن يستوفي تاريخ البدء قيود التاريخ الحالية للخدمة. تُصدر الميزانيات تنبيهات استنادًا إلى بيانات الفوترة المتأخرة؛ لكنها لا توقف الإنفاق.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## المراقبة والقابلية للملاحظة
+## المراقبة وقابلية الملاحظة
 
-### تكامل Application Insights
+### التكامل مع Application Insights
 
-قم بتكوين المراقبة لأعباء عمل الذكاء الاصطناعي:
+هيّئ المراقبة لأعباء عمل الذكاء الاصطناعي:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-يفترض المقطع المورد `applicationInsightsName`، `location`، و `logAnalyticsWorkspace` موجودًا. يقوم بتوفير المراقبة، لكنه لا يجهز التطبيق أو ينشئ مقاييس مخصصة.
+يفترض جزء المورد وجود `applicationInsightsName`, `location`و `logAnalyticsWorkspace`. وهو يوفّر موارد المراقبة، لكنه لا يضيف أدوات قياس للتطبيق أو ينشئ مقاييس مخصصة.
 
 ### المقاييس المخصصة
 
-تتبع المقاييس الخاصة بالذكاء الاصطناعي:
+تتبّع المقاييس الخاصة بالذكاء الاصطناعي:
 
-استخدم [توزيع Azure Monitor OpenTelemetry المدعوم](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)، وليس SDK بايثون القديم `applicationinsights`. ثبت `azure-monitor-opentelemetry`، وقم بتكوين `APPLICATIONINSIGHTS_CONNECTION_STRING`، وابدأ مرة واحدة عند التشغيل:
+استخدم الحزمة [المدعومة من Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)بدلًا من `applicationinsights` مجموعة تطوير البرامج (SDK) القديمة لـ Python. ثبّت `azure-monitor-opentelemetry`وهيّئ `APPLICATIONINSIGHTS_CONNECTION_STRING`وبدء التشغيل مرة واحدة عند بدء التطبيق:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-يوضح هذا إصدار السمات، وليس تجهيز استدعاء النموذج الفعلي. غلف الطلب الحقيقي في فترة قياس لقياس مدته؛ افحص `dependencies`/`traces` في Application Insights. لا ترسل موجهات، ردود، مفاتيح، أو رسائل استثناءات خام تحتوي على بيانات حساسة.
+يوضح هذا إصدار السمات، وليس قياسًا فعليًا لاستدعاءات النموذج. أدرج الطلب الفعلي داخل نطاق لقياس مدته؛ وافحص `dependencies`/`traces` في Application Insights. لا ترسل المطالبات أو الاستجابات أو المفاتيح أو رسائل الاستثناءات الخام التي تحتوي على بيانات حساسة.
 
-### فحوصات الصحة
+### فحوصات السلامة
 
-طبق مراقبة صحة خدمة الذكاء الاصطناعي:
+نفّذ مراقبة سلامة خدمة الذكاء الاصطناعي:
 
-ثبت `fastapi`، `uvicorn`، `httpx`، و `azure-identity`. عيّن متغيرات نقطة النهاية/النشر أعلاه وامنح المتصل `Cognitive Services OpenAI User`. يستخدم هذا **فحص الجاهزية** طائرة بيانات Azure OpenAI v1 مع Entra ID؛ يقوم باستدعاء نموذج يمكن فوترته. شغّل مع `uvicorn health:app` بعد الحفظ كـ `health.py`. استخدم فحص خفة وزن منفصل للحيوية، قيد الحد/خزن نتائج الجاهزية، ولا تكشف هذا المسار علنًا بدون ضوابط وصول.
+ثبّت `fastapi`, `uvicorn`, `httpx`و `azure-identity`. عيّن متغيرات النشر لنقطة النهاية/المذكورة أعلاه وامنح المستدعي `Cognitive Services OpenAI User`. مسبار **الجاهزية** يستخدم مستوى بيانات Azure OpenAI v1 مع Entra ID؛ ويُجري استدعاءً للنموذج خاضعًا للفوترة. شغّله باستخدام `uvicorn health:app` بعد الحفظ باسم `health.py`. استخدم فحصًا منفصلًا وخفيفًا للتأكد من أن التطبيق يعمل، وحدّد معدل الطلبات،/وخزّن نتائج فحص الجاهزية مؤقتًا، ولا تعرض هذا المسار للعامة دون ضوابط وصول.
 
 ```python
 # health.py
@@ -441,37 +456,41 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-المتوقع: `GET /health/ai-models` ترجع `200 {"status":"healthy"}` عند قابلية استخدام نشر الدردشة المكوّن، أو `503` دون الإفصاح عن التفاصيل العليا. سرد النشرات هو عملية على مستوى الإدارة وليس فحص صحة صالحة على مستوى البيانات.
+المتوقع: `GET /health/ai-models` يعيد `200 {"status":"healthy"}` عندما يكون نشر الدردشة المُهيأ قابلًا للاستخدام، أو `503` دون كشف تفاصيل الخدمة الوسيطة. إن سرد عمليات النشر عملية على مستوى الإدارة، ولا يُعد فحصًا صالحًا لسلامة مستوى البيانات.
 
 ## الخطوات التالية
 
-1. **راجع [دليل تكامل Microsoft Foundry](microsoft-foundry-integration.md)** لأنماط دمج الخدمة  
-2. **أكمل [مختبر ورشة عمل الذكاء الاصطناعي](ai-workshop-lab.md)** للتجربة العملية  
-3. **طبق [ممارسات الذكاء الاصطناعي للإنتاج](../chapter-08-production/production-ai-practices.md)** لنشرات المؤسسات  
-4. **استكشف [دليل استكشاف مشكلات الذكاء الاصطناعي](../chapter-07-troubleshooting/ai-troubleshooting.md)** للقضايا الشائعة  
+1. **راجع [دليل التكامل مع Microsoft Foundry](microsoft-foundry-integration.md)** للاطلاع على أنماط تكامل الخدمات
+2. **أكمل [مختبر ورشة عمل الذكاء الاصطناعي](ai-workshop-lab.md)** لاكتساب خبرة عملية
+3. **طبّق [ممارسات الذكاء الاصطناعي في بيئة الإنتاج](../chapter-08-production/production-ai-practices.md)** لعمليات نشر المؤسسات
+4. **استكشف [دليل استكشاف أخطاء الذكاء الاصطناعي وإصلاحها](../chapter-07-troubleshooting/ai-troubleshooting.md)** للتعرّف على المشكلات الشائعة
 
 ## الموارد
 
-- [توفر نموذج Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [توثيق Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [توسع تطبيقات الحاويات](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [تحسين تكلفة نموذج الذكاء الاصطناعي](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [توفر نماذج Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [وثائق Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [توسيع نطاق Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [تحسين تكلفة نماذج الذكاء الاصطناعي](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**التنقل في الفصل:**
+**التنقل بين الفصول:**
 - **📚 الصفحة الرئيسية للدورة**: [AZD للمبتدئين](../../README.md)
-- **📖 الفصل الحالي**: الفصل 2 - التطوير المعتمد على الذكاء الاصطناعي أولاً
+- **📖 الفصل الحالي**: الفصل 2 - التطوير المرتكز على الذكاء الاصطناعي
 - **⬅️ السابق**: [وكلاء الذكاء الاصطناعي](agents.md)
 - **➡️ التالي**: [مختبر ورشة عمل الذكاء الاصطناعي](ai-workshop-lab.md)
 - **🚀 الفصل التالي**: [الفصل 3: التكوين](../chapter-03-configuration/configuration.md)

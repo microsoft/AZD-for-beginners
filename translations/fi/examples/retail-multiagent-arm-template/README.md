@@ -13,17 +13,17 @@ Ei ole **mitään `azure.yaml`- tai vähittäiskäyttöön tarkoitettua sovelluk
 
 | Resurssi | Todellinen tila käyttöönoton jälkeen |
 |---|---|
-| Ensisijainen Azure OpenAI -tili | `gpt-4.1-chat` käyttöönotto käyttäen `gpt-4.1` versiota `2025-04-14`, `GlobalStandard` |
-| Toissijainen OpenAI-tili (valinnainen) | `gpt-4.1-mini-inventory`, malli `gpt-4.1-mini` versio `2025-04-14`, `GlobalStandard` |
-| Embedding-tili (valinnainen) | `text-embedding-ada-002` versio `2`, `Standard`; ei indeksointiputkea |
-| Grader OpenAI -tili | `gpt-4.1-grader`, malli `gpt-4.1` versio `2025-04-14`, `GlobalStandard`; ei arvioijaa |
-| AI Search | Tyhjä palvelu; ei indeksiä tai asiakirjoja |
-| Tallennustila | Tyhjät `documents` ja `uploads` blob-säiliöt |
-| Cosmos DB | Serverless-tili, `chathistory` tietokanta, `conversations` säiliö osioituna `/userId` mukaan, 30 päivän TTL kohteille |
-| Container Apps | Reititin ja käyttöliittymä molemmat ajaa `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` portissa 80 |
-| Key Vault (valinnainen) | Tyhjä RBAC-aktivoitu holvi; **ei salaisuuksia tai roolimäärityksiä** |
-| Application Insights / Log Analytics (valinnainen) | Resurssit ja ympäristön lokien keruu; ei mukautettua sovellusmittausta, hälytyksiä tai hallintapaneeleja |
-| Document Intelligence | S0-tili; ei asiakirjojen käsittelytyönkulkua |
+| Ensisijainen Azure OpenAI -tili | `chat` käyttöönotto käyttäen `gpt-6.1-sol` versiota `2026-09-29`, `GlobalStandard` |
+| Toissijainen OpenAI-tili (valinnainen) | `inventory` käyttöönotto, malli `gpt-5.4-mini` versio `2026-03-17`, `GlobalStandard` |
+| Upotustili (valinnainen) | `embedding` käyttöönotto, `text-embedding-3-small` versio `1`, `GlobalStandard`; ei indeksointiputkea |
+| Arvioijan OpenAI-tili | `grader` käyttöönotto, malli `gpt-6.1-sol` versio `2026-09-29`, `GlobalStandard`; ei arvioijaa |
+| AI Search | Tyhjä palvelu; ei indeksiä eikä asiakirjoja |
+| Tallennus | Tyhjä `documents` ja `uploads` blob-säilöt |
+| Cosmos DB | Serverless-tili, `chathistory` tietokanta, `conversations` säilö, osioitu avaimella `/userId`, 30 päivän kohteen TTL |
+| Container Apps | Reititin ja käyttöliittymä suoritetaan `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` portissa 80 |
+| Key Vault (valinnainen) | Tyhjä RBAC-käyttöoikeuksilla varustettu holvi; **ei salaisuuksia eikä roolimäärittelyjä** |
+| Application Insights / Log Analytics (valinnainen) | Resurssit ja ympäristön lokien keruu; ei mukautettua sovelluksen instrumentointia, hälytyksiä tai koontinäyttöjä |
+| Document Intelligence | S0-tili; ei asiakirjojen käsittelyn työnkulkua |
 
 Legacy Bing Search v7 poistettiin käytöstä 11. elokuuta 2025 eikä sitä ole **otettu käyttöön**.
 Korvaavaa web-perustuvaa integrointia ei ole toteutettu.
@@ -38,13 +38,15 @@ sovelluksen toiminnallisuutta, turvallisuutta, käytettävyyttä tai tuotantoval
 
 ## Edellytykset ja kustannukset
 
-- Bash (Git Bash/WSL Windowsilla) ja
+- Bash (Git Bash/Windowsin WSL) ja
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Tilauksella on oltava oikeudet luoda kaikki listatut resurssit.
-- Tarkista **jokaisen mallin/version/SKU:n saatavuus jokaisessa valitussa alueessa** ja
-  tilauksesi käyttökiintiö. Oletukset ovat esimerkkejä, eivät takuita.
-  Katso [mallien saatavuus](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Valitse omistettu resurssiryhmä, jonka voit poistaa testauksen jälkeen.
+- Python **3.11+**, saatavilla muodossa `python3`, vain luku -tilassa tehtävää mallin elinkaaren/SKU-/kiintiön
+  ennakkotarkistusta varten. Se käyttää vain Pythonin vakiokirjastoa.
+- Tilaus, jolla on oikeudet kaikkien lueteltujen resurssien luomiseen.
+- Tarkista **kunkin mallin/version/SKU:n saatavuus kullakin valitulla alueella** sekä
+  tilauksesi kiintiö. Oletusarvot ovat esimerkkejä, eivät takuita.
+  Tutustu [mallien saatavuuteen](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Valitse erillinen resurssiryhmä, jonka voit poistaa testauksen jälkeen.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Oletussijainnit: ensisijainen `eastus2`, toissijainen `westus2`, embeddingit `francecentral`;
-grader oletuksena ensisijaisessa alueessa ellei `graderLocation` ole annettu.
-`--no-multi-region` ohittaa toissijaiset ja embedding-tilit; se ei ohita
-grader-tiliä.
+Oletussijainnit: ensisijainen `eastus2`, toissijainen `westus3`, upotukset `francecentral`;
+arvioija käyttää oletusarvoisesti ensisijaista aluetta, ellei `graderLocation` toimiteta.
+`--no-multi-region` ohittaa toissijaiset ja upotustilit; se ei ohita
+arvioijan tiliä.
 
 Search-palvelusta veloitetaan kun se on käytössä, vaikka se olisi tyhjä. Konttien vähimmäiskopiot,
 tallennuksen moninkertaisuus, Cosmos DB -pyynnöt/tallennus, mallin tokenit, Document Intelligence
@@ -80,6 +82,10 @@ takuuna. Premium ei mahdollista zonivarmennettuja Container Appseja: se vaatii
 lisäverkon suunnittelua. Basic Search tukee vektorihaun palvelun rajoitusten puitteissa; se ei ole lähtökohtaisesti ristiriidassa vektorien kanssa.
 
 
+`GlobalStandard` käsittelyä ei ole rajattu tilisi alueelle. Jos sinulla on
+tietojen sijaintia koskevia vaatimuksia, valitse tuettu alueellinen/data-zone-SKU ja päivitä
+sekä käyttöönotto että sitä vastaavat ennakkotarkistukset ennen käyttöä.
+
 ## 🚀 Pikainen käyttöönotto
 
 Tutustu ensin `azuredeploy.json` ja `azuredeploy.parameters.json`. Alla olevat komennot
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skripti käyttää polkuja suhteessa omaan hakemistoonsa, tarkistaa kirjautumisen/työkalut/parametrit,
-luo resurssiryhmän jos sitä ei ole, validoi käyttöönoton, provisionoi ja
-näyttää ei-salaiset tulosteet. Ei vaadi tai suorita `jq`, datan täyttöä, salaisuuksien hakua tai
-käyttöönoton jälkeistä sovellusasetusta.
+Skripti käyttää omaan hakemistoonsa suhteutettuja polkuja ja tarkistaa kirjautumisen/työkalujen/argumentit,
+hylkää mallit, joita ei ole lueteltu kyseisellä alueella yleisesti saatavilla oleviksi/SKU:iksi, tarkistaa
+mallien yhteenlaskettua kapasiteettia suhteessa käytettävissä olevaan kiintiöön, luo resurssiryhmän, jos
+sitä ei ole, validoi käyttöönoton, ottaa resurssit käyttöön ja
+näyttää ei-salaiset tulosteet. Ei `jq`, tietojen täyttämistä, salaisuuksien hakua tai
+käyttöönoton jälkeistä sovelluksen määritystä ei vaadita eikä tehdä.
+
+Käytä `--subscription "$SUBSCRIPTION_ID"` tilauksen kohdentamiseen muuttamatta
+jaettuja Azure CLI:n oletusasetuksia. Suorita vain luku -mallitarkistusta varten
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Suorita sen offline-regressiot komennolla
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Skriptin oletuskomentoriviarvot ylikirjoittavat vastaavat arvot
 parametritiedostossa. Muokkaa parametritiedostoa asetuksia kuten toissijainen/kolmas
@@ -118,18 +132,18 @@ mallin elinkaarirajoitusten vuoksi. Älä yritä uudelleen sokeasti: lue epäonn
 
 ## Konfigurointivaihtoehdot
 
-| Parametri | Oletus mallissa | Merkitys |
+| Parametri | Oletusarvo mallipohjassa | Merkitys |
 |---|---|---|
-| `projectName` | Pakollinen (`retail` parametritiedostossa) | 3–10 pientä kirjainta/numeroa |
+| `projectName` | Pakollinen (`retail` parametritiedostossa) | 3–10 pienaakkosta/numeroa |
 | `location` | Resurssiryhmän sijainti | Ensisijainen alue (`eastus2` parametritiedostossa) |
-| `secondaryLocation` | `westus2` | Mini-mallin tilin alue |
-| `tertiaryLocation` | `francecentral` | Embedding-tilin alue |
-| `graderLocation` | Ensisijainen alue | Riippumaton grader-tilin alue |
-| `environmentName` | `dev` | `dev`, `staging`, tai `prod`; pelkkä nimi, ei kovettuva kytkin |
-| `deploymentMode` | `standard` | SKU-/kapasiteettivalinta |
-| `enableMultiRegion` | `true` | Lisää toissijaiset ja embedding-tilit |
-| `enableMonitoring` | `true` | Lisää Insights-/työtilan ja ympäristön lokien keräys |
-| `enableSecurity` | `true` | Luo tyhjä vain RBAC-turvallinen vault |
+| `secondaryLocation` | `westus3` | Minimallin tilin alue |
+| `tertiaryLocation` | `francecentral` | Upotustilin alue |
+| `graderLocation` | Ensisijainen alue | Erillisen arvioijan tilin alue |
+| `environmentName` | `dev` | `dev`, `staging`, tai `prod`; vain nimi, ei kovennuksen valitsin |
+| `deploymentMode` | `standard` | SKU/kapasiteetin valinta |
+| `enableMultiRegion` | `true` | Lisää toissijaiset tilit ja upotustilit |
+| `enableMonitoring` | `true` | Lisää Insights/työtilan ja ympäristön lokien keruu |
+| `enableSecurity` | `true` | Luo vain tyhjä RBAC-yhteensopiva holvi |
 
 Harhaanjohtava `openAiApiVersion`-parametri poistettiin: dataplane-API-version
 ei ohjaa ARM-resurssiversioita tai malliversioita. Mallinimi/-versioparit
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Odotettu: HTTP 200 hello-world -sivu, **ei keskusteluvastaus**. HTTP-virhe
 ei ole onnistuneen vahvistuksen merkki.
 
-Todellisen ensisijaisen mallin inferenssin testaamiseksi (maksullinen):
+Testataksesi kaikki neljä mallin käyttöönottoa käyttäen **ainoastaan synteettisiä syötteitä** (laskutettavia),
+käytä salasanatonta savutestaustyökalua. Kirjautuneella identiteetilläsi on oltava päättely
+rooli, kuten **Cognitive Services OpenAI User**, joka on rajattu uusiin tileihin tai
+niiden omaan ryhmään. Pelkkä hallintatason käyttöoikeus ei anna mallin
+päättelyoikeutta. Mallipohja ei määritä tätä roolia puolestasi.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Odotettu: JSON, jossa on `choices` ja `usage`. Käyttöönoton nimi on
-`gpt-4.1-chat`, ei alla olevan mallin nimi `gpt-4.1`.
+Suorita tämä tästä esimerkkihakemistosta sen jälkeen, kun olet tehnyt **usean alueen** käyttöönoton.
+Yhden alueen pika-aloitus ohittaa tarkoituksella inventaarion ja upotukset, joten se
+ei läpäise tätä neljän käyttöönoton tarkistusta. Määritä `SUBSCRIPTION_ID` ja `RG` yksityisesti;
+älä vie niiden arvoja tai käyttöönoton tulostetta versionhallintaan.
+
+Odotettu: valmis keskustelu/inventaario/arvioija tarkistaa positiivisen tokenien käytön ja
+kaksi äärellistä, nollasta poikkeavaa 1 536-ulotteista upotusvektoria. Inventaarion tarkistus käyttää
+keksittyä tuotetta ja varmistaa sen SKU-tunnuksen. Tarkistin käyttää lyhytikäisiä Entra
+tunnuksia muistissa, ei koskaan nouda API-avaimia, kieltäytyy uudelleenohjauksista eikä
+tulosta päätepisteitä, resurssitunnisteita, mallitekstiä tai upotusarvoja.
+
+Responses-pyynnöissä asetetaan `store: false`; tämä ei poista käytöstä Azuren sovellettavia
+palvelun lokitus- tai väärinkäytösten valvontakäytäntöjä. Azure vastaanottaa synteettiset testi
+pyynnöt, ja `GlobalStandard` käsittelyä voi tapahtua tilin alueen ulkopuolella.
+Päättelytokenit lasketaan mukaan tulostusrajaan; keskeneräinen vastaus on
+epäonnistunut tarkistus, ei onnistunut pelkkä HTTP-testi. Nämä ovat käyttöönoton savutestejä, eivät näyttöä toteutetusta agentista, inventaariointegraatiosta, hakuprosessista,
+tai alueiden välisestä vikasietokytkennästä.
+.
 
 ## 🔧 Käyttöönoton jälkeen: Seuraavat askeleet
 
@@ -202,16 +228,21 @@ Katso [arkkitehtuurisuunnitelma](../retail-scenario.md) suunnittelun rajojen osa
 
 ## Vianmääritys ja turvallisuusrajat
 
-- **Malli ei saatavilla:** varmista malli/versio/SKU, alue ja tilauskiintiö;
-  skripti ei tee malliluetteloiden ennakkotarkistusta.
-- **Valvonta pois päältä:** ympäristön lokin kohde on `none`, ei
+- **Malli ei ole käytettävissä:** päivitä malli/versio/SKU ja alue yhdessä. Komentosarja
+  pysähtyy ennen resurssien luomista, jos elinkaarta, SKU:ta tai kiintiötä ei voida vahvistaa.
+  Suorat `az deployment` komennot ohittavat komentosarjan mallin ennakkotarkistuksen.
+- **Searchin alueellinen kapasiteettipula:** `InsufficientResourcesAvailable` voi ilmetä jopa
+  senkin jälkeen, kun ARM-validointi onnistuu. Tarkista epäonnistuneen käyttöönoton toiminto; mallin
+  kiintiötarkistukset eivät varaa Search-kapasiteettia. Käytä hyväksyttyä tuettua aluetta
+  tai yritä uudelleen vasta kapasiteetin muututtua ja poista osittain luodut testiresurssit.
+- **Valvonta ei ole käytössä:** ympäristön lokikohde on `none`, ei
   virheellinen tyhjä Log Analytics -määritys.
-- **Vain paikkamerkit:** `/chat`, agentin arviointi ja tiedostojen syöttö eivät ole olemassa.
-- **Verkko/tunnistus:** julkiset päätepisteet ja paikallinen todennus ovat käytössä.
-  Pelkkä Key Vault RBAC:n ottaminen käyttöön ei luo rooliasetuksia tai tunnuksia.
-- **Produktiivikäyttö:** lisää todennus, rajatut tunnukset, salaisuuksien hallinta,
-  yksityinen verkotus tarvittaessa, saatavuuden suunnittelu ja operatiiviset testit.
-  Monialuemallin tilit eivät yksinään tarjoa vikatilannetukea.
+- **Vain paikkamerkkejä:** `/chat`, agenttien arviointia ja tiedostojen sisäänlukua ei ole käytettävissä.
+- **Verkko/identiteetti:** julkiset päätepisteet ja paikallinen todennus ovat käytössä.
+  Pelkkä Key Vault RBAC:n käyttöönotto ei luo roolimäärityksiä tai identiteettejä.
+- **Tuotanto:** lisää todennus, rajatut identiteetit, salaisuuksien hallinta,
+  tarvittaessa yksityinen verkkoyhteys, käytettävyysratkaisu ja toimintatestit.
+  Usean alueen mallikohtaiset tilit eivät yksinään tarjoa vikasietoisuutta.
 
 ## Siivous
 

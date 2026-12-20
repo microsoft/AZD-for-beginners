@@ -1,37 +1,39 @@
-# Capitolul 3: Configurare și Autentificare
+# Capitolul 3: Configurare și autentificare
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 90-150 minute inclusiv practică de integrare | **⭐ Complexitate**: Intermediar
+**📚 Cursul**: [AZD For Beginners](../../README.md) | **⏱Durată**: 90–150 de minute, inclusiv exercițiul de integrare | **⭐ Complexitate**: Intermediar
 
 ---
 
 ## Prezentare generală
 
-Acest capitol acoperă configurarea mediului, tiparele de autentificare și cele mai bune practici de securitate pentru implementările Azure Developer CLI.
+Acest capitol prezintă configurarea mediilor, modelele de autentificare și cele mai bune practici de securitate pentru implementările cu Azure Developer CLI.
 
-> Ținta revizuirii comenzilor și configurării: `azd 1.37.2` (noiembrie 2026). Provisionarea live Azure nu a fost realizată în timpul revizuirii.
+> **Domeniul revizuirii:** Comenzile capitolului au fost revizuite în raport cu `azd 1.37.2` în noiembrie.
+> Separata [validare a exemplelor din decembrie](../../examples/VALIDATION.md) folosește
+> `azd 1.40.2` și include verificări live selectate în Azure, nu fiecare fragment al lecției.
 
 ## Obiective de învățare
 
-Finalizând acest capitol, vei putea:
+La finalizarea acestui capitol, veți putea:
 - Stăpâni ierarhia de configurare AZD
-- Gestiona mai multe medii (dezvoltare, pre-producție, producție)
-- Implementa autentificare securizată cu identități gestionate
+- Gestiona mai multe medii (dezvoltare, staging, producție)
+- Implementa autentificarea securizată cu identități gestionate
 - Configura setări specifice mediului
 
 ---
 
 ## 📚 Lecții
 
-| # | Lecție | Descriere | Timp |
+| # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Ghid de Configurare](configuration.md) | Configurarea și gestionarea mediului | 30 min |
-| 2 | [Autentificare și Securitate](authsecurity.md) | Tipare pentru identitate gestionată și RBAC | 30 min |
+| 1 | [Ghid de configurare](configuration.md) | Configurarea și gestionarea mediilor | 30 min |
+| 2 | [Autentificare și securitate](authsecurity.md) | Modele de identitate gestionată și RBAC | 30 min |
 
 ---
 
-## 🚀 Pornire Rapidă
+## 🚀 Pornire rapidă
 
-Rulează din rădăcina unei **aplicații azd deja inițializate**, nu din depozitul cursului. Folosește nume de medii neutilizate dacă acestea există deja.
+Rulați din rădăcina unei **aplicații azd deja inițializate**, nu din depozitul cursului. Folosiți nume de mediu neutilizate dacă acestea există deja.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` este ilustrativ: afectează infrastructura doar dacă șablonul tău îl consumă explicit. Valorile obișnuite `azd env set` sunt salvate local în clar; ele nu reprezintă stocare sigură a secretelor.
+`SKU_NAME` este ilustrativ: afectează infrastructura numai dacă șablonul îl utilizează explicit. Valorile obișnuite `azd env set` sunt salvate local în text simplu; nu reprezintă o stocare sigură a secretelor.
 
 ---
 
-## 🔧 Ierarhia Configurării
+## 🔧 Ierarhia configurării
 
-Păstrează separate trei suprafețe diferite de configurare: preferințe globale (`azd config`), structura proiectului (`azure.yaml`) și valorile pe mediu (`azd env`). Flagurile suprascriu doar setările pe care le suportă efectiv; nu există o suprapunere universală a variabilelor de mediu arbitrare peste `azure.yaml` sau Bicep.
+Păstrați distincte trei suprafețe de configurare: preferințele globale (`azd config`), structura proiectului, (`azure.yaml`)și valorile per mediu, (`azd env`). Opțiunile suprascriu numai setările pe care le acceptă efectiv; nu există o suprapunere universală a variabilelor de mediu arbitrare peste `azure.yaml` sau Bicep.
 
 ---
 
@@ -87,13 +89,13 @@ az login
 | Direcție | Capitol |
 |-----------|---------|
 | **Anterior** | [Capitolul 2: Dezvoltare AI](../chapter-02-ai-development/README.md) |
-| **Următor** | [Capitolul 4: Infrastructură](../chapter-04-infrastructure/README.md) |
+| **Următorul** | [Capitolul 4: Infrastructură](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Resurse Relaționate
+## 📖 Resurse conexe
 
-- [Verificări Pre-Implementare](../chapter-06-pre-deployment/README.md)
+- [Verificări înainte de implementare](../chapter-06-pre-deployment/README.md)
 - [Depanare](../chapter-07-troubleshooting/common-issues.md)
 
 ---

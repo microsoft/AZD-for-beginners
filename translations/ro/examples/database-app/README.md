@@ -1,284 +1,308 @@
 # Flask și Azure SQL pe App Service
 
-**Nivel:** Intermediar · **Timp:** 30–60 minute, inclusiv prerechizite
+**Nivel:** Intermediar · **Durată:** 30–60 de minute după parcurgerea materialelor preliminare
 
-Acest exemplu implementează un API de citire Python Flask pe **Linux App Service** și o bază de date Azure SQL Basic.
-Sursa, Bicep și configurația azd sunt incluse. Este o aplicație de învățare, nu o arhitectură de bază de date gata pentru producție.
+Implementați un API Flask doar pentru citire cu Azure Developer CLI (`azd`). Acest exemplu folosește
+tokenuri Microsoft Entra în locul parolelor SQL. O identitate gestionată este o identitate Azure
+atribuită aplicației dvs.; Azure îi furnizează acreditările.
 
+Același **Dockerfile rulează local și în Linux App Service**. Spre deosebire de o implementare de tip sursă/ZIP
+implementare, aceasta instalează driverul de sistem Microsoft SQL ODBC propriu-zis, precum și
+pachetele Python. Nu sunt parole, chei API sau acreditări de administrator pentru registru
+necesare.
 
 ## Ce vei învăța
 
-- Provisionează resurse App Service, SQL și de monitorizare cu Bicep.
-- Configurează conectivitatea SQL criptată fără a introduce credențiale.
-- Inițializează un schema înainte de a porni lucrătorii Gunicorn.
-- Verifică datele inițiale, răspunsurile de tip not-found și sănătatea bazei de date.
+Veți configura infrastructura, inițializa baza de date în calitate de
+administrator de implementare, apoi veți rula API-ul ca identitate separată, cu acces doar pentru citire.
+
+De asemenea, vei distinge un produs care lipsește (404) de o indisponibilitate a bazei de date (503 la
+endpointul de verificare a disponibilității), și vei rula teste locale fără un abonament Azure.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Resurse: grup de resurse dedicat, plan App Service Linux B1, aplicație Web Python 3.11
-App, server SQL și bază de date Basic de 2 GB, Application Insights și Log Analytics.
-Aplicația Web folosește **deployare prin source/ZIP și instalare de dependențe Oryx**;
-`azd deploy` nu construiește sau nu distribuie Dockerfile opțional.
+Resurse: grup de resurse dedicat, plan App Service Linux B1, aplicație Web în container,
+Azure Container Registry Basic, identitate gestionată atribuită utilizatorului, SQL exclusiv Entra
+server, bază de date SQL Basic de 2 GB, Application Insights și Log Analytics.
 
 ## Cerințe preliminare
 
-- Versiunea stabilă curentă [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (versiunea publicată la momentul revizuirii: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) pentru verificare.
-- Abonament Azure, permisiuni pentru a crea resursele listate și cotă regională.
-- Python **3.11** pentru dezvoltare locală; `pyodbc==5.0.1` folosit poate necesita
-  unelte native de compilare pe versiunile mai noi de Python.
-- Microsoft ODBC Driver 18 (sau 17) pentru SQL Server pe mașinile locale. `pip install
-  pyodbc` nu instalează driverul de sistem. Vezi
-  [instalarea ODBC](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker doar dacă se testează opțional containerul local.
+Pentru implementare, instalați instrumentele de mai jos. Docker trebuie să ruleze containere Linux.
+Python-ul de pe gazdă execută doar hook-uri de implementare din biblioteca standard; nu are nevoie de
+Flask, pyodbc sau de un driver ODBC instalat local.
 
-```bash
+Utilizați **același cont Azure, același tenant și același abonament** pentru `az` și `azd`.
+Șablonul implicit se așteaptă la un utilizator uman pentru implementare, nu la un principal de serviciu CI.
+
+• **Azure Developer CLI:** Stabilă `azd` **1.40.1 sau o versiune ulterioară**, cu suport pentru implementarea containerelor App Service.
+• **Azure CLI:** Conectați-vă cu o identitate care poate deveni administratorul SQL Entra.
+• **Docker:** Construiți și rulați Linux `amd64` containere, inclusiv pe mașini de dezvoltare ARM.
+• **Python:** Python 3.10+ pe gazdă pentru hook-uri; imaginea aplicației folosește **3.15.3**, cea mai recentă versiune stabilă verificată la 2026-12-10.
+• **PowerShell 7:** Necesar pentru hook-urile azd din Windows. Hook-urile POSIX folosesc `sh` și `python3`.
+• **Permisiuni Azure:** Crearea resurselor, plus `Microsoft.Authorization/roleAssignments/write`, de exemplu Contributor și Role Based Access Control Administrator la nivelul domeniului de implementare. Procesul de provisionare atribuie AcrPull cu domeniul de aplicare ACR aplicației și AcrPush celui care efectuează implementarea.
+• **Rețelistică:** Aflați adresa IPv4 publică de ieșire a mașinii. Un VPN sau un proxy corporativ poate schimba adresa pe care o vede SQL.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Folosește același abonament în ambele unelte. Comenzile de mai jos folosesc Bash.
+Dependențele Python sunt fixate la versiuni stabile verificate la 2026-12-10:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 și
+microsoft-opentelemetry 1.6.0. Imaginea folosește Debian 13 (Trixie), susținută de
+Microsoft ODBC Driver 18 și instalează versiunea curentă a `msodbcsql18` pachetului din
+depozitul Microsoft pentru Debian 13. Procesul de construire acceptă EULA-ul driverului respectiv.
+Compilarea Docker folosește implicit indexul public PyPI; `PYTHON_PACKAGE_INDEX` este un
+argument opțional de compilare pentru oglinda HTTPS de pachete de încredere a unei organizații.
+Nu includeți niciodată acreditările oglinzii în argumentele de compilare.
 
-## Implementare
+## Implementare și inițializare
 
-Din rădăcina repository-ului:
+Următoarele comenzi folosesc PowerShell din directorul rădăcină al depozitului. Furnizați în mod privat propria
+adresă IPv4 publică; nu lipiți informații despre cont sau tokenuri în
+Git, probleme sau jurnale. `azd` stochează valorile de mediu sub ignoratul `.azure`
+director.
 
-```bash
-cd examples/database-app
+Furnizarea configurează resurse Azure și creează atribuțiile de rol documentate.
+Examinați șablonul și implicațiile asupra costurilor înainte de a-l rula.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Alege o regiune suportată. `sqlAdminLogin` implicit este `sqladmin`; parametrul
-`sqlAdminPassword` este unul securizat. Introdu o parolă puternică când ți se cere.
-Păstrează acreditările de implementare în afara Git și rapoartelor de probleme. Interpolarea
-curentă a șirului de conexiune se așteaptă la o parolă fără delimitatori precum
-`;`; adaptează mecanismele de scăpare înainte de a folosi astfel de valori.
+Alegeți o regiune acceptată când vi se solicită. `AZURE_PRINCIPAL_ID`, furnizat de azd,
+devine administratorul Entra pentru SQL. Autentificarea SQL cu parolă este dezactivată.
+Procesul de provisionare lasă o referință în așteptare la o imagine de container; site-ul începe să servească
+aplicația numai după ce `azd deploy` construiește, publică și selectează imaginea sa.
 
-Bicep setează o comandă de pornire care rulează `init_database()` **înainte ca** lucrătorii Gunicorn
-să pornească. Acest lucru este necesar deoarece importarea `app:app` nu execută
-blocul `if __name__ == '__main__'` din Python. La o bază de date proaspătă, inițializarea
-creează `products` și inserează cinci rânduri. Este o sămânță simplă de instruire, nu un
-cadru de migrare concurentă; folosește migrații adecvate înainte de a scala instanțele.
+Acest `postprovision` cârlig:
 
-Aplicația selectează Microsoft ODBC Driver 18 instalat, apoi 17, dacă șirul de conexiune
-nu specifică în mod explicit un driver. Dacă nici unul nu există, pornirea eșuează cu
-o eroare acționabilă de instalare. Verifică disponibilitatea driverului în runtime-ul
-App Service selectat, nu presupune că este acolo.
+1. Construiește o copie locală a imaginii aplicației, cu o etichetă unică.
+2. Obține un token de acces cu domeniul SQL din sesiunea Azure CLI, folosind abonamentul
+   configurat.
+3. Transmite tokenul unui container cu durată scurtă de viață prin **intrarea standard**, nu ca argumente ale comenzii,
+   fișier de mediu, strat al imaginii sau rezultate ale implementării.
+4. Creează `dbo.products` și inserează cinci rânduri numai dacă tabelul este gol.
+5. Creează un utilizator de bază de date autonom pentru identitatea gestionată a aplicației și acordă
+   **SELECT pe `dbo.products` doar**. Crearea explicită pe baza SID-ului evită necesitatea unor
+   permisiuni de citire a directorului pentru identitatea serverului SQL. Pentru `TYPE = E`
+   identitățile gestionate, acest SID codifică **ID-ul clientului,**, nu ID-ul său de
+   obiect/principal. Cârligul citește `WEB_IDENTITY_CLIENT_ID`; aplicația selectează
+   aceeași identitate prin `AZURE_CLIENT_ID`. ID-urile principalului rămân corecte pentru
+   atribuiri de roluri Azure, dar nu trebuie folosite pentru acest SID SQL.
+6. Face commit-ul atomic sau revine asupra modificărilor în caz de eșec, apoi elimină containerul și
+   imaginea cu eticheta unică. Un blocaj tranzacțional al aplicației serializează rulările de inițializare.
+   Gestionarea tranzacției rămâne în sarcina ODBC (`autocommit=False` și
+   `commit()`/`rollback()`); nu se adaugă explicit `BEGIN TRANSACTION` suplimentar.
+   Succesul este înregistrat numai după finalizarea commit-ului și închiderea conexiunii.
 
-## Verificare
+Aplicația nu inițializează niciodată schema și nu inserează date la pornire și nu are operațiuni DDL de/scriere
+permise. Gunicorn doar deservește solicitările. Bootstrap reîncearcă pentru scurt timp verificarea disponibilității SQL. Dacă eșuează, verifică identitatea CLI, administratorul SQL Entra și adresa firewallului, apoi încearcă din nou:
+pregătirea
+firewallului, apoi încearcă din nou:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Așteptat:
+Ștergerea/înlocuirea identității aplicației nu remapează în mod silențios un utilizator SQL existent
+utilizator SQL: procesul de inițializare eșuează, astfel încât un administrator să poată examina mai întâi utilizatorul respectiv.
+Migrarea de la o versiune mai veche, bazată pe parolă, a acestui exemplu ar trebui să utilizeze un
+**mediu azd nou**; conversia autentificării și a utilizatorilor unui server existent
+este o migrare administrativă separată.
 
-- `/` returnează informații despre endpoint.
-- `/health` returnează 200 cu `{"status":"healthy","database":"connected"}`.
-- `/products` returnează cinci produse însămânțate pe o bază de date proaspătă.
-- `/products/1` returnează Laptop cu preț 1299.99.
-- Un produs inexistent returnează 404 cu `{"error":"Product not found"}`.
+## Verificați API-ul implementat
 
-API-ul este doar pentru citire. Nu există rută POST/PUT/DELETE sau interfață browser.
-Eșecul conectivității la baza de date returnează 503 din `/health`; nu este succes.
+După implementare, apelați endpointurile de mai jos. API-ul nu are interfață web sau rute de
+scriere. Un tabel gol este valid; într-o bază de date neatinsă ar trebui să vedeți cinci
+produse.
 
-## Fișiere și configurare
+`/health` verifică dacă aplicația poate interoga tabelul **propriu-zis de produse**, nu doar
+să deschidă o conexiune. Prin urmare, detectează lipsa schemei și a permisiunii SELECT
+precum și eșecurile de conexiune.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` este transmis ca parametru securizat Bicep către modulul Web App
-și stocat în setările App Service, nu în output-urile implementării.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` configurează exportul jurnalelor.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` activează instalarea dependentelor pe server.
-Setarea unor valori arbitrare `azd env` nu alterează automat setările aplicației.
+Așteptat: home 200; health 200 cu `status: healthy`; cinci produse; Laptop cu prețul
+1299.99; ID inexistent 404. O eroare a bazei de date returnează health 503 și query 500,
+cu erori generice care nu divulgă detaliile de conexiune/detaliile contului.
 
-Regula `0.0.0.0` a firewall-ului SQL permite conexiuni din **serviciile Azure,
-inclusiv abonamentele altor clienți**, supuse autentificării SQL. Nu este
-restricționată la această aplicație sau abonament. Accesul public la rețeaua SQL este activat.
-Folosește rețele cu domeniu limitat și o identitate a aplicației non-admin înainte de producție.
+## Validare locală fără Azure
 
-## Dezvoltare locală
+Aceste comenzi construiesc mediul real de execuție și rulează testele unitare ale bibliotecii standard.
+Testele simulează conexiunile SQL și acreditările, **nu** rutarea Flask sau răspunsurile
+serializate. Nu este nevoie de autentificare Azure, serviciu SQL, secret sau destinație de telemetrie
+pentru aceasta.
 
-Folosește Python 3.11 și un driver Microsoft SQL ODBC instalat:
+Fixture-ul HTTP de mai jos este în mod explicit **SQL simulată**: verifică Gunicorn și
+contractul HTTP, nu autentificarea Azure SQL sau sintaxa SQL. Fișierele de test sunt excluse
+din imaginea aplicației.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+Pentru o verificare locală HTTP rapidă, în timp real, alegeți un nume unic pentru container și un port neutilizat:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Așteptați puțin să pornească Gunicorn înainte de a face solicitări. Pentru a verifica erorile,
+rulați imaginea în mod normal **fără setări SQL**: `/` rămâne 200 și `/health`
+returnează 503. În mod deliberat, nu există un comutator la runtime care să activeze o bază de date fictivă.
+
+Compilați infrastructura fără a o aproviziona:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Dezvoltare locală cu SQL real
+
+Pentru dezvoltarea nativă, utilizați Python 3.15 și Microsoft ODBC Driver 18 instalate.
+Aplicația utilizează identitatea dvs. Azure CLI atunci când `AZURE_CLIENT_ID` nu este setată. Azure setează
+variabila respectivă la identitatea gestionată atribuită în containerul implementat.
+
+Conectați-vă ca administrator SQL Entra provisionat sau cereți unui administrator
+să creeze un utilizator separat pentru dezvoltator, cu permisiunile corespunzătoare pentru baza de date. Asigurați-vă
+că regula de firewall a dezvoltatorului corespunde adresei dvs. de ieșire curente.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Înlocuiește substituenții în mod securizat. Un fișier `.env` copiat **nu este încărcat automat**
-de această aplicație. În schimb, exportă variabilele în shell-ul curent.
-Pentru Azure SQL de pe un laptop, permite temporar doar propria ta adresă IP publică:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Elimină regula după testare:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Test opțional de container din acest director de exemplu:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-Această imagine instalează Driver 18 folosind depozitul de pachete Debian 12 corespunzător
-bazei Bookworm, inițializează baza de date o singură dată, apoi pornește Gunicorn.
+`.env.sample` este o referință, **care nu este încărcată automat**. Aplicația construiește un
+șir de conexiune criptat, folosind setări separate pentru gazdă/și baza de date și furnizează
+un token de acces Entra nou pentru fiecare conexiune. Poolingul ODBC este dezactivat, astfel încât
+conexiunile închise autentificate prin token să nu fie reutilizate în mod neașteptat.
 
 ## Monitorizare și depanare
 
-Activează/urmărește jurnalele aplicației sistemului de fișiere App Service când diagnostichezi pornirea:
+Aplicația utilizează **Microsoft OpenTelemetry Distro**, recomandat acum de
+Microsoft Learn pentru instrumentarea Python în proiectele noi și migrările de la OpenCensus.
+Se inițializează înainte de Flask și selectează doar `database_app` loggerul.
+Setările Application Insights sunt furnizate prin infrastructură, nu prin
+șiruri de conexiune stocate în depozit sau rezultate de implementare afișate.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Telemetria automată a solicitărilor Flask și jurnalele aplicației cu nume sunt activate atunci când
+`APPLICATIONINSIGHTS_CONNECTION_STRING` este prezentă. Acest lucru **nu** configurează
+auditarea SQL, spanuri de dependență SQL, alerte sau rețelistică privată. Testele locale
+lasă telemetria dezactivată. Nu inițializați atât distribuțiile Microsoft, cât și Azure Monitor
+în același proces și nu activați instrumentarea automată duplicată pentru App Service.
 
-Acest cod exportă **trasee de logare** printr-un handler OpenCensus legacy.
-Nu configurează urmărirea automată a cererilor/dependențelor Flask, Live Metrics,
-audit SQL, setări diagnostice sau alerte. Acestea necesită configurări separate.
-Pentru instrumentații noi, preferă Azure Monitor OpenTelemetry.
-
-În Application Insights Logs, după efectuarea cererilor API:
+După efectuarea solicitărilor, verificați jurnalele Application Insights, ținând cont de întârzierea de ingerare:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Permite un întârziere pentru ingestie. Activitatea tabelului de cereri sau Live Metrics nu este criteriu
-de finalizare pentru această instrumentare doar de logare.
+• **Implementarea imaginii eșuează:** Verificați versiunea azd, Docker, rezultatul endpointului ACR și propagarea atribuirii rolului în registru. Reîncercați `azd deploy` după propagare; nu activați parolele de administrator ale registrului.
+• **Erori ODBC:** Imaginea instalează Driver 18 și `libgssapi-krb5-2`. Pentru dezvoltarea nativă este necesar același driver acceptat; instalarea doar a pyodbc nu este suficientă.
+• **Inițializarea eșuează:** Confirmați că identitatea CLI și abonamentul corespund celor din azd, verificați `SQL_CLIENT_IP`, apoi rulați din nou hook-ul. Hook-ul suprimă intenționat excepțiile brute ale acreditărilor/driverului.
+  Eșecurile raportează doar SQLSTATE și codurile numerice de eroare SQL, niciodată mesajul driverului
+  Mesajul. SQLSTATE `42000` cu codul SQL `40615` indică o respingere de către paravanul de protecție SQL.
+  Un serviciu HTTPS de eco-IP accesat printr-un proxy poate raporta o adresă IP publică diferită
+  de adresa de ieșire utilizată de conexiunea SQL/TDS. Verificați adresa efectivă
+  de ieșire a clientului SQL în mod privat și permiteți doar acea adresă IPv4 exactă;
+  nu extindeți niciodată paravanul de protecție la toate adresele clienților pentru depanare.
+• **Starea de sănătate 503:** Verificați schema, SID-ul utilizatorului cuprins, permisiunea SELECT și paravanul de protecție SQL. Nu dezactivați niciodată verificarea TLS pentru a ocoli o eroare de conexiune.
+  Jurnalele de execuție conțin doar SQLSTATE și coduri numerice SQL. Pentru erorile de autentificare,
+  verificați dacă SID-ul SQL codifică **ID-ul clientului**.
+  Bootstrapul respinge în mod deliberat un utilizator existent cu un SID diferit; un
+  administrator trebuie să verifice și să recreeze acel utilizator de test, în loc să îl remapeze în tăcere
+  la altă identitate.
+• **Modificări de schemă:** Actualizați bootstrapul administrativ/migrările și rulați din nou hook-ul. `azd deploy` singur nu poate modifica schema în mod intenționat.
 
-- **Driver lipsește:** inspectează `pyodbc.drivers()` în runtime și instalează un
-  driver Microsoft ODBC suportat. Un pachet Python singur nu este suficient.
-- **Eșecul conexiunii:** verifică setările SQL, acreditările, firewall-ul și abonamentul selectat.
-  Nu dezactiva criptarea pentru a ocoli o eroare.
-- **Tabelul de produse lipsește:** confirmă că comanda Bicep de pornire a fost implementată;
-  rularea doar `gunicorn app:app` sărind inițializarea.
-- **Eșec la construirea pachetului:** folosește Python 3.11 sau asigură precondiții native de build.
-- **Date cu preț zero:** zero este un preț decimal valid; trebuie să se serializa ca 0.0,
-  nu `null`.
+## Exerciții, costuri și curățenie
 
-## Exerciții practice
+Încercați un ID de produs inexistent, apoi setați prețul unui produs la zero printr-o interogare SQL
+Editor ca administrator. `/products/1` ar trebui să returneze `0.0`, nu `null`.
+Restabiliți prețul inițial ulterior. Nu exersați pe date de producție.
 
-### Exercițiul 1: Verifică comportamentul pentru produsul inexistent
+B1 App Service, Basic SQL și Basic ACR generează costuri recurente; Log Analytics
+ingerarea și stocarea pot genera costuri suplimentare. Oprirea aplicației web nu oprește costurile App Service aferente
+planului. Consultați [calculatorul de prețuri](https://azure.microsoft.com/pricing/calculator/).
 
-**Punct de pornire:** API implementat și `WEB_URL` mai sus.
-**Scop:** diferențiază un rând lipsă de o bază de date defectă.
-Cere `/health` și `/products/999` folosind comenzile de mai sus.
-**Criterii de succes / răspuns:** stare 200, produs inexistent 404 (nu 500 sau 503).
-**Problemă comună:** a presupune că un răspuns not-found dovedește că conexiunea SQL este defectă.
+**Scurtături pentru predare:** Rețeaua publică SQL este activată. `AllowAzureServices`
+permite traficul provenit din Azure de la abonamentele altor clienți, precum și
+această aplicație, în continuare supusă autorizării Entra. `DeveloperBootstrap` permite adresa ta
+IP furnizată și persistă, astfel încât, la rerularea procesului de bootstrap,/dezvoltarea locală să funcționeze.
+Eliminați acea regulă când nu mai este necesară sau eliminați întregul exemplu cu azd.
+În producție sunt necesare și autentificarea API, rețele private/cu domeniu de aplicare restrâns, migrații formale
+revizuirea observabilității și copii de siguranță/testarea recuperării și actualizări ale dependențelor.
 
-### Exercițiul 2: Schimbă o valoare însămânțată
-
-**Punct de pornire:** Editorul de query Azure SQL, conectat la baza de date exemplu.
-**Scop:** arată că datele API sunt stocate în SQL, nu în memoria procesului.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Cere `${WEB_URL}/products/1`. **Criterii de succes:** prețul este `0.0`, nu `null`.
-Restaurează valoarea:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Problemă comună:** editarea listei Python de seed nu actualizează rândurile deja în SQL.
-Nu rula exerciții de schemă/date pe o bază de producție.
-
-### Exercițiul 3: Adaugă un endpoint de numărare read-only
-
-**Punct de pornire:** `src/web/app.py`.
-**Scop:** extinde API-ul folosind o interogare agregată fără parametri.
-Adaugă asta înaintea blocului `if __name__ == '__main__':`:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Rulează `azd deploy web`, apoi cere `${WEB_URL}/product-count`.
-**Criterii de succes:** 200 cu `{"count":5}` pe baza de date țintuită neatinsă.
-**Problemă comună:** schimbarea rutei dar uitarea să se redeploy-eze.
-Pentru producție, adaugă tratare erori/teste; acest exercițiu scurt se concentrează pe query.
-
-## Costuri, lacune în producție și curățare
-
-Serviciul App B1 și baza de date Basic sunt facturate cât timp sunt furnizate. Oprirea
-aplicației Web **nu** oprește facturarea planului App Service. Jurnalele și stocarea pot adăuga costuri.
-Folosește [calculatorul de prețuri Azure](https://azure.microsoft.com/pricing/calculator/)
-pentru prețuri regionale actuale. Trecerea la F1 necesită și dezactivarea `alwaysOn`;
-nu este un înlocuitor rapid. SQL serverless nu este automat gratuit.
-
-Munca în producție include o identitate aplicațională cu privilegii minime (nu admin SQL),
-autentificare/autorizare, rețea privată, migrații sigure, pool-uri de conexiuni/revizuit ciclul de viață,
-telemetrie, audit, alerte, teste și proceduri de recuperare.
-Caching Redis și tabele suplimentare sunt idei de dezvoltare, nu exerciții implementate.
-
-Din acest director exemplu:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Verifică promptul de ștergere și asigură-te că grupul de resurse dedicat a fost eliminat.
-Nu șterge grupuri care conțin date nelegate.
+Examinați solicitarea de ștergere și eliminați doar resursele dedicate ale eșantionului.
+Eliminați propria imagine de test locală folosind `docker image rm database-app:local`.
 
-[Exemple container](../../../../examples/container-app) ·
-[Dezvoltare AI](../../docs/chapter-02-ai-development/README.md) ·
-[Pagina cursului](../../README.md) · [Raportează o problemă](https://github.com/microsoft/AZD-for-beginners/issues)
+## Referințe oficiale
+
+Implementarea a fost revizuită în raport cu aceste surse la **2026-12-10**.
+Implementarea în cloud, autentificarea Entra/permisiunile și ingestia telemetriei încă
+necesită un abonament real pentru verificare; simulările locale nu le dovedesc.
+
+• [Versiuni stabile Python](https://www.python.org/downloads/)
+• [Configurarea Python pentru Microsoft OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Codul sursă Microsoft OpenTelemetry Distro](https://github.com/microsoft/opentelemetry-distro-python)
+• [Containere App Service cu azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [Cârlige azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [Driverul ODBC 18 pe Linux](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [Tokenuri de acces Entra pentru ODBC](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER cu SID și TYPE](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Configurarea Entra pentru Azure SQL](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Exemple de containere](../../../../examples/container-app) · [Pagina principală a cursului](../../README.md)
 
 ---
 

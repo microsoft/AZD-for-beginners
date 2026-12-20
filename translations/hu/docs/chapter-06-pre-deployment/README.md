@@ -1,23 +1,26 @@
-# 6. fejezet: Előtelepítési tervezés és érvényesítés
+# 6. fejezet: Telepítés előtti tervezés és ellenőrzés
 
-**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱️ Időtartam**: 2-4 óra olvasás; további idő az átdolgozott laborokhoz | **⭐ Bonyolultság**: Középhaladó–Haladó
+**📚 Kurzus**: [AZD kezdőknek](../../README.md) | **⏱Időtartam**: 2–4 óra olvasás; további idő az adaptált laborfeladatokra | **⭐ Nehézség**: Középhaladó–haladó
 
 ---
 
 ## Áttekintés
 
-Ez a fejezet a telepítés előtti alapvető tervezési és érvényesítési lépéseket ismerteti. Tanulja meg elkerülni a költséges hibákat megfelelő kapacitástervezéssel, SKU-kiválasztással és előzetes ellenőrzésekkel.
+Ez a fejezet az alkalmazás telepítése előtti alapvető tervezési és ellenőrzési lépéseket ismerteti. Megfelelő kapacitástervezéssel, SKU-választással és telepítés előtti ellenőrzésekkel megtanulhatja elkerülni a költséges hibákat.
 
-> A parancsinstrukciókat az adott kiadott `azd 1.37.2` referencia alapján ellenőriztük. Felhőalapú telepítések nem történtek. A hosszabb leckék illusztratív töredékeket tartalmaznak, nem teljes helyi telepítési projekteket.
+> **A terjedelem áttekintése:** A fejezet parancsaira vonatkozó útmutatást összevetettük a következővel: `azd 1.37.2`
+> novemberben. A különálló [decemberi mintavalidálás](../../examples/VALIDATION.md)
+> a következőt használja: `azd 1.40.2` és bemutatja, hogy az előnézetek és a kvóta nem jelentenek kapacitásfoglalást.
+> A hosszabb leckefragmentumok nem teljes telepítési projektek.
 
 ## Tanulási célok
 
-A fejezet elvégzésével Ön képes lesz:
-- Elvégezni az előzetes ellenőrzéseket a telepítés előtt
-- Megtervezni a kapacitást és megbecsülni az erőforrásigényeket
-- Megfelelő SKU-kat kiválasztani a költségoptimalizálás érdekében
-- Beállítani az Application Insights-ot a megfigyeléshez
-- Megérteni a több-ügynökös koordinációs mintákat és a telepítési követelményeiket
+A fejezet elvégzésével a következőkre lesz képes:
+- Telepítés előtti ellenőrzések futtatása a telepítés előtt
+- Kapacitástervezés és az erőforrásigény becslése
+- Megfelelő SKU-k kiválasztása a költségek optimalizálásához
+- Az Application Insights konfigurálása a monitorozáshoz
+- A többügynökös koordinációs minták és telepítési követelményeik megértése
 
 ---
 
@@ -25,11 +28,11 @@ A fejezet elvégzésével Ön képes lesz:
 
 | # | Lecke | Leírás | Idő |
 |---|--------|-------------|------|
-| 1 | [Előzetes ellenőrzések](preflight-checks.md) | Konfiguráció érvényesítése telepítés előtt | 15 perc |
-| 2 | [Kapacitástervezés](capacity-planning.md) | Erőforrásigények becslése | 20 perc |
-| 3 | [SKU kiválasztás](sku-selection.md) | Megfelelő árazási szintek választása | 15 perc |
-| 4 | [Application Insights](application-insights.md) | Megfigyelés konfigurálása | 20 perc |
-| 5 | [Koordinációs minták](coordination-patterns.md) | Haladó több-ügynökös orchesztrációs tervezés | 60-75 perc |
+| 1 | [Telepítés előtti ellenőrzések](preflight-checks.md) | Konfiguráció ellenőrzése a telepítés előtt | 15 perc |
+| 2 | [Kapacitástervezés](capacity-planning.md) | Erőforrásigény becslése | 20 perc |
+| 3 | [SKU kiválasztása](sku-selection.md) | Megfelelő díjszabási szintek kiválasztása | 15 perc |
+| 4 | [Application Insights](application-insights.md) | Monitorozás konfigurálása | 20 perc |
+| 5 | [Koordinációs minták](coordination-patterns.md) | Többügynökös összehangolás fejlett tervezése | 60–75 perc |
 
 ---
 
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Előtelepítési ellenőrzőlista
+## ☑️ Telepítés előtti ellenőrzőlista
 
-### Mielőtt `azd provision`
+### Előtte `azd provision`
 
-- [ ] Kvóta ellenőrizve a régióra
-- [ ] SKU-k megfelelően kiválasztva
-- [ ] Költségbecslés áttekintve
-- [ ] Névkonvenció konzisztens
-- [ ] Biztonság/RBAC konfigurálva
+- [ ] A régió kvótájának ellenőrzése
+- [ ] A megfelelő SKU-k kiválasztása
+- [ ] A költségbecslés áttekintése
+- [ ] Az elnevezési konvenció következetes alkalmazása
+- [ ] Biztonság/Az RBAC konfigurálása
 
-### Mielőtt `azd deploy`
+### Előtte `azd deploy`
 
-- [ ] Környezeti változók beállítva
-- [ ] Titkok a Key Vault-ban
-- [ ] Kapcsolati karakterláncok ellenőrizve
-- [ ] Egészségügyi ellenőrzések konfigurálva
+- [ ] Környezeti változók beállítása
+- [ ] Titkos kódok tárolása a Key Vaultban
+- [ ] Kapcsolati karakterláncok ellenőrzése
+- [ ] Állapotellenőrzések konfigurálása
 
 ---
 
-## 💰 SKU-kiválasztási útmutató
+## 💰 Útmutató az SKU-k kiválasztásához
 
-| Terhelés | Fejlesztés | Üzemeltetés |
+| Számítási feladat | Fejlesztés | Éles környezet |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption vagy dedikált terhelési profil a mért terhelés alapján |
+| Container Apps | Fogyasztásalapú | Fogyasztásalapú vagy dedikált számítási feladatprofil a mért terhelés alapján |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modellek | Támogatott pay-as-you-go telepítési típus | Pay-as-you-go vagy előre lefoglalt áteresztőképesség; modell/régió függő |
-| AI Search | Ingyenes/Alap korlátokon belül | Alapszint vagy Standard szint az index, replikák és lekérdezési terhelés mérete szerint |
+| Azure OpenAI-modellek | Támogatott, használatalapú fizetéses telepítési típus | Használatalapú fizetés vagy kiépített átviteli kapacitás; a modell/régiófüggő |
+| AI Search | Ingyenes/Basic, a korlátokon belül | Az indexhez, a replikákhoz és a lekérdezési terheléshez méretezett Basic vagy Standard szint |
 
 ---
 
@@ -85,8 +88,8 @@ azd env get-values
 
 | Irány | Fejezet |
 |-----------|---------|
-| **Előző** | [5. fejezet: Több-ügynök](../chapter-05-multi-agent/README.md) |
-| **Következő** | [7. fejezet: Hibakeresés](../chapter-07-troubleshooting/README.md) |
+| **Előző** | [5. fejezet: Többügynökös rendszerek](../chapter-05-multi-agent/README.md) |
+| **Következő** | [7. fejezet: Hibaelhárítás](../chapter-07-troubleshooting/README.md) |
 
 ---
 

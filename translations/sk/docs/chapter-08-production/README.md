@@ -1,25 +1,29 @@
-# Kapitola 8: Produkčné a podnikové vzory
+# Kapitola 8: Vzory pre produkciu a podnikové prostredie
 
-**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Trvanie**: 2-3 hodiny | **⭐ Zložitosť**: Pokročilý
+**📚 Kurz**: [AZD For Beginners](../../README.md) | **⏱️ Trvanie**: 2 – 3 hodiny | **⭐ Zložitosť**: Pokročilá
 
 ---
 
 ## Prehľad
 
-Táto kapitola pokrýva podnikové vzory nasadzovania pripravené do produkcie, spevňovanie bezpečnosti, monitorovanie a optimalizáciu nákladov pre produkčné AI záťaže.
+Táto kapitola sa venuje vzorom nasadzovania pripraveným pre podnikové prostredie, spevňovaniu zabezpečenia, monitorovaniu a optimalizácii nákladov pri produkčných úlohách AI.
 
-Toto je architektonický referenčný materiál, nie kompletná šablóna nasaditeľná do produkcie. Príklady vynechávajú integračné detaily, ktoré musia byť dodané a otestované vo vašej vlastnej aplikácii; prečítanie si kontrolného zoznamu nezaručuje pripravenosť na produkciu.
+Toto je architektonická referencia, nie úplná produkčná šablóna pripravená na nasadenie. V príkladoch chýbajú podrobnosti integrácie, ktoré treba doplniť a otestovať vo vlastnej aplikácii; prečítanie kontrolného zoznamu nepotvrdzuje pripravenosť na produkciu.
 
-> **Aktualizácia Foundry GA (2026-11-09):** Použite `azd >= 1.37.0` a všeobecne dostupný balík `microsoft.foundry` 1.0 pre Foundry workflow; vyhodnotenia sa inštalujú samostatne. Pozrite si [rozsah vydania a migráciu](production-ai-practices.md#recent-release-changes-and-fixes) a [príklad overeného pipeline](production-ai-practices.md#cicd-pipeline-configuration). Toto je revízia dokumentácie, nie validácia živého nasadenia ani všeobecný GA stav voliteľných náhľadových funkcií.
+> **Aktualizácia Foundry GA (2026-11-09):** Používajte `azd >= 1.37.0` a všeobecne dostupný `microsoft.foundry` balík 1.0 pre pracovný postup Foundry; vyhodnocovanie sa inštaluje samostatne. Pozrite si [rozsah vydania a migráciu](production-ai-practices.md#recent-release-changes-and-fixes) a [príklad autentifikovaného kanála](production-ai-practices.md#cicd-pipeline-configuration). Ide o kontrolu dokumentácie, nie o overenie nasadenia v reálnom prostredí ani o všeobecné potvrdenie dostupnosti voliteľných funkcií vo verzii GA.
 
-## Ciele učenia
+> **Ukážkové dôkazy (2026-12-10):** Pozrite si [záznam o overení azd 1.40.2](../../examples/VALIDATION.md)
+> konkrétne kontroly aplikácie v reálnom prostredí a zostávajúce nedostatky. Tieto kontroly
+> nepotvrdzujú pripravenosť na produkciu, odolnosť ani nasadenie vzorov uvedených v tejto kapitole.
 
-Dokončením tejto kapitoly budete vedieť:
-- Nasadiť viac-regionálne odolné aplikácie
-- Implementovať podnikové bezpečnostné vzory
+## Ciele vzdelávania
+
+Po absolvovaní tejto kapitoly budete vedieť:
+- Nasadzovať odolné aplikácie vo viacerých regiónoch
+- Implementovať vzory zabezpečenia pre podnikové prostredie
 - Konfigurovať komplexné monitorovanie
-- Optimalizovať náklady vo veľkom
-- Nastaviť CI/CD pipeline pomocou AZD
+- Optimalizovať náklady pri veľkom rozsahu
+- Nastaviť CI/a CD kanály pomocou AZD
 
 ---
 
@@ -27,25 +31,25 @@ Dokončením tejto kapitoly budete vedieť:
 
 | # | Lekcia | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Produkčné AI postupy](production-ai-practices.md) | Podnikové vzory nasadzovania | 90 min |
+| 1 | [Postupy pre produkčné prostredie AI](production-ai-practices.md) | Vzory nasadzovania pre podnikové prostredie | 90 min |
 
 ---
 
-## 🚀 Produkčný kontrolný zoznam
+## 🚀 Kontrolný zoznam pre produkčné prostredie
 
-- [ ] Viac-regionálne nasadenie pre odolnosť
-- [ ] Spravovaná identita pre autentifikáciu (bez kľúčov)
-- [ ] Application Insights pre monitorovanie
+- [ ] Nasadenie vo viacerých regiónoch na zvýšenie odolnosti
+- [ ] Spravovaná identita na autentifikáciu (bez kľúčov)
+- [ ] Application Insights na monitorovanie
 - [ ] Nastavené rozpočty a upozornenia na náklady
 - [ ] Povolené bezpečnostné skenovanie
-- [ ] Integrácia CI/CD pipeline
+- [ ] Integrácia kanála CI/a CD
 - [ ] Plán obnovy po havárii
 
 ---
 
 ## 🏗️ Architektonické vzory
 
-### Vzor 1: AI založená na mikroslužbách
+### Vzor 1: Mikroslužby AI
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Vzor 2: Udalosťami riadená AI
+### Vzor 2: AI riadená udalosťami
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Najlepšie bezpečnostné postupy
+## 🔐 Osvedčené postupy zabezpečenia
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -87,12 +91,12 @@ properties: {
 
 | Stratégia | Hlavné obmedzenie |
 |----------|---------|
-| Škálovanie na nulu (Container Apps) | Vyžaduje vhodný spúšťač; iné služby stále generujú náklady |
-| Použitie spotrebných úrovní pre vývoj | Porovnajte ceny vybraných služieb a záťaž |
-| Plánované škálovanie | Zabezpečené škálovanie cez podporovanú infraštruktúru/automatizáciu |
-| Rezervácie/provízované kapacity | Iba keď podporované; záväzky môžu zvýšiť nečinné náklady |
+| Škálovanie na nulu (Container Apps) | Vyžaduje vhodný spúšťač; ostatné služby naďalej vytvárajú náklady |
+| Na vývoj používajte úrovne s platbou podľa spotreby | Porovnajte ceny vybraných služieb a pracovné zaťaženie |
+| Plánované škálovanie | Škálujte pomocou podporovanej infraštruktúry/automatizácia |
+| Rezervácie/zriadená kapacita | Len pri podporovaných službách; záväzky môžu zvýšiť náklady na nevyužité zdroje |
 
-Použite [kompletný vzor zdrojového rozpočtu](production-ai-practices.md#2-cost-monitoring-and-budgets) s platným dátumom začiatku, rozsahom fakturácie, príjemcami a oprávneniami. Rozpočet posiela upozornenia; neobmedzuje výdavky. Úspory závisia od meranej využiteľnosti a nie sú garantovane v percentách.
+Použite [kompletný vzor rozpočtového zdroja](production-ai-practices.md#2-cost-monitoring-and-budgets) s platným dátumom začiatku, rozsahom fakturácie, príjemcami a oprávneniami. Rozpočet odosiela upozornenia; neobmedzuje výdavky. Úspory závisia od nameranej miery využitia a ich percentuálna výška nie je zaručená.
 
 ---
 
@@ -116,13 +120,13 @@ az monitor metrics list --resource <resource-id>
 | Smer | Kapitola |
 |-----------|---------|
 | **Predchádzajúca** | [Kapitola 7: Riešenie problémov](../chapter-07-troubleshooting/README.md) |
-| **Kurz dokončený** | [Domov kurzu](../../README.md) |
+| **Kurz je dokončený** | [Domovská stránka kurzu](../../README.md) |
 
 ---
 
 ## 📖 Súvisiace zdroje
 
-- [Sprievodca AI agentmi](../chapter-02-ai-development/agents.md)
+- [Príručka agentov AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 - [Riešenia s viacerými agentmi](../chapter-05-multi-agent/README.md)
 - [Príklad mikroslužieb](../../examples/microservices/README.md)

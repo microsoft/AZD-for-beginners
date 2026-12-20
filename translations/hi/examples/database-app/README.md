@@ -1,284 +1,308 @@
 # App Service पर Flask और Azure SQL
 
-**स्तर:** मध्यम · **समय:** पूर्वापेक्षाओं सहित 30–60 मिनट
+**स्तर:** मध्यम · **समय:** पूर्वापेक्षाएँ पूरी करने के बाद 30–60 मिनट
 
-यह नमूना Python Flask रीड API को **Linux App Service** और Basic
-Azure SQL डेटाबेस पर डिप्लॉय करता है। इसमें स्रोत, Bicep और azd कॉन्फ़िगरेशन शामिल हैं। यह एक
-शिक्षण एप्लिकेशन है, प्रोडक्शन के लिए तैयार डेटाबेस आर्किटेक्चर नहीं।
+Azure Developer CLI के साथ केवल-पठन Flask API परिनियोजित करें (`azd`)। इस नमूने में उपयोग किए गए हैं
+SQL पासवर्ड के बजाय Microsoft Entra टोकन। प्रबंधित पहचान आपके एप्लिकेशन को असाइन की गई Azure
+पहचान है; Azure इसके क्रेडेंशियल उपलब्ध कराता है।
+
+एक ही **Dockerfile स्थानीय रूप से और Linux App Service में चलता है**. स्रोत/ZIP
+परिनियोजन के विपरीत, यह वास्तविक Microsoft SQL ODBC सिस्टम ड्राइवर के साथ-साथ
+Python पैकेज भी इंस्टॉल करता है। पासवर्ड, API कुंजियों या रजिस्ट्री एडमिन क्रेडेंशियल की
+आवश्यकता नहीं है।
 
 ## आप क्या सीखेंगे
 
-- Bicep से App Service, SQL और मॉनिटरिंग संसाधनों का प्रावधान करें।
-- क्रेडेंशियल कमिट किए बिना एन्क्रिप्टेड SQL कनेक्टिविटी कॉन्फ़िगर करें।
-- Gunicorn वर्कर शुरू होने से पहले स्कीमा आरंभ करें।
-- सीड किए गए डेटा, न मिले उत्तरों और डेटाबेस की सेहत की पुष्टि करें।
+आप इन्फ्रास्ट्रक्चर उपलब्ध कराएँगे, परिनियोजन
+व्यवस्थापक के रूप में डेटाबेस शुरू करेंगे, और फिर API को एक अलग केवल-पठन पहचान के रूप में चलाएँगे।
+
+आप अनुपलब्ध उत्पाद को (404) डेटाबेस आउटेज से भी अलग पहचानेंगे (रेडीनेस एंडपॉइंट पर
+503 से)और Azure सदस्यता के बिना स्थानीय परीक्षण चलाएँगे।
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-संसाधन: समर्पित संसाधन समूह, B1 Linux App Service प्लान, Python 3.11 Web
-App, SQL सर्वर और Basic 2-GB डेटाबेस, Application Insights और Log Analytics।
-Web App में **सोर्स/ZIP डिप्लॉयमेंट और Oryx निर्भरता इंस्टॉलेशन का उपयोग होता है**;
-`azd deploy` यह वैकल्पिक Dockerfile को बिल्ड या डिप्लॉय नहीं करता।
+संसाधन: समर्पित संसाधन समूह, B1 Linux App Service प्लान, कंटेनर Web App,
+Basic Azure Container Registry, उपयोगकर्ता-असाइन की गई प्रबंधित पहचान, केवल-Entra SQL
+सर्वर, Basic 2-GB SQL डेटाबेस, Application Insights और Log Analytics।
 
 ## पूर्वापेक्षाएँ
 
-- वर्तमान स्थिर [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (समीक्षा के समय प्रकाशित रिलीज़: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) सत्यापन के लिए।
-- Azure सदस्यता, सूचीबद्ध संसाधन बनाने की अनुमतियाँ और क्षेत्रीय कोटा।
-- Python **3.11** स्थानीय डेवलपमेंट के लिए; कमिट की गई `pyodbc==5.0.1` के लिए आवश्यक हो सकते हैं
-  नए Python संस्करणों पर नेटिव बिल्ड टूल।
-- Microsoft ODBC Driver 18 (या 17) स्थानीय मशीनों पर SQL Server के लिए। `pip install
-  pyodbc` सिस्टम ड्राइवर इंस्टॉल नहीं करता। देखें
-  [ODBC इंस्टॉलेशन](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- वैकल्पिक कंटेनर को स्थानीय रूप से जाँचने के लिए ही Docker।
+परिनियोजन के लिए नीचे दिए गए टूल इंस्टॉल करें। Docker में Linux कंटेनर चलने चाहिए।
+होस्ट Python केवल मानक-लाइब्रेरी परिनियोजन हुक चलाता है; उसे
+Flask, pyodbc या स्थानीय रूप से इंस्टॉल किए गए ODBC ड्राइवर की आवश्यकता नहीं है।
 
-```bash
+इसके लिए **एक ही Azure खाते, टेनेंट और सदस्यता** का उपयोग करें `az` और `azd`.
+डिफ़ॉल्ट टेम्पलेट किसी मानव परिनियोजन उपयोगकर्ता की अपेक्षा करता है, CI सेवा प्रिंसिपल की नहीं।
+
+• **Azure Developer CLI:** स्थिर `azd` **1.40.1 या उसके बाद का संस्करण**, जिसमें App Service कंटेनर परिनियोजन का समर्थन हो।
+• **Azure CLI:** ऐसी पहचान से साइन इन करें जिसे SQL Entra व्यवस्थापक बनाया जा सके।
+• **Docker:** Linux कंटेनर बनाएँ और चलाएँ `amd64` ARM डेवलपमेंट मशीनों पर भी।
+• **Python:** हुक के लिए होस्ट पर Python 3.10+; एप्लिकेशन इमेज में **3.15.3**, 2026-12-10 को सत्यापित नवीनतम स्थिर रिलीज़ का उपयोग होता है।
+• **PowerShell 7:** Windows azd हुक के लिए आवश्यक। POSIX हुक उपयोग करते हैं `sh` और `python3`.
+• **Azure अनुमतियाँ:** संसाधन बनाने के साथ-साथ `Microsoft.Authorization/roleAssignments/write`, उदाहरण के लिए परिनियोजन के दायरे में Contributor और Role Based Access Control Administrator। प्रोविज़निंग, ऐप को ACR-स्कोप वाला AcrPull और परिनियोजक को AcrPush असाइन करती है।
+• **नेटवर्किंग:** अपनी मशीन का सार्वजनिक आउटबाउंड IPv4 पता पता करें। VPN या कॉर्पोरेट प्रॉक्सी से SQL को दिखने वाला पता बदल सकता है।
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-दोनों टूल में एक ही सदस्यता का उपयोग करें। नीचे दिए गए कमांड Bash का उपयोग करते हैं।
+Python निर्भरताएँ 2026-12-10 को जाँची गई स्थिर रिलीज़ पर पिन की गई हैं:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 और
+microsoft-opentelemetry 1.6.0। इमेज Debian 13 (Trixie)का उपयोग करती है, जो इसके द्वारा समर्थित है
+Microsoft ODBC Driver 18, और वर्तमान `msodbcsql18` पैकेज को
+Microsoft के Debian 13 रिपॉज़िटरी से इंस्टॉल करती है। बिल्ड के दौरान उस ड्राइवर का EULA स्वीकार किया जाता है।
+Docker बिल्ड में डिफ़ॉल्ट रूप से सार्वजनिक PyPI इंडेक्स का उपयोग होता है; `PYTHON_PACKAGE_INDEX` एक
+वैकल्पिक बिल्ड आर्ग्युमेंट है, जिसका उपयोग किसी संगठन के विश्वसनीय HTTPS पैकेज मिरर के लिए किया जा सकता है।
+मिरर क्रेडेंशियल को बिल्ड आर्ग्युमेंट में कभी न रखें।
 
-## डिप्लॉय करें
+## परिनियोजित करें और आरंभ करें
 
-रिपॉज़िटरी के रूट से:
+नीचे दिए गए कमांड रिपॉज़िटरी की रूट डायरेक्टरी से PowerShell का उपयोग करते हैं। अपना
+सार्वजनिक IPv4 पता निजी तौर पर दें; खाते की जानकारी या टोकन
+Git, इश्यू या लॉग में न चिपकाएँ। `azd` पर्यावरण मानों को अनदेखी की गई `.azure`
+डायरेक्टरी में संग्रहीत करता है।
 
-```bash
-cd examples/database-app
+प्रोविज़निंग से Azure संसाधन बदलते हैं और दस्तावेज़ीकृत भूमिका असाइनमेंट बनते हैं।
+इसे चलाने से पहले टेम्पलेट और लागत पर पड़ने वाले प्रभावों की समीक्षा करें।
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-समर्थित क्षेत्र चुनें। `sqlAdminLogin` डिफ़ॉल्ट रूप से `sqladmin`पर सेट है; आवश्यक
-`sqlAdminPassword` एक सुरक्षित पैरामीटर है। संकेत मिलने पर मज़बूत पासवर्ड दें।
-डिप्लॉयमेंट क्रेडेंशियल को Git और इश्यू रिपोर्ट से बाहर रखें। मौजूदा कनेक्शन
-स्ट्रिंग इंटरपोलेशन ऐसे पासवर्ड की अपेक्षा करता है जिसमें कनेक्शन-स्ट्रिंग डिलिमिटर, जैसे
-शामिल न हों `;`; ऐसे मानों का उपयोग करने से पहले एस्केपिंग को अनुकूलित करें।
+संकेत मिलने पर समर्थित क्षेत्र चुनें। `AZURE_PRINCIPAL_ID`, जिसे azd उपलब्ध कराता है,
+SQL Entra व्यवस्थापक बन जाता है। SQL पासवर्ड प्रमाणीकरण अक्षम है।
+प्रोविज़निंग से कंटेनर इमेज का लंबित संदर्भ बनता है; साइट एप्लिकेशन तभी परोसना शुरू करती है
+जब `azd deploy` बिल्ड करता है, पुश करता है और उसकी इमेज चुनता है।
 
-Bicep एक स्टार्टअप कमांड सेट करता है जो `init_database()` **चलाता है, इससे पहले कि** Gunicorn
-वर्कर शुरू हों। यह ज़रूरी है, क्योंकि `app:app` चलाने पर
-Python के `if __name__ == '__main__'` ब्लॉक का निष्पादन नहीं होता। नए डेटाबेस पर, इनिशियलाइज़ेशन
-बनाता है `products` और पाँच पंक्तियाँ जोड़ता है। यह शिक्षण के लिए एक साधारण सीड है,
-एक साथ कई इंस्टेंस पर काम करने वाला माइग्रेशन फ़्रेमवर्क नहीं; इंस्टेंस बढ़ाने से पहले उचित माइग्रेशन का उपयोग करें।
+यह `postprovision` हुक:
 
-यदि कनेक्शन स्ट्रिंग में ड्राइवर का स्पष्ट नाम नहीं है, तो ऐप पहले इंस्टॉल किए गए Microsoft ODBC Driver 18 और फिर 17 को चुनता है।
-यदि दोनों में से कोई भी मौजूद नहीं है, तो स्टार्टअप में कार्रवाई योग्य इंस्टॉलेशन त्रुटि आती है।
-चुने गए App Service रनटाइम में ड्राइवर की उपलब्धता की पुष्टि करें,
-यह मानकर न चलें कि वह वहाँ मौजूद होगा।
+1. एप्लिकेशन इमेज की विशिष्ट टैग वाली स्थानीय कॉपी बनाता है।
+2. आपके Azure CLI सत्र से SQL-स्कोप वाला एक्सेस टोकन प्राप्त करता है, जिसमें प्रोविज़न की गई
+   सदस्यता का उपयोग होता है।
+3. उस टोकन को stdin पर एक अल्पकालिक कंटेनर में भेजता है, **stdin**, कमांड आर्ग्युमेंट में नहीं,
+   पर्यावरण फ़ाइल, इमेज लेयर या परिनियोजन आउटपुट में नहीं।
+4. बनाता है `dbo.products` और केवल तब पाँच पंक्तियाँ भरता है जब तालिका खाली हो।
+5. ऐप की प्रबंधित पहचान के लिए कंटेन्ड डेटाबेस उपयोगकर्ता बनाता है और उसे
+   **केवल `dbo.products` पर SELECT की अनुमति देता है**. स्पष्ट SID-आधारित निर्माण से SQL सर्वर पहचान के लिए
+   डायरेक्टरी पढ़ने की अनुमतियों की आवश्यकता नहीं पड़ती। `TYPE = E`
+   प्रबंधित पहचानों के लिए यह SID पहचान के **क्लाइंट ID**, को एन्कोड करता है,
+   ऑब्जेक्ट/प्रिंसिपल ID को नहीं। हुक पढ़ता है `WEB_IDENTITY_CLIENT_ID`; ऐप उसी पहचान का चयन करता है
+   के माध्यम से `AZURE_CLIENT_ID`। Azure भूमिका असाइनमेंट के लिए प्रिंसिपल ID सही रहते हैं,
+   लेकिन इस SQL SID के लिए उनका उपयोग नहीं किया जाना चाहिए।
+6. परमाणु रूप से कमिट करता है, या विफलता पर रोलबैक करता है, फिर अपना कंटेनर और
+   विशिष्ट टैग वाली इमेज हटाता है। ट्रांज़ैक्शनल एप्लिकेशन लॉक बूटस्ट्रैप रन को क्रमबद्ध करता है।
+   ट्रांज़ैक्शन का स्वामित्व ODBC के पास रहता है (`autocommit=False` और
+   `commit()`/`rollback()`); इसके अतिरिक्त स्पष्ट SQL `BEGIN TRANSACTION` नहीं जोड़ा जाता है।
+   सफलता तभी लॉग की जाती है जब कमिट और कनेक्शन बंद करने की प्रक्रिया पूरी हो जाती है।
 
-## सत्यापित करें
+ऐप स्टार्टअप के समय स्कीमा शुरू नहीं करता और डेटा नहीं भरता, तथा उसके पास DDL/लिखने की
+अनुमति नहीं है। Gunicorn केवल अनुरोध परोसता है। बूटस्ट्रैप SQL की तैयारी के लिए थोड़ी देर तक पुनः प्रयास करता है।
+यदि यह विफल हो, तो अपनी CLI पहचान, SQL Entra व्यवस्थापक और
+फ़ायरवॉल पते की जाँच करें, फिर दोबारा प्रयास करें:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-अपेक्षित परिणाम:
+हटाने या/एप्लिकेशन पहचान बदलने से मौजूदा SQL उपयोगकर्ता की मैपिंग अपने-आप नहीं बदलती:
+बूटस्ट्रैप विफल हो जाता है, ताकि व्यवस्थापक पहले उस उपयोगकर्ता की समीक्षा कर सके।
+इस नमूने के पुराने पासवर्ड-आधारित संस्करण से माइग्रेशन के लिए
+**नया azd वातावरण**; का उपयोग करना चाहिए; मौजूदा सर्वर के प्रमाणीकरण और उपयोगकर्ताओं को बदलना
+एक अलग प्रशासनिक माइग्रेशन है।
 
-- `/` एंडपॉइंट की जानकारी देता है।
-- `/health` 200 के साथ `{"status":"healthy","database":"connected"}`.
-- `/products` नए डेटाबेस पर पाँच सीड किए गए उत्पाद देता है।
-- `/products/1` 1299.99 कीमत वाला Laptop देता है।
-- ग़ैर-मौजूद उत्पाद 404 के साथ `{"error":"Product not found"}`.
+## परिनियोजित API की पुष्टि करें
 
-API केवल पढ़ने के लिए है। इसमें POST/PUT/DELETE रूट या ब्राउज़र UI नहीं है।
-डेटाबेस कनेक्टिविटी विफल होने पर `/health`से 503 मिलता है; यह सफलता नहीं है।
+परिनियोजन के बाद नीचे दिए गए एंडपॉइंट कॉल करें। API में ब्राउज़र UI या लिखने वाले
+रूट नहीं हैं। खाली तालिका मान्य है; बिना बदलाव वाले डेटाबेस पर आपको पाँच
+उत्पाद दिखने चाहिए।
 
-## फ़ाइलें और कॉन्फ़िगरेशन
+`/health` यह जाँचता है कि ऐप वास्तविक **products तालिका**, से क्वेरी कर सकता है,
+सिर्फ़ कनेक्शन खोलना नहीं। इसलिए यह कनेक्शन विफलताओं के साथ-साथ अनुपलब्ध स्कीमा और SELECT की अनुमति न होने का भी पता लगाता है।
+।
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` Web App मॉड्यूल को सुरक्षित Bicep पैरामीटर के रूप में दिया जाता है
-और App Service सेटिंग्स में रखा जाता है, डिप्लॉयमेंट आउटपुट में नहीं।
-`APPLICATIONINSIGHTS_CONNECTION_STRING` लॉग एक्सपोर्ट कॉन्फ़िगर करता है।
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` सर्वर-साइड निर्भरता इंस्टॉलेशन सक्षम करता है।
-मनमाने `azd env` मान सेट करने से ऐप सेटिंग्स अपने-आप नहीं बदलतीं।
+अपेक्षित परिणाम: home 200; health 200 और `status: healthy`; पाँच उत्पाद; Laptop की कीमत
+1299.99; मौजूद न होने वाली ID के लिए 404। डेटाबेस विफल होने पर health 503 और query 500 लौटाते हैं,
+सामान्य त्रुटियों के साथ, जिनमें कनेक्शन/खाते का विवरण शामिल नहीं होता।
 
-SQL फ़ायरवॉल का `0.0.0.0` नियम कनेक्शन की अनुमति देता है **Azure सेवाओं से,
-अन्य ग्राहकों की सदस्यताओं सहित**, SQL प्रमाणीकरण की शर्त पर। यह
-केवल इस ऐप या सदस्यता तक सीमित नहीं है। SQL सार्वजनिक नेटवर्क पहुँच सक्षम है।
-प्रोडक्शन में जाने से पहले सीमित नेटवर्किंग और गैर-एडमिन ऐप पहचान का उपयोग करें।
+## Azure के बिना स्थानीय सत्यापन
 
-## स्थानीय डेवलपमेंट
+ये कमांड वास्तविक रनटाइम बनाते हैं और मानक-लाइब्रेरी यूनिट टेस्ट चलाते हैं।
+परीक्षण SQL कनेक्शन और क्रेडेंशियल का मॉक बनाते हैं, **Flask रूटिंग या प्रतिक्रिया** सीरियलाइज़ेशन का नहीं।
+Azure लॉगिन, SQL सेवा, सीक्रेट या टेलीमेट्री गंतव्य की
+आवश्यकता नहीं है।
 
-Python 3.11 और इंस्टॉल किए गए Microsoft SQL ODBC ड्राइवर का उपयोग करें:
+नीचे दिया गया HTTP फ़िक्स्चर स्पष्ट रूप से **मॉक किए गए SQL का उपयोग करता है**: यह Gunicorn और
+HTTP अनुबंध की पुष्टि करता है, Azure SQL प्रमाणीकरण या SQL सिंटैक्स की नहीं। परीक्षण फ़ाइलें एप्लिकेशन इमेज से बाहर रखी गई हैं।
+।
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+वास्तविक स्थानीय HTTP स्मोक जाँच के लिए, कंटेनर का एक विशिष्ट नाम और उपयोग में न आने वाला पोर्ट चुनें:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+अनुरोध भेजने से पहले Gunicorn को शुरू होने के लिए थोड़ा समय दें। विफलताएँ जाँचने के लिए,
+इमेज को सामान्य रूप से चलाएँ **SQL सेटिंग के बिना**: `/` 200 ही रहता है और `/health`
+503 लौटाता है। ऐसा कोई रनटाइम स्विच जानबूझकर नहीं है जो नकली डेटाबेस सक्षम करे।
+
+प्रोविज़निंग किए बिना इन्फ्रास्ट्रक्चर कंपाइल करें:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## वास्तविक SQL के साथ स्थानीय विकास
+
+नेटिव विकास के लिए इंस्टॉल किया हुआ Python 3.15 और Microsoft ODBC Driver 18 उपयोग करें।
+जब `AZURE_CLIENT_ID` सेट नहीं होता, तो ऐप आपकी Azure CLI पहचान का उपयोग करता है। Azure
+परिनियोजित कंटेनर में इस वेरिएबल को असाइन की गई प्रबंधित पहचान पर सेट करता है।
+
+प्रोविज़न किए गए SQL Entra व्यवस्थापक के रूप में साइन इन करें, या किसी व्यवस्थापक से
+उचित डेटाबेस अनुमतियों वाला अलग डेवलपर उपयोगकर्ता बनवाएँ। सुनिश्चित करें कि
+डेवलपर फ़ायरवॉल नियम आपके मौजूदा आउटबाउंड पते से मेल खाता हो।
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-प्लेसहोल्डर को सुरक्षित रूप से बदलें। कॉपी की गई `.env` फ़ाइल को **यह एप्लिकेशन अपने-आप लोड नहीं करता**
-। इसके बजाय अपने मौजूदा शेल में एनवायरनमेंट वेरिएबल एक्सपोर्ट करें।
-लैपटॉप से Azure SQL के लिए, अस्थायी रूप से केवल अपने सार्वजनिक IP को अनुमति दें:
+`.env.sample` एक संदर्भ है, **अपने-आप लोड नहीं होता**. ऐप एक
+एन्क्रिप्टेड कनेक्शन स्ट्रिंग अलग होस्टनाम/और डेटाबेस सेटिंग से बनाता है तथा
+हर कनेक्शन के लिए नया Entra एक्सेस टोकन देता है। ODBC पूलिंग अक्षम है, ताकि
+बंद किए गए टोकन-प्रमाणित कनेक्शन अनपेक्षित रूप से दोबारा उपयोग न हों।
 
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
+## निगरानी और समस्या-निवारण
 
-जाँच के बाद नियम हटाएँ:
+एप्लिकेशन उपयोग करता है **Microsoft OpenTelemetry Distro**, जिसकी अब नए Python इंस्ट्रूमेंटेशन और OpenCensus माइग्रेशन के लिए
+Microsoft Learn अनुशंसा करता है।
+यह Flask से पहले आरंभ होता है और केवल नामित `database_app` लॉगर चुनता है।
+Application Insights सेटिंग इन्फ्रास्ट्रक्चर के माध्यम से दी जाती हैं;
+कनेक्शन स्ट्रिंग कमिट नहीं की जाती और परिनियोजन आउटपुट में प्रिंट नहीं की जाती।
 
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
+जब
+`APPLICATIONINSIGHTS_CONNECTION_STRING` मौजूद हो, तो Flask अनुरोधों की स्वचालित टेलीमेट्री और नामित एप्लिकेशन लॉग सक्षम होते हैं। यह **नहीं** कॉन्फ़िगर करता
+SQL ऑडिटिंग, SQL डिपेंडेंसी स्पैन, अलर्ट या निजी नेटवर्किंग को। स्थानीय परीक्षण
+टेलीमेट्री अक्षम रखते हैं। एक ही प्रक्रिया में Microsoft और Azure Monitor दोनों
+Distro आरंभ न करें, और App Service की डुप्लिकेट ऑटो-इंस्ट्रूमेंटेशन सक्षम न करें।
 
-इस उदाहरण डायरेक्टरी से वैकल्पिक कंटेनर जाँच:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-यह इमेज अपने Debian 12 पैकेज रिपॉज़िटरी से Driver 18 इंस्टॉल करती है, जो इसके
-Bookworm बेस से मेल खाता है; फिर डेटाबेस को एक बार आरंभ करके Gunicorn शुरू करती है।
-
-## मॉनिटरिंग और समस्या निवारण
-
-सक्षम करें/स्टार्टअप की समस्या जाँचते समय App Service फ़ाइल सिस्टम के ऐप्लिकेशन लॉग देखें:
-
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
-
-यह कोड एप्लिकेशन **लॉग ट्रेस** को पुराने OpenCensus हैंडलर के ज़रिए एक्सपोर्ट करता है।
-यह Flask अनुरोधों की स्वचालित/निर्भरता ट्रेसिंग, Live Metrics,
-SQL ऑडिटिंग, डायग्नोस्टिक सेटिंग या अलर्ट कॉन्फ़िगर नहीं करता। इनके लिए अलग से सेटअप करना होगा।
-नए इंस्ट्रूमेंटेशन के लिए Azure Monitor OpenTelemetry को प्राथमिकता दें।
-
-API अनुरोध करने के बाद, Application Insights Logs में:
+अनुरोधों के बाद, डेटा आने में लगने वाली देरी को ध्यान में रखते हुए Application Insights Logs देखें:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-डेटा आने में लगने वाली देरी का ध्यान रखें। इस केवल-लॉग इंस्ट्रूमेंटेशन के लिए Request-table या Live Metrics गतिविधि
-को पूर्णता का मानदंड न मानें।
+• **इमेज परिनियोजन विफल:** azd संस्करण, Docker, ACR एंडपॉइंट आउटपुट और रजिस्ट्री भूमिका असाइनमेंट के लागू होने की जाँच करें। लागू होने के बाद `azd deploy` दोबारा प्रयास करें; रजिस्ट्री एडमिन पासवर्ड सक्षम न करें।
+• **ODBC त्रुटियाँ:** इमेज में Driver 18 इंस्टॉल है और `libgssapi-krb5-2`। नेटिव विकास के लिए भी यही समर्थित ड्राइवर चाहिए; केवल pyodbc इंस्टॉल करना पर्याप्त नहीं है।
+• **बूटस्ट्रैप विफल:** पुष्टि करें कि CLI पहचान और सदस्यता azd से मेल खाते हैं, जाँचें `SQL_CLIENT_IP`, फिर हुक दोबारा चलाएँ। हुक जानबूझकर क्रेडेंशियल से जुड़ी कच्ची/ड्राइवर अपवादों को छिपाता है।
+  विफलताओं में केवल SQLSTATE और संख्यात्मक SQL त्रुटि कोड दिए जाते हैं, ड्राइवर का
+  संदेश कभी नहीं। SQLSTATE `42000` और SQL कोड `40615` SQL फ़ायरवॉल द्वारा अस्वीकृति दर्शाते हैं।
+  प्रॉक्सी के माध्यम से ऐक्सेस की गई HTTPS echo-IP सेवा अलग सार्वजनिक
+  IP बता सकती है, जो SQL/TDS कनेक्शन के लिए उपयोग किए गए आउटबाउंड पते से अलग हो। वास्तविक
+  SQL क्लाइंट के बाहर जाने वाले पते की निजी तौर पर पुष्टि करें और केवल उसी सटीक IPv4 पते को अनुमति दें;
+  समस्या-निवारण के लिए फ़ायरवॉल को सभी क्लाइंट पतों तक कभी न खोलें।
+• **Health 503:** स्कीमा, कंटेन्ड उपयोगकर्ता SID, SELECT अनुमति और SQL फ़ायरवॉल जाँचें। कनेक्शन त्रुटि से बचने के लिए TLS सत्यापन कभी अक्षम न करें।
+  रनटाइम लॉग में केवल SQLSTATE और संख्यात्मक SQL कोड होते हैं। लॉगिन विफलताओं के लिए,
+  पुष्टि करें कि SQL SID चुनी गई प्रबंधित पहचान के **क्लाइंट ID**.
+  को एन्कोड करता है। बूटस्ट्रैप जानबूझकर अलग SID वाले मौजूदा उपयोगकर्ता को अस्वीकार करता है;
+  व्यवस्थापक को उस नमूना उपयोगकर्ता की समीक्षा करके उसे फिर से बनाना होगा, न कि चुपचाप
+  उसकी मैपिंग बदलनी होगी।
+• **स्कीमा में बदलाव:** प्रशासनिक बूटस्ट्रैप/माइग्रेशन अपडेट करें और हुक फिर से चलाएँ। `azd deploy` अकेले स्कीमा बदलने में सक्षम नहीं है।
 
-- **ड्राइवर मौजूद नहीं है:** रनटाइम में `pyodbc.drivers()` जाँचें और समर्थित
-  Microsoft ODBC ड्राइवर इंस्टॉल करें। केवल Python पैकेज पर्याप्त नहीं है।
-- **कनेक्शन विफल:** SQL सेटिंग्स, क्रेडेंशियल, फ़ायरवॉल और चुनी गई
-  सदस्यता जाँचें। त्रुटि से बचने के लिए एन्क्रिप्शन बंद न करें।
-- **Products टेबल मौजूद नहीं है:** पुष्टि करें कि Bicep स्टार्टअप कमांड डिप्लॉय किया गया था; केवल
-  शुरू करने से `gunicorn app:app` इनिशियलाइज़ेशन छूट जाता है।
-- **पैकेज बिल्ड विफल:** Python 3.11 का उपयोग करें या नेटिव बिल्ड की पूर्वापेक्षाएँ दें।
-- **शून्य कीमत वाला डेटा:** शून्य एक मान्य दशमलव कीमत है; इसे 0.0 के रूप में सीरियलाइज़ होना चाहिए,
-  न कि `null`.
+## अभ्यास, लागत और सफ़ाई
 
-## व्यावहारिक अभ्यास
+किसी अनुपलब्ध उत्पाद ID को आज़माएँ, फिर व्यवस्थापक के रूप में SQL Query
+Editor के माध्यम से किसी उत्पाद की कीमत शून्य पर सेट करें। `/products/1` को यह लौटाना चाहिए `0.0`, न कि `null`.
+इसके बाद मूल कीमत बहाल करें। उत्पादन डेटा पर अभ्यास न करें।
 
-### अभ्यास 1: ग़ैर-मौजूद उत्पाद के व्यवहार की पुष्टि करें
+B1 App Service, Basic SQL और Basic ACR पर लगातार शुल्क लगता है; Log Analytics
+डेटा ग्रहण और संग्रहण से अतिरिक्त लागत आ सकती है। वेब ऐप रोकने से App Service
+प्लान के शुल्क नहीं रुकते। देखें [मूल्य निर्धारण कैलकुलेटर](https://azure.microsoft.com/pricing/calculator/).
 
-**शुरुआती स्थिति:** डिप्लॉय की गई API और ऊपर दिया गया `WEB_URL` ।
-**लक्ष्य:** ग़ायब पंक्ति और खराब डेटाबेस में अंतर पहचानना।
-ऊपर दिए गए कमांड से `/health` और `/products/999` के लिए अनुरोध भेजें।
-**सफलता के मानदंड / जवाब:** health पर 200, ग़ैर-मौजूद उत्पाद पर 404 (500 या 503 नहीं).
-**आम समस्या:** यह मान लेना कि not-found जवाब का अर्थ है SQL कनेक्शन टूटा हुआ है।
+**प्रशिक्षण के लिए किए गए सरलीकरण:** SQL सार्वजनिक नेटवर्किंग सक्षम है। `AllowAzureServices`
+Azure से आने वाले ऐसे ट्रैफ़िक की अनुमति देता है जो अन्य ग्राहकों की सदस्यताओं से आता है, साथ ही
+इस ऐप से भी; फिर भी Entra प्राधिकरण लागू रहता है। `DeveloperBootstrap` आपके दिए गए
+एक IP की अनुमति देता है और यह नियम बना रहता है, ताकि बूटस्ट्रैप दोबारा चलाने पर/स्थानीय विकास काम करे।
+ज़रूरत न रहने पर उस नियम को हटाएँ, या azd से पूरा नमूना हटाएँ।
+उत्पादन के लिए API प्रमाणीकरण, निजी/स्कोप वाला नेटवर्किंग, औपचारिक
+माइग्रेशन, ऑब्ज़र्वेबिलिटी समीक्षा, बैकअप/और रिकवरी परीक्षण तथा निर्भरता अपडेट भी आवश्यक हैं।
 
-### अभ्यास 2: सीड किए गए मान को बदलें
-
-**शुरुआती स्थिति:** Azure SQL Query Editor, नमूना डेटाबेस से कनेक्ट किया हुआ।
-**लक्ष्य:** दिखाना कि API का डेटा SQL में रखा जाता है, प्रोसेस मेमोरी में नहीं।
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-अनुरोध `${WEB_URL}/products/1`. **सफलता के मानदंड:** कीमत `0.0`हो, न कि `null`.
-मान वापस पहले जैसा करें:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**आम समस्या:** Python सीड सूची में बदलाव करने से SQL में पहले से मौजूद पंक्तियाँ अपडेट नहीं होतीं।
-स्कीमा/और डेटा के अभ्यास प्रोडक्शन डेटाबेस पर न चलाएँ।
-
-### अभ्यास 3: केवल-पढ़ने वाला count एंडपॉइंट जोड़ें
-
-**शुरुआती स्थिति:** `src/web/app.py`.
-**लक्ष्य:** बिना पैरामीटर वाली एग्रीगेट क्वेरी का उपयोग करके API का विस्तार करना।
-ब्लॉक से पहले यह जोड़ें: `if __name__ == '__main__':` ब्लॉक:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-चलाएँ `azd deploy web`और फिर `${WEB_URL}/product-count`.
-**के लिए अनुरोध भेजें। सफलता के मानदंड:** 200 के साथ `{"count":5}` अछूते सीड किए गए डेटाबेस पर।
-**आम समस्या:** रूट बदल देना, लेकिन उसे फिर से डिप्लॉय करना भूल जाना।
-प्रोडक्शन के लिए, त्रुटि हैंडलिंग/और टेस्ट जोड़ें; यह छोटा अभ्यास क्वेरी पर केंद्रित है।
-
-## लागत, प्रोडक्शन की कमियाँ और सफ़ाई
-
-B1 App Service और Basic डेटाबेस प्रावधानित रहने तक बिल किए जाते हैं। Web App को रोकने से
-Web App **App Service प्लान का बिल** बंद नहीं होता। लॉग और स्टोरेज की अतिरिक्त लागत हो सकती है।
-मौजूदा क्षेत्रीय कीमतों के लिए [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
-का उपयोग करें। F1 पर स्विच करने के लिए यह भी बंद करना होगा `alwaysOn`;
-यह बिना बदलाव के इस्तेमाल किया जा सकने वाला विकल्प नहीं है। SQL serverless अपने-आप मुफ़्त नहीं होता।
-
-प्रोडक्शन के काम में कम-से-कम विशेषाधिकार वाली ऐप पहचान शामिल है (SQL एडमिन),
-प्रमाणीकरण/प्राधिकरण, निजी नेटवर्किंग, सुरक्षित माइग्रेशन, कनेक्शन
-पूलिंग/जीवनचक्र समीक्षा, टेलीमेट्री, ऑडिटिंग, अलर्ट, टेस्ट और रिकवरी प्रक्रियाएँ।
-Redis कैशिंग और अतिरिक्त टेबल डेवलपमेंट के विचार हैं, लागू किए गए अभ्यास नहीं।
-
-इस उदाहरण डायरेक्टरी से:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-हटाने के संकेत की समीक्षा करें और पुष्टि करें कि समर्पित संसाधन समूह हटा दिया गया है।
-ऐसे समूह न हटाएँ जिनमें असंबंधित डेटा हो।
+हटाने के संकेत की समीक्षा करें और केवल नमूने के समर्पित संसाधन हटाएँ।
+अपनी स्थानीय परीक्षण इमेज को इससे हटाएँ `docker image rm database-app:local`.
 
-[कंटेनर उदाहरण](../../../../examples/container-app) ·
-[AI डेवलपमेंट](../../docs/chapter-02-ai-development/README.md) ·
-[कोर्स होम](../../README.md) · [समस्या की रिपोर्ट करें](https://github.com/microsoft/AZD-for-beginners/issues)
+## आधिकारिक संदर्भ
+
+कार्यान्वयन की इन स्रोतों के आधार पर समीक्षा की गई थी: **2026-12-10**.
+क्लाउड परिनियोजन, Entra प्रमाणीकरण/अनुमतियों और टेलीमेट्री डेटा ग्रहण की पुष्टि के लिए अब भी
+वास्तविक सदस्यता आवश्यक है; स्थानीय मॉक इनकी पुष्टि नहीं करते।
+
+• [Python की स्थिर रिलीज़](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: Python सेटअप](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Microsoft OpenTelemetry Distro स्रोत](https://github.com/microsoft/opentelemetry-distro-python)
+• [azd के साथ App Service कंटेनर](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [azd हुक](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [Linux पर ODBC Driver 18](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [ODBC Entra एक्सेस टोकन](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [SID और TYPE के साथ CREATE USER](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Azure SQL Entra कॉन्फ़िगरेशन](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[कंटेनर के उदाहरण](../../../../examples/container-app) · [पाठ्यक्रम का मुखपृष्ठ](../../README.md)
 
 ---
 

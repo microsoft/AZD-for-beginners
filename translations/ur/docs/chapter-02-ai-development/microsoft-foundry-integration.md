@@ -983,7 +983,6 @@ services:
 [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) ٹیمپلیٹ دیکھیں۔
 </details>
 
-
 <summary><strong>میں AI ماڈل کے اینڈ پوائنٹس کو کیسے محفوظ بناؤں؟</strong></summary>
 
 **بہترین طریقے**:

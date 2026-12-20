@@ -983,7 +983,6 @@ services:
 [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) テンプレートを参照してください。
 </details>
 
-
 <summary><strong>AIモデルのエンドポイントを保護するにはどうすればよいですか？</strong></summary>
 
 <strong>ベストプラクティス</strong>:

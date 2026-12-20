@@ -1,39 +1,42 @@
-# Capítulo 6: Planeamento e Validação Pré-Implementação
+# Capítulo 6: Planeamento e validação pré-implementação
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 2-4 horas de leitura; tempo adicional para laboratórios adaptados | **⭐ Complexidade**: Intermédio–Avançado
+**📚 Curso**: [AZD para principiantes](../../README.md) | **⏱️ Duração**: 2–4 horas de leitura; tempo adicional para laboratórios adaptados | **⭐ Complexidade**: Intermédia–Avançada
 
 ---
 
-## Visão Geral
+## Visão geral
 
-Este capítulo cobre passos essenciais de planeamento e validação antes de implementar a sua aplicação. Aprenda a evitar erros dispendiosos com planeamento adequado de capacidade, seleção de SKU e verificações prévias.
+Este capítulo aborda os passos essenciais de planeamento e validação a realizar antes de implementar a sua aplicação. Aprenda a evitar erros dispendiosos com um planeamento adequado da capacidade, a seleção de SKU e verificações prévias.
 
-> Orientação de comandos revista em relação à referência `azd 1.37.2` publicada. Não foram executadas implementações na cloud. As lições mais longas incluem fragmentos ilustrativos, não projetos completos de implementação local.
+> **Âmbito da revisão:** As orientações sobre comandos do capítulo foram revistas em relação a `azd 1.37.2`
+> em novembro. A validação separada do exemplo de [dezembro](../../examples/VALIDATION.md)
+> utiliza `azd 1.40.2` e demonstra que as pré-visualizações e as quotas não são reservas de capacidade. Os fragmentos mais longos das lições não são projetos de implementação completos.
+> Os fragmentos mais longos das lições não são projetos de implementação completos.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao completar este capítulo, você irá:
+Ao concluir este capítulo, irá:
 - Executar verificações prévias antes da implementação
 - Planear a capacidade e estimar os requisitos de recursos
-- Selecionar SKUs apropriados para otimização de custos
-- Configurar Application Insights para monitorização
-- Compreender padrões de coordenação multi-agente e os seus requisitos de implementação
+- Selecionar SKU adequadas para otimizar os custos
+- Configurar o Application Insights para monitorização
+- Compreender os padrões de coordenação multiagente e os respetivos requisitos de implementação
 
 ---
 
 ## 📚 Lições
 
-| # | Lição | Descrição | Duração |
+| # | Lição | Descrição | Tempo |
 |---|--------|-------------|------|
-| 1 | [Verificações Prévias](preflight-checks.md) | Validar configuração antes da implementação | 15 min |
-| 2 | [Planeamento de Capacidade](capacity-planning.md) | Estimar requisitos de recursos | 20 min |
-| 3 | [Seleção de SKU](sku-selection.md) | Escolher níveis de preço adequados | 15 min |
-| 4 | [Application Insights](application-insights.md) | Configurar monitorização | 20 min |
-| 5 | [Padrões de Coordenação](coordination-patterns.md) | Design avançado de orquestração multi-agente | 60-75 min |
+| 1 | [Verificações prévias](preflight-checks.md) | Validar a configuração antes da implementação | 15 min |
+| 2 | [Planeamento da capacidade](capacity-planning.md) | Estimar os requisitos de recursos | 20 min |
+| 3 | [Seleção de SKU](sku-selection.md) | Escolher os escalões de preços adequados | 15 min |
+| 4 | [Application Insights](application-insights.md) | Configurar a monitorização | 20 min |
+| 5 | [Padrões de coordenação](coordination-patterns.md) | Conceção avançada de orquestração multiagente | 60–75 min |
 
 ---
 
-## 🚀 Início Rápido
+## 🚀 Início rápido
 
 ```bash
 # Check subscription quotas
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Lista de Verificação Pré-Implementação
+## ☑️ Lista de verificação pré-implementação
 
 ### Antes de `azd provision`
 
-- [ ] Quota verificada para a região
-- [ ] SKUs selecionados apropriadamente
-- [ ] Estimativa de custos revista
-- [ ] Convenção de nomenclatura consistente
-- [ ] Segurança/RBAC configurados
+- [ ] A quota foi verificada para a região
+- [ ] As SKU foram selecionadas adequadamente
+- [ ] A estimativa de custos foi analisada
+- [ ] A convenção de nomenclatura é consistente
+- [ ] Segurança/O RBAC está configurado
 
 ### Antes de `azd deploy`
 
-- [ ] Variáveis de ambiente definidas
-- [ ] Segredos no Key Vault
-- [ ] Cadeias de conexão verificadas
-- [ ] Verificações de integridade configuradas
+- [ ] As variáveis de ambiente estão definidas
+- [ ] Os segredos estão no Key Vault
+- [ ] As cadeias de ligação foram verificadas
+- [ ] As verificações de estado estão configuradas
 
 ---
 
-## 💰 Guia de Seleção de SKU
+## 💰 Guia de seleção de SKU
 
 | Carga de trabalho | Desenvolvimento | Produção |
 |----------|-------------|------------|
-| Container Apps | Consumo | Consumo ou perfil de carga dedicado, baseado na carga medida |
+| Container Apps | Consumo | Consumo ou perfil de carga de trabalho dedicado, com base na carga medida |
 | App Service | B1/B2 | P1v3+ |
-| Modelos Azure OpenAI | Tipo de implementação pay-as-you-go suportado | Pay-as-you-go ou throughput provisionado; depende do modelo/região |
-| AI Search | Gratuito/Básico dentro dos limites | Nível Básico ou Standard dimensionado para índice, réplicas e carga de consulta |
+| Modelos do Azure OpenAI | Tipo de implementação pay-as-you-go suportado | Pay-as-you-go ou débito aprovisionado; o modelo/depende da região |
+| AI Search | Gratuito/Basic dentro dos limites | Escalão Basic ou Standard dimensionado de acordo com o índice, as réplicas e a carga de consultas |
 
 ---
 
@@ -85,16 +88,16 @@ azd env get-values
 
 | Direção | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 5: Multi-Agente](../chapter-05-multi-agent/README.md) |
-| **Seguinte** | [Capítulo 7: Resolução de Problemas](../chapter-07-troubleshooting/README.md) |
+| **Anterior** | [Capítulo 5: Multiagente](../chapter-05-multi-agent/README.md) |
+| **Seguinte** | [Capítulo 7: Resolução de problemas](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Guia de Configuração](../chapter-03-configuration/configuration.md)
-- [Guia de Implementação](../chapter-04-infrastructure/deployment-guide.md)
-- [Problemas Comuns](../chapter-07-troubleshooting/common-issues.md)
+- [Guia de configuração](../chapter-03-configuration/configuration.md)
+- [Guia de implementação](../chapter-04-infrastructure/deployment-guide.md)
+- [Problemas comuns](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

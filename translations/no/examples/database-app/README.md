@@ -1,284 +1,308 @@
 # Flask og Azure SQL på App Service
 
-**Nivå:** Middels · **Tid:** 30–60 minutter inkludert forutsetninger
+**Nivå:** Mellomnivå · **Tid:** 30–60 minutter etter at forutsetningene er på plass
 
-Dette eksempelet distribuerer en Python Flask read API til **Linux App Service** og en Basic
-Azure SQL-database. Kildekode, Bicep, og azd-konfigurasjon er inkludert. Det er en
-læringsapplikasjon, ikke en produksjonsklar databasearkitektur.
+Distribuer et skrivebeskyttet Flask-API med Azure Developer CLI (`azd`). Dette eksemplet bruker
+Microsoft Entra-token i stedet for SQL-passord. En administrert identitet er en identitet fra Azure
+som er tilordnet programmet ditt; Azure leverer legitimasjonen.
+
+Den **samme Dockerfile kjører lokalt og i Linux App Service**. I motsetning til en kilde/ZIP
+distribusjon installerer dette den faktiske Microsoft SQL ODBC-systemdriveren i tillegg til
+Python-pakkene. Ingen passord, API-nøkler eller administratorlegitimasjon for registeret er
+nødvendig.
 
 ## Hva du vil lære
 
-- Provisjoner App Service, SQL, og overvåkningsressurser med Bicep.
-- Konfigurer kryptert SQL-tilkobling uten å legge inn legitimasjon.
-- Initialiser et skjema før Gunicorn-arbeidere starter.
-- Verifiser innsådd data, ikke-funnet-responser, og databasehelse.
+Du vil klargjøre infrastrukturen, initialisere databasen som utrullings-
+administrator, og deretter kjøre API-et som en separat skrivebeskyttet identitet.
+
+Du vil også skille et manglende produkt (404) fra et databaseavbrudd (503 på
+beredskapsendepunktet), og kjøre lokale tester uten et Azure-abonnement.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Ressurser: dedikert ressursgruppe, B1 Linux App Service-plan, Python 3.11 Web
-App, SQL-server og Basic 2-GB database, Application Insights, og Log Analytics.
-Web-appen bruker **source/ZIP-distribusjon og Oryx avhengighetsinstallasjon**;
-`azd deploy` bygger eller distribuerer ikke den valgfrie Dockerfile.
+Ressurser: dedikert ressursgruppe, B1 Linux App Service-plan, containerbasert Web App,
+Azure Container Registry på Basic-nivå, bruker tilordnet administrert identitet, Entra-autentisert SQL
+server, SQL-database på Basic-nivå med 2 GB, Application Insights og Log Analytics.
 
 ## Forutsetninger
 
-- Gjeldende stabil [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (publisert versjon ved gjennomgangstidspunkt: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verifisering.
-- Azure-abonnement, tillatelser til å opprette oppførte ressurser, og regional kvote.
-- Python **3.11** for lokal utvikling; den innlagte `pyodbc==5.0.1` kan kreve
-  native byggeverktøy på nyere Python-versjoner.
-- Microsoft ODBC Driver 18 (eller 17) for SQL Server på lokale maskiner. `pip install
-  pyodbc` installerer ikke systemdriveren. Se
-  [ODBC-installasjon](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker kun ved testing av den valgfrie containeren lokalt.
+For utrulling, installer verktøyene nedenfor. Docker må kjøre Linux-containere.
+Python på vertsmaskinen brukes bare til utrullingshooks fra standardbiblioteket; den trenger ikke
+Flask, pyodbc eller en lokalt installert ODBC-driver.
 
-```bash
+Bruk den **samme Azure-kontoen, leieren og abonnementet** for `az` og `azd`.
+Standardmalen forventer en menneskelig distribusjonsbruker, ikke en CI-tjenesteprinsipal.
+
+• **Azure Developer CLI:** Stabil `azd` **1.40.1 eller nyere**, med støtte for distribusjon av App Service-beholdere.
+• **Azure CLI:** Logg på med en identitet som kan bli SQL Entra-administrator.
+• **Docker:** Bygg og kjør Linux `amd64` -beholdere, også på ARM-utviklingsmaskiner.
+• **Python:** Python 3.10+ på vertsmaskinen for krokene; applikasjonsavbildningen bruker **3.15.3**, den nyeste stabile versjonen som var verifisert 2026-12-10.
+• **PowerShell 7:** Kreves for azd-kroker på Windows. POSIX-kroker bruker `sh` og `python3`.
+• **Azure-tillatelser:** Oppretting av ressurser pluss `Microsoft.Authorization/roleAssignments/write`, for eksempel Contributor og Role Based Access Control Administrator på distribusjonsområdet. Klargjøringen tilordner AcrPull med omfang begrenset til ACR til appen og AcrPush til den som utfører distribusjonen.
+• **Nettverk:** Finn den offentlige utgående IPv4-adressen til maskinen din. En VPN eller bedriftsproxy kan endre adressen SQL ser.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Bruk samme abonnement i begge verktøy. Kommandoene nedenfor bruker Bash.
+Python-avhengighetene er låst til stabile utgivelser kontrollert 2026-12-10:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 og
+microsoft-opentelemetry 1.6.0. Avbildningen bruker Debian 13 (Trixie), som støttes av
+Microsoft ODBC Driver 18, og installerer den gjeldende `msodbcsql18` pakken fra
+Microsofts Debian 13-repositorium. Byggingen godtar lisensavtalen for denne driveren.
+Docker-byggingen bruker som standard den offentlige PyPI-indeksen; `PYTHON_PACKAGE_INDEX` er et valgfritt byggargument for
+organisasjonens pålitelige HTTPS-pakkespeil.
+Legg aldri legitimasjon for speilet i byggargumenter.
 
-## Distribuer
+## Distribuer og initialiser
 
-Fra repositoriets rot:
+Kommandoene nedenfor bruker PowerShell fra roten av repositoriet. Oppgi din egen
+offentlige IPv4-adresse privat; ikke lim inn kontoinformasjon eller tokener i
+Git, saker eller logger. `azd` lagrer miljøverdier under den ignorerte `.azure`
+katalogen.
 
-```bash
-cd examples/database-app
+Klargjøring endrer Azure-ressurser og oppretter de dokumenterte rolletildelingene.
+Gå gjennom malen og kostnadskonsekvensene før du kjører den.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Velg en støttet region. `sqlAdminLogin` bruker som standard `sqladmin`; den nødvendige
-`sqlAdminPassword` er en sikker parameter. Angi et sterkt passord når du blir bedt om det.
-Hold distribusjonslegitimasjon utenfor Git og feilmeldinger. Den nåværende tilkoblings-
-streng-interpoleringen forventer et passord uten tilkoblingsstreng-delimiter som
-`;`; tilpass escaping før bruk av slike verdier.
+Velg en støttet region når du blir bedt om det. `AZURE_PRINCIPAL_ID`, levert av azd,
+blir SQL Entra-administratoren. SQL-passordautentisering er deaktivert.
+Klargjøringen etterlater en ventende referanse til containeravbildningen; nettstedet begynner å levere
+programmet først etter at `azd deploy` bygger, sender og velger avbildningen.
 
-Bicep angir en oppstarts-kommando som kjører `init_database()` **før** Gunicorn
-arbeidere starter. Dette er nødvendig fordi import av `app:app` ikke kjører
-Pythons `if __name__ == '__main__'`-blokk. På en ny database
-oppretter initialisering `products` og setter inn fem rader. Det er en enkel læringssekvens, ikke et
-samtidighets-migreringsrammeverk; bruk riktige migrasjoner før du skalerer ut instanser.
+Den `postprovision` hooken:
 
-Appen velger installert Microsoft ODBC Driver 18, deretter 17, hvis tilkoblings-
-strengen ikke eksplisitt navngir en driver. Hvis ingen finnes, feiler oppstart med
-en handlingsbar installasjonsfeil. Verifiser driver-tilgjengelighet i ditt valgte
-App Service-runtime i stedet for å anta det.
+1. Bygger en lokalt lagret kopi av applikasjonsbildet med en unik tag.
+2. Henter et SQL-avgrenset tilgangstoken fra Azure CLI-økten din ved hjelp av det
+   klargjorte abonnementet.
+3. Sender dette tokenet til en kortvarig container på **stdin**, ikke som kommandolinjeargumenter,
+   en miljøfil, et bildelag eller distribusjonsutdata.
+4. Oppretter `dbo.products` og fyller fem rader bare når tabellen er tom.
+5. Oppretter en databasebruker som er avgrenset til databasen, for appens administrerte identitet og gir
+   **SELECT på `dbo.products` bare**. Eksplisitt oppretting basert på SID unngår krav om
+   lesetillatelser i katalogen for SQL-serveridentiteten. For `TYPE = E`
+   administrerte identiteter koder denne SID-en identitetens **klient-ID**, ikke dens
+   objekt/hoved-ID. Hooken leser `WEB_IDENTITY_CLIENT_ID`; appen velger
+   den samme identiteten gjennom `AZURE_CLIENT_ID`. Hoved-ID-er forblir gyldige for
+   Azure-rolletildelinger, men må ikke brukes for denne SQL-SID-en.
+6. Fullfører atomisk, eller ruller tilbake ved feil, og fjerner deretter containeren og
+   bildet med unik tag. En transaksjonell applikasjonslås serialiserer bootstrap-kjøringer.
+   Transaksjonseierskapet forblir hos ODBC (`autocommit=False` og
+   `commit()`/`rollback()`); ingen eksplisitt SQL `BEGIN TRANSACTION` legges til i tillegg.
+   Suksess loggføres først når commit og tilkoblingslukking er fullført.
 
-## Verifiser
+Appen initialiserer aldri skjemaet eller legger inn startdata ved oppstart, og har ingen DDL/skrive
+tillatelser. Gunicorn betjener bare forespørsler. Bootstrap prøver på nytt en kort stund for SQL
+beredskap. Hvis det mislykkes, kontroller CLI-identiteten din, SQL Entra-administratoren og
+brannmuradressen, og prøv på nytt:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Forventet:
+Sletting//utskifting av programidentiteten tilordner ikke i det stille en eksisterende
+SQL-bruker: bootstrap feiler, slik at en administrator kan gjennomgå brukeren først.
+Migreringen fra en eldre passordbasert versjon av dette eksemplet bør bruke et
+**nytt azd-miljø**; konvertering av en eksisterende servers autentisering og brukere
+er en separat administrativ migrering.
 
-- `/` returnerer endepunktinformasjon.
-- `/health` returnerer 200 med `{"status":"healthy","database":"connected"}`.
-- `/products` returnerer fem innsådde produkter på en fersk database.
-- `/products/1` returnerer Laptop med pris 1299.99.
-- Et ikke-eksisterende produkt returnerer 404 med `{"error":"Product not found"}`.
+## Bekreft det utrullede API-et
 
-API-en er skrivebeskyttet. Det finnes ingen POST/PUT/DELETE-rute eller nettlesergrensesnitt.
-Tilkoblingsfeil til databasen returnerer 503 fra `/health`; det er ikke suksess.
+Etter utrulling kaller du endepunktene nedenfor. API-et har ikke noe nettlesergrensesnitt eller skriveruter
+ruter. En tom tabell er gyldig; i en urørt database skal du se fem
+produkter.
 
-## Filer og konfigurasjon
+`/health` kontrollerer at appen kan utføre spørringer mot **den faktiske products-tabellen**, ikke bare
+åpne en tilkobling. Den oppdager derfor manglende skjema og manglende SELECT-
+tillatelse samt tilkoblingsfeil.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` gis som en sikker Bicep-parameter til Web App-modulen
-og lagres i App Service-innstillinger, ikke distribusjonsutdata.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` konfigurerer logg-eksport.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` aktiverer server-side avhengighetsinstallasjon.
-Å angi vilkårlige `azd env`-verdier endrer ikke automatisk app-innstillinger.
+Forventet: home 200; health 200 med `status: healthy`; fem produkter; Laptop til
+1299.99; ikke-eksisterende ID 404. En databasefeil gir health 503 og query 500,
+med generiske feil som ikke røper tilkoblings/kontodetaljer.
 
-SQL-brannmuren sin `0.0.0.0` regel tillater tilkoblinger fra **Azure-tjenester,
-inkludert andre kunders abonnementer**, med SQL-autentisering. Den er
-ikke begrenset til denne appen eller abonnementet. SQL offentlig nettverkstilgang er aktivert.
-Bruk avgrenset nettverk og en ikke-admin applikasjonsidentitet før produksjon.
+## Lokal validering uten Azure
 
-## Lokal utvikling
+Disse kommandoene bygger den faktiske kjøretiden og kjører enhetstester fra standardbiblioteket.
+Testene bruker mockede SQL-tilkoblinger og legitimasjon, **ikke** Flask-ruting eller respons
+serialisering. Ingen Azure-innlogging, SQL-tjeneste, hemmelighet eller telemetrimottaker er
+nødvendig.
 
-Bruk Python 3.11 og installert Microsoft SQL ODBC-driver:
+HTTP-fixturen nedenfor er eksplisitt **mocket SQL**: den verifiserer Gunicorn og
+HTTP-kontrakten, ikke Azure SQL-autentisering eller SQL-syntaks. Testfiler er ekskludert
+fra applikasjonsbildet.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+For en live lokal HTTP-røyketest, velg et unikt containernavn og en ubrukt port:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Vent et øyeblikk på at Gunicorn starter før du sender forespørsler. For å kontrollere feil,
+kjør imaget normalt **uten SQL-innstillinger**: `/` forblir 200 og `/health`
+returnerer 503. Det finnes med vilje ingen bryter under kjøring som aktiverer en falsk database.
+
+Kompiler infrastrukturen uten å klargjøre ressurser:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Lokal utvikling med ekte SQL
+
+Bruk en installert Python 3.15 og Microsoft ODBC Driver 18 for utvikling av native apper.
+Appen bruker identiteten din i Azure CLI når `AZURE_CLIENT_ID` ikke er angitt. Azure angir
+den variabelen til den tilordnede administrerte identiteten i den distribuerte containeren.
+
+Logg på som den klargjorte SQL Entra-administratoren, eller be en administrator
+opprette en separat utviklerbruker med passende databasetillatelser. Sørg for at
+utviklerens brannmurregel samsvarer med din nåværende utgående adresse.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Erstatt plasseringsholdere sikkert. En kopiert `.env` fil lastes **ikke automatisk**
-av denne applikasjonen. Eksporter variabler i ditt nåværende skall i stedet.
-For Azure SQL fra en laptop, tillat midlertidig kun din egen offentlige IP:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Fjern regelen etter testing:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Valgfri containertest fra denne eksempel-mappen:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-Dette bildet installerer Driver 18 ved bruk av Debian 12 pakkerepository som matcher dens
-Bookworm-base, initialiserer databasen en gang, og starter deretter Gunicorn.
+`.env.sample` er en referanse, **lastes ikke inn automatisk**. Appen bygger en
+kryptert tilkoblingsstreng fra separate vertsnavn/databaseinnstillinger og leverer
+et nytt Entra-tilgangstoken for hver tilkobling. ODBC-pooling er deaktivert, slik at
+lukkede, tokenautentiserte tilkoblinger ikke gjenbrukes uventet.
 
 ## Overvåking og feilsøking
 
-Aktiver/følg App Service filsystem-applikasjonslogger ved diagnose av oppstart:
+Programmet bruker **Microsoft OpenTelemetry Distro**, som nå anbefales av
+Microsoft Learn for ny instrumentering av Python og OpenCensus-migreringer.
+Den initialiseres før Flask og velger bare den navngitte `database_app` loggeren.
+Innstillinger for Application Insights leveres via infrastrukturen, ikke ved å legge inn
+tilkoblingsstrenger i kildekoden eller skrive ut distribusjonsutdata.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Automatisk telemetri for Flask-forespørsler og navngitte applikasjonslogger aktiveres når
+`APPLICATIONINSIGHTS_CONNECTION_STRING` er til stede. Dette innebærer **ikke** konfigurering av
+SQL-revisjon, SQL-avhengighetsspan, varsler eller privat nettverk. Lokale tester
+lar telemetrien være deaktivert. Ikke initialiser både Microsoft- og Azure Monitor-distribusjoner
+i samme prosess, eller aktiver duplisert automatisk instrumentering for App Service.
 
-Denne koden eksporterer applikasjons-**loggspor** gjennom en eldre OpenCensus-handler.
-Den konfigurerer ikke automatisk Flask forespørsels-/avhengighetssporing, Live Metrics,
-SQL-revisjoner, diagnostiske innstillinger, eller varsler. Det krever egen oppsett.
-For ny instrumentering anbefales Azure Monitor OpenTelemetry.
-
-I Application Insights Logs, etter å ha gjort API-forespørsler:
+Etter forespørsler kan du undersøke logger i Application Insights, og ta høyde for forsinkelse i datainntaket:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Tillat inntaksforsinkelse. Aktivitet i forespørselstabell eller Live Metrics er ikke et fullførings-
-kriterium for denne kun logg-baserte instrumenteringen.
+• **Bildeutrulling mislykkes:** Kontroller azd-versjonen, Docker, ACR-endepunktutdataene og spredningen av rolletilordningen for registeret. Prøv på nytt `azd deploy` etter spredningen; ikke aktiver administratorpassord for registeret.
+• **ODBC-feil:** Bildet installerer Driver 18 og `libgssapi-krb5-2`. Lokal utvikling krever den samme støttede driveren; det er ikke nok å installere pyodbc alene.
+• **Bootstrap mislykkes:** Bekreft at CLI-identiteten og abonnementet samsvarer med azd, kontroller `SQL_CLIENT_IP`og kjør deretter hooken på nytt. Hooken undertrykker med hensikt rå legitimasjonsopplysninger og/driverunntak.
+  Feil rapporterer bare SQLSTATE og numeriske SQL-feilkoder, aldri driverens
+  melding. SQLSTATE `42000` med SQL-kode `40615` angir at SQL-brannmuren har avvist tilkoblingen.
+  En HTTPS-tjeneste som returnerer IP-adressen, og som nås via en proxy, kan rapportere en annen offentlig
+  IP-adresse enn utgåendeadressen som brukes av SQL-/TDS-tilkoblingen. Bekreft den faktiske
+  utgåendeadressen til SQL-klienten privat, og tillat bare den nøyaktige IPv4-adressen;
+  utvid aldri brannmurregelen til alle klientadresser for feilsøking.
+• **Helsetilstand 503:** Kontroller skjemaet, SID-en til den inneholdte brukeren, SELECT-tillatelsen og SQL-brannmuren. Deaktiver aldri TLS-verifisering for å omgå en tilkoblingsfeil.
+  Kjøretidslogger inneholder bare SQLSTATE og numeriske SQL-koder. Ved påloggingsfeil,
+  kontroller at SQL-SID-en inneholder den valgte administrerte identitetens **klient-ID**.
+  Bootstrap avviser med hensikt en eksisterende bruker med en annen SID; en
+  administrator må gjennomgå og opprette eksempelbrukeren på nytt i stedet for å gjøre det i stillhet ved å
+  tilordne den på nytt.
+• **Skjemendringer:** Oppdater administrative bootstrap-/migreringer og kjør hooken på nytt. `azd deploy` alene kan med hensikt ikke endre skjemaet.
 
-- **Manglende driver:** undersøk `pyodbc.drivers()` i runtime og installer en
-  støttet Microsoft ODBC-driver. Et Python-pakke alene er utilstrekkelig.
-- **Tilkoblingsfeil:** sjekk SQL-innstillinger, legitimasjon, brannmur, og valgt
-  abonnement. Ikke deaktiver kryptering for å omgå en feil.
-- **Manglende produkttabell:** bekreft at Bicep oppstarts-kommando ble distribuert;
-  kun oppstart av `gunicorn app:app` hopper over initialisering.
-- **Pakke-byggfeil:** bruk Python 3.11 eller gi native byggeforutsetninger.
-- **Null-pris data:** null er en gyldig desimalpris; den må serialiseres som 0.0,
-  ikke `null`.
+## Øvelser, kostnader og opprydding
 
-## Praktiske øvelser
+Prøv en manglende produkt-ID, og sett deretter prisen på et produkt til null via SQL Query
+Editor som administrator. `/products/1` skal returnere `0.0`, ikke `null`.
+Gjenopprett den opprinnelige prisen etterpå. Ikke øv på produksjonsdata.
 
-### Øvelse 1: Verifiser oppførsel for manglende produkt
+B1 App Service, Basic SQL og Basic ACR medfører løpende kostnader; Log Analytics
+inntak og lagring kan medføre ekstra kostnader. Hvis du stopper webappen, stopper ikke kostnadene for App Service
+planen. Se [priskalkulatoren](https://azure.microsoft.com/pricing/calculator/).
 
-**Startpunkt:** distribuert API og `WEB_URL` ovenfor.
-**Mål:** skille en manglende rad fra en ødelagt database.
-Forespør `/health` og `/products/999` ved å bruke kommandoene ovenfor.
-**Suksesskriterier / svar:** helse 200, ikke-eksisterende produkt 404 (ikke 500 eller 503).
-**Vanlig problem:** anta at en ikke-funnet-respons beviser at SQL-tilkoblingen er brutt.
+**Undervisningssnarveier:** Offentlig nettverkstilgang for SQL er aktivert. `AllowAzureServices`
+tillater trafikk med opprinnelse i Azure fra andre kunders abonnementer, samt
+denne appen, fortsatt underlagt Entra-autorisasjon. `DeveloperBootstrap` tillater din
+én oppgitt IP-adresse og blir værende, slik at en ny kjøring av bootstrap/lokal utvikling fungerer.
+Fjern denne regelen når den ikke lenger trengs, eller fjern hele eksemplet med azd.
+Produksjon krever også API-autentisering, privat/nettverk med begrenset omfang, formelle
+migreringer, gjennomgang av observerbarhet, sikkerhetskopiering/testing av gjenoppretting og oppdateringer av avhengigheter.
 
-### Øvelse 2: Endre en innsådd verdi
-
-**Startpunkt:** Azure SQL Query Editor, koblet til eksempel-databasen.
-**Mål:** vis at API-data lagres i SQL i stedet for prosessminne.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Forespør `${WEB_URL}/products/1`. **Suksesskriterier:** pris er `0.0`, ikke `null`.
-Gjenopprett verdien:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Vanlig problem:** redigering av Python seed listen oppdaterer ikke rader allerede i SQL.
-Ikke kjør skjema-/dataøvelser mot en produksjonsdatabase.
-
-### Øvelse 3: Legg til et skrivebeskyttet tellerendepunkt
-
-**Startpunkt:** `src/web/app.py`.
-**Mål:** utvid API-en ved bruk av en parameterfri aggregatspørring.
-Legg til dette før `if __name__ == '__main__':` blokken:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Kjør `azd deploy web`, deretter forespør `${WEB_URL}/product-count`.
-**Suksesskriterier:** 200 med `{"count":5}` på den urørte innsådde databasen.
-**Vanlig problem:** endring av ruten men glemme å distribuere på nytt.
-For produksjon, legg til feilbehandling/tester; denne korte øvelsen fokuserer på spørringen.
-
-## Kostnader, produksjonsmangler, og opprydding
-
-B1 App Service og Basic-databasen faktureres så lenge de er provisjonert. Å stoppe
-Web App stopper **ikke** fakturering av App Service-planen. Logger og lagring kan påføre kostnader.
-Bruk [Azure pris-kalkulator](https://azure.microsoft.com/pricing/calculator/)
-for gjeldende regionale priser. Å bytte til F1 krever også deaktivering av `alwaysOn`;
-det er ikke en én-linjers drop-in erstatning. SQL serverless er ikke automatisk gratis.
-
-Produksjonsarbeid inkluderer minst privilegert app-identitet (ikke SQL-admin),
-autentisering/autorisering, privat nettverk, trygge migrasjoner, tilkoblings-
-pool/livssyklusgjennomgang, telemetri, revisjon, varsler, tester, og gjenopprettingsprosedyrer.
-Redis caching og tilleggstabeller er utviklingsideer, ikke implementerte øvelser.
-
-Fra denne eksempel-mappen:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Gjennomgå slettingsspørsmålet og verifiser at den dedikerte ressursgruppen fjernes.
-Ikke slett grupper som inneholder urelatert data.
+Gå gjennom bekreftelsesmeldingen for sletting, og fjern bare ressursene som er dedikert til eksempelet.
+Fjern ditt eget lokale testbilde med `docker image rm database-app:local`.
 
-[Container-eksempler](../../../../examples/container-app) ·
-[AI-utvikling](../../docs/chapter-02-ai-development/README.md) ·
-[Kurs hjem](../../README.md) · [Rapporter et problem](https://github.com/microsoft/AZD-for-beginners/issues)
+## Offisielle referanser
+
+Implementasjonen ble gjennomgått mot disse kildene den **2026-12-10**.
+Skyutrulling, Entra-autentisering/tillatelser og inntak av telemetri fortsatt
+krever et faktisk abonnement for å kunne verifiseres; lokale mocker beviser dem ikke.
+
+• [Stabile Python-utgivelser](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: Python-oppsett](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Kildekode for Microsoft OpenTelemetry Distro](https://github.com/microsoft/opentelemetry-distro-python)
+• [App Service-beholdere med azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [azd-kroker](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [ODBC Driver 18 på Linux](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [ODBC Entra-tilgangstokener](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER med SID og TYPE](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Entra-konfigurasjon for Azure SQL](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Eksempler på containere](../../../../examples/container-app) · [Kurshjem](../../README.md)
 
 ---
 

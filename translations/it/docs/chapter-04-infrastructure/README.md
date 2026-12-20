@@ -1,43 +1,46 @@
-# Capitolo 4: Infrastructure as Code & Deployment
+# Capitolo 4: Infrastructure as Code e distribuzione
 
-**📚 Corso**: [AZD Per Principianti](../../README.md) | **⏱️ Durata**: 2-3 ore di lettura; prevedere tempo extra per gli esercizi di deployment | **⭐ Complessità**: Intermedio
+**📚 Corso**: [AZD per principianti](../../README.md) | **⏱️ Durata**: 2-3 ore di lettura; prevedi tempo aggiuntivo per gli esercizi di distribuzione | **⭐ Complessità**: Intermedio
 
 ---
 
 ## Panoramica
 
-Questo capitolo tratta i modelli di Infrastructure as Code (IaC) con template Bicep, il provisioning delle risorse e le strategie di deployment usando Azure Developer CLI.
+Questo capitolo tratta i pattern di Infrastructure as Code (IaC) con modelli Bicep, provisioning delle risorse e strategie di distribuzione con Azure Developer CLI.
 
-> Obiettivo di revisione di comandi e configurazioni: `azd 1.37.2` (Novembre 2026). Il provisioning Azure in tempo reale non è stato eseguito durante la revisione.
+> **Ambito della revisione:** I comandi del capitolo sono stati verificati rispetto a `azd 1.37.2` a novembre.
+> La convalida separata [del campione di dicembre](../../examples/VALIDATION.md) utilizza
+> `azd 1.40.2` e include controlli selezionati su Azure live, non tutti i frammenti delle lezioni.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Completando questo capitolo, imparerai a:
-- Comprendere la struttura e la sintassi dei template Bicep
-- Effettuare il provisioning delle risorse Azure con `azd provision`
-- Eseguire il deployment delle applicazioni con `azd deploy`
-- Implementare strategie di deployment blue-green e rolling
+Al termine di questo capitolo, sarai in grado di:
+- Comprendere la struttura e la sintassi dei modelli Bicep
+- Eseguire il provisioning delle risorse di Azure con `azd provision`
+- Distribuire applicazioni con `azd deploy`
+- Implementare strategie di distribuzione blue-green e rolling
 
 ---
 
 ## 📚 Lezioni
 
-| # | Lezione | Descrizione | Tempo |
+| # | Lezione | Descrizione | Durata |
 |---|--------|-------------|------|
-| 1 | [Provisioning Risorse](provisioning.md) | Gestione risorse Azure con AZD | 45 min |
-| 2 | [Guida al Deployment](deployment-guide.md) | Strategie di deployment applicazioni | 45 min |
-| 3 | [Creazione del Tuo Template](custom-templates.md) | Costruisci e pubblica template azd riutilizzabili | 30 min |
+| 1 | [Provisioning delle risorse](provisioning.md) | Gestione delle risorse di Azure con AZD | 45 min |
+| 2 | [Guida alla distribuzione](deployment-guide.md) | Strategie di distribuzione delle applicazioni | 45 min |
+| 3 | [Creazione di un modello personalizzato](custom-templates.md) | Creare e pubblicare modelli azd riutilizzabili | 30 min |
 
 ---
 
-## 🚀 Avvio Rapido
+## 🚀 Avvio rapido
+
+Dalla directory radice del repository, usa l'esempio Flask mantenuto con Docker in esecuzione.
+Esegui prima l'anteprima, quindi effettua il provisioning e la distribuzione solo nell'ambiente di apprendimento scelto.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+In alternativa, `azd up` combina il provisioning e la distribuzione; non eseguirlo come
+un passaggio obbligatorio aggiuntivo. Dopo la verifica, esamina `azd down` e conferma
+la rimozione delle risorse dell'ambiente selezionato.
 
 ---
 
-## 📁 Struttura del Progetto AZD
+## 📁 Struttura del progetto AZD
 
 ```
 my-project/
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Comandi Essenziali
+## 🔧 Comandi essenziali
 
 | Comando | Descrizione |
 |---------|-------------|
-| `azd init` | Inizializza progetto |
-| `azd provision` | Crea risorse Azure |
-| `azd deploy` | Esegui il deployment del codice applicativo |
-| `azd up` | provisioning + deployment |
-| `azd down` | Elimina tutte le risorse |
+| `azd init` | Inizializzare il progetto |
+| `azd provision` | Creare le risorse di Azure |
+| `azd deploy` | Distribuire il codice dell'applicazione |
+| `azd up` | provisioning + distribuzione |
+| `azd down` | Esaminare ed eliminare le risorse gestite dell'ambiente selezionato |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Direzione | Capitolo |
 |-----------|---------|
 | **Precedente** | [Capitolo 3: Configurazione](../chapter-03-configuration/README.md) |
-| **Successivo** | [Capitolo 5: Soluzioni Multi-Agente](../chapter-05-multi-agent/README.md) |
+| **Successivo** | [Capitolo 5: Soluzioni multi-agente](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Controlli Pre-Deployment](../chapter-06-pre-deployment/README.md)
+- [Controlli pre-distribuzione](../chapter-06-pre-deployment/README.md)
 - [Esempi di Container App](../../examples/container-app/README.md)
-- [Esempio di Database App](../../examples/database-app/README.md)
+- [Esempio di app con database](../../examples/database-app/README.md)
 
 ---
 

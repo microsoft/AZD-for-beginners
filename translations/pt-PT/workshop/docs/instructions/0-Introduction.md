@@ -1,60 +1,60 @@
-# AZD Para Desenvolvedores de IA
+# AZD para programadores de IA
 
-!!! info "PÚBLICO DESTINATÁRIO DESTE WORKSHOP"
+!!! info "PÚBLICO-ALVO DESTE WORKSHOP"
    
-    Este workshop é para qualquer pessoa que pretenda construir aplicações Agentes de IA na Microsoft Foundry, aproveitando as melhores ferramentas e fluxos de trabalho da categoria. O workshop é adequado tanto para iniciantes como para desenvolvedores experientes que têm alguma familiaridade com Azure, conceitos de IA e código Python. Por favor, verifique os pré-requisitos antes de começar.
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
-    **Duração:** 3-4 horas  
-    **Nível:** Do básico ao intermédio  
+    **Duration:** 3-4 hours  
+    **Level:** Beginner to Intermediate  
 
 ---
 
 
-## Pré-Requisitos
+## Pré-requisitos
 
-- Uma conta pessoal no GitHub → [Crie uma gratuitamente](https://github.com/signup)
+- Uma conta pessoal do GitHub → [Crie uma gratuitamente](https://github.com/signup)
 - Uma conta Azure ativa → [Crie uma gratuitamente](https://aka.ms/free)
-- Familiaridade com conceitos de IA, desenvolvimento em Python, ferramentas de linha de comandos
-- Experiência com VS Code e ferramentas e fluxos de trabalho do GitHub.
+- Familiaridade com conceitos de IA, desenvolvimento em Python e ferramentas de linha de comandos
+- Experiência com o VS Code e com ferramentas e fluxos de trabalho do GitHub.
 
 ---
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-No final deste workshop, você saberá como:
+No final deste workshop, saberá como:
 
-- [X] **Trabalhar com Azure Developer CLI** → para provisionar, implementar e gerir os seus recursos Azure.
-- [X] **Usar Templates de Aplicações de IA** → para iniciar projetos de Agentes de IA na Microsoft Foundry.
-- [X] **Configurar Templates** → para funcionalidades como Red Teaming, Avaliações, Rastreio & Monitorização
-- [X] **Desconstruir e Explorar** → templates e fluxos de trabalho AZD usando GitHub Copilot
-- [X] **Personalizar e Reimplementar** → o template inicial de Agente de IA, com os seus requisitos personalizados
-
----
-
-## Estrutura do Workshop
-
-O workshop está estruturado em módulos, cada um ancorado por um exercício prático:
-
-1. **Introdução** - Compreender o que são templates AZD e como funcionam
-1. **Seleção** - Descobrir o template "inicial" certo para o seu próximo projeto de IA
-1. **Validação** - Implementar e explorar o template para verificar se funciona como anunciado
-1. **Desconstrução** - Desmontar o template para entender os seus componentes e configuração
-1. **Configuração** - Aprender a ativar e usar diferentes funcionalidades da Microsoft Foundry
-1. **Personalização** - Reconstruir a aplicação com os seus dados e requisitos em mente
-1. **Desmontagem** - Aprender a desprovisionar a infraestrutura e recuperar recursos apagados suavemente
+- [X] **Trabalhar com o Azure Developer CLI** → para aprovisionar, implementar e gerir os seus recursos do Azure.
+- [X] **Utilizar modelos de aplicações de IA** → para iniciar rapidamente projetos de agentes de IA no Microsoft Foundry.
+- [X] **Configurar modelos** → para funcionalidades como testes de Red Team, avaliações, rastreio e monitorização
+- [X] **Desconstruir e explorar** → modelos e fluxos de trabalho AZD com o GitHub Copilot
+- [X] **Personalizar e voltar a implementar** → o modelo inicial de agente de IA, de acordo com os seus requisitos personalizados
 
 ---
 
-## Feedback & Problemas
+## Programa do workshop
 
-Atualizamos ativamente o currículo para garantir que oferece a melhor experiência de aprendizagem para iniciantes. O seu feedback é apreciado.
+O workshop está organizado em módulos, cada um com um exercício prático de laboratório:
 
-1. Crie um problema neste repositório - marque-o com `Workshop` para conveniência.
-1. Junte-se ao Discord da Microsoft Foundry - conecte-se com outros aprendizes!
+1. **Introdução** - Compreender o que são modelos AZD e como funcionam
+1. **Seleção** - Descobrir o modelo inicial adequado para o seu próximo projeto de IA
+1. **Validação** - Implementar e explorar o modelo para verificar se funciona como anunciado
+1. **Desconstrução** - Analisar os componentes e a configuração do modelo
+1. **Configuração** - Aprender a ativar e utilizar diferentes funcionalidades do Microsoft Foundry
+1. **Personalização** - Reconstruir a aplicação tendo em conta os seus dados e requisitos
+1. **Desativação** - Aprender a desprovisionar a infraestrutura e a recuperar recursos eliminados logicamente
+
+---
+
+## Comentários e problemas
+
+Atualizamos regularmente os conteúdos programáticos para garantir a melhor experiência de aprendizagem possível para principiantes. Agradecemos os seus comentários.
+
+1. Abra uma issue neste repositório e identifique-a `Workshop` para maior comodidade.
+1. Junte-se ao Discord do Microsoft Foundry - ligue-se a outros participantes!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos por garantir a precisão, informamos que traduções automáticas podem conter erros ou imprecisões. O documento original, na sua língua nativa, deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,24 @@
 # Bab 5: Solusi AI Multi-Agen
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Durasi**: 2-3 jam | **⭐ Kompleksitas**: Lanjutan
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱️ Durasi**: 2–3 jam | **⭐ Kompleksitas**: Lanjutan
 
 ---
 
 ## Ikhtisar
 
-Bab ini membahas pola arsitektur multi-agen yang canggih, orkestrasi agen, dan penerapan AI siap produksi untuk skenario kompleks.
+Bab ini membahas pola arsitektur multi-agen tingkat lanjut, orkestrasi agen, dan pekerjaan desain yang diperlukan untuk penerapan produksi.
 
-> Panduan perintah ditinjau berdasarkan referensi `azd 1.37.2` yang dirilis. Penyebaran cloud tidak dilaksanakan.
+> **Cakupan tinjauan:** Panduan perintah bab telah ditinjau berdasarkan `azd 1.37.2`
+> pada bulan November. Sampel validasi bulan Desember [validasi sampel bulan Desember](../../examples/VALIDATION.md)
+> menggunakan `azd 1.40.2`; pemanggilan model retail tidak membuktikan bahwa aplikasi multi-agen berfungsi.
 
 ## Tujuan Pembelajaran
 
-Dengan menyelesaikan bab ini, Anda akan:
+Setelah menyelesaikan bab ini, Anda akan dapat:
 - Memahami pola arsitektur multi-agen
-- Menyebarkan sistem agen AI yang terkoordinasi
-- Menerapkan komunikasi antar agen
-- Membangun solusi multi-agen siap produksi
+- Menerapkan sistem agen AI yang terkoordinasi
+- Mengimplementasikan komunikasi ant agen
+- Mengidentifikasi persyaratan implementasi dan operasional sebelum produksi
 
 ---
 
@@ -24,15 +26,15 @@ Dengan menyelesaikan bab ini, Anda akan:
 
 | # | Pelajaran | Deskripsi | Waktu |
 |---|--------|-------------|------|
-| 1 | [Dasar-Dasar Multi-Agen](multi-agent-basics.md) | Praktik langsung: menyebarkan aplikasi multi-agen yang berfungsi dengan `azd up` | 45 menit |
-| 2 | [Pola Koordinasi](../chapter-06-pre-deployment/coordination-patterns.md) | Strategi orkestrasi agen (berlanjut di Bab 6) | 30 menit |
-| 3 | [Penerapan Template ARM](../../examples/retail-multiagent-arm-template/README.md) | Contoh penyebaran satu klik | 30 menit |
+| 1 | [Dasar-Dasar Multi-Agen](multi-agent-basics.md) | Praktik langsung: terapkan aplikasi multi-agen yang berfungsi dengan `azd up` | 45 menit |
+| 2 | [Pola Koordinasi](../chapter-06-pre-deployment/coordination-patterns.md) | Strategi orkestrasi agen (dilanjutkan di Bab 6) | 30 menit |
+| 3 | [Penerapan Templat ARM](../../examples/retail-multiagent-arm-template/README.md) | Kerangka infrastruktur dan pemeriksaan model sintetis; bukan aplikasi agen | Bergantung pada paket |
 
-> **Mulai dengan Pelajaran 1.** Ini adalah satu-satunya pelajaran yang sepenuhnya praktis dan dapat disebarkan di bab ini. Pelajaran 2 ada di Bab 6 (berbagi dengan perencanaan pra-penyebaran), dan [Solusi Retail Multi-Agen](../../examples/retail-scenario.md) adalah cetak biru arsitektur—referensi desain, bukan template satu perintah.
+> **Mulai dengan Pelajaran 1.** Ini satu-satunya pelajaran di bab ini yang sepenuhnya berupa praktik langsung dan dapat diterapkan. Pelajaran 2 ada di Bab 6 (ini juga dibahas dalam perencanaan prapenerapan), dan [Solusi Multi-Agen Retail](../../examples/retail-scenario.md) adalah cetak biru arsitektur—referensi desain, bukan templat sekali perintah.
 
 ---
 
-## 🚀 Memulai Cepat
+## 🚀 Mulai Cepat
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **Pendekatan mana?** Gunakan `azd init --template` untuk memulai dari contoh yang berfungsi. Gunakan `azd ai agent init` secara interaktif, atau `azd ai agent init --template <path-to-azure.yaml>` untuk mengadopsi proyek agen yang sedang berjalan. Lihat [referensi AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) untuk persyaratan versi dan migrasi evaluasi.
+> **Pendekatan mana?** Gunakan `azd init --template` untuk memulai dari sampel yang berfungsi. Gunakan `azd ai agent init` secara interaktif, atau `azd ai agent init --template <path-to-azure.yaml>` untuk menggunakan proyek agen terkini. Lihat [referensi AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) untuk persyaratan versi dan migrasi evaluasi.
 
-Jalankan alternatif ini di folder kosong yang terpisah. Alur kerja GA Foundry membutuhkan `azd >= 1.37.0`; alur interaktifnya tidak menghasilkan pipeline Service Bus khusus dalam pelajaran koordinasi. Untuk pengujian lokal, penyebaran kode, dan pembersihan proyek baru versus yang digunakan ulang, ikuti [panduan agen terhost](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Jalankan alternatif-alternatif ini di folder kosong yang terpisah. Alur kerja Foundry GA memerlukan `azd >= 1.37.0`; alur interaktifnya tidak menghasilkan pipeline Service Bus kustom dalam pelajaran koordinasi. Untuk pengujian lokal, penerapan kode, dan pembersihan proyek baru versus proyek yang digunakan kembali, ikuti [panduan langkah demi langkah agen yang dihosting](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -61,20 +63,22 @@ graph TD
 
 ---
 
-## 🎯 Solusi Unggulan: Retail Multi-Agen
+## 🎯 Solusi Unggulan: Multi-Agen Retail
 
-Solusi [Retail Multi-Agent](../../examples/retail-scenario.md) menunjukkan:
+Solusi [Solusi Multi-Agen Retail](../../examples/retail-scenario.md) mengusulkan
+arsitektur berikut; agen-agen ini tidak diimplementasikan oleh kontainer placeholder-nya:
+kontainer:
 
-- **Customer Agent**: Menangani interaksi dan preferensi pengguna
-- **Inventory Agent**: Mengelola stok dan pemrosesan pesanan
-- **Orchestrator**: Mengkoordinasikan antar agen
-- **Shared Memory**: Manajemen konteks lintas agen
+- **Agen Pelanggan**: Menangani interaksi dan preferensi pengguna
+- **Agen Inventaris**: Mengelola stok dan pemrosesan pesanan
+- **Orkestrator**: Mengkoordinasikan komunikasi antaragen
+- **Memori Bersama**: Mengelola konteks lintas agen
 
 ### Layanan yang Digunakan
 
 | Layanan | Tujuan |
 |---------|---------|
-| Microsoft Foundry Models | Pemahaman bahasa |
+| Model Microsoft Foundry | Pemahaman bahasa |
 | Azure AI Search | Katalog produk |
 | Cosmos DB | Status dan memori agen |
 | Container Apps | Hosting agen |
@@ -87,7 +91,7 @@ Solusi [Retail Multi-Agent](../../examples/retail-scenario.md) menunjukkan:
 | Arah | Bab |
 |-----------|---------|
 | **Sebelumnya** | [Bab 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
-| **Berikutnya** | [Bab 6: Pra-Penerapan](../chapter-06-pre-deployment/README.md) |
+| **Berikutnya** | [Bab 6: Prapenerapan](../chapter-06-pre-deployment/README.md) |
 
 ---
 

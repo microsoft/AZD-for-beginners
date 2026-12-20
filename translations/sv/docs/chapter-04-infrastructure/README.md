@@ -1,22 +1,24 @@
-# Kapitel 4: Infrastruktur som kod & distribution
+# Kapitel 4: Infrastruktur som kod och driftsättning
 
-**📚 Kurs**: [AZD För Nybörjare](../../README.md) | **⏱️ Varaktighet**: 2-3 timmar läsning; reservera extra tid för distributionsövningar | **⭐ Svårighetsgrad**: Medel
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varaktighet**: 2–3 timmars läsning; avsätt extra tid för driftsättningsövningar | **⭐ Komplexitet**: Medelsvår
 
 ---
 
 ## Översikt
 
-Detta kapitel täcker mönster för Infrastruktur som Kod (IaC) med Bicep-mallar, resursprovisionering och distributionsstrategier med Azure Developer CLI.
+Det här kapitlet tar upp infrastruktur som kod (IaC) -mönster med Bicep-mallar, etablering av resurser och driftsättningsstrategier med Azure Developer CLI.
 
-> Kommando- och konfigurationsgranskning mål: `azd 1.37.2` (november 2026). Live Azure-provisionering kördes inte under granskningen.
+> **Granskningsomfattning:** Kapitlets kommandon granskades mot `azd 1.37.2` i november.
+> Den separata [valideringen av exempel i december](../../examples/VALIDATION.md) använder
+> `azd 1.40.2` och omfattar utvalda kontroller i Azure i realtid, inte varje lektionsfragment.
 
 ## Lärandemål
 
-Genom att slutföra detta kapitel kommer du att:
-- Förstå Bicep-mallens struktur och syntax
-- Provisionera Azure-resurser med `azd provision`
-- Distribuera applikationer med `azd deploy`
-- Implementera blågrön- och rullande distributionsstrategier
+När du har slutfört det här kapitlet kommer du att kunna:
+- Förstå Bicep-mallars struktur och syntax
+- Etablera Azure-resurser med `azd provision`
+- Distribuera program med `azd deploy`
+- Implementera strategier för blue-green-driftsättning och löpande driftsättning
 
 ---
 
@@ -24,20 +26,21 @@ Genom att slutföra detta kapitel kommer du att:
 
 | # | Lektion | Beskrivning | Tid |
 |---|--------|-------------|------|
-| 1 | [Provisionering av resurser](provisioning.md) | Hantering av Azure-resurser med AZD | 45 min |
-| 2 | [Distributionsguide](deployment-guide.md) | Strategier för applikationsdistribution | 45 min |
-| 3 | [Skapa din egen mall](custom-templates.md) | Bygg och publicera återanvändbara azd-mallar | 30 min |
+| 1 | [Etablera resurser](provisioning.md) | Hantera Azure-resurser med AZD | 45 min |
+| 2 | [Driftsättningsguide](deployment-guide.md) | Strategier för programdriftsättning | 45 min |
+| 3 | [Skapa en egen mall](custom-templates.md) | Skapa och publicera återanvändbara azd-mallar | 30 min |
 
 ---
 
 ## 🚀 Snabbstart
 
+Från lagringsplatsens rot använder du det underhållna Flask-exemplet med Docker igång.
+Förhandsgranska först och etablera och distribuera sedan endast i den inlärningsmiljö du har valt.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Alternativt `azd up` kombinerar etablering och driftsättning; kör det inte som
+ett ytterligare obligatoriskt steg. Granska efter verifieringen `azd down` och bekräfta
+borttagningen av resurserna i den valda miljön.
 
 ---
 
@@ -77,9 +85,9 @@ my-project/
 |---------|-------------|
 | `azd init` | Initiera projekt |
 | `azd provision` | Skapa Azure-resurser |
-| `azd deploy` | Distribuera applikationskod |
-| `azd up` | provisionera + distribuera |
-| `azd down` | Ta bort alla resurser |
+| `azd deploy` | Distribuera programkod |
+| `azd up` | etablera + distribuera |
+| `azd down` | Granska och ta bort de hanterade resurserna i den valda miljön |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Riktning | Kapitel |
 |-----------|---------|
 | **Föregående** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
-| **Nästa** | [Kapitel 5: Multi-Agent Lösningar](../chapter-05-multi-agent/README.md) |
+| **Nästa** | [Kapitel 5: Lösningar med flera agenter](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Relaterade resurser
 
-- [Kontroller före distribution](../chapter-06-pre-deployment/README.md)
-- [Exempel på Container-appar](../../examples/container-app/README.md)
-- [Exempel på databasapp](../../examples/database-app/README.md)
+- [Kontroller före driftsättning](../chapter-06-pre-deployment/README.md)
+- [Exempel på Container Apps](../../examples/container-app/README.md)
+- [Exempel på databasprogram](../../examples/database-app/README.md)
 
 ---
 

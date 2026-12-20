@@ -1,43 +1,47 @@
-# Kabanata 2: AI-First Development
+# Kabanata 2: Pag-develop na AI-First
 
-**📚 Kurso**: [AZD Para sa mga Baguhan](../../README.md) | **⏱️ Tagal**: 4-5 oras kabilang ang workshop | **⭐ Kahirapan**: Panggitna
+**📚 Kurso**: [AZD para sa mga Baguhan](../../README.md) | **⏱️ Tagal**: 4–5 oras, kasama ang workshop | **⭐ Antas ng Kahirapan**: Katamtaman
 
 ---
 
 ## Pangkalahatang-ideya
 
-Nakatuon ang kabanatang ito sa pag-deploy ng mga AI-powered na aplikasyon gamit ang Azure Developer CLI at Microsoft Foundry services. Mula sa simpleng AI chat apps hanggang sa matatalinong ahente na may mga tool.
+Nakatuon ang kabanatang ito sa pag-deploy ng mga application na pinapagana ng AI gamit ang Azure Developer CLI at mga serbisyo ng Microsoft Foundry. Mula sa mga simpleng AI chat app hanggang sa mga intelligent agent na may mga tool.
 
-> **Foundry GA update (2026-11-09):** Ang `microsoft.foundry` 1.0 bundle ay [generally available](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gumamit ng `azd >= 1.37.0`; nananatiling hiwalay ang mga pagsusuri sa pag-install. Tinatalakay ng [hosted-agent walkthrough](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ang lokal na pagsusuri ng Agent Inspector at malayuang pag-deploy ng code. Ito ay isang pagsusuri ng dokumentasyon, hindi isang live na pag-validate ng pag-deploy; ang mga opsyonal na preview na tampok ay may sarili pa ring katayuan.
+> **Update sa GA ng Foundry (2026-11-09):** Ang `microsoft.foundry` 1.0 na bundle ay [pangkalahatang magagamit](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gamitin ang `azd >= 1.37.0`; nananatiling hiwalay na pag-install ang mga evaluation. Sinasaklaw ng [gabay sa hosted agent](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ang pagsubok gamit ang Agent Inspector nang lokal at ang pag-deploy ng code nang remote. Pagsusuri ito ng dokumentasyon, hindi pagpapatunay ng live na deployment; nananatili ang kani-kanilang status ng mga opsyonal na feature na preview.
+
+> **Halimbawang ebidensya (2026-12-10):** Ang [talaan ng pagpapatunay ng azd 1.40.2](../../examples/VALIDATION.md)
+> ay may kasamang passwordless na inference ng chat CLI nang lokal. Hindi nito pinapatunayan ang
+> gabay sa hosted agent, mga evaluation, o kumpletong panlabas na RAG/application ng agent.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtapos ng kabanatang ito, magagawa mong:
-- Mag-deploy ng mga AI na aplikasyon gamit ang mga pre-built na AZD na template
-- Maunawaan ang integrasyon ng Microsoft Foundry sa AZD
-- Mag-install ng GA bundle at subukan ang hosted agent nang lokal bago ideploy ang source nito sa Foundry
-- Suriin ang `azure.yaml`, mga evaluation assets, at paglilinis ng proyekto sa pagitan ng bago at muling ginagamit
-- I-configure at i-customize ang mga AI agent na may mga tool
-- Mag-deploy ng RAG (Retrieval-Augmented Generation) na mga aplikasyon
+Kapag natapos mo ang kabanatang ito, magagawa mong:
+- Mag-deploy ng mga AI application gamit ang mga paunang binuong AZD template
+- Unawain ang integrasyon ng Microsoft Foundry sa AZD
+- I-install ang GA bundle at subukan nang lokal ang isang hosted agent bago i-deploy ang source nito sa Foundry
+- Suriin ang `azure.yaml`, mga asset para sa evaluation, at paglilinis ng mga bagong proyekto kumpara sa mga muling ginamit na proyekto
+- Mag-configure at mag-customize ng mga AI agent na may mga tool
+- Mag-deploy ng mga RAG (Retrieval-Augmented Generation) application
 
 ---
 
 ## 📚 Mga Aralin
 
-| # | Aralin | Paglalarawan | Oras |
+| # | Aralin | Paglalarawan | Tagal |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | GA bundle, hosted-agent lokal-sa-cloud na workflow, at mga pagsusuri | 60 min |
-| 2 | [AI Agents Guide](agents.md) | Mag-deploy ng mga matatalinong agent na may mga tool | 45 min |
-| 3 | [AI Model Deployment](ai-model-deployment.md) | Mag-deploy at mag-configure ng mga AI model | 30 min |
-| 4 | [AI Workshop Lab](ai-workshop-lab.md) | Hands-on: Tuklasin ang isang template at planuhin ang iyong conversion | 2-3 oras |
+| 1 | [Integrasyon ng Microsoft Foundry](microsoft-foundry-integration.md) | GA bundle, workflow mula lokal hanggang cloud para sa hosted agent, at mga evaluation | 60 minuto |
+| 2 | [Gabay sa mga AI Agent](agents.md) | Mag-deploy ng mga intelligent agent na may mga tool | 45 minuto |
+| 3 | [Pag-deploy ng AI Model](ai-model-deployment.md) | Mag-deploy at mag-configure ng mga AI model | 30 minuto |
+| 4 | [AI Workshop Lab](ai-workshop-lab.md) | Praktikal na gawain: Siyasatin ang isang template at planuhin ang conversion nito | 2–3 oras |
 
 ---
 
-## 🚀 Mabilisang Panimula
+## 🚀 Mabilisang Pagsisimula
 
-Pumili ng isang opsyon sa isang bagong walang laman na direktoryo. Ang nakadugtong na `.` ay nag-i-initialize ng kasalukuyang direktoryo; kung hindi, maaaring gumawa ang AZD ng subdirectory nang hindi binabago ang working directory ng iyong shell.
+Pumili ng isang opsyon sa isang bagong walang lamang direktoryo. Ang nasa hulihan na `.` ay nagpapasimula sa kasalukuyang direktoryo; kung hindi, makakagawa ang AZD ng subdirectory nang hindi binabago ang gumaganang direktoryo ng iyong shell.
 
-Para sa **GA hosted-agent code-deployment path**, simulan sa [guided walkthrough](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Kinakailangan nito ng AZD 1.37.0+, kasalukuyang uv, Python 3.13+, Foundry permissions, at model quota. Ang mga buo na template ng aplikasyon sa ibaba ay mga alternatibo, hindi kinakailangan para sa walkthrough na iyon.
+Para sa **landas ng pag-deploy ng code ng GA hosted agent**, magsimula sa [may gabay na hakbang-hakbang](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Nangangailangan ito ng AZD 1.37.0 o mas bago, kasalukuyang uv, Python 3.13 o mas bago, mga pahintulot sa Foundry, at quota para sa model. Mga alternatibo ang buong application template sa ibaba, hindi mga paunang kailangang sundin para sa gabay na iyon.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,44 +59,44 @@ azd up
 
 ---
 
-## 🤖 Tampok na AI Template
+## 🤖 Mga Tampok na AI Template
 
 | Template | Paglalarawan | Mga Serbisyo |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG chat na may mga citation | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG chat na may mga pagsipi | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI agent na may mga tool | AI Agent Service |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Pangunahing AI chat | OpenAI + Container Apps |
 
 ---
 
-## 💰 Kamalayan sa Gastos
+## 💰 Pagtatantiya sa Gastos
 
-Ito ay mga halimbawa ng saklaw, hindi mga quote o limitasyon; maaaring lumampas ang trapiko ng model, Search/compute SKUs, rehiyon, at mga opsyonal na tampok sa mga ito. Suriin ang kasalukuyang gabay sa pagpepresyo ng iyong piniling sample bago mag-provision.
+Mga halimbawang saklaw lamang ang mga ito, hindi mga sipi ng presyo o limitasyon; maaaring lumampas sa mga ito ang trapiko ng model, mga SKU ng compute ng Search/, rehiyon, at mga opsyonal na feature. Suriin ang kasalukuyang gabay sa pagpepresyo para sa napili mong sample bago maglaan ng mga resource.
 
 | Kapaligiran | Tinatayang Buwanang Gastos |
 |-------------|----------------------|
-| Development | $80-150 |
+| Pag-develop | $80-150 |
 | Staging | $150-300 |
-| Production | $300-3,500+ |
+| Produksyon | $300-3,500+ |
 
-**Paglilinis:** Suriin ang `azd down` bago mag-confirm: para sa bagong likhang Foundry project, binubura nito ang resource group at lahat ng nasa loob nito. Para sa muling nagamit na Foundry project, iniiwan nito ang proyekto at mga resource ng ahente sa lugar; sundin ang [walkthrough cleanup guidance](microsoft-foundry-integration.md#7-clean-up-deliberately) upang tanggalin nang hiwalay ang mga hindi nais na resource.
+**Paglilinis:** Suriin ang `azd down` bago kumpirmahin: kung bagong likhang Foundry project ito, buburahin nito ang resource group at lahat ng nasa loob nito. Kung dati nang ginagamit ang Foundry project, pananatilihin nito ang project at mga resource ng agent; sundin ang [gabay sa paglilinis ng walkthrough](microsoft-foundry-integration.md#7-clean-up-deliberately) upang hiwalay na alisin ang mga hindi kailangang resource.
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Nabigasyon
 
 | Direksyon | Kabanata |
 |-----------|---------|
-| **Nakaraan** | [Kabanata 1: Foundation](../chapter-01-foundation/README.md) |
+| **Nakaraan** | [Kabanata 1: Mga Pundasyon](../chapter-01-foundation/README.md) |
 | **Susunod** | [Kabanata 3: Configuration](../chapter-03-configuration/README.md) |
-| **Laktawan sa** | [Kabanata 8: Production Patterns](../chapter-08-production/README.md) |
+| **Lumaktaw sa** | [Kabanata 8: Mga Pattern para sa Produksyon](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Kaugnay na Mga Sanggunian
+## 📖 Mga Kaugnay na Mapagkukunan
 
-- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
+- [Pag-troubleshoot ng AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Mga Kasanayan sa AI para sa Produksyon](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

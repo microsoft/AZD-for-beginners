@@ -5,7 +5,6 @@
 Sampel pembelajaran ini melaksanakan **Node.js API Gateway** dan **Perkhidmatan Produk Python hanya-baca**. Kod sumber, Dockerfiles, Bicep, dan konfigurasi azd disertakan.
 Ia bukan sistem yang sudah diperkukuh untuk produksi.
 
-
 ## Apa yang akan anda pelajari
 
 - Menggunakan dua perkhidmatan secara berasingan.
@@ -18,7 +17,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Katalog produk mengandungi lima produk tetap dalam ingatan. Tiada **pengendali POST,
@@ -29,10 +28,10 @@ untuk kebenaran aplikasi.
 
 ## Prasyarat
 
-Selesaikan [API Flask tunggal](../../../../../examples/container-app/simple-flask-api) terlebih dahulu.
-Pasang azd stabil terkini (rilis diterbitkan semasa semakan: 1.37.2), Azure CLI,
-dan Docker dengan daemon dijalankan. Anda memerlukan langganan Azure, kebenaran
-penciptaan sumber, dan kuota rantau Container Apps.
+Lengkapkan [API Flask tunggal](../../../../../examples/container-app/simple-flask-api) dahulu.
+Pasang versi stabil terkini azd (keluaran yang disahkan pada 2026-12-10: 1.40.1), Azure CLI,
+dan Docker dengan daemon berjalan. Anda memerlukan langganan Azure, sumber
+kebenaran penciptaan dan penetapan peranan, serta kuota serantau Container Apps.
 
 ```bash
 azd version
@@ -72,6 +71,16 @@ menarik imej yang tidak wujud dari daftar kosong. Modul Bicep khusus perkhidmata
 dan fail parameter menggantikannya dengan imej binaan dan port/probekan aplikasi semasa
 `azd deploy`. Parameter utama mengekalkan nama imej yang diterbitkan untuk penyediaan kemudian.
 
+Untuk penyepaduan, input utama kekal `environmentName`, `location`,
+`apiGatewayImage`, dan `productServiceImage`. Nilai imej dipautkan kepada
+`SERVICE_API_GATEWAY_IMAGE_NAME` dan `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Parameter perkhidmatan menggunakan `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, dan `PRODUCT_SERVICE_HOST` output. Titik akhir registri
+ialah `AZURE_CONTAINER_REGISTRY_ENDPOINT`; titik akhir pengesahan awam ialah
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` ialah URL HTTPS dalaman.
+Tiada kelayakan atau parameter peruntukan baharu yang dibekalkan pengguna.
+
 ## Perkhidmatan dan rangkaian
 
 | Perkhidmatan | Titik akhir didedahkan | Sumber lalai |
@@ -85,9 +94,11 @@ mengalihkan; HTTPS sepadan dengan kemasukan yang dikonfigurasikan. Nama DNS pend
 **nama sebenar Container App**, bukan kunci perkhidmatan logik `product-service`.
 Jangan cuba memanggil URL dalaman secara terus dari komputer riba anda.
 
-Gerbang mempunyai masa tamat lima saat untuk panggilan produk. ID produk yang hilang
-dibawa sebagai 404; kegagalan pengangkutan/kegagalan backend lain mengembalikan 503. Gerbang
-`/health` hanya memeriksa gerbang, bukan ketersediaan backend.
+Gateway mempunyai had masa tamat lima saat untuk panggilan produk. ID produk yang tiada
+menyebabkan respons 404; kegagalan pengangkutan/kegagalan backend yang lain mengembalikan 503. Gateway
+`/health` hanya memeriksa gateway, bukan ketersediaan backend.
+Respons tidak mendedahkan alamat backend atau butiran pengecualian. JSON cacat
+mengembalikan 400, badan JSON yang terlalu besar mengembalikan 413, dan laluan yang tidak diketahui mengembalikan JSON 404.
 
 ## Fail dan konfigurasi
 
@@ -102,7 +113,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +128,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Imej Node menggunakan Node 22; imej Python menggunakan Python 3.11. Kedua-duanya mengikat ke
-`0.0.0.0`. Ingress/probe menggunakan port 8080 (pintu masuk) dan 8000 (produk), masing-masing.
+Imej Node menggunakan Node 26 LTS; imej Python menggunakan Python 3.15, yang memenuhi
+keperluan Microsoft OpenTelemetry 1.6.0 `Python >=3.10` yang ditetapkan. Kedua-duanya dijalankan sebagai pengguna bukan root dan mengikat kepada
+`0.0.0.0`./Probe Ingress menggunakan port 8080 (gerbang) dan 8000 (produk), masing-masing.
+Pengambilan imej peribadi menggunakan identiti terurus berasingan dengan skop pendaftaran `AcrPull`,
+bukan kata laluan pentadbir pendaftaran. Akaun pentadbir pendaftaran dinyahdayakan.
+
+Untuk ujian regresi kod sumber, gunakan Python 3.15 dan Node.js 26.12.1 atau versi 26.x yang lebih baharu secara setempat:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Dijangka: enam ujian produk dan lapan keputusan ujian Node lulus. Ujian gerbang
+menguji bahagian belakang ujian setempat, termasuk tamat masa, terputus sambungan, ralat 500 bahagian belakang,
+404, ID tidak sah, JSON cacat dan input yang terlalu besar. Ujian ini tidak memerlukan
+kelayakan Azure. Regresi telemetri yang didayakan turut menguji SDK sebenar dalam proses baharu,
+dengan merakam rentang secara setempat dan bukannya menghantarnya ke Azure.
+Lihat panduan [ujian versi dan HTTP](../README.md#versions-and-local-regression-checks)
+untuk keluaran stabil yang tepat, sumber rasmi dan argumen binaan cermin pakej pilihan.
 
 ## Pembangunan tempatan dengan Docker
 
@@ -129,9 +163,10 @@ dari satu kontena untuk mencapai yang lain**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -152,10 +187,42 @@ az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --t
 ```
 
 `azd monitor --logs` membuka paparan portal; ia tidak menstrim log terminal.
-Node SDK mengumpul permintaan/gantungan pintu masuk. `AzureLogHandler` Python
-mengeksport **jejak log**, bukan permintaan Flask automatik, gantungan SQL, atau jejak
-teragih penuh. OpenCensus adalah SDK lama; utamakan Azure Monitor OpenTelemetry
-apabila melanjutkan contoh ini.
+Node SDK mesti dimulakan **sebelum Express dan Axios dimuatkan**. Application
+Insights 3.17.1 menyokong runtime Node.js 26.15.0 yang diuji (enjin Node 26-nya
+mempunyai julat `^26.12.1`). Konfigurasi overrides npm sengaja mengekalkan pengeksportnya pada
+`1.0.0-beta.47`, selaras dengan kebergantungan Azure Monitor 1.21.0, serta OpenTelemetry API
+pada `1.9.1`, dalam julat peer SDK 2.x. Pengeksport `beta.48` memperkenalkan SDK 3.x sebagai
+kebergantungan; membenarkan kedua-dua generasi API dalam graf ini menyebabkan ralat pendaftaran
+dan pembekal tracer no-op. Kekalkan kekangan keserasian ini sehingga
+kemas kini SDK lulus ujian regresi telemetri yang didayakan.
+Penggantian instrumentasi HTTP menetapkan `@opentelemetry/instrumentation-http` kepada
+`0.222.0` bagi membetulkan [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Keluaran ini menyamarkan parameter pertanyaan sensitif yang diketahui, seperti kelayakan URL bertandatangan
+daripada span permintaan masuk. Ujian regresi telemetri menyemak penyamaran ini
+sambil mengekalkan parameter pertanyaan yang tidak sensitif.
+
+SDK Node mengumpulkan permintaan gateway/kebergantungan. Python menggunakan
+`microsoft-opentelemetry` distro yang disokong, bukan OpenCensus yang telah ditamatkan. Sebelum Flask dicipta,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+mengkonfigurasi instrumentasi automatik untuk permintaan Flask, instrumentasi kebergantungan yang disokong
+dan log aplikasi. Import `Flask` **selepas** panggilan itu:
+instrumentor menggantikan `flask.Flask`, jadi yang terdahulu `from flask import Flask`
+mengekalkan kelas yang tidak diinstrumentasi walaupun kebergantungan log dan HTTP berfungsi.
+Distro membaca
+`APPLICATIONINSIGHTS_CONNECTION_STRING` daripada persekitaran, yang disuntik sebagai
+rahsia Container Apps oleh Bicep. Tiada pengeksport telemetri dimulakan apabila nilai itu
+tiada, jadi ujian setempat berfungsi tanpa talian. Instrumentasi Node dan Python sepatutnya
+menyebarkan konteks surih standard; pemasukan data Azure dan korelasi merentas perkhidmatan
+masih memerlukan pengesahan semasa pelaksanaan.
+
+Span HTTP SERVER masuk sepatutnya mengisi `requests`; HTTP CLIENT keluar
+span mengisi `dependencies`. Python `logger.info` mesej mengisi `traces`,
+bukan `requests`, walaupun teksnya menyatakan “Request”. Gateway `console.log`
+mesej kekal sebagai log stdout; telemetri konsol tidak didayakan. Persampelan dan
+kelewatan pengingesan bermakna jadual ini tidak semestinya mempunyai bilangan baris yang sama.
+Runtime yang tidak ditetapkan `OTEL_SERVICE_NAME` menghasilkan peranan sandaran seperti
+`unknown_service:python3.15`; perkara ini sahaja tidak bermakna penjejakan permintaan rosak.
+Pemboleh ubah runtime itu pada masa ini tidak disuntik oleh Bicep atau dipetakan daripada azd env.
 
 Dalam Application Insights Logs, jana permintaan dan periksa:
 
@@ -234,20 +301,24 @@ jam replika, permintaan, pendaftaran, dan penyimpanan log dalam
 [kalkulator harga Azure](https://azure.microsoft.com/pricing/calculator/).
 Padamkan sumber pembelajaran dengan segera.
 
-Kerja produksi termasuk pengesahan/pengesahan, identiti terurus berjangkauan,
-data berterusan, pengesahan input/tindak balas, instrumentasi pemerhatian yang disokong,
-ujian beban/kegagalan, CI/CD, amaran, dan prosedur pemulihan. Menambah servis pesanan,
-barisan, atau pangkalan data adalah tugas pelaksanaan berasingan, bukan latihan siap
-atau ciri yang sudah tersedia di sini.
+Kerja produksi merangkumi pengesahan/kebenaran, identiti terurus dengan skop terhad,
+data kekal, input/pengesahan respons, pengesahan kebolehcerapan,
+beban/ujian kegagalan, CI/CD, amaran dan prosedur pemulihan. Menambah pesanan
+perkhidmatan, baris gilir atau pangkalan data ialah tugas pelaksanaan yang berasingan, bukannya sesuatu yang telah siap
+latihan atau ciri yang sudah tersedia di sini.
 
 ## Penyelesaian masalah dan pembersihan
 
-- **Imej tidak ditemui semasa penyediaan pertama:** bootstrap harus menggunakan imej awam;
-  sahkan parameter imej utama lalai dan pemetaan modul penyebaran.
-- **503 produk:** periksa log produk, semakan imej, dan URL HTTPS dalaman yang disuntik.
-- **404 laluan tidak dijangka:** API produk adalah baca sahaja; sahkan laluan, bukan pengendali CRUD yang tidak wujud.
-- **Tiada telemetri:** periksa rentetan sambungan runtime tanpa mendedahkannya dan
-  benarkan kelewatan pengambilan. Jadual permintaan Python tidak diisi oleh pengendali lognya.
+- **Imej tidak ditemui semasa peruntukan pertama:** bootstrap harus menggunakan imej awam;
+  sahkan nilai lalai parameter imej utama dan pemetaan modul deployment.
+- **Produk 503:** semak log produk, semakan imej dan URL HTTPS dalaman yang disuntik.
+- **Laluan tidak dijangka 404:** API produk adalah baca sahaja; sahkan laluan, bukan pengendali CRUD yang tidak wujud.
+- **Tiada telemetri:** periksa rentetan sambungan masa jalan tanpa mendedahkannya dan
+  benarkan kelewatan pengingesan. Sahkan bahawa pemboleh ubah persekitaran rentetan sambungan
+  wujud sebelum permulaan; pelaksanaan setempat sengaja membiarkan telemetri dinyahdayakan.
+  Pastikan permulaan SDK dilakukan sebelum import rangka kerja dan pasang fail kunci yang dikomitkan
+  dengan `npm ci`; generasi API OpenTelemetry bercampur boleh menyahdayakan secara senyap
+  penyedia Node. Log jejak sahaja tidak membuktikan instrumentasi permintaan Flask.
 
 Dari direktori contoh ini:
 

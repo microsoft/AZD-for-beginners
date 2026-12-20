@@ -1,42 +1,42 @@
 # Dev Containers & GitHub Codespaces for azd
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: Chapter 1 - Foundation & Quick Start
-- **⬅️ Previous**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Next Chapter**: [Chapter 2: AI-First Development](../chapter-02-ai-development/README.md)
+**Chapter navigation:**
+- **📚 Course home**: [AZD For Beginners](../../README.md)
+- **📖 Current chapter**: Chapter 1 - Foundation & Quick Start
+- **⬅Previous**: [Bring Your Own App](bring-your-own-app.md)
+- **🚀 Next chapter**: [Chapter 2: AI-First Development](../chapter-02-ai-development/README.md)
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Container builds and Azure deployments were not executed as part of this review.
+> Command and configuration review date: `azd 1.37.2` (November 2026). Dem no run container builds or Azure deployments as part of dis review.
 
 ## Introduction
 
-Installing azd, the right language runtime, Docker, and the Azure CLI on every machine na wahala—and na di number one reason why tutorial wey "work for my machine" no go work for another person. A **dev container** dey solve dis by describing your whole toolchain inside one file. Anybody wey open di project for VS Code or GitHub Codespaces go get di exact same environment, with azd already install. Dis lesson go show you how to add one.
+To install azd, di correct language runtime, Docker, and Azure CLI for every machine na wahala—and na di main reason why tutorial wey “work for my machine” fit fail for another person. A **dev container** solve dis by describing your whole toolchain inside one file. Anybody wey open di project for VS Code or GitHub Codespaces go get exactly di same environment, with azd don already install. Dis lesson go show you how to add one.
 
-## Learning Goals
+## Learning goals
 
-By di end of dis lesson, you go fit:
+By di time you finish dis lesson, you go fit:
 - Understand wetin dev container be and why e dey help with azd
-- Add one small `.devcontainer/devcontainer.json` to project
-- Include azd, di Azure CLI, plus Docker through Dev Container *features*
+- Add one small `.devcontainer/devcontainer.json` to a project
+- Add azd, Azure CLI, and Docker through Dev Container *features*
 - Open di project for GitHub Codespaces or VS Code
 
-## Learning Outcomes
+## Learning outcomes
 
-After you finish dis lesson, you go sabi:
-- Write `devcontainer.json` for azd project
-- Add azd and Azure tools without install am by hand
+After you finish dis lesson, you go fit:
+- Create one `devcontainer.json` for an azd project
+- Add azd and Azure tools without manual installation
 - Run `azd up` from inside container or Codespace
 
 ---
 
-## Wetin be Dev Container?
+## Wetin Be Dev Container?
 
-Dev container na Docker-based development environment wey you define with `.devcontainer/devcontainer.json` file inside your repository. When you open di project:
+Dev container na Docker-based development environment wey dem define for one `.devcontainer/devcontainer.json` file wey dey your repository. When you open di project:
 
-- **VS Code** (wey get Dev Containers extension) dey build di container and e attach to am.
-- **GitHub Codespaces** dey build di same container for cloud and e give you browser-based editor.
+- **VS Code** (with di Dev Containers extension) go build di container and connect to am.
+- **GitHub Codespaces** go build di same container for cloud and give you browser-based editor.
 
-Either way, every person wey dey work on am go get the same tools—no more "you install azd?" wahala.
+Anyhow, every contributor go get identical tools—no troubleshooting like “you install azd?”
 
 ```mermaid
 graph LR
@@ -50,7 +50,7 @@ graph LR
 
 ## Step 1: Create di devcontainer File
 
-Create `.devcontainer/devcontainer.json` for the root of your project:
+Create `.devcontainer/devcontainer.json` inside di root of your project:
 
 ```json
 {
@@ -58,7 +58,7 @@ Create `.devcontainer/devcontainer.json` for the root of your project:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Create `.devcontainer/devcontainer.json` for the root of your project:
 }
 ```
 
-Wetin every part dey do:
+Wetin each part dey do:
 
 | Key | Purpose |
 |-----|---------|
-| `image` | Na di base OS for di container |
-| `features` | Prebuilt installers—here: Azure CLI, **azd**, Docker, and Node.js |
-| `customizations.vscode.extensions` | E install azd and Bicep VS Code extensions automatic |
-| `forwardPorts` | E open your app port to your browser |
-| `postCreateCommand` | E run one time after container finish build (here na sanity check) |
+| `image` | Di base OS for di container |
+| `features` | Installers wey don ready—here: Azure CLI, **azd**, Docker, and Node.js |
+| `customizations.vscode.extensions` | E go automatically install azd and Bicep VS Code extensions |
+| `forwardPorts` | E go make your app port dey available for your browser |
+| `postCreateCommand` | E go run once after dem build di container (for here, na sanity check) |
 
-> Di feature version (`azd:0`) and di CLI version wey dey install no be di same. Make you set di feature's `version` option to `"1.37.2"` if you wan pin di CLI version; no use CLI version as the feature tag.
+> Di feature version (`azd:0`) and di CLI version wey dem install no be di same. Set di feature `version` option to `"1.40.2"` to pin di CLI; no use CLI version as feature tag. Dem refresh dis pin on December 10, 2026; di November review wey dey above still na historical record.
+
+Di course repository dey use di published Python 3.15/Debian Bookworm development
+image and Node.js 26 LTS. Dem test di application images separately;
+dis no certify say complete Codespaces or Dev Containers feature build don work.
 
 ---
 
-## Step 2: Match Di Feature To Your App Language
+## Step 2: Match di Feature to Your App Language
 
-Swap di `node` feature for wetin your app dey use:
+Change di `node` feature to di one wey your app dey use:
 
 ```jsonc
 // Python project
@@ -107,52 +111,65 @@ Swap di `node` feature for wetin your app dey use:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Make sure you keep `docker-in-docker` if you dey build images local. One configured remote ACR build (`docker.remoteBuild: true`) fit be option; but host type alone no always mean say you need local Docker.
+Keep `docker-in-docker` when you dey build images locally. Configured remote ACR build (`docker.remoteBuild: true`) na another option; di host type by itself no always mean say local Docker dey necessary.
 
 ---
 
 ## Step 3: Open Am
 
-**Inside VS Code:**
-1. Install **Dev Containers** extension.
-2. Open your project folder.
-3. Click **Reopen in Container** when di prompt show (or run *Dev Containers: Reopen in Container*).
+**For VS Code:**
+1. Install di **Dev Containers** extension.
+2. Open di project folder.
+3. Click **Reopen in Container** when e ask you (or run *Dev Containers: Reopen in Container*).
 
-**Inside GitHub Codespaces:**
+**For GitHub Codespaces:**
 1. Push di repo go GitHub.
 2. Click **Code → Codespaces → Create codespace on main**.
 3. Wait make di container build—azd go ready for terminal.
 
+If di repository post-create command no fit download Python packages because
+TLS handshake fail, first check your network and wetin your organization advise.
+If you trust and get permission to use di public Tsinghua PyPI mirror, you fit
+try di command again once for di container terminal without changing di container
+configuration:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Dis go send package requests go dat third-party mirror and keep TLS
+verification on. Na workaround wey you fit choose to use, no be requirement.
+
 ---
 
-## Step 4: Deploy Inside di Container
+## Step 4: Deploy From Inside di Container
 
-Di container don get azd preinstalled, so di normal workflow go just work:
+azd don already install for di container, so di normal workflow go work as e dey:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Why `--use-device-code`?** Inside remote container or Codespace no get local browser wey fit redirect, so device-code login na di sure way. You go put code for browser tab to finish sign-in.
+> **Why `--use-device-code`?** For remote container or Codespace, no local browser dey to redirect you go, so device-code login na di reliable way. You go paste one code inside browser tab to finish sign-in.
 
 ---
 
-## Common Wahalas
+## Common Problems
 
-| Wahala | How to Fix am |
-|---------|------------|
+| Problem | Solution |
+|---------|-----|
 | `azd up` no fit build image | Add di `docker-in-docker` feature |
 | Browser login hang for Codespaces | Use `azd auth login --use-device-code` |
-| Tools different between teammates | Pin di CLI through di azd feature's `version` option and pin language runtimes |
-| App no dey reach inside browser | Add di port to `forwardPorts` |
+| Tools no be di same for teammates | Pin di CLI through di azd feature `version` option and pin language runtimes |
+| App no dey reachable for browser | Add di port to `forwardPorts` |
 
 ---
 
 ## Summary
 
-- Dev container go make your azd toolchain dey reproducible for everybody.
-- Add azd, di Azure CLI, and Docker through Dev Container *features*.
+- Dev container dey make your azd toolchain reproducible for everybody.
+- Add azd, Azure CLI, and Docker through Dev Container *features*.
 - Match di language feature to your app and keep `docker-in-docker` for container hosts.
 - Use device-code login when you dey run inside Codespaces.
 
@@ -163,8 +180,8 @@ azd up
 | Direction | Resource |
 |-----------|----------|
 | **Previous** | [Bring Your Own App](bring-your-own-app.md) |
-| **Chapter Home** | [Chapter 1: Foundation & Quick Start](README.md) |
-| **Next Chapter** | [Chapter 2: AI-First Development](../chapter-02-ai-development/README.md) |
+| **Chapter home** | [Chapter 1: Foundation & Quick Start](README.md) |
+| **Next chapter** | [Chapter 2: AI-First Development](../chapter-02-ai-development/README.md) |
 
 ## 📖 Related Resources
 

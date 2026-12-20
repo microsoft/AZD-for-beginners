@@ -1,42 +1,42 @@
 # azd အတွက် Dev Containers နှင့် GitHub Codespaces
 
 **အခန်းလမ်းညွှန်:**
-- **📚 သင်တန်းအိမ်**: [AZD အခြေခံသူများအတွက်](../../README.md)
-- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံနှင့် လျင်မြန်စတင်ခြင်း
-- **⬅️ ယခင်**: [သင်၏ကိုယ်ပိုင်အက်ပ်ကိုယူရန်](bring-your-own-app.md)
-- **🚀 နောက်ထပ်အခန်း**: [အခန်း ၂: AI-ရှေ့ဆုံး ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/README.md)
+- **📚 သင်တန်းပင်မစာမျက်နှာ**: [စတင်သူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံနှင့် အမြန်စတင်ခြင်း
+- **⬅ယခင်**: [ကိုယ်ပိုင်အက်ပ်ကို ယူဆောင်လာပါ](bring-your-own-app.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/README.md)
 
-> အမိန့်နှင့် ဖွဲ့စည်းခြင်း ပြန်လည်စစ်ဆေးမှု ရည်ရွယ်ချက်: `azd 1.37.2` (နိုဝင်ဘာ ၂၀၂၆)။ Container ဆောက်လုပ်ခြင်းနှင့် Azure ထုတ်လုပ်ခြင်းများကို ဤစစ်ဆေးမှု၏ အစိတ်အပိုင်းအနေဖြင့် မလုပ်ခဲ့ပါ။
+> command များနှင့် configuration များကို ပြန်လည်သုံးသပ်ခဲ့သည့် ရက်စွဲ - `azd 1.37.2` (နိုဝင်ဘာ ၂၀၂၆). ဤသုံးသပ်မှု၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် container များတည်ဆောက်ခြင်းနှင့် Azure သို့ deploy လုပ်ခြင်းတို့ကို မလုပ်ဆောင်ခဲ့ပါ။
 
-## မိတ်ဆက်ခြင်း
+## မိတ်ဆက်
 
-azd၊ သင့်လျော်သော ဘာသာစကား runtime၊ Docker နှင့် Azure CLI ကို မည်သည့်စက်မဆို ထည့်သွင်းရန်သည် အလုပ်ရှုပ်နေလွန်းပြီး၊ "ကျွန်ုပ်၏စက်တွင်အလုပ်လုပ်သည်" ဆိုသော သင်ခန်းစာတစ်ခုသည် တခြားသူများအတွက် မအောင်မြင်ပဲဖြစ်သွားရခြင်း၏ အဖွဲ့အစည်း နံပါတ်တစ်ဖြစ်သည်။ **dev container** သည် သင်၏ စက်ကရိယာချိန်းများအားလုံးကို ဖိုင်တစ်ဖိုင် ထဲတွင် ဖော်ပြခြင်းဖြင့်ဤပြဿနာကို ဖြေရှင်းပေးသည်။ VS Code သို့မဟုတ် GitHub Codespaces တွင် project ကို ဖွင့်သည့်သူတိုင်းသည် azd ပါပြီးသား အပြင် သာမာန်တူညီသော ပတ်ဝန်းကျင်တူရရှိစေပါသည်။ ဤသင်ခန်းစာက သင်ကို dev container တစ်ခု ထည့်သွင်းနည်းကို ပြသပါမည်။
+စက်တိုင်းတွင် azd၊ သင့်လျော်သော language runtime၊ Docker နှင့် Azure CLI တို့ကို ထည့်သွင်းခြင်းသည် အလုပ်ရှုပ်စရာဖြစ်ပြီး၊ သင်ခန်းစာတစ်ခုက “ကျွန်ုပ်စက်မှာတော့ အလုပ်လုပ်တယ်” ဟုဆိုသော်လည်း အခြားသူအတွက် အလုပ်မလုပ်ရသည့် နံပါတ်တစ်အကြောင်းရင်းဖြစ်သည်။ **dev container တစ်ခု** က သင့် toolchain တစ်ခုလုံးကို ဖိုင်တစ်ခုဖြင့် ဖော်ပြပေးခြင်းအားဖြင့် ဤပြဿနာကို ဖြေရှင်းပေးသည်။ VS Code သို့မဟုတ် GitHub Codespaces တွင် ပရောဂျက်ကို ဖွင့်သူတိုင်း azd ကို ကြိုတင်ထည့်သွင်းထားပြီး တူညီသော environment ကို ရရှိမည်ဖြစ်သည်။ ဤသင်ခန်းစာတွင် ၎င်းကို မည်သို့ထည့်ရမည်ကို ပြသထားသည်။
 
-## သင်ယူရမည့်ရည်ရွယ်ချက်များ
+## သင်ယူမှုရည်မှန်းချက်များ
 
-သင်သင်ခန်းစာအဆုံးသတ်သောအခါ၊ သင်သည်
-- dev container သည် မည်သည့်အရာဖြစ်ပြီး azd နှင့်အဘယ်ကြောင့် ကူညီမှုရှိသည်ကို နားလည်သွားမည်။
-- project ပြုလုပ်ရာတွင် အနည်းငယ်သော `.devcontainer/devcontainer.json` တစ်ခု ထည့်သွင်းရန်။
-- Dev Container *အင်္ဂါရပ်များ* မှတဆင့် azd၊ Azure CLI နှင့် Docker ပါဝင်မှုပြုလုပ်ရန်
-- GitHub Codespaces သို့မဟုတ် VS Code မှ project ကို ဖွင့်ရန်
+ဤသင်ခန်းစာအဆုံးတွင် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်ဖြစ်သည် -
+- dev container ဆိုသည်မှာ ဘာလဲ၊ azd အသုံးပြုရာတွင် မည်သို့အထောက်အကူပြုသည်ကို နားလည်ခြင်း
+- အနည်းဆုံး `.devcontainer/devcontainer.json` တစ်ခုကို ပရောဂျက်ထဲသို့ ထည့်ခြင်း
+- Dev Container *လုပ်ဆောင်ချက်များမှတစ်ဆင့် azd၊ Azure CLI နှင့် Docker တို့ကို ထည့်သွင်းခြင်း*
+- GitHub Codespaces သို့မဟုတ် VS Code တွင် ပရောဂျက်ကို ဖွင့်ခြင်း
 
-## သင်ယူရမည့်ရလဒ်များ
+## သင်ယူမှုရလဒ်များ
 
-ဤသင်ခန်းစာပြီးဆုံးပါက၊ သင်အား အောက်ပါအရာများ ပြုလုပ်နိုင်မည်ဖြစ်သည်:
-- azd project အတွက် `devcontainer.json` တစ်ခု ရေးသားခြင်း
-- လက်ဖြင့် ထည့်သွင်းခြင်းမရှိဘဲ azd နှင့် Azure ကိရိယာများ ထည့်သွင်းခြင်း
-- ဆာဗာအတွင်း သို့မဟုတ် Codespace အတွင်းမှ `azd up` ကို အကောင်အထည်ဖော်ခြင်း
+ဤသင်ခန်းစာကို ပြီးဆုံးပြီးနောက် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်ဖြစ်သည် -
+- တစ်ခုကို ရေးသားဖန်တီးခြင်း `devcontainer.json` azd ပရောဂျက်အတွက်
+- လက်ဖြင့် ထည့်သွင်းစရာမလိုဘဲ azd နှင့် Azure tooling များကို ထည့်ခြင်း
+- ကို run ခြင်း `azd up` container သို့မဟုတ် Codespace အတွင်းမှ
 
 ---
 
-## Dev Container ဆိုတာဘာလဲ?
+## Dev Container ဆိုသည်မှာ ဘာလဲ။
 
-Dev container သည် သင့်ရဲ့ repository ထဲရှိ `.devcontainer/devcontainer.json` ဖိုင်တစ်ခုဖြင့် သတ်မှတ်ပေးထားသော Docker အခြေခံ ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင် တစ်ခုဖြစ်သည်။ Project ကို ဖွင့်သည့်အခါ
+dev container ဆိုသည်မှာ သင့် repository ရှိ `.devcontainer/devcontainer.json` ဖိုင်တစ်ခုဖြင့် သတ်မှတ်ထားသော Docker အခြေပြု ဖွံ့ဖြိုးရေး environment ဖြစ်သည်။ ပရောဂျက်ကို ဖွင့်သောအခါ -
 
-- **VS Code** (Dev Containers extension ပါဝင်သော) သည် container ကို ဆောက်ပြီး ကွန်နက်ရှိသည်။
-- **GitHub Codespaces** သည် တူညီသော container ကို cloud မှာ ဆောက်ပြီး browser အခြေပြု အယ်ဒီတာဖြစ်စေသည်။
+- **VS Code** (Dev Containers extension ဖြင့်) container ကို တည်ဆောက်ပြီး ၎င်းထဲသို့ ချိတ်ဆက်ပေးသည်။
+- **GitHub Codespaces** သည် cloud ပေါ်တွင် တူညီသော container ကို တည်ဆောက်ပေးပြီး browser မှ အသုံးပြုနိုင်သော editor ကို ပေးသည်။
 
-မည်သည့်နည်းလမ်းဖြင့်မဆို၊ အဖွဲ့ပူးပေါင်းသူတိုင်းသည် တူညီသော ကိရိယာများကို ရရှိမည်ဖြစ်သောကြောင့် "azd ထည့်သွင်းပါပြီလား?" ဆိုပြီး ပြဿနာရှာခြင်းမရှိတော့ပါ။
+မည်သို့ပင်ဖြစ်စေ ပံ့ပိုးသူတိုင်းသည် တူညီသော tool များကို ရရှိမည်ဖြစ်သည်—“azd ကို ထည့်သွင်းခဲ့သလား” ဟူသော ပြဿနာရှာဖွေဖြေရှင်းမှု မလိုအပ်ပါ။
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## အဆင့် ၁: devcontainer ဖိုင်ကို ဖန်တီးပါ
+## အဆင့် ၁: devcontainer ဖိုင်ကို ဖန်တီးခြင်း
 
-Project ရဲ့ root တွင် `.devcontainer/devcontainer.json` ဖန်တီးပါ။
+ဖန်တီးပါ `.devcontainer/devcontainer.json` သင့်ပရောဂျက်၏ root တွင် -
 
 ```json
 {
@@ -58,7 +58,7 @@ Project ရဲ့ root တွင် `.devcontainer/devcontainer.json` ဖန်�
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Project ရဲ့ root တွင် `.devcontainer/devcontainer.json` ဖန်�
 }
 ```
 
-အသီးသီးစိတ်ဝင်စားရန်:
+အစိတ်အပိုင်းတစ်ခုစီ၏ လုပ်ဆောင်ချက် -
 
-| ကီး | ရည်ရွယ်ချက် |
+| သော့ | ရည်ရွယ်ချက် |
 |-----|---------|
-| `image` | Container ပေါ်တွင် အသုံးပြုမည့် အခြေခံ OS |
-| `features` | ထုတ်လုပ်ပြီးသား ထည့်သွင်းကိရိယာများ—ဒီမှာ Azure CLI၊ **azd**, Docker နှင့် Node.js |
-| `customizations.vscode.extensions` | azd နှင့် Bicep VS Code extensions များကို အလိုအလျောက် ထည့်သွင်းသည် |
-| `forwardPorts` | သင်၏ app ၏ port ကို browser အတွက် ဖော်ပြသည် |
-| `postCreateCommand` | Container ဆောက်ပြီးနောက်တစ်ကြိမ် လည်ပတ်သော command (ဒီမှာ sanity check) |
+| `image` | container အတွက် အခြေခံ OS |
+| `features` | ကြိုတင်တည်ဆောက်ထားသော installer များ—ဤနေရာတွင် Azure CLI၊ **azd**, Docker နှင့် Node.js |
+| `customizations.vscode.extensions` | azd နှင့် Bicep VS Code extension များကို အလိုအလျောက် ထည့်သွင်းသည် |
+| `forwardPorts` | သင့်အက်ပ်၏ port ကို browser သို့ ဖွင့်ပေးသည် |
+| `postCreateCommand` | container တည်ဆောက်ပြီးနောက် တစ်ကြိမ် လုပ်ဆောင်သည် (ဤနေရာတွင် အခြေအနေမှန်မမှန် စစ်ဆေးခြင်း) |
 
-> feature version (`azd:0`) နှင့် ထည့်သွင်းထားသော CLI ဗားရှင်းသည် ကွာခြားပါသည်။ CLI ကို pin လုပ်ရန် feature ရဲ့ `version` အစိတ်အပိုင်းကို `"1.37.2"` သတ်မှတ်ပါ၊ CLI ဗားရှင်းကို feature tag အဖြစ် မသုံးပါနှင့်။
+> feature ဗားရှင်း (`azd:0`) နှင့် ထည့်သွင်းထားသော CLI ဗားရှင်းတို့သည် မတူပါ။ feature ၏ `version` ရွေးချယ်မှုကို `"1.40.2"` CLI ကို သတ်မှတ်ထားသော ဗားရှင်းအဖြစ် ကန့်သတ်ရန် သတ်မှတ်ပါ။ CLI ဗားရှင်းကို feature tag အဖြစ် မသုံးပါနှင့်။ ဤသတ်မှတ်ဗားရှင်းကို ၂၀၂၆ ဒီဇင်ဘာ ၁၀ ရက်တွင် ပြန်လည်မွမ်းမံခဲ့ပြီး၊ အထက်ပါ နိုဝင်ဘာလသုံးသပ်ချက်မှာ ယခင်ကာလအခြေအနေအဖြစ် ဆက်လက်ရှိနေသည်။
+
+သင်တန်း repository တွင် ထုတ်ဝေထားသော Python 3.15/Debian Bookworm ဖွံ့ဖြိုးရေး
+image နှင့် Node.js 26 LTS ကို အသုံးပြုထားသည်။ အက်ပ် image များကို သီးခြားစမ်းသပ်ခဲ့သော်လည်း
+ဤအချက်က Codespaces သို့မဟုတ် Dev Containers feature အပြည့်အစုံကို တည်ဆောက်နိုင်ကြောင်း အာမမခံပါ။
 
 ---
 
-## အဆင့် ၂: သင်၏ app ဘာသာစကားနှင့် ကိုက်ညီအောင် feature ကို ဆိုင်ခွဲပါ
+## အဆင့် ၂: feature ကို သင့်အက်ပ်၏ language နှင့် ကိုက်ညီအောင် ပြုလုပ်ခြင်း
 
-သင့် app အသုံးပြုသည့် feature ကို `node` ဖြင့် အစားထိုးပါ။
+အစားထိုးပါ `node` သင့်အက်ပ်အသုံးပြုသည့်အရာဖြင့်
 
 ```jsonc
 // Python project
@@ -107,70 +111,83 @@ Project ရဲ့ root တွင် `.devcontainer/devcontainer.json` ဖန်�
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-ဒေသခံတွင် ပုံများ ဆောက်ရန် `docker-in-docker` ကို ထိန်းသိမ်းပါ။ Remote ACR build (`docker.remoteBuild: true`) ကို ပြင်လည်ဖွဲ့စည်းထားခြင်းသည် အခြားရွေးချယ်စရာတစ်ခုဖြစ်သည်; host အမျိုးအစားတစ်ခုတည်းက ဒေသခံ Docker ကို အမြဲလိုအပ်လိမ့်မည် မဟုတ်ပါ။
+ထိန်းသိမ်းထားပါ `docker-in-docker` image များကို စက်တွင်းတွင် တည်ဆောက်သည့်အခါ။ သတ်မှတ်ထားသော remote ACR build (`docker.remoteBuild: true`) သည် အခြားရွေးချယ်စရာတစ်ခုဖြစ်သည်။ host အမျိုးအစားတစ်ခုတည်းကြောင့် အမြဲတမ်း စက်တွင်း Docker လိုအပ်သည်ဟု မဆိုလိုပါ။
 
 ---
 
-## အဆင့် ၃: ဖွင့်ပါ
+## အဆင့် ၃: ဖွင့်ခြင်း
 
 **VS Code တွင်:**
-1. **Dev Containers** extension ကို ထည့်သွင်းပါ။
-2. Project ဖိုလ်ဒါကို ဖွင့်ပါ။
-3. Prompt လာလျှင် **Reopen in Container** ကို နှိပ်ပါ (သို့မဟုတ် *Dev Containers: Reopen in Container* ကို run ပါ)။
+1. ထည့်သွင်းပါ **Dev Containers** extension ကို။
+2. ပရောဂျက်ဖိုင်တွဲကို ဖွင့်ပါ။
+3. နှိပ်ပါ **Container ထဲတွင် ပြန်ဖွင့်ရန်** အကြောင်းကြားချက်ပေါ်လာသောအခါ (သို့မဟုတ် run ပါ *Dev Containers: Container ထဲတွင် ပြန်ဖွင့်ရန်*).
 
 **GitHub Codespaces တွင်:**
-1. Repo ကို GitHub တွင်ပို့ပါ။
-2. **Code → Codespaces → Create codespace on main** ကို နှိပ်ပါ။
-3. Container ဆောက်နေစဉ် သတိပြုဆောင်ရွက်ပါ—azd သည် terminal တွင် အသင့်ရှိပါပြီ။
+1. repo ကို GitHub သို့ push လုပ်ပါ။
+2. နှိပ်ပါ **Code → Codespaces → main ပေါ်တွင် codespace ဖန်တီးရန်**.
+3. container တည်ဆောက်ပြီးသည်အထိ စောင့်ပါ—terminal တွင် azd အသင့်ဖြစ်နေပါမည်။
+
+repository ၏ post-create command က Python package များကို download မလုပ်နိုင်ပါက
+TLS handshake မအောင်မြင်ခြင်းကြောင့်ဖြစ်လျှင်၊ သင့် network နှင့် အဖွဲ့အစည်း၏ လမ်းညွှန်ချက်များကို အရင်စစ်ဆေးပါ။
+အများသုံး Tsinghua PyPI mirror ကို ယုံကြည်ပြီး အသုံးပြုခွင့်ရှိပါက၊
+container configuration ကို မပြောင်းလဲဘဲ container terminal ထဲတွင် command ကို
+တစ်ကြိမ် ပြန်လည်ကြိုးစားနိုင်သည် -
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+ဤနည်းဖြင့် package တောင်းဆိုမှုများကို ပြင်ပအဖွဲ့အစည်း၏ mirror သို့ ပို့ပြီး TLS
+အတည်ပြုခြင်းကို ဖွင့်ထားဆဲဖြစ်သည်။ ၎င်းသည် ရွေးချယ်သုံးနိုင်သော ဖြေရှင်းနည်းသာဖြစ်ပြီး မဖြစ်မနေလိုအပ်သည်မဟုတ်ပါ။
 
 ---
 
-## အဆင့် ၄: Container အတွင်းမှ ထုတ်လုပ်ပါ
+## အဆင့် ၄: Container အတွင်းမှ Deploy လုပ်ခြင်း
 
-Container တွင် azd သည် အစောပိုင်းတွင် ထည့်သွင်းပြီးသည်ဖြင့် ပုံမှန် workflow သည် အလုပ်လုပ်ပုံမှန် ဆက်လက်လုပ်ဆောင်နိုင်သည်။
+container တွင် azd ကို ကြိုတင်ထည့်သွင်းထားသောကြောင့် ပုံမှန် workflow သည် အဆင်ပြေစွာ အလုပ်လုပ်သည် -
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **ဘာလို့ `--use-device-code` လဲ?** remote container သို့မဟုတ် Codespace တစ်ခုတွင် ဒေသခံ browser မရှိသောကြောင့် device-code login သည် ယုံကြည်စိတ်ချရသော လမ်းကြောင်းဖြစ်သည်။ သင်မှ code ကို browser tab တစ်ခုထဲတွင် ကူးထည့်ပြီး စာရင်းသွင်းခြင်း အပြီးသတ်လိုက်ပါမည်။
+> **ဘာကြောင့် `--use-device-code`?** remote container သို့မဟုတ် Codespace တွင် ပြန်ညွှန်းပေးရန် စက်တွင်း browser မရှိသောကြောင့် device-code login သည် ယုံကြည်စိတ်ချရသောနည်းလမ်းဖြစ်သည်။ ဝင်ရောက်အတည်ပြုရန် code ကို browser tab ထဲတွင် ကူးထည့်ရမည်။
 
 ---
 
-## ရိုးရာဖြစ်တတ်သော အခက်အခဲများ
+## အဖြစ်များသော ပြဿနာများ
 
-| အခက်အခဲ | ဖြေရှင်းနည်း |
+| ပြဿနာ | ဖြေရှင်းနည်း |
 |---------|-----|
-| `azd up` က ပုံတူပြုလုပ်၍ မရ | `docker-in-docker` feature ကို ထည့်သွင်းပါ |
-| Codespaces တွင် browser login တင်မရပ် | `azd auth login --use-device-code` ကို အသုံးပြုပါ |
-| အဖွဲ့ဝင်များက ကိရိယာများ မတူ | azd feature ရဲ့ `version` အစိတ်အပိုင်းဖြင့် CLI ကို pin လုပ်ပြီး runtime များကို ပင်မလုပ်ပါ |
-| Browser ထဲတွင် app ကို မရောက် | `forwardPorts` တွင် port ကို ထည့်သွင်းပါ |
+| `azd up` image တည်ဆောက်၍မရခြင်း | ထည့်ပါ `docker-in-docker` feature ကို |
+| Codespaces တွင် browser login ရပ်တန့်နေခြင်း | အသုံးပြုပါ `azd auth login --use-device-code` |
+| အသင်းဖော်များကြား tool များ ကွဲပြားနေခြင်း | azd feature ၏ `version` ရွေးချယ်မှုမှတစ်ဆင့် CLI ဗားရှင်းကို သတ်မှတ်ပြီး language runtime ဗားရှင်းများကိုလည်း သတ်မှတ်ပါ |
+| အက်ပ်ကို browser တွင် မရောက်ရှိနိုင်ခြင်း | port ကို ထည့်ပါ `forwardPorts` |
 
 ---
 
-## အကျဉ်းချုပ်
+## အနှစ်ချုပ်
 
-- dev container သည် သင့် azd toolchain ကို လူတိုင်းအတွက် ထပ်မံလုပ်ဆောင်နိုင်စေသည်။
-- Dev Container *features* ဖြင့် azd၊ Azure CLI နှင့် Docker ကို ထည့်သွင်းပါ။
-- သင့် app ဘာသာစကား feature နဲ့ ကိုက်ညီမှု ရှိစေရန်နှင့် container hosts အတွက် `docker-in-docker` ကို ထိန်းသိမ်းပါ။
-- Codespaces အတွင်း လည်ပတ်သောအခါ device-code login ကို အသုံးပြုပါ။
+- dev container တစ်ခုသည် လူတိုင်းအတွက် သင့် azd toolchain ကို ပြန်လည်ဖန်တီးအသုံးပြုနိုင်စေသည်။
+- Dev Container *လုပ်ဆောင်ချက်များမှတစ်ဆင့် azd၊ Azure CLI နှင့် Docker တို့ကို ထည့်ပါ*.
+- language feature ကို သင့်အက်ပ်နှင့် ကိုက်ညီစေပြီး `docker-in-docker` container host များအတွက် ထိန်းသိမ်းထားပါ။
+- Codespaces အတွင်း လုပ်ဆောင်သည့်အခါ device-code login ကို အသုံးပြုပါ။
 
 ---
 
 ## 🔗 လမ်းညွှန်
 
-| ဦးတည်ချက် | အရင်းအမြစ် |
+| ဦးတည်ရာ | အရင်းအမြစ် |
 |-----------|----------|
-| **ယခင်** | [သင်၏ကိုယ်ပိုင်အက်ပ်ကိုယူရန်](bring-your-own-app.md) |
-| **အခန်းအိမ်** | [အခန်း ၁: အခြေခံနှင့် လျင်မြန်စတင်ခြင်း](README.md) |
-| **နောက်ထပ်အခန်း** | [အခန်း ၂: AI-ရှေ့ဆုံး ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/README.md) |
+| **ယခင်** | [ကိုယ်ပိုင်အက်ပ်ကို ယူဆောင်လာပါ](bring-your-own-app.md) |
+| **အခန်းပင်မစာမျက်နှာ** | [အခန်း ၁: အခြေခံနှင့် အမြန်စတင်ခြင်း](README.md) |
+| **နောက်အခန်း** | [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/README.md) |
 
 ## 📖 ဆက်စပ်အရင်းအမြစ်များ
 
-- [ထည့်သွင်းခြင်းနှင့် တပ်ဆင်ခြင်း](installation.md)
-- [အမိန့် စာရွက်စာတမ်း](../../resources/cheat-sheet.md)
-- [တရားဝင် Dev Containers သတ်မှတ်ချက်](https://containers.dev/)
+- [တပ်ဆင်ခြင်းနှင့် စတင်သတ်မှတ်ခြင်း](installation.md)
+- [Command အမြန်ကိုးကားစာရွက်](../../resources/cheat-sheet.md)
+- [Dev Containers ၏ တရားဝင် သတ်မှတ်ချက်](https://containers.dev/)
 - [azd Dev Container feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---

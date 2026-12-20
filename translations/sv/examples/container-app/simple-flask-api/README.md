@@ -27,13 +27,13 @@ kräver delad beständig lagring. API:et har ingen autentisering eller auktorise
 
 ## Förutsättningar
 
-- [Aktuell stabil azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (publicerad version vid granskning: 1.37.2).
+- [Aktuell stabil version av azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (validerad version vid granskningstillfället, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) för verifiering.
-- Docker med dess daemon igång; det krävs för standard lokal bildbyggnad.
-- Azure-abonnemang, behörigheter för resurs skapande och kvot för Container Apps i regionen.
-- Bash för kommandon nedan (eller motsvarande PowerShell).
-- Python 3.11 för frivillig lokal utveckling.
+- Docker med daemonen igång; det krävs för standardbygget av avbildningar lokalt.
+- Azure-prenumeration, behörigheter för att skapa resurser och tilldela roller samt regional kvot för Container Apps.
+- Bash för kommandona nedan (eller motsvarande PowerShell).
+- Python 3.15 för valfri lokal utveckling.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Initial provisioning använder en publik hello-world-bild som lyssnar på port 8
 tjänstedistribution, som byter bild, ingress och prober till port 8000.
 Ta inte bort dessa distributionsparametrar.
 
+För integration förblir de huvudsakliga Bicep-indata `environmentName`, `location`,
+och valfria `apiImage`. `main.parameters.json` binder dessa till `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, och `SERVICE_API_IMAGE_NAME` (med bootstrap-reservlösningen).
+Tjänstdistributionen använder huvudutdata `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, och `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Använd `API_NAME`, `API_ENDPOINT`, och `AZURE_RESOURCE_GROUP` för verifiering.
+Inga nya autentiseringsuppgifter eller provisioneringsparametrar tillhandahålls av användaren.
+
 ## Verifiera CRUD
 
 Kör följande i ordning medan samma replik är aktiv:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Framgång: POST 201, läser/PUT 200, DELETE 204 utan kropp, sedan saknat objekt 404.
-Felaktigt/form-inkorrekt JSON eller ett tomt namn ger 400.
-Om ett objekt försvinner mellan förfrågningar, kontrollera omstart eller skalning till noll;
-detta är en avsiktlig minnesbegränsning, inte beständighet.
+Lyckat: POST 201, läsningar/PUT 200, DELETE 204 utan innehåll, därefter saknas objektet: 404.
+Felaktigt format/JSON som inte är ett objekt, ett tomt/namn som inte är en sträng eller en beskrivning som inte är en sträng
+ger 400. Ogiltiga förfrågningar skapar eller ändrar inte objekt.
+Om ett objekt försvinner mellan förfrågningar, kontrollera om en omstart eller nedskalning till noll har skett;
+detta är en avsiktlig minnesbaserad begränsning, inte beständig lagring.
 
 | Endpoint | Metoder |
 |---|---|
@@ -115,6 +124,12 @@ använd Container Apps/Log Analytics för stdout-loggar.
 Redigera `infra/app/api.bicep` för CPU/minne, replikgränser eller skalregler, kör sedan
 `azd up`. Standard är 0,5 vCPU, 1 GiB, min 0 / max 1 replik och ett
 HTTP-tröskelvärde på 50 samtidiga förfrågningar. Skalning till noll kan ge kallstartslatens.
+
+Lösenord för registeradministratörer är inaktiverade. Appen hämtar privata avbildningar med sin
+egen hanterade identitet och en registerbegränsad `AcrPull` tilldelning. Behåll identiteten
+och rolltilldelningen tillsammans med appmodulen när du anpassar det här exemplet.
+Miljönamn får vara högst 25 tecken så att det genererade appnamnet ryms inom
+Container Apps gräns på 32 tecken.
 
 Obestämda `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` eller
 `SCALE_TO_ZERO_TIMEOUT` värden är **inte kopplade till denna mall eller app**.
@@ -144,6 +159,7 @@ Från denna exempel-mapp:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Eller bygg och kör den faktiska bilden:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Förväntat resultat från källtestet: fem tester godkända. De täcker CRUD, felaktig JSON,
+ogiltig indata utan ändringar, hälsokontroll och saknade rutter. Avbildningen körs som en
+icke-root-användare med en Gunicorn-arbetare; öka inte antalet arbetare utan att ersätta
+den processlokala ordboken. Se [versions- och HTTP-testguiden](../README.md#versions-and-local-regression-checks)
+för låsta versioner, officiella referenser, spegelkonfiguration och tester i riktiga containrar.
 
 För kod-ändringar efter första distribution, kör `azd deploy api`.
 För Bicep-ändringar, kör `azd up` för att reprovisionera och distribuera.

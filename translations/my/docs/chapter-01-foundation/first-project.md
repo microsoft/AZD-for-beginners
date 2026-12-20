@@ -1,54 +1,61 @@
-# သင်၏ ပထမဆုံး ပရောဂျက် - လက်တွေ့ သင်ခန်းစာ
+# သင့်ပထမဆုံး Project - လက်တွေ့သင်ခန်းစာ
 
-**အခန်း လမ်းညွှန်:**
-- **📚 သင်တန်း မူလ**: [AZD For Beginners](../../README.md)
-- **📖 လက်ရှိ အခန်း**: အခန်း 1 - အခြေခံနှင့် အမြန် စတင်ခြင်း
-- **⬅️ ယခင်**: [Installation & Setup](installation.md)
-- **➡️ နောက်တစ်ခု**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 နောက် အခန်း**: [အခန်း 2: AI-ပထမ ထုတ်လုပ်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်တန်းပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံနှင့် အမြန်စတင်ခြင်း
+- **⬅️ ယခင်**: [တပ်ဆင်ခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md)
+- **➡️ နောက်တစ်ခု**: [သင့်ကိုယ်ပိုင် App ကို ယူလာပါ](bring-your-own-app.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးတည်ဆောက်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## တင်သွင်းချက်
+## မိတ်ဆက်
 
-သင်၏ ပထမဆုံး Azure Developer CLI ပရောဂျက်ကို ကြိုဆိုပါတယ်! သင်သည် React ရှေ့ဆုံး အင်တာဖေ့စ်၊ Node.js API နှင့် Azure Cosmos DB ပါသော todo app တစ်ခုကို တပ်ဆင်ဖော်ဆောင်မည်ဖြစ်သည်။ ထုတ်ပြန်သည့် နာမည် `todo-nodejs-mongo` ကို ထိန်းသိမ်းပြီး၊ လက်ရှိ အင်ဖရာစတပ်ချာသည် Cosmos DB ကို NoSQL အတွက် အသုံးပြုထားသည်၊ ထို့ကြောင့် ဒေတာဘေ့စ် API ကို နာမည်မှ ခန့်မှန်းခြင်းမပြုမီ ဒေါင်းလုဒ်လုပ်ထားသော README နှင့် `infra/` ကို စစ်ဆေးပါ။
+သင့်ရဲ့ ပထမဆုံး Azure Developer CLI project မှ ကြိုဆိုပါတယ်! React frontend၊ Node.js API နှင့် Azure Cosmos DB ပါဝင်သော todo application တစ်ခုကို deploy လုပ်ပါမည်။ Template သည် ယခင်က အသုံးပြုခဲ့သော အမည် `todo-nodejs-mongo`ကို ဆက်လက်ထိန်းသိမ်းထားသော်လည်း၊ လက်ရှိ infrastructure တွင် NoSQL အတွက် Cosmos DB ကို အသုံးပြုထားသည်။ ထို့ကြောင့် ဒေါင်းလုဒ်လုပ်ထားသော README နှင့် `infra/` ကို စစ်ဆေးပြီး အမည်ကိုကြည့်၍ database API ကို မခန့်မှန်းပါနှင့်။
 
-> ၂၀၁၆ ခုနှစ် နိုဝင်ဘာ တွင် `azd 1.37.2` နှင့် အများပြည်သူ အခြေခံပုံစံနှင့် ပြန်လည်ဆန်းစစ်ထားသည်။ အောက်ပါ နမူနာများသည် Bash ကို အသုံးပြုထားပြီး JSON ထုတ်ယူရန်အတွက် `jq` လိုအပ်ပါသည်။ Azure တပ်ဆင်မှုများသည် အခကြေးငွေ ဖြစ်မြောက်စေနိုင်ပြီး ဒီပုံစံစစ်ဆေးစဉ်တွင် မပြုလုပ်ခဲ့ပါ။
+> စစ်ဆေးသုံးသပ်ထားသည် `azd 1.37.2` နှင့် အများပြည်သူသုံး template ကို ၂၀၂၆ နိုဝင်ဘာလတွင် စစ်ဆေးခဲ့သည်။ အောက်ပါဥပမာများတွင် Bash ကို သုံးထားပြီး JSON အချက်အလက်ထုတ်ယူရန်လည်း `jq`လိုအပ်သည်။ Azure တွင် deploy လုပ်ပါက ကုန်ကျစရိတ်ရှိနိုင်ပြီး၊ ဤစစ်ဆေးမှုအတွင်း deploy မလုပ်ခဲ့ပါ။
 
-## သင်ယူ ရည်ရွယ်ချက်များ
+> **သိမ်းဆည်းထားသော Template အကြောင်း အသိပေးချက် (2026-12-10):** ပြင်ပရှိ `todo-*` repository များ
+> ကို ဤသမိုင်းဝင် လမ်းညွှန်တွင် အသုံးပြုထားသော်လည်း ယခုအခါ archive လုပ်ထားပါပြီ။ ၎င်းတို့၏ dependency/runtime
+> နှင့် ကိုက်ညီမှုကို ဤသင်တန်း၏ လက်ရှိ sample စမ်းသပ်မှုများတွင် အတည်မပြုထားပါ။ ပထမဆုံး deploy လုပ်ရာတွင် ထိန်းသိမ်းမွမ်းမံနေသော နည်းလမ်းကို အသုံးပြုရန်
+> ကို လိုက်နာပါ။
+> [ဒေသတွင်း Flask API လမ်းညွှန်](../../examples/container-app/simple-flask-api/README.md).
+> အောက်ပါ template command အဟောင်းများကို လက်ရှိအကြံပြုထားသော နည်းလမ်းဟု မယူဆပါနှင့်။
 
-ဤ သင်ခန်းစာကို ပြီးမြောက်ခဲ့သည်နှင့်အမျှ၊ သင်သည်-
-- အခြေခံပုံစံများကို အသုံးပြု၍ azd ပရောဂျက် စတင်ခြင်း လုပ်ငန်းစဉ်ကို ကျွမ်းကျင်စွာ လုပ်ဆောင်နိုင်မည်
-- Azure Developer CLI ပရောဂျက် ဖွဲ့စည်းပုံနှင့် သတ်မှတ်ချက်ဖိုင်များကို နားလည်သဘောပေါက်နိုင်မည်
-- အင်ဖရာစတပ်ချာဖြင့် အတူတကွ Azure သို့ လျှောက်လွှာ မြောက်မြားစွာ တပ်ဆင်နိုင်မည်
-- လျှောက်လွှာ အပ်ဒိတ်များနှင့် ပြန်တပ်ဆင်မှု ရေးနည်းလမ်းများကို အကောင်အထည်ဖော်နိုင်မည်
-- ဖွံ့ဖြိုးမှုနှင့် စစ်ဆေးမှုအဆင့်များအတွက် ပတ်ဝန်းကျင် တစ်ခုပိုများ စီမံခန့်ခွဲနိုင်မည်
-- အရင်းအမြစ် ရှင်းလင်းခြင်းနှင့် ကုန်ကျစရိတ် စီမံခန့်ခွဲမှုပုံစံများကို အသုံးချနိုင်မည်
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-## သင်ယူရရှိမည့် အကျိုးအမြတ်များ
+ဤသင်ခန်းစာကို ပြီးဆုံးပါက သင်သည်-
+- Template များကို အသုံးပြု၍ azd project စတင်သတ်မှတ်သည့် လုပ်ငန်းစဉ်ကို ကျွမ်းကျင်စွာ လုပ်ဆောင်နိုင်မည်
+- Azure Developer CLI project ဖွဲ့စည်းပုံနှင့် configuration ဖိုင်များကို နားလည်နိုင်မည်
+- Infrastructure ကို တည်ဆောက်ပေးခြင်းအပါအဝင် application ကို Azure သို့ အပြည့်အဝ deploy လုပ်နိုင်မည်
+- Application အပ်ဒိတ်နှင့် ပြန်လည် deploy လုပ်သည့် နည်းဗျူဟာများကို အကောင်အထည်ဖော်နိုင်မည်
+- ဖွံ့ဖြိုးရေးနှင့် staging အတွက် ပတ်ဝန်းကျင်အမျိုးမျိုးကို စီမံနိုင်မည်
+- Resource များကို ရှင်းလင်းခြင်းနှင့် ကုန်ကျစရိတ် စီမံခန့်ခွဲခြင်းဆိုင်ရာ လုပ်ထုံးလုပ်နည်းများကို အသုံးချနိုင်မည်
 
-ပြီးမြောက်တိုင်း သင်သည်-
-- ကိုယ်တိုင် azd ပရောဂျက်များကို အခြေခံပုံစံမှ စတင်ပြီး သတ်မှတ်နိုင်မည်
-- azd ပရောဂျက်ဖွဲ့စည်းပုံကို လည်ပတ်သွားပြီး ပြင်ဆင်နိုင်မည်
-- စSingle command တစ်ခုဖြင့် Azure သို့ အပြည့်အစုံ လျှောက်လွှာ တပ်ဆင်နိုင်မည်
-- အတိအကျ ဖော်ပြချက်များနှင့် အတည်ပြု ခြင်းများဖြင့် တပ်ဆင်မှု ပြဿနာများကို ပြင်ဆင်နိုင်မည်
-- Azure ပတ်ဝန်းကျင်များ များစွာနှင့် Deployment အဆင့်အတန်းများကို စီမံနိုင်မည်
-- လျှောက်လွှာ အပ်ဒိတ်များအတွက် ဆက်လက် တပ်ဆင်ခြင်းလုပ်ငန်းစဉ်များကို အသုံးပြုနိုင်မည်
+## သင်ယူမှု ရလဒ်များ
+
+သင်ခန်းစာပြီးဆုံးပါက သင်သည်-
+- Template များမှ azd project များကို ကိုယ်တိုင် စတင်သတ်မှတ်ပြီး configure လုပ်နိုင်မည်
+- azd project ဖွဲ့စည်းပုံများကို ထိရောက်စွာ လေ့လာအသုံးပြုပြီး ပြင်ဆင်နိုင်မည်
+- Command တစ်ခုတည်းဖြင့် full-stack application များကို Azure သို့ deploy လုပ်နိုင်မည်
+- ဖြစ်လေ့ရှိသော deployment ပြဿနာများနှင့် authentication ပြဿနာများကို ဖြေရှင်းနိုင်မည်
+- Deployment အဆင့်အမျိုးမျိုးအတွက် Azure ပတ်ဝန်းကျင်များစွာကို စီမံနိုင်မည်
+- Application အပ်ဒိတ်များအတွက် continuous deployment လုပ်ငန်းစဉ်များကို အကောင်အထည်ဖော်နိုင်မည်
 
 ## စတင်ခြင်း
 
-### မတင်မီ စစ်ဆေး စာရင်း
-- ✅ Azure Developer CLI တပ်ဆင်ပြီး ([Installation Guide](installation.md))
-- ✅ AZD အတည်ပြုမှု ပြီးမြောက်ပြီး `azd auth login` ဖြင့်
-- ✅ သင့် စနစ်တွင် Git တပ်ဆင်ပြီးဖြစ်သည်
-- ✅ Node.js 22 LTS (သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ထားသော အခြေခံပုံစံလိုအပ်ချက်အားသာ version)
-- ✅ Visual Studio Code (အကြံပြု)
+### လိုအပ်ချက်များ စစ်ဆေးရန်စာရင်း
+- ✅ Azure Developer CLI ကို တပ်ဆင်ပြီးဖြစ်ရမည် ([တပ်ဆင်ခြင်း လမ်းညွှန်](installation.md))
+- ✅ AZD authentication ကို ပြီးစီးထားရမည် `azd auth login`
+- ✅ သင့်စနစ်တွင် Git တပ်ဆင်ထားရမည်
+- ✅ Node.js 22 LTS (သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ထားသော template က လိုအပ်သည့် ပံ့ပိုးထားသော version တစ်ခု)
+- ✅ Visual Studio Code (အကြံပြုထားသည်)
 
-ဆက်လက်ရွေ့လျားရန်မတိုင်မီ repository root မှ setup validator ကို chạy ပါ:
+ဆက်မလုပ်မီ repository ၏ root မှ setup validator ကို run လုပ်ပါ-
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### သင့် စနစ်ကို စစ်ဆေးပါ
+### သင့်စနစ်ထည့်သွင်းမှုကို အတည်ပြုပါ
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### ရွေးချယ်ရန် Azure CLI authentication ကို စစ်ဆေးပါ
+### ရွေးချယ်နိုင်သော Azure CLI authentication ကို အတည်ပြုပါ
 
 ```bash
 az account show
 ```
 
-### Node.js ဗားရှင်း စစ်ဆေးပါ
+### Node.js version ကို စစ်ဆေးပါ
 ```bash
 node --version
 ```
 
-## အဆင့် ၁: အခြေခံပုံစံ ရွေးချယ်ပြီး စတင်ရန်
+## အဆင့် ၁: Template တစ်ခုကို ရွေးချယ်ပြီး စတင်သတ်မှတ်ပါ
 
-React ရှေ့ဆုံး အင်တာဖေ့စ်နှင့် Node.js API အတွက် ရေပန်းစားသော todo app အခြေခံပုံစံဖြင့် စတင်ကြပါစို့။
+React frontend နှင့် Node.js API backend ပါဝင်သော လူကြိုက်များသည့် todo application template တစ်ခုဖြင့် စတင်ကြပါစို့။
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### ဘာတွေ ဖြစ်ခဲ့သလဲ?
-- သင့် ဒေသတွင်း ဗားရှင်းသို့ တင်သွင်းရန် အခြေခံပုံစံ ကုဒ်ဒေါင်းလုဒ်လုပ်ပြီး
-- service များသတ်မှတ်ချက်များပါသော `azure.yaml` ဖိုင်ကို ဖန်တီးခဲ့သည်
-- `infra/` ဖိုလ်ဒါတွင် အင်ဖရာစတပ်ချာ ကုဒ်ကို စီစဉ်ထားသည်
-- ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှု ဖန်တီးထားသည်
+### ယခု ဘာတွေဖြစ်သွားသလဲ။
+- Template code ကို သင့်စက်တွင်း directory သို့ ဒေါင်းလုဒ်လုပ်ခဲ့သည်
+- service သတ်မှတ်ချက်များပါဝင်သည့် `azure.yaml` ဖိုင်တစ်ခုကို ဖန်တီးခဲ့သည်
+- Infrastructure code ကို `infra/` directory တွင် ထည့်သွင်းသတ်မှတ်ခဲ့သည်
+- ပတ်ဝန်းကျင် configuration တစ်ခုကို ဖန်တီးခဲ့သည်
 
-## အဆင့် ၂: ပရောဂျက် ဖွဲ့စည်းပုံ ကို လေ့လာကြည့်ပါ
+## အဆင့် ၂: Project ဖွဲ့စည်းပုံကို လေ့လာပါ
 
-azd မှ ဖန်တီးပေးသည့် အရာများကို ကြည့်မည်။
+azd က ကျွန်ုပ်တို့အတွက် ဖန်တီးပေးထားသည်များကို စစ်ဆေးကြည့်ကြပါစို့-
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-မည်သည့်အရာတွေကို တွေ့မြင်ရမလဲ:
+အောက်ပါတို့ကို တွေ့ရပါမည်-
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### နားလည်ရန် အဓိက ဖိုင်များ
+### နားလည်ထားရမည့် အဓိကဖိုင်များ
 
-**azure.yaml** - သင့် azd ပရောဂျက်၏ မျက်နှာဖုံး:
+**azure.yaml** - သင့် azd project ၏ အဓိကအချက်-
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - အင်ဖရာစတပ်ချာ သတ်မှတ်ချက်:
+**infra/main.bicep** - Infrastructure သတ်မှတ်ချက်-
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## အဆင့် ၃: သင့်ပရောဂျက်ကို စိတ်ကြိုက်ပြုပြင်ခြင်း (ရွေးချယ်စရာ)
+## အဆင့် ၃: သင့် Project ကို စိတ်ကြိုက်ပြင်ဆင်ပါ (ရွေးချယ်နိုင်သည်)
 
-တပ်ဆင်မလုပ်မီ ဂျီအိုနီခတ်ပြုလုပ်နိုင်သည်
+Deploy မလုပ်မီ application ကို စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်-
 
-### ရှေ့ဆုံး အင်တာဖေ့စ် ပြင်ဆင်ရန်
+### Frontend ကို ပြင်ဆင်ပါ
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-ရိုးရှင်းသော ပြောင်းလဲမှုတစ်ခု ပြုလုပ်ပါ:
+ရိုးရှင်းသော ပြောင်းလဲမှုတစ်ခု ပြုလုပ်ပါ-
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### ပတ်ဝန်းကျင် ကို ပြင်ဆင်ပါ
+### ပတ်ဝန်းကျင် Variable များကို Configure လုပ်ပါ
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-ဒီ တန်ဖိုး ၂ ခုသည် ဒေသတွင်းသိမ်းဆည်းမှုသာ ပြသနေသည်။ အခြေခံပုံစံသည် `WEBSITE_TITLE` သို့မဟုတ် `API_VERSION` ကို အသုံးမပြုသဖြင့် app တွင် မပြောင်းလဲပါ။ အထက်တွင် ရေးသားထားသော ပြောင်းလဲမှုသည် တိုင်းပြည်သုံးပြီး ပြသမှု နာမည်ကို ပြောင်းလဲထားသည်။
+ဤစိတ်ကြိုက်တန်ဖိုးနှစ်ခုသည် စက်တွင်းတွင် သိမ်းဆည်းထားခြင်းကိုသာ ပြသသည်။ မူလ template သည် `WEBSITE_TITLE` သို့မဟုတ် `API_VERSION`ကို အသုံးမပြုသောကြောင့် ၎င်းတို့က app ကို မပြောင်းလဲစေပါ။ အထက်တွင် ဖော်ပြထားသော source ကို တိတိကျကျ ပြင်ဆင်ခြင်းကသာ ပြသထားသော ခေါင်းစဉ်ကို ပြောင်းလဲစေသည်။
 
-## အဆင့် ၄: Azure သို့ တပ်ဆင်ခြင်း
+## အဆင့် ၄: Azure သို့ Deploy လုပ်ပါ
 
-အခုတော့ စိတ်လှုပ်ရှားဖွယ် ဖြစ်သော အပိုင်း - အားလုံးကို Azure သို့ တပ်ဆင်ပါ!
+ယခု စိတ်လှုပ်ရှားစရာအပိုင်းဖြစ်သည့် အရာအားလုံးကို Azure သို့ deploy လုပ်ကြပါစို့!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### တပ်ဆင်မှုအတွင်း ဘာတွေ ဖြစ်နေသလဲ?
+### Deployment လုပ်နေစဉ် ဘာတွေဖြစ်သလဲ။
 
-လုပ်ငန်းစဉ်သည် အင်ဖရာစတပ်ချာကို ပစ္စည်းတင်ပြီး ကုဒ်များကို စုစည်း/တပ်ဆင်သည်။ အတိအကျ သတ်မှတ်စဉ်လိုက်မှုကို `workflows.up` နှင့် `azure.yaml` မှ ပြင်ဆင်နိုင်သည်။ ဤအခြေခံပုံစံတွင် provision အပြီး deploy ဖြစ်သည်။ တစ်ကြိမ်တည်း universal phase order ကို အသုံးမပြုပါနှင့်။
+ဤလုပ်ငန်းစဉ်သည် infrastructure ကို တည်ဆောက်ပေးပြီး/ကို package လုပ်ကာ deploy လုပ်သည်။ အစီအစဉ်အတိအကျကို `workflows.up` ရှိ `azure.yaml`တွင် စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်။ ဤ template တွင် provision ပြီးနောက် deploy လုပ်ရန် သတ်မှတ်ထားသည်။ Template အားလုံးတွင် အဆင့်အစီအစဉ်တစ်မျိုးတည်းရှိမည်ဟု မယူဆပါနှင့်။
 
-### မျှော်မှန်းရသော အထွက်
+### မျှော်မှန်းထားသော ရလဒ်
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## အဆင့် ၅: သင့် အပ်ပလီကေးရှင်းကို စမ်းသပ်ကြည့်ပါ
+## အဆင့် ၅: သင့် Application ကို စမ်းသပ်ပါ
 
-### သင့် အပ်ပလီကေးရှင်းရောက်ရှိရန်
-တပ်ဆင်မှု အထွက်တွင် ပေးထားသော URL ကို နှိပ်ပါ၊ ဒါမှမဟုတ် အချိန်မရွေး ရယူပါ:
+### သင့် Application ကို ဝင်ရောက်အသုံးပြုပါ
+Deployment output တွင် ဖော်ပြထားသော URL ကို နှိပ်ပါ၊ သို့မဟုတ် အချိန်မရွေး ရယူနိုင်သည်-
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Todo app ကို စမ်းသပ်ရန်
-1. **todo အရာတစ်ခု ထည့်ပါ** - "Add Todo" ကိုနှိပ်ပြီး တာဝန်ရေးပါ
-2. **ပြီးဆုံးသည်ဟု စာရင်းပြုလုပ်ပါ** - ပြီးဆုံးထားသော ပစ္စည်းများကို မှတ်တမ်းတင်ပါ
-3. **ပစ္စည်းဖျက်ခြင်း** - မလိုအပ်တော့သော todo များကို ဖျက်ပစ်ပါ
+### Todo App ကို စမ်းသပ်ပါ
+1. **Todo item တစ်ခု ထည့်ပါ** - "Add Todo" ကို နှိပ်ပြီး လုပ်ဆောင်စရာတစ်ခု ရိုက်ထည့်ပါ
+2. **ပြီးစီးကြောင်း မှတ်သားပါ** - ပြီးစီးသွားသော item များကို အမှန်ခြစ်ပါ
+3. **Item များကို ဖျက်ပါ** - မလိုအပ်တော့သော todo များကို ဖယ်ရှားပါ
 
-### သင့် အပ်ပလီကေးရှင်းကို မော်နီတာလုပ်ပါ
+### သင့် Application ကို စောင့်ကြည့်ပါ
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ သင့် တပ်ဆင်မှုကို အတည်ပြုပါ
+### ✅ သင့် Deployment ကို အတည်ပြုပါ
 
-ဆက်လက်ရွေ့လျားမည့်အတွက် ဒီလျှောက်လမ်းလေးကို ပြီးမှသေချာစစ်ဆေးပါ - "deploy အောင်မြင်" ဆိုတာ "app ကောင်းတယ်" မဟုတ်ပါ။
+ဆက်မလုပ်မီ အရာအားလုံး အမှန်တကယ် အလုပ်လုပ်ကြောင်း အတည်ပြုရန် ဤတိုတောင်းသော စစ်ဆေးစာရင်းကို လုပ်ဆောင်ပါ—"deploy အောင်မြင်သည်" ဆိုသည်မှာ "app အလုပ်လုပ်သည်" ဟု မယူဆပါနှင့်-
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**တပ်ဆင်မှု အတည်ပြုချက်များမှာ-**
-- ✅ `azd show` သည် ရောက်ရှိနိုင်သော endpoint URL ကို ပြပါသည်
-- ✅ URL ကို သင့် ဘရောက်ဇာတွင် အမှားမရှိ ဖွင့်နိုင်ပါသည်
-- ✅ ကိုးကားချက်များ လုပ်ဆောင်နိုင်ပါသည် (todo ထည့်/ပြီးဆုံး/ဖျက်)
-- ✅ `azd monitor --logs` သည် မမျှော်လင့်ထားသော အမှား မရှိဘဲ အသုံးပြုမှု တောင်းဆိုမှုများကို ပြပါသည်
+**Deployment ကို အတည်ပြုနိုင်ရန်:**
+- ✅ `azd show` အသုံးပြုနိုင်သော endpoint URL ကို စာရင်းပြုစုထားရမည်
+- ✅ URL ကို browser တွင် ဖွင့်ရာ၌ အမှားမရှိရ
+- ✅ အဓိကလုပ်ဆောင်ချက်များ အလုပ်လုပ်ရမည် (ထည့်ခြင်း/ပြီးစီးခြင်း/todo တစ်ခု ဖျက်ခြင်း)
+- ✅ `azd monitor --logs` မမျှော်လင့်ထားသော အမှားများမရှိဘဲ request များ ဝင်လာကြောင်း ပြသရမည်
 
-မည်သည့် စစ်ဆေးချက်မဆို မအောင်မြင်ပါက [အခန်း ၇: ပြဿနာဖြေရှင်းခြင်း](../chapter-07-troubleshooting/README.md) သို့ ရွေ့ပါ။
+စစ်ဆေးမှုတစ်ခုခု မအောင်မြင်ပါက [အခန်း ၇: ပြဿနာဖြေရှင်းခြင်း](../chapter-07-troubleshooting/README.md).
 
-## အဆင့် ၆: ပြောင်းလဲမှု ပြုလုပ်ပြီး ပြန်တပ်ဆင်ပါ
+## အဆင့် ၆: ပြောင်းလဲမှုများ ပြုလုပ်ပြီး ပြန်လည် Deploy လုပ်ပါ
 
-ပြောင်းလဲမှုတစ်ခု ပြုလုပ်ပြီး သင်၏အပ်ဒိတ် လွယ်ကူမှုကို ကြည့်ပါ။
+ပြောင်းလဲမှုတစ်ခု ပြုလုပ်ပြီး အပ်ဒိတ်လုပ်ရန် မည်မျှလွယ်ကူသည်ကို ကြည့်ကြပါစို့-
 
-### API ကို ပြင်ဆင်ရန်
+### API ကို ပြင်ဆင်ပါ
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-စိတ်ကြိုက် ပြန်ကြားချက် header တစ်ခု ထည့်ပါ:
+စိတ်ကြိုက် response header တစ်ခု ထည့်ပါ-
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### ကုဒ်ပြောင်းလဲမှုသာ တပ်ဆင်ပါ
+### Code ပြောင်းလဲမှုများကိုသာ Deploy လုပ်ပါ
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## အဆင့် ၇: ပတ်ဝန်းကျင် များစွာ စီမံခန့်ခွဲပါ
+## အဆင့် ၇: ပတ်ဝန်းကျင်အမျိုးမျိုးကို စီမံပါ
 
-ထုတ်လုပ်မတိုင်မီပြောင်းလဲမှုများ စမ်းသပ်ရန် staging ပတ်ဝန်းကျင်တစ်ခု ဖန်တီးပါ:
+Production မတိုင်မီ ပြောင်းလဲမှုများကို စမ်းသပ်ရန် staging ပတ်ဝန်းကျင်တစ်ခု ဖန်တီးပါ-
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### ပတ်ဝန်းကျင်များ နှိုင်းယှဉ်ခြင်း
+### ပတ်ဝန်းကျင်များကို နှိုင်းယှဉ်ခြင်း
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## အဆင့် ၈: အရင်းအမြစ်များ ကို ရှင်းလင်းပါ
+## အဆင့် ၈: Resource များကို ရှင်းလင်းပါ
 
-စမ်းသပ်မှုများ ပြီးစီးသည့်အခါ၊ ဆက်တိုက် အခကြေးငွေ လျော့ချရန် ရှင်းလင်းပါ:
+စမ်းသပ်လုပ်ဆောင်ခြင်း ပြီးဆုံးပါက ဆက်လက်ဖြစ်ပေါ်နေမည့် ကုန်ကျစရိတ်များကို ရှောင်ရှားရန် ရှင်းလင်းပါ-
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## ရိုးရာ App နှင့် AI ပေါင်းစပ် App: Workflow တူညီသည်
+## ရိုးရိုး App နှင့် AI သုံး App: လုပ်ငန်းစဉ်တူညီသည်
 
-သင်သည် ရိုးရာ ဝက်ဘ် အက်ပ်ကိုတပ်ဆင်ခဲ့သည်။ ဒါပေမယ့် AI ပေါင်းစပ် app တစ်ခု - ဥပမာ Microsoft Foundry Models မှ အားပေးသော စကားပြော အက်ပ်တစ်ခု တပ်ဆင်ချင်ရင်ရော?
+သင်သည် ရိုးရာ web application တစ်ခုကို deploy လုပ်ပြီးပါပြီ။ သို့သော် Microsoft Foundry Models ကို နောက်ခံအဖြစ် အသုံးပြုသော chat application ကဲ့သို့ AI သုံး app တစ်ခုကို deploy လုပ်လိုပါက မည်သို့နည်း။
 
-သတင်းကောင်းကတော့: **workflow တူညီပါတယ်။**
+သတင်းကောင်းမှာ- **လုပ်ငန်းစဉ်သည် တူညီသည်.**
 
-| အဆင့် | ရိုးရာ Todo App | AI စကားပြော App |
+| အဆင့် | ရိုးရိုး Todo App | AI Chat App |
 |------|-----------------|-------------|
-| စတင်ခြင်း (သန့်ရှင်းသော ဖိုလ်ဒါ) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| အတည်ပြုခြင်း | `azd auth login` | `azd auth login` |
-| တပ်ဆင်ခြင်း | `azd up` | `azd up` |
-| မော်နီတာခြင်း | `azd monitor` | `azd monitor` |
+| စတင်သတ်မှတ်ခြင်း (ဗလာ directory) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Authentication ပြုလုပ်ခြင်း | `azd auth login` | `azd auth login` |
+| Deploy လုပ်ခြင်း | `azd up` | `azd up` |
+| စောင့်ကြည့်ခြင်း | `azd monitor` | `azd monitor` |
 | ရှင်းလင်းခြင်း | `azd down --force --purge` | `azd down --force --purge` |
 
-ထုတ်လုပ်မှုပုံစံ တူတူ ဖြစ်သော်လည်း ရှေ့တန်းလိုအပ်ချက်များကွာခြားသည်။ AI အခြေခံပုံစံတွင် မော်ဒယ်ခွင့်ပြုချက်၊ ဒေသဆိုင်ရာ ကွိုတာ၊ ဒေတာ ထည့်သွင်းခြင်းနှင့် အသိပညာ ထပ်မံ လိုအပ်တတ်သည်။ တပ်ဆင်ရန်မတိုင်မီ README ကို ဖတ်ရှုပါ; `azd up` သည် လိုအပ်သည့် ခွင့်ပြုချက်များ သို့မဟုတ် ကွိုတာပေးမည် မဟုတ်ပါ။
+Lifecycle command များသည် တူညီသော်လည်း လိုအပ်ချက်များမှာ မတူပါ။ AI template တစ်ခုတွင် model အသုံးပြုခွင့်၊ ဒေသဆိုင်ရာ quota၊ ဒေတာသွင်းယူမှုနှင့် အပို configuration များ လိုအပ်နိုင်သည်။ Deploy မလုပ်မီ ၎င်း၏ README ကို ဖတ်ပါ။ `azd up` သည် လိုအပ်နေသော ခွင့်ပြုချက်များ သို့မဟုတ် quota ကို ဖြည့်ဆည်းပေးနိုင်မည် မဟုတ်ပါ။
 
-azd ၏ အထူအနက်အချက်မှာ: **workflow တစ်ခု၊ မည်သည့် အလုပ်ခွင်မဆို။** သင် သင်ယူခဲ့သော ကျွမ်းကျင်မှုများ- စတင်ခြင်း၊ တပ်ဆင်ခြင်း၊ မော်နီတာခြင်း၊ ပြန်တပ်ဆင်ခြင်းနှင့် ရှင်းလင်းခြင်းတို့သည် AI app နှင့် အေးဂျင့်များတွင်လည်း အလားတူ အသုံးပြုနိုင်သည်။
+ဤသည်မှာ azd ၏ အဓိကမူဖြစ်သည်- **လုပ်ငန်းစဉ်တစ်ခု၊ မည်သည့် workload မဆို.** ဤသင်ခန်းစာတွင် လေ့ကျင့်ခဲ့သော ကျွမ်းကျင်မှုများဖြစ်သည့် စတင်သတ်မှတ်ခြင်း၊ deploy လုပ်ခြင်း၊ စောင့်ကြည့်ခြင်း၊ ပြန်လည် deploy လုပ်ခြင်းနှင့် ရှင်းလင်းခြင်းတို့ကို AI application များနှင့် agent များတွင်လည်း တူညီစွာ အသုံးချနိုင်သည်။
 
 ---
 
-## သင် သင်ယူရရှိခဲ့သည့် အရာများ
+## သင်ယူခဲ့သည့်အရာများ
 
-ဂုဏ်ပြုပါတယ်! သင် အောက်ပါအရာများကို အောင်မြင်စွာလုပ်ဆောင်နိုင်ပြီ -
-- ✅ အခြေခံပုံစံမှ azd project တစ်ခု စတင်နိုင်ရန်
-- ✅ ပရောဂျက်ဖွဲ့စည်းပုံနှင့် အဓိက ဖိုင်များ ကို လေ့လာရှုဖြစ်
-- ✅ Azure သို့ full-stack app တစ်ခု တပ်ဆင်နိုင်
-- ✅ ကုဒ်ပြောင်းလဲမှု ပြုလုပ်ပြီး ပြန်တပ်ဆင်နိုင်
-- ✅ ပတ်ဝန်းကျင် များစွာ စီမံနိုင်
-- ✅ အရင်းအမြစ်များ ရှင်းလင်းနိုင်
+ဂုဏ်ယူပါတယ်! သင်သည် အောက်ပါတို့ကို အောင်မြင်စွာ လုပ်ဆောင်ပြီးပါပြီ-
+- ✅ Template တစ်ခုမှ azd project ကို စတင်သတ်မှတ်ခဲ့သည်
+- ✅ Project ဖွဲ့စည်းပုံနှင့် အဓိကဖိုင်များကို လေ့လာခဲ့သည်
+- ✅ Full-stack application တစ်ခုကို Azure သို့ deploy လုပ်ခဲ့သည်
+- ✅ Code ပြောင်းလဲမှုများ ပြုလုပ်ပြီး ပြန်လည် deploy လုပ်ခဲ့သည်
+- ✅ ပတ်ဝန်းကျင်အမျိုးမျိုးကို စီမံခဲ့သည်
+- ✅ Resource များကို ရှင်းလင်းခဲ့သည်
 
 ## 🎯 ကျွမ်းကျင်မှု အတည်ပြု လေ့ကျင့်ခန်းများ
 
-### လေ့ကျင့်ခန်း ၁: အခြား Template တစ်ခု တပ်ဆင်ခြင်း (၁၅ မိနစ်)
-**ရည်မှန်းချက်**: azd init နှင့် deployment လုပ်ငန်းစဉ် ကျွမ်းကျင်မှု ဆန်းစစ်ပြသရန်
+### လေ့ကျင့်ခန်း ၁: အခြား Template တစ်ခုကို Deploy လုပ်ပါ (၁၅ မိနစ်)
+**ရည်မှန်းချက်**: azd init နှင့် deployment လုပ်ငန်းစဉ်ကို ကျွမ်းကျင်ကြောင်း ပြသပါ
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**အောင်မြင်မှု မီတာများ:**
-- [ ] အပ်လီကေးရှင်းသည် အမှား မပါဘဲ တပ်ဆင်နိုင်သည်
-- [ ] application URL ကို browser တွင် ဝင်ရောက်ကြည့်ရှုနိုင်သည်
-- [ ] application လုပ်ဆောင်ချက်များ မှန်ကန်စွာ လုပ်ဆောင်သည် (todo များ ထည့်/ဖယ်)
-- [ ] resource အားလုံးကို အောင်မြင်စွာ ရှင်းလင်းနိုင်သည်
+**အောင်မြင်မှု စံနှုန်းများ:**
+- [ ] Application ကို အမှားမရှိဘဲ deploy လုပ်နိုင်သည်
+- [ ] Browser မှတစ်ဆင့် application URL ကို ဝင်ရောက်နိုင်သည်
+- [ ] Application သည် မှန်ကန်စွာ အလုပ်လုပ်သည် (ထည့်ခြင်း/todo များကို ဖယ်ရှားခြင်း)
+- [ ] Resource အားလုံးကို အောင်မြင်စွာ ရှင်းလင်းပြီးဖြစ်သည်
 
-### လေ့ကျင့်ခန်း ၂: စိတ်ကြိုက် အပြင်အဆင် ပြုလုပ်ခြင်း (၂၀ မိနစ်)
-**ရည်မှန်းချက်**: ဒေသတွင်း ပတ်ဝန်းကျင် တန်ဖိုးပုံသဏ္ဍာန်ကို runtime configuration မဟုတ်ဘဲ လေ့ကျင့်ရန်
+### လေ့ကျင့်ခန်း ၂: Configuration ကို စိတ်ကြိုက်ပြင်ဆင်ပါ (မိနစ် ၂၀)
+**ရည်မှန်းချက်**: စက်တွင်းပတ်ဝန်းကျင်တန်ဖိုးများကို runtime configuration ဟု မှားယွင်းမယူဆဘဲ သိမ်းဆည်းခြင်းကို လေ့ကျင့်ပါ
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**အောင်မြင်မှု မီတာများ:**
-- [ ] စိတ်ကြိုက် ပတ်ဝန်းကျင် တစ်ခု ဖန်တီးနိုင်သည်
-- [ ] ပတ်ဝန်းကျင် များ အပြောင်းအလဲ ဂရုစိုက်နိုင်ပြီး ထုတ်ယူနိုင်သည်
-- [ ] `azd env get-value APP_TITLE` မှ `My Custom Todo App` ကို ပြသည်
-- [ ] ၎င်းတန်ဖိုးများသည် ကုဒ်/အင်ဖရာစတပ်ချာ အသုံးမပြုသည့် အခါ stock app ကို မပြောင်းလဲစေသည့် အကြောင်း ရှင်းပြနိုင်သည်
+**အောင်မြင်မှု စံနှုန်းများ:**
+- [ ] စိတ်ကြိုက်ပတ်ဝန်းကျင်ကို အောင်မြင်စွာ ဖန်တီးပြီးဖြစ်သည်
+- [ ] ပတ်ဝန်းကျင် variable များကို သတ်မှတ်ပြီး ပြန်လည်ရယူနိုင်သည်
+- [ ] `azd env get-value APP_TITLE` ကို ထုတ်ပြသည် `My Custom Todo App`
+- [ ] Code က/သို့မဟုတ် infrastructure က ၎င်းတို့ကို အသုံးမပြုပါက ဤတန်ဖိုးများက မူလ app ကို အဘယ်ကြောင့် မပြောင်းလဲစေကြောင်း ရှင်းပြနိုင်သည်
 
-### လေ့ကျင့်ခန်း ၃: Multi-Environment Workflow (၂၅ မိနစ်)
-**ရည်မှန်းချက်**: ပတ်ဝန်းကျင် စီမံခန့်ခွဲခြင်းနှင့် တပ်ဆင်မှု မဟာဗျူဟာ ကျွမ်းကျင်စွာ လုပ်ဆောင်ရန်
+### လေ့ကျင့်ခန်း ၃: ပတ်ဝန်းကျင်အမျိုးမျိုး အသုံးပြုသည့် လုပ်ငန်းစဉ် (၂၅ မိနစ်)
+**ရည်မှန်းချက်**: ပတ်ဝန်းကျင်စီမံခန့်ခွဲမှုနှင့် deployment နည်းဗျူဟာများကို ကျွမ်းကျင်ပါ
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**အောင်မြင်မှု မီတာများ:**
-- [ ] ပတ်ဝန်းကျင် နှစ်ခုကို ကွဲပြားသော အပြင်အဆင်ဖြင့် ဖန်တီးနိုင်သည်
-- [ ] နှစ်ခုလုံးကို အောင်မြင်စွာ တပ်ဆင်နိုင်သည်
-- [ ] `azd env select` ဖြင့် ပတ်ဝန်းကျင်များကို ပြောင်းပြန်နိုင်သည်
-- [ ] ပတ်ဝန်းကျင် တန်ဖိုးများသည် မတူကွဲပြားသည်
-- [ ] နှစ်ခုလုံးကို အောင်မြင်စွာ ရှင်းလင်းနိုင်သည်
+**အောင်မြင်မှု စံနှုန်းများ:**
+- [ ] မတူညီသော configuration များဖြင့် ပတ်ဝန်းကျင်နှစ်ခုကို ဖန်တီးထားသည်
+- [ ] ပတ်ဝန်းကျင်နှစ်ခုလုံးကို အောင်မြင်စွာ deploy လုပ်ထားသည်
+- [ ] အသုံးပြု၍ ပတ်ဝန်းကျင်များအကြား ပြောင်းနိုင်သည် `azd env select`
+- [ ] ပတ်ဝန်းကျင်တစ်ခုနှင့်တစ်ခု environment variable များ ကွဲပြားသည်
+- [ ] ပတ်ဝန်းကျင်နှစ်ခုလုံးကို အောင်မြင်စွာ ရှင်းလင်းပြီးဖြစ်သည်
 
-## 📊 သင့် တိုးတက်မှု
+## 📊 သင့်တိုးတက်မှု
 
-**ကုန်ချိန်**: ~၆၀-၉၀ မိနစ်  
-**ရရှိထားသော ကျွမ်းကျင်မှုများ**:
-- ✅ အခြေခံပုံစံမှ project စတင်ခြင်း
-- ✅ Azure resource provisioning
-- ✅ application တပ်ဆင်မှု လုပ်ငန်းစဉ်များ
-- ✅ ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှု
-- ✅ သတ်မှတ်ချက် စီမံခန့်ခွဲမှု
-- ✅ အရင်းအမြစ် ရှင်းလင်းခြင်းနှင့် ကုန်ကျစရိတ် စီမံခန့်ခွဲမှု
+**အသုံးပြုခဲ့သော အချိန်**: ~မိနစ် ၆၀-၉၀ ခန့်  
+**ရရှိခဲ့သော ကျွမ်းကျင်မှုများ**:
+- ✅ Template အခြေပြု project စတင်သတ်မှတ်ခြင်း
+- ✅ Azure resource များ တည်ဆောက်ခြင်း
+- ✅ Application deployment လုပ်ငန်းစဉ်များ
+- ✅ ပတ်ဝန်းကျင်စီမံခန့်ခွဲခြင်း
+- ✅ Configuration စီမံခန့်ခွဲခြင်း
+- ✅ Resource ရှင်းလင်းခြင်းနှင့် ကုန်ကျစရိတ် စီမံခန့်ခွဲခြင်း
 
-**နောက်ထပ် အဆင့်**: သင်သည် [Configuration Guide](../chapter-03-configuration/configuration.md) သို့ ရောက်ရှိပြီး တိုးတက်သော သတ်မှတ်ချက် စနစ်များကို လေ့လာနိုင်ပြီ!
+**နောက်တစ်ဆင့်**: ယခု သင်သည် အောက်ပါတို့ကို လေ့လာရန် အသင့်ဖြစ်ပါပြီ [Configuration လမ်းညွှန်](../chapter-03-configuration/configuration.md) အဆင့်မြင့် configuration ပုံစံများကို လေ့လာရန်!
 
-## ရိုးရာ ဖြစ်တတ်သော ပြဿနာများ ဖြေရှင်းနည်း
+## ဖြစ်လေ့ရှိသော ပြဿနာများကို ဖြေရှင်းခြင်း
 
-### authentication အမှားများ
+### Authentication အမှားများ
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### တပ်ဆင်မှု မအောင်မြင်ခြင်းများ
+### Deployment မအောင်မြင်ခြင်း
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### အရင်းအမြစ် အမည် တိုက်တွေ့မှုများ
+### Resource အမည် ထပ်နေခြင်း
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### ပေါ့(Port)/ကွန်ယက် ပြဿနာများ
+### Port/ကွန်ရက် ပြဿနာများ
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## နောက်တချိန် အဆင့်များ
+## နောက်တစ်ဆင့်များ
 
-ပထမဆုံး project ပြီးသွားပြီဆိုသောကြောင့်၊ အောက်ပါ တိုးတက်သော ခေါင်းစဉ်များကို လေ့လာပါ:
+သင့်ပထမဆုံး project ကို ပြီးဆုံးပြီဖြစ်၍ ယခု အဆင့်မြင့်အကြောင်းအရာများကို လေ့လာပါ-
 
-### ၁။ အင်ဖရာစတပ်ချာ ကို စိတ်ကြိုက် ပြုပြင်ရန်
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Add database infrastructure](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### Infrastructure ကို စိတ်ကြိုက်ပြင်ဆင်ပါ
+- [Code အဖြစ် Infrastructure](../chapter-04-infrastructure/provisioning.md)
+- [Database infrastructure ထည့်ပါ](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### ၂။ CI/CD ပတ်သတ်ချက် တပ်ဆင်ရန်
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - CI/CD workflow များ ပြီးမြောက်စွာ ဆောက်လုပ်ခြင်း
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - pipeline သတ်မှတ်ချက်များ
+### CI ကို စတင်တပ်ဆင်ပါ/CD
+- [Deployment လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md) - CI ပြည့်စုံသော/CD လုပ်ငန်းစဉ်များ
+- [Azure Developer CLI စာရွက်စာတမ်း](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipeline configuration
 
-### ၃။ ထုတ်လုပ်မှု အကောင်းဆုံး လုပ်နည်းများ
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - လုံခြုံရေး၊ မှန်ကန်မှုနှင့် မော်နီတာလုပ်ငန်းစဉ်များ
+### ၃။ Production အတွက် အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
+- [Deployment လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md) - လုံခြုံရေး၊ စွမ်းဆောင်ရည်နှင့် စောင့်ကြည့်ခြင်း
 
-### ၄။ အခြေခံပုံစံများ ပိုမို လေ့လာရန်
+### ၄။ နောက်ထပ် Template များကို လေ့လာပါ
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## အပို ဆက်စပ် အရင်းအမြစ်များ
+## အပိုဆောင်း ရင်းမြစ်များ
 
-### သင်ယူရေး အကြောင်းအရာများ
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### သင်ယူမှုဆိုင်ရာ အထောက်အကူများ
+- [Azure Developer CLI စာရွက်စာတမ်း](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### လူမှုအသိုင်းအဝိုင်း နှင့် ကူညီမှုများ
+### အသိုင်းအဝိုင်းနှင့် အကူအညီ
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Azure Developer အသိုင်းအဝိုင်း](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### အခြေခံပုံစံများ နှင့် နမူနာများ
-- [Official Template Gallery](https://azure.github.io/awesome-azd/)
-- [Community Template Contributions](https://github.com/Azure/awesome-azd)
+### Template များနှင့် ဥပမာများ
+- [တရားဝင် Template Gallery](https://azure.github.io/awesome-azd/)
+- [အသိုင်းအဝိုင်းမှ Template ပံ့ပိုးမှုများ](https://github.com/Azure/awesome-azd)
 - [Todo Template Source](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**သင်၏ ပထမဆုံး azd project ပြီးမြောက်ခြင်းအတွက် ချီးမွမ်းပါတယ်!** သင်သည် ယခုကနေ အားရစွာ Azure ပေါ်တွင် အံ့မခန်းသော လျှောက်လွှာများကို ဆောက်လုပ်ပြီး တပ်ဆင်နိုင်ပြီ ဖြစ်သည်။
+**သင့်ပထမဆုံး azd project ကို ပြီးမြောက်အောင် လုပ်ဆောင်နိုင်သည့်အတွက် ဂုဏ်ယူပါတယ်!** ယခုအခါ Azure တွင် အံ့ဩဖွယ်ကောင်းသော application များကို ယုံကြည်မှုရှိရှိ တည်ဆောက်ပြီး deploy လုပ်ရန် အသင့်ဖြစ်ပါပြီ။
 
 ---
 
-**အခန်း လမ်းညွှန်:**
-- **📚 သင်တန်း မူလ**: [AZD For Beginners](../../README.md)
-- **📖 လက်ရှိ အခန်း**: အခန်း 1 - အခြေခံနှင့် အမြန် စတင်ခြင်း
-- **⬅️ ယခင်**: [Installation & Setup](installation.md)
-- **➡️ နောက်တစ်ခု**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 နောက် အခန်း**: [အခန်း 2: AI-ပထမ ထုတ်လုပ်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်တန်းပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံနှင့် အမြန်စတင်ခြင်း
+- **⬅️ ယခင်**: [တပ်ဆင်ခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md)
+- **➡️ နောက်တစ်ခု**: [သင့်ကိုယ်ပိုင် App ကို ယူလာပါ](bring-your-own-app.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးတည်ဆောက်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

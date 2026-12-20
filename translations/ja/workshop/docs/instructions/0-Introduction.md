@@ -1,8 +1,8 @@
-# AZD for AI 開発者
+# AI開発者向けAZD
 
-!!! info "ワークショップの対象者"
+!!! info "このワークショップの対象者"
    
-    このワークショップは、最高水準のツールとワークフローを活用して Microsoft Foundry 上でエージェント型 AI アプリケーションを構築したいと考えている方を対象としています。ワークショップは、Azure、AI の概念、Python コードにある程度馴染みのある初心者および経験のある開発者の両方に適しています。開始する前に前提条件を確認してください。
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
     **Duration:** 3-4 hours  
     **Level:** Beginner to Intermediate  
@@ -12,49 +12,49 @@
 
 ## 前提条件
 
-- 個人の GitHub アカウント → [無料で作成](https://github.com/signup)
-- 有効な Azure アカウント → [無料で作成](https://aka.ms/free)
-- AI の概念、Python 開発、コマンドラインツールに関する基本的な知識
-- VS Code と GitHub のツールおよびワークフローの使用経験
+- 個人のGitHubアカウント → [無料で作成](https://github.com/signup)
+- 有効なAzureアカウント → [無料で作成](https://aka.ms/free)
+- AIの概念、Python開発、コマンドラインツールに関する知識
+- VS CodeやGitHubのツールとワークフローの使用経験。
 
 ---
 
 ## 学習目標
 
-本ワークショップの終了時には、以下のことができるようになります:
+このワークショップを終える頃には、次のことができるようになります。
 
-- [X] **Work with Azure Developer CLI** → Azure リソースをプロビジョニング、デプロイ、および管理する方法
-- [X] **Use AI App Templates** → Microsoft Foundry 上の AI Agent プロジェクトを迅速に立ち上げる方法
-- [X] **Configure Templates** → Red Teaming、評価、トレーシング & 監視などの機能を設定する方法
-- [X] **Deconstruct and Explore** → GitHub Copilot を使用して AZD テンプレートとワークフローを分解・探索する方法
-- [X] **Customize and Redeploy** → AI Agent スターターテンプレートをカスタム要件に合わせてカスタマイズし再デプロイする方法
+- [X] **Azure Developer CLIを使う** → Azureリソースをプロビジョニング、デプロイ、管理する。
+- [X] **AIアプリテンプレートを使う** → Microsoft FoundryでのAIエージェントプロジェクトをすばやく始める。
+- [X] <strong>テンプレートを構成する</strong> → レッドチームテスト、評価、トレース、監視などの機能を設定する。
+- [X] <strong>分解して調べる</strong> → GitHub Copilotを使ってAZDテンプレートとワークフローを
+- [X] <strong>カスタマイズして再デプロイする</strong> → AIエージェントのスターターテンプレートを、独自の要件に合わせて
 
 ---
 
 ## ワークショップの概要
 
-ワークショップはモジュール構成で、各モジュールはハンズオンのラボ演習を軸に進行します:
+このワークショップはモジュールで構成され、各モジュールには実践的なラボ演習が用意されています。
 
-1. **Introduction** - AZD テンプレートとは何か、その仕組みを理解する
-1. **Selection** - 次の AI プロジェクトに適した "starter" テンプレートを見つける
-1. **Validation** - テンプレートをデプロイして検証し、期待どおりに動作することを確認する
-1. **Deconstruction** - テンプレートを分解して、そのコンポーネントと設定を理解する
-1. **Configuration** - Microsoft Foundry のさまざまな機能を有効化して使用する方法を学ぶ
-1. **Customization** - あなたのデータと要件を考慮してアプリケーションを再構築する
-1. **Teardown** - インフラをデプロビジョニングし、ソフト削除されたリソースを復元する方法を学ぶ
+1. <strong>導入</strong> - AZDテンプレートとは何か、どのように機能するのかを理解する
+1. <strong>選定</strong> - 次のAIプロジェクトに適した「スターター」テンプレートを見つける
+1. <strong>検証</strong> - テンプレートをデプロイして調べ、説明どおりに動作することを確認する
+1. <strong>分解</strong> - テンプレートを分解し、構成要素と設定を理解する
+1. <strong>構成</strong> - さまざまなMicrosoft Foundryの機能を有効化して使う方法を学ぶ
+1. <strong>カスタマイズ</strong> - データと要件を考慮してアプリケーションを再構築する
+1. <strong>削除</strong> - インフラストラクチャのプロビジョニングを解除し、論理削除されたリソースを復元する方法を学ぶ
 
 ---
 
-## フィードバックと問題報告
+## フィードバックと問題
 
-初心者に最適な学習体験を提供できるよう、カリキュラムは継続的に更新しています。フィードバックをお寄せください。
+初心者に最高の学習体験を提供できるよう、カリキュラムを継続的に更新しています。ご意見をお待ちしています。
 
-1. このリポジトリに Issue を投稿してください - 便宜上 `Workshop` とタグ付けしてください。
-1. Microsoft Foundry の Discord に参加して、学習仲間とつながりましょう！
+1. このリポジトリにIssueを投稿し、次のタグを付けてください： `Workshop` 便宜上。
+1. Microsoft Foundry Discordに参加して、ほかの学習者と交流しましょう!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責事項：
-本ドキュメントは AI 翻訳サービス「Co‑op Translator」(https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性の確保に努めておりますが、自動翻訳には誤りや不正確な表現が含まれる場合があります。原文（原語）の文書を正式かつ権威ある情報源としてご参照ください。重要な内容については専門の翻訳者による翻訳をお勧めします。本翻訳の利用により生じたいかなる誤解や解釈の相違についても、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

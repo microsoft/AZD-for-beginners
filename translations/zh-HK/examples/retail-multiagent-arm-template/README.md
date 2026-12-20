@@ -11,19 +11,19 @@
 此目錄包含 ARM 範本、參數與 Bash 部署腳本。
 不包含 **`azure.yaml` 或零售應用程式原始碼**。
 
-| 資源 | 部署後實際狀態 |
+| 資源 | 佈建後的實際狀態 |
 |---|---|
-| 主要 Azure OpenAI 帳戶 | `gpt-4.1-chat` 部署使用 `gpt-4.1` 版本 `2025-04-14`，`GlobalStandard` |
-| 次要 OpenAI 帳戶 (可選) | `gpt-4.1-mini-inventory`，模型 `gpt-4.1-mini` 版本 `2025-04-14`，`GlobalStandard` |
-| 嵌入帳戶 (可選) | `text-embedding-ada-002` 版本 `2`，`Standard`；無索引管道 |
-| 評分者 OpenAI 帳戶 | `gpt-4.1-grader`，模型 `gpt-4.1` 版本 `2025-04-14`，`GlobalStandard`；無評估者 |
-| 人工智能搜尋 | 空服務；無索引或文件 |
-| 儲存 | 空 `documents` 及 `uploads` Blob 容器 |
-| Cosmos DB | 無伺服器帳戶、`chathistory` 資料庫、`conversations` 容器以 `/userId` 分區，30 天項目 TTL |
-| Container Apps | 路由器及前端均運行 `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest`，埠號 80 |
-| Key Vault (optional) | 空的啟用 RBAC 的保管庫；<strong>無機密或角色指派</strong> |
-| Application Insights / Log Analytics (optional) | 資源及環境日誌收集；無自訂應用程式儀器、警示或儀表板 |
-| Document Intelligence | S0 帳戶；無文件處理工作流程 |
+| 主要 Azure OpenAI 帳戶 | `chat` 部署使用 `gpt-6.1-sol` 版本 `2026-09-29`, `GlobalStandard` |
+| 次要 OpenAI 帳戶 (選用) | `inventory` 部署、模型 `gpt-5.4-mini` 版本 `2026-03-17`, `GlobalStandard` |
+| 嵌入帳戶 (選用) | `embedding` 部署、 `text-embedding-3-small` 版本 `1`, `GlobalStandard`；沒有索引管道 |
+| 評分器 OpenAI 帳戶 | `grader` 部署、模型 `gpt-6.1-sol` 版本 `2026-09-29`, `GlobalStandard`；沒有評估器 |
+| AI Search | 空白服務；沒有索引或文件 |
+| 儲存體 | 空白 `documents` 和 `uploads` Blob 容器 |
+| Cosmos DB | 無伺服器帳戶、 `chathistory` 資料庫、 `conversations` 按以下項目分割的容器 `/userId`，項目 TTL 為 30 天 |
+| Container Apps | 路由器和前端均執行 `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` 於連接埠 80 |
+| Key Vault (選用) | 空白且已啟用 RBAC 的保管庫； <strong>沒有秘密或角色指派</strong> |
+| Application Insights / Log Analytics (選用) | 資源及環境記錄收集；沒有自訂應用程式檢測、警示或儀表板 |
+| Document Intelligence | S0 帳戶；沒有文件處理工作流程 |
 
 傳統 Bing 搜尋 v7 已於 2025 年 8 月 11 日退役，且 <strong>未啟用</strong>。
 未實施替代的網絡依據整合。
@@ -38,13 +38,15 @@ ARM 成功訊息僅確認資源佈建成功。它不保證
 
 ## 先決條件與費用
 
-- Bash（Windows 上的 Git Bash / WSL）以及
-  [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)。
-- 擁有可建立所有列出資源權限的訂閱。
-- 檢查 **所選地區中每個模型/版本/SKU** 的可用性，
-  以及您訂閱的配額。預設值為範例，非保證值。
-  請參閱 [模型可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)。
-- 選擇一個專用資源群組，測試後可刪除。
+- Bash (Git Bash/Windows 上的 WSL) 及
+  [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, 可用作 `python3`，用於唯讀模型生命週期/SKU/配額
+  預檢。只使用 Python 標準程式庫。
+- 具備建立所有列出資源權限的訂用帳戶。
+- 檢查以下項目的可用性： **每個模型/版本/SKU（於每個所選區域）** 以及
+  你訂用帳戶的配額。預設值僅供參考，並非保證。
+  請參閱 [模型可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- 選擇一個專用資源群組，並確保測試後可將其刪除。
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-預設位置：主区域 `eastus2`、次区域 `westus2`、嵌入 `francecentral`；
-除非提供 `graderLocation`，否則分級器以主區域為預設。
-`--no-multi-region` 可跳過次區域與嵌入帳戶；不會跳過
-分級器帳戶。
+預設位置：主要區域 `eastus2`、次要區域 `westus3`、嵌入向量 `francecentral`;
+評分器預設使用主要區域，除非 `graderLocation` 有提供。
+`--no-multi-region` 會略過次要和嵌入向量帳戶；但不會略過
+評分器帳戶。
 
 搜尋在佈建時即開始收費，即使空置。容器最小副本數、
 儲存冗餘、Cosmos DB 請求／儲存、模型代幣、文件智慧
@@ -80,6 +82,10 @@ az cognitiveservices usage list --location eastus2 -o table
 額外的網絡設計。Basic 搜索支援向量搜索，但受
 服務限制；它本身並不與向量不相容。
 
+`GlobalStandard` 處理程序並不限於帳戶所在的區域。如果你有
+資料駐留要求，請選取受支援的區域/資料區域 SKU，並更新
+部署及其相應的預檢查，然後才使用。
+
 ## 🚀 快速部署
 
 請先閱讀 `azuredeploy.json` 和 `azuredeploy.parameters.json`。以下命令
@@ -93,14 +99,21 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-腳本使用相對於自身目錄的路徑，檢查登入/工具/參數，
-若資源組不存在則建立，驗證部署，佈建，並
-顯示非機密輸出。不需要或不會執行 `jq`、資料填充、
-機密檢索或部署後應用程式設定。
+腳本使用相對於自身目錄的路徑，並檢查登入/工具/參數，
+拒絕未列為其區域/SKU 一般供應項目的模型，並檢查
+模型總容量是否符合可用配額，若
+不存在，便驗證部署、進行佈建，並
+顯示非機密輸出。沒有任何 `jq`、資料填入、秘密資料擷取或
+部署後的應用程式設定是必須或會執行的。
+
+使用 `--subscription "$SUBSCRIPTION_ID"` 以指定訂用帳戶為目標，而不變更
+共用的 Azure CLI 預設值。若要進行唯讀模型檢查，請執行
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+執行其離線回歸測試時，請使用
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 腳本的預設命令列值會覆寫參數檔中相對應的值。修改參數檔以設定次要/第三區域；
 如果需要任意參數覆寫，請使用直接 CLI 部署：
-
 
 ```bash
 az group create --name retail-learning-rg --location eastus2
@@ -118,18 +131,18 @@ az deployment group create \
 
 ## 配置選項
 
-| 參數 | 模板中的預設值 | 意義 |
+| 參數 | 範本中的預設值 | 含義 |
 |---|---|---|
-| `projectName` | 必填 (`retail` 在參數文件) | 3–10 個小寫字母/數字 |
-| `location` | 資源群組地區 | 主要區域 (`eastus2` 在參數文件) |
-| `secondaryLocation` | `westus2` | Mini 模型帳戶地區 |
-| `tertiaryLocation` | `francecentral` | Embeddings 帳戶地區 |
-| `graderLocation` | 主要區域 | 獨立評分者帳戶地區 |
-| `environmentName` | `dev` | `dev`、`staging` 或 `prod`；僅名稱，非強化切換 |
-| `deploymentMode` | `standard` | SKU/容量選擇 |
-| `enableMultiRegion` | `true` | 新增次要及 embeddings 帳戶 |
-| `enableMonitoring` | `true` | 新增 Insights/workspace 及環境日誌收集 |
-| `enableSecurity` | `true` | 僅建立空的啟用 RBAC 的密鑰保管庫 |
+| `projectName` | 必填 (`retail` 在參數檔案中) | 3–10 個小寫英文字母/位數 |
+| `location` | 資源群組位置 | 主要區域 (`eastus2` 在參數檔案中) |
+| `secondaryLocation` | `westus3` | 迷你模型帳戶區域 |
+| `tertiaryLocation` | `francecentral` | 嵌入向量帳戶區域 |
+| `graderLocation` | 主要區域 | 獨立評估器帳戶區域 |
+| `environmentName` | `dev` | `dev`, `staging`，或 `prod`；只限名稱，不是強化安全設定開關 |
+| `deploymentMode` | `standard` | SKU/容量選項 |
+| `enableMultiRegion` | `true` | 新增次要帳戶及嵌入向量帳戶 |
+| `enableMonitoring` | `true` | 新增 Insights/工作區及環境記錄收集 |
+| `enableSecurity` | `true` | 只建立空白且啟用 RBAC 的保管庫 |
 
 被誤導的 `openAiApiVersion` 參數已移除：資料平面 API 版本
 不會控制 ARM 資源版本或模型版本。模型名稱/版本組合
@@ -163,24 +176,36 @@ curl --fail-with-body "$ROUTER_URL"
 預期：HTTP 200 hello-world 頁面，<strong>非聊天回應</strong>。HTTP 錯誤
 不算成功驗證。
 
-要測試實際的主要模型推論（計費項目）：
+要測試全部四個模型部署並使用 <strong>純合成輸入</strong> (會產生費用),
+請使用無密碼 smoke checker。已登入的身分需要具備推論
+角色，例如 **Cognitive Services OpenAI User**, 並將範圍設定為新帳戶或
+其專屬群組。單靠管理平面權限並不會授予模型
+推論權限。範本不會代你指派該角色。
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-預期：包含 `choices` 及 `usage` 的 JSON。部署名稱為
-`gpt-4.1-chat`，而非底層模型名稱 `gpt-4.1`。
+在此範例目錄中，完成 <strong>多區域</strong> 部署後執行。
+單一區域快速入門刻意略過清單和嵌入，因此
+無法通過這項四次部署檢查。請私下設定 `SUBSCRIPTION_ID` 及 `RG` ；
+請勿提交它們的值或部署輸出。
+
+預期：已完成的聊天/庫存/評分器會檢查 token 用量為正數，以及
+兩個有限、非零、維度為 1,536 的嵌入向量。庫存檢查會使用
+一個虛構產品，並驗證其 SKU。檢查器會在記憶體中使用短效 Entra
+權杖，不會擷取 API 金鑰、會拒絕重新導向，亦不會
+輸出端點、資源識別碼、模型文字或嵌入值。
+
+Responses 請求設定 `store: false`；這不會停用 Azure 適用的
+服務記錄或濫用監察政策。Azure 會接收合成測試
+請求，而 `GlobalStandard` 處理作業可能會在帳戶區域以外進行。
+推理 token 會計入輸出上限；未完成的回應屬於
+失敗檢查，而非成功的純 HTTP 測試。這些是部署冒煙測試，
+並非已實作代理程式、庫存整合、檢索管線的證據，
+或跨區域容錯移轉。
 
 ## 🔧 部署後：後續步驟
 
@@ -202,16 +227,21 @@ unset OPENAI_KEY
 
 ## 疑難排解與安全範圍
 
-- **模型不可用:** 請確認模型／版本／SKU、區域及訂閱配額；
-  此腳本不會預先檢查模型目錄。
-- **監控停用:** 環境日誌目標是 `none`，而非
-  無效的空 Log Analytics 設定。
-- **僅佔位符:** `/chat`、代理評估及檔案匯入皆不存在。
-- **網路／身份認證:** 啟用了公開端點及本地驗證。
-  僅啟用 Key Vault RBAC 不會建立角色指派或身份。
-- **生產環境:** 請適當新增驗證、限定範圍的身份、機密管理、
-  私有網路、可用性設計及運營測試。
-  單純多區域模型帳戶並不能提供故障轉移功能。
+- **模型不可用:** 更新模型/版本/SKU 和區域一併更新。指令碼
+  如果無法確認生命週期、SKU 或配額，指令碼會在建立資源前停止。
+  直接 `az deployment` 指令會繞過指令碼的模型預檢。
+- **搜尋服務區域容量問題:** `InsufficientResourcesAvailable` 仍可能發生，即使
+  ARM 驗證成功後。請檢查失敗的部署作業；模型
+  配額檢查不會預留搜尋服務容量。請使用已核准且受支援的區域
+  或只在容量有所變動後重試，並移除部分建立的測試資源。
+- **已停用監察:** 環境中的記錄目的地是 `none`，而不是
+  無效的空白 Log Analytics 設定。
+- **只有佔位符:** `/chat`、代理程式評估及檔案擷取功能並不存在。
+- **網絡/身份識別:** 已啟用公用端點及本機驗證。
+  單是啟用 Key Vault RBAC，並不會建立角色指派或身份識別。
+- **生產環境:** 加入驗證、範圍限定的身份識別、秘密管理、
+  適當時採用私人網絡、可用性設計及操作測試。
+  多區域模型帳戶本身並不能提供容錯移轉。
 
 ## 清理
 

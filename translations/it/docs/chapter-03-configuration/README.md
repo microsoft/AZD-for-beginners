@@ -1,37 +1,39 @@
-# Capitolo 3: Configurazione e Autenticazione
+# Capitolo 3: Configurazione e autenticazione
 
-**📚 Corso**: [AZD Per Principianti](../../README.md) | **⏱️ Durata**: 90-150 minuti incluso esercizi di integrazione | **⭐ Difficoltà**: Intermedio
+**📚 Corso**: [AZD per principianti](../../README.md) | **⏱️ Durata**: 90-150 minuti, inclusa la pratica di integrazione | **⭐ Complessità**: Intermedio
 
 ---
 
 ## Panoramica
 
-Questo capitolo copre la configurazione dell'ambiente, i modelli di autenticazione e le migliori pratiche di sicurezza per i deployment con Azure Developer CLI.
+Questo capitolo tratta la configurazione degli ambienti, i modelli di autenticazione e le procedure consigliate per la sicurezza nelle distribuzioni con Azure Developer CLI.
 
-> Obiettivo di revisione comandi e configurazione: `azd 1.37.2` (Novembre 2026). La distribuzione live su Azure non è stata eseguita durante la revisione.
+> **Ambito della revisione:** I comandi del capitolo sono stati verificati rispetto a `azd 1.37.2` a novembre.
+> La verifica separata [dei campioni di dicembre](../../examples/VALIDATION.md) utilizza
+> `azd 1.40.2` e include controlli selezionati su Azure live, non ogni frammento delle lezioni.
 
 ## Obiettivi di apprendimento
 
 Completando questo capitolo, sarai in grado di:
 - Padroneggiare la gerarchia di configurazione di AZD
-- Gestire ambienti multipli (dev, staging, prod)
-- Implementare un'autenticazione sicura con managed identities
+- Gestire più ambienti (sviluppo, staging, produzione)
+- Implementare un'autenticazione sicura con identità gestite
 - Configurare impostazioni specifiche per l'ambiente
 
 ---
 
 ## 📚 Lezioni
 
-| # | Lezione | Descrizione | Tempo |
+| # | Lezione | Descrizione | Durata |
 |---|--------|-------------|------|
-| 1 | [Guida alla Configurazione](configuration.md) | Configurazione e gestione dell'ambiente | 30 min |
-| 2 | [Autenticazione e Sicurezza](authsecurity.md) | Identità gestite e modelli RBAC | 30 min |
+| 1 | [Guida alla configurazione](configuration.md) | Configurazione e gestione degli ambienti | 30 min |
+| 2 | [Autenticazione e sicurezza](authsecurity.md) | Modelli con identità gestite e RBAC | 30 min |
 
 ---
 
-## 🚀 Avvio Rapido
+## 🚀 Avvio rapido
 
-Esegui dalla radice di un **applicazione azd già inizializzata**, non dal repository del corso. Usa nomi di ambiente non utilizzati se questi esistono già.
+Esegui dalla directory principale di un'applicazione **azd già inizializzata**, non dal repository del corso. Usa nomi di ambiente non utilizzati se questi esistono già.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` è illustrativo: influisce sull'infrastruttura solo se il tuo template lo consuma esplicitamente. I normali valori di `azd env set` sono salvati localmente in testo non criptato; non sono una memorizzazione sicura dei segreti.
+`SKU_NAME` è a scopo illustrativo: influisce sull'infrastruttura solo se il tuo modello la utilizza esplicitamente. I normali `azd env set` valori vengono salvati localmente in testo semplice; non sono una modalità sicura per archiviare segreti.
 
 ---
 
-## 🔧 Gerarchia di Configurazione
+## 🔧 Gerarchia di configurazione
 
-Mantieni separate tre superfici di configurazione: preferenze globali (`azd config`), struttura del progetto (`azure.yaml`) e valori per ambiente (`azd env`). Le flag sovrascrivono solo le impostazioni che effettivamente supportano; non esiste un'applicazione universale di variabili d'ambiente arbitrarie su `azure.yaml` o Bicep.
+Tieni distinte tre diverse superfici di configurazione: le preferenze globali (`azd config`), la struttura del progetto (`azure.yaml`), e i valori specifici per ambiente (`azd env`). I flag sovrascrivono solo le impostazioni che supportano effettivamente; non esiste una sovrapposizione universale di variabili d'ambiente arbitrarie su `azure.yaml` o Bicep.
 
 ---
 
-## 🔐 Migliori Pratiche di Sicurezza
+## 🔐 Procedure consigliate per la sicurezza
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,15 +88,15 @@ az login
 
 | Direzione | Capitolo |
 |-----------|---------|
-| **Precedente** | [Capitolo 2: Sviluppo AI](../chapter-02-ai-development/README.md) |
+| **Precedente** | [Capitolo 2: Sviluppo con l'IA](../chapter-02-ai-development/README.md) |
 | **Successivo** | [Capitolo 4: Infrastruttura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Controlli Pre-Deployment](../chapter-06-pre-deployment/README.md)
-- [Risoluzione Problemi](../chapter-07-troubleshooting/common-issues.md)
+- [Controlli pre-distribuzione](../chapter-06-pre-deployment/README.md)
+- [Risoluzione dei problemi](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

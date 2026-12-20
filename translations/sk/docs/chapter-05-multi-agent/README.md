@@ -1,34 +1,36 @@
-# Kapitola 5: Multi-agentné riešenia AI
+# Kapitola 5: Riešenia AI s viacerými agentmi
 
-**📚 Kurz**: [AZD Pre začiatočníkov](../../README.md) | **⏱️ Trvanie**: 2-3 hodiny | **⭐ Zložitosť**: Pokročilé
+**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Trvanie**: 2 – 3 hodiny | **⭐ Zložitosť**: Pokročilá
 
 ---
 
 ## Prehľad
 
-Táto kapitola pokrýva pokročilé vzory multi-agentnej architektúry, orchestráciu agentov a produkčne použiteľné nasadenia AI pre zložité scenáre.
+Táto kapitola sa venuje pokročilým vzorom architektúry s viacerými agentmi, orchestrácii agentov a návrhu potrebnému na nasadenie do produkcie.
 
-> Pokyny ku príkazom boli skontrolované voči vydanému referenčnému manuálu `azd 1.37.2`. Nasadenia do cloudu neboli vykonané.
+> **Rozsah kontroly:** Pokyny k príkazom v tejto kapitole boli overené voči `azd 1.37.2`
+> v novembri. [Decembrová validácia ukážky](../../examples/VALIDATION.md)
+> používa `azd 1.40.2`; volania modelov pre maloobchodné riešenie nepotvrdzujú funkčnosť aplikácie s viacerými agentmi.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto kapitoly budete:
-- Rozumieť vzorom multi-agentnej architektúry
-- Nasadzovať koordinované systémy AI agentov
-- Implementovať komunikáciu agent-agent
-- Vytvárať produkčne pripravené multi-agentné riešenia
+Po absolvovaní tejto kapitoly budete vedieť:
+- Porozumieť vzorom architektúry s viacerými agentmi
+- Nasadzovať koordinované systémy agentov AI
+- Implementovať komunikáciu medzi agentmi
+- Pred nasadením do produkcie identifikovať požiadavky na implementáciu a prevádzku
 
 ---
 
 ## 📚 Lekcie
 
-| # | Lekcia | Popis | Čas |
+| # | Lekcia | Opis | Čas |
 |---|--------|-------------|------|
-| 1 | [Základy multi-agentov](multi-agent-basics.md) | Praktické: nasadenie funkčnej multi-agentnej aplikácie s `azd up` | 45 min |
-| 2 | [Vzory koordinácie](../chapter-06-pre-deployment/coordination-patterns.md) | Stratégie orchestrácie agentov (pokračuje v kapitole 6) | 30 min |
-| 3 | [Nasadenie pomocou ARM šablóny](../../examples/retail-multiagent-arm-template/README.md) | Príklad jedným kliknutím | 30 min |
+| 1 | [Základy systémov s viacerými agentmi](multi-agent-basics.md) | Praktická úloha: nasadiť funkčnú aplikáciu s viacerými agentmi pomocou `azd up` | 45 min |
+| 2 | [Vzory koordinácie](../chapter-06-pre-deployment/coordination-patterns.md) | Stratégie orchestrácie agentov (pokračujú v kapitole 6) | 30 min |
+| 3 | [Nasadenie šablóny ARM](../../examples/retail-multiagent-arm-template/README.md) | Základ infraštruktúry a syntetické kontroly modelu; bez aplikácie agenta | Závisí od plánu |
 
-> **Začnite lekciou 1.** Je to jediná plne praktická lekcia na nasadenie v tejto kapitole. Lekcia 2 je v kapitole 6 (je zdieľaná s plánovaním pred nasadením) a [Retail Multi-Agent Solution](../../examples/retail-scenario.md) je architektonická šablóna – dizajnový referenčný materiál, nie šablóna jedného príkazu.
+> **Začnite lekciou 1.** Je to jediná plne praktická lekcia v tejto kapitole, ktorú možno nasadiť. Lekcia 2 je v kapitole 6 ((zdieľa sa s plánovaním pred nasadením)), a [Riešenie Retail Multi-Agent](../../examples/retail-scenario.md) je architektonický návrh – referencia pre návrh, nie šablóna na nasadenie jedným príkazom.
 
 ---
 
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Ktorý prístup?** Použite `azd init --template` na začatie s funkčným príkladom. Použite `azd ai agent init` interaktívne, alebo `azd ai agent init --template <path-to-azure.yaml>` na prevzatie aktuálneho projektu agenta. Pozrite si [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) pre požiadavky na verziu a migráciu hodnotenia.
+> **Ktorý prístup?** Použite `azd init --template` interaktívne alebo `azd ai agent init` na prevzatie aktuálneho projektu agenta. Pozrite si `azd ai agent init --template <path-to-azure.yaml>` referenciu k AZD AI CLI [prečítajte si požiadavky na verziu a informácie o migrácii vyhodnocovania.](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) kvôli požiadavkám na verziu a migrácii vyhodnocovania.
 
-Spustite tieto alternatívy v samostatných prázdnych priečinkoch. Workflow GA Foundry vyžaduje `azd >= 1.37.0`; jeho interaktívny tok negeneruje vlastnú pipeline pre Service Bus v lekcii koordinácie. Pre lokálne testovanie, nasadenie kódu a čistenie nových vs. zrecyklovaných projektov postupujte podľa [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Tieto alternatívy spúšťajte v samostatných prázdnych priečinkoch. Pracovný postup GA Foundry vyžaduje `azd >= 1.37.0`; jeho interaktívny postup nevytvára vlastný kanál Service Bus v lekcii o koordinácii. Pri lokálnom testovaní, nasadzovaní kódu a čistení nových alebo opätovne použitých projektov postupujte podľa [návodu na používanie hostovaných agentov](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Multi-agentná architektúra
+## 🤖 Architektúra s viacerými agentmi
 
 ```mermaid
 graph TD
@@ -61,23 +63,25 @@ graph TD
 
 ---
 
-## 🎯 Predstavené riešenie: Retail Multi-Agent
+## 🎯 Odporúčané riešenie: Retail Multi-Agent
 
-Riešenie [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demonštruje:
+Riešenie [Retail Multi-Agent](../../examples/retail-scenario.md) navrhuje
+nasledujúcu architektúru; títo agenti nie sú implementovaní v jeho zástupných
+kontajneroch:
 
-- **Customer Agent**: Spracováva používateľské interakcie a preferencie
-- **Inventory Agent**: Spravuje zásoby a spracovanie objednávok
-- **Orchestrator**: Koordinuje medzi agentmi
-- **Shared Memory**: Riadenie kontextu medzi agentmi
+- **Zákaznícky agent**: Spracúva interakcie s používateľmi a ich preferencie
+- **Agent zásob**: Spravuje skladové zásoby a spracovanie objednávok
+- **Orchestrátor**: Koordinuje spoluprácu medzi agentmi
+- **Zdieľaná pamäť**: Správa kontextu naprieč agentmi
 
 ### Použité služby
 
 | Služba | Účel |
 |---------|---------|
-| Microsoft Foundry Models | Porozumenie jazyka |
-| Azure AI Search | Produktový katalóg |
+| Modely Microsoft Foundry | Porozumenie jazyku |
+| Azure AI Search | Katalóg produktov |
 | Cosmos DB | Stav a pamäť agenta |
-| Container Apps | Hosting agentov |
+| Container Apps | Hostovanie agentov |
 | Application Insights | Monitorovanie |
 
 ---
@@ -87,15 +91,15 @@ Riešenie [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demon
 | Smer | Kapitola |
 |-----------|---------|
 | **Predchádzajúca** | [Kapitola 4: Infraštruktúra](../chapter-04-infrastructure/README.md) |
-| **Nasledujúca** | [Kapitola 6: Pred nasadením](../chapter-06-pre-deployment/README.md) |
+| **Nasledujúca** | [Kapitola 6: Príprava na nasadenie](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Súvisiace zdroje
 
-- [Sprievodca AI agentmi](../chapter-02-ai-development/agents.md)
-- [Praktiky produkčného AI](../chapter-08-production/production-ai-practices.md)
-- [Riešenie problémov AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Sprievodca agentmi AI](../chapter-02-ai-development/agents.md)
+- [Postupy pre AI v produkcii](../chapter-08-production/production-ai-practices.md)
+- [Riešenie problémov s AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

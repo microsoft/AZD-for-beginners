@@ -1,54 +1,61 @@
-# Ditt Första Projekt - Praktisk Guide
+# Ditt första projekt – praktisk handledning
 
 **Kapitelnavigering:**
-- **📚 Kurshemsida**: [AZD För Nybörjare](../../README.md)
-- **📖 Nuvarande Kapitel**: Kapitel 1 - Grund och Snabbstart
-- **⬅️ Föregående**: [Installation & Setup](installation.md)
-- **➡️ Nästa**: [Ta Med Din Egen App](bring-your-own-app.md)
-- **🚀 Nästa Kapitel**: [Kapitel 2: AI-First Utveckling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 Kursens startsida**: [AZD For Beginners](../../README.md)
+- **📖 Aktuellt kapitel**: Kapitel 1 – Grunder och snabbstart
+- **⬅️ Föregående**: [Installation och konfiguration](installation.md)
+- **➡️ Nästa**: [Ta med din egen app](bring-your-own-app.md)
+- **🚀 Nästa kapitel**: [Kapitel 2: AI-först-utveckling](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Introduktion
 
-Välkommen till ditt första Azure Developer CLI-projekt! Du kommer att distribuera en todo-applikation med React frontend, Node.js API och Azure Cosmos DB. Mallen behåller det historiska namnet `todo-nodejs-mongo`; dess nuvarande infrastruktur använder Cosmos DB för NoSQL, så granska den nedladdade README och `infra/` snarare än att utgå från databas-API:t från namnet.
+Välkommen till ditt första Azure Developer CLI-projekt! Du distribuerar ett todo-program med ett React-gränssnitt, ett Node.js-API och Azure Cosmos DB. Mallen har kvar sitt historiska namn `todo-nodejs-mongo`; den aktuella infrastrukturen använder Cosmos DB for NoSQL, så läs README-filen som laddats ned och `infra/` i stället för att dra slutsatser om databas-API:t utifrån namnet.
 
-> Granskad mot `azd 1.37.2` och den offentliga mallen i november 2026. Exemplen nedan använder Bash; JSON-extraktion kräver också `jq`. Azure-distributioner medför kostnader och kördes inte under denna granskning.
+> Granskad mot `azd 1.37.2` och den offentliga mallen i november 2026. Exemplen nedan använder Bash; JSON-extrahering kräver också `jq`. Azure-distributioner medför kostnader och utfördes inte under den här granskningen.
+
+> **Meddelande om arkiverade mallar (2026-12-10):** De externa `todo-*` arkiven
+> som används i den här historiska genomgången är nu arkiverade. Deras beroende-/och körningsmiljöernas
+> kompatibilitet har inte verifierats med kursens aktuella exempeltester. För en
+> underhållen första distribution följer du
+> [genomgången av det lokala Flask-API:t](../../examples/container-app/simple-flask-api/README.md).
+> Se inte de äldre mallkommandona nedan som den aktuella rekommenderade metoden.
 
 ## Lärandemål
 
-Genom att slutföra denna guide kommer du att:
-- Bemästra azd-projektinitieringsflödet med mallar
-- Förstå Azure Developer CLI projektstruktur och konfigurationsfiler
-- Utföra fullständig applikationsdistribution till Azure med infrastrukturförsörjning
-- Implementera applikationsuppdateringar och omdistributionsstrategier
-- Hantera flera miljöer för utveckling och staging
-- Tillämpa resurssanering och kostnadshanteringsrutiner
+När du har slutfört den här handledningen kommer du att kunna:
+- Bemästra arbetsflödet för att initiera azd-projekt med mallar
+- Förstå Azure Developer CLI-projektstrukturen och konfigurationsfilerna
+- Genomföra fullständig programdistribution till Azure med infrastrukturetablering
+- Implementera strategier för programuppdateringar och omdistribution
+- Hantera flera miljöer för utveckling och mellanlagring
+- Använda metoder för resursrensning och kostnadshantering
 
 ## Läranderesultat
 
-Efter slutförandet kommer du att kunna:
+När du är klar kommer du att kunna:
 - Självständigt initiera och konfigurera azd-projekt från mallar
-- Navigera och modifiera azd-projektstrukturer effektivt
-- Distribuera fullstack-applikationer till Azure med enkla kommandon
-- Felsöka vanliga distributionsproblem och autentiseringsproblem
+- Effektivt navigera i och ändra azd-projektstrukturer
+- Distribuera fullstackprogram till Azure med enstaka kommandon
+- Felsöka vanliga distributionsproblem och autentiseringsfel
 - Hantera flera Azure-miljöer för olika distributionsfaser
-- Implementera kontinuerliga distributionsarbetsflöden för applikationsuppdateringar
+- Implementera arbetsflöden för kontinuerlig distribution av programuppdateringar
 
 ## Kom igång
 
-### Förutsättningslista
-- ✅ Azure Developer CLI installerad ([Installationsguide](installation.md))
-- ✅ AZD-autentisering slutförd med `azd auth login`
-- ✅ Git installerat på ditt system
+### Checklista över förutsättningar
+- ✅ Azure Developer CLI är installerat ([Installationsguide](installation.md))
+- ✅ AZD-autentisering har slutförts med `azd auth login`
+- ✅ Git är installerat på ditt system
 - ✅ Node.js 22 LTS (eller en version som stöds av den nedladdade mallen)
 - ✅ Visual Studio Code (rekommenderas)
 
-Innan du fortsätter, kör setup-validatorn från rotmappen:
+Innan du fortsätter kör du installationsvalideraren från lagringsplatsens rotkatalog:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Verifiera Din Setup
+### Verifiera konfigurationen
 ```bash
 # Check azd installation
 azd version
@@ -63,14 +70,14 @@ azd auth login --check-status
 az account show
 ```
 
-### Kontrollera Node.js-version
+### Kontrollera Node.js-versionen
 ```bash
 node --version
 ```
 
-## Steg 1: Välj och Initiera en Mall
+## Steg 1: Välj och initiera en mall
 
-Vi börjar med en populär todo-applikationsmall som inkluderar en React frontend och en Node.js API backend.
+Vi börjar med en populär mall för en todo-app som innehåller ett React-gränssnitt och en Node.js-API-serverdel.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Vad hände precis?
-- Mallkoden laddades ner till din lokala katalog
-- En `azure.yaml`-fil skapades med tjänstedefinitioner
-- Infrastrukturkod sattes upp i katalogen `infra/`
-- En miljökonfiguration skapades
+### Vad hände nyss?
+- Hämtade mallkoden till din lokala katalog
+- Skapade en `azure.yaml` fil med tjänstdefinitioner
+- Konfigurerade infrastrukturskod i katalogen `infra/` katalogen
+- Skapade en miljökonfiguration
 
-## Steg 2: Utforska Projektstrukturen
+## Steg 2: Utforska projektstrukturen
 
-Låt oss undersöka vad azd skapade åt oss:
+Vi undersöker vad azd skapade åt oss:
 
 ```bash
 # View the project structure
@@ -128,25 +135,25 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Viktiga Filer att Förstå
+### Viktiga filer att känna till
 
-**azure.yaml** - Hjärtat i ditt azd-projekt:
+**azure.yaml** – hjärtat i ditt azd-projekt:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Infrastrukturdefinition:
+**infra/main.bicep** – infrastrukturdefinition:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Steg 3: Anpassa Ditt Projekt (Frivilligt)
+## Steg 3: Anpassa projektet (Valfritt)
 
-Innan distribution kan du anpassa applikationen:
+Innan du distribuerar kan du anpassa programmet:
 
-### Modifiera Frontend
+### Ändra gränssnittet
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -158,7 +165,7 @@ Gör en enkel ändring:
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Konfigurera Miljövariabler
+### Konfigurera miljövariabler
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Dessa två anpassade värden visar endast lokal lagring. Standardmallen förbrukar inte `WEBSITE_TITLE` eller `API_VERSION`, så de ändrar inte appen. Den uttryckliga källredigeringen ovan ändrar den visade titeln.
+De här två anpassade värdena visar endast lokal lagring. Standardmallen använder inte `WEBSITE_TITLE` eller `API_VERSION`, så de påverkar inte appen. Den uttryckliga källkodsändringen ovan ändrar den visade titeln.
 
 ## Steg 4: Distribuera till Azure
 
-Nu till den spännande delen - distribuera allt till Azure!
+Nu till det spännande – distribuera allt till Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,9 +193,9 @@ azd up
 
 ### Vad händer under distributionen?
 
-Arbetsflödet försörjer infrastruktur och paketerar/distribuerar kod. Exakt ordning kan anpassas via `workflows.up` i `azure.yaml`; denna mall specificerar försörjning följt av distribution. Förlita dig inte på en universell fasordning för varje mall.
+Arbetsflödet etablerar infrastrukturen och paketerar/distribuerar kod. Den exakta ordningen kan anpassas via `workflows.up` i `azure.yaml`; den här mallen anger etablering följt av distribution. Utgå inte från att alla mallar har samma fasordning.
 
-### Förväntad Utdata
+### Förväntat resultat
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Steg 5: Testa Din Applikation
+## Steg 5: Testa programmet
 
-### Öppna Din Applikation
-Klicka på URL:en som anges i distributionsresultatet, eller hämta den när som helst:
+### Öppna programmet
+Klicka på URL:en i distributionsresultatet, eller hämta den när som helst:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Testa Todo-appen
-1. **Lägg till en todo-post** - Klicka på "Add Todo" och skriv in en uppgift
-2. **Markera som klar** - Bocka av slutförda uppgifter
-3. **Ta bort uppgifter** - Radera todos du inte längre behöver
+### Testa todo-appen
+1. **Lägg till en todo-uppgift** – klicka på ”Add Todo” och ange en uppgift
+2. **Markera som slutförd** – markera slutförda uppgifter
+3. **Ta bort uppgifter** – ta bort todo-uppgifter som du inte längre behöver
 
-### Övervaka Din Applikation
+### Övervaka programmet
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Verifiera Din Distribution
+### ✅ Verifiera distributionen
 
-Innan du går vidare, gå igenom denna snabba lista för att försäkra dig om att allt verkligen fungerar—anta inte att "distribution lyckades" betyder "appen fungerar":
+Innan du går vidare kör du den här snabba checklistan för att bekräfta att allt verkligen fungerar – anta inte att ”distributionen lyckades” betyder att ”appen fungerar”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -248,30 +255,30 @@ curl --fail --show-error "$API_URL/lists"
 ```
 
 **Distributionen är verifierad när:**
-- ✅ `azd show` listar en åtkomlig endpoint-URL
-- ✅ URL:en öppnas i din webbläsare utan fel
-- ✅ Kärnfunktioner fungerar (lägg till/markera som klar/radera en todo)
-- ✅ `azd monitor --logs` visar inkommande förfrågningar utan oväntade fel
+- ✅ `azd show` visar en tillgänglig slutpunkts-URL
+- ✅ URL:en öppnas i webbläsaren utan fel
+- ✅ Kärnfunktionerna fungerar (lägga till/slutföra/ta bort en todo-uppgift)
+- ✅ `azd monitor --logs` visar att förfrågningar kommer in utan oväntade fel
 
-Om någon kontroll misslyckas, gå till [Kapitel 7: Felsökning](../chapter-07-troubleshooting/README.md).
+Om något test misslyckas går du till [Kapitel 7: Felsökning](../chapter-07-troubleshooting/README.md).
 
-## Steg 6: Gör Ändringar och Omdistribuera
+## Steg 6: Gör ändringar och distribuera igen
 
-Låt oss göra en förändring och se hur lätt det är att uppdatera:
+Vi gör en ändring och ser hur enkelt det är att uppdatera:
 
-### Modifiera API:et
+### Ändra API:t
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Lägg till en anpassad svarshuvud:
+Lägg till en anpassad svarsrubrik:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Distribuera Endast Kodändringarna
+### Distribuera endast kodändringarna
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Steg 7: Hantera Flera Miljöer
+## Steg 7: Hantera flera miljöer
 
-Skapa en stagingmiljö för att testa ändringar innan produktion:
+Skapa en mellanlagringsmiljö för att testa ändringar före produktion:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Miljöjämförelse
+### Jämförelse mellan miljöer
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Steg 8: Rensa Upp Resurser
+## Steg 8: Rensa resurser
 
-När du är klar med experimenteringen, rensa upp för att undvika löpande kostnader:
+När du är klar med experimenterandet rensar du resurserna för att undvika löpande kostnader:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassisk App vs. AI-Driven App: Samma Arbetsflöde
+## Klassisk app jämfört med AI-app: samma arbetsflöde
 
-Du har precis distribuerat en traditionell webbapplikation. Men tänk om du ville distribuera en AI-driven app istället—t.ex. en chattapplikation baserad på Microsoft Foundry-modeller?
+Du har just distribuerat ett traditionellt webbprogram. Men tänk om du i stället ville distribuera en AI-app – till exempel en chattapp som bygger på Microsoft Foundry Models?
 
-Den goda nyheten: **arbetsflödet är identiskt.**
+Det goda är att **arbetsflödet är identiskt.**
 
-| Steg | Klassisk Todo-app | AI Chat App |
+| Steg | Klassisk todo-app | AI-chattapp |
 |------|-----------------|-------------|
 | Initiera (tom katalog) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Autentisera | `azd auth login` | `azd auth login` |
 | Distribuera | `azd up` | `azd up` |
 | Övervaka | `azd monitor` | `azd monitor` |
-| Rensa upp | `azd down --force --purge` | `azd down --force --purge` |
+| Rensa | `azd down --force --purge` | `azd down --force --purge` |
 
-Livscykelkommandona är samma, men förutsättningarna skiljer sig. En AI-mall kan kräva modellåtkomst, regional kvot, dataingest och ytterligare konfiguration. Läs dess README före distribution; `azd up` kan inte tillhandahålla saknade behörigheter eller kvot.
+Livscykelkommandona är desamma, men förutsättningarna skiljer sig åt. En AI-mall kan kräva modellåtkomst, regional kvot, datainmatning och ytterligare konfiguration. Läs README-filen innan du distribuerar; `azd up` kan inte ge dig saknade behörigheter eller kvoter.
 
-Detta är kärnprincipen i azd: **ett arbetsflöde, vilken arbetsbelastning som helst.** De färdigheter du övade på i denna guide—initiering, distribution, övervakning, omdistribution och sanering—gäller lika för AI-applikationer och agenter.
+Det här är azd:s grundprincip: **ett arbetsflöde, alla arbetsbelastningar.** Färdigheterna du övade på i den här handledningen – initiering, distribution, övervakning, omdistribution och rensning – gäller lika mycket för AI-program och agenter.
 
 ---
 
-## Vad Du Har Lärt Dig
+## Det här har du lärt dig
 
-Grattis! Du har framgångsrikt:
-- ✅ Initierat ett azd-projekt från en mall
-- ✅ Utforskat projektstrukturen och viktiga filer
-- ✅ Distribuerat en fullstack-applikation till Azure
-- ✅ Gjort kodändringar och omdistribuerat
-- ✅ Hanterat flera miljöer
-- ✅ Rensat upp resurser
+Grattis! Du har nu lyckats:
+- ✅ Initiera ett azd-projekt från en mall
+- ✅ Utforska projektstrukturen och viktiga filer
+- ✅ Distribuera ett fullstackprogram till Azure
+- ✅ Göra kodändringar och distribuera igen
+- ✅ Hantera flera miljöer
+- ✅ Rensa resurser
 
-## 🎯 Övningar för Bekräftelse av Färdigheter
+## 🎯 Övningar för att validera färdigheter
 
-### Övning 1: Distribuera en Annan Mall (15 minuter)
-**Mål**: Visa behärskning av azd init och distributionsflöde
+### Övning 1: Distribuera en annan mall (15 minuter)
+**Mål**: Visa att du behärskar azd init och distributionsarbetsflödet
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Framgångskriterier:**
-- [ ] Applikationen distribueras utan fel
-- [ ] Kan nå applikations-URL i webbläsare
-- [ ] Applikationen fungerar korrekt (lägga till/ta bort todos)
-- [ ] Framgångsrikt rensat alla resurser
+**Godkännandekriterier:**
+- [ ] Programmet distribueras utan fel
+- [ ] Det går att öppna programmets URL i webbläsaren
+- [ ] Programmet fungerar som det ska (lägga till/ta bort todo-uppgifter)
+- [ ] Alla resurser har rensats bort
 
-### Övning 2: Anpassa Konfiguration (20 minuter)
-**Mål**: Träna lokal lagring av miljövärden utan att förväxla det med körkonfiguration
+### Övning 2: Anpassa konfigurationen (20 minuter)
+**Mål**: Öva på att lagra miljövärden lokalt utan att förväxla det med körningskonfiguration
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,13 +405,13 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Framgångskriterier:**
-- [ ] Anpassad miljö skapad framgångsrikt
-- [ ] Miljövariabler satta och hämtbara
+**Godkännandekriterier:**
+- [ ] Anpassad miljö har skapats
+- [ ] Miljövariabler har angetts och kan hämtas
 - [ ] `azd env get-value APP_TITLE` skriver ut `My Custom Todo App`
-- [ ] Kan förklara varför dessa värden inte ändrar den standardiserade appen om koden/infrastrukturen inte använder dem
+- [ ] Kan förklara varför dessa värden inte ändrar standardappen om inte koden/eller infrastrukturen använder dem
 
-### Övning 3: Arbetsflöde för Multi-miljö (25 minuter)
+### Övning 3: Arbetsflöde för flera miljöer (25 minuter)
 **Mål**: Bemästra miljöhantering och distributionsstrategier
 
 ```bash
@@ -440,27 +447,27 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Framgångskriterier:**
-- [ ] Två miljöer skapade med olika konfigurationer
-- [ ] Båda miljöerna distribuerade framgångsrikt
+**Godkännandekriterier:**
+- [ ] Två miljöer har skapats med olika konfigurationer
+- [ ] Båda miljöerna har distribuerats
 - [ ] Kan växla mellan miljöer med `azd env select`
-- [ ] Miljövariabler skiljer sig mellan miljöerna
-- [ ] Framgångsrikt rensat båda miljöerna
+- [ ] Miljövariablerna skiljer sig åt mellan miljöerna
+- [ ] Båda miljöerna har rensats bort
 
-## 📊 Din Framsteg
+## 📊 Dina framsteg
 
-**Investerad Tid**: ~60-90 minuter  
-**Erhållna Färdigheter**:
-- ✅ Mallbaserad projektinitiering
-- ✅ Azure-resursförsörjning
-- ✅ Applikationsdistributionsarbetsflöden
+**Nedlagd tid**: ~60–90 minuter  
+**Förvärvade färdigheter**:
+- ✅ Initiering av projekt från mallar
+- ✅ Etablering av Azure-resurser
+- ✅ Arbetsflöden för programdistribution
 - ✅ Miljöhantering
 - ✅ Konfigurationshantering
-- ✅ Resurssanering och kostnadshantering
+- ✅ Resursrensning och kostnadshantering
 
-**Nästa Nivå**: Du är redo för [Konfigurationsguide](../chapter-03-configuration/configuration.md) för att lära dig avancerade konfigurationsmönster!
+**Nästa nivå**: Du är redo för [Konfigurationsguide](../chapter-03-configuration/configuration.md) för att lära dig avancerade konfigurationsmönster!
 
-## Felsökning av Vanliga Problem
+## Felsökning av vanliga problem
 
 ### Autentiseringsfel
 ```bash
@@ -483,7 +490,7 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Konflikter med Resursnamn
+### Konflikter mellan resursnamn
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
@@ -496,22 +503,22 @@ netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Nästa Steg
+## Nästa steg
 
-Nu när du har slutfört ditt första projekt, utforska dessa avancerade ämnen:
+Nu när du har slutfört ditt första projekt kan du utforska följande avancerade ämnen:
 
-### 1. Anpassa Infrastruktur
-- [Infrastruktur som Kod](../chapter-04-infrastructure/provisioning.md)
-- [Lägg till databas-infrastruktur](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Anpassa infrastrukturen
+- [Infrastruktur som kod](../chapter-04-infrastructure/provisioning.md)
+- [Lägg till databasinfrastruktur](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Ställ in CI/CD
-- [Distributionsguide](../chapter-04-infrastructure/deployment-guide.md) - Kompletta CI/CD-arbetsflöden
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipelinekonfiguration
+### 2. Konfigurera CI/CD
+- [Distributionsguide](../chapter-04-infrastructure/deployment-guide.md) – fullständiga CI-/CD-arbetsflöden
+- [Dokumentation för Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – konfiguration av pipeline
 
-### 3. Produktionsbästa praxis
-- [Distributionsguide](../chapter-04-infrastructure/deployment-guide.md) - Säkerhet, prestanda och övervakning
+### 3. Bästa praxis för produktion
+- [Distributionsguide](../chapter-04-infrastructure/deployment-guide.md) – säkerhet, prestanda och övervakning
 
-### 4. Utforska Fler Mallar
+### 4. Utforska fler mallar
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Ytterligare Resurser
+## Ytterligare resurser
 
 ### Lärmaterial
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Arkitekturcenter](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Dokumentation för Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Gemenskap & Support
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
+### Gemenskap och support
+- [Azure Developer CLI på GitHub](https://github.com/Azure/azure-dev)
 - [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Mallar & Exempel
-- [Officiellt Mallgalleri](https://azure.github.io/awesome-azd/)
-- [Community Mallbidrag](https://github.com/Azure/awesome-azd)
-- [Todo Mallkälla](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Mallar och exempel
+- [Officiellt mallgalleri](https://azure.github.io/awesome-azd/)
+- [Bidrag från gemenskapsmallar](https://github.com/Azure/awesome-azd)
+- [Källkod för Todo-mallen](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Grattis till att du slutfört ditt första azd-projekt!** Du är nu redo att bygga och distribuera fantastiska applikationer på Azure med självförtroende.
+**Grattis till att du har slutfört ditt första azd-projekt!** Nu är du redo att tryggt bygga och distribuera fantastiska program på Azure.
 
 ---
 
 **Kapitelnavigering:**
-- **📚 Kurshemsida**: [AZD För Nybörjare](../../README.md)
-- **📖 Nuvarande Kapitel**: Kapitel 1 - Grund och Snabbstart
-- **⬅️ Föregående**: [Installation & Setup](installation.md)
-- **➡️ Nästa**: [Ta Med Din Egen App](bring-your-own-app.md)
-- **🚀 Nästa Kapitel**: [Kapitel 2: AI-First Utveckling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 Kursens startsida**: [AZD For Beginners](../../README.md)
+- **📖 Aktuellt kapitel**: Kapitel 1 – Grunder och snabbstart
+- **⬅️ Föregående**: [Installation och konfiguration](installation.md)
+- **➡️ Nästa**: [Ta med din egen app](bring-your-own-app.md)
+- **🚀 Nästa kapitel**: [Kapitel 2: AI-först-utveckling](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

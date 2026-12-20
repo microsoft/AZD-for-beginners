@@ -1,25 +1,29 @@
-# Capítulo 8: Padrões de Produção e Empresariais
+# Capítulo 8: Padrões de produção e empresariais
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 2-3 horas | **⭐ Complexidade**: Avançado
+**📚 Curso**: [AZD For Beginners](../../README.md) | **⏱️ Duração**: 2–3 horas | **⭐ Complexidade**: Avançado
 
 ---
 
-## Visão Geral
+## Visão geral
 
-Este capítulo cobre padrões de implantação prontos para empresas, fortalecimento de segurança, monitoramento e otimização de custos para cargas de trabalho de IA em produção.
+Este capítulo aborda padrões de implantação prontos para uso empresarial, fortalecimento da segurança, monitoramento e otimização de custos para cargas de trabalho de IA em produção.
 
-Este é um referencial arquitetônico, não um modelo completo implantável em produção. Os exemplos omitem detalhes de integração que devem ser fornecidos e testados em sua própria aplicação; a leitura da lista de verificação não certifica prontidão para produção.
+Esta é uma referência arquitetural, não um modelo completo de produção pronto para implantação. Os exemplos omitem detalhes de integração que devem ser fornecidos e testados em seu próprio aplicativo; ler a lista de verificação não certifica a prontidão para produção.
 
-> **Atualização Foundry GA (2026-11-09):** Use `azd >= 1.37.0` e o pacote geral disponível `microsoft.foundry` 1.0 para o fluxo de trabalho Foundry; avaliações são instaladas separadamente. Veja [escopo de lançamento e migração](production-ai-practices.md#recent-release-changes-and-fixes) e o [exemplo de pipeline autenticado](production-ai-practices.md#cicd-pipeline-configuration). Esta é uma revisão de documentação, não uma validação de implantação ao vivo ou status geral GA para recursos opcionais em pré-visualização.
+> **Atualização sobre disponibilidade geral do Foundry (2026-11-09):** Use `azd >= 1.37.0` e o `microsoft.foundry` pacote 1.0 disponível de forma geral para o fluxo de trabalho do Foundry; as avaliações são instaladas separadamente. Consulte [escopo da versão e migração](production-ai-practices.md#recent-release-changes-and-fixes) e o [exemplo de pipeline autenticado](production-ai-practices.md#cicd-pipeline-configuration). Esta é uma revisão da documentação, não uma validação de implantação ao vivo nem uma declaração geral de disponibilidade para recursos opcionais em versão prévia.
 
-## Objetivos de Aprendizagem
+> **Evidências de exemplo (2026-12-10):** Consulte o [registro de validação do azd 1.40.2](../../examples/VALIDATION.md)
+> para verificações específicas de aplicativos ao vivo e lacunas restantes. Essas verificações não
+> comprovam a prontidão para produção, a resiliência ou a implantação dos padrões apresentados aqui.
 
-Ao concluir este capítulo, você irá:
-- Implantar aplicações resilientes em múltiplas regiões
-- Implementar padrões de segurança empresarial
+## Objetivos de aprendizagem
+
+Ao concluir este capítulo, você poderá:
+- Implantar aplicativos resilientes em várias regiões
+- Implementar padrões de segurança empresariais
 - Configurar monitoramento abrangente
 - Otimizar custos em escala
-- Configurar pipelines CI/CD com AZD
+- Configurar CI/pipelines de CD com AZD
 
 ---
 
@@ -27,25 +31,25 @@ Ao concluir este capítulo, você irá:
 
 | # | Lição | Descrição | Tempo |
 |---|--------|-------------|------|
-| 1 | [Práticas de IA em Produção](production-ai-practices.md) | Padrões de implantação empresarial | 90 min |
+| 1 | [Práticas de IA em produção](production-ai-practices.md) | Padrões de implantação empresarial | 90 min |
 
 ---
 
-## 🚀 Checklist de Produção
+## 🚀 Lista de verificação de produção
 
-- [ ] Implantação multi-região para resiliência
+- [ ] Implantação em várias regiões para resiliência
 - [ ] Identidade gerenciada para autenticação (sem chaves)
 - [ ] Application Insights para monitoramento
-- [ ] Orçamentos de custo e alertas configurados
-- [ ] Varredura de segurança ativada
-- [ ] Integração de pipeline CI/CD
-- [ ] Plano de recuperação de desastre
+- [ ] Orçamentos e alertas de custo configurados
+- [ ] Verificação de segurança habilitada
+- [ ] CI/Integração de pipeline de CD
+- [ ] Plano de recuperação de desastres
 
 ---
 
-## 🏗️ Padrões Arquiteturais
+## 🏗️ Padrões de arquitetura
 
-### Padrão 1: IA com Microserviços
+### Padrão 1: IA de microsserviços
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Padrão 2: IA Orientada a Eventos
+### Padrão 2: IA orientada a eventos
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Melhores Práticas de Segurança
+## 🔐 Práticas recomendadas de segurança
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Otimização de Custos
+## 💰 Otimização de custos
 
-| Estratégia | Principal Restrição |
+| Estratégia | Principal restrição |
 |----------|---------|
-| Escalonar para zero (Container Apps) | Requer um gatilho adequado; outros serviços ainda geram custos |
-| Usar níveis de consumo para dev | Compare preços do serviço selecionado e carga de trabalho |
-| Escalonamento programado | Escale por infraestrutura/automação suportada |
-| Reservas/capacidade provisionada | Apenas quando suportado; compromissos podem aumentar custos ociosos |
+| Escalar até zero (Container Apps) | Requer um gatilho adequado; outros serviços ainda geram custos |
+| Use níveis de consumo para desenvolvimento | Compare os preços dos serviços selecionados e a carga de trabalho |
+| Escalonamento agendado | Escalonar por meio de infraestrutura compatível/automação |
+| Reservas/capacidade provisionada | Somente quando houver suporte; os compromissos podem aumentar os custos de recursos ociosos |
 
-Use o [padrão completo de recurso de orçamento](production-ai-practices.md#2-cost-monitoring-and-budgets) com data de início válida, escopo de cobrança, destinatários e permissões. Um orçamento envia alertas; não limita gastos. Economia depende da utilização medida e não é garantia percentual.
+Use o [padrão completo de recurso de orçamento](production-ai-practices.md#2-cost-monitoring-and-budgets) com uma data de início válida, escopo de cobrança, destinatários e permissões. Um orçamento envia alertas; ele não limita os gastos. A economia depende da utilização medida e não há garantia de percentuais específicos.
 
 ---
 
-## 📊 Configuração de Monitoramento
+## 📊 Configuração do monitoramento
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -115,17 +119,17 @@ az monitor metrics list --resource <resource-id>
 
 | Direção | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 7: Solução de Problemas](../chapter-07-troubleshooting/README.md) |
-| **Curso Completo** | [Página Inicial do Curso](../../README.md) |
+| **Anterior** | [Capítulo 7: Solução de problemas](../chapter-07-troubleshooting/README.md) |
+| **Curso concluído** | [Página inicial do curso](../../README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Guia de Agentes de IA](../chapter-02-ai-development/agents.md)
+- [Guia de agentes de IA](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Soluções Multi-Agentes](../chapter-05-multi-agent/README.md)
-- [Exemplo de Microserviços](../../examples/microservices/README.md)
+- [Soluções multiagente](../chapter-05-multi-agent/README.md)
+- [Exemplo de microsserviços](../../examples/microservices/README.md)
 
 ---
 

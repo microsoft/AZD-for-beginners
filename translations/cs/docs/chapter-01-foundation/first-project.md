@@ -1,54 +1,61 @@
-# Váš první projekt – praktický tutoriál
+# Váš první projekt – praktický kurz
 
-**Navigace kapitolou:**
-- **📚 Domů kurzu**: [AZD pro začátečníky](../../README.md)
-- **📖 Aktuální kapitola**: Kapitola 1 - Základy a rychlý start
+**Navigace v kapitole:**
+- **📚 Domovská stránka kurzu**: [AZD pro začátečníky](../../README.md)
+- **📖 Aktuální kapitola**: Kapitola 1 – Základy a rychlý start
 - **⬅️ Předchozí**: [Instalace a nastavení](installation.md)
-- **➡️ Další**: [Přines si vlastní aplikaci](bring-your-own-app.md)
-- **🚀 Další kapitola**: [Kapitola 2: AI-first vývoj](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Další**: [Použijte vlastní aplikaci](bring-your-own-app.md)
+- **🚀 Další kapitola**: [Kapitola 2: Vývoj s AI na prvním místě](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Úvod
 
-Vítejte u svého prvního projektu v Azure Developer CLI! Nasadíte aplikaci todo s frontendem v Reactu, API v Node.js a databází Azure Cosmos DB. Šablona si uchovává historický název `todo-nodejs-mongo`; její současná infrastruktura používá Cosmos DB pro NoSQL, takže si prohlédněte stažený README a `infra/` místo toho, abyste podle názvu odhadovali API databáze.
+Vítejte u svého prvního projektu Azure Developer CLI! Nasadíte aplikaci pro správu úkolů s frontendem v Reactu, rozhraním API v Node.js a Azure Cosmos DB. Šablona si zachovává historický název `todo-nodejs-mongo`; její současná infrastruktura používá Cosmos DB for NoSQL, proto si prohlédněte stažený soubor README a `infra/` název nepoužívejte k odvozování rozhraní API databáze.
 
-> Kontrolováno vůči `azd 1.37.2` a veřejné šabloně v listopadu 2026. Níže uvedené příklady využívají Bash; extrakce JSON vyžaduje také `jq`. Azure nasazení jsou zpoplatněná a při této kontrole nebyla prováděna.
+> Ověřeno podle `azd 1.37.2` a veřejné šablony v listopadu 2026. Níže uvedené příklady používají Bash; extrakce JSON navíc vyžaduje `jq`. Nasazení do Azure je zpoplatněné a během této kontroly nebylo provedeno.
 
-## Cíle učení
+> **Upozornění k archivované šabloně (2026-12-10):** Externí `todo-*` úložiště
+> použitá v tomto historickém průvodci jsou nyní archivovaná. Kompatibilita jejich/běhového prostředí
+> není ověřena aktuálními ukázkovými testy tohoto kurzu. Chcete-li provést
+> první nasazení pomocí udržované ukázky, postupujte podle průvodce
+> [místním rozhraním API Flask](../../examples/container-app/simple-flask-api/README.md).
+> Níže uvedené starší příkazy šablony nepovažujte za aktuálně doporučený postup.
 
-Dokončením tohoto tutoriálu budete:
-- Mistrem inicializačního postupu projektu azd pomocí šablon
-- Rozumět struktuře projektu Azure Developer CLI a konfiguračním souborům
-- Dokázat kompletní nasazení aplikace do Azure včetně provisioningu infrastruktury
-- Implementovat aktualizace aplikace a strategie přenasazení
-- Spravovat více prostředí pro vývoj a staging
-- Aplikovat praktiky úklidu zdrojů a správy nákladů
+## Cíle výuky
 
-## Výsledky učení
+Po dokončení tohoto kurzu budete umět:
+- Zvládnout inicializaci projektu azd pomocí šablon
+- Porozumět struktuře projektů Azure Developer CLI a konfiguračním souborům
+- Provést úplné nasazení aplikace do Azure včetně zřízení infrastruktury
+- Implementovat aktualizace aplikací a strategie opětovného nasazení
+- Spravovat více prostředí pro vývoj a přípravu
+- Používat postupy čištění prostředků a správy nákladů
+
+## Výsledky výuky
 
 Po dokončení budete umět:
 - Samostatně inicializovat a konfigurovat projekty azd ze šablon
-- Efektivně se orientovat a upravovat strukturu projektu azd
-- Nasazovat full-stack aplikace do Azure jedním příkazem
-- Řešit běžné problémy s nasazením a autentizací
-- Spravovat více Azure prostředí pro různé fáze nasazení
-- Implementovat kontinuální deployment workflow pro aktualizace aplikace
+- Efektivně procházet a upravovat struktury projektů azd
+- Nasazovat do Azure plnohodnotné aplikace pomocí jednotlivých příkazů
+- Řešit běžné problémy s nasazením a ověřováním
+- Spravovat více prostředí Azure pro různé fáze nasazení
+- Implementovat pracovní postupy průběžného nasazování aktualizací aplikací
 
 ## Začínáme
 
 ### Kontrolní seznam předpokladů
-- ✅ Azure Developer CLI nainstalován ([Instalační průvodce](installation.md))
-- ✅ Autentizace AZD dokončena pomocí `azd auth login`
-- ✅ Na vašem počítači nainstalován Git
-- ✅ Node.js 22 LTS (nebo verze podporovaná staženou šablonou)
+- ✅ Je nainstalováno Azure Developer CLI ([Průvodce instalací](installation.md))
+- ✅ Ověření AZD je dokončeno pomocí `azd auth login`
+- ✅ Ve vašem systému je nainstalován Git
+- ✅ Node.js 22 LTS (nebo podporovaná verze vyžadovaná staženou šablonou)
 - ✅ Visual Studio Code (doporučeno)
 
-Než budete pokračovat, spusťte validátor nastavení z kořenového adresáře repozitáře:
+Než budete pokračovat, spusťte z kořenového adresáře úložiště ověřovací nástroj nastavení:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Ověřte své nastavení
+### Ověření nastavení
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Ověřte volitelnou autentizaci Azure CLI
+### Ověření volitelného ověření Azure CLI
 
 ```bash
 az account show
 ```
 
-### Zkontrolujte verzi Node.js
+### Kontrola verze Node.js
 ```bash
 node --version
 ```
 
-## Krok 1: Vyberte a inicializujte šablonu
+## Krok 1: Výběr a inicializace šablony
 
-Začněme populární šablonou aplikace todo, která zahrnuje React frontend a Node.js API backend.
+Začněme oblíbenou šablonou aplikace pro správu úkolů, která obsahuje frontend v Reactu a backendové rozhraní API v Node.js.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Co se právě stalo?
-- Stažen kód šablony do vašeho lokálního adresáře
-- Vytvořen soubor `azure.yaml` s definicemi služeb
-- Nastaven kód infrastruktury v adresáři `infra/`
-- Vytvořena konfigurace prostředí
+- Kód šablony byl stažen do místního adresáře
+- Byl vytvořen soubor `azure.yaml` s definicemi služeb
+- Byl nastaven kód infrastruktury v adresáři `infra/` adresáři
+- Byla vytvořena konfigurace prostředí
 
-## Krok 2: Prozkoumejte strukturu projektu
+## Krok 2: Prozkoumání struktury projektu
 
-Podívejme se, co nám azd vytvořil:
+Podívejme se, co pro nás azd vytvořilo:
 
 ```bash
 # View the project structure
@@ -128,7 +135,7 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Klíčové soubory k pochopení
+### Klíčové soubory, kterým je třeba porozumět
 
 **azure.yaml** – Srdce vašeho projektu azd:
 ```bash
@@ -142,11 +149,11 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## Krok 3: Přizpůsobte svůj projekt (volitelné)
+## Krok 3: Přizpůsobení projektu (Volitelné)
 
-Před nasazením můžete aplikaci upravit:
+Před nasazením můžete aplikaci přizpůsobit:
 
-### Upravte frontend
+### Úprava frontendu
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -158,7 +165,7 @@ Proveďte jednoduchou změnu:
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Nakonfigurujte proměnné prostředí
+### Konfigurace proměnných prostředí
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Tyto dvě vlastní hodnoty demonstrují pouze lokální úložiště. Základní šablona nekonzumuje `WEBSITE_TITLE` ani `API_VERSION`, takže aplikaci nemění. Výše explicitní zdrojová úprava mění zobrazený název.
+Tyto dvě vlastní hodnoty ukazují pouze místní ukládání. Standardní šablona nepoužívá `WEBSITE_TITLE` ani `API_VERSION`, takže aplikaci nemění. Výslovná úprava zdrojového kódu výše mění zobrazený název.
 
 ## Krok 4: Nasazení do Azure
 
-Teď ta vzrušující část – nasadit vše do Azure!
+A teď to nejzajímavější – nasaďte vše do Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### Co se během nasazení děje?
+### Co se děje během nasazování?
 
-Workflow provádí provisioning infrastruktury a balíčkuje/nasazuje kód. Přesné pořadí lze upravit pomocí `workflows.up` v `azure.yaml`; tato šablona definuje provisioning následovaný nasazením. Nespoléhejte se na univerzální pořadí fází pro každou šablonu.
+Pracovní postup zřizuje infrastrukturu a připravuje balíčky/nasazuje kód. Přesné pořadí lze upravit pomocí `workflows.up` v `azure.yaml`; tato šablona určuje nejprve zřízení a poté nasazení. Nepředpokládejte, že všechny šablony mají stejné univerzální pořadí fází.
 
 ### Očekávaný výstup
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Krok 5: Otestujte svou aplikaci
+## Krok 5: Testování aplikace
 
 ### Přístup k aplikaci
-Klikněte na URL adresu z výstupu nasazení nebo ji získejte kdykoli:
+Klikněte na adresu URL uvedenou ve výstupu nasazení nebo ji kdykoli získejte příkazem:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Otestujte aplikaci Todo
-1. **Přidejte položku todo** – klikněte na „Add Todo“ a zadejte úkol
-2. **Označte jako dokončené** – označte splněné položky
-3. **Smažte položky** – odstraňte tody, které již nepotřebujete
+### Testování aplikace Todo
+1. **Přidání úkolu** – Klikněte na „Add Todo“ a zadejte úkol
+2. **Označení jako dokončené** – Zaškrtněte dokončené úkoly
+3. **Odstranění položek** – Odeberte úkoly, které už nepotřebujete
 
-### Sledujte aplikaci
+### Monitorování aplikace
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -232,7 +239,7 @@ azd monitor --live
 
 ### ✅ Ověřte nasazení
 
-Než půjdete dál, projděte krátký kontrolní seznam, abyste potvrdili, že vše skutečně funguje – nedomnívejte se, že „nasazení uspělo“ znamená „aplikace funguje“:
+Než budete pokračovat, projděte tento krátký kontrolní seznam a ověřte, že vše skutečně funguje – nepředpokládejte, že „nasazení proběhlo úspěšně“ znamená „aplikace funguje“:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,19 +254,19 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Nasazení je ověřené, pokud:**
-- ✅ `azd show` vypisuje dostupné URL koncového bodu
-- ✅ URL se v prohlížeči otevře bez chyb
-- ✅ Základní funkce fungují (přidání/dokončení/smazání todo)
-- ✅ `azd monitor --logs` ukazuje příchod požadavků bez neočekávaných chyb
+**Nasazení je ověřeno, když:**
+- ✅ `azd show` zobrazí dosažitelnou adresu URL koncového bodu
+- ✅ Adresa URL se v prohlížeči otevře bez chyb
+- ✅ Klíčové funkce fungují (přidání/dokončení/odstranění úkolu)
+- ✅ `azd monitor --logs` zobrazuje příchozí požadavky bez neočekávaných chyb
 
-Pokud některá kontrola selže, přejděte do [Kapitoly 7: Řešení problémů](../chapter-07-troubleshooting/README.md).
+Pokud některá kontrola selže, přejděte na [Kapitola 7: Řešení problémů](../chapter-07-troubleshooting/README.md).
 
-## Krok 6: Proveďte změny a znovu nasaďte
+## Krok 6: Provedení změn a opětovné nasazení
 
-Proveďme změnu a uvidíme, jak snadno lze aktualizovat:
+Proveďme změnu a podívejme se, jak snadno lze aplikaci aktualizovat:
 
-### Upravte API
+### Úprava rozhraní API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
@@ -271,7 +278,7 @@ Přidejte vlastní hlavičku odpovědi:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Nasadit pouze změny kódu
+### Nasazení pouze změn kódu
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -281,7 +288,7 @@ azd deploy
 
 ## Krok 7: Správa více prostředí
 
-Vytvořte staging prostředí pro testování změn před produkcí:
+Vytvořte přípravné prostředí a otestujte změny před produkčním nasazením:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Krok 8: Úklid zdrojů
+## Krok 8: Vyčištění prostředků
 
-Až skončíte s experimentováním, očistěte zdroje, abyste se vyhnuli dalším poplatkům:
+Až skončíte s experimentováním, proveďte vyčištění, abyste předešli průběžným poplatkům:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,23 +329,23 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasická aplikace vs. AI-aplikace: stejný workflow
+## Klasická aplikace vs. aplikace s AI: stejný pracovní postup
 
-Právě jste nasadili tradiční webovou aplikaci. Co když byste chtěli nasadit AI-aplikaci – například chat aplikaci založenou na modelech Microsoft Foundry?
+Právě jste nasadili tradiční webovou aplikaci. Co kdybyste ale chtěli nasadit aplikaci využívající AI – například chatovací aplikaci založenou na modelech Microsoft Foundry?
 
-Dobrá zpráva: **workflow je totožné.**
+Dobrá zpráva: **pracovní postup je totožný.**
 
-| Krok | Klasická todo aplikace | AI Chat aplikace |
+| Krok | Klasická aplikace Todo | Chatovací aplikace s AI |
 |------|-----------------|-------------|
 | Inicializace (prázdný adresář) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Autentizace | `azd auth login` | `azd auth login` |
+| Ověření | `azd auth login` | `azd auth login` |
 | Nasazení | `azd up` | `azd up` |
-| Monitoring | `azd monitor` | `azd monitor` |
-| Úklid | `azd down --force --purge` | `azd down --force --purge` |
+| Monitorování | `azd monitor` | `azd monitor` |
+| Vyčištění | `azd down --force --purge` | `azd down --force --purge` |
 
-Příkazy životního cyklu jsou stejné, ale předpoklady se liší. AI šablona může vyžadovat přístup k modelu, regionální kvóty, ingestování dat a další konfiguraci. Přečtěte si její README před nasazením; `azd up` nemůže dodat chybějící oprávnění ani kvóty.
+Příkazy životního cyklu jsou stejné, ale předpoklady se liší. Šablona AI může vyžadovat přístup k modelu, kvótu pro danou oblast, příjem dat a další konfiguraci. Před nasazením si přečtěte její README; `azd up` nemůže zajistit chybějící oprávnění ani kvótu.
 
-To je základní princip azd: **jeden workflow, jakýkoli workload.** Dovednosti, které jste si procvičili v tomto tutoriálu – inicializace, nasazení, monitoring, přenasazení a úklid – platí stejně pro AI aplikace i agenty.
+To je základní princip azd: **jeden pracovní postup pro libovolnou úlohu.** Dovednosti, které jste si v tomto kurzu procvičili – inicializace, nasazování, monitorování, opětovné nasazování a čištění – platí stejně i pro aplikace a agenty AI.
 
 ---
 
@@ -347,15 +354,15 @@ To je základní princip azd: **jeden workflow, jakýkoli workload.** Dovednosti
 Gratulujeme! Úspěšně jste:
 - ✅ Inicializovali projekt azd ze šablony
 - ✅ Prozkoumali strukturu projektu a klíčové soubory
-- ✅ Nasadili full-stack aplikaci do Azure
-- ✅ Provedli změny v kódu a znovu nasadili
+- ✅ Nasadili do Azure plnohodnotnou aplikaci
+- ✅ Provedli změny kódu a aplikaci znovu nasadili
 - ✅ Spravovali více prostředí
-- ✅ Uklidili zdroje
+- ✅ Vyčistili prostředky
 
-## 🎯 Cvičení pro ověření dovedností
+## 🎯 Cvičení k ověření dovedností
 
-### Cvičení 1: Nasadit jinou šablonu (15 minut)
-**Cíl**: Ukázat zvládnutí inicializace azd a workflow nasazení
+### Cvičení 1: Nasazení jiné šablony (15 minut)
+**Cíl**: Prokázat zvládnutí příkazů azd init a pracovního postupu nasazení
 
 ```bash
 # Try Python + MongoDB stack
@@ -373,12 +380,12 @@ azd down --force --purge
 
 **Kritéria úspěchu:**
 - [ ] Aplikace se nasadí bez chyb
-- [ ] Je možné se dostat na URL aplikace v prohlížeči
-- [ ] Aplikace správně funguje (přidání/odebrání tod)
-- [ ] Všechny zdroje jsou úspěšně uklizeny
+- [ ] K adrese URL aplikace lze přistoupit v prohlížeči
+- [ ] Aplikace funguje správně (přidání/odebrání úkolů)
+- [ ] Všechny prostředky byly úspěšně vyčištěny
 
 ### Cvičení 2: Přizpůsobení konfigurace (20 minut)
-**Cíl**: Procvičit ukládání hodnot lokálního prostředí bez záměny za runtime konfiguraci
+**Cíl**: Procvičit ukládání místních hodnot prostředí a nezaměňovat je za konfiguraci běhového prostředí
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -400,12 +407,12 @@ azd env get-value APP_TITLE
 
 **Kritéria úspěchu:**
 - [ ] Vlastní prostředí bylo úspěšně vytvořeno
-- [ ] Proměnné prostředí jsou nastaveny a dostupné
-- [ ] `azd env get-value APP_TITLE` vypisuje `My Custom Todo App`
-- [ ] Dokážete vysvětlit, proč tyto hodnoty v základní aplikaci nemění nic, pokud je kód/infrastruktura nekonzumují
+- [ ] Proměnné prostředí jsou nastavené a lze je načíst
+- [ ] `azd env get-value APP_TITLE` vypíše `My Custom Todo App`
+- [ ] Dokážete vysvětlit, proč tyto hodnoty nezmění standardní aplikaci, pokud je nepoužívá kód/nebo infrastruktura
 
-### Cvičení 3: Workflow více prostředí (25 minut)
-**Cíl**: Ovládnout správu prostředí a nasazovací strategie
+### Cvičení 3: Pracovní postup s více prostředími (25 minut)
+**Cíl**: Zvládnout správu prostředí a strategie nasazení
 
 ```bash
 # Create dev environment
@@ -441,28 +448,28 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Kritéria úspěchu:**
-- [ ] Byla vytvořena dvě prostředí s rozdílnou konfigurací
+- [ ] Byla vytvořena dvě prostředí s různými konfiguracemi
 - [ ] Obě prostředí byla úspěšně nasazena
-- [ ] Mezi prostředími lze přepínat pomocí `azd env select`
-- [ ] Proměnné prostředí se liší mezi prostředími
-- [ ] Obě prostředí byla úspěšně uklizena
+- [ ] Lze přepínat mezi prostředími pomocí `azd env select`
+- [ ] Proměnné prostředí se v jednotlivých prostředích liší
+- [ ] Obě prostředí byla úspěšně vyčištěna
 
 ## 📊 Váš pokrok
 
-**Investovaný čas**: ~60–90 minut  
-**Získané dovednosti:**
-- ✅ Inicializace projektu na základě šablon
-- ✅ Provisioning Azure zdrojů
-- ✅ Workflow nasazení aplikace
+**Věnovaný čas**: ~60–90 minut  
+**Získané dovednosti**:
+- ✅ Inicializace projektů ze šablon
+- ✅ Zřizování prostředků Azure
+- ✅ Pracovní postupy nasazování aplikací
 - ✅ Správa prostředí
 - ✅ Správa konfigurace
-- ✅ Úklid zdrojů a správa nákladů
+- ✅ Čištění prostředků a správa nákladů
 
-**Další úroveň**: Jste připraveni na [Průvodce konfigurací](../chapter-03-configuration/configuration.md) pro naučení pokročilých konfiguračních vzorů!
+**Další úroveň**: Jste připraveni na [Průvodce konfigurací](../chapter-03-configuration/configuration.md) a seznámení s pokročilými vzory konfigurace!
 
 ## Řešení běžných problémů
 
-### Chyby autentizace
+### Chyby ověřování
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Konflikty názvů zdrojů
+### Konflikty názvů prostředků
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Problémy s portem/sítí
+### Porty/Problémy se sítí
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,20 +505,20 @@ netstat -an | grep :3100
 
 ## Další kroky
 
-Teď, když jste dokončili první projekt, prozkoumejte tyto pokročilé témata:
+Po dokončení prvního projektu si prohlédněte tato pokročilá témata:
 
-### 1. Přizpůsobte infrastrukturu
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
+### 1. Přizpůsobení infrastruktury
+- [Infrastruktura jako kód](../chapter-04-infrastructure/provisioning.md)
 - [Přidání infrastruktury databáze](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Nastavte CI/CD
-- [Průvodce nasazením](../chapter-04-infrastructure/deployment-guide.md) – kompletní workflow CI/CD
-- [Dokumentace Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – konfigurace pipeline
+### 2. Nastavení CI/CD
+- [Průvodce nasazením](../chapter-04-infrastructure/deployment-guide.md) – Kompletní pracovní postupy CI/CD
+- [Dokumentace Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Konfigurace kanálu
 
-### 3. Nejlepší postupy pro produkci
-- [Průvodce nasazením](../chapter-04-infrastructure/deployment-guide.md) – bezpečnost, výkon a monitoring
+### 3. Osvědčené postupy pro produkční prostředí
+- [Průvodce nasazením](../chapter-04-infrastructure/deployment-guide.md) – Zabezpečení, výkon a monitorování
 
-### 4. Prozkoumejte další šablony
+### 4. Prozkoumání dalších šablon
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -529,31 +536,31 @@ azd init --template todo-python-mongo .
 
 ### Výukové materiály
 - [Dokumentace Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure dobře navržený rámec](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Centrum architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Rámec Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Komunita a podpora
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Azure Developer CLI na GitHubu](https://github.com/Azure/azure-dev)
+- [Komunita vývojářů Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Šablony a příklady
 - [Oficiální galerie šablon](https://azure.github.io/awesome-azd/)
-- [Příspěvky komunitních šablon](https://github.com/Azure/awesome-azd)
-- [Zdroj šablony Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Příspěvky komunity se šablonami](https://github.com/Azure/awesome-azd)
+- [Zdrojový kód šablony Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Gratulujeme k dokončení vašeho prvního projektu azd!** Nyní jste připraveni s jistotou vytvářet a nasazovat skvělé aplikace na Azure.
+**Gratulujeme k dokončení prvního projektu azd!** Nyní jste připraveni s jistotou vytvářet a nasazovat úžasné aplikace v Azure.
 
 ---
 
-**Navigace kapitolou:**
-- **📚 Domů kurzu**: [AZD pro začátečníky](../../README.md)
-- **📖 Aktuální kapitola**: Kapitola 1 - Základy a rychlý start
+**Navigace v kapitole:**
+- **📚 Domovská stránka kurzu**: [AZD pro začátečníky](../../README.md)
+- **📖 Aktuální kapitola**: Kapitola 1 – Základy a rychlý start
 - **⬅️ Předchozí**: [Instalace a nastavení](installation.md)
-- **➡️ Další**: [Přines si vlastní aplikaci](bring-your-own-app.md)
-- **🚀 Další kapitola**: [Kapitola 2: AI-first vývoj](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Další**: [Použijte vlastní aplikaci](bring-your-own-app.md)
+- **🚀 Další kapitola**: [Kapitola 2: Vývoj s AI na prvním místě](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

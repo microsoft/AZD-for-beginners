@@ -14,11 +14,11 @@ Postoje **četiri uzorka aplikacija** i **jedna infrastruktura za podizanje**:
 
 | Primjer | Lokalna implementacija | Fokus učenja | Razina |
 |---|---|---|---|
-| [Jednostavni Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Postavljanje kontejnera, probe, zapisi | Početnik |
-| [Mikroservisi s dvije usluge](../../../examples/container-app/microservices) | Node.js gateway i Python servis samo za čitanje, Dockerfiles, Bicep, `azure.yaml` | Interna HTTPS komunikacija, neovisno skaliranje | Srednja razina |
-| [Aplikacija s bazom podataka](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL povezivost, inicijalizacija, zapisi | Srednja razina |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Lokalni Python CLI, Azure OpenAI i Key Vault Bicep, samo infrastruktura `azure.yaml` | Provisioniranje modela, povijest chata, procjene tokena | Srednja razina |
-| [Maloprodajna infrastruktura](../../../examples/retail-multiagent-arm-template) | ARM predložak, parametri, Bash skripta za postavljanje; **samo hello-world kontejneri** | Infrastruktura za buduću aplikaciju s više agenata | Napredno |
+| [Jednostavan Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Implementacija spremnika, probe, zapisnici | Početna |
+| [Mikroservisi s dvije usluge](../../../examples/container-app/microservices) | Node.js pristupnik i Pythonova usluga proizvoda samo za čitanje, Dockerfileovi, Bicep, `azure.yaml` | Interna HTTPS komunikacija, neovisno skaliranje | Srednja |
+| [Aplikacija baze podataka](../../../examples/database-app) | Flask API za čitanje, Azure SQL, App Service, Bicep, `azure.yaml` | Povezivanje sa SQL-om, inicijalizacija, zapisnici | Srednja |
+| [Razgovor uz Azure OpenAI](../../../examples/azure-openai-chat) | Lokalni Python CLI, Foundry račun bez lozinke/projekt/model Bicep, samo infrastruktura `azure.yaml` | Provjera autentičnosti Entra, v1 Responses, povijest razgovora | Srednja |
+| [Maloprodajna infrastruktura](../../../examples/retail-multiagent-arm-template) | ARM predložak, parametri, Bash skripta za implementaciju; **samo spremnici hello-world** | Infrastruktura za buduću aplikaciju s više agenata | Napredna |
 
 Scenarij [maloprodaje](retail-scenario.md) je **arhitektonski nacrt**, a ne
 potpuna implementacija više-agenta. Nema koda za maloprodajnog agenta, sučelja za chat,
@@ -27,6 +27,20 @@ ili produkcijskog osnaživanja. Sve to mora biti dizajnirano, izgrađeno i testi
 
 Pregled [mikrousloga](microservices/README.md) vodi do pokretljivog
 uzorka s dvije usluge; to nije još jedan direktorij za implementaciju.
+
+## Što je validirano
+
+Ovaj [zapis o validaciji od 10. prosinca 2026.](VALIDATION.md) navodi točne provjere
+za svaku lokalnu aplikaciju koja koristi azd 1.40.2. One uključuju stvarne HTTP provjere,
+pozive modela bez lozinke, postojanost podataka u SQL-u i provjere upravljanog identiteta te
+telemetriju između servisa gdje je implementirana. Aplikacija za razgovor ostaje
+lokalni CLI koji poziva Azure, a ne hostirana web-aplikacija.
+
+Retail ima potvrde uspješnog zaključivanja za inventar i generiranja vektorskih ugradnji, ali njegov
+potpuni kostur za više regija i dalje je blokiran, a nije isporučena funkcionalna aplikacija agenta.
+Uspješno prolazi i potpuna izrada slike dev-containera, uz dokumentirano
+zadano ograničenje mrežnog pristupa paketima nakon stvaranja. Tretirajte izgradnju iz izvornog koda, izradu slike
+kao različite rezultate od provjere aktivne usluge i potpune implementacije na Azureu.
 
 ## Preporučeni put učenja
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Očekivano: HTTP 200 i JSON koji sadrži `"status": "healthy"`.
 Potreban je pokrenut Docker za lokalnu izgradnju kontejnera.
 
-Za chat, slijedite [chat README](azure-openai-chat/README.md): koristite
-`azd provision`, učitajte API ključ iz Key Vaulta u trenutnu ljusku, instalirajte
-`src/requirements.txt` i pokrenite `python src/chat.py`. Ne postoji usluga hostanog chata.
+Za chat slijedite [README za chat](azure-openai-chat/README.md): upotrijebite
+`azd provision`, učitajte netajne izlazne podatke za krajnju točku/implementaciju, prijavite se pomoću
+Azure CLI, instalirajte `src/requirements.txt`i pokrenite `python src/chat.py`.
+Ne postoji hostana usluga za chat niti API ključ koji treba dohvatiti.
 
 Za maloprodaju koristite [ARM vodič](retail-multiagent-arm-template/README.md).
 On nema `azure.yaml` i **se ne implementira niti briše** pomoću `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Njihovi održavatelji su odgovorni za upute za postavljanje, implementaciju, ovi
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Primjer konverzacijskog AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java mikrousluge |
 
+**Status uzvodnih izvora provjeren je 10. prosinca 2026.:** četiri `todo-*` repozitorija
+i `contoso-chat` u ovoj tablici su **arhivirani**. Zadržite ih samo kao povijesne
+reference, a ne kao trenutačne početne točke za implementaciju. Ostalih pet repozitorija
+nisu arhivirani. Prikvačeni [naknadni zapis](VALIDATION.md#external-source-pins-and-validation-scope)
+bilježi 11 dovršenih provjera izgradnje komponenti/i testiranja od ukupno 20, uključujući alternativne javne prijenose paketa
+Devet jedinica ostaje blokirano; nijedna od ovih vanjskih
+aplikacija nije dobila novu implementaciju na Azureu tijekom ove revizije.
+
 Otkrijte više projekata u [AZD galeriji predložaka](https://azure.github.io/awesome-azd/).
 Nemojte pretpostavljati da vanjski projekt podržava `azd` bez provjere aktualnog README-a.
 
@@ -127,9 +150,11 @@ Za četiri AZD uzorka, pokrenite ovo **iz direktorija odabranog uzorka**:
 azd down
 ```
 
-Pregledajte upit za brisanje. Za maloprodaju obrišite samo dediciranu grupu resursa
-koju ste kreirali, prateći upute u ARM vodiču. Provjerite Azure Cost Management
-nakon čišćenja; podaci za naplatu mogu stići naknadno.
+Pregledajte upit za brisanje. Za maloprodajno okruženje izbrišite samo namjensku grupu resursa
+koju ste stvorili, prema uputama u njezinu ARM vodiču. Provjerite Azure Cost Management
+nakon čišćenja; podaci o naplati mogu stići kasnije. Provjerite je li brisanje dovršeno,
+a ne samo poslano. Nemojte uklanjati ponovno upotrijebljene projekte Foundry ni trajno izbrisati
+stavke koje su prethodno meko izbrisane bez zasebne provjere vlasništva i izričitog odobrenja.
 
 ## Doprinos
 

@@ -1,216 +1,153 @@
-# Azure OpenAI 聊天 — 本機 CLI 及 AZD 基礎架構
+# 無密碼 Azure OpenAI 聊天
 
-**程度:** 中級 · **時間:** 包括設定需時 35–60 分鐘
+此中級範例會建立一個 **專用的 Microsoft Foundry 帳戶、專案
+及模型部署**, 然後在你的電腦上執行 Python 聊天 CLI。此範例使用
+Microsoft Entra 登入及 OpenAI **v1 Responses API**. 不需要 API 金鑰、密碼、
+Key Vault 秘密，或代管聊天應用程式。
 
-此範例會佈建一個 **Azure OpenAI 資源及 Key Vault**, 然後在你的電腦上執行
-互動式 Python 聊天 CLI **。**. 此範例不會託管網頁應用程式
-，亦不會建立 Container App。預設模型為 `gpt-4.1`，版本 `2025-04-14`，
-`GlobalStandard` 部署容量為 20。佈建前，請查看所選區域目前的可用性及配額
-；模型生命週期日期可能會變更。
+預設值為 `gpt-6.1-sol`，版本 `2026-09-29`, `GlobalStandard`，容量為 10。
+Azure 模型目錄於 `GenerallyAvailable` 在美國東部 2 區列出此版本
+截至 2026 年 12 月 10 日。可用性及配額視乎你的訂用帳戶而定。部署前請查看
+最新目錄及 [模型生命週期指引](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+；請勿選用已棄用或已退役的版本。
 
-## 學習目標
+## 你將學到的內容
 
-- 使用 Bicep 及 azd 佈建模型基礎架構。
-- 從 Key Vault 擷取 API 金鑰，不將其放入部署輸出。
-- 傳送 Chat Completions 要求並維護對話記錄。
-- 理解 token 數量及成本估算的限制。
+- 使用 azd/Bicep。
+- 授予已登入的身分 `Cognitive Services OpenAI User` 存取權。
+- 使用自動權杖重新整理，而不在應用程式中儲存認證。
+- 在本機保留對話記錄，並解讀用量，而不捏造費用。
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-此範例沒有受控識別執行階段整合、多區域容錯移轉、自訂
-速率限制器、串流模式或託管運算。OpenAI SDK
-遇上可重試的失敗時最多會重試兩次；CLI 會回報其餘錯誤。
 
 ## 先決條件
 
-- 目前最新穩定版 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (截至審閱時已發佈的版本：1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (建議使用 3.11) 及虛擬環境。
-- 具備建立 Cognitive Services 及 Key Vault
-  資源、部署模型和讀取保存庫秘密權限的 Azure 訂閱。
-- 區域可用性及 `GlobalStandard` 配額 `gpt-4.1`。存取要求
-  視乎訂閱及功能而定；審批時間並無保證。
+使用目前穩定版的 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(已檢查的版本： **1.40.2**)、Azure CLI 及 Python **3.11+**. 執行
+部署的人員必須獲准建立 Foundry 資源、模型部署及
+角色指派。推論使用已登入的身分，而非僅憑資源管理
+權限。
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-這些是不同的驗證工作階段。執行以下命令前，請在兩個
-工具中選取相同的訂閱。
+為每個工具選取目標訂用帳戶。請勿將權杖或帳戶
+詳情複製到原始碼、螢幕截圖、問題報告或 PR 描述中。
 
-## 快速開始 (Bash)
+## 部署及執行
 
-請在儲存庫根目錄執行：
+在儲存庫根目錄初始化範例環境：
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-選擇支援的區域。佈建時會建立資源群組、OpenAI 帳戶、
-模型部署、Key Vault 及 `openai-endpoint`/`openai-api-key` 秘密。
-無 <strong>服務需要部署</strong> 。 `azure.yaml`.
+接受前請檢視資源及角色指派的變更。此範例沒有
+應用程式服務會由 `azure.yaml`; `azd provision` 建立基礎設施。
+專案名稱為 `chat-learning` 位於新建立的帳戶內。
 
-載入非秘密輸出，並將秘密擷取至目前的殼層：
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-在 PowerShell 中，使用 `.\.venv\Scripts\Activate.ps1` 啟用，並以
-設定環境變數 `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(，模型亦以相同方式設定)。使用
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-擷取 API 金鑰。 `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` 先設定。
+**PowerShell:**
 
-不要列印、提交或將 API 金鑰貼到問題報告中。CLI 會讀取程序
-環境變數；不會 <strong>自行</strong> 擷取 Key Vault 秘密或載入 `.env` 檔案。
-`config.py` 會在啟動時驗證端點、token 限制及溫度。
-
-預期輸出 (內容及用量會有所不同):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-命令： `stats` 顯示總計， `clear` 清除對話記錄，而
-`quit`/`exit` 則 `--stream`, `--show-tokens`, `tokens`,
-或 `cost` 結束工作階段。
+預期結果：會顯示模型名稱及權杖上限，然後是 `You:`。請提出一個
+簡短的問候。成功的回應會包含文字及非零的權杖數量。
+SDK 使用 `DefaultAzureCredential` 並會自動重新整理權杖。
+帳戶已停用本機金鑰驗證。
 
-## 驗證部署
+指令： `stats`, `clear`，以及 `quit`/`exit`. `clear` 會移除對話記錄
+但保留工作階段用量總數。請求會設定 `store=False`；應用程式
+只會在記憶體中保留其記錄。這並不保證服務端不會記錄
+或保留資料：請查閱服務的資料處理政策。
 
-載入上述殼層變數後：
+## 配置及費用
+
+| 執行階段變數 | 含義 |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | 必填的 HTTPS 資源端點，不含 API 路徑 |
+| `AZURE_OPENAI_MODEL` | 部署名稱；預設值為 `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | 包含推理內容的輸出上限；預設值為 4096，範圍為 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 可選的每 1,000 個輸入權杖美元費率 |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 可選的每 1,000 個輸出權杖美元費率 |
+
+設定 <strong>兩項</strong> 價格，或兩者皆不設定。若未設定，CLI 會回報 `not configured`,
+而非容易誤導的零美元估算。費率絕不會根據部署
+名稱推斷。已設定的估算不會計及快取輸入折扣、SKU/區域
+差異、重試或稅項；請核實 [最新價格](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+如要選擇其他目前可用的模型，請變更 `openAIModelName`, `openAIModelVersion`,
+及 `openAICapacity` 在 `infra/main.bicep`中檢查目錄生命週期/SKU/配額，並
+重新佈建。執行階段模型變數只會選取現有部署。
+此範例刻意不設定 temperature，因為並非所有
+推理模型都支援。此範例使用 `max_output_tokens` 而非舊版 `max_tokens`.
+
+## 驗證及疑難排解
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-成功：API 會傳回 HTTP 200，並顯示 `choices[0].message.content` 及 `usage`;
-保存庫會列出 `openai-api-key` 及 `openai-endpoint`。ARM 部署成功
-本身並不能驗證推論功能。
+這些是模擬的迴歸測試，並非雲端推論的證明。請在佈建後執行 CLI，以驗證即時推論。透過要求模型記住
+來測試上下文，然後詢問你提供的字詞。
+`cedar`模型措辭可能有所不同。
 
-## 檔案及設定
+- **403:** 檢查已登入的租用戶及 `Cognitive Services OpenAI User` 角色；
+  新的角色指派可能需要數分鐘才會生效。
+- **404:** 檢查端點、部署名稱、模型狀態及所選環境。
+- **429:** 等待並確認區域配額。失敗的回合不會加入本機記錄。
+- **回應不完整:** 提高輸出權杖預算，或檢查內容篩選器。
+- **對話過長:** 使用 `clear`；此範例不會裁剪上下文。
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+本範例為教學用途啟用了公用端點。建立代管服務前，請加入應用程式驗證、網絡
+控制、評估、監察及持久化功能。
+此專案不會部署代理程式、自動故障轉移或生產環境強化措施。
 
-如要變更已佈建的模型/版本/容量，請編輯
-`infra/main.bicep` 中的預設值，並執行 `azd provision`。設定 `AZURE_OPENAI_MODEL` 只會在你的
-殼層中選取一個 <strong>現有部署名稱</strong>; ，不會部署另一個模型。
+## 清理
 
-| 執行階段變數 | 預設值 / 來源 |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | 必需；azd 非秘密輸出 |
-| `AZURE_OPENAI_API_KEY` | 必需；從 Key Vault 擷取 |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`；Azure 部署名稱 |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (驗證範圍為 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (範圍為 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 美元；未快取輸入的示例費率 |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 美元；輸出的示例費率 |
-
-## 成本及安全限制
-
-成本顯示是 <strong>估算值</strong>, ，並非 Azure 帳單。計算方式是將 API token
-用量乘以設定的費率，且不計入快取輸入折扣、
-區域/SKU 差異、稅項、價格變動或失敗後/重試的呼叫。
-使用其他模型或 SKU 時，請覆寫 <strong>兩項費率</strong> ，並核實目前的
-[Azure OpenAI 定價](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-舉例而言，以預設費率計算，100 個要求各使用 500 個未快取輸入 token 及 200 個輸出 token，
-費用為 `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault 操作及/儲存會另行收費。每個 $50/月
-不會有此本機 CLI 的固定費用，範本亦不會託管運算資源。
-
-保存庫會使用存取原則授權部署主體；這並非 RBAC 或
-受控識別應用程式範例。此範例使用公用端點及 API 金鑰驗證作教學用途。
-改作生產用途前，請限制權限並加入適當的識別/網絡
-控制。
-
-## 實作練習
-
-### 1. 驗證對話上下文並重設
-
-**開始:** 執行 CLI。 **目標:** 觀察對話記錄。
-說「記住 cedar 這個詞」，然後問「我剛才叫你記住甚麼詞？」
-執行 `stats`；兩輪成功對話應計為兩則往返訊息。
-執行 `clear` 及 `stats`；往返訊息數應為零 (，但 token 總數會保留).
-模型的確切措辭並非固定。
-
-### 2. 更改回應限制
-
-**開始:** 退出 CLI，但保留同一個殼層。
-執行 `export AZURE_OPENAI_MAX_TOKENS=100`，重新啟動 `python src/chat.py`，然後要求
-簡短解釋 azd。檢查橫幅是否顯示 100。
-使用 `unset AZURE_OPENAI_MAX_TOKENS`還原。較小的回應限制不會
-減少已傳送的歷史記錄 token。
-
-### 常見問題
-
-- **缺少環境變數:** 佈建不會匯出殼層變數；
-  請重複匯出步驟。開啟新的終端機時需要再次設定。
-- **讀取 Key Vault 時出現 403:** 確認 Azure CLI 訂閱/登入狀態，以及保存庫存取原則中的
-  主體。原則變更可能需要時間才會生效。
-- **推論時出現 404:** 檢查部署名稱、端點及部署狀態。
-- **推論時出現 429:** 等待速率限制重設；確認區域模型配額。
-  CLI 會從記錄中移除失敗的對話輪次，避免重試時重複加入。
-- **上下文長度:** 此範例不會截短過長的對話；請使用 `clear`.
-- **模型不可用/或已停用:** 請查閱目前的模型可用性，並一併更新
-  模型/版本/及 SKU；API 版本與模型版本是不同的設定。
-
-## 清理及後續步驟
+在此範例目錄中，確認前請檢視確切資源：
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vault 軟刪除保留期為七日；清除資源需要另外的權限。
-儲存庫中沒有已提交的測試套件；不要執行不存在的 `pytest tests/` 命令。
-擴充程式碼前，請先加入模擬 API 測試。
+**遷移:** 舊版修訂建立了以 API 金鑰驗證的 OpenAI 帳戶及 Key
+Vault。此修訂會建立另一種無密碼帳戶/專案拓撲。
+使用 <strong>新環境</strong>, 然後另行檢視並移除任何舊環境；
+增量重新部署不會自動刪除舊的 Key Vault/秘密。
 
-[Container 範例](../../../../examples/container-app) · [零售架構藍圖](../retail-scenario.md) ·
-[課程首頁](../../README.md) · [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API 及驗證](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [範例索引](../README.md) · [課程首頁](../../README.md)
 
 ---
 

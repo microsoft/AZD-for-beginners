@@ -1,36 +1,39 @@
-# Poglavje 7: Odpravljanje težav in razhroščevanje
+# 7. poglavje: Odpravljanje težav in razhroščevanje
 
-**📚 Tečaj**: [AZD Za začetnike](../../README.md) | **⏱️ Trajanje**: 1-1,5 ure | **⭐ Kompleksnost**: Vmesno
+**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱Trajanje**: 1–1,5 ure | **⭐ Zahtevnost**: Srednja
 
 ---
 
 ## Pregled
 
-To poglavje vam pomaga diagnosticirati in rešiti pogoste težave pri delu z Azure Developer CLI. Od napak pri nameščanju do specifičnih težav z umetno inteligenco.
+To poglavje vam pomaga diagnosticirati in odpraviti pogoste težave pri delu z Azure Developer CLI. Obravnava vse od napak pri uvajanju do težav, povezanih z umetno inteligenco.
 
-> Navodila za ukaze so preverjena glede na izdano referenco `azd 1.37.2`. Cloud nameščanja niso bila izvedena. Pred uporabo ukazov zamenjajte primere imen virov in ID-jev.
+> **Obseg pregleda:** Navodila za ukaze v tem poglavju so bila preverjena glede na `azd 1.37.2`
+> novembra. Ločeno [preverjanje decembrskega vzorca](../../examples/VALIDATION.md)
+> uporablja `azd 1.40.2` in beleži dejanske napake storitev ter njihove omejitve.
+> Zamenjajte primere imen virov in ID-jev; nikoli ne objavite neobdelanih zasebnih diagnostičnih podatkov.
 
-## Cilji učenja
+## Učni cilji
 
-Z dokončanjem tega poglavja boste:
-- Diagnosticirali pogoste napake pri nameščanju AZD
-- Odpravljali težave z avtentikacijo in dovoljenji
-- Reševali težave s povezljivostjo AI storitev
-- Uporabljali Azure Portal in CLI za odpravljanje težav
+Po koncu tega poglavja boste znali:
+- diagnosticirati pogoste napake pri uvajanju z AZD
+- odpravljati težave z avtentikacijo in dovoljenji
+- odpraviti težave s povezljivostjo storitev umetne inteligence
+- uporabljati Azure Portal in CLI za odpravljanje težav
 
 ---
 
 ## 📚 Lekcije
 
 | # | Lekcija | Opis | Čas |
-|---|---------|-------|-----|
-| 1 | [Pogoste težave](common-issues.md) | Pogosto srečane težave | 30 min |
-| 2 | [Vodnik za razhroščevanje](debugging.md) | Strategije razhroščevanja korak za korakom | 45 min |
-| 3 | [Odpravljanje težav z AI](ai-troubleshooting.md) | Težave specifične za AI | 30 min |
+|---|--------|-------------|------|
+| 1 | [Pogoste težave](common-issues.md) | Pogosto naletene težave | 30 min |
+| 2 | [Vodnik za razhroščevanje](debugging.md) | Strategije za razhroščevanje po korakih | 45 min |
+| 3 | [Odpravljanje težav z umetno inteligenco](ai-troubleshooting.md) | Težave, značilne za umetno inteligenco | 30 min |
 
 ---
 
-## 🚨 Hitre rešitve
+## 🚨 Hitri popravki
 
 ### Težave z avtentikacijo
 ```bash
@@ -43,15 +46,15 @@ az login
 azd auth login --check-status
 ```
 
-### Napake pri nameščanju
+### Napake pri zagotavljanju virov
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Konflikti virov
-Najprej preglejte obstoječe vire in napake nameščanja. Za rešitev konflikta imen ne brišite skupnega ali produkcijskega okolja. Za **novo začasno okolje** uporabite edinstveno ime:
+### Spori med viri
+Najprej preglejte obstoječi vir in napake pri uvajanju. Zaradi spora glede poimenovanja ne brišite okolja v skupni rabi ali produkcijskega okolja. Za **novo okolje, namenjeno odstranitvi**, uporabite enolično ime:
 
 ```bash
 azd env new different-name
@@ -65,24 +68,24 @@ az vm list-usage --location eastus --output table
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Spreminjanje `AZURE_LOCATION` ne premakne obstoječih virov in lahko povzroči konflikte lokacije pri ponovni namestitvi.
+Spreminjanje `AZURE_LOCATION` ne premakne obstoječih virov in lahko pri ponovnem uvajanju povzroči spore glede lokacije.
 
 ---
 
 ## 📋 Referenca kod napak
 
 | Napaka | Vzrok | Rešitev |
-|--------|--------|---------|
+|-------|-------|----------|
 | `AuthenticationError` | Niste prijavljeni | `azd auth login` |
-| `ResourceNotFound` | Manjka vir | Preverite imena virov |
+| `ResourceNotFound` | Manjkajoči vir | Preverite imena virov |
 | `QuotaExceeded` | Omejitve naročnine | Zahtevajte povečanje kvote |
 | `InvalidTemplate` | Napaka v sintaksi Bicep | `az bicep build` |
-| `Conflict` | Vir že obstaja | Uporabite novo ime ali izbrišite |
-| `Forbidden` | Nezadostne pravice | Preverite vloge RBAC |
+| `Conflict` | Vir že obstaja | Uporabite novo ime ali izbrišite vir |
+| `Forbidden` | Nezadostna dovoljenja | Preverite vloge RBAC |
 
 ---
 
-## 🔄 Ponastavitev in Obnova
+## 🔄 Ponastavitev in obnovitev
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,24 +96,24 @@ azd down
 azd up
 ```
 
-Trdi ponastavitev izbriše podatke in lahko spremeni končne točke. Najprej naredite varnostno kopijo in preglejte interaktivne pozive za brisanje. `--force --purge` je primeren samo za začasna okolja, ko je namenjena nepovratna izbris.
+Popolna ponastavitev izbriše podatke in lahko spremeni končne točke. Najprej ustvarite varnostno kopijo in preglejte pozive za interaktivno brisanje. `--force --purge` je primeren samo za okolja, namenjena odstranitvi, kadar nameravate izvesti nepovratno brisanje.
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Poglavje |
-|-------|---------|
-| **Prejšnje** | [Poglavje 6: Pred nameščanjem](../chapter-06-pre-deployment/README.md) |
-| **Naslednje** | [Poglavje 8: Produkcija](../chapter-08-production/README.md) |
+|-----------|---------|
+| **Prejšnje** | [6. poglavje: Pred uvajanjem](../chapter-06-pre-deployment/README.md) |
+| **Naslednje** | [8. poglavje: Produkcija](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Sorodni viri
+## 📖 Povezani viri
 
-- [Preverjanje pred nameščanjem](../chapter-06-pre-deployment/preflight-checks.md)
+- [Preverjanja pred uvajanjem](../chapter-06-pre-deployment/preflight-checks.md)
 - [Vodnik za konfiguracijo](../chapter-03-configuration/configuration.md)
-- [AZD GitHub težave](https://github.com/Azure/azure-dev/issues)
+- [Težave v AZD na GitHubu](https://github.com/Azure/azure-dev/issues)
 
 ---
 

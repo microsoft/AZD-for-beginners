@@ -1,60 +1,60 @@
 # AZD tehisintellekti arendajatele
 
-!!! info "SIHTRÜHM SELLELE TÖÖTOALE"
+!!! info "SELLE TÖÖTOA SIHTRÜHM"
    
-    See töötuba on mõeldud kõigile, kes soovivad luua AI Agentici rakendusi Microsoft Foundryl, kasutades parimaid tööriistu ja töövooge. Töötuba sobib nii algajatele kui ka kogenud arendajatele, kellel on mõningased teadmised Azure’ist, tehisintellekti kontseptsioonidest ja Python-koodist. Enne alustamist vaadake eeltingimused üle.
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
-    **Kestus:** 3-4 tundi  
-    **Tase:** Algaja kuni kesktase  
+    **Duration:** 3-4 hours  
+    **Level:** Beginner to Intermediate  
 
 ---
 
 
-## Eeltingimused
+## Eeldused
 
-- Isiklik GitHub'i konto → [Loo see tasuta](https://github.com/signup)
-- Aktiivne Azure’i konto → [Loo see tasuta](https://aka.ms/free)
-- Tutvumine tehisintellekti kontseptsioonidega, Python-arendusega, käsurea tööriistadega
-- Kogemus VS Code'i ning GitHubi tööriistade ja töövoogudega.
+- Isiklik GitHubi konto → [Loo konto tasuta](https://github.com/signup)
+- Aktiivne Azure’i konto → [Loo konto tasuta](https://aka.ms/free)
+- Teadmised tehisintellekti põhimõtetest, Pythoni arendusest ja käsureatööriistadest
+- Kogemus VS Code’i ning GitHubi tööriistade ja töövoogudega.
 
 ---
 
 ## Õpieesmärgid
 
-Selle töötoa lõpuks oskad sa:
+Töötoa lõpuks oskad järgmist:
 
-- [X] **Töötada Azure Developer CLI-ga** → et hankeid, juurutada ja hallata oma Azure ressursse.
-- [X] **Kasutada AI rakenduste malle** → Microsoft Foundryl AI Agent projektide kiireks alustamiseks.
-- [X] **Konfigureerida malle** → nagu Red Teaming, hindamised, jälgimine ja monitooring.
-- [X] **Lammutada ja uurida** → AZD malle ja töövooge GitHub Copiloti abil.
-- [X] **Kohandada ja uuesti juurutada** → AI Agendi algmall, vastavalt oma kohandatud nõuetele.
+- [X] **Töötada Azure Developer CLI-ga** → Azure’i ressursside ettevalmistamiseks, juurutamiseks ja haldamiseks.
+- [X] **Kasutada tehisintellekti rakenduste malle** → Microsoft Foundry tehisintellekti agentide projektidega kiireks alustamiseks.
+- [X] **Konfigureerida malle** → selliste funktsioonide jaoks nagu Red Teaming, hindamised, jälitamine ja seire
+- [X] **Lahti võtta ja uurida** → AZD malle ja töövooge GitHub Copiloti abil
+- [X] **Kohandada ja uuesti juurutada** → tehisintellekti agendi algmalli vastavalt oma nõuetele
 
 ---
 
-## Töötuba plaan
+## Töötoa kava
 
-Töötuba koosneb moodulitest, millest igaüks sisaldab praktilist laboratoorset harjutust:
+Töötuba koosneb moodulitest, millest igaühe juurde kuulub praktiline laboriharjutus:
 
-1. **Sissejuhatus** - Saage aru, mis on AZD mallid ja kuidas need töötavad
-1. **Valik** - Avastage sobiv “algus” mall oma järgmise AI projekti jaoks
-1. **Kinnitamine** - Juurutage ja uurige malli, et veenduda selle korrektsuses
-1. **Lammutamine** - Võtke mall lahti, et mõista selle komponente ja seadistusi
-1. **Konfiguratsioon** - Õppige aktiveerima ja kasutama erinevaid Microsoft Foundry funktsioone
-1. **Kohandamine** - REhitage rakendus oma andmete ja nõuete alusel
-1. **Lõpetamine** - Õppige infrastruktuuri eemaldama ja pehmo-kustutatud ressursse taastama
+1. **Sissejuhatus** - Saad teada, mis on AZD mallid ja kuidas need töötavad
+1. **Valik** - Leia oma järgmise tehisintellekti projekti jaoks sobiv algmall
+1. **Valideerimine** - Juuruta mall ja uuri seda, et kontrollida, kas see töötab lubatud viisil
+1. **Lahtivõtmine** - Võta mall osadeks, et mõista selle komponente ja konfiguratsiooni
+1. **Konfigureerimine** - Õpi Microsoft Foundry eri funktsioone aktiveerima ja kasutama
+1. **Kohandamine** - Koosta rakendus uuesti, arvestades oma andmeid ja nõudeid
+1. **Eemaldamine** - Õpi taristut kasutusest kõrvaldama ja taastama pehmelt kustutatud ressursse
 
 ---
 
 ## Tagasiside ja probleemid
 
-Uuendame õppekavu aktiivselt, et pakkuda parimat õpikogemust algajatele. Teie tagasisidet hinnatakse.
+Uuendame õppekavu pidevalt, et tagada algajatele parim õpikogemus. Ootame teie tagasisidet.
 
-1. Postitage probleem selles reposis - märgistage see `Workshop` silti kasutades mugavuse huvides.
-1. Liituge Microsoft Foundry Discordiga - ühenduge kaasõppijatega!
+1. Esita selle repo kohta probleem – lisa sellele märge `Workshop` mugavuse huvides.
+1. Liitu Microsoft Foundry Discordi serveriga ja suhtle teiste õppijatega!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Eriestuslausest**:  
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüame tagada täpsust, palun pidage meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles on autoriteetne allikas. Kriitilise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tekkida võivate arusaamatuste või valesti mõistmiste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

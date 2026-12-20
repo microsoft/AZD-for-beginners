@@ -1,39 +1,42 @@
-# Capítulo 6: Planificación y Validación Previa al Despliegue
+# Capítulo 6: Planificación y validación previas a la implementación
 
-**📚 Curso**: [AZD Para Principiantes](../../README.md) | **⏱️ Duración**: 2-4 horas de lectura; tiempo adicional para laboratorios adaptados | **⭐ Complejidad**: Intermedio–Avanzado
+**📚 Curso**: [AZD para principiantes](../../README.md) | **⏱️ Duración**: De 2 a 4 horas de lectura; tiempo adicional para los laboratorios adaptados | **⭐ Complejidad**: Intermedio-avanzado
 
 ---
 
-## Resumen
+## Descripción general
 
-Este capítulo cubre los pasos esenciales de planificación y validación antes de desplegar su aplicación. Aprenda a evitar errores costosos con una planificación adecuada de capacidad, selección de SKU y controles previos.
+Este capítulo abarca los pasos esenciales de planificación y validación que deben realizarse antes de implementar la aplicación. Aprende a evitar errores costosos mediante una planificación adecuada de la capacidad, la selección de SKU y las comprobaciones previas.
 
-> La guía de comandos fue revisada contra la referencia `azd 1.37.2` publicada. No se ejecutaron despliegues en la nube. Las lecciones más largas incluyen fragmentos ilustrativos, no proyectos completos de despliegue local.
+> **Alcance de la revisión:** La guía de comandos del capítulo se revisó comparándola con `azd 1.37.2`
+> en noviembre. Por separado, la [validación de muestra de diciembre](../../examples/VALIDATION.md)
+> usa `azd 1.40.2` y demuestra que las vistas previas y las cuotas no son reservas de capacidad
+> Los fragmentos de lecciones más extensos no son proyectos de implementación completos.
 
-## Objetivos de Aprendizaje
+## Objetivos de aprendizaje
 
-Al completar este capítulo, usted podrá:
-- Ejecutar controles previos antes del despliegue
-- Planificar la capacidad y estimar los requerimientos de recursos
-- Seleccionar SKUs apropiados para optimización de costos
-- Configurar Application Insights para monitoreo
-- Comprender patrones de coordinación multi-agente y sus requisitos de despliegue
+Al completar este capítulo, podrás:
+- Ejecutar comprobaciones previas antes de la implementación
+- Planificar la capacidad y calcular los requisitos de recursos
+- Seleccionar los SKU adecuados para optimizar los costos
+- Configurar Application Insights para la supervisión
+- Comprender los patrones de coordinación multiagente y sus requisitos de implementación
 
 ---
 
 ## 📚 Lecciones
 
-| # | Lección | Descripción | Tiempo |
-|---|---------|-------------|--------|
-| 1 | [Controles Previos](preflight-checks.md) | Validar la configuración antes del despliegue | 15 min |
-| 2 | [Planificación de Capacidad](capacity-planning.md) | Estimar requerimientos de recursos | 20 min |
-| 3 | [Selección de SKU](sku-selection.md) | Elegir niveles de precios adecuados | 15 min |
-| 4 | [Application Insights](application-insights.md) | Configurar monitoreo | 20 min |
-| 5 | [Patrones de Coordinación](coordination-patterns.md) | Diseño avanzado de orquestación multi-agente | 60-75 min |
+| # | Lección | Descripción | Duración |
+|---|--------|-------------|------|
+| 1 | [Comprobaciones previas](preflight-checks.md) | Validar la configuración antes de la implementación | 15 min |
+| 2 | [Planificación de capacidad](capacity-planning.md) | Calcular los requisitos de recursos | 20 min |
+| 3 | [Selección de SKU](sku-selection.md) | Elegir los niveles de precios adecuados | 15 min |
+| 4 | [Application Insights](application-insights.md) | Configurar la supervisión | 20 min |
+| 5 | [Patrones de coordinación](coordination-patterns.md) | Diseño avanzado de orquestación multiagente | 60-75 min |
 
 ---
 
-## 🚀 Inicio Rápido
+## 🚀 Inicio rápido
 
 ```bash
 # Check subscription quotas
@@ -51,50 +54,50 @@ azd env get-values
 
 ---
 
-## ☑️ Lista de Verificación Previa al Despliegue
+## ☑️ Lista de comprobación previa a la implementación
 
 ### Antes de `azd provision`
 
-- [ ] Cuota verificada para la región
-- [ ] SKUs seleccionados apropiadamente
-- [ ] Estimación de costos revisada
-- [ ] Convención de nombres consistente
+- [ ] Verificar la cuota de la región
+- [ ] Seleccionar los SKU adecuados
+- [ ] Revisar la estimación de costos
+- [ ] Mantener una convención de nomenclatura coherente
 - [ ] Seguridad/RBAC configurado
 
 ### Antes de `azd deploy`
 
-- [ ] Variables de entorno establecidas
-- [ ] Secretos en Key Vault
-- [ ] Cadenas de conexión verificadas
-- [ ] Controles de salud configurados
+- [ ] Configurar las variables de entorno
+- [ ] Guardar los secretos en Key Vault
+- [ ] Verificar las cadenas de conexión
+- [ ] Configurar las comprobaciones de estado
 
 ---
 
-## 💰 Guía de Selección de SKU
+## 💰 Guía de selección de SKU
 
 | Carga de trabajo | Desarrollo | Producción |
-|--------------|-------------|-------------|
-| Container Apps | Consumo | Consumo o perfil dedicado de carga, basado en la carga medida |
-| App Service | B1/B2 | P1v3+ |
-| Modelos Azure OpenAI | Tipo de despliegue pago por uso soportado | Pago por uso o rendimiento aprovisionado; depende del modelo/región |
-| Búsqueda AI | Gratis/Básico dentro de límites | Tier Básico o Estándar dimensionado para índice, réplicas y carga de consultas |
+|----------|-------------|------------|
+| Container Apps | Consumo | Consumo o perfil de carga de trabajo dedicado, según la carga medida |
+| App Service | B1/B2 | P1v3 o superior |
+| Modelos de Azure OpenAI | Tipo de implementación de pago por uso compatible | Pago por uso o rendimiento aprovisionado; el modelo/depende de la región |
+| AI Search | Gratis/Básico dentro de los límites | Nivel Básico o Estándar dimensionado según el índice, las réplicas y la carga de consultas |
 
 ---
 
 ## 🔗 Navegación
 
 | Dirección | Capítulo |
-|-----------|----------|
-| **Anterior** | [Capítulo 5: Multi-Agente](../chapter-05-multi-agent/README.md) |
-| **Siguiente** | [Capítulo 7: Resolución de Problemas](../chapter-07-troubleshooting/README.md) |
+|-----------|---------|
+| **Anterior** | [Capítulo 5: Multiagente](../chapter-05-multi-agent/README.md) |
+| **Siguiente** | [Capítulo 7: Solución de problemas](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Guía de Configuración](../chapter-03-configuration/configuration.md)
-- [Guía de Despliegue](../chapter-04-infrastructure/deployment-guide.md)
-- [Problemas Comunes](../chapter-07-troubleshooting/common-issues.md)
+- [Guía de configuración](../chapter-03-configuration/configuration.md)
+- [Guía de implementación](../chapter-04-infrastructure/deployment-guide.md)
+- [Problemas comunes](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

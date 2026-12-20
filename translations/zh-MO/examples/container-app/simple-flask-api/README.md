@@ -1,17 +1,17 @@
 # 簡易 Flask API — Azure Container Apps
 
-**程度：** 初學者 · **時間：** 包含設定約 30–45 分鐘
+**程度:** 初階 · **所需時間:** 包括設定在內約 30–45 分鐘
 
-使用 Azure Developer CLI (azd) 部署 Python Flask CRUD API。包含原始碼、Dockerfile、
-Bicep，及部署參數。這是個 <strong>學習範例</strong>，非生產環境使用的 API。
+使用 Azure Developer CLI 部署 Python Flask CRUD API (azd)。來源程式碼、Dockerfile、
+Bicep 和部署參數均已包含在內。這是一個 <strong>學習範例</strong>, 而非
+可用於生產環境的 API。
 
+## 您將學到
 
-## 你將學習到什麼
-
-- 透過 azd 建置並發佈容器。
-- 配置輸入流量及存活/就緒探針。
-- 驗證 CRUD 回應並檢查應用程式日誌。
-- 理解為何記憶體資料不適用於持久化應用。
+- 使用 azd 建置並發佈容器。
+- 設定 Ingress 和存活探測/及就緒探測。
+- 驗證 CRUD 回應並檢查應用程式記錄。
+- 了解為何記憶體內資料不適合需要持久保存的應用程式。
 
 ```mermaid
 flowchart LR
@@ -20,20 +20,20 @@ flowchart LR
     API -->|stdout| Logs[Container Apps / Log Analytics]
 ```
 
-**重要：** 項目儲存在一個進程中。預設為 **一個 Gunicorn 工作程序，  
-0–1 個副本**，有意避免跨工作程序/副本產生不一致的資料。  
-在重新啟動、更改版本或縮減為零時，項目會遺失。增加副本數  
-需要共用持久性存儲。API 沒有身份驗證或授權。  
+**重要:** 項目儲存在單一程序中。預設為 **一個 Gunicorn 工作程序，
+0–1 個複本**, 刻意避免工作程序之間出現資料不一致/個複本。
+重新啟動、修訂版本變更或縮減至零時，項目會遺失。增加複本數量
+需要共用持久儲存。此 API 沒有驗證或授權功能。
 
-## 前置條件  
+## 先決條件
 
-- [目前穩定版 azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  （評論時間發佈版本：1.37.2）。
-- 用於驗證的 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)。
-- Docker 及其守護進程正在運行；默認本地映像構建需要它。
-- Azure 訂閱、資源創建權限和容器應用區域配額。
-- 用於以下命令的 Bash（或等效的 PowerShell）。
-- 用於可選本地開發的 Python 3.11。
+- [最新穩定版 azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (截至審閱日期 2026-12-10 已驗證的版本：1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 以作驗證。
+- Docker 及正在執行的 Docker daemon；預設的本機映像檔建置需要它。
+- Azure 訂用帳戶、建立資源和指派角色的權限，以及 Container Apps 區域配額。
+- 以下指令需使用 Bash (或同等的 PowerShell 指令).
+- 如要選擇在本機開發，則需使用 Python 3.15。
 
 ```bash
 azd version
@@ -43,11 +43,11 @@ azd auth login
 az login
 ```
 
-CLI 工具有獨立的登錄會話。請在兩者中使用相同的訂閱。
+CLI 工具各自有獨立的登入工作階段。請在兩者中使用相同的訂用帳戶。
 
-## 快速開始
+## 快速入門
 
-從倉庫根目錄開始：
+在存放庫根目錄執行：
 
 ```bash
 cd examples/container-app/simple-flask-api
@@ -59,18 +59,26 @@ API_NAME=$(azd env get-value API_NAME)
 curl --fail-with-body "${API_URL}/health"
 ```
 
-預期：HTTP 200 和包含 `"status":"healthy"`、
-`"service":"simple-flask-api"` 以及當前 UTC 時間戳的 JSON。
-佈建和映像構建通常需要幾分鐘；時間會有所不同。
+預期結果：HTTP 200，並回傳 JSON，其中包含 `"status":"healthy"`,
+`"service":"simple-flask-api"`以及目前的 UTC 時間戳記。
+佈建和建置映像檔通常需時數分鐘；所需時間或有不同。
 
-初始佈建使用一個公用 hello-world 映像，監聽 80 端口。
-`azure.yaml` 選擇 `infra/app/api.bicep` 和其匹配的參數文件來
-部署服務，這會將映像、入口和探針切換到 8000 端口。
+初始佈建會使用在連接埠 80 上接聽的公開 hello-world 映像檔。
+`azure.yaml` 會選取 `infra/app/api.bicep` 及其相應的參數檔，以進行
+服務部署；此操作會切換映像檔、Ingress 和探測設定至連接埠 8000。
 請勿刪除這些部署參數。
+
+整合時，主要 Bicep 輸入仍為 `environmentName`, `location`,
+及選用的 `apiImage`. `main.parameters.json` 會將這些項目繫結至 `AZURE_ENV_NAME`,
+`AZURE_LOCATION`，以及 `SERVICE_API_IMAGE_NAME` (並採用引導式回退設定).
+服務部署會使用主要輸出 `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`，以及 `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+使用 `API_NAME`, `API_ENDPOINT`，以及 `AZURE_RESOURCE_GROUP` 作驗證。
+沒有新的使用者提供憑證或佈建參數。
 
 ## 驗證 CRUD
 
-依次運行以下命令，只要同一副本保持活動：
+在同一個複本仍處於運作狀態時，按順序執行以下操作：
 
 ```bash
 # Create: HTTP 201; note the returned id (1 for a fresh process).
@@ -89,40 +97,47 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-成功：POST 201，讀取/PUT 200，DELETE 204 無正文，然後缺失項 404。
-格式錯誤/非對象的 JSON 或空名稱返回 400。
-如果項目在請求間消失，請檢查是否重啟或縮放至零；
-這是有意的內存限制，而非持久化。
+成功時：POST 201，讀取操作回傳/PUT 200、DELETE 204 且沒有回應本文，之後讀取不存在的項目會回傳 404。
+格式錯誤的/非物件 JSON、空白的/非字串名稱，或非字串描述
+會回傳 400。無效的請求不會建立或修改項目。
+如果項目在兩次請求之間消失，請檢查是否發生重新啟動或縮減至零；
+這是記憶體內儲存的限制，並非持久性儲存。
 
 | 端點 | 方法 |
 |---|---|
 | `/` | GET — 服務資訊 |
-| `/health` | GET — 活躍/就緒檢查 |
+| `/health` | GET — 存活狀態/就緒狀態 |
 | `/api/items` | GET、POST |
 | `/api/items/{id}` | GET、PUT、DELETE |
 
-## 日誌和配置
+## 記錄與設定
 
 ```bash
 az containerapp logs show --name "$API_NAME" --resource-group "$RG_NAME" --follow
 ```
 
-預期：Gunicorn 啟動、請求訪問日誌和應用訊息。
-`azd monitor --logs` 會打開一個門戶視圖；它不會串流到終端。
-Application Insights 已佈建但<strong>此 Flask 代碼未埋點</strong>；
-使用 Container Apps/Log Analytics 取得標準輸出日誌。
+預期結果：Gunicorn 啟動訊息、請求存取記錄和應用程式訊息。
+`azd monitor --logs` 會開啟入口網站檢視畫面；不會將記錄串流至終端機。
+已佈建 Application Insights，但 **此 Flask 程式碼並未加入遙測設定**;
+請使用 Container Apps/Log Analytics 查看 stdout 記錄。
 
-編輯 `infra/app/api.bicep` 來修改 CPU/內存、副本限制或擴縮規則，然後
-運行 `azd up`。默認值是 0.5 vCPU，1 GiB，最小 0 / 最大 1 副本，以及
-HTTP 閾值為 50 個同時請求。縮放至零可能會增加冷啟動延遲。
+編輯 `infra/app/api.bicep` 以調整 CPU、/記憶體、複本上限或擴縮規則，然後
+執行 `azd up`。預設值為 0.5 vCPU、1 GiB、最低 0 個 / 最多 1 個複本，以及
+HTTP 並行要求數量門檻為 50。縮減至零可能會增加冷啟動延遲。
 
-任意 `azd env set MAX_REPLICAS`、`API_KEY`、`LOG_LEVEL` 或
-`SCALE_TO_ZERO_TIMEOUT` 值 <strong>未連接到此模板或應用</strong>。
-設定值不會自動使其成為執行時環境變量。
-映像明確綁定 8000 端口；如果更改端口，請一起更新 Dockerfile、Bicep 入口和探針。
+已停用登錄管理員密碼。應用程式會使用其
+本身的受控識別，以及限定於登錄的角色 `AcrPull` 指派。調整此範例時，請將該識別
+及角色指派保留在應用程式模組中。
+環境名稱限制為 25 個字元，確保產生的應用程式名稱符合
+Container Apps 的 32 個字元限制。
 
+任意 `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`或
+`SCALE_TO_ZERO_TIMEOUT` 值均未 **連接至此範本或應用程式。**.
+設定值不會自動令其成為執行階段環境變數。
+映像檔會明確繫結至連接埠 8000；如要更改連接埠，請一併更新 Dockerfile、Bicep Ingress 和探測設定。
+並確保三者一致。
 
-
+## 檔案
 
 ```text
 azure.yaml
@@ -136,34 +151,41 @@ src/Dockerfile
 src/requirements.txt
 ```
 
-## 本地開發
+## 本機開發
 
-從這個範例目錄開始：
+在此範例目錄中執行：
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
-在另一個終端機中，測試 `http://localhost:8000/health` 和 CRUD 端點。
-或者建構並運行實際映像：
+在另一個終端機中，測試 `http://localhost:8000/health` 及 CRUD 端點。
+或者建置並執行實際映像檔：
 
 ```bash
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
 
-對於首次部署後的純程式碼更改，執行 `azd deploy api`。
-對於 Bicep 更改，執行 `azd up` 以重新配置和部署。
+預期的來源程式碼測試結果：五項測試全部通過。測試涵蓋 CRUD、格式錯誤的 JSON、
+無效輸入不會造成資料變更、健康狀態及不存在的路由。映像檔以非根使用者身分執行，並使用一個 Gunicorn 工作程序；如未替換
+程序內字典，請勿增加工作程序數量。請參閱
+了解固定版本、官方參考資料、鏡像設定和實際容器測試。 [版本和 HTTP 測試指南](../README.md#versions-and-local-regression-checks)
+以取得固定版本、官方參考資料、鏡像設定和實際容器測試的資訊。
+
+首次部署後，如只更改程式碼，請執行 `azd deploy api`.
+如更改 Bicep，請執行 `azd up` 以重新佈建及部署。
 
 ## 實作練習
 
-### 1. 驗證輸入拒絕
+### 1. 驗證輸入拒絕機制
 
-**起點：** 已部署的 API，如上方 `API_URL`。
-**目標：** 驗證 API 拒絕無效的 JSON 結構和缺少名稱的情況。
+**起點:** 已部署的 API， `API_URL` 如上所述。
+**目標:** 驗證 API 會拒絕無效的 JSON 結構及缺少名稱的請求。
 
 ```bash
 curl -i -X POST "${API_URL}/api/items" \
@@ -172,13 +194,13 @@ curl -i -X POST "${API_URL}/api/items" \
   -H "Content-Type: application/json" -d '{"name":""}'
 ```
 
-**成功標準 / 解決方案：** 兩者都返回 400 及 JSON 錯誤，不是 500。
-**常見問題：** 忘記帶上 JSON content-type 標頭。
+**成功準則 / 解答:** 兩者均回傳含 JSON 錯誤訊息的 400，而非 500。
+**常見問題:** 沒有加入 JSON content-type 標頭。
 
 ### 2. 新增唯讀版本端點
 
-**起點：** `src/app.py`。**目標：** 擴充並重新部署 API。
-在 `if __name__ == '__main__':` 區塊之前加上這段：
+**起點:** `src/app.py`. **目標:** 擴充並重新部署 API。
+在區塊之前加入以下內容： `if __name__ == '__main__':` 區塊：
 
 ```python
 @app.route('/version', methods=['GET'])
@@ -186,40 +208,40 @@ def version():
     return jsonify({'version': '1.0.0'})
 ```
 
-執行 `azd deploy api`，然後 `curl --fail-with-body "${API_URL}/version"`。
-**成功標準：** HTTP 200 與 `{"version":"1.0.0"}`。
-**常見問題：** 在阻塞的 `app.run()` 呼叫之後放置路由時
-使用 `python src/app.py` 進行測試。
+執行 `azd deploy api`，然後 `curl --fail-with-body "${API_URL}/version"`.
+**成功準則:** HTTP 200 及 `{"version":"1.0.0"}`.
+**常見問題:** 將路由放在會阻塞的 `app.run()` 呼叫之後，而在
+使用 `python src/app.py`.
 
-### 知識檢查點
+### 知識檢核
 
-為甚麼一個工作程序的持久資料不足夠？因為即使是一個程序重新啟動時都會丟失
-它的字典。生產版本需要持久共享存儲、
-認證、授權、遷移、測試和運營監控。
+為何單一工作程序不足以持久保存資料？因為即使只有一個程序，重新啟動時也會失去其字典。
+生產版本需要持久的共用儲存、驗證、授權、遷移、測試和運作監控。
+生產版本需要持久的共用儲存、驗證、授權、遷移、測試和運作監控。
 
 ## 成本與疑難排解
 
-這並非保證 $0 部署：Basic 登記處和日誌存儲/擷取
-即使應用計算為零也可能產生費用。使用
-[定價計算器](https://azure.microsoft.com/pricing/calculator/) 查詢您所在地區的費率。
+這並非保證為 $0 元的部署：即使應用程式運算用量為零，Basic 登錄和記錄儲存/資料擷取
+仍可能產生費用。請使用
+[定價計算器](https://azure.microsoft.com/pricing/calculator/) 查詢您所在區域的費用。
 
-- **Docker 建構失敗：** 確認 `docker info`、網絡存取權限和相依性。
-- **應用狀態不健康：** 檢查控制台/系統日誌，並核實映像的埠、入口，
-  及探測相符。Flask 埠上不得對佔位符進行探測。
-- **403/權限問題：** 確認訂閱和資源建立權限。
-- **項目消失：** 重啟/縮放至零時，記憶體狀態會重置；添加資料庫
-  以確保持久行為。
+- **Docker 建置失敗:** 請確認 `docker info`、網絡連線和相依項目。
+- **應用程式不健康:** 請檢查主控台/及系統記錄，並確認映像檔連接埠、Ingress、
+  和探測設定一致。不得在 Flask 連接埠上探測佔位映像檔。
+- **403/權限:** 請確認訂用帳戶及建立資源的權限。
+- **項目消失:** 記憶體內狀態會在重新啟動時重設/或縮減至零時重設；請加入資料庫
+  以確保資料持久保存。
 
-## 清理與下一步
+## 清理與後續步驟
 
 ```bash
 azd down
 ```
 
-請檢閱刪除提示，並確認專用資源群組已移除。
-請勿對含有無關資料的資源群組進行破壞性清理。
+檢查刪除提示，並確認專用資源群組已移除。
+請勿對包含無關資料的資源群組執行破壞性清理。
 
-[下一節：資料庫應用](../../../../../examples/database-app) · [微服務](../../../../../examples/container-app/microservices) ·
+[下一步：資料庫應用程式](../../../../../examples/database-app) · [微服務](../../../../../examples/container-app/microservices) ·
 [容器概覽](../README.md) · [課程首頁](../../../README.md) ·
 [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
 

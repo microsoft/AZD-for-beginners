@@ -1,24 +1,24 @@
-# AZD για Αρχάριους: Ένα Δομημένο Ταξίδι Μάθησης
+# AZD για αρχάριους: μια δομημένη μαθησιακή διαδρομή
 
-![AZD-for-beginners](../../translated_images/el/azdbeginners.5527441dd9f74068.webp) 
+![AZD για αρχάριους](../../translated_images/el/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Παρακολουθούν το GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Διακλαδώσεις του GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Αστέρια στο GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord του Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![Discord του Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Αυτόματες Μεταφράσεις (Πάντα Ενημερωμένες)
+### Αυτοματοποιημένες μεταφράσεις (Πάντα ενημερωμένο)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](./README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Αραβικά](../ar/README.md) | [Μπενγκάλι](../bn/README.md) | [Βουλγαρικά](../bg/README.md) | [Βιρμανικά (Μιανμάρ)](../my/README.md) | [Κινεζικά (Απλοποιημένα)](../zh-CN/README.md) | [Κινεζικά (Παραδοσιακά, Χονγκ Κονγκ)](../zh-HK/README.md) | [Κινεζικά (Παραδοσιακά, Μακάο)](../zh-MO/README.md) | [Κινεζικά (Παραδοσιακά, Ταϊβάν)](../zh-TW/README.md) | [Κροατικά](../hr/README.md) | [Τσεχικά](../cs/README.md) | [Δανικά](../da/README.md) | [Ολλανδικά](../nl/README.md) | [Εσθονικά](../et/README.md) | [Φινλανδικά](../fi/README.md) | [Γαλλικά](../fr/README.md) | [Γερμανικά](../de/README.md) | [Ελληνικά](./README.md) | [Εβραϊκά](../he/README.md) | [Χίντι](../hi/README.md) | [Ουγγρικά](../hu/README.md) | [Ινδονησιακά](../id/README.md) | [Ιταλικά](../it/README.md) | [Ιαπωνικά](../ja/README.md) | [Κανάντα](../kn/README.md) | [Χμερ](../km/README.md) | [Κορεατικά](../ko/README.md) | [Λιθουανικά](../lt/README.md) | [Μαλαισιανά](../ms/README.md) | [Μαλαγιαλάμ](../ml/README.md) | [Μαράθι](../mr/README.md) | [Νεπάλι](../ne/README.md) | [Νιγηριανά πιτζίν](../pcm/README.md) | [Νορβηγικά](../no/README.md) | [Περσικά (Φαρσί)](../fa/README.md) | [Πολωνικά](../pl/README.md) | [Πορτογαλικά (Βραζιλία)](../pt-BR/README.md) | [Πορτογαλικά (Πορτογαλία)](../pt-PT/README.md) | [Παντζάμπι (Γκουρμουκί)](../pa/README.md) | [Ρουμανικά](../ro/README.md) | [Ρωσικά](../ru/README.md) | [Σερβικά (Κυριλλικά)](../sr/README.md) | [Σλοβακικά](../sk/README.md) | [Σλοβενικά](../sl/README.md) | [Ισπανικά](../es/README.md) | [Σουαχίλι](../sw/README.md) | [Σουηδικά](../sv/README.md) | [Ταγκαλόγκ (Φιλιπινέζικα)](../tl/README.md) | [Ταμίλ](../ta/README.md) | [Τελούγκου](../te/README.md) | [Ταϊλανδικά](../th/README.md) | [Τουρκικά](../tr/README.md) | [Ουκρανικά](../uk/README.md) | [Ουρντού](../ur/README.md) | [Βιετναμικά](../vi/README.md)
 
-> **Προτιμάτε να Κλωνοποιήσετε Τοπικά;**
+> **Προτιμάτε να κάνετε κλωνοποίηση τοπικά?**
 >
-> Αυτό το αποθετήριο περιλαμβάνει μεταφράσεις σε 50+ γλώσσες, που αυξάνουν σημαντικά το μέγεθος λήψης. Για να κλωνοποιήσετε χωρίς μεταφράσεις, χρησιμοποιήστε sparse checkout:
+> Αυτό το αποθετήριο περιλαμβάνει μεταφράσεις σε περισσότερες από 50 γλώσσες, γεγονός που αυξάνει σημαντικά το μέγεθος λήψης. Για κλωνοποίηση χωρίς τις μεταφράσεις, χρησιμοποιήστε αραιό έλεγχο ανάληψης:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Αυτό σας δίνει ό,τι χρειάζεστε για να ολοκληρώσετε το μάθημα με πολύ πιο γρήγορη λήψη.
+> Έτσι αποκτάτε όλα όσα χρειάζεστε για να ολοκληρώσετε το μάθημα, με πολύ ταχύτερη λήψη.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Τι Νέο στο azd Σήμερα
+## 🆕 Τι νέο υπάρχει σήμερα στο azd
 
-> 📌 **Ενημέρωση Foundry GA (2026-11-09):** Το **`microsoft.foundry` 1.0 πακέτο είναι γενικά διαθέσιμο**, ανακοινώθηκε στις [5 Νοεμβρίου 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Χρησιμοποιήστε **`azd >= 1.37.0`** και εγκαταστήστε το με `azd ext install microsoft.foundry`. Ακολουθήστε το [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) για ρύθμιση, τοπικό έλεγχο και ανάπτυξη. Αυτή η ενημέρωση βασίζεται σε δημοσιευμένες οδηγίες, όχι σε ζωντανή ανάπτυξη Azure· η γενική διαθεσιμότητα πακέτου δεν καθιστά διαθέσιμα όλα τα προαιρετικά χαρακτηριστικά, επεκτάσεις ή SDK.
+> **Βασική γραμμή επικύρωσης δειγμάτων (2026-12-10):** Η πιο πρόσφατη σταθερή βασική έκδοση είναι η
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Αυτή η έκδοση αλλάζει την αντικατάσταση μεταβλητών περιβάλλοντος ώστε να διατηρούνται τα εισαγωγικά, οι ανάστροφες κάθετοι,
+> και οι αλλαγές γραμμής στις παραμέτρους Bicep/και Terraform. Οι υπάρχοντες αγωγοί θα πρέπει να εκτελεστούν ξανά
+> `azd pipeline config` και να ελέγξετε τις παραγόμενες αλλαγές. Η νέα
+> `azd infra generate` υποστήριξη παρόχων επεκτάσεων παραμένει σε **προεπισκόπηση**.
+> Δείτε την [καταγραφή επικύρωσης δειγμάτων](examples/VALIDATION.md) για το τι έχει πράγματι
+> ελεγχθεί· μια ανασκόπηση έκδοσης δεν αποτελεί απόδειξη επιτυχούς ανάπτυξης στο cloud.
 
-Η Azure Developer CLI υποστηρίζει πολλούς τύπους εφαρμογών, συμπεριλαμβανομένων web apps, APIs και AI agents, μέσω υποστηριζόμενων υποδοχέων, προτύπων και επεκτάσεων.
+### Τι σημαίνουν οι έλεγχοι δειγμάτων του Δεκεμβρίου για τη μάθησή σας
 
-Αυτό σημαίνει για εσάς:
+Ξεκινήστε με τα [τέσσερα δείγματα τοπικών εφαρμογών](examples/README.md), για τα οποία υπάρχουν
+στοιχεία επαλήθευσης με ημερομηνία, βασισμένα στο Azure. Οι κλήσεις για απόθεμα λιανικής και ενσωματώσεις
+πέρασαν επίσης, αλλά η πλήρης ανάπτυξη λιανικής σε πολλές περιοχές παραμένει αποκλεισμένη·
+τα κοντέινερ της είναι προσωρινά υποκατάστατα, όχι μια λειτουργική εφαρμογή πολλών πρακτόρων.
 
-- **Ένα γενικά διαθέσιμο πακέτο για ανάπτυξη Foundry.** Το `microsoft.foundry` εγκαθιστά επτά βασικές επεκτάσεις, συμπεριλαμβανομένων agents, projects και Agent Inspector. Ο κώδικας agents και οι ρυθμίσεις ανάπτυξης παραμένουν μαζί στο `azure.yaml`.
-- **Δοκιμάστε το τοπικά, μετά αναπτύξτε τον κώδικά σας.** Χρησιμοποιήστε `azd ai agent init --deploy-mode code`, `azd provision` και `azd ai agent run` για να ελέγξετε τοπικά αιτήματα και απαντήσεις. Μετά χρησιμοποιήστε `azd deploy` για απομακρυσμένο build στο Foundry, χωρίς τοπικό build container.
-- **Μετρήστε την ποιότητα ξεχωριστά.** Εγκαταστήστε **`azure.ai.evaluations`** για `azd ai eval generate`, `init` και `run start`· δεν περιλαμβάνεται στο πακέτο. Κρατήστε τα ελεγμένα σύνολα δεδομένων και τα κριτήρια μαζί με τον κώδικά σας. Τα παλαιότερα έργα θα πρέπει να ακολουθούν τον [οδηγό μετανάστευσης αξιολόγησης και βελτιστοποίησης](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Επαναχρησιμοποιήστε ρυθμίσεις στο CI/CD.** Μετά από επιτυχημένο `azd up`, διαμορφώστε ένα pipeline με `azd pipeline config`. Εγκαταστήστε το πακέτο στον runner και κρατήστε τις παραγόμενες ρυθμίσεις αυθεντικοποίησης και περιβάλλοντος.
-- **Ομαλότερα βασικά της καθημερινότητας.** Οι πρόσφατες εκδόσεις έκαναν το `azd init` ιδιόμορφο (ασφαλές για επανεκτέλεση), απλοποίησαν το `azd auth login` ώστε να καθαρίζει αυτόματα τα ξεπερασμένα tokens και πρόσθεσαν μια φιλική προτροπή ρύθμισης πρώτης εκτέλεσης `azd tool`.
-- **Η βασική ροή εργασίας δεν έχει αλλάξει.** Είτε αναπτύσσετε μια εφαρμογή todo, ένα μικρο-υπηρεσία ή μια λύση πολλαπλών πρακτόρων AI, οι εντολές είναι οι ίδιες.
+Το πλήρες Bookworm [είδωλο dev-container](docs/chapter-01-foundation/dev-containers.md)
+δημιουργείται. Η προεπιλεγμένη διαδικασία μετά τη δημιουργία αντιμετώπισε αποτυχίες TLS στο δημόσιο PyPI στο δίκτυο επικύρωσης·
+ένας ρητά καθορισμένος καθρεφτισμένος κατάλογος με επαληθευμένα πιστοποιητικά ολοκλήρωσε τη ρύθμιση. Σε δέκα καρφιτσωμένα
+εξωτερικά αποθετήρια, ολοκληρώθηκαν 11 από τους 20 ελέγχους/δοκιμών δημιουργίας στοιχείων και εννέα
+παραμένουν αποκλεισμένοι. Αυτά τα αποτελέσματα δεν πιστοποιούν εξωτερικές αναπτύξεις Azure.
+Χρησιμοποιήστε τον [οδηγό μελέτης](resources/study-guide.md) για μια διαδρομή εξάσκησης και την
+[καταγραφή επικύρωσης](examples/VALIDATION.md) για τα ακριβή στοιχεία και τους περιορισμούς.
 
-> **Σημείωση για χρήστες Aspire:** Η Microsoft αναφέρεται πλέον στο προϊόν απλά ως **Aspire** (πρώην ".NET Aspire"). Η υποστήριξη του azd για το Aspire παραμένει ίδια—μόνο το όνομα ενημερώθηκε.
+> 📌 **Ενημέρωση Foundry GA (2026-11-09):** Το **`microsoft.foundry` πακέτο 1.0 είναι πλέον γενικά διαθέσιμο**, ανακοινώθηκε στις [5 Νοεμβρίου 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Χρησιμοποιήστε το **`azd >= 1.37.0`** και εγκαταστήστε το με `azd ext install microsoft.foundry`. Ακολουθήστε την [αναλυτική παρουσίαση για φιλοξενούμενο agent](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) για τη ρύθμιση, τις τοπικές δοκιμές και την ανάπτυξη. Αυτή η ενημέρωση βασίζεται σε δημοσιευμένες οδηγίες και όχι σε ζωντανή ανάπτυξη Azure· η γενική διαθεσιμότητα του πακέτου δεν σημαίνει ότι κάθε προαιρετική δυνατότητα, επέκταση ή SDK είναι γενικά διαθέσιμη.
 
-Αν έχετε χρησιμοποιήσει το azd πριν, η υποστήριξη AI είναι μια φυσική επέκταση—όχι ένα ξεχωριστό εργαλείο ή προηγμένη διαδρομή. Αν ξεκινάτε από το μηδέν, θα μάθετε μια ροή εργασίας που λειτουργεί για τα πάντα.
+Το Azure Developer CLI υποστηρίζει πολλούς τύπους εφαρμογών, όπως εφαρμογές web, API και πράκτορες AI, μέσω υποστηριζόμενων κεντρικών υπολογιστών, προτύπων και επεκτάσεων.
+
+Τι σημαίνει αυτό για εσάς:
+
+- **Ένα πακέτο GA για ανάπτυξη με το Foundry.** `microsoft.foundry` εγκαθιστά επτά βασικές επεκτάσεις, μεταξύ άλλων για πράκτορες, έργα και το Agent Inspector. Ο κώδικας των πρακτόρων και οι ρυθμίσεις ανάπτυξης παραμένουν μαζί στο `azure.yaml`.
+- **Δοκιμάστε τοπικά και, στη συνέχεια, αναπτύξτε τον κώδικά σας.** Χρησιμοποιήστε το `azd ai agent init --deploy-mode code`, `azd provision`, και το `azd ai agent run` για να εξετάσετε τοπικά αιτήματα και απαντήσεις. Στη συνέχεια χρησιμοποιήστε το `azd deploy` για απομακρυσμένη δημιουργία στο Foundry, χωρίς τοπική δημιουργία κοντέινερ.
+- **Μετρήστε την ποιότητα ξεχωριστά.** Εγκαταστήστε το **`azure.ai.evaluations`** για `azd ai eval generate`, `init`, και το `run start`· δεν περιλαμβάνεται στο πακέτο. Διατηρείτε τα ελεγμένα σύνολα δεδομένων και τις ρουμπρίκες μαζί με τον κώδικά σας. Για παλαιότερα έργα, ακολουθήστε τον [οδηγό μετεγκατάστασης αξιολόγησης και βελτιστοποίησης](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Επαναχρησιμοποιήστε τη ρύθμιση στις διαδικασίες CI/CD.** Μετά από μια επιτυχημένη `azd up`, διαμορφώστε έναν αγωγό με `azd pipeline config`. Εγκαταστήστε το πακέτο στον runner και διατηρήστε τις παραγόμενες ρυθμίσεις ελέγχου ταυτότητας και περιβάλλοντος.
+- **Πιο ομαλή καθημερινή χρήση.** Οι πρόσφατες εκδόσεις έκαναν το `azd init` αδρανές (και ασφαλές για επανεκτέλεση), επέτρεψαν την αυτόματη εκκαθάριση `azd auth login` παλιών διακριτικών και πρόσθεσαν ένα φιλικό `azd tool` μήνυμα ρύθμισης πρώτης εκτέλεσης.
+- **Η βασική ροή εργασιών δεν έχει αλλάξει.** Είτε αναπτύσσετε μια εφαρμογή todo, μια μικροϋπηρεσία ή μια λύση AI πολλών πρακτόρων, οι εντολές είναι ίδιες.
+
+> **Σημείωση για τους χρήστες του Aspire:** Η Microsoft πλέον αναφέρεται στο προϊόν απλώς ως **Aspire** (παλαιότερα «.NET Aspire»). Η υποστήριξη του Aspire από το azd παραμένει αμετάβλητη — άλλαξε μόνο το όνομα.
+
+Αν έχετε χρησιμοποιήσει ξανά το azd, η υποστήριξη AI είναι μια φυσική επέκταση, όχι ξεχωριστό εργαλείο ή προχωρημένη διαδρομή. Αν ξεκινάτε από την αρχή, θα μάθετε μία ροή εργασιών που λειτουργεί για τα πάντα.
 
 ---
 
-## 🚀 Τι είναι το Azure Developer CLI (azd);
+## 🚀 Τι είναι το Azure Developer CLI (azd)?
 
-**Το Azure Developer CLI (azd)** είναι ένα εργαλείο εντολών φιλικό προς τον προγραμματιστή που απλοποιεί την ανάπτυξη εφαρμογών στο Azure. Αντί να δημιουργείτε και να συνδέετε χειροκίνητα δεκάδες πόρους Azure, μπορείτε να αναπτύξετε ολόκληρες εφαρμογές με μια μόνο εντολή.
+**Το Azure Developer CLI (azd)** είναι ένα φιλικό προς τους προγραμματιστές εργαλείο γραμμής εντολών που διευκολύνει την ανάπτυξη εφαρμογών στο Azure. Αντί να δημιουργείτε και να συνδέετε χειροκίνητα δεκάδες πόρους Azure, μπορείτε να αναπτύξετε ολόκληρες εφαρμογές με μία μόνο εντολή.
 
-### Η Μαγεία του `azd up`
+### Η μαγεία του `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@
 azd up
 ```
 
-Το πρότυπο παρέχει τη διαμόρφωση της εφαρμογής και της υποδομής. Η επιτυχής ανάπτυξη απαιτεί ακόμα υποστηριζόμενες υπηρεσίες/μοντέλα, επαρκές όριο και δικαιώματα, σωστές εισόδους και επαλήθευση της αναπτυγμένης εφαρμογής. Το `azd up` δεν καθιστά αυτόματα ένα πρότυπο ασφαλές, συμμορφωμένο ή έτοιμο για παραγωγή.
+Το πρότυπο παρέχει την εφαρμογή και τη ρύθμιση παραμέτρων της υποδομής. Για να ολοκληρωθεί επιτυχώς η ανάπτυξη εξακολουθούν να απαιτούνται υποστηριζόμενες υπηρεσίες/μοντέλα, επαρκής ποσόστωση και δικαιώματα, σωστές εισροές και επαλήθευση της αναπτυγμένης εφαρμογής. `azd up` δεν καθιστά αυτομάτως ένα πρότυπο ασφαλές, συμβατό ή έτοιμο για παραγωγή.
 
 ---
 
-## ❓ Azure Developer CLI έναντι Azure CLI: Ποια είναι η Διαφορά;
+## ❓ Azure Developer CLI και Azure CLI: Ποια είναι η διαφορά;
 
-Αυτή είναι η πιο συχνή ερώτηση που έχουν οι αρχάριοι. Εδώ είναι η απλή απάντηση:
+Αυτή είναι η συνηθέστερη ερώτηση των αρχάριων. Η απλή απάντηση είναι:
 
 | Χαρακτηριστικό | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
 | **Σκοπός** | Διαχείριση μεμονωμένων πόρων Azure | Ανάπτυξη ολοκληρωμένων εφαρμογών |
-| **Νοοτροπία** | Εστίαση στην υποδομή | Εστίαση στην εφαρμογή |
+| **Τρόπος σκέψης** | Εστίαση στην υποδομή | Εστίαση στην εφαρμογή |
 | **Παράδειγμα** | `az webapp create --name myapp...` | `azd up` |
-| **Καμπύλη Μάθησης** | Πρέπει να γνωρίζετε τις υπηρεσίες Azure | Αρκεί να γνωρίζετε την εφαρμογή σας |
-| **Καλύτερο Για** | DevOps, Υποδομή | Προγραμματιστές, Πρωτοτυποποίηση |
+| **Καμπύλη εκμάθησης** | Πρέπει να γνωρίζετε τις υπηρεσίες Azure | Αρκεί να γνωρίζετε την εφαρμογή σας |
+| **Κατάλληλο για** | DevOps, Υποδομή | Προγραμματιστές, πρωτοτυποποίηση |
 
-### Απλή Αναλογία
+### Απλή αναλογία
 
-- **Το Azure CLI** είναι σαν να έχετε όλα τα εργαλεία για να χτίσετε ένα σπίτι - σφυριά, πριόνια, καρφιά. Μπορείτε να χτίσετε οτιδήποτε, αλλά πρέπει να γνωρίζετε κατασκευή.
-- **Το Azure Developer CLI** είναι σαν να προσλαμβάνετε έναν εργολάβο - περιγράφετε τι θέλετε, και αυτός αναλαμβάνει την κατασκευή.
+- **Το Azure CLI** μοιάζει με το να έχετε όλα τα εργαλεία για να χτίσετε ένα σπίτι — σφυριά, πριόνια, καρφιά. Μπορείτε να χτίσετε οτιδήποτε, αλλά πρέπει να γνωρίζετε από κατασκευές.
+- **Το Azure Developer CLI** μοιάζει με το να προσλαμβάνετε έναν εργολάβο — περιγράφετε τι θέλετε και εκείνος αναλαμβάνει την κατασκευή.
 
-### Πότε να Χρησιμοποιήσετε Κάθε Ένα
+### Πότε να χρησιμοποιείτε το καθένα
 
-| Σενάριο | Χρησιμοποιήστε Αυτό |
+| Περίπτωση | Χρησιμοποιήστε αυτό |
 |----------|----------|
-| "Θέλω να αναπτύξω γρήγορα την web εφαρμογή μου" | `azd up` |
-| "Χρειάζομαι να δημιουργήσω μόνο έναν λογαριασμό αποθήκευσης" | `az storage account create` |
-| "Φτιάχνω μια πλήρη AI εφαρμογή" | `azd init --template azure-search-openai-demo` |
-| "Πρέπει να εντοπίσω σφάλμα σε συγκεκριμένο πόρο Azure" | `az resource show` |
-| "Θέλω να αναπτύξω στο ρυθμισμένο περιβάλλον παραγωγής μου" | Εξετάστε τις ρυθμίσεις, πρόσβαση, κόστος και λειτουργικούς φραγμούς πριν το `azd up --environment production` |
+| «Θέλω να αναπτύξω γρήγορα την εφαρμογή web μου» | `azd up` |
+| «Χρειάζεται να δημιουργήσω μόνο έναν λογαριασμό αποθήκευσης» | `az storage account create` |
+| «Δημιουργώ μια ολοκληρωμένη εφαρμογή AI» | `azd init --template azure-search-openai-demo` |
+| «Χρειάζεται να εντοπίσω ένα πρόβλημα σε έναν συγκεκριμένο πόρο Azure» | `az resource show` |
+| «Θέλω να αναπτύξω στο διαμορφωμένο περιβάλλον παραγωγής μου» | Ελέγξτε τη διαμόρφωση, την πρόσβαση, το κόστος και τις λειτουργικές προϋποθέσεις πριν από `azd up --environment production` |
 
-### Λειτουργούν Μαζί!
+### Συνεργάζονται!
 
-Το AZD και το Azure CLI έχουν ξεχωριστή αυθεντικοποίηση και διαμόρφωση. Χρησιμοποιήστε `azd auth login` για το AZD και `az login` όταν μια διασύνδεση ή εντολή διάγνωσης χρειάζεται ρητά το Azure CLI. Μπορείτε να χρησιμοποιήσετε και τα δύο:
+Τα AZD και Azure CLI έχουν ξεχωριστό έλεγχο ταυτότητας και ρυθμίσεις. Χρησιμοποιήστε το `azd auth login` για το AZD και το `az login` όταν ένα hook ή μια διαγνωστική εντολή απαιτεί ρητά το Azure CLI. Μπορείτε να χρησιμοποιείτε και τα δύο:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Βρείτε Πρότυπα στο Awesome AZD
+## 🌟 Βρείτε πρότυπα στο Awesome AZD
 
 Μην ξεκινάτε από το μηδέν! **Το Awesome AZD** είναι η συλλογή της κοινότητας με έτοιμα προς ανάπτυξη πρότυπα:
 
 | Πόρος | Περιγραφή |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Περιηγηθείτε σε πάνω από 200 πρότυπα με ανάπτυξη με ένα κλικ |
-| 🔗 [**Υποβολή Προτύπου**](https://github.com/Azure/awesome-azd/issues) | Συνεισφέρετε το δικό σας πρότυπο στην κοινότητα |
-| 🔗 [**Αποθετήριο GitHub**](https://github.com/Azure/awesome-azd) | Αξιολογήστε και εξερευνήστε τον κώδικα |
+| 🔗 [**Συλλογή Awesome AZD**](https://azure.github.io/awesome-azd/) | Περιηγηθείτε σε περισσότερα από 200 πρότυπα με ανάπτυξη με ένα κλικ |
+| 🔗 [**Υποβολή προτύπου**](https://github.com/Azure/awesome-azd/issues) | Συνεισφέρετε το δικό σας πρότυπο στην κοινότητα |
+| 🔗 [**Αποθετήριο GitHub**](https://github.com/Azure/awesome-azd) | Βάλτε αστέρι και εξερευνήστε τον πηγαίο κώδικα |
 
-### Δημοφιλή Πρότυπα AI από το Awesome AZD
+### Δημοφιλή πρότυπα AI από το Awesome AZD
 
-Επιλέξτε ένα πρότυπο σε δικό του κενό φάκελο· οι παρακάτω εντολές είναι εναλλακτικές. Ο `.` στο τέλος αρχικοποιεί τον φάκελο αυτό.
+Επιλέξτε ένα πρότυπο και χρησιμοποιήστε τον δικό του κενό κατάλογο· οι παρακάτω εντολές είναι εναλλακτικές. Το τελικό `.` αρχικοποιεί αυτόν τον κατάλογο.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Ξεκινώντας σε 3 Βήματα
+## 🎯 Ξεκινήστε σε 3 βήματα
 
-Πριν ξεκινήσετε, βεβαιωθείτε ότι το μηχάνημά σας είναι έτοιμο για το πρότυπο που θέλετε να αναπτύξετε:
+Πριν ξεκινήσετε, βεβαιωθείτε ότι ο υπολογιστής σας είναι έτοιμος για το πρότυπο που θέλετε να αναπτύξετε:
 
 **Windows:**
 ```powershell
@@ -159,7 +183,7 @@ azd init --template get-started-with-ai-agents .
 bash ./validate-setup.sh
 ```
 
-Αν αποτύχει οποιοςδήποτε απαιτούμενος έλεγχος, διορθώστε τον πρώτα και μετά συνεχίστε με την γρήγορη εκκίνηση.
+Αν αποτύχει οποιοσδήποτε απαιτούμενος έλεγχος, διορθώστε πρώτα το πρόβλημα και έπειτα συνεχίστε με τη γρήγορη εκκίνηση.
 
 ### Βήμα 1: Εγκαταστήστε το AZD (2 λεπτά)
 
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Βήμα 2: Αυθεντικοποιηθείτε για το AZD
+### Βήμα 2: Πραγματοποιήστε έλεγχο ταυτότητας για το AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,186 +212,199 @@ az login
 azd auth login
 ```
 
-Αν δεν είστε σίγουροι ποιο χρειάζεστε, ακολουθήστε την πλήρη ροή ρυθμίσεων στο [Εγκατάσταση & Ρύθμιση](docs/chapter-01-foundation/installation.md#authentication-setup).
+Αν δεν είστε βέβαιοι ποιο χρειάζεστε, ακολουθήστε την πλήρη διαδικασία ρύθμισης στο [Εγκατάσταση και ρύθμιση](docs/chapter-01-foundation/installation.md#authentication-setup).
 
 ### Βήμα 3: Αναπτύξτε την πρώτη σας εφαρμογή
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Αυτό ήταν!** Η εφαρμογή σας είναι τώρα ζωντανή στο Azure.
+Αναμενόμενο: HTTP 200 με `"status": "healthy"`. Ένα μήνυμα ολοκλήρωσης ανάπτυξης
+από μόνο του δεν αποδεικνύει ότι η εφαρμογή λειτουργεί. Το παλαιότερο `todo-nodejs-mongo`
+πρότυπο έχει αρχειοθετηθεί· χρησιμοποιήστε το συντηρούμενο τοπικό δείγμα για αυτήν τη γρήγορη εκκίνηση.
 
-### Καθαρισμός (Μην το Ξεχάσετε!)
+### Εκκαθάριση (Μην το ξεχάσετε!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Εκτελέστε την εκκαθάριση από τον επιλεγμένο κατάλογο δείγματος και ελέγξτε το ακριβές περιβάλλον
+και την ομάδα πόρων πριν επιβεβαιώσετε. Επαληθεύστε την αφαίρεση στο Azure· η υποβολή ενός αιτήματος
+διαγραφής δεν σημαίνει ότι η διαγραφή ολοκληρώθηκε. Οι επαναχρησιμοποιούμενοι πόροι Foundry και οι αναπτύξεις ARM λιανικής
+χρειάζονται τη δική τους [εξέταση εκκαθάρισης](examples/README.md#cleanup).
+Μην συμπεριλαμβάνετε διαπιστευτήρια, ιδιωτικά αναγνωριστικά πόρων/και αποτυπώματα περιβάλλοντος
+σε commits, issues και pull requests.
 
 ---
 
-## 📚 Πώς να Χρησιμοποιήσετε Αυτό το Μάθημα
+## 📚 Πώς να χρησιμοποιήσετε αυτό το μάθημα
 
-Αυτό το μάθημα είναι σχεδιασμένο για **προοδευτική μάθηση** - ξεκινήστε από εκεί που νιώθετε άνετα και προχωρήστε:
+Αυτό το μάθημα έχει σχεδιαστεί για **σταδιακή μάθηση** - ξεκινήστε από το σημείο που σας εξυπηρετεί και προχωρήστε σταδιακά:
 
-| Η Εμπειρία σας | Ξεκινήστε Εδώ |
+| Η εμπειρία σας | Ξεκινήστε εδώ |
 |-----------------|------------|
-| **Νέοι στο Azure** | [Κεφάλαιο 1: Θεμέλια](#-chapter-1-foundation--quick-start) |
-| **Ξέρετε Azure, νέοι στο AZD** | [Κεφάλαιο 1: Θεμέλια](#-chapter-1-foundation--quick-start) |
-| **Θέλετε να αναπτύξετε AI εφαρμογές** | [Κεφάλαιο 2: Ανάπτυξη με Προτεραιότητα στο AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Θέλετε πρακτική εξάσκηση** | [🎓 Διαδραστικό Εργαστήριο](workshop/README.md) - 3-4 ώρες καθοδηγούμενο εργαστήριο |
-| **Χρειάζεστε πρότυπα παραγωγής** | [Κεφάλαιο 8: Παραγωγή & Επιχειρησιακή Χρήση](#-chapter-8-production--enterprise-patterns) |
+| **Εντελώς νέοι στο Azure** | [Κεφάλαιο 1: Θεμελιώδεις έννοιες](#-chapter-1-foundation--quick-start) |
+| **Γνωρίζετε το Azure, νέοι στο AZD** | [Κεφάλαιο 1: Θεμελιώδεις έννοιες](#-chapter-1-foundation--quick-start) |
+| **Θέλετε να αναπτύξετε εφαρμογές AI** | [Κεφάλαιο 2: Ανάπτυξη με προτεραιότητα την AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Θέλετε πρακτική εξάσκηση** | [🎓 Διαδραστικό εργαστήριο](workshop/README.md) - καθοδηγούμενο εργαστήριο 3-4 ωρών |
+| **Χρειάζεστε πρότυπα παραγωγής** | [Κεφάλαιο 8: Παραγωγή και επιχειρήσεις](#-chapter-8-production--enterprise-patterns) |
 
-### Γρήγορη Ρύθμιση
+### Γρήγορη ρύθμιση
 
-1. **Κάντε Fork Αυτό το Αποθετήριο**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Κλωνοποιήστε Το**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Ζητήστε Βοήθεια**: [Κοινότητα Azure Discord](https://discord.com/invite/ByRwuEEgH4)
+1. **Κάντε fork αυτού του αποθετηρίου**: [![Forks στο GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Κλωνοποιήστε το**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Λάβετε βοήθεια**: [Κοινότητα Azure Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **Προτιμάτε να Κλωνοποιήσετε Τοπικά;**
+> **Προτιμάτε την τοπική κλωνοποίηση;?**
 
-> Αυτό το αποθετήριο περιλαμβάνει πάνω από 50 μεταφράσεις γλωσσών που αυξάνουν σημαντικά το μέγεθος λήψης. Για να το κλωνοποιήσετε χωρίς μεταφράσεις, χρησιμοποιήστε το sparse checkout:
+> Αυτό το αποθετήριο περιλαμβάνει περισσότερες από 50 μεταφράσεις γλωσσών, γεγονός που αυξάνει σημαντικά το μέγεθος της λήψης. Για κλωνοποίηση χωρίς τις μεταφράσεις, χρησιμοποιήστε sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Αυτό σας δίνει όλα όσα χρειάζεστε για να ολοκληρώσετε το μάθημα με πολύ πιο γρήγορη λήψη.
+> Έτσι θα έχετε όλα όσα χρειάζεστε για να ολοκληρώσετε το μάθημα, με πολύ ταχύτερη λήψη.
 
 
-## Επισκόπηση Μαθήματος
+## Επισκόπηση μαθήματος
 
-Κατακτήστε το Azure Developer CLI (azd) μέσα από δομημένα κεφάλαια σχεδιασμένα για προοδευτική μάθηση. **Ιδιαίτερη έμφαση στην ανάπτυξη εφαρμογών AI με ενσωμάτωση Microsoft Foundry.**
+Κατακτήστε το Azure Developer CLI (azd) μέσα από δομημένα κεφάλαια σχεδιασμένα για σταδιακή μάθηση. **Ιδιαίτερη έμφαση στην ανάπτυξη εφαρμογών AI με ενσωμάτωση του Microsoft Foundry.**
 
-### Γιατί Αυτό το Μάθημα Είναι Απαραίτητο για Σύγχρονους Προγραμματιστές
+### Γιατί αυτό το μάθημα είναι απαραίτητο για τους σύγχρονους προγραμματιστές
 
-Οι προγραμματιστές που αναπτύσσουν εργασίες AI συχνά χρειάζονται καθοδήγηση για:
-- Πολυσύνθετες πολυ-υπηρεσιακές αρχιτεκτονικές AI
-- Καλύτερες πρακτικές ανάπτυξης AI σε παραγωγή  
-- Ενσωμάτωση και διαμόρφωση υπηρεσιών Azure AI
-- Βελτιστοποίηση κόστους για εργασίες AI
-- Επίλυση προβλημάτων ειδικών στην ανάπτυξη AI
+Οι προγραμματιστές που αναπτύσσουν φόρτους εργασίας AI συχνά χρειάζονται καθοδήγηση σχετικά με:
+- Σύνθετες αρχιτεκτονικές AI πολλαπλών υπηρεσιών
+- Βέλτιστες πρακτικές για ανάπτυξη AI σε περιβάλλον παραγωγής  
+- Ενσωμάτωση και ρύθμιση υπηρεσιών Azure AI
+- Βελτιστοποίηση κόστους για φόρτους εργασίας AI
+- Αντιμετώπιση προβλημάτων ανάπτυξης ειδικά για AI
 
-### Μαθησιακοί Στόχοι
+### Μαθησιακοί στόχοι
 
-Ολοκληρώνοντας αυτό το δομημένο μάθημα, θα:
-- **Κατακτήσετε τις Βασικές Αρχές του AZD**: Κύριες έννοιες, εγκατάσταση και διαμόρφωση
-- **Αναπτύξετε Εφαρμογές AI**: Χρησιμοποιήστε AZD με τις υπηρεσίες Microsoft Foundry
-- **Εφαρμόσετε Υποδομή ως Κώδικα**: Διαχείριση πόρων Azure με προτύπα Bicep
-- **Επιλύσετε Προβλήματα Αναπτύξεων**: Εντοπίστε κοινά προβλήματα και κάντε αποσφαλμάτωση
-- **Βελτιστοποιήσετε για Παραγωγή**: Ασφάλεια, κλιμάκωση, παρακολούθηση και διαχείριση κόστους
-- **Δημιουργήσετε Λύσεις Πολλαπλών Πρακτόρων**: Αναπτύξτε σύνθετες αρχιτεκτονικές AI
+Με την ολοκλήρωση αυτού του δομημένου μαθήματος, θα μπορείτε να:
+- **Κατακτήσετε τις βασικές αρχές του AZD**: Βασικές έννοιες, εγκατάσταση και ρύθμιση
+- **Αναπτύσσετε εφαρμογές AI**: Χρησιμοποιείτε το AZD με υπηρεσίες Microsoft Foundry
+- **Υλοποιείτε υποδομή ως κώδικα**: Διαχειρίζεστε πόρους Azure με πρότυπα Bicep
+- **Αντιμετωπίζετε προβλήματα αναπτύξεων**: Επιλύετε συνήθη ζητήματα και εντοπίζετε σφάλματα
+- **Βελτιστοποιείτε για περιβάλλον παραγωγής**: Ασφάλεια, κλιμάκωση, παρακολούθηση και διαχείριση κόστους
+- **Δημιουργείτε λύσεις πολλαπλών πρακτόρων**: Αναπτύσσετε σύνθετες αρχιτεκτονικές AI
 
-## Πριν Ξεκινήσετε: Λογαριασμοί, Πρόσβαση και Υποθέσεις
+## Πριν ξεκινήσετε: λογαριασμοί, πρόσβαση και παραδοχές
 
-Πριν ξεκινήσετε το Κεφάλαιο 1, βεβαιωθείτε ότι έχετε τα ακόλουθα. Τα βήματα εγκατάστασης αργότερα σε αυτόν τον οδηγό υποθέτουν ότι αυτά τα βασικά έχουν ήδη διευθετηθεί.
+Πριν ξεκινήσετε το Κεφάλαιο 1, βεβαιωθείτε ότι έχετε ήδη τα εξής. Τα βήματα εγκατάστασης παρακάτω σε αυτόν τον οδηγό θεωρούν δεδομένο ότι αυτές οι βασικές προϋποθέσεις έχουν ήδη καλυφθεί.
 
-- **Μια συνδρομή Azure**: Μπορείτε να χρησιμοποιήσετε μια υπάρχουσα συνδρομή από τη δουλειά ή τον δικό σας λογαριασμό, ή να δημιουργήσετε μια [δωρεάν δοκιμή](https://aka.ms/azurefreetrial) για να ξεκινήσετε.
-- **Άδεια για δημιουργία πόρων Azure**: Για τις περισσότερες ασκήσεις, θα πρέπει να έχετε τουλάχιστον δικαιώματα **Συνεισφέροντος** στη στοχοθετημένη συνδρομή ή ομάδα πόρων. Ορισμένα κεφάλαια ενδέχεται επίσης να υποθέτουν ότι μπορείτε να δημιουργήσετε ομάδες πόρων, διαχειριζόμενες ταυτότητες και αναθέσεις RBAC.
-- [**Ένας λογαριασμός GitHub**](https://github.com): Είναι χρήσιμος για το fork του αποθετηρίου, την παρακολούθηση των δικών σας αλλαγών και τη χρήση του GitHub Codespaces για το εργαστήριο.
-- **Προαπαιτούμενα χρόνου εκτέλεσης προτύπων**: Ορισμένα πρότυπα χρειάζονται τοπικά εργαλεία όπως Node.js, Python, Java ή Docker. Τρέξτε τον έλεγχο εγκατάστασης πριν ξεκινήσετε ώστε να εντοπίσετε έγκαιρα τυχόν ελλείψεις εργαλείων.
-- **Βασική εξοικείωση με το τερματικό**: Δεν χρειάζεται να είστε ειδικός, αλλά θα πρέπει να νιώθετε άνετα να εκτελείτε εντολές όπως `git clone`, `azd auth login`, και `azd up`.
+- **Μια συνδρομή Azure**: Μπορείτε να χρησιμοποιήσετε μια υπάρχουσα συνδρομή από την εργασία σας ή τον προσωπικό σας λογαριασμό, ή να δημιουργήσετε μια [δωρεάν δοκιμαστική έκδοση](https://aka.ms/azurefreetrial) για να ξεκινήσετε.
+- **Δικαίωμα δημιουργίας πόρων Azure**: Για τις περισσότερες ασκήσεις, θα πρέπει να έχετε τουλάχιστον **ρόλο Συνεισφέροντα** στη συνδρομή ή την ομάδα πόρων προορισμού. Ορισμένα κεφάλαια μπορεί επίσης να προϋποθέτουν ότι μπορείτε να δημιουργείτε ομάδες πόρων, διαχειριζόμενες ταυτότητες και αναθέσεις RBAC.
+- [**Λογαριασμό GitHub**](https://github.com): Είναι χρήσιμος για να κάνετε fork του αποθετηρίου, να παρακολουθείτε τις δικές σας αλλαγές και να χρησιμοποιείτε το GitHub Codespaces για το εργαστήριο.
+- **Προαπαιτούμενα εκτέλεσης προτύπων**: Ορισμένα πρότυπα απαιτούν τοπικά εργαλεία όπως Node.js, Python, Java ή Docker. Εκτελέστε τον επικυρωτή ρύθμισης πριν ξεκινήσετε, ώστε να εντοπίσετε εγκαίρως τυχόν εργαλεία που λείπουν.
+- **Βασική εξοικείωση με το τερματικό**: Δεν χρειάζεται να είστε ειδικός, αλλά θα πρέπει να αισθάνεστε άνετα με την εκτέλεση εντολών όπως `git clone`, `azd auth login`, και `azd up`.
 
-> **Εργάζεστε σε εταιρική συνδρομή;**
-> Αν το περιβάλλον Azure σας διαχειρίζεται από διαχειριστή, επιβεβαιώστε νωρίτερα ότι μπορείτε να αναπτύξετε πόρους στη συνδρομή ή ομάδα πόρων που σκοπεύετε να χρησιμοποιήσετε. Αν όχι, ζητήστε μια sandbox συνδρομή ή δικαιώματα Συνεισφέροντος πριν ξεκινήσετε.
+> **Εργασία σε επιχειρησιακή συνδρομή?**
+> Αν το περιβάλλον Azure σας διαχειρίζεται ένας διαχειριστής, επιβεβαιώστε εκ των προτέρων ότι μπορείτε να αναπτύσσετε πόρους στη συνδρομή ή την ομάδα πόρων που σκοπεύετε να χρησιμοποιήσετε. Αν όχι, ζητήστε μια συνδρομή sandbox ή πρόσβαση Συνεισφέροντα πριν ξεκινήσετε.
 
-> **Νέοι στο Azure;**
-> Ξεκινήστε με τη δική σας δοκιμαστική συνδρομή Azure ή συνδρομή πληρωμής κατά χρήση στο https://aka.ms/azurefreetrial ώστε να ολοκληρώσετε τις ασκήσεις από την αρχή μέχρι το τέλος χωρίς να περιμένετε εγκρίσεις σε επίπεδο ενοικιαστή.
+> **Νέοι στο Azure?**
+> Ξεκινήστε με τη δική σας δοκιμαστική συνδρομή Azure ή μια συνδρομή με χρέωση ανά χρήση στη διεύθυνση https://aka.ms/azurefreetrial ώστε να μπορείτε να ολοκληρώσετε τις ασκήσεις από την αρχή μέχρι το τέλος χωρίς να περιμένετε εγκρίσεις σε επίπεδο μισθωτή.
 
-## 🗺️ Χάρτης Μαθήματος: Γρήγορη Πλοήγηση ανά Κεφάλαιο
+## 🗺️ Χάρτης μαθήματος: γρήγορη πλοήγηση ανά κεφάλαιο
 
-Κάθε κεφάλαιο έχει ένα αφιερωμένο README με μαθησιακούς στόχους, γρήγορα ξεκινήματα και ασκήσεις:
+Κάθε κεφάλαιο διαθέτει ειδικό README με μαθησιακούς στόχους, γρήγορη εκκίνηση και ασκήσεις:
 
 | Κεφάλαιο | Θέμα | Μαθήματα | Διάρκεια | Πολυπλοκότητα |
 |---------|-------|---------|----------|------------|
-| **[Κεφ 1: Θεμέλιο](docs/chapter-01-foundation/README.md)** | Ξεκινώντας | [Βασικά AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Εγκατάσταση](docs/chapter-01-foundation/installation.md) &#124; [Πρώτο Έργο](docs/chapter-01-foundation/first-project.md) | 30-45 λεπτά | ⭐ |
-| **[Κεφ 2: Ανάπτυξη AI](docs/chapter-02-ai-development/README.md)** | Εφαρμογές AI-Πρώτα | [Ενσωμάτωση Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Πράκτορες AI](docs/chapter-02-ai-development/agents.md) &#124; [Ανάπτυξη Μοντέλου](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Εργαστήριο](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ώρες | ⭐⭐ |
-| **[Κεφ 3: Διαμόρφωση](docs/chapter-03-configuration/README.md)** | Πιστοποίηση & Ασφάλεια | [Διαμόρφωση](docs/chapter-03-configuration/configuration.md) &#124; [Πιστοποίηση & Ασφάλεια](docs/chapter-03-configuration/authsecurity.md) | 45-60 λεπτά | ⭐⭐ |
-| **[Κεφ 4: Υποδομή](docs/chapter-04-infrastructure/README.md)** | IaC & Ανάπτυξη | [Οδηγός Ανάπτυξης](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Προμήθεια](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ώρες | ⭐⭐⭐ |
-| **[Κεφ 5: Πολλαπλοί Πράκτορες](docs/chapter-05-multi-agent/README.md)** | Λύσεις Πρακτόρων AI | [Σενάριο Λιανικής](examples/retail-scenario.md) &#124; [Πρότυπα Συντονισμού](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ώρες | ⭐⭐⭐⭐ |
-| **[Κεφ 6: Προ-Ανάπτυξη](docs/chapter-06-pre-deployment/README.md)** | Σχεδιασμός & Επικύρωση | [Έλεγχοι Προ-Πτήσης](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Σχεδιασμός Χωρητικότητας](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Επιλογή SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ώρα | ⭐⭐ |
-| **[Κεφ 7: Επίλυση Προβλημάτων](docs/chapter-07-troubleshooting/README.md)** | Αποσφαλμάτωση & Διόρθωση | [Κοινά Προβλήματα](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Αποσφαλμάτωση](docs/chapter-07-troubleshooting/debugging.md) &#124; [Προβλήματα AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ώρες | ⭐⭐ |
-| **[Κεφ 8: Παραγωγή](docs/chapter-08-production/README.md)** | Εταιρικά Πρότυπα | [Πρακτικές Παραγωγής](docs/chapter-08-production/production-ai-practices.md) | 2-3 ώρες | ⭐⭐⭐⭐ |
-| **[🎓 Εργαστήριο](workshop/README.md)** | Εργαστήριο Πρακτικής | [Εισαγωγή](workshop/docs/instructions/0-Introduction.md) &#124; [Επιλογή](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Επικύρωση](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Αποδόμηση](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Διαμόρφωση](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Προσαρμογή](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Αποσυναρμολόγηση](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Ολοκλήρωση](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ώρες | ⭐⭐ |
+| **[Κεφ. 1: Θεμελιώδεις έννοιες](docs/chapter-01-foundation/README.md)** | Ξεκινώντας | [Βασικές αρχές AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Εγκατάσταση](docs/chapter-01-foundation/installation.md) &#124; [Πρώτο έργο](docs/chapter-01-foundation/first-project.md) | 30-45 λεπτά | ⭐ |
+| **[Κεφ. 2: Ανάπτυξη AI](docs/chapter-02-ai-development/README.md)** | Εφαρμογές με προτεραιότητα την AI | [Ενσωμάτωση Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Πράκτορες AI](docs/chapter-02-ai-development/agents.md) &#124; [Ανάπτυξη μοντέλων](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Εργαστήριο](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ώρες | ⭐⭐ |
+| **[Κεφ. 3: Ρύθμιση](docs/chapter-03-configuration/README.md)** | Έλεγχος ταυτότητας και ασφάλεια | [Ρύθμιση](docs/chapter-03-configuration/configuration.md) &#124; [Έλεγχος ταυτότητας και ασφάλεια](docs/chapter-03-configuration/authsecurity.md) | 45-60 λεπτά | ⭐⭐ |
+| **[Κεφ. 4: Υποδομή](docs/chapter-04-infrastructure/README.md)** | IaC και ανάπτυξη | [Οδηγός ανάπτυξης](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Προμήθεια πόρων](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 ώρες | ⭐⭐⭐ |
+| **[Κεφ. 5: Πολλαπλοί πράκτορες](docs/chapter-05-multi-agent/README.md)** | Λύσεις πρακτόρων AI | [Σενάριο λιανικής](examples/retail-scenario.md) &#124; [Μοτίβα συντονισμού](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ώρες | ⭐⭐⭐⭐ |
+| **[Κεφ. 6: Πριν από την ανάπτυξη](docs/chapter-06-pre-deployment/README.md)** | Σχεδιασμός και επικύρωση | [Έλεγχοι πριν από την εκτέλεση](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Σχεδιασμός χωρητικότητας](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Επιλογή SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ώρα | ⭐⭐ |
+| **[Κεφ. 7: Αντιμετώπιση προβλημάτων](docs/chapter-07-troubleshooting/README.md)** | Εντοπισμός σφαλμάτων και επιδιόρθωση | [Συνήθη ζητήματα](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Εντοπισμός σφαλμάτων](docs/chapter-07-troubleshooting/debugging.md) &#124; [Ζητήματα AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 ώρες | ⭐⭐ |
+| **[Κεφ. 8: Παραγωγή](docs/chapter-08-production/README.md)** | Επιχειρησιακά πρότυπα | [Πρακτικές παραγωγής](docs/chapter-08-production/production-ai-practices.md) | 2-3 ώρες | ⭐⭐⭐⭐ |
+| **[🎓 Εργαστήριο](workshop/README.md)** | Πρακτικό εργαστήριο | [Εισαγωγή](workshop/docs/instructions/0-Introduction.md) &#124; [Επιλογή](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Επικύρωση](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Ανάλυση](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Ρύθμιση](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Προσαρμογή](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Κατάργηση](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Ανακεφαλαίωση](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ώρες | ⭐⭐ |
 
-**Συνολική Διάρκεια Μαθήματος:** ~10-14 ώρες | **Πρόοδος Δεξιοτήτων:** Αρχάριος → Έτοιμος για Παραγωγή
+**Συνολική διάρκεια μαθήματος:** ~10-14 ώρες | **Εξέλιξη δεξιοτήτων:** Αρχάριοι → Έτοιμοι για παραγωγή
 
 ---
 
-## 📚 Μαθησιακά Κεφάλαια
+## 📚 Εκπαιδευτικά κεφάλαια
 
-*Επιλέξτε τη διαδρομή μάθησής σας ανάλογα με το επίπεδο εμπειρίας και τους στόχους*
+*Επιλέξτε τη μαθησιακή διαδρομή σας με βάση την εμπειρία και τους στόχους σας*
 
-### 🚀 Κεφάλαιο 1: Θεμέλιο & Γρήγορο Ξεκίνημα
-**Προαπαιτούμενα**: Συνδρομή Azure, βασική γνώση γραμμής εντολών  
+### 🚀 Κεφάλαιο 1: Θεμελιώδεις έννοιες και γρήγορη εκκίνηση
+**Προαπαιτούμενα**: Συνδρομή Azure, βασικές γνώσεις γραμμής εντολών  
 **Διάρκεια**: 30-45 λεπτά  
 **Πολυπλοκότητα**: ⭐
 
-#### Τι Θα Μάθετε
-- Κατανόηση των βασικών του Azure Developer CLI
+#### Τι θα μάθετε
+- Κατανόηση των βασικών αρχών του Azure Developer CLI
 - Εγκατάσταση του AZD στην πλατφόρμα σας
-- Την πρώτη σας επιτυχή ανάπτυξη
+- Η πρώτη επιτυχημένη ανάπτυξή σας
 
-#### Πόροι Μάθησης
-- **🎯 Ξεκινήστε Εδώ**: [Τι είναι το Azure Developer CLI;](#-what-is-azure-developer-cli-azd)
-- **📖 Θεωρία**: [Βασικά AZD](docs/chapter-01-foundation/azd-basics.md) - Κύριες έννοιες και ορολογία
-- **⚙️ Ρύθμιση**: [Εγκατάσταση & Ρύθμιση](docs/chapter-01-foundation/installation.md) - Οδηγοί ανά πλατφόρμα
-- **🛠️ Πρακτική**: [Το Πρώτο Σας Έργο](docs/chapter-01-foundation/first-project.md) - Οδηγός βήμα-βήμα
-- **📋 Γρήγορη Αναφορά**: [Φύλλο Απαραίτητων Εντολών](resources/cheat-sheet.md)
+#### Μαθησιακοί πόροι
+- **🎯 Ξεκινήστε εδώ**: [Τι είναι το Azure Developer CLI;](#-what-is-azure-developer-cli-azd)
+- **📖 Θεωρία**: [Βασικές αρχές AZD](docs/chapter-01-foundation/azd-basics.md) - Βασικές έννοιες και ορολογία
+- **⚙Ρύθμιση**: [Εγκατάσταση και ρύθμιση](docs/chapter-01-foundation/installation.md) - Οδηγοί ανά πλατφόρμα
+- **🛠Πρακτική εξάσκηση**: [Το πρώτο σας έργο](docs/chapter-01-foundation/first-project.md) - Βήμα προς βήμα εκμάθηση
+- **📋 Γρήγορη αναφορά**: [Συνοπτικός οδηγός εντολών](resources/cheat-sheet.md)
 
-#### Πρακτικές Ασκήσεις
+#### Πρακτικές ασκήσεις
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Αναπτύξτε με επιτυχία μια απλή web εφαρμογή στο Azure χρησιμοποιώντας AZD
+**💡 Αποτέλεσμα κεφαλαίου**: Επιτυχής ανάπτυξη μιας απλής διαδικτυακής εφαρμογής στο Azure με χρήση του AZD
 
-**✅ Επικύρωση Επιτυχίας:**
+**✅ Επικύρωση επιτυχίας:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Χρόνος Επένδυσης:** 30-45 λεπτά  
-**📈 Επίπεδο Δεξιοτήτων Μετά:** Μπορεί να αναπτύσσει βασικές εφαρμογές ανεξάρτητα
+**📊 Χρόνος που απαιτείται:** 30-45 λεπτά  
+**📈 Επίπεδο δεξιοτήτων μετά:** Μπορείτε να αναπτύσσετε αυτόνομα βασικές εφαρμογές
 
 ---
 
-### 🤖 Κεφάλαιο 2: Ανάπτυξη AI-Πρώτα (Συνιστάται για Προγραμματιστές AI)
-**Προαπαιτούμενα**: Ολοκληρωμένο Κεφάλαιο 1  
+### 🤖 Κεφάλαιο 2: Ανάπτυξη με προτεραιότητα την AI (Συνιστάται για προγραμματιστές AI)
+**Προαπαιτούμενα**: Ολοκλήρωση του Κεφαλαίου 1  
 **Διάρκεια**: 1-2 ώρες  
 **Πολυπλοκότητα**: ⭐⭐
 
-#### Τι Θα Μάθετε
-- Ενσωμάτωση Microsoft Foundry με AZD
-- Ανάπτυξη εφαρμογών με AI
-- Κατανόηση ρυθμίσεων υπηρεσιών AI
+#### Τι θα μάθετε
+- Ενσωμάτωση του Microsoft Foundry με το AZD
+- Ανάπτυξη εφαρμογών με δυνατότητες AI
+- Κατανόηση των ρυθμίσεων υπηρεσιών AI
 
-#### Πόροι Μάθησης
-- **🎯 Ξεκινήστε Εδώ**: [Ενσωμάτωση Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 Πράκτορες AI**: [Οδηγός Πρακτόρων AI](docs/chapter-02-ai-development/agents.md) - Ανάπτυξη έξυπνων πρακτόρων με AZD
-- **📖 Πρότυπα**: [Ανάπτυξη Μοντέλου AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Ανάπτυξη και διαχείριση μοντέλων AI
-- **🛠️ Εργαστήριο**: [Εργαστήριο AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Κάντε τις λύσεις AI AZD-έτοιμες
-- **🎥 Διαδραστικός Οδηγός**: [Υλικά Εργαστηρίου](workshop/README.md) - Μάθηση μέσω περιηγητή με MkDocs * Περιβάλλον DevContainer
-- **📋 Προτύπα**: [Πρότυπα Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 Παραδείγματα**: [Παραδείγματα Ανάπτυξης AZD](examples/README.md)
+#### Μαθησιακοί πόροι
+- **🎯 Ξεκινήστε εδώ**: [Ενσωμάτωση Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 Πράκτορες AI**: [Οδηγός πρακτόρων AI](docs/chapter-02-ai-development/agents.md) - Αναπτύξτε έξυπνους πράκτορες με το AZD
+- **📖 Μοτίβα**: [Ανάπτυξη μοντέλων AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Αναπτύξτε και διαχειριστείτε μοντέλα AI
+- **🛠Εργαστήριο**: [Εργαστήριο AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Προετοιμάστε τις λύσεις AI σας για το AZD
+- **🎥 Διαδραστικός οδηγός**: [Υλικό εργαστηρίου](workshop/README.md) - Μάθηση μέσω προγράμματος περιήγησης με MkDocs * Περιβάλλον DevContainer
+- **📋 Πρότυπα**: [Πρότυπα Microsoft Foundry](#featured-microsoft-foundry-templates)
+- **📝 Παραδείγματα**: [Παραδείγματα ανάπτυξης AZD](examples/README.md)
 
-#### Πρακτικές Ασκήσεις
+#### Πρακτικές ασκήσεις
 ```bash
 # Deploy your first AI application
 azd init --template azure-search-openai-demo .
@@ -378,9 +415,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Αναπτύξτε και ρυθμίστε μια εφαρμογή συνομιλίας με AI και δυνατότητες RAG
+**💡 Αποτέλεσμα κεφαλαίου**: Αναπτύξτε και ρυθμίστε μια εφαρμογή συνομιλίας με AI και δυνατότητες RAG
 
-**✅ Επικύρωση Επιτυχίας:**
+**✅ Επικύρωση επιτυχίας:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,33 +429,33 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Χρόνος Επένδυσης:** 1-2 ώρες  
-**📈 Επίπεδο Δεξιοτήτων Μετά:** Μπορεί να αναπτύξει εφαρμογές εκμάθησης AI και να εντοπίσει πρόσθετες απαιτήσεις για παραγωγή
-**💰 Αντίληψη Κόστους:** Κατανόηση κόστους ανάπτυξης $80-150/μήνα, κόστους παραγωγής $300-3500/μήνα
+**📊 Χρόνος που απαιτείται:** 1-2 ώρες  
+**📈 Επίπεδο δεξιοτήτων μετά:** Μπορείτε να αναπτύσσετε εφαρμογές AI για μάθηση και να εντοπίζετε πρόσθετες απαιτήσεις ετοιμότητας για παραγωγή
+**💰 Επίγνωση κόστους:** Κατανοήστε $80-150/το μηνιαίο κόστος ανάπτυξης, $300-3500/το μηνιαίο κόστος παραγωγής
 
-#### 💰 Παρατηρήσεις Κόστους για τις Αναπτύξεις AI
+#### 💰 Παράγοντες κόστους για αναπτύξεις AI
 
-**Περιβάλλον Ανάπτυξης (Εκτιμώμενο $80-150/μήνα):**
-- Μοντέλα Microsoft Foundry (Πληρωμή ανά χρήση): $0-50/μήνα (ανάλογα με τη χρήση tokens)
+**Περιβάλλον ανάπτυξης (Εκτιμώμενο $80-150/μήνα):**
+- Μοντέλα Microsoft Foundry (Χρέωση ανά χρήση): $0-50/μήνα (ανάλογα με τη χρήση διακριτικών)
 - AI Search (Βασικό επίπεδο): $75/μήνα
 - Container Apps (Κατανάλωση): $0-20/μήνα
-- Αποθηκευτικός χώρος (Standard): $1-5/μήνα
+- Αποθήκευση (Τυπική): $1-5/μήνα
 
-**Περιβάλλον Παραγωγής (Εκτιμώμενο $300-3,500+/μήνα):**
-- Μοντέλα Microsoft Foundry (PTU για σταθερή απόδοση): $3,000+/μήνα Ή πληρωμή ανά χρήση με μεγάλο όγκο
-- AI Search (Standard επίπεδο): $250/μήνα
-- Container Apps (Αφιερωμένα): $50-100/μήνα
+**Περιβάλλον παραγωγής (Εκτιμώμενο $300-3,500+/μήνα):**
+- Μοντέλα Microsoft Foundry (PTU για σταθερή απόδοση): $3,000+/μήνα Ή χρέωση ανά χρήση με υψηλό όγκο
+- AI Search (Τυπικό επίπεδο): $250/μήνα
+- Container Apps (Αφιερωμένο): $50-100/μήνα
 - Application Insights: $5-50/μήνα
-- Αποθηκευτικός χώρος (Premium): $10-50/μήνα
+- Αποθήκευση (Premium): $10-50/μήνα
 
-**💡 Συμβουλές Βελτιστοποίησης Κόστους:**
-- Ελέγξτε την τιμολόγηση για την εκτίμηση μοντέλου και τα πιστωτικά λογαριασμού· το Azure OpenAI δεν περιλαμβάνει καθολική δωρεάν μηνιαία ποσόστωση 50.000 tokens
-- Τρέξτε `azd down` για διαγραφή πόρων όταν δεν χρειάζονται, αφού ελέγξετε το επιλεγμένο περιβάλλον
-- Ξεκινήστε με χρέωση βάσει κατανάλωσης, αναβαθμίστε στο PTU μόνο για παραγωγή
-- Χρησιμοποιήστε `azd provision --preview` για να ελέγξετε την προγραμματισμένη υποδομή, στη συνέχεια τιμολογήστε τους πόρους με το Azure Pricing Calculator
-- Ενεργοποιήστε την αυτόματη κλιμάκωση: πληρώστε μόνο για την πραγματική χρήση
+**💡 Συμβουλές βελτιστοποίησης κόστους:**
+- Ελέγξτε την τιμολόγηση εξαγωγής συμπερασμάτων μοντέλων και τις πιστώσεις του λογαριασμού σας· το Azure OpenAI δεν περιλαμβάνει καθολική δωρεάν μηνιαία παροχή 50.000 διακριτικών
+- Εκτελέστε `azd down` για να διαγράψετε τους πόρους όταν δεν τους χρειάζεστε πλέον, αφού ελέγξετε το επιλεγμένο περιβάλλον
+- Ξεκινήστε με χρέωση βάσει κατανάλωσης και αναβαθμίστε σε PTU μόνο για παραγωγή
+- Χρησιμοποιήστε `azd provision --preview` για να εξετάσετε την προγραμματισμένη υποδομή και, στη συνέχεια, υπολογίστε την τιμή των πόρων που προκύπτουν με τον Υπολογιστή τιμολόγησης Azure
+- Ενεργοποιήστε την αυτόματη κλιμάκωση: πληρώνετε μόνο για την πραγματική χρήση
 
-**Παρακολούθηση Κόστους:**
+**Παρακολούθηση κόστους:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,70 +466,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Κεφάλαιο 3: Διαμόρφωση & Πιστοποίηση
-**Προαπαιτούμενα**: Ολοκληρωμένο Κεφάλαιο 1  
+### ⚙️ Κεφάλαιο 3: Ρύθμιση και έλεγχος ταυτότητας
+**Προαπαιτούμενα**: Ολοκλήρωση του Κεφαλαίου 1  
 **Διάρκεια**: 45-60 λεπτά  
-**Πολυπλοκότητα**: ⭐⭐
+**Δυσκολία**: ⭐⭐
 
-#### Τι Θα Μάθετε
-- Διαμόρφωση και διαχείριση περιβάλλοντος
-- Καλύτερες πρακτικές αυθεντικοποίησης και ασφάλειας
-- Ονοματοδοσία και οργάνωση πόρων
+#### Τι θα μάθετε
+- Ρύθμιση και διαχείριση περιβαλλόντων
+- Βέλτιστες πρακτικές ελέγχου ταυτότητας και ασφάλειας
+- Ονομασία και οργάνωση πόρων
 
-#### Πόροι Μάθησης
-- **📖 Διαμόρφωση**: [Οδηγός Διαμόρφωσης](docs/chapter-03-configuration/configuration.md) - Ρύθμιση περιβάλλοντος
-- **🔐 Ασφάλεια**: [Πρότυπα Πιστοποίησης και Διαχειριζόμενη Ταυτότητα](docs/chapter-03-configuration/authsecurity.md) - Πρότυπα αυθεντικοποίησης
-- **📝 Παραδείγματα**: [Παράδειγμα Εφαρμογής Βάσης Δεδομένων](examples/database-app/README.md) - Παραδείγματα βάσης δεδομένων AZD
+#### Εκπαιδευτικοί πόροι
+- **📖 Ρύθμιση**: [Οδηγός ρύθμισης](docs/chapter-03-configuration/configuration.md) - Ρύθμιση περιβάλλοντος
+- **🔐 Ασφάλεια**: [Μοτίβα ελέγχου ταυτότητας και διαχειριζόμενη ταυτότητα](docs/chapter-03-configuration/authsecurity.md) - Μοτίβα ελέγχου ταυτότητας
+- **📝 Παραδείγματα**: [Παράδειγμα εφαρμογής βάσης δεδομένων](examples/database-app/README.md) - Παραδείγματα βάσεων δεδομένων AZD
 
-#### Πρακτικές Ασκήσεις
-- Διαμορφώστε πολλαπλά περιβάλλοντα (dev, staging, prod)
-- Ρυθμίστε πιστοποίηση με διαχειριζόμενη ταυτότητα
-- Εφαρμόστε διαμορφώσεις ειδικές σε περιβάλλον
+#### Πρακτικές ασκήσεις
+- Ρυθμίστε πολλαπλά περιβάλλοντα (ανάπτυξη, δοκιμαστικό, παραγωγή)
+- Ρυθμίστε τον έλεγχο ταυτότητας με διαχειριζόμενη ταυτότητα
+- Υλοποιήστε ρυθμίσεις ειδικές για κάθε περιβάλλον
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Διαχειριστείτε πολλαπλά περιβάλλοντα με σωστή πιστοποίηση και ασφάλεια
+**💡 Αποτέλεσμα κεφαλαίου**: Διαχειριστείτε πολλαπλά περιβάλλοντα με κατάλληλο έλεγχο ταυτότητας και ασφάλεια
 
 ---
 
-### 🏗️ Κεφάλαιο 4: Υποδομή ως Κώδικας & Ανάπτυξη
-**Προαπαιτούμενα**: Ολοκληρωμένα Κεφάλαια 1-3  
-**Διάρκεια**: 1-1.5 ώρες  
-**Πολυπλοκότητα**: ⭐⭐⭐
+### 🏗️ Κεφάλαιο 4: Υποδομή ως κώδικας και ανάπτυξη
+**Προαπαιτούμενα**: Ολοκλήρωση των κεφαλαίων 1–3  
+**Διάρκεια**: 1–1,5 ώρες  
+**Δυσκολία**: ⭐⭐⭐
 
-#### Τι Θα Μάθετε
-- Προηγμένα πρότυπα ανάπτυξης
-- Υποδομή ως Κώδικας με Bicep
-- Στρατηγικές προμήθειας πόρων
+#### Τι θα μάθετε
+- Προηγμένα μοτίβα ανάπτυξης
+- Υποδομή ως κώδικας με Bicep
+- Στρατηγικές παροχής πόρων
 
-#### Πόροι Μάθησης
-- **📖 Ανάπτυξη**: [Οδηγός Ανάπτυξης](docs/chapter-04-infrastructure/deployment-guide.md) - Ολοκληρωμένα workflows
-- **🏗️ Προμήθεια**: [Προμήθεια Πόρων](docs/chapter-04-infrastructure/provisioning.md) - Διαχείριση πόρων Azure
-- **📝 Παραδείγματα**: [Παράδειγμα Container App](../../examples/container-app) - Ανάπτυξη σε κοντέινερ
+#### Εκπαιδευτικοί πόροι
+- **📖 Ανάπτυξη**: [Οδηγός ανάπτυξης](docs/chapter-04-infrastructure/deployment-guide.md) - Ολοκληρωμένες ροές εργασίας
+- **🏗️ Παροχή πόρων**: [Παροχή πόρων](docs/chapter-04-infrastructure/provisioning.md) - Διαχείριση πόρων Azure
+- **📝 Παραδείγματα**: [Παράδειγμα Container App](../../examples/container-app) - Αναπτύξεις σε κοντέινερ
 
-#### Πρακτικές Ασκήσεις
+#### Πρακτικές ασκήσεις
 - Δημιουργήστε προσαρμοσμένα πρότυπα Bicep
 - Αναπτύξτε εφαρμογές πολλαπλών υπηρεσιών
-- Εφαρμόστε στρατηγικές blue-green deployment
+- Υλοποιήστε στρατηγικές ανάπτυξης blue-green
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Αναπτύξτε σύνθετες εφαρμογές πολλαπλών υπηρεσιών χρησιμοποιώντας προσαρμοσμένα πρότυπα υποδομής
+**💡 Αποτέλεσμα κεφαλαίου**: Αναπτύξτε σύνθετες εφαρμογές πολλαπλών υπηρεσιών χρησιμοποιώντας προσαρμοσμένα πρότυπα υποδομής
 
 ---
 
-### 🎯 Κεφάλαιο 5: Λύσεις Πολυ-Πρακτορικών AI (Προχωρημένο)
-**Προαπαιτούμενα**: Ολοκληρωμένα Κεφάλαια 1-2  
-**Διάρκεια**: 2-3 ώρες  
-**Πολυπλοκότητα**: ⭐⭐⭐⭐
+### 🎯 Κεφάλαιο 5: Λύσεις τεχνητής νοημοσύνης πολλαπλών πρακτόρων (Προχωρημένο)
+**Προαπαιτούμενα**: Ολοκλήρωση των κεφαλαίων 1–2  
+**Διάρκεια**: 2–3 ώρες  
+**Δυσκολία**: ⭐⭐⭐⭐
 
-#### Τι Θα Μάθετε
-- Πρότυπα αρχιτεκτονικής πολλαπλών πρακτόρων
-- Συντονισμό και ορχήστρωση πρακτόρων
-- Παραγωγική ανάπτυξη AI
+#### Τι θα μάθετε
+- Μοτίβα αρχιτεκτονικής πολλαπλών πρακτόρων
+- Ενορχήστρωση και συντονισμός πρακτόρων
+- Αναπτύξεις AI έτοιμες για παραγωγή
 
-#### Πόροι Μάθησης
-- **🤖 Επιλεγμένος Σχεδιασμός**: [Λύση Πολυ-Πράκτορα για Λιανική](examples/retail-scenario.md) - Σχεδιαστικό σχέδιο, όχι πλήρης εφαρμογή
-- **🛠️ Πρότυπα ARM**: [Πακέτο Προτύπου ARM](../../examples/retail-multiagent-arm-template) - Σκελετός υποδομής· αναθεώρηση προϋποθέσεων και ελλείποντων στοιχείων εφαρμογής
-- **📖 Αρχιτεκτονική**: [Πρότυπα συντονισμού πολυ-πρακτόρων](docs/chapter-06-pre-deployment/coordination-patterns.md) - Πρότυπα
+#### Εκπαιδευτικοί πόροι
+- **🤖 Προτεινόμενος σχεδιασμός**: [Λύση λιανικής πώλησης πολλαπλών πρακτόρων](examples/retail-scenario.md) - Σχεδιαστικό πρότυπο αρχιτεκτονικής, όχι ολοκληρωμένη εφαρμογή
+- **🛠️ Πρότυπα ARM**: [Πακέτο προτύπων ARM](../../examples/retail-multiagent-arm-template) - Σκελετός υποδομής· ελέγξτε τα προαπαιτούμενα και τα στοιχεία εφαρμογής που λείπουν
+- **📖 Αρχιτεκτονική**: [Μοτίβα συντονισμού πολλαπλών πρακτόρων](docs/chapter-06-pre-deployment/coordination-patterns.md) - Μοτίβα
 
-#### Πρακτικές Ασκήσεις
+#### Πρακτικές ασκήσεις
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,114 +539,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Κατανόηση σχεδιασμού πολυ-πρακτόρων και αναγνώριση της υλοποίησης, της επικύρωσης και των λειτουργικών εργασιών που απαιτούνται πέρα από ένα σκελετό υποδομής
+**💡 Αποτέλεσμα κεφαλαίου**: Κατανοήστε τον σχεδιασμό πολλαπλών πρακτόρων και προσδιορίστε τις εργασίες υλοποίησης, επικύρωσης και λειτουργίας που απαιτούνται πέρα από έναν σκελετό υποδομής
 
 ---
 
-### 🔍 Κεφάλαιο 6: Επικύρωση και Σχεδιασμός πριν από την Ανάπτυξη
-**Προϋποθέσεις**: Ολοκλήρωση Κεφαλαίου 4  
+### 🔍 Κεφάλαιο 6: Επικύρωση και σχεδιασμός πριν από την ανάπτυξη
+**Προαπαιτούμενα**: Ολοκλήρωση του κεφαλαίου 4  
 **Διάρκεια**: 1 ώρα  
-**Πολυπλοκότητα**: ⭐⭐
+**Δυσκολία**: ⭐⭐
 
-#### Τι θα Μάθετε
+#### Τι θα μάθετε
 - Σχεδιασμός χωρητικότητας και επικύρωση πόρων
 - Στρατηγικές επιλογής SKU
-- Έλεγχοι προ-πτήσης και αυτοματοποίηση
+- Έλεγχοι πριν από την εκτέλεση και αυτοματοποίηση
 
-#### Πόροι Μάθησης
-- **📊 Σχεδιασμός**: [Σχεδιασμός Χωρητικότητας](docs/chapter-06-pre-deployment/capacity-planning.md) - Επικύρωση πόρων
-- **💰 Επιλογή**: [Επιλογή SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Οικονομικές επιλογές
-- **✅ Επικύρωση**: [Έλεγχοι Προ-πτήσης](docs/chapter-06-pre-deployment/preflight-checks.md) - Αυτοματοποιημένα σενάρια
+#### Εκπαιδευτικοί πόροι
+- **📊 Σχεδιασμός**: [Σχεδιασμός χωρητικότητας](docs/chapter-06-pre-deployment/capacity-planning.md) - Επικύρωση πόρων
+- **💰 Επιλογή**: [Επιλογή SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Οικονομικά αποδοτικές επιλογές
+- **✅ Επικύρωση**: [Έλεγχοι πριν από την εκτέλεση](docs/chapter-06-pre-deployment/preflight-checks.md) - Αυτοματοποιημένα σενάρια
 
-#### Πρακτικές Ασκήσεις
-- Εκτέλεση σεναρίων επικύρωσης χωρητικότητας
-- Βελτιστοποίηση επιλογών SKU για το κόστος
-- Υλοποίηση αυτοματοποιημένων ελέγχων προ-ανάπτυξης
+#### Πρακτικές ασκήσεις
+- Εκτελέστε σενάρια επικύρωσης χωρητικότητας
+- Βελτιστοποιήστε τις επιλογές SKU ως προς το κόστος
+- Υλοποιήστε αυτοματοποιημένους ελέγχους πριν από την ανάπτυξη
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Επικύρωση και βελτιστοποίηση των αναπτύξεων πριν από την εκτέλεση
+**💡 Αποτέλεσμα κεφαλαίου**: Επικυρώστε και βελτιστοποιήστε τις αναπτύξεις πριν από την εκτέλεσή τους
 
 ---
 
-### 🚨 Κεφάλαιο 7: Αντιμετώπιση Προβλημάτων & Εντοπισμός Σφαλμάτων
-**Προϋποθέσεις**: Οποιοδήποτε ολοκληρωμένο κεφάλαιο ανάπτυξης  
-**Διάρκεια**: 1-1.5 ώρες  
-**Πολυπλοκότητα**: ⭐⭐
+### 🚨 Κεφάλαιο 7: Αντιμετώπιση προβλημάτων και αποσφαλμάτωση
+**Προαπαιτούμενα**: Ολοκλήρωση οποιουδήποτε κεφαλαίου ανάπτυξης  
+**Διάρκεια**: 1–1,5 ώρες  
+**Δυσκολία**: ⭐⭐
 
-#### Τι θα Μάθετε
-- Συστηματικές προσεγγίσεις εντοπισμού σφαλμάτων
+#### Τι θα μάθετε
+- Συστηματικές προσεγγίσεις αποσφαλμάτωσης
 - Συνηθισμένα προβλήματα και λύσεις
-- Ειδική αντιμετώπιση προβλημάτων για AI
+- Αντιμετώπιση προβλημάτων ειδικά για την AI
 
-#### Πόροι Μάθησης
-- **🔧 Συνηθισμένα Προβλήματα**: [Συνηθισμένα Προβλήματα](docs/chapter-07-troubleshooting/common-issues.md) - Συχνές ερωτήσεις και λύσεις
-- **🕵️ Εντοπισμός Σφαλμάτων**: [Οδηγός Εντοπισμού Σφαλμάτων](docs/chapter-07-troubleshooting/debugging.md) - Στρατηγικές βήμα προς βήμα
-- **🤖 Προβλήματα AI**: [Ειδική Αντιμετώπιση Προβλημάτων AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Προβλήματα υπηρεσιών AI
+#### Εκπαιδευτικοί πόροι
+- **🔧 Συνηθισμένα προβλήματα**: [Συνηθισμένα προβλήματα](docs/chapter-07-troubleshooting/common-issues.md) - Συχνές ερωτήσεις και λύσεις
+- **🕵️ Αποσφαλμάτωση**: [Οδηγός αποσφαλμάτωσης](docs/chapter-07-troubleshooting/debugging.md) - Στρατηγικές βήμα προς βήμα
+- **🤖 Προβλήματα AI**: [Αντιμετώπιση προβλημάτων ειδικά για την AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Προβλήματα υπηρεσιών AI
 
-#### Πρακτικές Ασκήσεις
-- Διάγνωση σφαλμάτων ανάπτυξης
-- Επίλυση προβλημάτων ταυτοποίησης
-- Εντοπισμός προβλημάτων σύνδεσης υπηρεσιών AI
+#### Πρακτικές ασκήσεις
+- Διαγνώστε αποτυχίες ανάπτυξης
+- Επιλύστε προβλήματα ελέγχου ταυτότητας
+- Αποσφαλματώστε τη συνδεσιμότητα υπηρεσιών AI
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Ανεξάρτητη διάγνωση και επίλυση συνηθισμένων προβλημάτων ανάπτυξης
+**💡 Αποτέλεσμα κεφαλαίου**: Διαγνώστε και επιλύστε ανεξάρτητα συνηθισμένα προβλήματα ανάπτυξης
 
 ---
 
-### 🏢 Κεφάλαιο 8: Παραγωγικά & Επιχειρηματικά Πρότυπα
-**Προϋποθέσεις**: Ολοκλήρωση Κεφαλαίων 1-4  
-**Διάρκεια**: 2-3 ώρες  
-**Πολυπλοκότητα**: ⭐⭐⭐⭐
+### 🏢 Κεφάλαιο 8: Μοτίβα παραγωγής και επιχειρήσεων
+**Προαπαιτούμενα**: Ολοκλήρωση των κεφαλαίων 1–4  
+**Διάρκεια**: 2–3 ώρες  
+**Δυσκολία**: ⭐⭐⭐⭐
 
-#### Τι θα Μάθετε
-- Στρατηγικές παραγωγικής ανάπτυξης
-- Επιχειρηματικά πρότυπα ασφαλείας
+#### Τι θα μάθετε
+- Στρατηγικές ανάπτυξης παραγωγής
+- Μοτίβα επιχειρησιακής ασφάλειας
 - Παρακολούθηση και βελτιστοποίηση κόστους
 
-#### Πόροι Μάθησης
-- **🏭 Παραγωγή**: [Βέλτιστες Πρακτικές AI Παραγωγής](docs/chapter-08-production/production-ai-practices.md) - Επιχειρηματικά πρότυπα
-- **📝 Παραδείγματα**: [Παράδειγμα Microservices](../../examples/microservices) - Σύνθετες αρχιτεκτονικές
-- **📊 Παρακολούθηση**: [Ενσωμάτωση Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Παρακολούθηση
+#### Εκπαιδευτικοί πόροι
+- **🏭 Παραγωγή**: [Βέλτιστες πρακτικές παραγωγικής AI](docs/chapter-08-production/production-ai-practices.md) - Επιχειρησιακά μοτίβα
+- **📝 Παραδείγματα**: [Παράδειγμα μικροϋπηρεσιών](../../examples/microservices) - Σύνθετες αρχιτεκτονικές
+- **📊 Παρακολούθηση**: [Ενοποίηση του Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Παρακολούθηση
 
-#### Πρακτικές Ασκήσεις
-- Υλοποίηση επιχειρηματικών προτύπων ασφαλείας
-- Εγκατάσταση ολοκληρωμένης παρακολούθησης
-- Ανάπτυξη σε παραγωγή με ορθή διακυβέρνηση
+#### Πρακτικές ασκήσεις
+- Υλοποιήστε μοτίβα επιχειρησιακής ασφάλειας
+- Ρυθμίστε ολοκληρωμένη παρακολούθηση
+- Αναπτύξτε σε παραγωγή με κατάλληλη διακυβέρνηση
 
-**💡 Αποτέλεσμα Κεφαλαίου**: Ανάπτυξη εφαρμογών έτοιμων για παραγωγή με πλήρεις δυνατότητες
+**💡 Αποτέλεσμα κεφαλαίου**: Αναπτύξτε εφαρμογές έτοιμες για επιχειρησιακή χρήση με πλήρεις δυνατότητες παραγωγής
 
 ---
 
-## 🎓 Επισκόπηση Εργαστηρίου: Εμπειρία Μαθημάτων με Πρακτική
+## 🎓 Επισκόπηση εργαστηρίου: Πρακτική μαθησιακή εμπειρία
 
-> **⚠️ ΚΑΤΑΣΤΑΣΗ ΕΡΓΑΣΤΗΡΙΟΥ: Ενεργή Ανάπτυξη**  
-> Το υλικό του εργαστηρίου αναπτύσσεται και βελτιώνεται αυτή τη στιγμή. Οι βασικές ενότητες λειτουργούν, αλλά ορισμένα προχωρημένα μέρη είναι ατελή. Εργαζόμαστε ενεργά για την ολοκλήρωση όλου του περιεχομένου. [Παρακολούθηση προόδου →](workshop/README.md)
+> **⚠️ ΚΑΤΑΣΤΑΣΗ ΕΡΓΑΣΤΗΡΙΟΥ: Σε ενεργή ανάπτυξη**  
+> Το υλικό του εργαστηρίου αναπτύσσεται και βελτιώνεται αυτήν τη στιγμή. Οι βασικές ενότητες είναι λειτουργικές, αλλά ορισμένες προηγμένες ενότητες δεν έχουν ολοκληρωθεί. Εργαζόμαστε ενεργά για την ολοκλήρωση όλου του περιεχομένου. [Παρακολούθηση προόδου →](workshop/README.md)
 
-### Διαδραστικό Υλικό Εργαστηρίου
-**Ολοκληρωμένη εκμάθηση με εργαλεία μέσω προγράμματος περιήγησης και καθοδηγούμενες ασκήσεις**
+### Διαδραστικό υλικό εργαστηρίου
+**Ολοκληρωμένη πρακτική εκμάθηση με εργαλεία μέσω προγράμματος περιήγησης και καθοδηγούμενες ασκήσεις**
 
-Το υλικό του εργαστηρίου προσφέρει μια δομημένη, διαδραστική εμπειρία εκμάθησης που συμπληρώνει το πρόγραμμα σπουδών βάσει κεφαλαίων παραπάνω. Το εργαστήριο έχει σχεδιαστεί για αυτορυθμιζόμενη μάθηση και σεμινάρια με καθοδήγηση εκπαιδευτή.
+Το υλικό του εργαστηρίου μας προσφέρει μια δομημένη, διαδραστική μαθησιακή εμπειρία που συμπληρώνει το πρόγραμμα σπουδών των κεφαλαίων παραπάνω. Το εργαστήριο έχει σχεδιαστεί τόσο για αυτορυθμιζόμενη μάθηση όσο και για συνεδρίες με εκπαιδευτή.
 
-#### 🛠️ Χαρακτηριστικά Εργαστηρίου
-- **Διεπαφή μέσω Προγράμματος Περιήγησης**: Πλήρες εργαστήριο υποστηριζόμενο από MkDocs με αναζήτηση, αντιγραφή και επιλογές θέματος
-- **Ενσωμάτωση GitHub Codespaces**: Ρύθμιση περιβάλλοντος ανάπτυξης με ένα κλικ
-- **Δομημένη Διαδρομή Μάθησης**: 8 ενότητες καθοδηγούμενων ασκήσεων (3-4 ώρες συνολικά)
-- **Προοδευτική Μεθοδολογία**: Εισαγωγή → Επιλογή → Επικύρωση → Αποδόμηση → Διαμόρφωση → Προσαρμογή → Καθαρισμός → Σύνοψη
-- **Διαδραστικό Περιβάλλον DevContainer**: Προδιαμορφωμένα εργαλεία και εξαρτήσεις
+#### 🛠️ Χαρακτηριστικά εργαστηρίου
+- **Διεπαφή μέσω προγράμματος περιήγησης**: Πλήρες εργαστήριο με MkDocs και δυνατότητες αναζήτησης, αντιγραφής και θεμάτων
+- **Ενοποίηση με το GitHub Codespaces**: Ρύθμιση περιβάλλοντος ανάπτυξης με ένα κλικ
+- **Δομημένη μαθησιακή διαδρομή**: Καθοδηγούμενες ασκήσεις 8 ενοτήτων (3–4 ώρες συνολικά)
+- **Προοδευτική μεθοδολογία**: Εισαγωγή → Επιλογή → Επικύρωση → Ανάλυση → Ρύθμιση → Προσαρμογή → Κατάργηση → Ανακεφαλαίωση
+- **Διαδραστικό περιβάλλον DevContainer**: Προρυθμισμένα εργαλεία και εξαρτήσεις
 
-#### 📚 Δομή Εργαστηριακών Ενοτήτων
-Το εργαστήριο ακολουθεί μια **προοδευτική μεθοδολογία 8 ενοτήτων** που σας οδηγεί από την ανακάλυψη μέχρι την τελειότητα στην ανάπτυξη:
+#### 📚 Δομή ενοτήτων εργαστηρίου
+Το εργαστήριο ακολουθεί μια **προοδευτική μεθοδολογία 8 ενοτήτων** που σας οδηγεί από την ανακάλυψη στην άρτια γνώση της ανάπτυξης:
 
-| Ενότητα | Θέμα | Τι θα Κάνετε | Διάρκεια |
+| Ενότητα | Θέμα | Τι θα κάνετε | Διάρκεια |
 |--------|-------|----------------|----------|
-| **0. Εισαγωγή** | Επισκόπηση Εργαστηρίου | Κατανόηση στόχων μάθησης, προϋποθέσεων και δομής εργαστηρίου | 15 λεπτά |
-| **1. Επιλογή** | Ανακάλυψη Προτύπων | Εξερεύνηση προτύπων AZD και επιλογή του κατάλληλου AI προτύπου για το σενάριό σας | 20 λεπτά |
-| **2. Επικύρωση** | Ανάπτυξη & Επαλήθευση | Ανάπτυξη προτύπου με `azd up` και επικύρωση υποδομής | 30 λεπτά |
-| **3. Αποδόμηση** | Κατανόηση Δομής | Χρήση GitHub Copilot για εξερεύνηση αρχιτεκτονικής προτύπου, αρχείων Bicep και οργάνωσης κώδικα | 30 λεπτά |
-| **4. Διαμόρφωση** | Βαθιά Εμβάθυνση azure.yaml | Κυριαρχία διαμόρφωσης `azure.yaml`, hooks κύκλου ζωής και περιβαλλοντικές μεταβλητές | 30 λεπτά |
-| **5. Προσαρμογή** | Κάνε το δικό σου | Ενεργοποίηση AI Search, εντοπισμού σφαλμάτων, αξιολόγησης και προσαρμογή για το σενάριό σας | 45 λεπτά |
-| **6. Καθαρισμός** | Εκκαθάριση | Ασφαλής απελευθέρωση πόρων με `azd down --purge` | 15 λεπτά |
-| **7. Σύνοψη** | Επόμενα Βήματα | Ανασκόπηση επιτευγμάτων, βασικών εννοιών και συνέχεια της μαθησιακής πορείας | 15 λεπτά |
+| **0. Εισαγωγή** | Επισκόπηση εργαστηρίου | Κατανοήστε τους μαθησιακούς στόχους, τα προαπαιτούμενα και τη δομή του εργαστηρίου | 15 λεπτά |
+| **1. Επιλογή** | Εύρεση προτύπου | Εξερευνήστε πρότυπα AZD και επιλέξτε το κατάλληλο πρότυπο AI για το σενάριό σας | 20 λεπτά |
+| **2. Επικύρωση** | Ανάπτυξη και επαλήθευση | Αναπτύξτε το πρότυπο με `azd up` και επικυρώστε ότι η υποδομή λειτουργεί | 30 λεπτά |
+| **3. Ανάλυση** | Κατανόηση της δομής | Χρησιμοποιήστε το GitHub Copilot για να εξερευνήσετε την αρχιτεκτονική του προτύπου, τα αρχεία Bicep και την οργάνωση του κώδικα | 30 λεπτά |
+| **4. Ρύθμιση** | Σε βάθος εξέταση του azure.yaml | Κατακτήστε τη `azure.yaml` ρύθμιση, τα άγκιστρα κύκλου ζωής και τις μεταβλητές περιβάλλοντος | 30 λεπτά |
+| **5. Προσαρμογή** | Κάντε το δικό σας | Ενεργοποιήστε την AI Search, την ιχνηλάτηση και την αξιολόγηση και προσαρμόστε το για το σενάριό σας | 45 λεπτά |
+| **6. Κατάργηση** | Εκκαθάριση | Καταργήστε με ασφάλεια την παροχή πόρων με `azd down --purge` | 15 λεπτά |
+| **7. Ανακεφαλαίωση** | Επόμενα βήματα | Εξετάστε τα επιτεύγματα και τις βασικές έννοιες και συνεχίστε τη μαθησιακή σας πορεία | 15 λεπτά |
 
-**Ροή Εργαστηρίου:**
+**Ροή εργαστηρίου:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Ξεκινώντας με το Εργαστήριο
+#### 🚀 Ξεκινώντας με το εργαστήριο
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Μαθησιακά Αποτελέσματα Εργαστηρίου
-Με την ολοκλήρωση του εργαστηρίου, οι συμμετέχοντες θα:
-- **Ανάπτυξη Παραγωγικών Εφαρμογών AI**: Χρήση AZD με υπηρεσίες Microsoft Foundry
-- **Κατοχή Αρχιτεκτονικών Πολυ-Πρακτόρων**: Υλοποίηση συντονισμένων λύσεων AI πρακτόρων
-- **Εφαρμογή Βέλτιστων Πρακτικών Ασφαλείας**: Διαμόρφωση ταυτοποίησης και ελέγχου πρόσβασης
-- **Βελτιστοποίηση για Κλίμακα**: Σχεδιασμός οικονομικών και αποδοτικών αναπτύξεων
-- **Αντιμετώπιση Προβλημάτων Ανάπτυξης**: Αυτοδύναμη επίλυση συνηθισμένων ζητημάτων
+#### 🎯 Μαθησιακά αποτελέσματα εργαστηρίου
+Με την ολοκλήρωση του εργαστηρίου, οι συμμετέχοντες θα μπορούν να:
+- **Αναπτύσσουν εφαρμογές AI παραγωγής**: Χρησιμοποιούν το AZD με υπηρεσίες Microsoft Foundry
+- **Κατακτούν αρχιτεκτονικές πολλαπλών πρακτόρων**: Υλοποιούν συντονισμένες λύσεις πρακτόρων AI
+- **Εφαρμόζουν βέλτιστες πρακτικές ασφάλειας**: Ρυθμίζουν τον έλεγχο ταυτότητας και την πρόσβαση
+- **Βελτιστοποιούν για κλιμάκωση**: Σχεδιάζουν οικονομικά αποδοτικές αναπτύξεις υψηλών επιδόσεων
+- **Αντιμετωπίζουν προβλήματα ανάπτυξης**: Επιλύουν ανεξάρτητα συνηθισμένα προβλήματα
 
-#### 📖 Πόροι Εργαστηρίου
-- **🎥 Διαδραστικός Οδηγός**: [Υλικά Εργαστηρίου](workshop/README.md) - Περιβάλλον μάθησης μέσω προγράμματος περιήγησης
-- **📋 Οδηγίες Ενότητας-ανά-Ενότητα**:
+#### 📖 Πόροι εργαστηρίου
+- **🎥 Διαδραστικός οδηγός**: [Υλικό εργαστηρίου](workshop/README.md) - Μαθησιακό περιβάλλον μέσω προγράμματος περιήγησης
+- **📋 Οδηγίες ανά ενότητα**:
   - [0. Εισαγωγή](workshop/docs/instructions/0-Introduction.md) - Επισκόπηση και στόχοι εργαστηρίου
   - [1. Επιλογή](workshop/docs/instructions/1-Select-AI-Template.md) - Εύρεση και επιλογή προτύπων AI
   - [2. Επικύρωση](workshop/docs/instructions/2-Validate-AI-Template.md) - Ανάπτυξη και επαλήθευση προτύπων
-  - [3. Αποδόμηση](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Εξερεύνηση αρχιτεκτονικής προτύπου
-  - [4. Διαμόρφωση](workshop/docs/instructions/4-Configure-AI-Template.md) - Κυριαρχία azure.yaml
+  - [3. Ανάλυση](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Εξερεύνηση της αρχιτεκτονικής προτύπων
+  - [4. Ρύθμιση](workshop/docs/instructions/4-Configure-AI-Template.md) - Κατακτήστε το azure.yaml
   - [5. Προσαρμογή](workshop/docs/instructions/5-Customize-AI-Template.md) - Προσαρμογή για το σενάριό σας
-  - [6. Καθαρισμός](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Καθαρισμός πόρων
-  - [7. Σύνοψη](workshop/docs/instructions/7-Wrap-up.md) - Ανασκόπηση και επόμενα βήματα
-- **🛠️ Εργαστήριο AI**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Ασκήσεις με επίκεντρο το AI
-- **💡 Γρήγορη Εκκίνηση**: [Οδηγός Ρυθμίσεων Εργαστηρίου](workshop/README.md#browser-based-guide) - Διαμόρφωση περιβάλλοντος
+  - [6. Κατάργηση](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Εκκαθάριση πόρων
+  - [7. Ανακεφαλαίωση](workshop/docs/instructions/7-Wrap-up.md) - Επισκόπηση και επόμενα βήματα
+- **🛠️ Εργαστήριο AI**: [Εργαστήριο AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Ασκήσεις με επίκεντρο την AI
+- **💡 Γρήγορη εκκίνηση**: [Οδηγός ρύθμισης εργαστηρίου](workshop/README.md#browser-based-guide) - Ρύθμιση περιβάλλοντος
 
-**Τέλειο για**: Εταιρική κατάρτιση, πανεπιστημιακά μαθήματα, αυτορυθμιζόμενη μάθηση και bootcamps προγραμματιστών.
-
----
-
-## 📖 Βαθιά Εμβάθυνση: Δυνατότητες AZD
-
-Πέρα από τα βασικά, το AZD παρέχει ισχυρές λειτουργίες για παραγωγικές αναπτύξεις:
-
-- **Αναπτύξεις βάσει προτύπων** - Χρήση προ-κατασκευασμένων προτύπων για κοινά μοτίβα εφαρμογών
-- **Υποδομή ως Κώδικας** - Διαχείριση πόρων Azure με Bicep ή Terraform  
-- **Ενσωματωμένα ροές εργασίας** - Αδιάκοπη παροχή, ανάπτυξη και παρακολούθηση εφαρμογών
-- **Φιλικό προς τον προγραμματιστή** - Βελτιστοποιημένο για παραγωγικότητα και εμπειρία προγραμματιστή
-
-### **AZD + Microsoft Foundry: Ιδανικό για Ανάπτυξη AI**
-
-**Γιατί AZD για Λύσεις AI;** Το AZD αντιμετωπίζει τις κορυφαίες προκλήσεις των προγραμματιστών AI:
-
-- **Έτοιμα πρότυπα AI** - Προ-διαμορφωμένα πρότυπα για Microsoft Foundry Models, Azure AI Services, και ML workloads
-- **Ασφαλείς αναπτύξεις AI** - Ενσωματωμένα πρότυπα ασφαλείας για υπηρεσίες AI, κλειδιά API και τελικά σημεία μοντέλων  
-- **Παραγωγικά πρότυπα AI** - Βέλτιστες πρακτικές για κλιμακούμενες, οικονομικές εφαρμογές AI
-- **Από άκρη σε άκρη ροές εργασίας AI** - Από ανάπτυξη μοντέλων μέχρι παραγωγική ανάπτυξη με ορθή παρακολούθηση
-- **Βελτιστοποίηση κόστους** - Έξυπνη κατανομή πόρων και στρατηγικές κλιμάκωσης για workloads AI
-- **Ενσωμάτωση Microsoft Foundry** - Αδιάκοπη σύνδεση με κατάλογο μοντέλων και τελικά σημεία Microsoft Foundry
+**Ιδανικό για**: Εταιρική εκπαίδευση, πανεπιστημιακά μαθήματα, αυτορυθμιζόμενη μάθηση και εντατικά προγράμματα εκπαίδευσης προγραμματιστών.
 
 ---
 
-## 🎯 Βιβλιοθήκη Προτύπων & Παραδειγμάτων
+## 📖 Σε βάθος εξέταση: Δυνατότητες AZD
 
-### Επιλεγμένα: Πρότυπα Microsoft Foundry
-**Ξεκινήστε εδώ αν αναπτύσσετε εφαρμογές AI!**
+Πέρα από τα βασικά, το AZD παρέχει ισχυρές δυνατότητες για αναπτύξεις παραγωγής:
 
-> **Σημείωση:** Αυτά τα πρότυπα δείχνουν διάφορα πρότυπα AI. Μερικά είναι εξωτερικά παραδείγματα Azure, άλλα τοπικές υλοποιήσεις.
+- **Αναπτύξεις βάσει προτύπων** - Χρησιμοποιήστε προκατασκευασμένα πρότυπα για συνήθη μοτίβα εφαρμογών
+- **Υποδομή ως κώδικας** - Διαχειριστείτε πόρους Azure χρησιμοποιώντας Bicep ή Terraform  
+- **Ενοποιημένες ροές εργασίας** - Παροχή πόρων, ανάπτυξη και παρακολούθηση εφαρμογών με απρόσκοπτο τρόπο
+- **Φιλικό προς τους προγραμματιστές** - Βελτιστοποιημένο για την παραγωγικότητα και την εμπειρία των προγραμματιστών
 
-| Πρότυπο | Κεφάλαιο | Πολυπλοκότητα | Υπηρεσίες | Τύπος |
+### **AZD + Microsoft Foundry: Ιδανικός συνδυασμός για αναπτύξεις AI**
+
+**Γιατί να επιλέξετε το AZD για λύσεις AI?** Το AZD αντιμετωπίζει τις σημαντικότερες προκλήσεις που αντιμετωπίζουν οι προγραμματιστές AI:
+
+- **Πρότυπα έτοιμα για AI** - Προρυθμισμένα πρότυπα για μοντέλα Microsoft Foundry, Azure AI Services και φόρτους εργασίας ML
+- **Ασφαλείς αναπτύξεις AI** - Ενσωματωμένα μοτίβα ασφάλειας για υπηρεσίες AI, κλειδιά API και τελικά σημεία μοντέλων  
+- **Μοτίβα AI παραγωγής** - Βέλτιστες πρακτικές για κλιμακούμενες και οικονομικά αποδοτικές αναπτύξεις εφαρμογών AI
+- **Ροές εργασίας AI από άκρο σε άκρο** - Από την ανάπτυξη μοντέλων έως την ανάπτυξη παραγωγής με κατάλληλη παρακολούθηση
+- **Βελτιστοποίηση κόστους** - Έξυπνη κατανομή πόρων και στρατηγικές κλιμάκωσης για φόρτους εργασίας AI
+- **Ενοποίηση με το Microsoft Foundry** - Απρόσκοπτη σύνδεση με τον κατάλογο μοντέλων και τα τελικά σημεία του Microsoft Foundry
+
+---
+
+## 🎯 Βιβλιοθήκη προτύπων και παραδειγμάτων
+
+### Προτεινόμενα: Πρότυπα Microsoft Foundry
+**Ξεκινήστε από εδώ αν αναπτύσσετε εφαρμογές AI!**
+
+> **Σημείωση:** Αυτά τα πρότυπα παρουσιάζουν διάφορα μοτίβα AI. Ορισμένα προέρχονται από εξωτερικά Azure Samples, ενώ άλλα είναι τοπικές υλοποιήσεις.
+
+| Πρότυπο | Κεφάλαιο | Δυσκολία | Υπηρεσίες | Τύπος |
 |----------|---------|------------|----------|------|
-| [**Ξεκινήστε με AI chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Κεφάλαιο 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Εξωτερικό |
-| [**Ξεκινήστε με AI agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Κεφάλαιο 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Εξωτερικό |
-| [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Κεφάλαιο 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (προεπιλογή) + Storage | Εξωτερικό |
-| [**OpenAI Chat App Γρήγορο Ξεκίνημα**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Κεφάλαιο 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Εξωτερικό |
+| [**Ξεκινήστε με συνομιλία AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Κεφάλαιο 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Εξωτερικό |
+| [**Ξεκινήστε με πράκτορες AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Κεφάλαιο 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Εξωτερικό |
+| [**Επίδειξη Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Κεφάλαιο 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (προεπιλογή) + Storage | Εξωτερικό |
+| [**Γρήγορη εκκίνηση εφαρμογής συνομιλίας OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Κεφάλαιο 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Εξωτερικό |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Κεφάλαιο 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Εξωτερικό |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Κεφάλαιο 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Εξωτερικό |
-| [**Λύση Πολυ-Πράκτορα Λιανικής**](examples/retail-scenario.md) | Κεφάλαιο 5 | ⭐⭐⭐⭐ | Προτεινόμενη αρχιτεκτονική και σκελετός υποδομής; απαιτείται υλοποίηση εφαρμογής | **Τοπικό σχέδιο** |
+| [**Λύση λιανικής πώλησης πολλαπλών πρακτόρων**](examples/retail-scenario.md) | Κεφάλαιο 5 | ⭐⭐⭐⭐ | Προτεινόμενη αρχιτεκτονική και σκελετός υποδομής· απαιτείται υλοποίηση της εφαρμογής | **Τοπικό σχεδιαστικό πρότυπο** |
 
-### Επιλεγμένα: Πλήρη Σενάρια Μάθησης
-**Πρότυπα εφαρμογών έτοιμα για παραγωγή αντιστοιχισμένα σε κεφάλαια μάθησης**
+### Προτεινόμενα: Ολοκληρωμένα μαθησιακά σενάρια
+**Μαθησιακά πρότυπα αντιστοιχισμένα σε κεφάλαια· επαληθεύστε την κατάσταση κάθε έργου προέλευσης**
 
-| Πρότυπο | Κεφάλαιο Μάθησης | Πολυπλοκότητα | Βασικό Μάθημα |
+Τα `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, και `contoso-chat` αποθετήρια ήταν **αρχειοθετημένα**
+όταν ελέγχθηκαν στις 10 Δεκεμβρίου 2026. Οι παρακάτω σύνδεσμοί τους είναι ιστορικές αναφορές,
+όχι προτάσεις ανάπτυξης για ενεργά συντηρούμενα έργα. Χρησιμοποιήστε τις
+[τοπικές εφαρμογές](examples/README.md) ή ένα ενεργό πρότυπο του οποίου τα προαπαιτούμενα
+έχετε ελέγξει. Κανένα εξωτερικό πρότυπο δεν πιστοποιείται εδώ ως έτοιμο για παραγωγή.
+
+| Πρότυπο | Μαθησιακό κεφάλαιο | Δυσκολία | Βασικό μαθησιακό αντικείμενο |
 |----------|------------------|------------|--------------|
 | [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Κεφάλαιο 2 | ⭐ | Βασικά μοτίβα ανάπτυξης AI |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Κεφάλαιο 2 | ⭐⭐ | Υλοποίηση RAG με Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Κεφάλαιο 2 | ⭐⭐ | Συνομιλία με πρακτόρες και ειδικές δοκιμές αξιολόγησης δειγμάτων |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Κεφάλαιο 5 | ⭐⭐⭐ | Πλαίσιο πρακτόρα και κλήση συναρτήσεων |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Κεφάλαιο 8 | ⭐⭐⭐ | Επιχειρηματικός συντονισμός AI |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Κεφάλαιο 5 | ⭐⭐⭐⭐ | Αρχιτεκτονική πολυ-πρακτόρων με πρακτόρες Πελατών και Αποθεμάτων |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Κεφάλαιο 2 | ⭐⭐ | Υλοποίηση RAG με το Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Κεφάλαιο 2 | ⭐⭐ | Συνομιλία με υποστήριξη από agent και δοκιμές αξιολόγησης ειδικές για το δείγμα |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Κεφάλαιο 5 | ⭐⭐⭐ | Πλαίσιο agent και κλήση συναρτήσεων |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Κεφάλαιο 8 | ⭐⭐⭐ | Ενορχήστρωση AI για επιχειρήσεις |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Κεφάλαιο 5 | ⭐⭐⭐⭐ | Αρχιτεκτονική πολλαπλών agent με agent Πελατών και Αποθέματος |
 
-### Μάθηση με Βάση τον Τύπο Παραδείγματος
+### Τύπος εκμάθησης μέσω παραδειγμάτων
 
-> **📌 Τοπικά vs. Εξωτερικά Παραδείγματα:**  
-> **Τοπικά Παραδείγματα** (στο αποθετήριο αυτό) = Εξετάστε το README του παραδείγματος για κατάσταση υλοποίησης και προϋποθέσεις
-> **Εξωτερικά Παραδείγματα** (Azure Samples) = Αντιγράψτε από τα συνδεδεμένα αποθετήρια
+> **📌 Τοπικά έναντι εξωτερικών παραδειγμάτων:**  
+> **Τοπικά παραδείγματα** (σε αυτό το αποθετήριο) = Εξετάστε το README του παραδείγματος για την κατάσταση υλοποίησης και τις προϋποθέσεις
+> **Εξωτερικά παραδείγματα** (Δείγματα Azure) = Κλωνοποιήστε από τα συνδεδεμένα αποθετήρια
 
-#### Τοπικά Παραδείγματα (Έτοιμα για Χρήση)
-- [**Λύση Πολυ-Πράκτορα Λιανικής**](examples/retail-scenario.md) - Σχεδιαστικό σχέδιο με σκελετό υποδομής ARM
-  - Προτεινόμενοι ρόλοι πρακτόρων Πελατών και Αποθεμάτων
-  - Παρακολούθηση, αξιολόγηση και κώδικας εφαρμογής πρέπει να υλοποιηθούν και να επικυρωθούν
-  - Η παροχή των πόρων μόνο δεν παράγει λειτουργική εφαρμογή λιανικής
+#### Τοπικά παραδείγματα (Έτοιμα για χρήση)
+- [**Λύση πολλαπλών agent για λιανικό εμπόριο**](examples/retail-scenario.md) - Σχέδιο αρχιτεκτονικής με σκελετό υποδομής ARM
+  - Προτεινόμενοι ρόλοι agent Πελατών και Αποθέματος
+  - Η παρακολούθηση, η αξιολόγηση και ο κώδικας εφαρμογής πρέπει να υλοποιηθούν και να επαληθευτούν
+  - Η παροχή πόρων από μόνη της δεν δημιουργεί μια λειτουργική εφαρμογή λιανικής
 
-#### Τοπικά Παραδείγματα - Εφαρμογές Εμπορευματοκιβωτίων (Κεφάλαια 2-5)
-**Πλήρη παραδείγματα ανάπτυξης εμπορευματοκιβωτίων σε αυτό το αποθετήριο:**
-- [**Παραδείγματα Container App**](examples/container-app/README.md) - Οδηγός ολοκληρωμένων αναπτύξεων με containers
-  - [Απλό Flask API](../../examples/container-app/simple-flask-api) - Βασικό REST API με scale-to-zero
-  - [Αρχιτεκτονική Microservices](../../examples/container-app/microservices) - Δείγμα δύο υπηρεσιών· η ενίσχυση παραγωγής απαιτεί επιπλέον εργασία
-  - Γρήγορη εκκίνηση, Παραγωγή και Προχωρημένα πρότυπα ανάπτυξης
-  - Καθοδήγηση παρακολούθησης, ασφάλειας και βελτιστοποίησης κόστους
+#### Τοπικά παραδείγματα - Εφαρμογές κοντέινερ (Κεφάλαια 2-5)
+**Ολοκληρωμένα παραδείγματα ανάπτυξης κοντέινερ σε αυτό το αποθετήριο:**
+- [**Παραδείγματα Container App**](examples/container-app/README.md) - Πλήρης οδηγός για αναπτύξεις με κοντέινερ
+  - [Απλό API Flask](../../examples/container-app/simple-flask-api) - Βασικό REST API με κλιμάκωση έως το μηδέν
+  - [Αρχιτεκτονική μικροϋπηρεσιών](../../examples/container-app/microservices) - Δείγμα εκμάθησης με δύο υπηρεσίες· απαιτούνται πρόσθετες εργασίες για ενίσχυση σε παραγωγικό περιβάλλον
+  - Μοτίβα ανάπτυξης για γρήγορη εκκίνηση, παραγωγή και προχωρημένη χρήση
+  - Οδηγίες για παρακολούθηση, ασφάλεια και βελτιστοποίηση κόστους
 
-#### Εξωτερικά Παραδείγματα - Απλές Εφαρμογές (Κεφάλαια 1-2)
-**Αντιγράψτε αυτά τα αποθετήρια Azure Samples για να ξεκινήσετε:**
-- [Απλή Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Βασικά μοτίβα ανάπτυξης
-- [Στατική Ιστοσελίδα - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Ανάπτυξη στατικού περιεχομένου
-- [Εφαρμογή Container - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Ανάπτυξη REST API
+#### Εξωτερικά παραδείγματα - Απλές εφαρμογές (Κεφάλαια 1-2)
+**Ιστορικές αναφορές και ενεργό παράδειγμα κοντέινερ (ελέγξτε την κατάσταση πριν από τη χρήση):**
+- [Απλή εφαρμογή Web - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Βασικά μοτίβα ανάπτυξης
+- [Στατικός ιστότοπος - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Ανάπτυξη στατικού περιεχομένου
+- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Ανάπτυξη REST API
 
-#### Εξωτερικά Παραδείγματα - Ενσωμάτωση Βάσης Δεδομένων (Κεφάλαια 3-4)  
-- [Εφαρμογή Βάσης Δεδομένων - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Πρότυπα σύνδεσης βάσης δεδομένων
-- [Συναρτήσεις + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Ροή δεδομένων χωρίς διακομιστή
+#### Εξωτερικά παραδείγματα - Ενοποίηση βάσεων δεδομένων (Κεφάλαια 3-4)  
+- [Εφαρμογή βάσης δεδομένων - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Μοτίβα συνδεσιμότητας βάσεων δεδομένων
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Ροή εργασιών δεδομένων χωρίς διακομιστή
 
-#### Εξωτερικά Παραδείγματα - Προχωρημένα Πρότυπα (Κεφάλαια 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Αρχιτεκτονικές πολλαπλών υπηρεσιών
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Επεξεργασία στο υπόβαθρο  
-- [Επιχειρησιακό ML Pipeline](https://github.com/Azure/mlops-v2) - Πρότυπα αναφοράς MLOps· όχι πρότυπο AZD έτοιμο προς χρήση
+#### Εξωτερικά παραδείγματα - Προηγμένα μοτίβα (Κεφάλαια 4-8)
+- [Μικροϋπηρεσίες Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Αρχιτεκτονικές πολλαπλών υπηρεσιών
+- [Εργασίες Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - Επεξεργασία στο παρασκήνιο  
+- [Εταιρική διοχέτευση ML](https://github.com/Azure/mlops-v2) - Μοτίβα αναφοράς MLOps· δεν είναι πρότυπο AZD έτοιμο για άμεση χρήση
 
-### Πηγές Προτύπων από Τρίτους
-- [**Επίσημη Συλλογή Προτύπων AZD**](https://azure.github.io/awesome-azd/) - Επιμελημένη συλλογή επίσημων και κοινοτικών προτύπων
+### Συλλογές εξωτερικών προτύπων
+- [**Επίσημη συλλογή προτύπων AZD**](https://azure.github.io/awesome-azd/) - Επιμελημένη συλλογή επίσημων προτύπων και προτύπων κοινότητας
 - [**Πρότυπα Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Τεκμηρίωση προτύπων Microsoft Learn
-- [**Κατάλογος Παραδειγμάτων**](examples/README.md) - Τοπικά παραδείγματα με λεπτομερείς εξηγήσεις
+- [**Κατάλογος παραδειγμάτων**](examples/README.md) - Τοπικά παραδείγματα εκμάθησης με λεπτομερείς επεξηγήσεις
 
 ---
 
-## 📚 Πόροι Μάθησης & Αναφορές
+## 📚 Πόροι εκμάθησης και αναφορές
 
-### Γρήγορες Αναφορές
-- [**Φύλλο εντολών εντολών**](resources/cheat-sheet.md) - Βασικές εντολές azd οργανωμένες κατά κεφάλαιο
-- [**Γλωσσάριο**](resources/glossary.md) - Ορολογία Azure και azd  
-- [**Συχνές Ερωτήσεις**](resources/faq.md) - Συνηθισμένες ερωτήσεις οργανωμένες ανά κεφάλαιο μάθησης
-- [**Οδηγός Μελέτης**](resources/study-guide.md) - Εκτεταμένες ασκήσεις πρακτικής
+### Γρήγορες αναφορές
+- [**Συνοπτικό φύλλο εντολών**](resources/cheat-sheet.md) - Βασικές εντολές azd οργανωμένες ανά κεφάλαιο
+- [**Γλωσσάρι**](resources/glossary.md) - Ορολογία Azure και azd  
+- [**Συχνές ερωτήσεις**](resources/faq.md) - Συνήθεις ερωτήσεις οργανωμένες ανά κεφάλαιο εκμάθησης
+- [**Οδηγός μελέτης**](resources/study-guide.md) - Ολοκληρωμένες ασκήσεις εξάσκησης
 
-### Εργαστήρια Hands-On
-- [**Εργαστήριο AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Κάνετε τις λύσεις AI αναπτύξιμες με AZD (2-3 ώρες)
-- [**Διαδραστικό Εργαστήριο**](workshop/README.md) - 8 ενότητες καθοδηγούμενων ασκήσεων με MkDocs και GitHub Codespaces
-  - Ακολουθεί: Εισαγωγή → Επιλογή → Επαλήθευση → Αποδόμηση → Διαμόρφωση → Προσαρμογή → Αποσυναρμολόγηση → Περίληψη
+### Εργαστήρια πρακτικής εξάσκησης
+- [**Εργαστήριο AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Κάντε τις λύσεις AI σας έτοιμες για ανάπτυξη με AZD (2-3 ώρες)
+- [**Διαδραστικό εργαστήριο**](workshop/README.md) - Καθοδηγούμενες ασκήσεις 8 ενοτήτων με MkDocs και GitHub Codespaces
+  - Ακολουθεί: Εισαγωγή → Επιλογή → Επικύρωση → Ανάλυση → Διαμόρφωση → Προσαρμογή → Κατάργηση → Ανακεφαλαίωση
 
-### Εξωτερικοί Πόροι Μάθησης
+### Εξωτερικοί πόροι εκμάθησης
 - [Τεκμηρίωση Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Κέντρο Αρχιτεκτονικής Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Υπολογιστής Τιμολόγησης Azure](https://azure.microsoft.com/pricing/calculator/)
+- [Κέντρο αρχιτεκτονικής Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Υπολογιστής τιμολόγησης Azure](https://azure.microsoft.com/pricing/calculator/)
 - [Κατάσταση Azure](https://status.azure.com/)
 
-### Δεξιότητες AI Agent για τον Επεξεργαστή σας
-- [**Δεξιότητες Microsoft Azure στο skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 ανοιχτές δεξιότητες agent για Azure AI, Foundry, ανάπτυξη, διαγνωστικά, βελτιστοποίηση κόστους και άλλα. Εγκαταστήστε τις σε GitHub Copilot, Cursor, Claude Code ή οποιοδήποτε υποστηριζόμενο agent:
+### Δεξιότητες AI agent για το πρόγραμμα επεξεργασίας σας
+- [**Δεξιότητες Microsoft Azure στο skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 ανοιχτές δεξιότητες agent για Azure AI, Foundry, ανάπτυξη, διαγνωστικά, βελτιστοποίηση κόστους και άλλα. Εγκαταστήστε τις στα GitHub Copilot, Cursor, Claude Code ή σε οποιονδήποτε υποστηριζόμενο agent:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Γρήγορος Οδηγός Επίλυσης Προβλημάτων
+## 🔧 Οδηγός γρήγορης αντιμετώπισης προβλημάτων
 
-**Συνηθισμένα προβλήματα που αντιμετωπίζουν οι αρχάριοι και άμεσες λύσεις:**
+**Συνήθη προβλήματα που αντιμετωπίζουν οι αρχάριοι και άμεσες λύσεις:**
 
 <details>
-<summary><strong>❌ "azd: εντολή δεν βρέθηκε"</strong></summary>
+<summary><strong>❌ «azd: command not found»</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Δεν βρέθηκε συνδρομή" ή "Η συνδρομή δεν έχει οριστεί"</strong></summary>
+<summary><strong>❌ «No subscription found» ή «Subscription not set»</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" ή "Υπέρβαση ποσοστώσεων"</strong></summary>
+<summary><strong>❌ «InsufficientQuota» ή «Quota exceeded»</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Αποτυχία "azd up" στη μέση της διαδικασίας</strong></summary>
+<summary><strong>❌ Το «azd up» αποτυγχάνει στη μέση της διαδικασίας</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Αποτυχία πιστοποίησης" ή "Έληξε το διακριτικό"</strong></summary>
+<summary><strong>❌ «Authentication failed» ή «Token expired»</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Ο πόρος υπάρχει ήδη" ή συγκρούσεις ονομάτων</strong></summary>
+<summary><strong>❌ «Resource already exists» ή διενέξεις ονομάτων</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,10 +924,10 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Η ανάπτυξη προτύπου διαρκεί πολύ</strong></summary>
+<summary><strong>❌ Η ανάπτυξη προτύπου διαρκεί υπερβολικά πολύ</strong></summary>
 
-**Κανονικοί χρόνοι αναμονής:**
-- Απλή web εφαρμογή: 5-10 λεπτά
+**Συνήθεις χρόνοι αναμονής:**
+- Απλή εφαρμογή web: 5-10 λεπτά
 - Εφαρμογή με βάση δεδομένων: 10-15 λεπτά
 - Εφαρμογές AI: 15-25 λεπτά (Η παροχή OpenAI είναι αργή)
 
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Άρνηση άδειας" ή "Απαγορεύεται"</strong></summary>
+<summary><strong>❌ «Permission denied» ή «Forbidden»</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Δεν μπορεί να βρεθεί η διεύθυνση URL της αναπτυγμένης εφαρμογής</strong></summary>
+<summary><strong>❌ Δεν μπορώ να βρω τη διεύθυνση URL της αναπτυγμένης εφαρμογής</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,135 +971,135 @@ azd env get-values
 ```
 </details>
 
-### 📚 Πλήρεις Πόροι Επίλυσης Προβλημάτων
+### 📚 Πλήρεις πόροι αντιμετώπισης προβλημάτων
 
-- **Οδηγός Συνηθισμένων Προβλημάτων:** [Λεπτομερείς Λύσεις](docs/chapter-07-troubleshooting/common-issues.md)
-- **Προβλήματα AI:** [Επίλυση Προβλημάτων AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Οδηγός Αποσφαλμάτωσης:** [Αποσφαλμάτωση βήμα-βήμα](docs/chapter-07-troubleshooting/debugging.md)
-- **Λάβετε Βοήθεια:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
-
----
-
-## 🎓 Ολοκλήρωση Μαθήματος & Πιστοποίηση
-
-### Παρακολούθηση Προόδου
-Παρακολουθήστε την πρόοδό σας ανά κεφάλαιο:
-
-- [ ] **Κεφάλαιο 1**: Βάση & Γρήγορη Έναρξη ✅
-- [ ] **Κεφάλαιο 2**: AI-Πρώτη Ανάπτυξη ✅  
-- [ ] **Κεφάλαιο 3**: Διαμόρφωση & Πιστοποίηση ✅
-- [ ] **Κεφάλαιο 4**: Υποδομή ως Κώδικας & Ανάπτυξη ✅
-- [ ] **Κεφάλαιο 5**: Πολυ-Agents AI Λύσεις ✅
-- [ ] **Κεφάλαιο 6**: Προ-Ανάπτυξη Επαλήθευση & Σχεδιασμός ✅
-- [ ] **Κεφάλαιο 7**: Επίλυση Προβλημάτων & Αποσφαλμάτωση ✅
-- [ ] **Κεφάλαιο 8**: Παραγωγικά & Επιχειρησιακά Πρότυπα ✅
-
-### Επαλήθευση Μάθησης
-Μετά την ολοκλήρωση κάθε κεφαλαίου, επαληθεύστε τις γνώσεις σας με:
-1. **Πρακτική Άσκηση**: Ολοκληρώστε την πρακτική ανάπτυξη του κεφαλαίου
-2. **Έλεγχος Γνώσεων**: Επανεξετάστε την ενότητα FAQ του κεφαλαίου σας
-3. **Συζήτηση στην Κοινότητα**: Μοιραστείτε την εμπειρία σας στο Azure Discord
-4. **Επόμενο Κεφάλαιο**: Προχωρήστε στο επόμενο επίπεδο πολυπλοκότητας
-
-### Οφέλη Ολοκλήρωσης Μαθήματος
-Μετά από όλα τα κεφάλαια, θα έχετε:
-- **Εμπειρία Παραγωγής**: Ανάπτυξη πραγματικών εφαρμογών AI στο Azure
-- **Επαγγελματικές Δεξιότητες**: Ικανότητες ανάπτυξης έτοιμες για επιχειρήσεις  
-- **Αναγνώριση στην Κοινότητα**: Ενεργό μέλος της κοινότητας Azure developer
-- **Προώθηση Καριέρας**: Ζήτηση εξειδίκευσης AZD και ανάπτυξης AI
+- **Οδηγός συνήθων προβλημάτων:** [Λεπτομερείς λύσεις](docs/chapter-07-troubleshooting/common-issues.md)
+- **Προβλήματα ειδικά για AI:** [Αντιμετώπιση προβλημάτων AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Οδηγός αποσφαλμάτωσης:** [Αποσφαλμάτωση βήμα προς βήμα](docs/chapter-07-troubleshooting/debugging.md)
+- **Λήψη βοήθειας:** [Discord Azure](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🤝 Κοινότητα & Υποστήριξη
+## 🎓 Ολοκλήρωση μαθήματος και πιστοποίηση
 
-### Λάβετε Βοήθεια & Υποστήριξη
-- **Τεχνικά Προβλήματα**: [Αναφέρετε σφάλματα και ζητήστε χαρακτηριστικά](https://github.com/microsoft/azd-for-beginners/issues)
-- **Ερωτήσεις Μάθησης**: [Κοινότητα Microsoft Azure Discord](https://discord.gg/microsoft-azure) και [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Βοήθεια AI**: Εγγραφείτε στο [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+### Παρακολούθηση προόδου
+Παρακολουθήστε την πρόοδό σας σε κάθε κεφάλαιο:
+
+- [ ] **Κεφάλαιο 1**: Βασικές αρχές και γρήγορη εκκίνηση ✅
+- [ ] **Κεφάλαιο 2**: Ανάπτυξη με προτεραιότητα στο AI ✅  
+- [ ] **Κεφάλαιο 3**: Διαμόρφωση και έλεγχος ταυτότητας ✅
+- [ ] **Κεφάλαιο 4**: Υποδομή ως κώδικας και ανάπτυξη ✅
+- [ ] **Κεφάλαιο 5**: Λύσεις AI πολλαπλών agent ✅
+- [ ] **Κεφάλαιο 6**: Επικύρωση και σχεδιασμός πριν από την ανάπτυξη ✅
+- [ ] **Κεφάλαιο 7**: Αντιμετώπιση προβλημάτων και αποσφαλμάτωση ✅
+- [ ] **Κεφάλαιο 8**: Μοτίβα παραγωγής και επιχειρησιακής χρήσης ✅
+
+### Επαλήθευση εκμάθησης
+Μετά την ολοκλήρωση κάθε κεφαλαίου, επαληθεύστε τις γνώσεις σας ως εξής:
+1. **Πρακτική άσκηση**: Ολοκληρώστε την πρακτική ανάπτυξη του κεφαλαίου
+2. **Έλεγχος γνώσεων**: Μελετήστε την ενότητα συχνών ερωτήσεων για το κεφάλαιό σας
+3. **Συζήτηση κοινότητας**: Μοιραστείτε την εμπειρία σας στο Discord Azure
+4. **Επόμενο κεφάλαιο**: Προχωρήστε στο επόμενο επίπεδο πολυπλοκότητας
+
+### Οφέλη από την ολοκλήρωση του μαθήματος
+Με την ολοκλήρωση όλων των κεφαλαίων, θα έχετε:
+- **Εμπειρία σε περιβάλλον παραγωγής**: Αναπτύξει πραγματικές εφαρμογές AI στο Azure
+- **Επαγγελματικές δεξιότητες**: Δυνατότητες ανάπτυξης έτοιμες για επιχειρησιακή χρήση  
+- **Αναγνώριση από την κοινότητα**: Γίνει ενεργό μέλος της κοινότητας προγραμματιστών Azure
+- **Επαγγελματική εξέλιξη**: Δεξιότητες AZD και ανάπτυξης AI με μεγάλη ζήτηση
+
+---
+
+## 🤝 Κοινότητα και υποστήριξη
+
+### Λήψη βοήθειας και υποστήριξης
+- **Τεχνικά προβλήματα**: [Αναφέρετε σφάλματα και ζητήστε νέες δυνατότητες](https://github.com/microsoft/azd-for-beginners/issues)
+- **Ερωτήσεις εκμάθησης**: [Κοινότητα Microsoft Azure στο Discord](https://discord.gg/microsoft-azure) και [![Microsoft Foundry στο Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Βοήθεια ειδικά για AI**: Γίνετε μέλος στο [![Microsoft Foundry στο Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Τεκμηρίωση**: [Επίσημη τεκμηρίωση Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Απόψεις Κοινότητας από το Microsoft Foundry Discord
+### Γνώσεις της κοινότητας από το Microsoft Foundry στο Discord
 
-**Θέματα που συζητήθηκαν από την κοινότητα:**
-- Αναπτύξεις πολλαπλών υπηρεσιών, διαχείριση διαπιστευτηρίων και ετοιμότητα παραγωγής
-- Πρότυπα ειδικά για AI, οδηγοί επίλυσης προβλημάτων και βέλτιστες πρακτικές
+**Θέματα που συζητά η κοινότητα:**
+- Αναπτύξεις πολλαπλών υπηρεσιών, διαχείριση διαπιστευτηρίων και ετοιμότητα παραγωγικού περιβάλλοντος
+- Πρότυπα ειδικά για AI, οδηγοί αντιμετώπισης προβλημάτων και βέλτιστες πρακτικές
 
-**Εγγραφείτε στην κοινότητά μας για να:**
-- Μοιραστείτε τις εμπειρίες σας AZD + AI και λάβετε βοήθεια
-- Έχετε πρόσβαση σε πρώιμες προεπισκοπήσεις νέων προτύπων AI
+**Γίνετε μέλος της κοινότητάς μας για να:**
+- Μοιραστείτε τις εμπειρίες σας με AZD + AI και να λάβετε βοήθεια
+- Αποκτήσετε πρώιμη πρόσβαση σε προεπισκοπήσεις νέων προτύπων AI
 - Συμβάλετε στις βέλτιστες πρακτικές ανάπτυξης AI
-- Επηρεάστε την μελλοντική ανάπτυξη δυνατοτήτων AI + AZD
+- Επηρεάσετε την ανάπτυξη μελλοντικών δυνατοτήτων AI + AZD
 
-### Συμβολή στο Μάθημα
-Καλωσορίζουμε τις συνεισφορές! Παρακαλούμε διαβάστε τον [Οδηγό Συμβολής](CONTRIBUTING.md) για λεπτομέρειες σχετικά με:
-- **Βελτιώσεις Περιεχομένου**: Ενισχύστε υπάρχοντα κεφάλαια και παραδείγματα
-- **Νέα Παραδείγματα**: Προσθέστε πραγματικά σενάρια και πρότυπα  
-- **Μετάφραση**: Βοηθήστε στη διατήρηση της υποστήριξης πολυγλωσσίας
-- **Αναφορές Σφαλμάτων**: Βελτιώστε την ακρίβεια και τη σαφήνεια
-- **Κανόνες Κοινότητας**: Ακολουθήστε τους περιεκτικούς κανόνες κοινότητάς μας
+### Συνεισφορά στο μάθημα
+Καλωσορίζουμε τις συνεισφορές! Διαβάστε τον [Οδηγό συνεισφοράς](CONTRIBUTING.md) για λεπτομέρειες σχετικά με:
+- **Βελτιώσεις περιεχομένου**: Βελτιώστε υπάρχοντα κεφάλαια και παραδείγματα
+- **Νέα παραδείγματα**: Προσθέστε σενάρια και πρότυπα από τον πραγματικό κόσμο  
+- **Μετάφραση**: Βοηθήστε στη διατήρηση της υποστήριξης πολλών γλωσσών
+- **Αναφορές σφαλμάτων**: Βελτιώστε την ακρίβεια και τη σαφήνεια
+- **Πρότυπα κοινότητας**: Τηρείτε τις κατευθυντήριες γραμμές μας για μια κοινότητα χωρίς αποκλεισμούς
 
 ---
 
-## 📄 Πληροφορίες Μαθήματος
+## 📄 Πληροφορίες μαθήματος
 
-### Άδεια
-Αυτό το έργο έχει άδεια χρήσης κατά MIT License - δείτε το αρχείο [LICENSE](../../LICENSE) για λεπτομέρειες.
+### Άδεια χρήσης
+Αυτό το έργο διατίθεται με την άδεια MIT — ανατρέξτε στο αρχείο [LICENSE](../../LICENSE) για λεπτομέρειες.
 
-### Σχετικοί Πόροι Microsoft Learning
+### Σχετικοί εκπαιδευτικοί πόροι της Microsoft
 
-Η ομάδα μας παράγει άλλα εκτενή μαθήματα μάθησης:
+Η ομάδα μας δημιουργεί και άλλα ολοκληρωμένα εκπαιδευτικά μαθήματα:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j για Αρχάριους](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js για Αρχάριους](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain για Αρχάριους](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j για αρχάριους](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js για αρχάριους](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain για αρχάριους](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
 ### Azure / Edge / MCP / Agents
-[![AZD για Αρχάριους](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI για Αρχάριους](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP για Αρχάριους](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents για Αρχάριους](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AZD για αρχάριους](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI για αρχάριους](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP για αρχάριους](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI Agents για αρχάριους](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Σειρά Generative AI
-[![Generative AI για Αρχάριους](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generative AI για αρχάριους](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Βασική Μάθηση
-[![ML για Αρχάριους](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Επιστήμη Δεδομένων για Αρχάριους](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI για Αρχάριους](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Ασφάλεια Κυβερνοχώρου για Αρχάριους](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev για Αρχάριους](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT για Αρχάριους](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development για Αρχάριους](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Βασική εκμάθηση
+[![Μηχανική μάθηση για αρχάριους](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Επιστήμη δεδομένων για αρχάριους](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI για αρχάριους](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Κυβερνοασφάλεια για αρχάριους](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Ανάπτυξη ιστού για αρχάριους](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT για αρχάριους](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Ανάπτυξη XR για αρχάριους](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Σειρά Copilot
-[![Copilot για AI Συνεργατικό Προγραμματισμό](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot για προγραμματισμό με τη βοήθεια AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot για C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Περιπέτεια](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Περιπέτεια Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Πλοήγηση Μαθήματος
+## 🗺️ Πλοήγηση στο μάθημα
 
-**🚀 Έτοιμοι να Ξεκινήσετε;**
+**🚀 Έτοιμοι να ξεκινήσετε τη μάθηση?**
 
-**Αρχάριοι**: Ξεκινήστε με [Κεφάλαιο 1: Βάση & Γρήγορη Έναρξη](#-chapter-1-foundation--quick-start)  
-**AI Προγραμματιστές**: Πηγαίνετε στο [Κεφάλαιο 2: AI-Πρώτη Ανάπτυξη](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Έμπειροι Προγραμματιστές**: Ξεκινήστε με [Κεφάλαιο 3: Διαμόρφωση & Πιστοποίηση](#️-chapter-3-configuration--authentication)
+**Αρχάριοι**: Ξεκινήστε με [Κεφάλαιο 1: Θεμέλια και γρήγορη εκκίνηση](#-chapter-1-foundation--quick-start)  
+**Προγραμματιστές AI**: Μετάβαση στο [Κεφάλαιο 2: Ανάπτυξη με επίκεντρο την AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Έμπειροι προγραμματιστές**: Ξεκινήστε από [Κεφάλαιο 3: Ρύθμιση παραμέτρων και έλεγχος ταυτότητας](#️-chapter-3-configuration--authentication)
 
-**Επόμενα Βήματα**: [Ξεκινήστε Κεφάλαιο 1 - Βασικά AZD](docs/chapter-01-foundation/azd-basics.md) →
+**Επόμενα βήματα**: [Ξεκινήστε το Κεφάλαιο 1 - Βασικές αρχές του AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

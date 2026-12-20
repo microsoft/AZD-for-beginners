@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Produktkatalogen innehåller fem fasta produkter i minnet. Det finns **inga POST,
@@ -29,10 +29,10 @@ för applikationsauktorisering.
 
 ## Förutsättningar
 
-Slutför [enkel Flask API](../../../../../examples/container-app/simple-flask-api) först.
-Installera en aktuell stabil azd (publicerad version vid granskning: 1.37.2), Azure CLI,
-och Docker med daemon igång. Du behöver en Azure-prenumeration, behörighet
-för att skapa resurser samt regional Container Apps-kvot.
+Slutför den [enda Flask-API:n](../../../../../examples/container-app/simple-flask-api) först.
+Installera en aktuell stabil version av azd (validerad version den 2026-12-10: 1.40.1), Azure CLI,
+och Docker med daemonen igång. Du behöver en Azure-prenumeration, behörighet för resurs
+skapande och rolltilldelning samt regional kvot för Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ försöker hämta icke-existerande images från ett tomt register. Tjänstspecif
 och parameterfiler ersätter dem med byggda images och app-portar/prober under
 `azd deploy`. Huvudparametrar bevarar publicerade imagenamn för senare provisionering.
 
+För integreringen är de huvudsakliga indata fortfarande `environmentName`, `location`,
+`apiGatewayImage`, och `productServiceImage`. Bildvärdena binds till
+`SERVICE_API_GATEWAY_IMAGE_NAME` och `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Tjänsteparametrar använder `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, och `PRODUCT_SERVICE_HOST` utdata. Registerslutpunkten
+är `AZURE_CONTAINER_REGISTRY_ENDPOINT`; den offentliga verifieringsslutpunkten är
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` är en intern HTTPS-URL.
+Det finns inga nya användaruppgifter eller provisioneringsparametrar.
+
 ## Tjänster och nätverk
 
 | Tjänst | Exponerade ändpunkter | Standardresurser |
@@ -86,8 +96,10 @@ omdirigera; HTTPS matchar den konfigurerade ingressen. Ett kort DNS-namn måste 
 Försök inte att anropa den interna URL:en direkt från din laptop.
 
 Gatewayen har en timeout på fem sekunder för produktanrop. Saknade produkt-ID:n
-ger 404; transportfel/andra backendfel ger 503. Gateway
-`/health` kontrollerar endast gateway, inte backend-tillgänglighet.
+ger 404; transportfel/övriga backendfel returnerar 503. Gatewayen
+`/health` kontrollerar bara gatewayen, inte backendens tillgänglighet.
+Svar avslöjar inte backendadresser eller undantagsdetaljer. Felaktig JSON
+returnerar 400, en JSON-kropp som är för stor returnerar 413 och okända rutter returnerar JSON 404.
 
 ## Filer och konfiguration
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Node-imagen använder Node 22; Python-imagen använder Python 3.11. Båda binder till
-`0.0.0.0`. Ingress/prober använder port 8080 (gateway) respektive 8000 (produkt).
+Node-avbildningen använder Node 26 LTS; Python-avbildningen använder Python 3.15, vilket uppfyller
+Microsoft OpenTelemetry 1.6.0:s `Python >=3.10` krav. Båda körs som icke-root-användare och binder till
+`0.0.0.0`. Ingress/prober använder port 8080 (gateway) och 8000 (produkt), respektive.
+Hämtning av privata avbildningar använder separata hanterade identiteter med behörighet begränsad till registret `AcrPull`,
+inte lösenord för registeradministratören. Registeradministratörskontot är inaktiverat.
+
+För regressionstester av källkod, använd Python 3.15 och Node.js 26.12.1 eller senare versioner i 26.x lokalt:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Förväntat: sex produkttester och åtta Node-testresultat går igenom. Gateway-tester
+testar en lokal testbackend, inklusive tidsgräns, frånkoppling, backendfel 500,
+404, ogiltiga ID:n, felaktig JSON och för stora indata. De kräver inga Azure-
+autentiseringsuppgifter. Regressionstester för aktiverad telemetri testar också de riktiga SDK:erna i nya
+processer och samlar in spans lokalt i stället för att skicka dem till Azure.
+Se [versions- och HTTP-testguiden](../README.md#versions-and-local-regression-checks)
+för exakta stabila versioner, officiella källor och de valfria byggargumenten för paketspegling.
 
 ## Lokal utveckling med Docker
 
@@ -129,9 +164,10 @@ för att en container ska nå en annan**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -152,10 +188,42 @@ az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --t
 ```
 
 `azd monitor --logs` öppnar en portalvy; den strömmar inte terminalloggar.
-Node SDK samlar in gateway-förfrågningar/beroenden. Pythons `AzureLogHandler`
-exporterar **loggspårningar**, inte automatiska Flask-förfrågningar, SQL-beroenden eller fulla
-distribuerade spår. OpenCensus är ett äldre SDK; föredra Azure Monitor OpenTelemetry
-när du utökar detta exempel.
+Node SDK måste starta **innan Express och Axios läses in**. Application
+Insights 3.17.1 stöder den testade Node.js 26.15.0-körmiljön (dess Node 26-motor
+intervall är `^26.12.1`). npm-åsidosättningarna håller avsiktligt dess exporter på
+`1.0.0-beta.47`, vilket matchar beroendet för Azure Monitor 1.21.0, och OpenTelemetry API
+på `1.9.1`, `beta.48` introducerar SDK 3.x
+beroenden; att tillåta båda API-generationerna i den här grafen orsakade registrerings
+fel och en no-op-tracer-provider. Behåll dessa kompatibilitetsbegränsningar tills
+en SDK-uppdatering klarar regressionstestet för aktiverad telemetri.
+Åsidosättningen för HTTP-instrumentering låser `@opentelemetry/instrumentation-http` till
+`0.222.0` för att åtgärda [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Den här versionen maskerar kända känsliga frågeparametrar, till exempel signerade URL:ers
+autentiseringsuppgifter, från spann för inkommande begäranden. Regressionstestet för telemetri kontrollerar denna
+maskering samtidigt som okänsliga frågeparametrar bevaras.
+
+Node SDK samlar in gateway-förfrågningar/beroenden. Python använder den stödda
+`microsoft-opentelemetry` distributionen, inte den utfasade OpenCensus. Innan Flask skapas,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+konfigurerar automatisk instrumentering av Flask-förfrågningar, stöd för beroende-
+instrumentering och programloggar. Importera `Flask` **efter** det anropet: instrumenteringskomponenten
+ersätter `flask.Flask`, så en tidigare `from flask import Flask`
+behåller en oinstrumenterad klass även om loggning och HTTP-beroenden fungerar.
+Distributionen läser
+`APPLICATIONINSIGHTS_CONNECTION_STRING` från miljön, som injiceras som en
+Container Apps-hemlighet med Bicep. Ingen telemetriexportör startas när det värdet
+saknas, så lokala tester fungerar offline. Instrumenteringen för Node och Python bör
+vidarebefordra standardiserad spårningskontext; insamling i Azure och korrelation mellan tjänster
+kräver fortfarande verifiering vid driftsättning.
+
+Inkommande HTTP SERVER-spaner bör fylla `requests`;
+spaner fyller `dependencies`. Python `logger.info` meddelanden fyller `traces`,
+inte `requests`, även när deras text säger ”Request”. Gateway- `console.log`
+meddelanden förblir stdout-loggar; konsoltelemetri är inte aktiverad. Sampling och
+fördröjning vid inläsning innebär att dessa tabeller inte nödvändigtvis har samma antal rader.
+En runtime-variabel som inte är inställd `OTEL_SERVICE_NAME` ger en reservroll som
+`unknown_service:python3.15`; detta betyder inte i sig att spårning av begäranden är trasig.
+Den runtime-variabeln injiceras för närvarande inte av Bicep och mappas inte från azd env.
 
 I Application Insights Logs, generera förfrågningar och inspektera:
 
@@ -234,20 +302,24 @@ repliktimmar, förfrågningar, register och loggarkivering i
 [Azure prisräknare](https://azure.microsoft.com/pricing/calculator/).
 Ta bort inlärningsresurser snabbt.
 
-Produktionsarbete inkluderar autentisering/auktorisering, scoped managed identities,
-persistent data, validering av indata/utdata, stödd instrumentering för observabilitet,
-belastnings-/feltestning, CI/CD, larm och återställningsprocedurer. Att lägga till en order-
-tjänst, kö eller databas är en separat implementationsuppgift, inte en färdig
-övning eller en funktion som redan finns här.
+Produktionsarbete omfattar autentisering/auktorisering, hanterade identiteter med begränsat omfång,
+beständiga data, indata/validering av svar, verifiering av observerbarhet,
+belastningstestning/feltestning, CI/CD, aviseringar och återställningsprocedurer. Att lägga till en order-
+tjänst, kö eller databas är en separat implementeringsuppgift, inte en färdig
+övning eller en funktion som redan finns tillgänglig här.
 
 ## Felsökning och städning
 
-- **Bild hittades inte under första provisionering:** bootstrap bör använda public image;
-  verifiera standardvärden för huvudimageparametrar och mappings i deploymentsmodulerna.
-- **503 produkter:** kontrollera produktloggar, bildrevision och injicerad intern HTTPS-URL.
-- **404 oväntad väg:** produkt-API är skrivskyddat; verifiera routen, inte en icke-existerande CRUD-handler.
-- **Ingen telemetri:** inspektera kopplingssträngar vid körning utan att exponera dem och
-  tillåt bearbetningsfördröjning. Pythons förfrågningstabeller fylls inte av dess logghanterare.
+- **Avbildning hittades inte vid första provisioneringen:** bootstrap bör använda den publika avbildningen;
+  verifiera standardvärdena för huvudparametern för avbildningen och mappningarna i distributionsmodulen.
+- **503 från products:** kontrollera produktloggarna, avbildningsrevisionen och den injicerade interna HTTPS-URL:en.
+- **404 oväntad sökväg:** produkt-API:t är skrivskyddat; verifiera routen, inte en CRUD-hanterare som inte finns.
+- **Ingen telemetri:** granska anslutningssträngarna under körning utan att exponera dem och
+  tillåt fördröjning i inläsningen. Bekräfta att miljövariabeln för anslutningssträngen är
+  tillgänglig före uppstarten; lokala körningar lämnar avsiktligt telemetri inaktiverad.
+  Starta SDK:t före ramverksimporterna och installera den incheckade låsfilen
+  med `npm ci`; blandade generationer av OpenTelemetry-API:t kan i tysthet inaktivera
+  Node-providern. Enbart loggade spår bevisar inte att Flask-förfrågningsinstrumenteringen fungerar.
 
 Från denna exempelmapp:
 

@@ -1,37 +1,39 @@
 # Kapitola 3: Konfigurácia a autentifikácia
 
-**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Dĺžka**: 90-150 minút vrátane praktickej integrácie | **⭐ Zložitosť**: Stredne pokročilý
+**📚 Kurz**: [AZD For Beginners](../../README.md) | **⏱️ Trvanie**: 90 – 150 minút vrátane praktického cvičenia integrácie | **⭐ Zložitosť**: Stredne pokročilá
 
 ---
 
 ## Prehľad
 
-Táto kapitola pokrýva konfiguráciu prostredia, vzory autentifikácie a najlepšie bezpečnostné praktiky pre nasadzovanie Azure Developer CLI.
+Táto kapitola sa venuje konfigurácii prostredia, spôsobom autentifikácie a osvedčeným postupom zabezpečenia pri nasadzovaní pomocou Azure Developer CLI.
 
-> Cieľ kontroly príkazov a konfigurácie: `azd 1.37.2` (november 2026). Počas kontroly nebolo spustené živé provisioning v Azure.
+> **Rozsah kontroly:** Príkazy kapitoly boli skontrolované podľa `azd 1.37.2` v novembri.
+> Samostatné [decembrové overenie vzoriek](../../examples/VALIDATION.md) využíva
+> `azd 1.40.2` a zahŕňa vybrané živé kontroly Azure, nie každý fragment lekcie.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto kapitoly budete:
-- Ovládať hierarchiu konfigurácie AZD
-- Spravovať viacero prostredí (vývoj, staging, produkcia)
-- Implementovať bezpečnú autentifikáciu pomocou spravovaných identít
-- Nakonfigurovať nastavenia špecifické pre prostredie
+Po dokončení tejto kapitoly budete vedieť:
+- Osvojiť si hierarchiu konfigurácie AZD
+- Spravovať viacero prostredí (dev, staging, prod)
+- Implementovať zabezpečenú autentifikáciu pomocou spravovaných identít
+- Konfigurovať nastavenia špecifické pre prostredie
 
 ---
 
-## 📚 Lekcie
+## Lekcie
 
 | # | Lekcia | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Sprievodca konfiguráciou](configuration.md) | Nastavenie a správa prostredia | 30 min |
-| 2 | [Autentifikácia a bezpečnosť](authsecurity.md) | Vzory spravovanej identity a RBAC | 30 min |
+| 1 | [Sprievodca konfiguráciou](configuration.md) | Nastavenie a správa prostredia | 30 minút |
+| 2 | [Autentifikácia a zabezpečenie](authsecurity.md) | Vzory spravovanej identity a RBAC | 30 minút |
 
 ---
 
-## 🚀 Rýchly štart
+## Rýchly štart
 
-Spustite z koreňa **už inicializovanej aplikácie azd**, nie z repozitára kurzu. Použite nepoužité názvy prostredí, ak už existujú.
+Spustite z koreňového adresára **už inicializovanej aplikácie azd**, nie z repozitára kurzu. Ak už tieto názvy prostredí existujú, použite nepoužívané názvy.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` je ilustratívny: ovplyvňuje infraštruktúru iba v prípade, že ho váš šablóna explicitne využíva. Bežné hodnoty `azd env set` sa ukladajú lokálne v čitateľnej forme; nie sú to bezpečné úložiská tajomstiev.
+`SKU_NAME` je ilustračné: ovplyvňuje infraštruktúru iba vtedy, ak ho vaša šablóna výslovne používa. Bežné `azd env set` hodnoty sa ukladajú lokálne v obyčajnom texte; nejde o bezpečné úložisko tajomstiev.
 
 ---
 
-## 🔧 Hierarchia konfigurácie
+## Hierarchia konfigurácie
 
-Udržujte tri rôzne konfiguračné plochy oddelené: globálne preferencie (`azd config`), štruktúru projektu (`azure.yaml`) a hodnoty pre jednotlivé prostredia (`azd env`). Vlajky prepíšu len tie nastavenia, ktoré naozaj podporujú; neexistuje univerzálne prekrytie ľubovoľných premenných prostredia nad `azure.yaml` alebo Bicep.
+Udržiavajte oddelené tri rôzne konfiguračné vrstvy: globálne predvoľby (`azd config`), štruktúru projektu (`azure.yaml`), hodnoty pre jednotlivé prostredia (`azd env`). Príznaky prepíšu iba nastavenia, ktoré skutočne podporujú; neexistuje univerzálne prekrytie ľubovoľných premenných prostredia nad `azure.yaml` alebo Bicep.
 
 ---
 
-## 🔐 Najlepšie bezpečnostné praktiky
+## Osvedčené bezpečnostné postupy
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -82,16 +84,16 @@ az login
 
 ---
 
-## 🔗 Navigácia
+## Navigácia
 
 | Smer | Kapitola |
 |-----------|---------|
-| **Predchádzajúca** | [Kapitola 2: Vývoj AI](../chapter-02-ai-development/README.md) |
+| **Predchádzajúca** | [Kapitola 2: Vývoj s AI](../chapter-02-ai-development/README.md) |
 | **Nasledujúca** | [Kapitola 4: Infraštruktúra](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Súvisiace zdroje
+## Súvisiace zdroje
 
 - [Kontroly pred nasadením](../chapter-06-pre-deployment/README.md)
 - [Riešenie problémov](../chapter-07-troubleshooting/common-issues.md)

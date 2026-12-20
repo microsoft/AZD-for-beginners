@@ -1,39 +1,39 @@
-# Mitme Agendi Klienditoe — Jaemüügi Arhitektuuri Joonis
+# Mitme agendiga klienditugi — jaekaubanduse arhitektuurikavand
 
-**5. peatükk: Mitme Agendi tehisintellekti lahendused**
+**5. peatükk: mitme agendiga tehisintellektilahendused**
 
 - [Kursuse avaleht](../README.md)
 - [5. peatükk](../docs/chapter-05-multi-agent/README.md)
-- [Eeltingimus: tehisintellekti integratsioon](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- [Järgmine: Võimsuse planeerimine](../docs/chapter-06-pre-deployment/capacity-planning.md)
-- [ARM infrastruktuuri raamistik](retail-multiagent-arm-template/README.md)
+- [Eeldus: tehisintellekti integreerimine](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- [Järgmisena: võimsuse planeerimine](../docs/chapter-06-pre-deployment/capacity-planning.md)
+- [ARM-i taristukarkass](retail-multiagent-arm-template/README.md)
 
-> **Arhitektuuri juhend, mitte töötav rakendus.** Ainsad jaemüügi rakenduse
-> failid on `azuredeploy.json`, `azuredeploy.parameters.json` ja `deploy.sh`
-> kaustas `retail-multiagent-arm-template/`. Router/frontend konteinerid on tere-maailm
-> kohatäited. Kohalikult puudub jaemüügi agent, kasutajaliides,
-> andmete vastuvõtu voog, hindaja, skanner ega rakenduse testikomplekt.
+> **Arhitektuurijuhend, mitte töötav rakendus.** Ainsad jaekaubanduse teostuse
+> failid on `azuredeploy.json`, `azuredeploy.parameters.json`, ja `deploy.sh` asukohas
+> `retail-multiagent-arm-template/`. Ruuteri/kasutajaliidese konteinerid on hello-world
+> kohatäited. Kohalikult ei ole ühtegi jaekaubanduse agenti, kasutajaliidest, ingestioonitoru, hindajat, skannerit ega
+> rakenduse testikomplekti.
 
 ## Ülevaade
 
-**Eesmärk:** disainida klienditoe süsteem kliendiagendi ja laoseisu agendiga,
-tuvastada, mida infrastruktuur pakub, ning planeerida puuduvad rakenduse
-lepingud ja kontrollid.
+**Eesmärk:** kavandada kliendiagendi ja laoseisuagendiga klienditoesüsteem,
+selgitada välja, mida taristu pakub, ning kavandada puuduvad rakenduse
+liidesekokkulepped ja kontrollid.
 
-**Sihtgrupp:** arendajad, kes on lõpetanud kohaliku
-[vestluse näidis](../../../examples/azure-openai-chat) ja [kahe-teenuse konteineri näidis](../../../examples/container-app/microservices).
-Arhitektuuri uurimiseks varuge 2–3 tundi. Rakenduse ehitamine on eraldi
-projekt: 80–120 arendustundi on illustratiivne planeerimishinnang
-kogenud arendajatele, **mitte kohaletoimetamise lubadus**; tootmise tugevdamine, testid,
-turvakontroll ja haldus nõuavad täiendavat tööd.
+**Sihtrühm:** arendajad, kes on läbinud kohalikud näited
+[vestlusrakenduse](../../../examples/azure-openai-chat) ja [kahe teenusega konteinerirakenduse kohta](../../../examples/container-app/microservices).
+Arhitektuuri uurimiseks arvestage 2–3 tundi. Rakenduse ehitamine on eraldi
+projekt: 80–120 arendustundi on näitlik planeerimishinnang
+kogenud arendajatele, **mitte valmimislubadus**; tootmiskõlblikuks muutmine, testid,
+turvaülevaatus ja käitamine nõuavad lisatööd.
 
-### Õpitulemused
+### Õpiväljundid
 
-- Selgitada marsruutimist, alusandmeid, tööriistade õigusi ja vestluse omandiõigust.
-- Eraldada mudeli identifikaatorid, juurutamise nimed, API versioonid ja ARM versioonid.
-- Kujundada dokumendi sisestamine ja päring vastava vektormõõtmete järgi.
-- Määratleda tõestatavad funktsionaalsed, hindamis- ja rikkeparanduse nõuded.
-- Eristada valikulisi arhitektuuri eesmärke tegelikult reserveeritud ressurssidest.
+- Selgitada suunamist, vastuste allikatele tuginemist, tööriistade õigusi ja vestluse omandiõigust.
+- Eristada mudeli identifikaatoreid, juurutuste nimesid, API versioone ja ARM-i versioone.
+- Kavandada dokumentide ingestioon ja otsing sobivate vektorimõõtmetega.
+- Määratleda kontrollitavad funktsionaalsed, hindamise ja tõrgetest taastumise nõuded.
+- Eristada valikulisi arhitektuurieesmärke tegelikult loodud ressurssidest.
 
 ## Lahenduse arhitektuur
 
@@ -58,75 +58,75 @@ flowchart TB
     Eval[Evaluation runner — must build] --> Grader[Grader deployment]
 ```
 
-See on **sihtotstarbeline rakenduse arhitektuur**, mitte jooksvate agendi
-teenuste diagramm. ARM raamistik loob aluseks olevad teenused ja ainult kaks kohatäitjakonteinerit.
-Front Door, registri, hallatud identiteedid, rollide määramised,
-privaatlõpp-punktid, varukoopiad, rakenduse mõõdikud ja teated pole kaasatud.
+See on **rakenduse sihtarhitektuur**, mitte töötavate agenditeenuste
+diagramm. ARM-i karkass loob ainult aluseks olevad teenused ja kaks
+kohatäitekonteinerit. Front Door, register, hallatavad identiteedid, rollimäärangud,
+privaatsed lõpp-punktid, tõrkesiire, rakenduse instrumenteerimine ja häired ei kuulu komplekti.
 
-### Vastutusalad ja lepingud
+### Vastutusalad ja liidesekokkulepped
 
-| Komponent | Nõutav käitumine | Tõendid enne lõpetamist |
+| Komponent | Nõutav käitumine | Valmisoleku tõend |
 |---|---|---|
-| Esipaneel | Autentida kasutajad, kuvada vestlust, turvaliselt üles laadida dokumendid | UI ja üleslaadimise testid, ligipääsetavad veateated |
-| Marsruuter | Volitada päringuid, valida agent, siduda tööriista kutsed/aegumised | Marsruudi testid, volituse kontrollid, veakindluse testid |
-| Kliendiagent | Põhjendada poliitika/toote vastused kinnitatud allikates | Õiged viited, puudumise korral hoidumine |
-| Inventuuritööriist | Lugeda autoriteetset laoseisu piiratud õigustega | Deterministlikud laotestid; mitte väljamõeldud saadavus |
-| Dokumendi töövoog | Ekstraktida, tükeldada, sisestada, indekseerida, uuendada/kustutada | Indekseeritud fix-id ja kordus/surmailme käitumine |
-| Vestluse salvestus | Isolatsioon kasutajate vahel, säilitamispoliitika jõustamine | Kasutajatevahelise autoriseerimise ja TTL testid |
-| Hinnangu käitaja | Võrrelda väljundeid tõese info ja hindamiskriteeriumidega | Katvus, rikete arvud, korduvate aruannete koostamine |
+| Kasutajaliides | Autentida kasutajad, kuvada vestlus, laadida dokumendid turvaliselt üles | Kasutajaliidese ja üleslaadimise testid, ligipääsetavad veateated |
+| Ruuter | Autoriseerida päringud, valida agent, piirata tööriistakutseid/ajalõppe | Suunamistestid, autoriseerimiskontrollid, tõrketestid |
+| Kliendiagent | Tugineda poliitika/tootevastustes heakskiidetud allikatele | Õiged viited, vastamisest hoidumine andmete puudumisel |
+| Laoseisutööriist | Lugeda laoseisu autoriteetsest allikast piiratud õigustega | Deterministlikud laoseisutestid; väljamõeldud saadavusandmeid ei ole |
+| Dokumenditoru | Eraldada, tükeldada, luua manused, indekseerida, uuendada/kustutada | Indekseeritud testandmed ning korduskatsete/nurjunud sõnumite käsitlemine |
+| Vestluste salvestus | Eraldada kasutajate andmed, rakendada säilitamistähtaegu | Kasutajatevahelise autoriseerimise ja TTL-i testid |
+| Hindamise käivitaja | Võrrelda väljundeid tegelike kontrollandmete ja hindamiskriteeriumidega | Katvus, tõrgete arv, korratavad aruanded |
 
-Mõelge marsruuterile kui vastuvõtuletile ja tööriistadele kui piiratud sise-süsteemidele:
-spetsialisti valimine ei ole luba igale kliendi andmekogule ligi pääseda.
-Jõustage identiteet ja õigused rakenduse koodis ja andmeteenustes, mitte päringutes.
+Käsitlege ruuterit vastuvõtulauana ja tööriistu piiratud juurdepääsuga sisesüsteemidena:
+spetsialisti valimine ei anna õigust pääseda ligi kõigi klientide andmetele.
+Rakendage identiteedi- ja õiguskontrolle rakenduse koodis ja andmeteenustes, mitte viipades.
 
-## Infrastruktuur vs rakendus
+## Taristu ja rakendus
 
-Lugege enne varustamist [raamistiku README-d](retail-multiagent-arm-template/README.md).
-See loetleb täpsed ressursid, režiimid, kulud ja piirangud.
+Enne [karkassi README-faili](retail-multiagent-arm-template/README.md) lugege
+ressursside loomist. See loetleb täpsed ressursid, režiimid, kulud ja piirangud.
 
-| Loogiline kasutus | ARM juurutamise nimi | Mudel / versioon | Vaikeruum |
+| Loogiline kasutus | ARM-i juurutuse nimi | Mudel / versioon | Vaikeregioon |
 |---|---|---|---|
-| Kliendi vestlus | `gpt-4.1-chat` | `gpt-4.1` / `2025-04-14` | `eastus2` |
-| Inventuur | `gpt-4.1-mini-inventory` | `gpt-4.1-mini` / `2025-04-14` | `westus2`, valikuline |
-| Sisestused | `text-embedding-ada-002` | `text-embedding-ada-002` / `2` | `francecentral`, valikuline |
-| Hindamine | `gpt-4.1-grader` | `gpt-4.1` / `2025-04-14` | Vaikeruum põhialal |
+| Kliendivestlus | `gpt-4.1-chat` | `gpt-4.1` / `2025-04-14` | `eastus2` |
+| Laoseis | `gpt-4.1-mini-inventory` | `gpt-4.1-mini` / `2025-04-14` | `westus2`, valikuline |
+| Manused | `text-embedding-ada-002` | `text-embedding-ada-002` / `2` | `francecentral`, valikuline |
+| Hindamine | `gpt-4.1-grader` | `gpt-4.1` / `2025-04-14` | Vaikimisi põhiregioon |
 
-Kontrollige mudeli/versiooni/SKU saadavust ja kvooti **igas piirkonnas**. Vestlus/mini/hindaja
-kasutab `GlobalStandard`; sisestused kasutavad `Standard`. Mahuühiku-TPM vastavused
-sõltuvad mudelist. Ärge lisage erinevaid mahuühikuid kui universaalset kvoodi garantiid.
+Kontrollige mudeli/versiooni/SKU saadavust ja kvooti **igas regioonis**. Chat/mini/grader
+kasutavad `GlobalStandard`; manused kasutavad `Standard`. Võimsusühikute ja TPM-i vastavused on
+mudelipõhised. Eri tüüpi võimsusühikute liitmine ei taga universaalset kvooti.
 
-Azure OpenAI päringu `model` argument on **juurutamise nimi**, mitte
-tingimata kataloogi mudeli identifikaator. Andmeplaani API versioon `2024-10-21`
-erineb mudeli versioonist `2025-04-14` ja ARM ressursist `apiVersion`.
-Mitte ühtegi kättesaamatut mudelit ei saa parandada, muutes ainult andmeplaani API versiooni.
+Azure OpenAI päringu `model` argument on **juurutuse nimi**, mitte
+tingimata kataloogi mudeli identifikaator. Andmetasandi API versioon `2024-10-21`
+erineb mudeli versioonist `2025-04-14` ja ARM-i ressursi versioonist `apiVersion`.
+Kättesaamatu mudeli probleemi ei saa lahendada ainult andmetasandi API versiooni muutmisega.
 
-`--no-multi-region` möödub teisestest ja embeddings kontodest. Peamine vestlus ja
-iseseisev hindajakonto jäävad kehtima. Eraldi mudelikontod ei paku automaatset
-varukoopiat; see nõuab rakenduste marsruutimist, ühilduvaid juurutusi, olekukontrolle,
-taaskatsumise piire ja andmelokaalsuse ülevaatust.
+`--no-multi-region` jätab teisese ja manuste konto loomata. Peamine vestluskonto ja
+sõltumatu hindajakonto jäävad alles. Eraldi mudelikontod ei taga automaatset
+tõrkesiiret; selleks on vaja rakendusepoolset suunamist, ühilduvaid juurutusi, seisundikontrolle,
+korduskatsete piiranguid ja andmete asukoha nõuete ülevaatamist.
 
-## Teostamise teekaart
+## Teostuse tegevuskava
 
-### 1. Alusta ühest testitud interaktsioonist
+### 1. Alustage ühest testitud suhtlusest
 
-Enne suure raamistiku juurutamist kasuta kohalikku vestluse näidist, et luua
-tõlgendusühendus. Määra esindav kliendiküsimus, kinnitatud
-vastuse allikas, oodatav viide ja tõrke käitumine, kui allikas puudub.
+Enne suure karkassi juurutamist kasutage kohaliku vestluse näidet, et kontrollida
+järeldusteenuse ühenduvust. Määratlege üks tüüpiline kliendiküsimus, heakskiidetud
+vastuseallikas, oodatav viide ja käitumine allika puudumisel.
 
-### 2. Määra marsruutimine ja tööriistade piirid
+### 2. Määratlege suunamise ja tööriistade piirid
 
-Loo omaenda marsruuti allikas, sõltuvuste manifest, Dockerfile ja testid. Näiteks
-võiks olla `POST /chat` koos `{"message":"...","conversation_id":"..."}`.
-**See lõpp-punkt on disainiettepanek; ARM mall seda ei implementeeri.**
+Looge oma ruuteri lähtekood, sõltuvuste manifest, Dockerfile ja testid.
+Näitlik liidesekokkulepe võiks olla `POST /chat` koos `{"message":"...","conversation_id":"..."}`.
+**See lõpp-punkt on disainiettepanek; ARM-i mall seda ei teosta.**
 
-Kontrolli keha tüüpe/piire, tuleta kasutaja identiteet autentimisest, kehtesta
-vestluse omand, kehtesta päringu aegumised ja tagasta tähenduslikud veakoodid.
-Ära pea HTTP rikkeid või tühje vastuseid edukate agendi tulemuste hulka.
+Valideerige päringukeha tüübid/ja piirangud, tuletage kasutaja identiteet autentimisest, jõustage
+vestluse omandiõigus, rakendage päringutele ajalõpud ja tagastage tähenduslikud veakoodid.
+Ärge käsitlege HTTP-tõrkeid ega tühje vastuseid agendi edukate tulemustena.
 
-### 3. Rakenda alustamine ja sissetoomine
+### 3. Teostage allikatele tuginemine ja ingestioon
 
-ARM mall ei loo otsinguinimest. See on **viiteks JSON
-fragment, mida kohandada omaenda indeksimäärajas**, mitte fail, mis juba repos on:
+ARM-i mall ei loo otsinguindeksit. See on **näidis-JSON-i
+fragment oma indeksi määratluses kohandamiseks**, mitte hoidlas juba olemasolev fail:
 
 ```json
 {
@@ -152,9 +152,9 @@ fragment, mida kohandada omaenda indeksimäärajas**, mitte fail, mis juba repos
 ```
 
 Profiil seob vektorvälja selle algoritmiga. Mõõtmed peavad vastama
-tegelikule embedding tulemile (1536 selle `ada-002` juurutuse jaoks). Python
-päringuks kasuta `azure.search.documents.models.VectorizedQuery` mitte puudulikku
-sõnastikku, millest puudub vektori päringu tüüp:
+tegelikule manuse väljundile (1536 selle `ada-002` juurutuse puhul). Pythonis otsimiseks
+kasutage `azure.search.documents.models.VectorizedQuery` mitte mittetäielikku
+sõnastikku, milles puudub vektorpäringu liik:
 
 ```python
 # Reference function only: supply an authenticated async SearchClient and an embedding.
@@ -173,127 +173,127 @@ async def retrieve(search_client, embedding):
     return [document async for document in results]
 ```
 
-Loo eraldi sissetoomise rakendus, mis:
+Looge eraldi ingestioonilahendus, mis:
 
-1. Autoriseerib üleslaadimise ja kontrollib sisu tüüpi ja suurust.
-2. Loeb privaatseid blob'eid autentitud SDK kõnesid kasutades. Privaatse blob'i URL üksinda
-   ei ole loetav Document Intelligence sisend; saada alla laaditud baitid koos
-   `AnalyzeDocumentRequest(bytes_source=...)` või kasuta sobiva ulatusega,
-   lühiajalist SAS-i pärast ligipääsu nõuete ülevaatamist.
-3. Ekstraktib teksti, lõikab selle embedding piirmääradega sobivaks ja genereerib embedding’id.
-4. Loob stabiilsed kehtivad dokumendi võtmed ja üleslaadib sobivate vektoritega tükid.
-5. Kontrollib dokumendiindekseerimise tulemusi, haldab taaskatsumisi ja uuendab/kustutab aegunud andmeid.
+1. Autoriseerib üleslaadimise ning valideerib sisu tüübi ja suuruse.
+2. Loeb privaatseid bloobe autentitud SDK-kutsetega. Privaatse bloobi URL üksi
+   ei ole **piisav** Document Intelligence'i sisendiks; saatke allalaaditud baidid, kasutades
+   `AnalyzeDocumentRequest(bytes_source=...)` või sobiva ulatusega
+   lühiajalist SAS-i pärast juurdepääsunõuete läbivaatamist.
+3. Eraldab teksti, tükeldab selle manustamise piirangute järgi ja loob manused.
+4. Loob stabiilsed ja kehtivad dokumendivõtmed ning laadib tükid koos vastavate vektoritega üles.
+5. Kontrollib iga dokumendi indekseerimistulemusi, käsitleb korduskatseid ning uuendab/kustutab aegunud andmed.
 
-Ära interpoleeri suvalisi kasutajavõtmeid/-väärtusi OData filtritesse. Luba ainult valitud väljad,
-valideeri väärtuste tüübid ja paita stringi jutumärke. Boolea ja numbrilised filtrid vajavad
-tüübiga literale, mitte jutumärkides stringe.
+Ärge lisage suvalisi kasutaja võtmeid/väärtusi OData filtritesse interpolatsiooni teel. Kasutage lubatud väljade loendit,
+valideerige väärtuste tüübid ja paomärkige sõnede jutumärgid. Tõeväärtus- ja arvufiltrid vajavad
+tüübistatud literaale, mitte jutumärkides sõnesid.
 
-### 4. Veebi alustamine
+### 4. Veebiallikatele tuginemine
 
-**Bing Search v7 pensioneeriti 11. augustil 2025.** Vana `Microsoft.Bing/accounts`
+**Bing Search v7 lõpetati 11. augustil 2025.** Vana `Microsoft.Bing/accounts`
 ressurss ja `api.bing.microsoft.com/v7.0/search` näited ei ole toetatud
-teostuse rada. Hinda praegu toetatud alustamisintegratsiooni Microsoft Foundry’s ning selle SDK, õiguste, arvestuse ja viitamisenõudeid;
-ühtegi neist siin ei implementeerita. See ei ole sisend-pistikupesa asendus pensioneeritud lõpp-punktile.
+teostusviis. Hinnake praegu toetatud allikatele tuginemise lahendust
+Microsoft Foundrys ning selle SDK, õiguste, arvelduse ja viitamise nõudeid;
+siin ei ole ühtegi sellist lahendust teostatud. See ei ole lõpetatud lõpp-punkti otsene asendus.
 
+### 5. Lisage telemeetria ja hindamine
 
+Application Insightsi loomine ei instrumenteeri koodi. Uue rakenduse ehitamisel kasutage
+toetatud Azure Monitor OpenTelemetry instrumenteerimist, edastage jälituskontekst
+teenuste vahel ning vältige klientide viipade, dokumentide ja saladuste logimist.
+Päringu kärpimine **ei** anonümiseeri seda.
 
+Mõõtke päringute kestust, suunamis-/ja tööriistatõrkeid, otsingu asjakohasust, viidete
+õigsust, tokenite kasutust ja vastamisest hoidumist. Salvestage tegelikud laoseisu-/poliitikafaktid
+koos hindamisjuhtudega: hindaja ei saa faktitäpsust usaldusväärselt määrata
+üksnes küsimuse ja vastuse põhjal.
 
-OpenTelemetry instrumendi abi uue rakenduse ehitamisel, edasta jälituskontekst teenuste vahel ja väldi kliendi päringute, dokumentide või saladuste logimist.
-Päringu lõikamine ei anonüümi seda.
+Hindaja juurutus ei ole hindamise käivitaja. Teostage versioonitud hindamiskriteeriumid,
+struktureeritud väljundi/skeemi valideerimine, hinnete vahemiku kontrollid, transporditõrgete loendamine
+ja inimeste üle vaadatud juhud. Esitage puudulikud/veaga juhud eraldi; ärge muutke
+neid edukateks hinneteks ega arvestage neid märkamatult nullkvaliteediga mudelivastustena.
 
-Mõõda päringu kestust, marsruutimise/tööriistade rikkeid, päringu asjakohasust, viite täpsust,
+Samuti ei ole mõned märksõnakontrollid turvasertifikaat. Nurjunud HTTP-
+päringu, puuduva testistrateegia või tühja vastuse korral peab test olema **mittejäreldav või
+nurjunud**, mitte andma tulemuseks „100% turvaline“. Enne tootmiskõlblikkuse kinnitamist tehke volitatud testimine sobivate
+tööriistade ja inimülevaatusega.
 
-koos hindamiskäikudega: hindaja ei saa ainult küsimust ja vastust põhinedes faktitäpsust usaldusväärselt määrata.
+### 6. Juurutage oma rakendus
 
-Hindaja juurutus ei ole hindamisrakendus. Rakenda versioonitud hindamisjuhend,
-struktureeritud väljund/skeemi valideerimine, skoorivahemiku kontrollid, transpordi rikete loendamine
+Looge oma lähtekoodikataloogid, manifestid, testid, register ja piltide allalaadimise
+õigused. Asendage kohatäited koostatud piltidega ning muutke sissetuleva liikluse seadistust/sonde nii, et need
+vastaksid iga rakenduse kuulamisporti kasutavatele seadetele. Seadistage käituskeskkonna muutujad Bicepis
+või selgesõnalises toetatud azd keskkonnavastenduses.
 
-neid edukateks hinneteks ega lisa neid vaikides nullkvaliteediga mudelivastustena.
+Üldist `config` sõnastikku azd teenuse all, mis automaatselt
+looks käituskeskkonna muutujad, ei ole. `azd env set` muudab ainult ressursse, mis
+neid väärtusi selgesõnaliselt kasutavad. Selles karkassis ei ole teostatud kanaarjuurutust, regioonide loendit ega peenhäälestuse liidest.
+Ükski neist funktsioonidest ei kuulu karkassi.
 
-Samamoodi ei ole mõned märksõnade kontrollid turva-sertifikaat. Ebaõnnestunud HTTP
-päring, puudu testistrateegia või tühi vastus teeb testi **ebaselgeks või ebaõnnestunuks**,
+## Praktilised disainiülesanded
 
-tööriistade ja inimeste kontrolliga enne mis tahes tootmisvalmiduse väidet.
+Need on **arhitektuuriülesanded**, mitte väited käivitatava jaekaubanduse lähtekoodi olemasolu kohta.
 
-### 6. Juuruta oma rakendus
+### Ülesanne 1: kontrollige piiri
 
+**Lähtepunkt:** kolm faili asukohas `retail-multiagent-arm-template/`.
+**Eesmärk:** eristada ressursside loomist rakenduse funktsionaalsusest.
+Avage `azuredeploy.json`, leidke mõlemad konteineripildid ja `targetPort` väärtused,
+seejärel loetlege hoidlast puuduvad rakenduse komponendid.
 
-et need vastaksid iga rakenduse kuulamisportile. Seadista jooksutamise keskkonnamuutujad Bicep'is
+**Edukriteeriumid / vastus:** mõlemad pildid on hello-world kohatäited, mis kuulavad
+porti 80; agendid, vestluse kasutajaliides, ruuteri käsitlejad, indeksi/ingestioon, hindaja ja skanner
+puuduvad. Edukas päring kohatäite juurpunkti ei valideeri `/chat`.
+**Levinud probleem:** ressursinimede, näiteks `retail-router` tõlgendamine töötava koodina.
 
-Loo oma lähtekaustad, manifestid, testid, registrid ja pildi tõmbamise õigused.
-Asenda kohatäited ehitatud piltidega ning värskenda ingressi/probe vastavalt iga rakenduse kuulamisportile.
-Konfigureeri jooksuaegsed keskkonnamuutujad Biceps.
-või selgelt toetatud azd keskkonnakaardistus.
+### Ülesanne 2: uurige vektorikonfiguratsiooni
 
-Azd teenuse all ei ole ühtegi üldist `config` sõnastikku, mis automaatselt
-looks käituseelset keskkonnamuutujat. `azd env set` muudab ainult neid ressursse, mis
-ekspliciitselt neid väärtusi tarbivad. Selles karkassis pole implementeeritud ei kanarilindu,
-regioonide nimekirja ega peent seadistust.
+**Lähtepunkt:** ülaltoodud indeksi JSON.
+**Eesmärk:** mõista välja → profiili → algoritmi seost.
+Tehke kindlaks, milliseid väärtusi tuleb muuta teistsuguse väljundmõõtmega
+manusemudelile üleminekul, seejärel uurige `retrieve` funktsiooni.
 
-## Praktilised disainiharjutused
+**Edukriteeriumid / vastus:** muutke välja `dimensions` tegelikule vektori pikkusele;
+hoidke `vectorSearchProfile` vastavuses deklareeritud profiili ja selle algoritmiga;
+päringu `fields` peab nimetama vektorvälja. Looge olemasolevate dokumentide vektorid uuesti,
+kui manusemudel muutub.
+**Levinud probleem:** ainult mudeli nime muutmine, jättes alles ühildumatud vektorid.
 
-Need on **arhitektuuri harjutused**, mitte täidetava jaemüügi stardikoodi väited.
+### Ülesanne 3: määratlege tõrketest
 
-### Harjutus 1: Kontrolli piiri
+**Lähtepunkt:** vastutusalade tabel.
+**Eesmärk:** vältida ekslikku eduteadet.
+Kirjutage oodatav käitumine olukordadeks, kus laoseisu API pole saadaval, otsinguindeksis pole
+sobivaid dokumente ja hindamispäring tagastab HTTP 503.
 
-**Alguspunkt:** kolm faili kaustas `retail-multiagent-arm-template/`.
-**Eesmärk:** eristada provisjonimist ja rakenduse funktsionaalsust.
-Ava `azuredeploy.json`, leia nii konteineri pildid kui ka `targetPort` väärtused,
-seejärel loetle rakenduse komponendid, mida hoidlas ei ole.
+**Edukriteeriumid / vastus:** väljamõeldud laoseisuandmeid ei esitata; konteksti puudumisel hoidutakse selgesõnaliselt vastamisest või
+edastatakse juhtum edasi; hindamine teatab transporditõrkest, mitte
+edukast kvaliteedi- või turvakontrollist. Rakenduse ehitamisel lisage käivitatavad testid.
+**Levinud probleem:** kõigi erandite püüdmine ja tühja vastusega jätkamine.
 
-**Edu kriteeriumid / vastus:** mõlemad pildid on hello-world kohatäited, mis kuulavad
-pordil 80; agendid, vestlusliides, ruuterite käitlejad, indeks/sisestus, hindaja ja skanner
-puuduvad. Õnnestunud kohatäitja juurpäring ei valideeri `/chat`.
-**Tavaline probleem:** ressursinimede, nagu `retail-router`, tõlgendamine töötava koodina.
+## Kulud, tõrkeotsing ja puhastamine
 
-### Harjutus 2: Jälgi vektorkonfiguratsiooni
-
-**Alguspunkt:** ülaltoodud indeksi JSON.
-**Eesmärk:** mõista iga välja → profiili → algoritmi seost.
-Määra, millised väärtused peavad muutuma, kui lülituda teiste väljunddimensioonidega
-sisestusmudelile, seejärel vaata `retrieve` funktsiooni.
-
-**Edu kriteeriumid / vastus:** muuda välja `dimensions` tegelikuks vektori pikkuseks;
-hoia `vectorSearchProfile` kooskõlas deklareeritud profiili ja selle algoritmiga;
-päringus peab `fields` nimetama vektorivälja. Taasgenereeri olemasolevad dokumendivektorid,
-kui sisestusmudel muutub.
-**Tavaline probleem:** muuta ainult mudeli nime, jättes vektorid sobimatuks.
-
-### Harjutus 3: Määra ebaõnnestumiskatse
-
-**Alguspunkt:** vastutustetabel.
-**Eesmärk:** vältida valeedust.
-Kirjuta oodatav käitumine puuduvate inventuuri API-de, otsinguindeksi ilma vastavate dokumentideta ja
-hindamispäringu HTTP 503 tõrke puhul.
-
-**Edu kriteeriumid / vastus:** mitte leiutada inventuuri väärtusi; konteksti puudumisel ekspliciitne hoidumine või
-eskaleerimine; hindamine teatab transpordirikkest, mitte kvaliteedi- või turvalisuskontrollist.
-Lisa täidetavad testid rakenduse loomisel.
-**Tavaline probleem:** püüda iga erand ja jätkata tühja vastusega.
-
-## Kulud, tõrkeotsing ja puhastus
-
-- Infrastruktuur nõuab pidevaid kulutusi isegi tühjade otsinguindeksite ja kohatäiterakendustega.
-  Kasuta praeguseid piirkondlikke hindu; ei „minimaalne” ega mitme regiooni kasutamine ei tähenda tasuta.
-- Sõnumite kulud sõltuvad mudelist, vahemälustatud/vahemälustamata sisendist, väljundist ja juurutuse SKU-st.
-  Marsruutimine võib raha säästa ainult siis, kui mõõdetud töökoormus ja kvaliteeditulemused seda õigustavad;
-  fikseeritud 60–80% kokkuhoidu ei ole garanteeritud.
-- Kontrolli mudeli saadavust ja limiiti enne provisjonimist; erista õiguse,
+- Taristuga kaasnevad püsikulud ka tühjade otsinguindeksite ja kohatäite-
+  rakenduste korral. Kasutage jooksvaid piirkondlikke hindu; „minimaalne“ ega mitme regiooniga lahendus ei tähenda tasuta kasutust.
+- Tokenite kulud sõltuvad mudelist, vahemällu salvestatud/salvestamata sisendist, väljundist ja juurutuse SKU-st.
+  Suunamine säästab raha ainult siis, kui mõõdetud töökoormus ja kvaliteeditulemused seda õigustavad;
+  kindel 60–80% sääst ei ole garanteeritud.
+- Enne ressursside loomist kontrollige mudeli saadavust ja kvooti; eristage õiguste,
   juurutuse nime, regiooni, mudeli versiooni ja API versiooni vigu.
-- Ära käivita puuduvaid `setup-data.sh`, hindaja käsureaid või `pytest tests/` käske.
-  Nende rakendamine on osa sinu arendustöödest.
-- Karkass on mõeldud ainult ARM-ile: järgi selle
-  [kontrolli- ja puhastusjuhiseid](retail-multiagent-arm-template/README.md).
+- Ärge käivitage puuduvaid `setup-data.sh`, hindaja CLI-sid ega `pytest tests/` käske.
+  Nende teostused kuuluvad teie arendustööde loendisse.
+- Karkass kasutab ainult ARM-i: järgige selle
+  [kontrollimise ja puhastamise juhiseid](retail-multiagent-arm-template/README.md).
   `azd down` ei halda neid ressursse.
 
-## Seotud ressursid
+## Seotud materjalid
 
-- [Töötav kohalik vestlusnäide](../../../examples/azure-openai-chat)
-- [Töötav kahe-teenuse konteinerinäide](../../../examples/container-app/microservices)
-- [AI Otsingu vektoriindeksid](https://learn.microsoft.com/azure/search/vector-search-how-to-create-index)
-- [Container Apps dokumentatsioon](https://learn.microsoft.com/azure/container-apps/)
+- [Töötav kohaliku vestluse näide](../../../examples/azure-openai-chat)
+- [Töötav kahe teenusega konteinerinäide](../../../examples/container-app/microservices)
+- [AI Searchi vektorindeksid](https://learn.microsoft.com/azure/search/vector-search-how-to-create-index)
+- [Container Appsi dokumentatsioon](https://learn.microsoft.com/azure/container-apps/)
 - [Tõrkeotsing](../docs/chapter-07-troubleshooting/common-issues.md)
-- [Teata probleemist](https://github.com/microsoft/AZD-for-beginners/issues)
+- [Teatage probleemist](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

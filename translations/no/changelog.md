@@ -1,80 +1,102 @@
-# Endringslogg - AZD For Beginners
+# Endringslogg – AZD for nybegynnere
 
-## Introduksjon
+## Innledning
 
-Denne endringsloggen dokumenterer alle bemerkelsesverdige endringer, oppdateringer og forbedringer i AZD For Beginners-repositoriet. Vi følger prinsippene for semantisk versjonering og opprettholder denne loggen for å hjelpe brukere med å forstå hva som har endret seg mellom versjoner.
+Denne endringsloggen dokumenterer alle viktige endringer, oppdateringer og forbedringer i AZD For Beginners-repositoriet. Vi følger prinsippene for semantisk versjonering og vedlikeholder denne loggen for å hjelpe brukerne med å forstå hva som er endret mellom versjonene.
 
 ## Læringsmål
 
-Ved å gjennomgå denne endringsloggen vil du:
-- Holde deg informert om nye funksjoner og innholdsutvidelser
-- Forstå forbedringer gjort i eksisterende dokumentasjon
-- Følge feilrettinger og korreksjoner for å sikre nøyaktighet
-- Følge utviklingen av læringsmaterialene over tid
+Når du går gjennom denne endringsloggen, vil du kunne:
+- Holde deg oppdatert om nye funksjoner og nytt innhold
+- Forstå forbedringer i eksisterende dokumentasjon
+- Følge med på feilrettinger og korrigeringer som sikrer nøyaktighet
+- Følge utviklingen av læringsmateriellet over tid
 
-## Læringsresultater
+## Læringsutbytte
 
-Etter å ha gjennomgått endringsloggoppføringer vil du kunne:
-- Identifisere nytt innhold og ressurser tilgjengelig for læring
-- Forstå hvilke seksjoner som har blitt oppdatert eller forbedret
-- Planlegge din læringsvei basert på det mest oppdaterte materialet
-- Gi tilbakemeldinger og forslag til fremtidige forbedringer
+Når du har gått gjennom oppføringene i endringsloggen, vil du kunne:
+- Finne nytt innhold og nye ressurser for læring
+- Forstå hvilke deler som er oppdatert eller forbedret
+- Planlegge læringsløpet ditt ut fra det nyeste materiellet
+- Bidra med tilbakemeldinger og forslag til framtidige forbedringer
 
 ## Versjonshistorikk
+
+### [Unreleased] - 2026-12-10
+
+#### Modernisering og verifisering av eksempler
+- Registrerte azd **1.40.2**, gjeldende lokale applikasjonsavhengigheter og forskjellen mellom den gjeldende kjerneversjonen og minimumsversjonen for Foundry-pakken.
+- Moderniserte de fire lokale applikasjonene og verifiserte den dokumenterte Azure-baserte funksjonaliteten: Flask CRUD, gateway/produktforespørsler og korrelert telemetri, SQL-lagring med riktig administrert identitet og passordløs chat med samtalehistorikk.
+- Korrigerte modellversjonen for retail/og/standardverdiene for SKU-er, og la til en syntetisk Entra-basert inferenskontroll med sikkerhetstiltak for fullførte svar, eksakte svar, innebygd form, omdirigeringer og private feil. Elleve regresjonstester for retail kjører uten Azure-legitimasjon i dokumentasjons-CI.
+- Bygde det komplette Bookworm-dev-container-funksjonsavbildet og rettet problemer med Docker-funksjonen, valgfri installasjon av Node-pakker og Azure CLI-pakking.
+- Festet versjonene til ti eksterne repositorier og dokumenterte alle de 20 komponentresultatene: fire avbildninger, to C# API-kompileringer og fem Java-modulbygge/tester fullført; ni enheter er fortsatt blokkert.
+
+#### Dokumentasjon og læringsløp
+- Lenket til [valideringsposten for eksemplet](examples/VALIDATION.md) fra kurset og kapitteloversikten, og holdt historiske kapittelgjennomganger atskilt fra nylig utførte eksempelsjekker.
+- Oppdaterte [studieveiledningen](resources/study-guide.md) og hurtigstartveiledningene for nybegynnere slik at de bruker det vedlikeholdte Flask-eksemplet i stedet for arkiverte todo-maler.
+- Skilte mellom kjørbare lokale applikasjoner, plassholdere for retail, eksterne kildekodebygger, modellinferens og arbeid med produksjonsberedskap.
+- Dokumenterte fem separate eksterne distribusjonsplaner, kun syntetiske inndata, passordløs autentisering og tydelig ansvar for opprydding.
+
+#### Begrensninger og personvern
+- Full klargjøring av retail i flere regioner er fortsatt blokkert av tjenestekapasitet og en begrensning på tjenestesiden. Vellykket inventar-/embedding-inferens bekrefter ikke at hele retail-applikasjonen fungerer.
+- Standardopprettingen etter oppretting av utviklingscontaineren støtte på TLS-feil fra offentlig PyPI; den eksplisitte speilingsbanen med verifiserte sertifikater fungerte. Kjøretid med privilegert Docker-in-Docker og interaktiv oppstart i Codespaces ble ikke testet.
+- Eksterne byggekontroller brukte ren, offentlig kildekode, og alternative offentlige pakkeoverføringer ble tydelig merket. Ingen eksterne skyimplementeringer, private data, lagrede API-nøkler eller passord ble brukt.
+- Offentlige poster utelater private konto-/og ressursidentifikatorer, endepunktverdier, miljøutskrifter, token, modellutdata og vektorer. Arkiverte referanser og eldre oppføringer i endringsloggen er historiske, ikke gjeldende anbefalinger for distribusjon.
+- Separat godkjent opprydding av retail er fullført, og fravær av ressursgruppen er uttrykkelig verifisert. Den dedikerte Foundry-gruppen for chat finnes fortsatt og er beholdt; de opprinnelige midlertidige gruppene og den ubrukte reservegruppen finnes ikke lenger. Ingen sletting ble sendt inn på nytt, og ingen uvedkommende ressurser ble slettet eller fjernet fra myk sletting.
 
 ### [v3.25.0] - 2026-11-09
 
 #### Microsoft Foundry-utvidelse 1.0 er nå generelt tilgjengelig
 
-Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonsert den [5. november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurset lærer nå den utgitte GA-arbeidsflyten, ikke en kommende utgivelse. Kom i gang med AZD **1.37.0 eller senere** og `azd ext install microsoft.foundry`.
+Den `microsoft.foundry` 1.0-pakken er **lansert og generelt tilgjengelig**, som kunngjort [5. november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurset lærer nå bort den lanserte GA-arbeidsflyten, ikke en kommende versjon. Kom i gang med AZD **1.37.0 eller nyere** og `azd ext install microsoft.foundry`.
 
 #### Tilgjengelig i denne kursoppdateringen
-- De engelske retningslinjene bruker GA-pakken som standard installasjonsvei og forklarer dens syv uavhengige versjonerte kjerneudvidelser.
-- En [hostet agent-gjennomgang](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) dekker den oppstrøms Python Agent Framework Responses API-eksemplet, nåværende uv, Python 3.13+, nytt/eksisterende prosjektsvalg, gjenbruk av modell og gjennomgang av `azure.yaml`.
-- Den lokale til sky-arbeidsflyten dekker Agent Inspector-testing, Azure-basert modellkallkostnader, fjernkodebygging, distribuert invokasjon, skysporing, distribusjonsforhåndsvisning, logger og diagnostikk.
-- Separate vurderingsretningslinjer dekker generering og gjennomgang av datasett/rubrikker, konfigurasjon av navngitt evaluering, registrering av ressurser og inspeksjon av resultater. Eldre veiledning for evaluering/optimalisering forblir migrasjonshistorikk, ikke dagens utgivelsesbasis.
-- Veiledning for Foundry CI/CD inkluderer installasjon av løperutvidelser, autentisert distribusjon, evaluering av ressurser/tilgang og en eksplisitt kvalitetsport.
-- Rydding veiledning skiller nyskapte og gjenbrukte Foundry-prosjekter. Verkstedet linker til den separate GA-øvelsen uten å erstatte dens eksempelspecifikke tester.
-- Kursnavigasjon, læringsmål, oppsettforutsetninger, jukselapp, FAQ og studieveiledning gjenspeiler GA-arbeidsflyten. Genererte oversettelser er ikke manuelt redigert.
+- Den engelske veiledningen bruker GA-pakken som standard installasjonsmåte og forklarer de sju uavhengig versjonerte kjerneutvidelsene.
+- En [gjennomgang av vertsbaserte agenter](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) dekker det oppstrøms Python Agent Framework Responses API-eksemplet, gjeldende uv, Python 3.13+, valg av nytt/eller eksisterende prosjekt, gjenbruk av modeller og gjennomgang av `azure.yaml`.
+- Arbeidsflyten fra lokalt miljø til skyen dekker testing med Agent Inspector, kostnader for modellkall med Azure som vert, eksterne kodebygg, påkalling av distribuerte løsninger, sporing i skyen, forhåndsvisning av distribusjon, logger og diagnostikk.
+- Separat veiledning om evaluering dekker generering og gjennomgang av datasett/vurderingskriterier, konfigurering av en navngitt evaluering, registrering av ressurser og inspeksjon av resultater. Eldre instruksjoner om evaluering/og optimalisering er migreringshistorikk, ikke grunnlaget for den gjeldende versjonen.
+- Foundry CI/CD-veiledningen omfatter installasjon av runner-utvidelser, autentisert distribusjon, tilgang til evalueringsressurser/og en uttrykkelig kvalitetsport.
+- Oppryddingsveiledningen skiller mellom nyopprettede og gjenbrukte Foundry-prosjekter. Verkstedet lenker til den separate GA-øvelsen uten å erstatte testene som er spesifikke for eksemplet.
+- Kursnavigasjon, læringsmål, forutsetninger for oppsett, jukseark, vanlige spørsmål og studieveiledning gjenspeiler GA-arbeidsflyten. Maskingenererte oversettelser redigeres ikke manuelt.
 
-#### Gjennomgangsomfang
-- Basert på GA-annonsen, lenkede Microsoft Learn-veiledninger og oppstrøms prøvekonfigurasjon. Ingen live Azure-provisjonering, distribusjon, modellinvokasjon eller evaluering ble utført.
-- Bundle GA innebærer ikke GA for hver valgfrie funksjon, uavhengig utvidelse eller SDK, og sertifiserer ikke eksemplene for produksjon.
+#### Omfang av gjennomgangen
+- Basert på GA-kunngjøringen, lenket veiledning på Microsoft Learn og konfigurasjonen for det oppstrøms eksemplet. Ingen aktiv klargjøring, distribusjon, modellpåkalling eller evaluering i Azure ble utført.
+- At pakken er GA, innebærer ikke at alle valgfrie funksjoner, enkeltstående utvidelser eller SDK-er er GA, og er heller ingen sertifisering av at eksemplene er klare for produksjon.
 
 ### [v3.24.0]- 2026-11-04
 
-#### Fikset
-- Reparert engelsk kursnavigasjon, flyttede sidebaner, manglende ankre og utdaterte eksterne referanser, inkludert kapittel 2-lenken til produksjons AI-guiden.
-- Gjennomgått gjeldende veiledning mot publisert AZD 1.37.2, agenter 1.0.0-beta.23 og evalueringer 1.0.0-beta.2. Dokumentert den separate `azd ai eval` arbeidsflyten og konfigurasjonsmigrering for optimalisering.
-- Korrigert ikke-støttede CLI-flagg, autentiseringsgrenser, veiledning for klartekstmiljø/-hemmelig, infrastrukturoppdateringer, modellkonfigurasjon og destruktive gjenopprettings-eksempler.
-- Oppdatert verkstedet mot gjeldende AI Agents-prøve, inkludert faktiske kroker, konfigurasjonsinnganger, evalueringstester, red-teaming inngangspunkter og observabilitet.
-- Korrigert påstander om eksempelsimplementering og reparert tilhørende applikasjons-/infrastruktur-/konfigurasjonsproblemer. Retail-arkitekturstoff skiller seg eksplisitt fra en komplett fungerende applikasjon.
-- Gjenopprettet CodeQL språkmatrise, valgt støttet Node.js 24 for utviklingscontaineren, og gjort oppsettsvaliderere i stand til å rapportere mislykkede versjonskommandoer.
+#### Rettet
+- Reparerte engelsk kursnavigasjon, stier til flyttede sider, manglende ankerlenker og utdaterte eksterne referanser, inkludert lenken i kapittel 2 til produksjonsveiledningen for AI.
+- Gjennomgikk gjeldende veiledning opp mot publiserte AZD 1.37.2, agents 1.0.0-beta.23 og evaluations 1.0.0-beta.2. Dokumenterte den separate `azd ai eval` arbeidsflyten og migreringen av optimaliseringskonfigurasjonen.
+- Korrigerte CLI-flagg som ikke støttes, grenser for autentisering, veiledning om hemmeligheter i klartekst/oppdateringer av infrastruktur, modellkonfigurasjon og eksempler på destruktiv gjenoppretting.
+- Oppdaterte verkstedet i tråd med det gjeldende AI Agents-eksemplet, inkludert faktiske hooks, konfigurasjonsinndata, evalueringstester, inngangspunkter for red teaming og observerbarhet.
+- Korrigerte påstander om eksempelimplementeringen og reparerte tilhørende problemer med applikasjonens/infrastruktur/konfigurasjon. Materialet om retail-arkitektur er tydelig skilt fra en komplett, fungerende applikasjon.
+- Gjenopprettet CodeQL-språkmatrisen, valgte Node.js 24 som støttet versjon for utviklingscontaineren og endret oppsettsvalidatorene slik at de rapporterer mislykkede versjonskommandoer.
 
-#### Lagt til
-- En engelskspråklig offline lenke/anker-sjekker, regresjonstester og et dokumentasjonsarbeidsflyt som også bygger verkstedet i streng modus. Genererte oversettelser og oversatte bilder er ekskludert.
+#### La til
+- en kontroll av lenkeankere som bare fungerer på engelsk og uten nett/regresjonstester og en dokumentasjonsarbeidsflyt som også bygger verkstedet i streng modus. Maskingenererte oversettelser og oversatte bilder utelates.
 
 #### Valideringsomfang
-- Kilde, syntaks, konfigurasjon, lokal oppførsel og nettverkskobling sjekker etablerer ikke live Azure-distribuerbarhet, kvote, RBAC, regional modelltilgjengelighet, fakturering, sikkerhetsoverholdelse eller produksjonsberedskap.
-- Eldre oppføringer nedenfor er historiske poster, ikke gjeldende kommando- eller utgivelsesinstruksjoner.
+- Kontroller av kildekode, syntaks, konfigurasjon, lokal funksjonalitet og nettverkslenker dokumenterer ikke at det er mulig å distribuere aktivt i Azure, eller bekrefter kvoter, RBAC, tilgjengelighet av regionale modeller, fakturering, sikkerhetssamsvar eller produksjonsberedskap.
+- Eldre oppføringer nedenfor er historiske poster, ikke gjeldende instruksjoner for kommandoer eller versjoner.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 Oppdatering: Oppdatering av versjonsaktualitet
-**Denne versjonen revaliderer kurset mot `azd` `1.27.1` (juli 2026, siste stabile versjon) og den nåværende forhåndsvisningsutvidelsen for AI-agent `azure.ai.agents` `1.0.0-beta.5`, og oppdaterer alle "validert mot" bannere etter utgivelsene 1.26.0, 1.27.0 og 1.27.1.**
+#### Oppdatering av AZD 1.27.1: oppdatering av versjonsstatus
+**Denne versjonen validerer kurset på nytt mot `azd` `1.27.1` (nyeste stabile versjon fra juli 2026) og den gjeldende forhåndsversjonen av AI-agentutvidelsen `azure.ai.agents` `1.0.0-beta.5`, og oppdaterer dermed alle merknader om valideringsgrunnlag etter utgivelsene 1.26.0, 1.27.0 og 1.27.1.**
 
 #### Endret
-- **✅ Valideringsbaselinje oppdatert** fra `azd 1.25.6` (juni 2026) til `azd 1.27.1` (juli 2026) over roten README, alle kapittel-READMEer, kapittel 1 dev-container-leksjon (inkludert eksempler med fastsatte versjoner), kapittel 4 skreddersydde maler-leksjon, kapittel 5 multi-agent-leksjon, og workshop-dokumentene
-- **🤖 Kapittel 2-baseline oppdatert** fra `azd 1.23.12` (mars 2026) til `azd 1.27.1` over `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` og `microsoft-foundry-integration.md`; datoer i valideringsnotat oppdatert til 2026-07-13
-- **🧩 AI-agentutvidelse oppgradert** fra `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` til nåværende `1.0.0-beta.5` versjon i kapittel 2 README og `agents.md`
-- **🧪 Workshop valideringseksempel** (`azd version` utdata) oppdatert til `1.27.1`
+- **✅ Valideringsgrunnlaget er oppdatert** fra `azd 1.25.6` (juni 2026) til `azd 1.27.1` (juli 2026) i rotens README, alle README-filer for kapitlene, leksjonen om utviklingscontainere i kapittel 1 (inkludert eksempler med låste versjoner), leksjonen om egendefinerte maler i kapittel 4, leksjonen om flere agenter i kapittel 5 og verksteddokumentasjonen
+- **🤖 Grunnlaget for kapittel 2 er oppdatert** fra `azd 1.23.12` (mars 2026) til `azd 1.27.1` i `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`og `microsoft-foundry-integration.md`; datoene for valideringsmerknadene er oppdatert til 2026-07-13
+- **🧩 AI-agentutvidelsen er oppgradert** fra `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` til den gjeldende `1.0.0-beta.5` versjonen i README-filen for kapittel 2, og `agents.md`
+- **🧪 valideringseksemplet for verkstedet** (`azd version` utdata) oppdatert til `1.27.1`
 
-#### Notater om relevante azd-utgivelser (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Go-støtte for Azure Functions på Flex Consumption, `azd config sub-filter` per-leietaker abonnementfiltre, selvstendige utvidelsespakker (`azd x pack --bundle`), og `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modellering av Azure AI Foundry prosjekter/agenter direkte i `azure.yaml` (init uten Bicep/Terraform), containerdistribusjonsstøtte for App Service (`host: appservice` + `language: docker`), direkte `-s/--source` for `azd extension`-kommandoer, og `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` flagg for `azd extension install`, utgåtte modeller ekskludert fra katalog-/kvoteprompt som standard, og flere feilrettinger
+#### Merknader om relevante azd-versjoner (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Støtte for Go i Azure Functions på Flex Consumption, `azd config sub-filter` abonnementsfiltre per leietaker, selvstendige utvidelsespakker (`azd x pack --bundle`)og `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Modeller Azure AI Foundry-prosjekter/agenter direkte i `azure.yaml` (Bicep-fri/Terraform-fri initiering), støtte for distribusjon av containere til App Service (`host: appservice` + `language: docker`), direkte `-s/--source` for `azd extension` kommandoer, og `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` flagg for `azd extension install`, utdaterte modeller utelatt fra katalogen/kvoteforslag som standard og flere feilrettinger
 
-#### Filer oppdatert
+#### Oppdaterte filer
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -98,46 +120,46 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 
 ### [v3.22.0] - 2026-06-16
 
-#### Nybegynner Gap-Fill #2: Malforfatting, Dev Containers, Pulumi, Azure DevOps, Service Principals og mer
-**Denne versjonen lukker de gjenværende mellomliggende hullene som ble avdekket av azd-coverage analysen: hvordan du lager og publiserer din egen mal, reproduserbare dev-container/Codespaces miljøer, Pulumi infrastruktur-leverandøren, en gjennomgang av Azure DevOps CI/CD, autentisering med service-principal, veiledning for vertsvalg (AKS/Spring Apps), forklaringer på `azd restore`/`azd package`, feilbehandling av hooks, og team-/delte miljøpraksiser.**
+#### Utfylling av kunnskapshull for nybegynnere #2: Oppretting av maler, utviklingscontainere, Pulumi, Azure DevOps, tjenestehovedidentiteter med mer
+**Denne versjonen fyller de gjenværende hullene på mellomnivå som ble avdekket av azd-coverage-analysen: hvordan du oppretter og publiserer din egen mal, reproduserbare utviklingscontainer-/og Codespaces-miljøer, Pulumi-infrastrukturleverandøren, en CI-arbeidsflyt for Azure DevOps/og CD, autentisering med tjenestehovedidentitet, veiledning om valg av vert (AKS/Spring Apps), `azd restore`/`azd package` forklaringer, feilhåndtering for hooks og praksis for delte/miljøer.**
 
 #### Lagt til
-- **🧱 Nytt kapittel 4-leksjon** `docs/chapter-04-infrastructure/custom-templates.md` — lage din egen azd-mal: nødvendig struktur (`azure.yaml`, `infra/`, `src/`), `metadata.template` feltet, parameterisering av infrastruktur med `uniqueString()` ressurs-tokenet og `azd-env-name` taggen, testing lokalt med `azd init --template <local-path>`, publisering til GitHub, og innsending til Awesome AZD-galleriet
-- **📦 Nytt kapittel 1-leksjon** `docs/chapter-01-foundation/dev-containers.md` — reproduserbare azd-miljøer med Dev Containers og GitHub Codespaces: en minimal `.devcontainer/devcontainer.json` som bruker den offisielle `ghcr.io/azure/azure-dev/azd` funksjonen, språkspesifikke funksjoner, `docker-in-docker` for container-verter, og `azd auth login --use-device-code` for fjernpålogging
-- **🧩 Pulumi med azd** seksjon i `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi-mappestruktur, stacks kartlagt til azd-miljøer, nødvendige outputs/tagging, og den identiske `azd up` / `azd down` arbeidsflyten
-- **🎯 Veiledning for vertsvalg** i `docs/chapter-04-infrastructure/provisioning.md` — en nybegynnervennlig sammenligning av `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`, og `springapp`, med veiledning om når du bør velge AKS eller Azure Spring Apps
-- **🛠️ Azure DevOps CI/CD gjennomgang** i `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, service-tilkobling med workload identity federation (OIDC), den genererte `azure-dev.yml`, og oppsett av variabelgruppe
-- **🔑 Service Principals (Mønster 4)** lagt til i `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, ikke-interaktiv `azd auth login` med klienthemmelighet vs. federerte/OIDC-legitimasjoner, når de skal brukes, og sikker lagring av legitimasjoner
-- **🪝 Hook feilbehandling** delseksjon i `docs/chapter-04-infrastructure/deployment-guide.md` — exit-koder og `set -e`, `continueOnError`, testing av hooks isolert med `azd hooks run`, OS-spesifikke skall, og `--debug`
-- **👥 Team / delte miljøer** seksjon i `docs/chapter-03-configuration/configuration.md` — hva som finnes i `.azure/`, hva som skal gitignore's, miljøer per utvikler, `azd env list`/`select`, og å gi miljøverdier i CI/CD
-- **🧰 `azd restore` og utvidede `azd package`** forklaringer i `resources/cheat-sheet.md` — gjenopprette avhengigheter og bygge et deployerbart artefakt uten å deployere
+- **🧱 Ny leksjon i kapittel 4** `docs/chapter-04-infrastructure/custom-templates.md` – oppretting av din egen azd-mal: påkrevd struktur (`azure.yaml`, `infra/`, `src/`), `metadata.template` feltet, parameterisering av infrastrukturen med `uniqueString()` ressurstokenet og `azd-env-name` taggen, lokal testing med `azd init --template <local-path>`, publisering til GitHub og innsending til Awesome AZD-galleriet
+- **📦 Ny leksjon i kapittel 1** `docs/chapter-01-foundation/dev-containers.md` – reproduserbare azd-miljøer med Dev Containers og GitHub Codespaces: et minimalt `.devcontainer/devcontainer.json` med den offisielle `ghcr.io/azure/azure-dev/azd` funksjonen, språkspesifikke funksjoner, `docker-in-docker` for containermiljøer og `azd auth login --use-device-code` for ekstern pålogging
+- **🧩 Pulumi med azd** del i `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi-mappestruktur, stabler tilordnet azd-miljøer og nødvendige utdata/tagging og den identiske `azd up` / `azd down` arbeidsflyten
+- **🎯 Veiledning om valg av vert** i `docs/chapter-04-infrastructure/provisioning.md` – en nybegynnervennlig sammenligning av `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`og `springapp`, med veiledning om når du bør velge AKS eller Azure Spring Apps
+- **🛠️ Gjennomgang av Azure DevOps CI/og CD** i `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, tjenestetilkobling med føderasjon av arbeidsbelastningsidentitet (OIDC), den genererte `azure-dev.yml`og oppsett av variabelgrupper
+- **🔑 Tjenestehovedidentiteter (mønster 4)** lagt til i `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, ikke-interaktiv `azd auth login` med klienthemmelighet kontra fødererte/OIDC-legitimasjoner, når de skal brukes og sikker lagring av legitimasjon
+- **🪝 Feilhåndtering for hooks** underavsnitt i `docs/chapter-04-infrastructure/deployment-guide.md` – avslutningskoder og `set -e`, `continueOnError`, isolert testing av hooks med `azd hooks run`, OS-spesifikke skall og `--debug`
+- **👥 Team- / og delte miljøer** del i `docs/chapter-03-configuration/configuration.md` – hva som finnes i `.azure/`, hva som skal utelates fra git, miljøer per utvikler, `azd env list`/`select`og oppgi miljøverdier i CI/og CD
+- **🧰 `azd restore` og utvidede `azd package`** forklaringer i `resources/cheat-sheet.md` — gjenoppretter avhengigheter og bygger en distribuerbar artefakt uten å distribuere
 
 #### Endret
-- **🧭 Kapittel 4 lekser tabell** oppdatert for å inkludere den nye "Authoring Your Own Template" leksen (Leksjon 3)
-- **🧭 Kapittel 1 lekser tabell** oppdatert for å inkludere den nye "Dev Containers & Codespaces" leksen (Leksjon 5); navigasjonsfotere koblet mellom `bring-your-own-app.md` og `dev-containers.md`
+- **🧭 leksjonstabellen for kapittel 4** oppdatert med den nye leksjonen «Lag din egen mal» (leksjon 3)
+- **🧭 leksjonstabellen for kapittel 1** oppdatert med den nye leksjonen «Dev Containers og Codespaces» (leksjon 5); navigasjonsbunntekstene er koblet sammen mellom `bring-your-own-app.md` og `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Nybegynnerfylling: Praktisk Multi-Agent Lekse, "Bring Your Own App," Terraform, og CI/CD gjennomgang
-**Denne versjonen lukker de største hullene for en komplett nybegynnerguide ved å legge til to nye praktiske leksjoner (en deployerbar multi-agent gjennomgang og å legge til azd til en eksisterende app), en nybegynnervennlig hooks introduksjon, en Terraform-med-azd seksjon, en steg-for-steg GitHub Actions pipeline gjennomgang, en forklaring av de nye forhåndsvisning-extensions, og en eksplisitt sjekkliste for deployeringsverifisering.**
+#### Praktisk utfylling av kunnskapshull for nybegynnere: praktisk leksjon om flere agenter, «Ta med din egen app», Terraform og CI/CD-gjennomgang
+**Denne versjonen tetter de største hullene i en komplett nybegynnerveiledning ved å legge til to nye praktiske leksjoner (en praktisk gjennomgang av flere agenter som kan distribueres, og ved å legge til azd i en eksisterende app), en nybegynnervennlig introduksjon til hooks, en seksjon om Terraform med azd, en trinnvis gjennomgang av en GitHub Actions-pipeline, en forklaring av de nye forhåndsvisningsutvidelsene og en tydelig sjekkliste for å bekrefte distribusjon.**
 
 #### Lagt til
-- **🤝 Ny Kapittel 5 lekse** `docs/chapter-05-multi-agent/multi-agent-basics.md` — en helt praktisk, deployerbar to-agent gjennomgang (orkestrator + spesialister) ved bruk av en ekte mal (`contoso-creative-writer`), som dekker når multi-agent skal brukes, `azd up` arbeidsflyt, forståelse av deployerte ressurser, kryss-agent sporing, tilpasning, og opprydding
-- **📦 Ny Kapittel 1 lekse** `docs/chapter-01-foundation/bring-your-own-app.md` — hvordan legge til azd i et eksisterende prosjekt med `azd init` ("bruk kode i gjeldende katalog"), forståelse av `azure.yaml` og `infra/`, `azd infra generate`, vertsdeteksjon, og deployering med `azd up`
-- **🌐 Terraform med azd** seksjon lagt til i `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfigurasjon, `.tf` mappelayout, nødvendige `AZURE_*` utganger og `azd-env-name` tagging, og den identiske `azd up` / `azd down` arbeidsflyten (lukker hullet hvor Terraform-støtte ble hevdet men kun Bicep ble vist)
-- **⚙️ Steg-for-steg GitHub Actions gjennomgang** i `docs/chapter-08-production/production-ai-practices.md` — fra GitHub-repo til automatiske distribusjoner: `azd pipeline config`, OIDC-fødererte legitimasjoner (ingen lagrede hemmeligheter), den genererte `azure-dev.yml`, og veiledning om hemmeligheter vs. variabler
-- **🪝 Nybegynner "Ny til hooks?" introduksjon** i `docs/chapter-04-infrastructure/deployment-guide.md` — hva en hook er, en hook-stage-tabell, en minimal første hook, og kjøring av hooks manuelt med `azd hooks run`
-- **✅ "Verifiser distribusjonen din" sjekkliste** lagt til i Steg 5 av `docs/chapter-01-foundation/first-project.md` — røyktest, helse-endepunkt-sjekk, og eksplisitte suksesskriterier
-- **🧩 Forklaring for nye forhåndsvisningsutvidelser** `azure.ai.skills` og `azure.ai.connections` (hva de er og når man skal bruke dem) i `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Ny leksjon i kapittel 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — en praktisk gjennomgang med to agenter som kan distribueres (orkestrator + spesialister) med en ekte mal (`contoso-creative-writer`), som forklarer når flere agenter bør brukes, `azd up` arbeidsflyten, hvordan de distribuerte ressursene forstås, sporing på tvers av agenter, tilpasning og opprydding
+- **📦 Ny leksjon i kapittel 1** `docs/chapter-01-foundation/bring-your-own-app.md` — slik legger du til azd i et eksisterende prosjekt med `azd init` («bruk kode i gjeldende katalog»), forståelse av `azure.yaml` og `infra/`, `azd infra generate`, vertsgjenkjenning og distribusjon med `azd up`
+- **🌐 Terraform med azd** seksjon lagt til i `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfigurasjon, `.tf` mappestruktur, nødvendige `AZURE_*` utdata og `azd-env-name` merking, samt den samme `azd up` / `azd down` arbeidsflyten (tetter hullet der Terraform-støtte var omtalt, men bare Bicep ble vist)
+- **⚙️ Trinnvis gjennomgang av GitHub Actions** i `docs/chapter-08-production/production-ai-practices.md` — fra GitHub-repo til automatiserte distribusjoner: `azd pipeline config`, OIDC-fødererte legitimasjoner (ingen lagrede hemmeligheter), den genererte `azure-dev.yml`, og veiledning om hemmeligheter kontra variabler
+- **🪝 Nybegynnerintroduksjon: «Ny med hooks?»** i `docs/chapter-04-infrastructure/deployment-guide.md` — hva en hook er, en tabell over hook-faser, en enkel første hook og hvordan hooks kjøres manuelt med `azd hooks run`
+- **✅ "Sjekkliste for «Bekreft distribusjonen»** lagt til i trinn 5 i `docs/chapter-01-foundation/first-project.md` — røyketest, kontroll av helsesluttpunkt og tydelige suksesskriterier
+- **🧩 Forklaring av nye forhåndsvisningsutvidelser** `azure.ai.skills` og `azure.ai.connections` (hva de er og når de kan være nyttige) i `docs/chapter-08-production/production-ai-practices.md`
 
 #### Endret
-- **🧭 Kapittel 5 leksjonstabell** korrigert: `multi-agent-basics.md` er nå Leksjon 1 (den eneste fullt praktiske leksjonen), med ærlig merking at Leksjon 2 ligger i Kapittel 6 og Retail-scenariet er en arkitekturmal, ikke en kommando-mal
-- **🧭 Kapittel 1 leksjonstabell** inkluderer nå den nye "Bring Your Own App"-leksjonen (Leksjon 4)
-- **🔗 Navigasjonsfotere** oppdatert: `first-project.md` lenker nå videre til `bring-your-own-app.md`
+- **🧭 leksjonstabellen for kapittel 5** korrigert: `multi-agent-basics.md` er nå leksjon 1 (den eneste helt praktiske leksjonen), med en tydelig merking av at leksjon 2 er i kapittel 6, og at Retail-scenarioet er en arkitekturplan, ikke en mal som kan brukes med én kommando
+- **🧭 leksjonstabellen for kapittel 1** inneholder nå den nye leksjonen «Ta med din egen app» (leksjon 4)
+- **🔗 Navigasjonsbunntekster** oppdatert: `first-project.md` lenker nå videre til `bring-your-own-app.md`
 
-#### Fikset
-- **🧱 Lukket "krevd men manglende" Terraform-gap** — kurset refererte tidligere til Terraform støtte uten å vise det
-- **🔀 Korrigert misvisende Kapittel 5 krysslenker** som antydet at en full multi-agent implementering eksisterte når det kun var en arkitekturmal
+#### Rettet
+- **🧱 Tettet Terraform-hullet mellom påstander og manglende innhold** — kurset omtalte tidligere støtte for Terraform uten å vise den
+- **🔀 Korrigerte misvisende krysslenker i kapittel 5** som ga inntrykk av at en full implementering med flere agenter var tilgjengelig, mens det bare fantes en arkitekturplan
 
 #### Oppdaterte filer
 - `changelog.md`
@@ -154,28 +176,28 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 Oppdatering, Full Agent Livssyklus Kommandoer & Aspire Rebranding
-**Denne versjonen revaliderer kurset mot `azd` `1.25.6` (juni 2026) og `azure.ai.agents` `0.1.40-preview` utvidelsen, utvider AI-veiledning fra "bygge opp en agent" til hele agentens livssyklus (test → evaluer → optimaliser → inspiser → slett), fremhever de nye `azure.ai.skills` og `azure.ai.connections` forhåndsvisningsutvidelsene, og merker at ".NET Aspire" → "Aspire" produktrebranding har skjedd.**
+#### Oppdatering til AZD 1.25.6, fullstendige kommandoer for agentens livssyklus og nytt Aspire-navn
+**Denne versjonen validerer kurset på nytt mot `azd` `1.25.6` (juni 2026) og `azure.ai.agents` `0.1.40-preview` utvidet AI-veiledningen fra «opprett et agentskjelett» til hele agentens livssyklus (test → evaluer → optimaliser → inspiser → slett), viser frem de nye `azure.ai.skills` og `azure.ai.connections` forhåndsvisningsutvidelsene og omtaler produktnavneendringen fra «.NET Aspire» til «Aspire».**
 
 #### Lagt til
-- **🔁 Full dekning av agentens livssyklus** for nybegynnere og AI-ingeniører gjennom dokumentasjonen:
-  - `docs/chapter-01-foundation/azd-basics.md` — Livssyklus-tabell (bygge → teste → måle → forbedre → inspisere → rydde opp) lagt til under Utvidelser og AI Kommandoer seksjonen
-  - `docs/chapter-08-production/production-ai-practices.md` — Ny “Håndter agentens livssyklus” seksjon som dekker `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, og `delete --force`
-  - `resources/cheat-sheet.md` — Utvidede AI Agent Kommandoer med `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, og `delete --force`
-- **🧩 Nye forhåndsvisningsutvidelser** dokumentert: `azure.ai.skills` (gjenbrukbare agentferdigheter) og `azure.ai.connections` (Foundry-tilkoblinger) lagt til i utvidelsestabellen og jukselisten
-- **⏱️ Veiledning for responstid** — `azd ai agent invoke` eksempler noterer nå at den skriver ut total ventetid og tid-til-første-byte
-- **📌 Versjonsbanner** i rot README som peker brukere til `azd version` og `azd upgrade`
+- **🔁 Fullstendig veiledning om agentens livssyklus** for nybegynnere og AI-utviklere i dokumentasjonen:
+  - `docs/chapter-01-foundation/azd-basics.md` — livssyklustabell (opprett skjelett → test → mål → forbedre → inspiser → rydd opp) lagt til i seksjonen Utvidelser og AI-kommandoer
+  - `docs/chapter-08-production/production-ai-practices.md` — ny seksjon om «Administrere agentens livssyklus», som dekker `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, og `delete --force`
+  - `resources/cheat-sheet.md` — utvidede AI-agentkommandoer med `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, og `delete --force`
+- **🧩 Nye forhåndsvisningsutvidelser** dokumentert: `azure.ai.skills` (gjenbrukbare agentferdigheter) og `azure.ai.connections` (Foundry-tilkoblinger) lagt til i utvidelsestabellen og juksearket
+- **⏱️ Veiledning om svartid** — `azd ai agent invoke` eksemplene nevner nå at kommandoen skriver ut samlet forsinkelse og tid til første byte
+- **📌 Versjonsbanner** i README-roten som viser kursdeltakerne til `azd version` og `azd upgrade`
 
 #### Endret
-- **✅ Valideringsbasis oppdatert** fra `azd 1.23.12` (mars 2026) til `azd 1.25.6` (juni 2026) i alle kapittel-READMEer og workshop-dokumenter
-- **🤖 Kapittel 2 utvidelsesnotat** oppdatert fra `azure.ai.agents` `0.1.18-preview` til `0.1.40-preview`
-- **🧪 Workshop valideringseksempel** (`azd version` utdata) oppdatert til `1.25.6`
-- **🧭 README "Hva er nytt i azd i dag"** oppdatert for å fremheve agentens ende-til-ende livssyklus, nye AI-utvidelser, og nylige brukerforbedringer (`azd init` idempotens, `azd auth login` clearing av utdaterte token, `azd tool` førstegangskjørsels prompt)
-- **📖 Kapittel 2 agents.md (Alternativ 4)** peker nå brukere til post-distribusjons livssykluskommandoer snarere enn å stoppe ved `azd up`
+- **✅ Valideringsgrunnlaget oppdatert** fra `azd 1.23.12` (mars 2026) til `azd 1.25.6` (juni 2026) i alle README-filer for kapitlene og verksteddokumentasjonen
+- **🤖 Merknad om utvidelser i kapittel 2** oppdatert fra `azure.ai.agents` `0.1.18-preview` til `0.1.40-preview`
+- **🧪 Eksempel på valideringsutdata for verkstedet** (`azd version` utdata) oppdatert til `1.25.6`
+- **🧭 README «Hva er nytt i azd i dag»"** oppdatert for å fremheve agentens komplette livssyklus, nye AI-utvidelser og nylige forbedringer av brukervennligheten (`azd init` idempotens, `azd auth login` fjerning av foreldede token, `azd tool` førstegangsspørsmål)
+- **📖 agents.md i kapittel 2 (alternativ 4)** viser nå kursdeltakerne til kommandoene for livssyklusen etter distribusjon i stedet for å stoppe ved `azd up`
 
-#### Fikset
-- **🏷️ Produktnavneendring** — lagt til noter om Aspire rebranding (".NET Aspire" heter nå bare "Aspire"); azd sin Aspire-støtte uendret
-- **🔎 Live lanseringsvalidering** bekreftet mot Azure Developer CLI release-feed: stabil CLI `1.25.6` (2026-06-12) og `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+#### Rettet
+- **🏷️ Produktnavn** — lagt til en merknad om nytt Aspire-navn («.NET Aspire» heter nå bare «Aspire»); azd-støtten for Aspire er uendret
+- **🔎 Validering mot aktuelle utgivelser** bekreftet mot Azure Developer CLI-utgivelseskilden: stabil CLI `1.25.6` (2026-06-12) og `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### Oppdaterte filer
 - `README.md`
@@ -199,23 +221,23 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 
 ### [v3.19.1] - 2026-03-27
 
-#### Nybegynner onboarding oppklaring, oppsettvalidering & siste AZD-kommando ryddig
-**Denne versjonen følger opp AZD 1.23 valideringsrunden med en dokumentasjonsrunde fokusert på nybegynnere: den klargjør AZD-først autentiseringsveiledning, legger til lokale oppsettvalideringsskript, verifiserer nøkkelkommandoer mot live AZD CLI, og fjerner siste foreldede engelske kommando-referanser utenfor endringsloggen.**
+#### Avklaring av introduksjonen for nybegynnere, validering av oppsett og siste opprydding i AZD-kommandoer
+**Denne versjonen følger opp AZD 1.23-valideringsgjennomgangen med en dokumentasjonsrunde rettet mot nybegynnere: den tydeliggjør veiledningen om AZD-først-autentisering, legger til skript for lokal validering av oppsett, kontrollerer viktige kommandoer mot den aktive AZD CLI-en og fjerner de siste utdaterte engelske kommandohenvisningene utenfor endringsloggen.**
 
 #### Lagt til
-- **🧪 Nybegynner oppsettvalideringsskript** med `validate-setup.ps1` og `validate-setup.sh` så brukere kan bekrefte nødvendige verktøy før start av Kapittel 1
-- **✅ Innledende oppsettvalideringstrinn** i rot-README og Kapittel 1 README slik at manglende forutsetninger fanges før `azd up`
+- **🧪 Skript for validering av nybegynneroppsett** med `validate-setup.ps1` og `validate-setup.sh` slik at kursdeltakere kan bekrefte at nødvendige verktøy er tilgjengelige før de begynner på kapittel 1
+- **✅ Trinn for validering av oppsett tidlig i prosessen** i README-rotmappen og README-filen for kapittel 1, slik at manglende forutsetninger oppdages før `azd up`
 
 #### Endret
-- **🔐 Nybegynner autentiseringsveiledning** behandler nå konsekvent `azd auth login` som hovedvei for AZD-arbeidsflyter, med `az login` nevnt som valgfritt med mindre Azure CLI-kommandoer brukes direkte
-- **📚 Kapittel 1 onboarding flyt** peker nå brukere til å validere lokalt oppsett før installasjon, autentisering, og første distribusjonssteg
-- **🛠️ Validator-meldinger** skiller nå tydelig mellom blokkerende krav og valgfrie Azure CLI-varsler for kun AZD-nybegynnerveien
-- **📖 Konfigurasjons-, feilsøkings-, og eksempeldokumenter** skiller nå mellom påkrevd AZD-autentisering og valgfri Azure CLI-pålogging der begge tidligere ble vist uten kontekst
+- **🔐 Veiledning om autentisering for nybegynnere** behandler nå konsekvent `azd auth login` som den primære metoden for AZD-arbeidsflyter, mens `az login` omtales som valgfritt med mindre Azure CLI-kommandoer brukes direkte
+- **📚 Introduksjonsflyt for kapittel 1** viser nå kursdeltakerne hvordan de validerer det lokale oppsettet før installasjon, autentisering og første distribusjon
+- **🛠️ Validatorens meldinger** skiller nå tydelig mellom obligatoriske krav og valgfrie Azure CLI-advarsler for nybegynnerløpet som bare bruker AZD
+- **📖 Dokumentasjon for konfigurasjon, feilsøking og eksempler** skiller nå mellom nødvendig AZD-autentisering og valgfri Azure CLI-pålogging der begge tidligere ble presentert uten kontekst
 
-#### Fikset
-- **📋 Gjenstående engelske kommando-referanser** oppdatert til gjeldende AZD-former, inkludert `azd config show` i jukselisten og `azd monitor --overview` der Azure Portal oversiktsveiledning var ment
-- **🧭 Nybegynnerpåstander i Kapittel 1** myknet for å unngå overlovnader om garantert null feil eller rollback-atferd for alle maler og Azure ressurser
-- **🔎 Live CLI validering** bekreftet nåværende støtte for `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, og `azd down --force --purge`
+#### Rettet
+- **📋 Gjenstående engelske kommandohenvisninger** oppdatert til gjeldende AZD-former, blant annet `azd config show` i juksearket og `azd monitor --overview` der veiledning om oversikten i Azure Portal var ment
+- **🧭 Påstander rettet mot nybegynnere i kapittel 1** tonet ned for å unngå å love garantert feilfri drift eller tilbakestilling på tvers av alle maler og Azure-ressurser
+- **🔎 Validering mot aktiv CLI** bekreftet gjeldende støtte for `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, og `azd down --force --purge`
 
 #### Oppdaterte filer
 - `README.md`
@@ -236,38 +258,38 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 Validering, Workshop-miljøutvidelse & AI-modelloppdatering
-**Denne versjonen utfører en dokumentasjonsvalideringsrunde mot `azd` `1.23.12`, oppdaterer utdaterte AZD-kommandoeksempler, oppfrisker AI-modellveiledning til nåværende standarder, og utvider workshopinstruksjoner fra GitHub Codespaces til også å støtte dev containers og lokale kloner.**
+#### Validering av AZD 1.23.12, utvidelse av verkstedmiljøet og oppdatering av AI-modeller
+**Denne versjonen gjennomfører en valideringsrunde av dokumentasjonen mot `azd` `1.23.12`, oppdaterer utdaterte AZD-kommandoeksempler, oppdaterer veiledningen om AI-modeller til gjeldende standarder og utvider verkstedinstruksjonene utover GitHub Codespaces, slik at de også støtter dev containers og lokale kloner.**
 
 #### Lagt til
-- **✅ Valideringsnotater på tvers av kjernekapitler og workshop-dokumenter** for å gjøre den testede AZD-baselinen eksplisitt for brukere med nyere eller eldre CLI-versjoner
-- **⏱️ Veiledning for distribusjonstidsavbrudd** for langvarige AI app-distribusjoner med `azd deploy --timeout 1800`
-- **🔎 Utvidelsesinspeksjonstrinn** med `azd extension show azure.ai.agents` i AI arbeidsflytdokumentasjon
-- **🌐 Bredere workshop-miljøveiledning** som dekker GitHub Codespaces, dev containers, og lokale kloner med MkDocs
+- **✅ Valideringsmerknader i sentrale kapitler og verksteddokumentasjonen** for å tydeliggjøre den testede AZD-baselinen for kursdeltakere med nyere eller eldre CLI-versjoner
+- **⏱️ Veiledning om tidsavbrudd for distribusjon** for distribusjon av AI-apper som tar lang tid, med `azd deploy --timeout 1800`
+- **🔎 Fremgangsmåte for å inspisere utvidelser** med `azd extension show azure.ai.agents` i dokumentasjonen for AI-arbeidsflyter
+- **🌐 Utvidet veiledning om verkstedmiljøer** som dekker GitHub Codespaces, dev containers og lokale kloner med MkDocs
 
 #### Endret
-- **📚 Kapittel introduksjons-READMEer** noterer nå konsekvent validering mot `azd 1.23.12` i grunnleggende, konfigurasjon, infrastruktur, multi-agent, før-distribusjon, feilsøking, og produksjonsseksjoner
-- **🛠️ AZD kommando referanser** oppdatert til gjeldende former i dokumentasjonen:
+- **📚 Introduksjons-README-filer for kapitlene** nevner nå konsekvent at valideringen ble utført mot `azd 1.23.12` i seksjonene om grunnleggende emner, konfigurasjon, infrastruktur, flere agenter, forberedelser før distribusjon, feilsøking og produksjon
+- **🛠️ AZD-kommandohenvisninger** oppdatert til gjeldende former i dokumentasjonen:
   - `azd config list` → `azd config show`
-  - `azd env show` → `azd env list` eller `azd env get-value(s)` avhengig av kontekst
+  - `azd env show` → `azd env list` eller `azd env get-value(s)` avhengig av konteksten
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` der Application Insights oversikt er ment
-- **🧪 Eksempler på provisjonsforhåndsvisninger** forenklet til nåværende støttet bruk som `azd provision --preview` og `azd provision --preview -e production`
-- **🧭 Workshop flyt** oppdatert så brukere kan gjennomføre labber i Codespaces, dev container, eller lokal klone i stedet for å anta at det kun kjøres i Codespaces
-- **🔐 Autentiseringsveiledning** foretrekker nå `azd auth login` for AZD arbeidsflyter, med `az login` som valgfritt når Azure CLI-kommandoer brukes direkte
+  - `azd monitor` → `azd monitor --overview` der oversikten over Application Insights er ment
+- **🧪 Eksempler på klargjøring av forhåndsvisninger** forenklet til gjeldende støttet bruk, for eksempel `azd provision --preview` og `azd provision --preview -e production`
+- **🧭 Verkstedflyt** oppdatert slik at kursdeltakere kan fullføre laboratorieoppgavene i Codespaces, en dev container eller en lokal klone, uten å anta at Codespaces er det eneste alternativet
+- **🔐 Veiledning om autentisering** foretrekker nå `azd auth login` for AZD-arbeidsflyter, mens `az login` omtales som valgfritt når Azure CLI-kommandoer brukes direkte
 
-#### Fikset
-- **🪟 Windows installasjonskommandoer** normalisert til gjeldende `winget` pakke-stil i installasjonsveiledningen
-- **🐧 Linux installasjonsveiledning** korrigert for å unngå uoffisielle distribusjonsspesifikke `azd` pakkehåndtererinstruksjoner og i stedet peke på release-assets hvor passende
-- **📦 AI modell-eksempler** oppdatert fra eldre standarder som `gpt-35-turbo` og `text-embedding-ada-002` til nåværende eksempler som `gpt-4.1-mini`, `gpt-4.1`, og `text-embedding-3-large`
-- **📋 Distribusjons- og diagnostiskodebiter** korrigert til å bruke nåværende miljø- og statuskommandoer i logger, skript, og feilsøkingssteg
-- **⚙️ GitHub Actions veiledning** oppdatert fra `Azure/setup-azd@v1.0.0` til `Azure/setup-azd@v2`
-- **🤖 MCP/Copilot samtykkeinstruksjon** oppdatert fra `azd mcp consent` til `azd copilot consent list`
+#### Rettet
+- **🪟 Installasjonskommandoer for Windows** standardisert til gjeldende skrivemåte for `winget` pakker i installasjonsveiledningen
+- **🐧 Installasjonsveiledning for Linux** korrigert for å unngå instruksjoner om distribusjonsspesifikke `azd` pakkebehandlere som ikke støttes, og i stedet vise til utgivelsesfiler der det passer
+- **📦 Eksempler på AI-modeller** oppdatert fra eldre standarder som `gpt-35-turbo` og `text-embedding-ada-002` til aktuelle eksempler som `gpt-4.1-mini`, `gpt-4.1`, og `text-embedding-3-large`
+- **📋 Utdrag for distribusjon og diagnostikk** korrigert slik at de bruker aktuelle miljø- og statuskommandoer i logger, skript og feilsøkingstrinn
+- **⚙Veiledning for GitHub Actions** oppdatert fra `Azure/setup-azd@v1.0.0` til `Azure/setup-azd@v2`
+- **🤖 MCP/veiledning om Copilot-samtykke** oppdatert fra `azd mcp consent` til `azd copilot consent list`
 
 #### Forbedret
-- **🧠 AI kapittelveiledning** forklarer nå bedre forhåndsvisnigs-sensitiv `azd ai` atferd, leietakerspesifikk innlogging, nåværende utvidelsesbruk, og oppdaterte modell-distribusjonsanbefalinger
-- **🧪 Workshop-instruksjoner** bruker nå mer realistiske versjonseksempler og klarere miljøoppsettsspråk for praktiske laboratorier
-- **📈 Produksjons- og feilsøkingsdokumenter** samsvarer nå bedre med nåværende overvåking, fallback-modeller, og kostnadsnivå-eksempler
+- **🧠 veiledning i AI-kapitlet** forklarer nå bedre den forhåndsvisningsfølsomme `azd ai` virkemåten, innlogging som er spesifikk for leieren, aktuell bruk av utvidelser og oppdaterte anbefalinger for modelldistribusjon
+- **🧪 Workshopinstruksjoner** bruker nå mer realistiske versjonseksempler og tydeligere formuleringer om miljøoppsett for praktiske laboratorieøvelser
+- **📈 Dokumentasjon for produksjon og feilsøking** samsvarer nå bedre med aktuelle eksempler på overvåking, reserve-modeller og kostnadsnivåer
 
 #### Oppdaterte filer
 - `docs/chapter-01-foundation/README.md`
@@ -302,44 +324,44 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI Kommandoer, Innholdsvalidering & Malutvidelse
-**Denne versjonen legger til `azd ai`, `azd extension`, og `azd mcp` kommandodekning på tvers av alle AI-relaterte kapitler, fikser ødelagte lenker og foreldet kode i agents.md, oppdaterer jukseark, og overhaler Eksempelmaler-seksjonen med validerte beskrivelser og nye Azure AI AZD-maler.**
+#### AZD AI CLI-kommandoer, innholdsvalidering og utvidelse av maler
+**Denne versjonen legger til `azd ai`, `azd extension`, og `azd mcp` kommandoer i alle AI-relaterte kapitler, retter ødelagte lenker og utdatert kode i agents.md, oppdaterer juksearket og bygger om delen Eksempelmaler med validerte beskrivelser og nye Azure AI AZD-maler.**
 
 #### Lagt til
-- **🤖 AZD AI CLI-dekning** i 7 filer (tidligere kun i kapittel 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Ny "Utvidelser og AI-kommandoer" seksjon som introduserer `azd extension`, `azd ai agent init`, og `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Alternativ 4: `azd ai agent init` med sammenligningstabell (mal vs manifest-tilnærming)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — "AZD-utvidelser for Foundry" og "Agent-First Deployment" underseksjoner
-  - `docs/chapter-05-multi-agent/README.md` — Rask start viser nå både mal- og manifestbaserte distribusjonsveier
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Distribusjonsseksjonen inkluderer nå `azd ai agent init`-alternativet
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — "AZD AI-utvidelseskommandoer for diagnostikk" underseksjon
-  - `resources/cheat-sheet.md` — Ny "AI & Extensions Commands" seksjon med `azd extension`, `azd ai agent init`, `azd mcp`, og `azd infra generate`
-- **📦 Nye AZD AI eksempelmaler** i `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — .NET RAG-chat med Blazor WebAssembly, Semantic Kernel og støtte for talechat
-  - **azure-search-openai-demo-java** — Java RAG-chat som bruker Langchain4J med ACA/AKS distribusjonsalternativer
-  - **contoso-creative-writer** — Multi-agent kreativ skriveapp ved bruk av Azure AI Agent Service, Bing Grounding, og Prompty
-  - **serverless-chat-langchainjs** — Serverless RAG ved bruk av Azure Functions + LangChain.js + Cosmos DB med Ollama lokal utviklingsstøtte
-  - **chat-with-your-data-solution-accelerator** — Enterprise RAG-accelerator med administrasjonsportal, Teams-integrasjon, og PostgreSQL/Cosmos DB alternativer
-  - **azure-ai-travel-agents** — Multi-agent MCP orkestreringsreferanseapp med servere i .NET, Python, Java og TypeScript
-  - **azd-ai-starter** — Minimal Azure AI infrastruktur Bicep startmal
-  - **🔗 Fantastisk AZD AI gallerialenke** — Referanse til [awesome-azd AI gallery](https://azure.github.io/awesome-azd/?tags=ai) (80+ maler)
+- **🤖 AZD AI CLI-dekning** i 7 filer (tidligere bare i kapittel 8):
+  - `docs/chapter-01-foundation/azd-basics.md` – Ny del «Utvidelser og AI-kommandoer» som introduserer `azd extension`, `azd ai agent init`, og `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` – Alternativ 4: `azd ai agent init` med sammenligningstabell (maltilnærming kontra manifesttilnærming)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` – Underavsnittene «AZD-utvidelser for Foundry» og «Agent-først-distribusjon»
+  - `docs/chapter-05-multi-agent/README.md` – Hurtigstart viser nå både malbaserte og manifestbaserte distribusjonsløp
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` – Distribusjonsdelen inneholder nå `azd ai agent init` alternativ
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` – Underavsnittet «AZD AI-utvidelseskommandoer for diagnostikk»
+  - `resources/cheat-sheet.md` – Ny del «AI- og utvidelseskommandoer» med `azd extension`, `azd ai agent init`, `azd mcp`, og `azd infra generate`
+- **📦 Nye AZD AI-eksempelmaler** i `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** – .NET RAG-chat med Blazor WebAssembly, Semantic Kernel og støtte for talechat
+  - **azure-search-openai-demo-java** – Java RAG-chat med Langchain4J og ACA/distribusjonsalternativer for AKS
+  - **contoso-creative-writer** – App for kreativ skriving med flere agenter, Azure AI Agent Service, Bing Grounding og Prompty
+  - **serverless-chat-langchainjs** – Serverløs RAG med Azure Functions + LangChain.js + Cosmos DB og støtte for lokal utvikling med Ollama
+  - **chat-with-your-data-solution-accelerator** – RAG-akselerator for bedrifter med administrasjonsportal, Teams-integrering og PostgreSQL/Cosmos DB-alternativer
+  - **azure-ai-travel-agents** – Referanseapp for MCP-orkestrering med flere agenter og servere i .NET, Python, Java og TypeScript
+  - **azd-ai-starter** – Minimal startmal for Azure AI-infrastruktur med Bicep
+  - **🔗 Lenke til Awesome AZD AI Gallery** – Referanse til [Awesome AZD AI Gallery](https://azure.github.io/awesome-azd/?tags=ai) (over 80 maler)
 
-#### Fikset
-- **🔗 agents.md navigasjon**: Tidligere/ Neste-lenker stemmer nå overens med kapitell 2 README-leksjonsrekkefølge (Microsoft Foundry Integration → Agents → AI Model Deployment)
-- **🔗 agents.md ødelagte lenker**: `production-ai-practices.md` rettet til `../chapter-08-production/production-ai-practices.md` (3 forekomster)
-- **📦 agents.md foreldet kode**: Erstatter `opencensus` med `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 agents.md ugyldig API**: Flyttet `max_tokens` fra `create_agent()` til `create_run()` som `max_completion_tokens`
-- **🔢 agents.md token-telling**: Erstatter grov `len//4` estimat med `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Rettet tjenester fra "Cognitive Search + App Service" til "Azure AI Search + Azure Container Apps" (standardvert endret oktober 2024)
-- **contoso-chat**: Oppdatert beskrivelse med referanse til Azure AI Foundry + Prompty, i samsvar med repoets faktiske tittel og teknologistabel
+#### Rettet
+- **🔗 agents.md-navigasjon**: Forrige/Neste-lenkene samsvarer nå med rekkefølgen på leksjonene i kapittel 2 README (Microsoft Foundry-integrering → Agenter → AI-modelldistribusjon)
+- **🔗 ødelagte lenker i agents.md**: `production-ai-practices.md` korrigert til `../chapter-08-production/production-ai-practices.md` (3 forekomster)
+- **📦 utdatert kode i agents.md**: Erstattet `opencensus` med `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 ugyldig API i agents.md**: Flyttet `max_tokens` fra `create_agent()` til `create_run()` som `max_completion_tokens`
+- **🔢 tokenberegning i agents.md**: Erstattet det grove `len//4` estimatet med `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Korrigerte tjenestene fra «Cognitive Search + App Service» til «Azure AI Search + Azure Container Apps» (standardvert endret oktober 2024)
+- **contoso-chat**: Oppdatert beskrivelse som viser til Azure AI Foundry + Prompty, i tråd med repoets faktiske tittel og teknologistakk
 
 #### Fjernet
-- **ai-document-processing**: Fjernet ikke-fungerende malreferanse (repo ikke offentlig tilgjengelig som AZD-mal)
+- **ai-document-processing**: Fjernet referanse til en mal som ikke fungerer (repoet er ikke offentlig tilgjengelig som AZD-mal)
 
 #### Forbedret
-- **📝 agents.md øvelser**: Øvelse 1 viser nå forventet utdata og `azd monitor` steg; Øvelse 2 inkluderer full `FunctionTool` registreringskode; Øvelse 3 erstatter vag veiledning med konkrete `prepdocs.py` kommandoer
-- **📚 agents.md ressurser**: Oppdaterte dokumentasjonslenker til gjeldende Azure AI Agent Service dokumentasjon og raskstart
-- **📋 agents.md Neste Steg tabell**: Lagt til AI Workshop Lab-lenke for komplett kapiteldekning
+- **📝 øvelser i agents.md**: Øvelse 1 viser nå forventet resultat og `azd monitor` trinn; Øvelse 2 inneholder fullstendig `FunctionTool` registreringskode; Øvelse 3 erstatter vag veiledning med konkrete `prepdocs.py` kommandoer
+- **📚 ressurser i agents.md**: Oppdaterte dokumentasjonslenker til aktuell dokumentasjon og hurtigstart for Azure AI Agent Service
+- **📋 Neste trinn-tabellen i agents.md**: La til lenke til AI Workshop Lab for å dekke hele kapitlet
 
 #### Oppdaterte filer
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -355,41 +377,41 @@ Pakken `microsoft.foundry` 1.0 er **live og generelt tilgjengelig**, som annonse
 ### [v3.17.0] - 2026-02-05
 
 #### Forbedret kursnavigasjon
-**Denne versjonen forbedrer kapittelnavigeringen i README.md med et forbedret tabellformat.**
+**Denne versjonen forbedrer kapittelnavigasjonen i README.md med et utvidet tabellformat.**
 
 #### Endret
-- **Kurskarttabell**: Forbedret med direkte leksjonslenker, varighetsestimater og kompleksitetsvurderinger
-- **Mappeopprydding**: Fjernet overflødige gamle mapper (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Lenkevalidering**: Alle 21+ interne lenker i kurskarttabellen bekreftet
+- **Kurstabell**: Utvidet med direkte lenker til leksjoner, anslag over varighet og vanskelighetsgrader
+- **Opprydding i mapper**: Fjernet overflødige gamle mapper (distribusjon/, komme-i-gang/, før-distribusjon/, feilsøking/)
+- **Validering av lenker**: Alle over 21 interne lenker i kurstabellen er kontrollert
 
 ### [v3.16.0] - 2026-02-05
 
 #### Oppdateringer av produktnavn
-**Denne versjonen oppdaterer produktreferanser til nåværende Microsoft-branding.**
+**Denne versjonen oppdaterer produktreferanser til gjeldende Microsoft-merkevarebygging.**
 
 #### Endret
-- **Microsoft Foundry → Microsoft Foundry**: Alle referanser oppdatert i filer uten oversettelse
-- **Azure AI Agent Service → Foundry Agents**: Servicenavn oppdatert for å reflektere nåværende branding
+- **Microsoft Foundry → Microsoft Foundry**: Alle referanser oppdatert i filer som ikke er oversettelser
+- **Azure AI Agent Service → Foundry Agents**: Tjenestenavnet er oppdatert i tråd med gjeldende merkevarebygging
 
 #### Oppdaterte filer
-- `README.md` - Hovedkurs landingsside
+- `README.md` - Hovedlandingssiden for kurset
 - `changelog.md` - Versjonshistorikk
 - `course-outline.md` - Kursstruktur
-- `docs/chapter-02-ai-development/agents.md` - AI-agenter veiledning
-- `examples/README.md` - Eksempel-dokumentasjon
-- `workshop/README.md` - Workshop landingsside
-- `workshop/docs/index.md` - Workshop indeks
-- `workshop/docs/instructions/*.md` - Alle workshop instruksjonsfiler
+- `docs/chapter-02-ai-development/agents.md` - Veiledning for AI-agenter
+- `examples/README.md` - Dokumentasjon for eksempler
+- `workshop/README.md` - Landingsside for workshop
+- `workshop/docs/index.md` - Workshop-indeks
+- `workshop/docs/instructions/*.md` - Alle instruksjonsfiler for workshop
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Stor omstrukturering av repo: Kapittelnavigasjon med mappenavn
-**Denne versjonen omstrukturerer dokumentasjonen til dedikerte kapittelmappene for klarere navigasjon.**
+#### Omfattende omstrukturering av repositoriet: kapittelbaserte mappenavn
+**Denne versjonen organiserer dokumentasjonen i egne kapittelmapper for tydeligere navigasjon.**
 
-#### Mappeendringer
-Gamle mapper er erstattet med kapitelnummersatte mapper:
+#### Endring av mappenavn
+Gamle mapper er erstattet med mapper nummerert etter kapittel:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
@@ -397,7 +419,7 @@ Gamle mapper er erstattet med kapitelnummersatte mapper:
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
 - Lagt til ny: `docs/chapter-05-multi-agent/`
 
-#### Filoverføringer
+#### Flytting av filer
 | Fil | Fra | Til |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
@@ -412,20 +434,20 @@ Gamle mapper er erstattet med kapitelnummersatte mapper:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Alle pre-deployment filer | pre-deployment/ | chapter-06-pre-deployment/ |
+| Alle filer for forhåndsdistribusjon | pre-deployment/ | chapter-06-pre-deployment/ |
 | Alle feilsøkingsfiler | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Lagt til
-- **📚 Kapittel README-filer**: Opprettet README.md i hver kapittemappe med:
+- **📚 README-filer for kapitlene**: Opprettet README.md i hver kapittelmappe med:
   - Læringsmål og varighet
   - Leksjonstabell med beskrivelser
-  - Rask start-kommandoer
+  - Hurtigstartkommandoer
   - Navigasjon til andre kapitler
 
 #### Endret
-- **🔗 Oppdaterte alle interne lenker**: 78+ lenkeveier oppdatert i alle dokumentasjonsfiler
-- **🗺️ Hoved-README.md**: Kurskart oppdatert med ny kapittelstruktur
-- **📝 examples/README.md**: Oppdaterte kryssreferanser til kapittelmappene
+- **🔗 Oppdaterte alle interne lenker**: Over 78 baner oppdatert på tvers av all dokumentasjon
+- **🗺Hovedfilen README.md**: Oppdaterte kursoversikten med den nye kapittelstrukturen
+- **📝 eksempler/README.md**: Oppdaterte kryssreferanser til kapittelmapper
 
 #### Fjernet
 - Gammel mappestruktur (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,8 +456,8 @@ Gamle mapper er erstattet med kapitelnummersatte mapper:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Repository-omstrukturering: Kapittelnavigasjon
-**Denne versjonen la til kapittelnavigasjons-README-filer (erstattet av v3.15.0).**
+#### Omstrukturering av repositoriet: kapittelnavigasjon
+**Denne versjonen la til README-filer for kapittelnavigasjon (erstattet av v3.15.0).**
 
 ---
 
@@ -445,905 +467,905 @@ Gamle mapper er erstattet med kapitelnummersatte mapper:
 **Denne versjonen legger til en omfattende veiledning for distribusjon av AI-agenter med Azure Developer CLI.**
 
 #### Lagt til
-- **🤖 docs/microsoft-foundry/agents.md**: Fullstendig veiledning som dekker:
-  - Hva AI-agenter er og hvordan de skiller seg fra chatbots
-  - Tre raskstart-agentmaler (Foundry Agents, Prompty, RAG)
-  - Agent arkitekturmønstre (enkelt agent, RAG, multi-agent)
-  - Verktøykonfigurasjon og tilpasning
-  - Overvåking og metrikksporing
-  - Kostnadsbetraktninger og optimalisering
-  - Vanlige feilsøkingstilfeller
+- **🤖 docs/microsoft-foundry/agents.md**: Omfattende veiledning som dekker:
+  - Hva AI-agenter er, og hvordan de skiller seg fra chatboter
+  - Tre agentmaler for hurtigstart (Foundry Agents, Prompty, RAG)
+  - Mønstre for agentarkitektur (enkel agent, RAG, flere agenter)
+  - Konfigurering og tilpasning av verktøy
+  - Overvåking og måling av måledata
+  - Kostnadshensyn og optimalisering
+  - Vanlige feilsøkingssituasjoner
   - Tre praktiske øvelser med suksesskriterier
 
 #### Innholdsstruktur
-- **Introduksjon**: Agentkonsepter for nybegynnere
-- **Rask start**: Distribuer agenter med `azd init --template get-started-with-ai-agents`
-- **Arkitekturmønstre**: Visuelle diagrammer av agentmønstre
-- **Konfigurasjon**: Verktøyoppsett og miljøvariabler
-- **Overvåking**: Integrasjon med Application Insights
-- **Øvelser**: Progresjon i praktisk læring (20-45 minutter hver)
+- **Innledning**: Agentkonsepter for nybegynnere
+- **Hurtigstart**: Distribuer agenter med `azd init --template get-started-with-ai-agents`
+- **Arkitekturmønstre**: Visuelle diagrammer over agentmønstre
+- **Konfigurering**: Oppsett av verktøy og miljøvariabler
+- **Overvåking**: Application Insights-integrering
+- **Øvelser**: Praktisk læring trinn for trinn (20–45 minutter hver)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### Oppdatering av DevContainer-miljø
-**Denne versjonen oppdaterer utviklingscontainerkonfigurasjonen med moderne verktøy og bedre standarder for AZD-læringsopplevelsen.**
+#### Oppdatering av DevContainer-miljøet
+**Denne versjonen oppdaterer utviklingscontainerens konfigurasjon med moderne verktøy og bedre standardinnstillinger for AZD-læringsopplevelsen.**
 
 #### Endret
-- **🐳 Basisbilde**: Oppdatert fra `python:3.12-bullseye` til `python:3.12-bookworm` (nyeste Debian stable)
-- **📛 Container-navn**: Omdøpt fra "Python 3" til "AZD for Beginners" for tydelighet
+- **🐳 Basisavbildning**: Oppdatert fra `python:3.12-bullseye` til `python:3.12-bookworm` (nyeste stabile Debian-versjon)
+- **📛 Containernavn**: Endret fra «Python 3» til «AZD for Beginners» for tydelighets skyld
 
 #### Lagt til
 - **🔧 Nye Dev Container-funksjoner**:
-  - `azure-cli` med Bicep-støtte aktivert
-  - `node:20` (LTS versjon for AZD-maler)
-  - `github-cli` for malhåndtering
-  - `docker-in-docker` for container-app distribusjoner
+  - `azure-cli` med støtte for Bicep aktivert
+  - `node:20` (LTS-versjon for AZD-maler)
+  - `github-cli` for malbehandling
+  - `docker-in-docker` for distribusjon av containerapper
 
-- **🔌 Port-forwarding**: Forhåndskonfigurerte porter for vanlig utvikling:
-  - 8000 (MkDocs forhåndsvisning)
-  - 3000 (Web-apper)
+- **🔌 Portvideresending**: Forhåndskonfigurerte porter for vanlig utviklingsarbeid:
+  - 8000 (MkDocs-forhåndsvisning)
+  - 3000 (Nettapper)
   - 5000 (Python Flask)
   - 8080 (API-er)
 
 - **🧩 Nye VS Code-utvidelser**:
   - `ms-python.vscode-pylance` - Forbedret Python IntelliSense
-  - `ms-azuretools.vscode-azurefunctions` - Azure Functions-støtte
+  - `ms-azuretools.vscode-azurefunctions` - Støtte for Azure Functions
   - `ms-azuretools.vscode-docker` - Docker-støtte
-  - `ms-azuretools.vscode-bicep` - Bicep språkstøtte
-  - `ms-azure-devtools.azure-resource-groups` - Azure ressursadministrasjon
-  - `yzhang.markdown-all-in-one` - Markdown-redigering
-  - `DavidAnson.vscode-markdownlint` - Markdown-linting
-  - `bierner.markdown-mermaid` - Mermaid diagramstøtte
+  - `ms-azuretools.vscode-bicep` - Støtte for Bicep-språket
+  - `ms-azure-devtools.azure-resource-groups` - Administrasjon av Azure-ressurser
+  - `yzhang.markdown-all-in-one` - Redigering av Markdown
+  - `DavidAnson.vscode-markdownlint` - Linting av Markdown
+  - `bierner.markdown-mermaid` - Støtte for Mermaid-diagrammer
   - `redhat.vscode-yaml` - YAML-støtte (for azure.yaml)
-  - `eamodio.gitlens` - Git visualisering
+  - `eamodio.gitlens` - Git-visualisering
   - `mhutchie.git-graph` - Git-historikk
 
-- **⚙️ VS Code-innstillinger**: Lagt til standardinnstillinger for Python-tolk, formatering ved lagring og fjerning av mellomrom
+- **⚙️ VS Code-innstillinger**: La til standardinnstillinger for Python-tolken, formatering ved lagring og fjerning av overflødige mellomrom
 
-- **📦 Oppdatert requirements-dev.txt**:
-  - Lagt til MkDocs minify plugin
-  - Lagt til pre-commit for kodekvalitet
-  - Lagt til Azure SDK-pakker (azure-identity, azure-mgmt-resource)
+- **📦 Oppdaterte requirements-dev.txt**:
+  - La til MkDocs-minimeringsplugin
+  - La til pre-commit for kodekvalitet
+  - La til Azure SDK-pakker (azure-identity, azure-mgmt-resource)
 
-#### Fikset
-- **Post-Create-kommando**: Verifiserer nå AZD og Azure CLI-installasjon ved containerstart
+#### Rettet
+- **Kommando etter oppretting**: Kontrollerer nå at AZD og Azure CLI er installert når containeren starter
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Nybegynnervennlig README-overhaling
-**Denne versjonen forbedrer README.md betydelig for å være mer tilgjengelig for nybegynnere og legger til viktige ressurser for AI-utviklere.**
+#### En mer nybegynnervennlig README
+**Denne versjonen forbedrer README.md betydelig for å gjøre den mer tilgjengelig for nybegynnere og legger til viktige ressurser for AI-utviklere.**
 
 #### Lagt til
-- **🆚 Azure CLI vs AZD Sammenligning**: Klar forklaring på når man skal bruke hvert verktøy med praktiske eksempler
-- **🌟 Fantastiske AZD-lenker**: Direkte lenker til community malgalleri og bidragsressurser:
-  - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) - 200+ ferdig distribuerbare maler
-  - [Submit a Template](https://github.com/Azure/awesome-azd/issues) - Community-bidrag
-- **🎯 Raskstartveiledning**: Forenklet 3-trinns komme-i-gang-seksjon (Installer → Logg inn → Distribuer)
-- **📊 Navigasjonstabell basert på erfaring**: Klar veiledning om hvor man bør starte basert på utviklererfaring
+- **🆚 Sammenligning av Azure CLI og AZD**: Tydelig forklaring av når hvert verktøy bør brukes, med praktiske eksempler
+- **🌟 Nyttige AZD-koblinger**: Direktekoblinger til galleriet med fellesskapsmaler og ressurser for bidragsytere:
+  - [Nyttige AZD-maler](https://azure.github.io/awesome-azd/) - Over 200 maler som er klare til distribusjon
+  - [Send inn en mal](https://github.com/Azure/awesome-azd/issues) - Bidrag fra fellesskapet
+- **🎯 Hurtigstartveiledning**: Forenklet hurtigstartavsnitt med tre trinn (Installer → Logg på → Distribuer)
+- **📊 Erfaringsbasert navigasjonstabell**: Tydelig veiledning om hvor du bør begynne, basert på utviklererfaring
 
 #### Endret
-- **README-struktur**: Omorganisert for progressiv avsløring - nøkkelinformasjon først
-- **Introduksjonsseksjon**: Omskrevet for å forklare "Magien med `azd up`" for komplette nybegynnere
-- **Fjernet duplisert innhold**: Eliminert duplisert feilsøkingsseksjon
-- **Feilsøkingskommandoer**: Fikset `azd logs` referanse til å bruke gyldig `azd monitor --logs`
+- **README-struktur**: Omorganisert for gradvis presentasjon – den viktigste informasjonen først
+- **Innledningsavsnitt**: Skrevet om for å forklare «Magien med `azd up`» for helt nybegynnere
+- **Fjernet duplisert innhold**: Fjernet det dupliserte feilsøkingsavsnittet
+- **Feilsøkingskommandoer**: Rettet `azd logs` referanse til å bruke gyldig `azd monitor --logs`
 
-#### Fikset
-- **🔐 Autentiseringskommandoer**: Lagt til `azd auth login` og `azd auth logout` i cheat-sheet.md
-- **Ugyldige kommando referanser**: Fjernet gjenværende `azd logs` fra README feilsøkingsseksjon
+#### Rettet
+- **🔐 Autentiseringskommandoer**: La til `azd auth login` og `azd auth logout` i cheat-sheet.md
+- **Ugyldige kommandohenvisninger**: Fjernet gjenværende `azd logs` fra feilsøkingsavsnittet i README
 
-#### Notater
-- **Omfang**: Endringer brukt på hoved README.md og resources/cheat-sheet.md
-- **Målgruppe**: Forbedringer spesielt rettet mot utviklere nye til AZD
+#### Merknader
+- **Omfang**: Endringene gjelder hovedfilen README.md og/cheat-sheet.md
+- **Målgruppe**: Forbedringene er spesielt rettet mot utviklere som er nye i AZD
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Oppdatering av Azure Developer CLI kommando presisjon
-**Denne versjonen korrigerer ikke-eksisterende AZD-kommandoer i hele dokumentasjonen, og sikrer at alle kodeeksempler bruker gyldig Azure Developer CLI-syntaks.**
+#### Oppdatering av nøyaktigheten til Azure Developer CLI-kommandoer
+**Denne versjonen retter opp kommandoer for AZD som ikke finnes, gjennom hele dokumentasjonen, slik at alle kodeeksempler bruker gyldig Azure Developer CLI-syntaks.**
 
-#### Fikset
-- **🔧 Ikke-eksisterende AZD-kommandoer fjernet**: Omfattende revisjon og korrigering av ugyldige kommandoer:
-  - `azd logs` (eksisterer ikke) → erstattet med `azd monitor --logs` eller Azure CLI-alternativer
-  - `azd service` underkommandoer (eksisterer ikke) → erstattet med `azd show` og Azure CLI
-  - `azd infra import/export/validate` (eksisterer ikke) → fjernet eller erstattet med gyldige alternativer
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` flagg (eksisterer ikke) → fjernet
-  - `azd provision --what-if/--rollback` flagg (eksisterer ikke) → oppdatert til å bruke `--preview`
-  - `azd config validate` (eksisterer ikke) → erstattet med `azd config list`
-  - `azd info`, `azd history`, `azd metrics` (eksisterer ikke) → fjernet
+#### Rettet
+- **🔧 Fjernet AZD-kommandoer som ikke finnes**: Omfattende gjennomgang og korrigering av ugyldige kommandoer:
+  - `azd logs` (finnes ikke) → erstattet med `azd monitor --logs` eller alternativer fra Azure CLI
+  - `azd service` underkommandoer (finnes ikke) → erstattet med `azd show` og Azure CLI
+  - `azd infra import/export/validate` (finnes ikke) → fjernet eller erstattet med gyldige alternativer
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` flagg (finnes ikke) → fjernet
+  - `azd provision --what-if/--rollback` flagg (finnes ikke) → oppdatert for å bruke `--preview`
+  - `azd config validate` (finnes ikke) → erstattet med `azd config list`
+  - `azd info`, `azd history`, `azd metrics` (finnes ikke) → fjernet
 
-- **📚 Filer oppdatert med kommando korrigeringer**:
-  - `resources/cheat-sheet.md`: Omfattende revisjon av kommando referanse
-  - `docs/deployment/deployment-guide.md`: Fikset rollback- og distribusjonsstrategier
-  - `docs/troubleshooting/debugging.md`: Korrigerte logganalyseseksjoner
+- **📚 Filer oppdatert med korrigerte kommandoer**:
+  - `resources/cheat-sheet.md`: Omfattende overhaling av kommandooversikten
+  - `docs/deployment/deployment-guide.md`: Rettet tilbakestillings- og distribusjonsstrategier
+  - `docs/troubleshooting/debugging.md`: Korrigerte avsnitt om logganalyse
   - `docs/troubleshooting/common-issues.md`: Oppdaterte feilsøkingskommandoer
-  - `docs/troubleshooting/ai-troubleshooting.md`: Fikset AZD-feilsøkingsseksjon
+  - `docs/troubleshooting/ai-troubleshooting.md`: Rettet AZD-feilsøkingsavsnittet
   - `docs/getting-started/azd-basics.md`: Korrigerte overvåkingskommandoer
-  - `docs/getting-started/first-project.md`: Oppdaterte overvåkings- og feilsøkings-eksempler
-  - `docs/getting-started/installation.md`: Fikset hjelp- og versjonseksempler
-  - `docs/pre-deployment/application-insights.md`: Korrigerte loggvisningskommandoer
-  - `docs/pre-deployment/coordination-patterns.md`: Fikset agent feilsøkingskommandoer
+  - `docs/getting-started/first-project.md`: Oppdaterte eksempler på overvåking og feilsøking
+  - `docs/getting-started/installation.md`: Rettet eksempler på hjelp og versjon
+  - `docs/pre-deployment/application-insights.md`: Korrigerte kommandoer for visning av logger
+  - `docs/pre-deployment/coordination-patterns.md`: Rettet kommandoer for feilsøking av agenter
 
-- **📝 Versjonsreferanse oppdatert**: 
-  - `docs/getting-started/installation.md`: Endret hardkodet `1.5.0` versjon til generisk `1.x.x` med lenke til utgivelser
+- **📝 Oppdatert versjonshenvisning**: 
+  - `docs/getting-started/installation.md`: Endret den hardkodede `1.5.0` versjonen til en generell `1.x.x` med lenke til utgivelser
 
 #### Endret
-- **Rollback Strategier**: Oppdatert dokumentasjon til å bruke Git-basert rollback (AZD har ikke native rollback)
-- **Loggvisning**: Erstattet `azd logs` referanser med `azd monitor --logs`, `azd monitor --live` og Azure CLI kommandoer
-- **Ytelsesseksjon**: Fjernet ikke-eksisterende parallelle/incrementelle distribusjonsflagg, gitt gyldige alternativer
+- **Tilbakestillingsstrategier**: Oppdatert dokumentasjon for å bruke Git-basert tilbakestilling (AZD har ingen innebygd funksjon for tilbakestilling)
+- **Visning av logger**: Erstattet `azd logs` henvisninger med `azd monitor --logs`, `azd monitor --live`, samt Azure CLI-kommandoer
+- **Ytelsesavsnitt**: Fjernet ikke-eksisterende parallelle/flagg for inkrementell distribusjon, og oppga gyldige alternativer
 
-#### Tekniske Detaljer
-- **Gyldige AZD kommandoer**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
-- **Gyldige azd monitor flagg**: `--live`, `--logs`, `--overview`
-- **Fjernet funksjonalitet**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
+#### Tekniske detaljer
+- **Gyldige AZD-kommandoer**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Gyldige azd monitor-flagg**: `--live`, `--logs`, `--overview`
+- **Fjernede funksjoner**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
-#### Notater
-- **Verifisering**: Kommandoer validert mot Azure Developer CLI v1.23.x
+#### Merknader
+- **Verifisering**: Kommandoene er kontrollert mot Azure Developer CLI v1.23.x
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Oppdatering av fullføring av workshop og dokumentasjonskvalitet
-**Denne versjonen fullfører de interaktive workshop-modulene, fikser alle ødelagte dokumentasjonslenker og forbedrer generell innholdskvalitet for AI-utviklere som bruker Microsoft AZD.**
+#### Oppdatering av fullføring av verkstedet og dokumentasjonskvalitet
+**Denne versjonen fullfører de interaktive verkstedmodulene, retter alle ødelagte dokumentasjonslenker og forbedrer den generelle innholdskvaliteten for AI-utviklere som bruker Microsoft AZD.**
 
 #### Lagt til
-- **📝 CONTRIBUTING.md**: Nytt bidragsretningslinjedokument med:
-  - Klare instruksjoner for rapportering av problemer og forslag til endringer
+- **📝 CONTRIBUTING.md**: Nytt dokument med retningslinjer for bidrag, med:
+  - Tydelige instruksjoner for å rapportere problemer og foreslå endringer
   - Dokumentasjonsstandarder for nytt innhold
-  - Retningslinjer for kodeeksempler og commit-meldinger
-  - Informasjon om samfunnsengasjement
+  - Retningslinjer for kodeeksempler og konvensjoner for innsendingsmeldinger
+  - Informasjon om engasjement i fellesskapet
 
 #### Fullført
-- **🎯 Workshop Modul 7 (Avslutning)**: Fullført avslutningsmodul med:
-  - Omfattende oppsummering av workshoppens prestasjoner
-  - Nøkkelkonsepter behersket seksjon som dekker AZD, maler og Microsoft Foundry
-  - Anbefalinger om videre læring
-  - Workshop utfordringsøvelser med vanskelighetsgrader
-  - Tilbakemeldinger fra fellesskapet og støtte-lenker
+- **🎯 Verkstedmodul 7 (Oppsummering)**: Fullført oppsummeringsmodul med:
+  - Omfattende oppsummering av hva verkstedet har oppnådd
+  - Avsnitt om sentrale begreper som er lært, med AZD, maler og Microsoft Foundry
+  - Anbefalinger for hvordan læringsreisen kan fortsette
+  - Utfordringsoppgaver for verkstedet med vanskelighetsgrader
+  - Lenker for tilbakemeldinger og støtte fra fellesskapet
 
-- **📚 Workshop Modul 3 (Dekonstruer)**: Oppdaterte læringsmål med:
-  - GitHub Copilot med MCP-server aktiveringsveiledning
-  - Forståelse av AZD-mal mappe-struktur
-  - Infrastruktur-som-kode (Bicep) organiseringsmønstre
-  - Praktiske laboratorieinstruksjoner
+- **📚 Verkstedmodul 3 (Dekomponering)**: Oppdaterte læringsmål med:
+  - Veiledning for aktivering av GitHub Copilot med MCP-servere
+  - Forståelse av mappestrukturen til AZD-maler
+  - Infrastruktur som kode (Bicep) organiseringsmønstre
+  - Instruksjoner for praktiske laboratorieoppgaver
 
-- **🔧 Workshop Modul 6 (Nedrigging)**: Fullført med:
-  - Ressursopprydding og kostnadsstyringsmål
-  - Bruk av `azd down` for sikker nedprovisjonering av infrastruktur
+- **🔧 Verkstedmodul 6 (Nedrigging)**: Fullført med:
+  - Mål for opprydding av ressurser og kostnadsstyring
+  - `azd down` bruk for trygg avprovisjonering av infrastruktur
   - Veiledning for gjenoppretting av mykt slettede kognitive tjenester
-  - Bonusekspedisjonsoppfordringer for GitHub Copilot og Azure-portalen
+  - Ekstra utforskingsoppgaver for GitHub Copilot og Azure Portal
 
-#### Fikset
-- **🔗 Ødelagte lenkefikser**: Løst over 15 ødelagte interne dokumentasjonslenker:
-  - `docs/ai-foundry/ai-model-deployment.md`: Fikset stier til microsoft-foundry-integration.md
-  - `docs/troubleshooting/ai-troubleshooting.md`: Korrigerte ai-model-deployment.md og production-ai-practices.md stier
-  - `docs/getting-started/first-project.md`: Erstattet ikke-eksisterende cicd-integration.md med deployment-guide.md
-  - `examples/retail-scenario.md`: Fikset FAQ og feilsøkingsguide stier
-  - `examples/container-app/microservices/README.md`: Korrigerte kurs-hjem og distribusjonsguide stier
-  - `resources/faq.md` og `resources/glossary.md`: Oppdaterte AI kapittelreferanser
-  - `course-outline.md`: Fikset instruktørguide og AI-workshop laboratoriereferanser
+#### Rettet
+- **🔗 Reparerte ødelagte lenker**: Løste over 15 ødelagte interne dokumentasjonslenker:
+  - `docs/ai-foundry/ai-model-deployment.md`: Rettet baner til microsoft-foundry-integration.md
+  - `docs/troubleshooting/ai-troubleshooting.md`: Korrigerte banene til ai-model-deployment.md og production-ai-practices.md
+  - `docs/getting-started/first-project.md`: Erstattet den ikke-eksisterende cicd-integration.md med deployment-guide.md
+  - `examples/retail-scenario.md`: Rettet banene til vanlige spørsmål og feilsøkingsveiledningen
+  - `examples/container-app/microservices/README.md`: Korrigerte banene til kursets startside og distribusjonsveiledningen
+  - `resources/faq.md` og `resources/glossary.md`: Oppdaterte henvisninger til AI-kapitlet
+  - `course-outline.md`: Rettet henvisninger til instruktørveiledningen og AI-laboratoriet i verkstedet
 
-- **📅 Workshop statusbanner**: Oppdatert fra "Under Construction" til aktiv workshop status med februar 2026 dato
+- **📅 Statusbanner for verkstedet**: Oppdatert fra «Under arbeid» til aktiv verkstedstatus med dato i februar 2026
 
-- **🔗 Workshop navigasjon**: Fikset ødelagte navigasjonslenker i workshop README.md som pekte til ikke-eksisterende lab-1-azd-basics mappe
+- **🔗 Navigasjon i verkstedet**: Rettet ødelagte navigasjonslenker i README.md for verkstedet som pekte til den ikke-eksisterende mappen lab-1-azd-basics
 
 #### Endret
-- **Workshop presentasjon**: Fjernet "under construction" advarsel, workshop er nå fullført og klar til bruk
-- **Navigasjonskonsistens**: Sikret at alle workshop-moduler har korrekt intern modulnavigasjon
-- **Læringssti-referanser**: Oppdaterte kapittelkryssreferanser til å bruke korrekte microsoft-foundry stier
+- **Presentasjon av verkstedet**: Fjernet advarselen «under arbeid»; verkstedet er nå fullført og klart til bruk
+- **Konsistent navigasjon**: Sikret at alle verkstedmoduler har riktig navigasjon mellom modulene
+- **Henvisninger til læringsløpet**: Oppdaterte krysshenvisninger mellom kapitler slik at de bruker riktige microsoft-foundry-baner
 
 #### Validert
-- ✅ Alle engelske markdownfiler har gyldige interne lenker
-- ✅ Workshop modulene 0-7 er fullført med læringsmål
-- ✅ Navigasjon mellom kapitler og moduler fungerer korrekt
-- ✅ Innhold er egnet for AI-utviklere som bruker Microsoft AZD
-- ✅ Begynnervennlig språk og struktur ivaretatt gjennom hele
-- ✅ CONTRIBUTING.md gir klar veiledning for fellesskapsbidragsytere
+- ✅ Alle engelske Markdown-filer har gyldige interne lenker
+- ✅ Verkstedmodulene 0–7 er fullført og har læringsmål
+- ✅ Navigasjonen mellom kapitler og moduler fungerer som den skal
+- ✅ Innholdet passer for AI-utviklere som bruker Microsoft AZD
+- ✅ Nybegynnervennlig språk og struktur er ivaretatt gjennom hele dokumentasjonen
+- ✅ CONTRIBUTING.md gir tydelig veiledning for bidragsytere i fellesskapet
 
 #### Teknisk implementering
-- **Lenkevalidering**: Automatisert PowerShell-skript verifiserte alle .md interne lenker
-- **Innholdskontroll**: Manuell gjennomgang av workshop fullstendighet og egnethet for nybegynnere
-- **Navigasjonssystem**: Konsistente kapittel- og modulnavigasjonsmønstre anvendt
+- **Validering av lenker**: Et automatisert PowerShell-skript kontrollerte alle interne .md-lenker
+- **Gjennomgang av innhold**: Manuell gjennomgang av hvor fullstendig verkstedet er, og hvor godt det passer for nybegynnere
+- **Navigasjonssystem**: Brukte konsekvente navigasjonsmønstre for kapitler og moduler
 
-#### Notater
-- **Omfang**: Endringer anvendt kun på engelsk dokumentasjon
-- **Oversettelser**: Oversettelsesmappene ble ikke oppdatert i denne versjonen (automatisert oversettelse synkroniseres senere)
-- **Workshop varighet**: Komplett workshop tilbyr nå 3-4 timer med praktisk læring
+#### Merknader
+- **Omfang**: Endringene gjelder bare den engelske dokumentasjonen
+- **Oversettelser**: Oversettelsesmappene ble ikke oppdatert i denne versjonen (Automatisk oversettelse synkroniseres senere)
+- **Varighet på verkstedet**: Det fullstendige verkstedet gir nå 3–4 timer med praktisk læring
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Avansert dokumentasjon: Overvåkning, sikkerhet og multi-agent mønstre
-**Denne versjonen legger til omfattende A-nivå leksjoner om Application Insights integrasjon, autentiseringsmønstre og multi-agent koordinasjon for produksjonsutrullinger.**
+#### Avansert dokumentasjon: overvåking, sikkerhet og mønstre for flere agenter
+**Denne versjonen legger til omfattende leksjoner av A-karakter om integrering av Application Insights, autentiseringsmønstre og koordinering av flere agenter for produksjonsdistribusjoner.**
 
 #### Lagt til
-- **📊 Application Insights integrasjonsleksjon**: i `docs/pre-deployment/application-insights.md`:
-  - AZD-fokusert distribusjon med automatisk provisjonering
-  - Komplett Bicep-maler for Application Insights + Log Analytics
-  - Arbeidende Python-applikasjoner med tilpasset telemetri (1 200+ linjer)
-  - AI/LLM overvåkingsmønstre (Microsoft Foundry Models token/kostnadssporing)
-  - 6 Mermaid-diagrammer (arkitektur, distribuert sporing, telemetri flyt)
-  - 3 praktiske øvelser (varsler, dashbord, AI overvåkning)
-  - Kusto spørringseksempler og kostnadsoptimaliseringsstrategier
-  - Streamende live-metrikker og sanntids feilsøking
-  - 40-50 minutters læringstid med produksjonsklare mønstre
+- **📊 Leksjon om integrering av Application Insights**: i `docs/pre-deployment/application-insights.md`:
+  - AZD-fokusert distribusjon med automatisk klargjøring
+  - Komplette Bicep-maler for Application Insights og Log Analytics
+  - Fungerende Python-applikasjoner med egendefinert telemetri (Over 1200 linjer)
+  - AI/mønstre for LLM-overvåking (sporing av tokenkostnader for Microsoft Foundry-modeller/av kostnader)
+  - 6 Mermaid-diagrammer (arkitektur, distribuert sporing, telemetriflyt)
+  - 3 praktiske øvelser (varsler, instrumentbord, AI-overvåking)
+  - Eksempler på Kusto-spørringer og strategier for kostnadsoptimalisering
+  - Direktesending av måledata og feilsøking i sanntid
+  - 40–50 minutters læringstid med mønstre som er klare for produksjonsbruk
 
-- **🔐 Autentisering og sikkerhetsmønstre leksjon**: i `docs/getting-started/authsecurity.md`:
-  - 3 autentiseringsmønstre (tilkoblingsstrenger, Key Vault, managed identity)
-  - Komplett Bicep infrastrukturmaler for sikre distribusjoner
-  - Node.js applikasjonskode med Azure SDK integrasjon
-  - 3 komplette øvelser (aktiver managed identity, bruker-tilordnet identity, Key Vault rotasjon)
-  - Sikkerhets beste praksiser og RBAC-konfigurasjoner
-  - Feilsøkingsguide og kostnadsanalyse
-  - Produksjonsklare passordløse autentiseringsmønstre
+- **🔐 Leksjon om autentiserings- og sikkerhetsmønstre**: i `docs/getting-started/authsecurity.md`:
+  - 3 autentiseringsmønstre (tilkoblingsstrenger, Key Vault, administrert identitet)
+  - Komplette Bicep-infrastrukturmaler for sikre distribusjoner
+  - Node.js-applikasjonskode med integrering av Azure SDK
+  - 3 komplette øvelser (aktivere administrert identitet, bruker tilordnet identitet, rotering av Key Vault)
+  - Beste praksis for sikkerhet og RBAC-konfigurasjoner
+  - Feilsøkingsveiledning og kostnadsanalyse
+  - Passordløse autentiseringsmønstre som er klare for produksjonsbruk
 
-- **🤖 Multi-agent koordinasjonsmønstre leksjon**: i `docs/pre-deployment/coordination-patterns.md`:
-  - 5 koordinasjonsmønstre (sekvensiell, parallell, hierarkisk, hendelsesdrevet, konsensus)
-  - Komplett orkestratørtjenesteimplementasjon (Python/Flask, 1 500+ linjer)
-  - 3 spesialiserte agentimplementasjoner (Forskning, Skribent, Redaktør)
-  - Service Bus integrasjon for meldingskøer
-  - Cosmos DB tilstandsadministrasjon for distribuerte systemer
-  - 6 Mermaid-diagrammer som viser agentinteraksjoner
-  - 3 avanserte øvelser (timeout-håndtering, retry-logikk, kretsbryter)
-  - Kostnadsoversikt ($240-565/måned) med optimaliseringsstrategier
-  - Application Insights integrasjon for overvåkning
+- **🤖 Leksjon om koordineringsmønstre for flere agenter**: i `docs/pre-deployment/coordination-patterns.md`:
+  - 5 koordineringsmønstre (sekvensiell, parallell, hierarkisk, hendelsesstyrt, konsensus)
+  - Fullstendig implementering av orkestratortjenesten (Python/Flask, over 1500 linjer)
+  - 3 spesialiserte agentimplementeringer (Forsker, skribent, redaktør)
+  - Service Bus-integrering for meldingskøer
+  - Tilstandsadministrasjon med Cosmos DB for distribuerte systemer
+  - 6 Mermaid-diagrammer som viser samhandling mellom agenter
+  - 3 avanserte øvelser (håndtering av tidsavbrudd, logikk for nye forsøk, effektbryter)
+  - Kostnadsfordeling ($240-565/måned) med optimaliseringsstrategier
+  - Integrering av Application Insights for overvåking
 
 #### Forbedret
-- **For-distribusjonskapittel**: Inkluderer nå omfattende overvåkning og koordinasjonsmønstre
-- **Kom i gang kapittel**: Forbedret med profesjonelle autentiseringsmønstre
-- **Produksjonsberedskap**: Full dekning fra sikkerhet til observerbarhet
-- **Kursoversikt**: Oppdatert til å referere nye leksjoner i kapittel 3 og 6
+- **Kapittel om forberedelse før distribusjon**: Inneholder nå omfattende mønstre for overvåking og koordinering
+- **Kapittel om å komme i gang**: Forbedret med profesjonelle autentiseringsmønstre
+- **Klargjøring for produksjon**: Fullstendig dekning fra sikkerhet til observerbarhet
+- **Kursoversikt**: Oppdatert med henvisninger til nye leksjoner i kapittel 3 og 6
 
 #### Endret
-- **Læringsprogresjon**: Bedre integrasjon av sikkerhet og overvåkning gjennom kurset
-- **Dokumentasjonskvalitet**: Konsistente A-nivå standarder (95-97 %) i nye leksjoner
-- **Produksjonsmønstre**: Fullstendig ende-til-ende dekning for bedriftsutrullinger
+- **Læringsprogresjon**: Bedre integrering av sikkerhet og overvåking gjennom hele kurset
+- **Dokumentasjonskvalitet**: Konsekvent standard på A-nivå (95-97%) i de nye leksjonene
+- **Produksjonsmønstre**: Fullstendig ende-til-ende-dekning for bedriftsdistribusjoner
 
 #### Forbedret
-- **Utvikleropplevelse**: Klar vei fra utvikling til produksjonsovervåkning
-- **Sikkerhetsstandarder**: Profesjonelle mønstre for autentisering og hemmelighetshåndtering
-- **Observerbarhet**: Fullstendig Application Insights integrasjon med AZD
-- **AI arbeidsbelastninger**: Spesialisert overvåkning for Microsoft Foundry Models og multi-agent systemer
+- **Utvikleropplevelse**: Tydelig vei fra utvikling til produksjonsovervåking
+- **Sikkerhetsstandarder**: Profesjonelle mønstre for autentisering og håndtering av hemmeligheter
+- **Observerbarhet**: Fullstendig integrering av Application Insights med AZD
+- **AI-arbeidsbelastninger**: Spesialisert overvåking av Microsoft Foundry-modeller og systemer med flere agenter
 
 #### Validert
-- ✅ Alle leksjoner inkluderer komplett fungerende kode (ikke snutter)
-- ✅ Mermaid-diagrammer for visuell læring (19 totalt i 3 leksjoner)
+- ✅ Alle leksjonene inneholder fullstendig, fungerende kode (ikke bare kodebiter)
+- ✅ Mermaid-diagrammer for visuell læring (19 totalt fordelt på 3 leksjoner)
 - ✅ Praktiske øvelser med verifiseringstrinn (9 totalt)
-- ✅ Produksjonsklare Bicep-maler distribuert via `azd up`
+- ✅ Bicep-maler som er klare for produksjon og kan distribueres via `azd up`
 - ✅ Kostnadsanalyse og optimaliseringsstrategier
-- ✅ Feilsøkingsguider og beste praksiser
-- ✅ Kunnskapssjekkpunkter med verifiseringskommandoer
+- ✅ Feilsøkingsveiledninger og beste praksis
+- ✅ Kunnskapssjekker med verifiseringskommandoer
 
-#### Dokumentasjonsvurderingsresultater
-- **docs/pre-deployment/application-insights.md**: - Omfattende overvåkingsguide
+#### Resultater av dokumentasjonsvurderingen
+- **docs/pre-deployment/application-insights.md**: - Omfattende veiledning for overvåking
 - **docs/getting-started/authsecurity.md**: - Profesjonelle sikkerhetsmønstre
-- **docs/pre-deployment/coordination-patterns.md**: - Avanserte multi-agent arkitekturer
-- **Samlet nytt innhold**: - Konsistent høykvalitetsstandard
+- **docs/pre-deployment/coordination-patterns.md**: - Avanserte arkitekturer med flere agenter
+- **Samlet nytt innhold**: - Konsekvent høy kvalitetsstandard
 
 #### Teknisk implementering
-- **Application Insights**: Log Analytics + tilpasset telemetri + distribuert sporing
-- **Autentisering**: Managed Identity + Key Vault + RBAC mønstre
-- **Multi-agent**: Service Bus + Cosmos DB + Container Apps + orkestrering
-- **Overvåkning**: Live-metrikker + Kusto-spørringer + varsler + dashbord
-- **Kostnadsstyring**: Prøvetakingsstrategier, oppbevaringsregler, budsjettkontroller
+- **Application Insights**: Log Analytics + egendefinert telemetri + distribuert sporing
+- **Autentisering**: Mønstre for Managed Identity + Key Vault + RBAC
+- **Multiagent**: Service Bus + Cosmos DB + Container Apps + orkestrering
+- **Overvåking**: Direktemålinger + Kusto-spørringer + varsler + instrumentbord
+- **Kostnadsstyring**: Utvalgsstrategier, oppbevaringspolicyer, budsjettkontroller
 
 ### [v3.7.0] - 2025-11-19
 
-#### Forbedringer av dokumentasjonskvalitet og nytt Microsoft Foundry Models eksempelkode
-**Denne versjonen forbedrer dokumentasjonskvalitet i hele depotet og legger til et komplett Microsoft Foundry Models distribusjonseksempel med gpt-4.1 chat-grensesnitt.**
+#### Forbedringer av dokumentasjonskvaliteten og nytt eksempel på Microsoft Foundry-modeller
+**Denne versjonen forbedrer dokumentasjonskvaliteten i hele repositoriet og legger til et komplett distribusjonseksempel for Microsoft Foundry Models med chattegrensesnitt for gpt-4.1.**
 
 #### Lagt til
-- **🤖 Microsoft Foundry Models chat-eksempel**: Komplett gpt-4.1 distribusjon med fungerende implementasjon i `examples/azure-openai-chat/`:
-  - Komplett Microsoft Foundry Models infrastruktur (gpt-4.1 modell distribusjon)
-  - Python kommandolinje chat-grensesnitt med samtalehistorikk
-  - Key Vault integrasjon for sikker API-nøkkel lagring
+- **🤖 Chatteeksempel for Microsoft Foundry Models**: Komplett distribusjon av gpt-4.1 med fungerende implementering i `examples/azure-openai-chat/`:
+  - Komplett infrastruktur for Microsoft Foundry Models (modelldistribusjon av gpt-4.1)
+  - Python-kommandolinjegrensesnitt for chat med samtalehistorikk
+  - Key Vault-integrering for sikker lagring av API-nøkler
   - Sporing av tokenbruk og kostnadsestimering
-  - Ratebegrensning og feilhåndtering
-  - Omfattende README med 35-45 minutters distribusjonsveiledning
+  - Hastighetsbegrensning og feilhåndtering
+  - Omfattende README med distribusjonsveiledning på 35–45 minutter
   - 11 produksjonsklare filer (Bicep-maler, Python-app, konfigurasjon)
-- **📚 Dokumentasjonsøvelser**: Lagt til praktiske øvelser i konfigurasjonsveiledningen:
-  - Øvelse 1: Multi-miljø konfigurasjon (15 minutter)
-  - Øvelse 2: Praktisk hemmelighetshåndtering (10 minutter)
-  - Klare suksesskriterier og verifiseringstrinn
-- **✅ Distribusjonsverifisering**: Lagt til verifikasjonsseksjon i distribusjonsveiledning:
-  - Helsesjekk prosedyrer
-  - Suksesskriterier sjekkliste
-  - Forventede utdata for alle distribusjonskommandoer
-  - Rask referanse for feilsøking
+- **📚 Dokumentasjonsøvelser**: La til praktiske øvelser i konfigurasjonsveiledningen:
+  - Øvelse 1: Konfigurasjon for flere miljøer (15 minutter)
+  - Øvelse 2: Øvelse i håndtering av hemmeligheter (10 minutter)
+  - Tydelige suksesskriterier og verifiseringstrinn
+- **✅ Verifisering av distribusjon**: La til en verifiseringsdel i distribusjonsveiledningen:
+  - Prosedyrer for helsesjekk
+  - Sjekkliste for suksesskriterier
+  - Forventede resultater for alle distribusjonskommandoer
+  - Kortreferanse for feilsøking
 
 #### Forbedret
-- **examples/README.md**: Oppdatert til A-nivå kvalitet (93 %):
-  - Lagt til azure-openai-chat i alle relevante seksjoner
-  - Oppdatert lokalt antall eksempler fra 3 til 4
-  - Lagt til i AI Application Examples tabellen
-  - Integrert i Quick Start for mellomnivåbrukere
-  - Lagt til i Microsoft Foundry Templates seksjonen
-  - Oppdatert sammenligningsmatrise og seksjoner for teknologifunn
-- **Dokumentasjonskvalitet**: Forbedret B+ (87%) → A- (92%) i hele dokumentasjonsmappen:
-  - La til forventede utdata for kritiske kommandeksempler
-  - Inkluderte verifiseringssteg for konfigurasjonsendringer
-  - Forbedret praktisk læring med praktiske øvelser
+- **eksempler/README.md**: Oppdatert til A-kvalitet (93%):
+  - La til azure-openai-chat i alle relevante deler
+  - Oppdaterte antallet lokale eksempler fra 3 til 4
+  - La til i tabellen over AI-applikasjonseksempler
+  - Integrert i Hurtigstart for viderekomne brukere
+  - La til i delen om Microsoft Foundry-maler
+  - Oppdaterte sammenligningsmatrisen og delene om teknologifunn
+- **Dokumentasjonskvalitet**: Forbedret fra B+ (87%) → A- (92%) i hele docs-mappen:
+  - La til forventede resultater i eksempler på kritiske kommandoer
+  - Tok med verifiseringstrinn for konfigurasjonsendringer
+  - Forbedret praktisk læring med øvelser
 
 #### Endret
-- **Læringsprogresjon**: Bedre integrasjon av AI-eksempler for mellomliggende brukere
-- **Dokumentasjonsstruktur**: Flere handlingsrettede øvelser med klare resultater
-- **Verifikasjonsprosess**: Eksplisitte suksesskriterier lagt til i nøkkel-arbeidsflyter
+- **Læringsprogresjon**: Bedre integrering av AI-eksempler for viderekomne elever
+- **Dokumentasjonsstruktur**: Mer handlingsrettede øvelser med tydelige resultater
+- **Verifiseringsprosess**: La til eksplisitte suksesskriterier i viktige arbeidsflyter
 
 #### Forbedret
-- **Utvikleropplevelse**: Microsoft Foundry Models-distribusjon tar nå 35-45 minutter (mot 60-90 for komplekse alternativer)
-- **Kostnadstransparens**: Klare kostnadsestimater ($50-200/måned) for Microsoft Foundry Models-eksempel
-- **Læringssti**: AI-utviklere har klar inngang med azure-openai-chat
-- **Dokumentasjonsstandarder**: Konsistente forventede utdata og verifiseringssteg
+- **Utvikleropplevelse**: Distribusjon av Microsoft Foundry Models tar nå 35–45 minutter (sammenlignet med 60–90 for komplekse alternativer)
+- **Kostnadsgjennomsiktighet**: Tydelige kostnadsestimater ($50-200/måned) for eksempelet med Microsoft Foundry Models
+- **Læringsløp**: AI-utviklere har et tydelig startpunkt med azure-openai-chat
+- **Dokumentasjonsstandarder**: Konsekvente forventede resultater og verifiseringstrinn
 
 #### Validert
-- ✅ Microsoft Foundry Models-eksemplet er fullt funksjonelt med `azd up`
-- ✅ Alle 11 implementeringsfiler er syntaktisk korrekte
-- ✅ README-instruksjoner samsvarer med faktisk distribusjonserfaring
-- ✅ Dokumentasjonslenker oppdatert på over 8 steder
-- ✅ Eksempelindeks reflekterer nøyaktig 4 lokale eksempler
-- ✅ Ingen dupliserte eksterne lenker i tabeller
-- ✅ Alle navigasjonsreferanser er korrekte
+- ✅ Eksempelet med Microsoft Foundry Models fungerer fullt ut med `azd up`
+- ✅ Alle de 11 implementeringsfilene har korrekt syntaks
+- ✅ README-instruksjonene samsvarer med den faktiske distribusjonsopplevelsen
+- ✅ Dokumentasjonslenker oppdatert på mer enn 8 steder
+- ✅ Eksempeloversikten gjenspeiler korrekt 4 lokale eksempler
+- ✅ Ingen dupliserte eksterne lenker i tabellene
+- ✅ Alle navigasjonsreferanser er riktige
 
 #### Teknisk implementering
-- **Microsoft Foundry Models-arkitektur**: gpt-4.1 + Key Vault + Container Apps-mønster
-- **Sikkerhet**: Managed Identity klar, hemmeligheter i Key Vault
-- **Overvåkning**: Integrasjon med Application Insights
-- **Kostnadsstyring**: Token-sporing og optimalisering av bruk
-- **Distribusjon**: Enkelt `azd up`-kommando for komplett oppsett
+- **Microsoft Foundry Models-arkitektur**: Mønster med gpt-4.1 + Key Vault + Container Apps
+- **Sikkerhet**: Klar for Managed Identity, hemmeligheter i Key Vault
+- **Overvåking**: Application Insights-integrering
+- **Kostnadsstyring**: Tokenovervåking og optimalisering av bruk
+- **Distribusjon**: Én enkelt `azd up` kommando for komplett oppsett
 
 ### [v3.6.0] - 2025-11-19
 
-#### Større oppdatering: Container App-distribusjonseksempler
-**Denne versjonen introduserer omfattende, produksjonsklare containerapplikasjonsdistribusjonseksempler ved bruk av Azure Developer CLI (AZD), med full dokumentasjon og integrasjon i læringsstien.**
+#### Stor oppdatering: Eksempler på distribusjon av Container Apps
+**Denne versjonen introduserer omfattende, produksjonsklare eksempler på distribusjon av containerapplikasjoner ved hjelp av Azure Developer CLI (AZD), med komplett dokumentasjon og integrering i læringsløpet.**
 
 #### Lagt til
-- **🚀 Container App-eksempler**: Nye lokale eksempler i `examples/container-app/`:
-  - [Master Guide](examples/container-app/README.md): Komplett oversikt over containeriserte distribusjoner, rask start, produksjon og avanserte mønstre
-  - [Simple Flask API](../../examples/container-app/simple-flask-api): Nybegynnervennlig REST API med scale-to-zero, helsesjekker, overvåkning og feilsøking
-  - [Microservices Architecture](../../examples/container-app/microservices): Produksjonsklar multi-tjenestedistribusjon (API Gateway, Product, Order, User, Notification), asynkron meldingstjeneste, Service Bus, Cosmos DB, Azure SQL, distribuert sporing, blue-green/canary-distribusjon
-- **Beste praksis**: Sikkerhet, overvåkning, kostnadsoptimalisering og CI/CD-veiledning for containeriserte arbeidsmengder
-- **Kodeeksempler**: Komplett `azure.yaml`, Bicep-maler og flerspråklige tjenesteimplementasjoner (Python, Node.js, C#, Go)
-- **Testing og feilsøking**: End-to-end testscenarier, overvåkningskommandoer, feilsøkingsveiledning
+- **🚀 Eksempler på Container Apps**: Nye lokale eksempler i `examples/container-app/`:
+  - [Hovedveiledning](examples/container-app/README.md): Komplett oversikt over distribusjon av containere, hurtigstart, produksjon og avanserte mønstre
+  - [Enkelt Flask-API](../../examples/container-app/simple-flask-api): Nybegynnervennlig REST-API med skalering til null, helsesonder, overvåking og feilsøking
+  - [Mikrotjenestearkitektur](../../examples/container-app/microservices): Produksjonsklar distribusjon med flere tjenester (API Gateway, Product, Order, User, Notification), asynkron meldingsutveksling, Service Bus, Cosmos DB, Azure SQL, distribuert sporing, blue-green/canary-distribusjon
+- **Beste praksis**: Sikkerhet, overvåking, kostnadsoptimalisering og CI/CD-veiledning for containerbaserte arbeidsbelastninger
+- **Kodeeksempler**: Komplett `azure.yaml`, Bicep-maler og implementeringer av tjenester på flere språk (Python, Node.js, C#, Go)
+- **Testing og feilsøking**: Testscenarioer fra start til slutt, overvåkingskommandoer, veiledning for feilsøking
 
 #### Endret
-- **README.md**: Oppdatert for å fremheve og lenke nye container app-eksempler under "Local Examples - Container Applications"
-- **examples/README.md**: Oppdatert for å fremheve container app-eksempler, legge til sammenligningsmatrisseoppføringer og oppdatere teknologiske/arkitekturmessige referanser
-- **Kursplan & Studieguide**: Oppdatert for å referere nye container app-eksempler og distribusjonsmønstre i relevante kapitler
+- **README.md**: Oppdatert for å fremheve og lenke til de nye Container Apps-eksemplene under «Lokale eksempler – containerapplikasjoner»
+- **eksempler/README.md**: Oppdatert for å fremheve Container Apps-eksempler, legge til oppføringer i sammenligningsmatrisen og oppdatere teknologiske/arkitekturhenvisninger
+- **Kursoversikt og studieguide**: Oppdatert med henvisninger til nye Container Apps-eksempler og distribusjonsmønstre i relevante kapitler
 
 #### Validert
 - ✅ Alle nye eksempler kan distribueres med `azd up` og følger beste praksis
-- ✅ Dokumentasjonskrysslenker og navigasjon oppdatert
-- ✅ Eksemplene dekker nybegynner til avanserte scenarier, inkludert produksjonsmikrotjenester
+- ✅ Krysslenker og navigasjon i dokumentasjonen er oppdatert
+- ✅ Eksemplene dekker scenarioer fra nybegynner til avansert, inkludert produksjonsklare mikrotjenester
 
-#### Notater
+#### Merknader
 - **Omfang**: Kun engelskspråklig dokumentasjon og eksempler
-- **Neste steg**: Utvide med flere avanserte containermønstre og CI/CD-automatisering i fremtidige utgivelser
+- **Neste trinn**: Utvides med flere avanserte containermønstre og CI/CD-automatisering i fremtidige versjoner
 
 ### [v3.5.0] - 2025-11-19
 
-#### Produktrebranding: Microsoft Foundry
-**Denne versjonen implementerer en omfattende produktnavnendring fra "Microsoft Foundry" til "Microsoft Foundry" i all engelsk dokumentasjon, som gjenspeiler Microsofts offisielle rebranding.**
+#### Omdøping av produktet: Microsoft Foundry
+**Denne versjonen gjennomfører et omfattende navnebytte fra «Microsoft Foundry» til «Microsoft Foundry» i all engelskspråklig dokumentasjon, i tråd med Microsofts offisielle omprofilering.**
 
 #### Endret
-- **🔄 Produktnavnoppdatering**: Fullstendig rebranding fra "Microsoft Foundry" til "Microsoft Foundry"
-  - Oppdaterte alle referanser i engelsk dokumentasjon i `docs/`-mappen
-  - Omdøpte mappe: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Omdøpte fil: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+- **🔄 Oppdatering av produktnavn**: Fullstendig omprofilering fra «Microsoft Foundry» til «Microsoft Foundry»
+  - Oppdaterte alle henvisninger i den engelskspråklige dokumentasjonen i `docs/` mappen
+  - Mappen fikk nytt navn: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Filen fikk nytt navn: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
   - Totalt: 23 innholdsreferanser oppdatert i 7 dokumentasjonsfiler
 
-- **📁 Endringer i mappestruktur**:
-  - `docs/ai-foundry/` omdøpt til `docs/microsoft-foundry/`
-  - Alle kryssreferanser oppdatert for å reflektere ny mappestruktur
+- **📁 Endringer i mappestrukturen**:
+  - `docs/ai-foundry/` endret navn til `docs/microsoft-foundry/`
+  - Alle kryssreferanser oppdatert for å gjenspeile den nye mappestrukturen
   - Navigasjonslenker validert i all dokumentasjon
 
-- **📄 Filomdøpinger**:
+- **📄 Endringer av filnavn**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Alle interne lenker oppdatert for å referere nytt filnavn
+  - Alle interne lenker oppdatert med henvisning til det nye filnavnet
 
 #### Oppdaterte filer
 - **Kapitteldokumentasjon** (7 filer):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigasjonslenkeoppdateringer
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 produktnavnreferanser oppdatert
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Bruker allerede Microsoft Foundry (fra tidligere oppdateringer)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 referanser oppdatert (oversikt, fellesskapstilbakemeldinger, dokumentasjon)
-  - `docs/getting-started/azd-basics.md` - 4 kryssreferanselenker oppdatert
-  - `docs/getting-started/first-project.md` - 2 kapittelnavigasjonslenker oppdatert
-  - `docs/getting-started/installation.md` - 2 lenker til neste kapittel oppdatert
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 referanser oppdatert (navigasjon, Discord-fellesskap)
-  - `docs/troubleshooting/common-issues.md` - 1 navigasjonslenke oppdatert
-  - `docs/troubleshooting/debugging.md` - 1 navigasjonslenke oppdatert
+  - `docs/microsoft-foundry/ai-model-deployment.md` – 3 navigasjonslenker oppdatert
+  - `docs/microsoft-foundry/ai-workshop-lab.md` – 4 produkthenvisninger oppdatert
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` – Brukte allerede Microsoft Foundry (fra tidligere oppdateringer)
+  - `docs/microsoft-foundry/production-ai-practices.md` – 3 referanser oppdatert (oversikt, tilbakemeldinger fra fellesskapet, dokumentasjon)
+  - `docs/getting-started/azd-basics.md` – 4 kryssreferanselenker oppdatert
+  - `docs/getting-started/first-project.md` – 2 kapittelnavigasjonslenker oppdatert
+  - `docs/getting-started/installation.md` – 2 lenker til neste kapittel oppdatert
+  - `docs/troubleshooting/ai-troubleshooting.md` – 3 referanser oppdatert (navigasjon, Discord-fellesskap)
+  - `docs/troubleshooting/common-issues.md` – 1 navigasjonslenke oppdatert
+  - `docs/troubleshooting/debugging.md` – 1 navigasjonslenke oppdatert
 
-- **Kursstrukturfiler** (2 filer):
-  - `README.md` - 17 referanser oppdatert (kursoversikt, kapitteltitler, malseksjon, fellesskapsinnsikt)
-  - `course-outline.md` - 14 referanser oppdatert (oversikt, læringsmål, kapittelressurser)
+- **Kursstruktur-filer** (2 filer):
+  - `README.md` – 17 referanser oppdatert (kursoversikt, kapitteltitler, maldel, innsikt fra fellesskapet)
+  - `course-outline.md` – 14 referanser oppdatert (oversikt, læringsmål, kursressurser)
 
 #### Validert
-- ✅ Ingen gjenværende "ai-foundry"-mappesti-referanser i engelskspråklige dokumenter
-- ✅ Ingen gjenværende "Microsoft Foundry" produktnavnreferanser i engelskspråklige dokumenter
-- ✅ Alle navigasjonslenker fungerer med ny mappestruktur
-- ✅ Fil- og mappomdøpinger fullført med suksess
-- ✅ Kryssreferanser mellom kapitler validert
+- ✅ Ingen gjenværende referanser til mappestien «ai-foundry» i engelske dokumenter
+- ✅ Ingen gjenværende referanser til produktnavnet «Microsoft Foundry» i engelske dokumenter
+- ✅ Alle navigasjonslenker fungerer med den nye mappestrukturen
+- ✅ Endring av fil- og mappenavn fullført
+- ✅ Kryssreferanser mellom kapitlene validert
 
-#### Notater
-- **Omfang**: Endringer gjelder kun engelsk dokumentasjon i `docs/`-mappen
-- **Oversettelser**: Oversettelsesmappene (`translations/`) er ikke oppdatert i denne versjonen
-- **Workshop**: Workshopmateriell (`workshop/`) er ikke oppdatert i denne versjonen
-- **Eksempler**: Eksempelfiler kan fortsatt referere til eldre navn (skal rettes i fremtidig oppdatering)
-- **Eksterne lenker**: Eksterne URL-er og GitHub-repositoriumreferanser forblir uendret
+#### Merknader
+- **Omfang**: Endringene er kun gjort i engelskspråklig dokumentasjon i `docs/` mappen
+- **Oversettelser**: Oversettelsesmappene (`translations/`) ble ikke oppdatert i denne versjonen
+- **Workshop**: Workshop-materialet (`workshop/`) ble ikke oppdatert i denne versjonen
+- **Eksempler**: Eksempelfiler kan fortsatt inneholde eldre navngivning (dette tas hånd om i en fremtidig oppdatering)
+- **Eksterne lenker**: Eksterne URL-er og GitHub-referanser forblir uendret
 
-#### Migrasjonsveiledning for bidragsytere
-Hvis du har lokale grener eller dokumentasjon som refererer til den gamle strukturen:
-1. Oppdater mappereferanser: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Oppdater filreferanser: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Erstatt produktnavn: "Microsoft Foundry" → "Microsoft Foundry"
-4. Verifiser at alle interne dokumentasjonslenker fortsatt fungerer
+#### Overføringsveiledning for bidragsytere
+Hvis du har lokale grener eller dokumentasjon som viser til den gamle strukturen:
+1. Oppdater mappereferansene: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Oppdater filreferansene: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Erstatt produktnavnet: «Microsoft Foundry» → «Microsoft Foundry»
+4. Kontroller at alle interne dokumentasjonslenker fortsatt fungerer
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Forhåndsvisning av infrastruktur og forbedringer i validering
-**Denne versjonen introduserer omfattende støtte for den nye Azure Developer CLI forhåndsvisningsfunksjonen og forbedrer brukeropplevelsen i workshopen.**
+#### Forbedringer av forhåndsvisning og validering av infrastruktur
+**Denne versjonen introduserer omfattende støtte for den nye forhåndsvisningsfunksjonen i Azure Developer CLI og forbedrer brukeropplevelsen for workshopen.**
 
 #### Lagt til
-- **🧪 azd provision --preview-funksjonsdokumentasjon**: Omfattende dekning av den nye infrastrukturen forhåndsvisningsmuligheten
-  - Kommandoreferanse og bruks-eksempler i jukseliste
-  - Detaljert integrasjon i provisjoneringsveiledning med brukstilfeller og fordeler
-  - Pre-flight-sjekk integrasjon for sikrere distribusjonsvalidering
-  - Oppdateringer i startveiledning med sikkerhetsfokusert distribusjonspraksis
-- **🚧 Workshop-statusbanner**: Profesjonelt HTML-banner som indikerer workshopens utviklingsstatus
+- **🧪 Dokumentasjon for funksjonen azd provision --preview**: Omfattende dekning av den nye funksjonen for forhåndsvisning av infrastruktur
+  - Kommandooversikt og brukseksempler i juksearket
+  - Detaljert integrering i klargjøringsveiledningen med bruksområder og fordeler
+  - Integrering av forhåndskontroller for tryggere validering av distribusjoner
+  - Oppdateringer av Kom i gang-veiledningen med sikkerheten først som prinsipp for distribusjon
+- **🚧 Statusbanner for workshopen**: Profesjonelt HTML-banner som angir status for utviklingen av workshopen
   - Gradientdesign med byggeindikatorer for tydelig kommunikasjon til brukerne
-  - Siste oppdateringstidspunkt for åpenhet
-  - Mobiltilpasset design for alle enhetstyper
+  - Tidsstempel for siste oppdatering, for åpenhetens skyld
+  - Responsivt design for mobile enheter og alle andre enhetstyper
 
 #### Forbedret
-- **Infrastruktursikkerhet**: Forhåndsvisningsfunksjonalitet integrert gjennom hele distribusjonsdokumentasjonen
-- **Forhåndsvalidering**: Automatiserte skript inkluderer nå infrastrukturforhåndsvisningstesting
-- **Utviklerarbeidsflyt**: Oppdaterte kommandosekvenser for å inkludere forhåndsvisning som beste praksis
-- **Workshop-opplevelse**: Klare forventninger satt til brukerne om innholdsutviklingsstatus
+- **Infrastruktursikkerhet**: Forhåndsvisningsfunksjonen er integrert i hele distribusjonsdokumentasjonen
+- **Validering før distribusjon**: Automatiserte skript inkluderer nå testing av forhåndsvisning av infrastruktur
+- **Utviklerarbeidsflyt**: Oppdaterte kommandosekvenser med forhåndsvisning som anbefalt praksis
+- **Workshop-opplevelse**: Tydelige forventninger til brukerne om status for innholdsutviklingen
 
 #### Endret
-- **Beste distribusjonspraksis**: Forhåndsvisningsfokusert arbeidsflyt nå anbefalt fremgangsmåte
-- **Dokumentasjonsflyt**: Infrastrukturvalidering flyttet tidligere i læringsprosessen
-- **Workshoppresentasjon**: Profesjonell statuskommunikasjon med tydelig utviklingstidslinje
+- **Beste praksis for distribusjon**: Arbeidsflyt med forhåndsvisning først anbefales nå
+- **Dokumentasjonsflyt**: Validering av infrastruktur flyttet tidligere i læringsprosessen
+- **Presentasjon av workshopen**: Profesjonell statuskommunikasjon med tydelig utviklingstidslinje
 
 #### Forbedret
-- **Sikkerhetsfokusert tilnærming**: Infrastrukturendringer kan nå valideres før distribusjon
-- **Samarbeid i team**: Forhåndsvisningsresultater kan deles for gjennomgang og godkjenning
-- **Kostnadsbevissthet**: Bedre forståelse av ressurskostnader før provisjonering
-- **Risikoredusering**: Reduserte distribusjonsfeil gjennom forhåndsvalidering
+- **Sikkerheten først**: Infrastrukturendringer kan nå valideres før distribusjon
+- **Samarbeid i team**: Resultater fra forhåndsvisning kan deles for gjennomgang og godkjenning
+- **Kostnadsbevissthet**: Bedre forståelse av ressurskostnader før klargjøring
+- **Risikoreduksjon**: Færre mislykkede distribusjoner gjennom forhåndsvalidering
 
 #### Teknisk implementering
-- **Integrasjon i flere dokumenter**: Forhåndsvisningsfunksjon dokumentert i 4 nøkkelfiler
-- **Kommandomønstre**: Konsistent syntaks og eksempler i hele dokumentasjonen
-- **Beste praksis-integrasjon**: Forhåndsvisning inkludert i valideringsarbeidsflyter og skript
-- **Visuelle indikatorer**: Klare MERK NYE-funksjonmarkeringer for oppdagbarhet
+- **Integrering i flere dokumenter**: Forhåndsvisningsfunksjonen er dokumentert i 4 viktige filer
+- **Kommand mønstre**: Konsekvent syntaks og eksempler i hele dokumentasjonen
+- **Integrering av beste praksis**: Forhåndsvisning inkludert i valideringsarbeidsflyter og skript
+- **Visuelle indikatorer**: Tydelige markeringer av NYE funksjoner gjør dem lette å finne
 
-#### Workshopinfrastruktur
+#### Workshop-infrastruktur
 - **Statuskommunikasjon**: Profesjonelt HTML-banner med gradientstil
-- **Brukeropplevelse**: Klar utviklingsstatus forhindrer forvirring
-- **Profesjonell presentasjon**: Opprettholder repositoriekredibilitet samtidig som forventninger settes
-- **Tidslinjegjennomsiktighet**: Oktober 2025 siste oppdateringstidspunkt for ansvarlighet
+- **Brukeropplevelse**: Tydelig utviklingsstatus forebygger forvirring
+- **Profesjonell presentasjon**: Opprettholder repositoriets troverdighet og avklarer forventningene
+- **Åpenhet om tidslinjen**: Tidsstempel for siste oppdatering i oktober 2025 gir etterprøvbarhet
 
 ### [v3.3.0] - 2025-09-24
 
-#### Forbedret workshopmateriell og interaktiv læringsopplevelse
-**Denne versjonen introduserer omfattende workshopmateriell med nettleserbaserte interaktive guider og strukturerte læringsstier.**
+#### Forbedret workshop-materiale og interaktiv læringsopplevelse
+**Denne versjonen introduserer omfattende workshop-materiale med interaktive veiledninger i nettleseren og strukturerte læringsløp.**
 
 #### Lagt til
-- **🎥 Interaktiv workshopguide**: Nettleserbasert workshopopplevelse med MkDocs forhåndsvisningsmulighet
-- **📝 Strukturert workshopinstruksjon**: 7-trinns veiledet læringssti fra oppdagelse til tilpasning
-  - 0-Introduksjon: Workshopoversikt og oppsett
-  - 1-Valg-AI-mal: Maloppdagelse og utvalgprosess
-  - 2-Valider-AI-mal: Distribusjons- og valideringsprosedyrer
-  - 3-Dekonstruer-AI-mal: Forstå malarkitektur
-  - 4-Konfigurer-AI-mal: Konfigurasjon og tilpasning
-  - 5-Tilpass-AI-mal: Avanserte modifikasjoner og iterasjoner
-  - 6-Rydd-infrastruktur: Opprydding og ressursstyring
-  - 7-Avslutning: Oppsummering og neste steg
-- **🛠️ Workshopverktøy**: MkDocs-konfigurasjon med Material-tema for forbedret læringsopplevelse
-- **🎯 Praktisk læringssti**: 3-trinns metodikk (Oppdagelse → Distribusjon → Tilpasning)
-- **📱 GitHub Codespaces-integrasjon**: Sømløs utviklingsmiljøoppsett
+- **🎥 Interaktiv workshop-guide**: Nettleserbasert workshop-opplevelse med forhåndsvisningsfunksjon fra MkDocs
+- **📝 Strukturerte workshop-instruksjoner**: Veiledet læringsløp med 7 trinn, fra utforsking til tilpasning
+  - 0-Introduction: Oversikt over workshopen og oppsett
+  - 1-Select-AI-Template: Utforsking og valg av mal
+  - 2-Validate-AI-Template: Distribusjons- og valideringsprosedyrer
+  - 3-Deconstruct-AI-Template: Forståelse av malarkitektur
+  - 4-Configure-AI-Template: Konfigurasjon og tilpasning
+  - 5-Customize-AI-Template: Avanserte endringer og iterasjoner
+  - 6-Teardown-Infrastructure: Opprydding og ressursstyring
+  - 7-Wrap-up: Oppsummering og neste trinn
+- **🛠️ Workshop-verktøy**: MkDocs-konfigurasjon med Material-tema for en bedre læringsopplevelse
+- **🎯 Praktisk læringsløp**: Metodikk i 3 trinn (Utforsking → Distribusjon → Tilpasning)
+- **📱 Integrering med GitHub Codespaces**: Sømløst oppsett av utviklingsmiljø
 
 #### Forbedret
-- **AI Workshop-lab**: Utvidet med omfattende 2-3 timers strukturert læringsopplevelse
-- **Workshopdokumentasjon**: Profesjonell presentasjon med navigasjon og visuelle hjelpemidler
-- **Læringsprogresjon**: Klar trinnvis veiledning fra malvalg til produksjonsdistribusjon
-- **Utvikleropplevelse**: Integrerte verktøy for strømlinjeformede utviklingsarbeidsflyter
+- **AI Workshop Lab**: Utvidet med en omfattende, strukturert læringsopplevelse på 2–3 timer
+- **Workshop-dokumentasjon**: Profesjonell presentasjon med navigasjon og visuelle hjelpemidler
+- **Læringsprogresjon**: Tydelig trinnvis veiledning fra valg av mal til produksjonsdistribusjon
+- **Utvikleropplevelse**: Integrerte verktøy for effektiviserte utviklingsarbeidsflyter
 
 #### Forbedret
-- **Tilgjengelighet**: Nettleserbasert grensesnitt med søk, kopifunksjonalitet og temabryter
-- **Selvstyrt læring**: Fleksibel workshopstruktur som tilpasser seg ulik læringstakt
-- **Praktisk anvendelse**: Virkelighetsnære AI-maldistribusjonsscenarier
-- **Fellesskapsintegrasjon**: Discord-integrasjon for workshopstøtte og samarbeid
+- **Tilgjengelighet**: Nettleserbasert grensesnitt med søk, kopieringsfunksjon og temaveksling
+- **Læring i eget tempo**: Fleksibel workshop-struktur som passer ulike læringstempo
+- **Praktisk anvendelse**: Reelle scenarioer for distribusjon av AI-maler
+- **Integrering med fellesskapet**: Discord-integrering for støtte og samarbeid rundt workshopen
 
-#### Workshopfunksjoner
-- **Innebygd søk**: Rask nøkkelord- og leksjonsoppdagelse
-- **Kopiering av kodeblokker**: Hover-for-kopi-funksjonalitet for alle kodeeksempler
-- **Temabryter**: Støtte for mørk/lys modus for ulike preferanser
+#### Workshop-funksjoner
+- **Innebygd søk**: Raskt søk etter nøkkelord og leksjoner
+- **Kopier kodeblokker**: Kopieringsfunksjon ved pekeren for alle kodeeksempler
+- **Bytt tema**: Mørk/støtte for lys modus for ulike preferanser
 - **Visuelle ressurser**: Skjermbilder og diagrammer for bedre forståelse
-- **Hjelpeintegrasjon**: Direkte Discord-tilgang for fellesskapsstøtte
+- **Hjelpeintegrering**: Direkte tilgang til Discord for støtte fra fellesskapet
 
 ### [v3.2.0] - 2025-09-17
 
-#### Store endringer i navigasjon og kapittelbasert læringssystem
+#### Større omstrukturering av navigasjonen og kapittelbasert læringssystem
 **Denne versjonen introduserer en omfattende kapittelbasert læringsstruktur med forbedret navigasjon gjennom hele repositoriet.**
 
 #### Lagt til
-- **📚 Kapittelbasert læringssystem**: Omstrukturert hele kurset til 8 progressive læringskapitler
-  - Kapittel 1: Grunnlag & Rask start (⭐ - 30-45 min)
-  - Kapittel 2: AI-først utvikling (⭐⭐ - 1-2 timer)
-  - Kapittel 3: Konfigurasjon & Autentisering (⭐⭐ - 45-60 min)
-  - Kapittel 4: Infrastruktur som kode & distribusjon (⭐⭐⭐ - 1-1,5 timer)
-  - Kapittel 5: Multi-Agent AI-løsninger (⭐⭐⭐⭐ - 2-3 timer)
-  - Kapittel 6: Forhåndsvalidering & planlegging (⭐⭐ - 1 time)
-  - Kapittel 7: Feilsøking & debugging (⭐⭐ - 1-1,5 timer)
-  - Kapittel 8: Produksjons- & enterprise-mønstre (⭐⭐⭐⭐ - 2-3 timer)
-- **📚 Omfattende navigasjonssystem**: Konsistente navigasjonsoverskrifter og -bunner på tvers av all dokumentasjon
-- **🎯 Framdriftssporing**: Kursfullføringssjekkliste og læringsverifikasjonssystem
-- **🗺️ Veiledning for læringssti**: Klare inngangspunkter for ulike erfaringsnivåer og mål
-- **🔗 Kryssreferanse-navigasjon**: Relaterte kapitler og forutsetninger tydelig lenket
+- **📚 Kapittelbasert læringssystem**: Hele kurset er omstrukturert til å bestå av åtte progressive læringskapitler
+  - Kapittel 1: Grunnlag og hurtigstart (⭐ – 30–45 min)
+  - Kapittel 2: AI-først-utvikling (⭐⭐ – 1–2 timer)
+  - Kapittel 3: Konfigurasjon og autentisering (⭐⭐ – 45–60 min)
+  - Kapittel 4: Infrastruktur som kode og distribusjon (⭐⭐⭐ – 1–1,5 timer)
+  - Kapittel 5: AI-løsninger med flere agenter (⭐⭐⭐⭐ – 2–3 timer)
+  - Kapittel 6: Validering og planlegging før distribusjon (⭐⭐ – 1 time)
+  - Kapittel 7: Feilsøking og debugging (⭐⭐ – 1–1,5 timer)
+  - Kapittel 8: Mønstre for produksjon og virksomheter (⭐⭐⭐⭐ – 2–3 timer)
+- **📚 Omfattende navigasjonssystem**: Ensartede navigasjonsoverskrifter og -bunntekster i all dokumentasjon
+- **🎯 Fremdriftssporing**: Sjekkliste for kursgjennomføring og system for å bekrefte læringsutbytte
+- **🗺️ Veiledning for læringsløp**: Tydelige inngangspunkter for ulike erfaringsnivåer og mål
+- **🔗 Kryssreferansenavigasjon**: Relaterte kapitler og forkunnskaper er tydelig lenket
 
 #### Forbedret
-- **README-struktur**: Omformet til plattform for strukturert læring med kapittelbasert organisering
-- **Dokumentasjonsnavigasjon**: Hver side inkluderer nå kapittelkontekst og veiledning i progresjon
-- **Malorganisering**: Eksempler og maler kartlagt til passende læringskapitler
-- **Ressursintegrasjon**: Jukselister, FAQ og studieguider koblet til relevante kapitler
-- **Workshopintegrasjon**: Praktiske laboratorier koblet til flere kapittellæringsmål
+- **README-struktur**: Omdannet til en strukturert læringsplattform med kapittelbasert organisering
+- **Dokumentasjonsnavigasjon**: Alle sider inneholder nå kapittelkontekst og veiledning om progresjon
+- **Malorganisering**: Eksempler og maler er knyttet til relevante læringskapitler
+- **Ressursintegrering**: Huskelister, vanlige spørsmål og studieveiledninger er koblet til relevante kapitler
+- **Workshopintegrering**: Praktiske laboratorieøvelser er knyttet til læringsmål i flere kapitler
 
 #### Endret
-- **Læringsprogresjon**: Flyttet fra lineær dokumentasjon til fleksibel kapittelbasert læring
-- **Konfigurasjonsplassering**: Omplassert konfigurasjonsveiledning som Kapittel 3 for bedre læringsflyt
-- **AI-innholdsintegrasjon**: Bedre integrasjon av AI-spesifikt innhold gjennom hele læringsreisen
-- **Produksjonsinnhold**: Avanserte mønstre konsolidert i Kapittel 8 for bedriftslærende
+- **Læringsprogresjon**: Gått fra lineær dokumentasjon til fleksibel, kapittelbasert læring
+- **Plassering av konfigurasjon**: Konfigurasjonsveiledningen er flyttet til kapittel 3 for bedre læringsflyt
+- **Integrering av AI-innhold**: Bedre integrering av AI-spesifikt innhold gjennom hele læringsløpet
+- **Produksjonsinnhold**: Avanserte mønstre er samlet i kapittel 8 for virksomhetsrettede lærende
 
 #### Forbedret
-- **Brukeropplevelse**: Klare navigasjonsbrødsmuler og kapittelprogresjonsindikatorer
-- **Tilgjengelighet**: Konsistente navigasjonsmønstre for enklere kursgjennomføring
-- **Profesjonell presentasjon**: Universitetsstil kursstruktur egnet for akademisk og bedriftsopplæring
-- **Læringseffektivitet**: Redusert tid til å finne relevant innhold gjennom forbedret organisering
+- **Brukeropplevelse**: Tydelige navigasjonsstier og indikatorer for kapittelprogresjon
+- **Tilgjengelighet**: Ensartede navigasjonsmønstre som gjør det enklere å navigere gjennom kurset
+- **Profesjonell presentasjon**: Universitetslignende kursstruktur egnet for akademisk opplæring og bedriftsopplæring
+- **Læringseffektivitet**: Kortere tid til å finne relevant innhold gjennom bedre organisering
 
 #### Teknisk implementering
-- **Navigasjonsoverskrifter**: Standardisert kapittelnavigasjon på over 40 dokumentasjonsfiler
-- **Navigasjon i bunntekst**: Konsistente progresjonsveiledninger og kapittel-fullføringsindikatorer
-- **Krysslenking**: Omfattende intern koblingssystem som forbinder relaterte konsepter
-- **Kapittelkartlegging**: Maler og eksempler klart knyttet til læringsmål
+- **Navigasjonsoverskrifter**: Standardisert kapittelnavigasjon i over 40 dokumentasjonsfiler
+- **Navigasjon i bunnteksten**: Ensartet veiledning om progresjon og indikatorer for fullførte kapitler
+- **Krysslenking**: Omfattende intern lenkestruktur som kobler sammen relaterte konsepter
+- **Kapitteltilordning**: Maler og eksempler er tydelig knyttet til læringsmål
 
-#### Forbedring av studieveiledning
-- **📚 Omfattende læringsmål**: Omstrukturert studieveiledning for å samsvare med 8-kapittelsystemet
-- **🎯 Kapittelbasert vurdering**: Hvert kapittel inkluderer spesifikke læringsmål og praktiske øvelser
-- **📋 Progresjonssporing**: Ukentlig læringsplan med målbare resultater og sjekklister for fullføring
-- **❓ Vurderingsspørsmål**: Kunnskapsvalideringsspørsmål for hvert kapittel med profesjonelle utfall
-- **🛠️ Praktiske øvelser**: Praktiske aktiviteter med reelle distribusjonsscenarioer og feilsøking
-- **📊 Ferdighetsprogresjon**: Klar framgang fra grunnleggende konsepter til bedriftsmønstre med karriereutviklingsfokus
-- **🎓 Sertifiseringsrammeverk**: Profesjonelle utviklingsresultater og system for fellesskapsgjenkjenning
-- **⏱️ Tidslinjestyring**: Strukturert 10-ukers læringsplan med milepælsvalidering
+#### Forbedring av studieveiledningen
+- **📚 Omfattende læringsmål**: Studieveiledningen er omstrukturert slik at den samsvarer med systemet med åtte kapitler
+- **🎯 Kapittelbasert vurdering**: Hvert kapittel inneholder konkrete læringsmål og praktiske øvelser
+- **📋 Fremdriftssporing**: Ukentlig læringsplan med målbare resultater og sjekklister for gjennomføring
+- **❓ Vurderingsspørsmål**: Spørsmål for å kontrollere kunnskap i hvert kapittel, med profesjonelle resultater
+- **🛠️ Praktiske øvelser**: Praktiske aktiviteter med realistiske distribusjonsscenarioer og feilsøking
+- **📊 Ferdighetsprogresjon**: Tydelig progresjon fra grunnleggende konsepter til mønstre for virksomheter, med vekt på karriereutvikling
+- **🎓 Sertifiseringsrammeverk**: Resultater for faglig utvikling og system for anerkjennelse i fellesskapet
+- **⏱️ Tidslinjehåndtering**: Strukturert læringsplan over 10 uker med milepælvalidering
 
 ### [v3.1.0] - 2025-09-17
 
-#### Forbedrede Multi-Agent AI-løsninger
-**Denne versjonen forbedrer multi-agent detaljhandelløsningen med bedre agentnavn og forbedret dokumentasjon.**
+#### Forbedrede AI-løsninger med flere agenter
+**Denne versjonen forbedrer detaljhandelsløsningen med flere agenter gjennom tydeligere agentnavn og bedre dokumentasjon.**
 
 #### Endret
-- **Multi-Agent Terminologi**: Erstattet "Cora agent" med "Kundeagent" gjennom hele detaljhandels multi-agent-løsningen for klarere forståelse
-- **Agentarkitektur**: Oppdatert all dokumentasjon, ARM-maler og kodeeksempler til å bruke konsekvent "Kundeagent" navngivning
-- **Konfigurasjonseksempler**: Moderniserte agentkonfigurasjonsmønstre med oppdaterte navnekonvensjoner
-- **Dokumentasjonskonsistens**: Sikret at alle referanser bruker profesjonelle, beskrivende agentnavn
+- **Terminologi for agenter med flere agenter**: Erstattet «Cora agent» med «Customer agent» gjennom hele detaljhandelsløsningen med flere agenter for å gjøre den enklere å forstå
+- **Agentarkitektur**: Oppdatert all dokumentasjon, ARM-maler og kodeeksempler slik at de bruker det ensartede navnet «Customer agent»
+- **Konfigurasjonseksempler**: Moderniserte mønstre for agentkonfigurasjon med oppdaterte navnekonvensjoner
+- **Dokumentasjonskonsistens**: Sikret at alle referanser bruker profesjonelle og beskrivende agentnavn
 
 #### Forbedret
-- **ARM-malpakke**: Oppdatert retail-multiagent-arm-template med referanser til Kundeagent
-- **Arkitekturdiagrammer**: Oppfriskede Mermaid-diagrammer med oppdatert agentnavngivning
-- **Kodeeksempler**: Python-klasser og implementeringseksempler bruker nå KundeAgent-navn
-- **Miljøvariabler**: Oppdatert alle distribusjonsskript for å bruke CUSTOMER_AGENT_NAME konvensjoner
+- **ARM-malpakke**: Oppdatert retail-multiagent-arm-template med referanser til Customer agent
+- **Arkitekturdiagrammer**: Oppdaterte Mermaid-diagrammer med nye agentnavn
+- **Kodeeksempler**: Python-klasser og implementeringseksempler bruker nå navnet CustomerAgent
+- **Miljøvariabler**: Oppdaterte alle distribusjonsskript til å bruke CUSTOMER_AGENT_NAME konvensjoner
 
 #### Forbedret
-- **Utvikleropplevelse**: Klarere agentroller og ansvar i dokumentasjonen
-- **Produksjonsklarhet**: Bedre tilpasning til bedriftsnavnekonvensjoner
-- **Læringsmateriell**: Mer intuitiv agentnavngivning for pedagogiske formål
+- **Utvikleropplevelse**: Tydeligere agentroller og ansvarsområder i dokumentasjonen
+- **Klar for produksjon**: Bedre samsvar med navnekonvensjoner for virksomheter
+- **Læringsmateriell**: Mer intuitive agentnavn for læringsformål
 - **Malbrukervennlighet**: Forenklet forståelse av agentfunksjoner og distribusjonsmønstre
 
 #### Tekniske detaljer
-- Oppdaterte Mermaid-arkitekturdiagrammer med KundeAgent-referanser
-- Erstattet CoraAgent-klassenavn med KundeAgent i Python-eksempler
-- Endret ARM-malens JSON-konfigurasjoner til å bruke "customer" agent-type
+- Oppdaterte Mermaid-arkitekturdiagrammer med referanser til CustomerAgent
+- Erstattet klassenavnene CoraAgent med CustomerAgent i Python-eksempler
+- Endret ARM-malens JSON-konfigurasjoner slik at de bruker agenttypen «customer»
 - Oppdaterte miljøvariabler fra CORA_AGENT_* til CUSTOMER_AGENT_* mønstre
-- Oppfrisket alle distribusjonskommandoer og containerkonfigurasjoner
+- Oppdaterte alle distribusjonskommandoer og containerkonfigurasjoner
 
 ### [v3.0.0] - 2025-09-12
 
-#### Store endringer - AI-utviklerfokus og Microsoft Foundry-integrasjon
-**Denne versjonen forvandler depotet til en omfattende AI-fokusert læringsressurs med Microsoft Foundry-integrasjon.**
+#### Større endringer – AI-utviklerfokus og integrering med Microsoft Foundry
+**Denne versjonen gjør repositoriet til en omfattende, AI-fokusert læringsressurs med integrering av Microsoft Foundry.**
 
 #### Lagt til
-- **🤖 AI-Første Læringssti**: Fullstendig omstrukturering med prioritet på AI-utviklere og ingeniører
-- **Microsoft Foundry Integrasjonsveiledning**: Omfattende dokumentasjon for tilkobling av AZD med Microsoft Foundry-tjenester
-- **AI-modell Distribusjonsmønstre**: Detaljert guide som dekker modellvalg, konfigurasjon og produksjonsdistribusjonsstrategier
-- **AI Workshop Lab**: 2-3 timers praktisk workshop for konvertering av AI-applikasjoner til AZD-distribuerbare løsninger
-- **Produksjonens AI Beste Praksis**: Bedriftsklare mønstre for skalering, overvåking og sikring av AI-arbeidsmengder
-- **AI-Spesifikk Feilsøkingsveiledning**: Omfattende feilsøking for Microsoft Foundry Modeller, Cognitive Services og AI-distribusjonsproblemer
-- **AI Malgalleri**: Utvalgt samling av Microsoft Foundry-maler med kompleksitetsvurderinger
-- **Workshopmaterialer**: Komplett workshopstruktur med praktiske laboratorier og referansematerialer
+- **🤖 AI-først-læringsløp**: Fullstendig omstrukturering med prioritering av AI-utviklere og -ingeniører
+- **Veiledning for integrering med Microsoft Foundry**: Omfattende dokumentasjon om tilkobling av AZD til Microsoft Foundry-tjenester
+- **Mønstre for distribusjon av AI-modeller**: Detaljert veiledning om modellvalg, konfigurasjon og strategier for produksjonsdistribusjon
+- **AI-workshopøvelse**: Praktisk workshop på 2–3 timer om å konvertere AI-applikasjoner til løsninger som kan distribueres med AZD
+- **Anbefalte fremgangsmåter for AI i produksjon**: Mønstre for virksomheter som skal skalere, overvåke og sikre AI-arbeidsbelastninger
+- **AI-spesifikk feilsøkingsveiledning**: Omfattende feilsøking for Microsoft Foundry Models, Cognitive Services og problemer med AI-distribusjon
+- **AI-malgalleri**: Utvalgt samling av Microsoft Foundry-maler med kompleksitetsvurderinger
+- **Workshopmateriell**: Komplett workshopstruktur med praktiske laboratorieøvelser og referansemateriell
 
 #### Forbedret
-- **README-struktur**: AI-utviklerfokusert med 45 % fellesskapsinteresse fra Microsoft Foundry Discord
-- **Læringsstier**: Dedikert AI-utvikler-reise ved siden av tradisjonelle stier for studenter og DevOps-ingeniører
-- **Malanbefalinger**: Fremhevede AI-maler inkludert azure-search-openai-demo, contoso-chat og openai-chat-app-quickstart
-- **Fellesskapsintegrasjon**: Forbedret Discord-fellesskapsstøtte med AI-spesifikke kanaler og diskusjoner
+- **README-struktur**: AI-utviklerfokusert, med data om 45 % interesse fra fellesskapet på Microsoft Foundry Discord
+- **Læringsløp**: Eget læringsløp for AI-utviklere i tillegg til tradisjonelle løp for studenter og DevOps-ingeniører
+- **Malanbefalinger**: Utvalgte AI-maler, inkludert azure-search-openai-demo, contoso-chat og openai-chat-app-quickstart
+- **Integrering med fellesskapet**: Forbedret Discord-støtte fra fellesskapet med AI-spesifikke kanaler og diskusjoner
 
-#### Sikkerhets- og produksjonsfokus
-- **Administrerte identitetsmønstre**: AI-spesifikk autentisering og sikkerhetskonfigurasjoner
-- **Kostnadsoptimalisering**: Sporingssystem for tokenbruk og budsjettkontroller for AI-arbeidsmengder
-- **Distribusjon i flere regioner**: Strategier for global AI-applikasjonsdistribusjon
-- **Ytelsesovervåking**: AI-spesifikke måleparametere og Application Insights-integrasjon
+#### Fokus på sikkerhet og produksjon
+- **Mønstre for administrert identitet**: AI-spesifikke konfigurasjoner for autentisering og sikkerhet
+- **Kostnadsoptimalisering**: Sporing av tokenbruk og budsjettkontroller for AI-arbeidsbelastninger
+- **Distribusjon i flere regioner**: Strategier for global distribusjon av AI-applikasjoner
+- **Ytelsesovervåking**: AI-spesifikke måledata og integrering med Application Insights
 
 #### Dokumentasjonskvalitet
-- **Lineær kursstruktur**: Logisk progresjon fra nybegynner til avanserte AI-distribusjonsmønstre
-- **Validerte URL-er**: Alle eksterne depotlenker verifisert og tilgjengelige
-- **Fullstendig referanse**: Alle interne dokumentasjonslenker validert og funksjonelle
-- **Produksjonsklar**: Bedriftsdistribusjonsmønstre med ekte eksempler
+- **Lineær kursstruktur**: Logisk progresjon fra nybegynnernivå til avanserte mønstre for AI-distribusjon
+- **Validerte URL-er**: Alle eksterne lenker til repositorier er kontrollert og tilgjengelige
+- **Komplett referanseverk**: Alle interne dokumentasjonslenker er validert og fungerer
+- **Klar for produksjon**: Distribusjonsmønstre for virksomheter med eksempler fra virkeligheten
 
 ### [v2.0.0] - 2025-09-09
 
-#### Store endringer - Repositoriumomstrukturering og profesjonell forbedring
-**Denne versjonen representerer en betydelig overhaling av repositoriumets struktur og innholdspresentasjon.**
+#### Større endringer – omstrukturering av repositoriet og profesjonell oppgradering
+**Denne versjonen innebærer en betydelig overhaling av repositoriets struktur og innholdspresentasjon.**
 
 #### Lagt til
-- **Strukturert læringsrammeverk**: Alle dokumentasjonssider inkluderer nå introduksjon, læringsmål og læringsresultat-seksjoner
-- **Navigasjonssystem**: Lagt til Forrige/Neste leksjonslenker gjennom all dokumentasjon for styrt læringsprogresjon
-- **Studieveiledning**: Omfattende study-guide.md med læringsmål, praksisøvelser og vurderingsmateriell
-- **Profesjonell presentasjon**: Fjernet alle emoji-ikoner for bedre tilgjengelighet og profesjonelt utseende
-- **Forbedret innholdsstruktur**: Forbedret organisering og flyt av læringsmateriale
+- **Strukturert rammeverk for læring**: Alle dokumentasjonssider inneholder nå delene Innledning, Læringsmål og Læringsutbytte
+- **Navigasjonssystem**: Lagt til lenker til forrige/og neste leksjon i all dokumentasjon for å veilede læringsprogresjonen
+- **Studieveiledning**: Omfattende study-guide.md med læringsmål, praktiske øvelser og vurderingsmateriell
+- **Profesjonell presentasjon**: Fjernet alle emoji-ikoner for bedre tilgjengelighet og et mer profesjonelt uttrykk
+- **Forbedret innholdsstruktur**: Forbedret organisering og flyt i læringsmateriellet
 
 #### Endret
-- **Dokumentasjonsformat**: Standardisert all dokumentasjon med konsekvent læringsfokusert struktur
+- **Dokumentasjonsformat**: Standardisert all dokumentasjon med en ensartet, læringsfokusert struktur
 - **Navigasjonsflyt**: Implementert logisk progresjon gjennom alt læringsmateriell
-- **Innholdspresentasjon**: Fjernet dekorative elementer til fordel for klar, profesjonell formatering
-- **Lenkestruktur**: Oppdatert alle interne lenker til å støtte nytt navigasjonssystem
+- **Innholdspresentasjon**: Fjernet dekorative elementer til fordel for tydelig, profesjonell formatering
+- **Lenkestruktur**: Oppdatert alle interne lenker slik at de støtter det nye navigasjonssystemet
 
 #### Forbedret
-- **Tilgjengelighet**: Fjernet emoji-avhengigheter for bedre skjermleserkompatibilitet
-- **Profesjonelt utseende**: Ren, akademisk stil presentasjon egnet for bedriftslæring
-- **Læringsopplevelse**: Strukturert tilnærming med klare mål og resultater for hver leksjon
-- **Innholdsorganisasjon**: Bedre logisk flyt og forbindelse mellom relaterte temaer
+- **Tilgjengelighet**: Fjernet avhengigheten av emojier for bedre kompatibilitet med skjermlesere
+- **Profesjonelt uttrykk**: Ren presentasjon i akademisk stil, egnet for læring i virksomheter
+- **Læringsopplevelse**: Strukturert tilnærming med tydelige mål og resultater for hver leksjon
+- **Innholdsorganisering**: Bedre logisk flyt og sammenheng mellom relaterte emner
 
 ### [v1.0.0] - 2025-09-09
 
-#### Første utgave - Omfattende AZD læringsdepot
+#### Første utgivelse – omfattende AZD-læringsrepositorium
 
 #### Lagt til
-- **Kjerne-dokumentasjonsstruktur**
-  - Komplett kom-i-gang guide-serie
-  - Omfattende dokumentasjon for distribusjon og provisjonering
-  - Detaljerte ressurser for feilsøking og debugging
-  - Verktøy og prosedyrer for pre-distribusjonsvalidering
+- **Kjernestruktur for dokumentasjonen**
+  - Komplett serie med veiledninger for å komme i gang
+  - Omfattende dokumentasjon om distribusjon og klargjøring
+  - Detaljerte ressurser for feilsøking og veiledninger for debugging
+  - Verktøy og fremgangsmåter for validering før distribusjon
 
-- **Kom-i-gang modul**
-  - AZD Grunnleggende: Kjernestrukturer og terminologi
-  - Installasjonsguide: Plattformspesifikke oppsettinstruksjoner
-  - Konfigurasjonsguide: Miljøoppsett og autentisering
-  - Første prosjektveiledning: Steg-for-steg praktisk læring
+- **Kom i gang-modul**
+  - AZD-grunnleggende: Kjernebegreper og terminologi
+  - Installasjonsveiledning: Plattformspesifikke oppsettsinstruksjoner
+  - Konfigurasjonsveiledning: Miljøoppsett og autentisering
+  - Veiledning for første prosjekt: Praktisk læring trinn for trinn
 
-- **Distribusjon og provisjoneringsmodul**
-  - Distribusjonsguide: Fullstendig arbeidsflytdokumentasjon
-  - Provisjoneringsguide: Infrastruktur som kode med Bicep
-  - Beste praksis for produksjonsdistribusjoner
-  - Multitjenestearkitektur-mønstre
+- **Modul for distribusjon og klargjøring**
+  - Distribusjonsveiledning: Fullstendig dokumentasjon av arbeidsflyten
+  - Klargjøringsveiledning: Infrastruktur som kode med Bicep
+  - Anbefalte fremgangsmåter for produksjonsdistribusjoner
+  - Mønstre for arkitektur med flere tjenester
 
-- **Pre-distribusjonsvalideringsmodul**
-  - Kapasitetsplanlegging: Validering av Azure-ressursers tilgjengelighet
-  - SKU-valg: Omfattende veiledning for servicelag
-  - Forhåndssjekker: Automatiserte valideringsskript (PowerShell og Bash)
-  - Kostnadsberegning og budsjettplanleggingsverktøy
+- **Modul for validering før distribusjon**
+  - Kapasitetsplanlegging: Validering av tilgjengelighet for Azure-ressurser
+  - Valg av SKU: Omfattende veiledning om tjenestenivåer
+  - Kontroller før distribusjon: Automatiserte valideringsskript (PowerShell og Bash)
+  - Verktøy for kostnadsberegning og budsjettplanlegging
 
 - **Feilsøkingsmodul**
-  - Vanlige problemer: Hyppig forekommende problemer og løsninger
-  - Feilsøkingsguide: Systematiske feilsøkingsmetoder
-  - Avanserte diagnostiske teknikker og verktøy
+  - Vanlige problemer: Ofte forekommende problemer og løsninger
+  - Feilsøkingsveiledning: Systematiske metoder for feilsøking
+  - Avanserte diagnostiseringsteknikker og -verktøy
   - Ytelsesovervåking og optimalisering
 
 - **Ressurser og referanser**
-  - Kommando Jukselapp: Rask referanse for essensielle kommandoer
-  - Ordliste: Omfattende terminologi- og akronymdefinisjoner
-  - FAQ: Detaljerte svar på vanlige spørsmål
-  - Eksterne ressurslenker og fellesskapsforbindelser
+  - Huskeliste for kommandoer: Hurtigreferanse for viktige kommandoer
+  - Ordliste: Omfattende definisjoner av terminologi og forkortelser
+  - Vanlige spørsmål: Detaljerte svar på vanlige spørsmål
+  - Lenker til eksterne ressurser og tilknytning til fellesskap
 
 - **Eksempler og maler**
-  - Enkelt webapplikasjonseksempel
+  - Eksempel på enkel nettapplikasjon
   - Mal for distribusjon av statisk nettsted
-  - Container applikasjonskonfigurasjon
-  - Databaseintegrasjonsmønstre
-  - Mikrotjenestearkitektur-eksempler
-  - Serverløse funksjonsimplementeringer
+  - Konfigurasjon av containerapplikasjon
+  - Mønstre for databaseintegrering
+  - Eksempler på mikrotjenestearkitektur
+  - Implementeringer av serverløse funksjoner
 
 #### Funksjoner
-- **Multi-plattform støtte**: Installasjons- og konfigurasjonsguider for Windows, macOS og Linux
-- **Flere ferdighetsnivåer**: Innhold designet for studenter opp til profesjonelle utviklere
-- **Praktisk fokus**: Praktiske eksempler og virkelighetsnære scenarioer
-- **Omfattende dekning**: Fra grunnleggende konsepter til avanserte bedriftsmønstre
-- **Sikkerhetsfokus**: Beste sikkerhetspraksis integrert gjennom hele
-- **Kostnadsoptimalisering**: Veiledning for kostnadseffektive distribusjoner og ressursstyring
+- **Støtte for flere plattformer**: Installasjons- og konfigurasjonsveiledninger for Windows, macOS og Linux
+- **Flere ferdighetsnivåer**: Innhold utformet for alle, fra studenter til profesjonelle utviklere
+- **Praktisk fokus**: Praktiske eksempler og scenarioer fra virkeligheten
+- **Omfattende dekning**: Fra grunnleggende konsepter til avanserte mønstre for virksomheter
+- **Sikkerhet først**: Anbefalte fremgangsmåter for sikkerhet er integrert i hele materialet
+- **Kostnadsoptimalisering**: Veiledning for kostnadseffektive distribusjoner og ressursadministrasjon
 
 #### Dokumentasjonskvalitet
 - **Detaljerte kodeeksempler**: Praktiske, testede kodeeksempler
-- **Steg-for-steg instruksjoner**: Klare, handlingsrettede guider
-- **Omfattende feilbehandling**: Feilsøking for vanlige problemer
-- **Integrasjon av beste praksis**: Bransjestandarder og anbefalinger
-- **Versjonskompatibilitet**: Oppdatert med nyeste Azure-tjenester og azd-funksjoner
+- **Instruksjoner trinn for trinn**: Tydelig, handlingsrettet veiledning
+- **Omfattende feilhåndtering**: Feilsøking av vanlige problemer
+- **Integrering av anbefalte fremgangsmåter**: Bransjestandarder og anbefalinger
+- **Versjonskompatibilitet**: Oppdatert med de nyeste Azure-tjenestene og azd-funksjonene
 
 ## Planlagte fremtidige forbedringer
 
 ### Versjon 3.1.0 (Planlagt)
-#### AI Plattformutvidelse
-- **Multi-modell støtte**: Integrasjonsmønstre for Hugging Face, Azure Machine Learning og egne modeller
-- **AI Agent-rammeverk**: Maler for LangChain, Semantic Kernel og AutoGen distribusjoner
-- **Avanserte RAG-mønstre**: Vektor-databasealternativer utover Azure AI Search (Pinecone, Weaviate, osv.)
-- **AI Observability**: Forsterket overvåking av modellprestasjon, tokenbruk og responskvalitet
+#### Utvidelse av AI-plattformen
+- **Støtte for flere modeller**: Integreringsmønstre for Hugging Face, Azure Machine Learning og egendefinerte modeller
+- **Rammeverk for AI-agenter**: Maler for distribusjon av LangChain, Semantic Kernel og AutoGen
+- **Avanserte RAG-mønstre**: Alternativer for vektordatabaser utover Azure AI Search (Pinecone, Weaviate osv.)
+- **Observerbarhet for AI**: Forbedret overvåking av modellytelse, tokenbruk og svarkvalitet
 
 #### Utvikleropplevelse
-- **VS Code-utvidelse**: Integrert AZD + Microsoft Foundry utvikleropplevelse
-- **GitHub Copilot-integrasjon**: AI-assistert generering av AZD-maler
-- **Interaktive veiledninger**: Praktiske kodeøvelser med automatisert validering for AI-scenarioer
-- **Videoinnhold**: Supplerende videotutorials for visuelle lærende med fokus på AI-distribusjoner
+- **VS Code-utvidelse**: Integrert utviklingsopplevelse for AZD + Microsoft Foundry
+- **GitHub Copilot-integrering**: AI-assistert generering av AZD-maler
+- **Interaktive veiledninger**: Praktiske kodeøvelser med automatisk validering for AI-scenarioer
+- **Videoinnhold**: Supplerende videoveiledninger for visuelle lærende, med fokus på AI-distribusjoner
 
 ### Versjon 4.0.0 (Planlagt)
-#### Bedrifts-AI-mønstre
-- **Styringsrammeverk**: AI-modellstyring, samsvar og revisjonsspor
-- **Multi-leietaker AI**: Mønstre for å betjene flere kunder med isolerte AI-tjenester
-- **Edge AI-distribusjon**: Integrasjon med Azure IoT Edge og containerinstanser
-- **Hybrid Cloud AI**: Multi-cloud og hybrid distribusjonsmønstre for AI-arbeidsmengder
+#### Mønstre for AI i virksomheter
+- **Styringsrammeverk**: Styring av AI-modeller, samsvar og revisjonsspor
+- **AI med flere leietakere**: Mønstre for å betjene flere kunder med isolerte AI-tjenester
+- **AI-distribusjon ved kanten**: Integrering med Azure IoT Edge og containerinstanser
+- **AI i hybridsky**: Mønstre for distribusjon av AI-arbeidsbelastninger i flere skyer og hybridskyer
 
 #### Avanserte funksjoner
-- **AI Pipeline Automatisering**: MLOps-integrasjon med Azure Machine Learning pipelines
-- **Avansert sikkerhet**: Zero-trust mønstre, private endepunkter og avansert trusselbeskyttelse
-- **Ytelsesoptimalisering**: Avansert tuning og skaleringsstrategier for AI-applikasjoner med høy gjennomstrømning
-- **Global distribusjon**: Innholdsleverings- og edge-caching-mønstre for AI-applikasjoner
+- **Automatisering av AI-pipelines**: MLOps-integrering med Azure Machine Learning-pipelines
+- **Avansert sikkerhet**: Nulltillit-mønstre, private endepunkter og avansert trusselbeskyttelse
+- **Ytelsesoptimalisering**: Avanserte strategier for justering og skalering av AI-applikasjoner med høy gjennomstrømming
+- **Global distribusjon**: Mønstre for innholdsdistribusjon og hurtigbufring ved kanten for AI-applikasjoner
 
-### Versjon 3.0.0 (Planlagt) - Overtatt av gjeldende utgivelse
-#### Foreslåtte tillegg - Nå implementert i v3.0.0
-- ✅ **AI-Fokusert innhold**: Omfattende Microsoft Foundry-integrasjon (Fullført)
-- ✅ **Interaktive veiledninger**: Praktisk AI-workshop lab (Fullført)
-- ✅ **Avansert sikkerhetsmodul**: AI-spesifikke sikkerhetsmønstre (Fullført)
-- ✅ **Ytelsesoptimalisering**: AI-arbeidsbelastnings-tuning strategier (Fullført)
+### Versjon 3.0.0 (Planlagt) – Erstattet av gjeldende utgivelse
+#### Foreslåtte tillegg – nå implementert i v3.0.0
+- ✅ **AI-fokusert innhold**: Omfattende integrering med Microsoft Foundry (Fullført)
+- ✅ **Interaktive veiledninger**: Praktisk AI-workshopøvelse (Fullført)
+- ✅ **Modul for avansert sikkerhet**: AI-spesifikke sikkerhetsmønstre (Fullført)
+- ✅ **Ytelsesoptimalisering**: Strategier for optimalisering av AI-arbeidsbelastninger (Fullført)
 
-### Versjon 2.1.0 (Planlagt) - Delvis implementert i v3.0.0
-#### Mindre forbedringer - Noe fullført i gjeldende utgivelse
+### Versjon 2.1.0 (Planlagt) – Delvis implementert i v3.0.0
+#### Mindre forbedringer – noen fullført i gjeldende versjon
 - ✅ **Flere eksempler**: AI-fokuserte distribusjonsscenarioer (Fullført)
 - ✅ **Utvidet FAQ**: AI-spesifikke spørsmål og feilsøking (Fullført)
-- **Verktøyintegrasjon**: Forbedrede IDE- og editor-integrasjonsguider
-- ✅ **Overvåkningseksansjon**: AI-spesifikke overvåkings- og varslingsmønstre (Fullført)
+- **Verktøyintegrasjon**: Forbedrede veiledninger for IDE- og redigeringsprogramintegrasjon
+- ✅ **Utvidet overvåking**: AI-spesifikke mønstre for overvåking og varsling (Fullført)
 
-#### Fortsatt planlagt for fremtidig utgivelse
-- **Mobilvennlig dokumentasjon**: Responsivt design for mobil læring
-- **Offline-tilgang**: Nedlastbare dokumentasjonspakker
+#### Fortsatt planlagt for en fremtidig versjon
+- **Mobilvennlig dokumentasjon**: Responsivt design for læring på mobil
+- **Frakoblet tilgang**: Nedlastbare dokumentasjonspakker
 - **Forbedret IDE-integrasjon**: VS Code-utvidelse for AZD + AI-arbeidsflyter
-- **Fellesskapsdashbord**: Sanntids fellesskapsmålinger og bidragssporing
+- **Fellesskapsoversikt**: Sanntidsmålinger for fellesskapet og sporing av bidrag
 
 ## Bidra til endringsloggen
 
-### Rapportering av endringer
-Når du bidrar til dette depotet, vennligst sørg for at endringsloggoppføringer inkluderer:
+### Rapportere endringer
+Når du bidrar til dette repositoriet, må du sørge for at oppføringer i endringsloggen inneholder:
 
-1. **Versjonsnummer**: Følge semantisk versjonering (major.minor.patch)
+1. **Versjonsnummer**: I henhold til semantisk versjonering (major.minor.patch)
 2. **Dato**: Utgivelses- eller oppdateringsdato i formatet YYYY-MM-DD
-3. **Kategori**: Lagt til, Endret, Utdaterte, Fjernet, Fikset, Sikkerhet
-4. **Klar beskrivelse**: Konsis beskrivelse av hva som er endret
-5. **Påvirkningsvurdering**: Hvordan endringer påvirker eksisterende brukere
+3. **Kategori**: Lagt til, endret, foreldet, fjernet, rettet, sikkerhet
+4. **Tydelig beskrivelse**: Kort beskrivelse av hva som er endret
+5. **Konsekvensvurdering**: Hvordan endringene påvirker eksisterende brukere
 
 ### Endringskategorier
 
 #### Lagt til
-- Nye funksjoner, dokumentasjonsseksjoner eller kapabiliteter
+- Nye funksjoner, dokumentasjonsavsnitt eller muligheter
 - Nye eksempler, maler eller læringsressurser
-- Ytterligere verktøy, skript eller hjelpeprogrammer
+- Flere verktøy, skript eller hjelpeprogrammer
 
 #### Endret
 - Endringer i eksisterende funksjonalitet eller dokumentasjon
-- Oppdateringer for å forbedre klarhet eller nøyaktighet
+- Oppdateringer for å forbedre tydelighet eller nøyaktighet
 - Omstrukturering av innhold eller organisering
 
-#### Utdaterte
-- Funksjoner eller tilnærminger som fases ut
-- Dokumentasjonsseksjoner planlagt fjernet
-- Metoder som har bedre alternativer
+#### Foreldet
+- Funksjoner eller fremgangsmåter som fases ut
+- Dokumentasjonsavsnitt som skal fjernes
+- Metoder med bedre alternativer
 
 #### Fjernet
 - Funksjoner, dokumentasjon eller eksempler som ikke lenger er relevante
-- Utdatert informasjon eller utdaterte tilnærminger
-- Redundante eller konsoliderte innhold
+- Utdatert informasjon eller foreldede fremgangsmåter
+- Overflødig eller konsolidert innhold
 
-#### Fikset
-- Korrigeringer av feil i dokumentasjon eller kode
-- Løsning av rapporterte problemer eller feil
-- Forbedringer i nøyaktighet eller funksjonalitet
+#### Rettet
+- Rettelser av feil i dokumentasjon eller kode
+- Løsning av rapporterte saker eller problemer
+- Forbedringer av nøyaktighet eller funksjonalitet
 
 #### Sikkerhet
-- Sikkerhetsrelaterte forbedringer eller feilrettinger
-- Oppdateringer til sikkerhetsbeste praksis
+- Sikkerhetsrelaterte forbedringer eller rettelser
+- Oppdateringer av anbefalte sikkerhetsrutiner
 - Løsning av sikkerhetssårbarheter
 
 ### Retningslinjer for semantisk versjonering
 
 #### Hovedversjon (X.0.0)
-- Bruddendringer som krever brukerhandling
+- Endringer som medfører brudd og krever handling fra brukeren
 - Betydelig omstrukturering av innhold eller organisering
-- Endringer som endrer grunnleggende tilnærming eller metodikk
+- Endringer som påvirker den grunnleggende tilnærmingen eller metodikken
 
 #### Mindre versjon (X.Y.0)
-- Nye funksjoner eller innholds tillegg
+- Nye funksjoner eller nytt innhold
 - Forbedringer som opprettholder bakoverkompatibilitet
-- Ytterligere eksempler, verktøy eller ressurser
+- Flere eksempler, verktøy eller ressurser
 
-#### Patchversjon (X.Y.Z)
-- Feilrettinger og korreksjoner
+#### Oppdateringsversjon (X.Y.Z)
+- Feilrettinger og korrigeringer
 - Mindre forbedringer av eksisterende innhold
-- Avklaringer og små forbedringer
+- Presiseringer og små forbedringer
 
 ## Tilbakemeldinger og forslag fra fellesskapet
 
 Vi oppfordrer aktivt til tilbakemeldinger fra fellesskapet for å forbedre denne læringsressursen:
 
-### Hvordan gi tilbakemelding
-- **GitHub Issues**: Rapporter problemer eller foreslå forbedringer (AI-spesifikke problemer er velkomne)
-- **Discord-diskusjoner**: Del ideer og delta i Microsoft Foundry-fellesskapet
-- **Pull Requests**: Bidra med direkte forbedringer av innhold, spesielt AI-maler og veiledninger
-- **Microsoft Foundry Discord**: Delta i #Azure-kanalen for AZD + AI-diskusjoner
-- **Fellesskapsfora**: Delta i bredere Azure-utviklerdiskusjoner
+### Slik gir du tilbakemelding
+- **GitHub Issues**: Rapporter problemer eller foreslå forbedringer (AI-spesifikke saker er velkomne)
+- **Discord-diskusjoner**: Del ideer og engasjer deg i Microsoft Foundry-fellesskapet
+- **Pull-forespørsler**: Bidra med direkte forbedringer av innholdet, særlig AI-maler og veiledninger
+- **Microsoft Foundry Discord**: Delta i #Azure-kanalen for diskusjoner om AZD + AI
+- **Fellesskapsfora**: Delta i bredere diskusjoner for Azure-utviklere
 
 ### Tilbakemeldingskategorier
-- **Nøyaktighet for AI-innhold**: Korreksjoner til AI-tjenesteintegrering og distribusjonsinformasjon
-- **Læringsopplevelse**: Forslag til forbedret AI-utviklers læringsflyt
-- **Manglende AI-innhold**: Forespørsler om flere AI-maler, mønstre eller eksempler
+- **Nøyaktighet i AI-innhold**: Rettelser av informasjon om AI-tjenesteintegrasjon og distribusjon
+- **Læringsopplevelse**: Forslag til forbedring av læringsløpet for AI-utviklere
+- **Manglende AI-innhold**: Ønsker om flere AI-maler, mønstre eller eksempler
 - **Tilgjengelighet**: Forbedringer for ulike læringsbehov
-- **Integrering av AI-verktøy**: Forslag til bedre integrering i AI-utviklingsarbeidsflyt
-- **Produksjonsmønstre for AI**: Forespørsler om mønstre for AI-distribusjon i virksomhet
+- **Integrasjon av AI-verktøy**: Forslag til bedre integrasjon med arbeidsflyter for AI-utvikling
+- **AI-mønstre for produksjon**: Ønsker om mønstre for distribusjon av AI-løsninger i virksomheter
 
-### Forpliktelse til respons
-- **Respons på problemer**: Innen 48 timer for rapporterte problemer
-- **Funksjonsforespørsler**: Evaluering innen én uke
+### Forpliktelse til å svare
+- **Svar på saker**: Innen 48 timer for rapporterte problemer
+- **Funksjonsforespørsler**: Vurdering innen én uke
 - **Bidrag fra fellesskapet**: Gjennomgang innen én uke
-- **Sikkerhetsproblemer**: Umiddelbar prioritet med rask respons
+- **Sikkerhetssaker**: Umiddelbar prioritet med rask behandling
 
 ## Vedlikeholdsplan
 
 ### Regelmessige oppdateringer
-- **Månedlige vurderinger**: Nøyaktighet av innhold og validering av lenker
-- **Kvartalsvise oppdateringer**: Store innholdstillegg og forbedringer
-- **Halvårlige vurderinger**: Omfattende omstrukturering og forbedringer
-- **Årlige utgivelser**: Store versjonsoppdateringer med betydelige forbedringer
+- **Månedlige gjennomganger**: Kontroll av innholdets nøyaktighet og validering av lenker
+- **Kvartalsvise oppdateringer**: Større innholdstillegg og forbedringer
+- **Halvårlige gjennomganger**: Omfattende omstrukturering og forbedring
+- **Årlige utgivelser**: Oppdateringer av hovedversjonen med betydelige forbedringer
 
 ### Overvåking og kvalitetssikring
 - **Automatisert testing**: Regelmessig validering av kodeeksempler og lenker
-- **Integrering av tilbakemeldinger fra fellesskapet**: Regelmessig innarbeiding av brukers forslag
-- **Teknologiske oppdateringer**: Tilpasning til de nyeste Azure-tjenestene og azd-utgivelser
-- **Tilgjengelighetsrevisjoner**: Jevnlige vurderinger for inkluderende designprinsipper
+- **Integrering av tilbakemeldinger fra fellesskapet**: Regelmessig innarbeiding av brukerforslag
+- **Teknologiske oppdateringer**: Tilpasning til de nyeste Azure-tjenestene og azd-utgivelsene
+- **Tilgjengelighetsrevisjoner**: Regelmessig gjennomgang av prinsipper for inkluderende design
 
 ## Retningslinjer for versjonsstøtte
 
-### Støtte for gjeldende versjoner
+### Støtte for gjeldende versjon
 - **Nyeste hovedversjon**: Full støtte med regelmessige oppdateringer
-- **Forrige hovedversjon**: Sikkerhetsoppdateringer og kritiske feilrettinger i 12 måneder
-- **Arvede versjoner**: Kun fellesskapsstøtte, ingen offisielle oppdateringer
+- **Forrige hovedversjon**: Sikkerhetsoppdateringer og kritiske rettelser i 12 måneder
+- **Eldre versjoner**: Kun støtte fra fellesskapet, ingen offisielle oppdateringer
 
 ### Veiledning for migrering
-Når hovedversjoner slippes, tilbyr vi:
-- **Migreringsguider**: Trinnvise overgangsinstruksjoner
-- **Kompatibilitetsnotater**: Detaljer om bruddendringer
-- **Verktøystøtte**: Skript eller verktøy for å hjelpe med migrering
-- **Fellesskapsstøtte**: Dedikerte forum for migreringsspørsmål
+Når hovedversjoner utgis, tilbyr vi:
+- **Migreringsveiledninger**: Trinnvise instruksjoner for overgangen
+- **Kompatibilitetsmerknader**: Detaljer om endringer som medfører brudd
+- **Verktøystøtte**: Skript eller hjelpeprogrammer som bistår med migreringen
+- **Støtte fra fellesskapet**: Dedikerte fora for spørsmål om migrering
 
 ---
 
 **Navigasjon**
-- **Forrige leksjon**: [Studieguide](resources/study-guide.md)
-- **Neste leksjon**: Gå tilbake til [Hoved README](README.md)
+- **Forrige leksjon**: [Studieveiledning](resources/study-guide.md)
+- **Neste leksjon**: Gå tilbake til [Hoved-README](README.md)
 
-**Hold deg oppdatert**: Følg dette depotet for varsler om nyutgivelser og viktige oppdateringer til læringsmaterialet.
+**Hold deg oppdatert**: Følg dette repositoriet for å få varsler om nye utgivelser og viktige oppdateringer av læringsmateriellet.
 
 ---
 

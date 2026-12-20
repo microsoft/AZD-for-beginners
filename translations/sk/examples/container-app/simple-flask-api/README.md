@@ -27,13 +27,13 @@ vyžaduje zdieľané trvalé úložisko. API nemá autentifikáciu ani autorizá
 
 ## Predpoklady
 
-- [Aktuálne stabilný azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (v čase recenzie vydaná verzia: 1.37.2).
+- [Aktuálna stabilná verzia azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (overené vydanie v čase kontroly, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) na overenie.
-- Docker s bežiacim démonom; je potrebný na predvolené lokálne zostavenie obrazu.
-- Azure predplatné, oprávnenia na vytváranie zdrojov a regionálny kvóta Container Apps.
-- Bash pre príkazy nižšie (alebo ekvivalent PowerShell).
-- Python 3.11 pre voliteľný lokálny vývoj.
+- Docker so spusteným démonom; je potrebný na predvolené lokálne zostavenie obrazu.
+- Predplatné Azure, povolenia na vytváranie prostriedkov a priraďovanie rolí a regionálna kvóta pre Container Apps.
+- Bash pre nasledujúce príkazy (alebo ekvivalentný PowerShell).
+- Python 3.15 na voliteľný lokálny vývoj.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Počiatočné provisionovanie používa verejný hello-world obraz počúvajúci
 nasadenie služby, čo prepína obraz, vstup a sondy na port 8000.
 Neodstraňujte tieto parametre nasadenia.
 
+Pre integráciu zostávajú hlavné vstupy Bicep `environmentName`, `location`,
+a voliteľné `apiImage`. `main.parameters.json` ich viaže na `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, a `SERVICE_API_IMAGE_NAME` (so záložným riešením bootstrapu).
+Nasadenie služby využíva hlavné výstupy `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, a `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Použite `API_NAME`, `API_ENDPOINT`, a `AZURE_RESOURCE_GROUP` na overenie.
+Nie sú potrebné žiadne nové poverenia ani parametre zriaďovania dodané používateľom.
+
 ## Overenie CRUD
 
 Spustite nasledujúce postupne, kým zostáva aktívna tá istá replika:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Úspech: POST 201, čítanie/PUT 200, DELETE 204 bez tela, potom chýbajúca položka 404.
-Zle vytvorený/neobjektový JSON alebo prázdne meno vracia 400.
-Ak položka zmizne medzi požiadavkami, skontrolujte reštart alebo škálovanie na nulu;
-toto je zámerné obmedzenie v pamäti, nie perzistencia.
+Úspech: POST 201, čítania/PUT 200, DELETE 204 bez tela, potom chýbajúca položka 404.
+Chybne naformátovaný/neobjektový JSON, prázdne/meno, ktoré nie je reťazcom, alebo opis, ktorý nie je reťazcom
+vracia 400. Neplatné požiadavky nevytvárajú ani nemenia položky.
+Ak položka medzi požiadavkami zmizne, skontrolujte, či nedošlo k reštartu alebo škálovaniu na nulu;
+ide o zámerné obmedzenie ukladania v pamäti, nie o perzistenciu.
 
 | Koncový bod | Metódy |
 |---|---|
@@ -115,6 +124,12 @@ používajte Container Apps/Log Analytics pre stdout logy.
 Upravte `infra/app/api.bicep` pre CPU/pamäť, limity replík alebo škálovacie pravidlá, potom
 spustite `azd up`. Predvolené sú 0.5 vCPU, 1 GiB, minimálne 0 / maximálne 1 replika a
 HTTP práh 50 súbežných požiadaviek. Škálovanie na nulu môže pridať oneskorenie pri studenom štarte.
+
+Heslá správcu registra sú zakázané. Aplikácia sťahuje súkromné obrazy pomocou svojej
+vlastnej spravovanej identity a priradenia s rozsahom obmedzeným na register `AcrPull` priradenie. Ponechajte identitu
+a priradenie roly spolu s modulom aplikácie, keď budete upravovať tento príklad.
+Názvy prostredí sú obmedzené na 25 znakov, aby sa vygenerovaný názov aplikácie zmestil do
+32-znakového limitu služby Container Apps.
 
 Ľubovoľné `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` alebo
 Hodnoty `SCALE_TO_ZERO_TIMEOUT` **nie sú prepojené s touto šablónou alebo aplikáciou**.
@@ -144,6 +159,7 @@ Zo zložky s príkladom:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Alebo vytvorte a spustite skutočný image:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Očakávaný výsledok testov zdrojového kódu: päť testov prejde. Pokrývajú CRUD, nesprávne formovaný JSON,
+neplatný vstup bez zmien, kontrolu stavu a chýbajúce trasy. Obraz beží ako
+používateľ bez oprávnení root s jedným workerom Gunicorn; nezvyšujte počet workerov bez nahradenia slovníka viazaného na proces. Pozrite si
+sprievodcu [verziami a testovaním HTTP](../README.md#versions-and-local-regression-checks)
+pre pevne určené vydania, oficiálne referencie, konfiguráciu zrkadiel a testy v skutočných kontajneroch.
 
 Pri zmenách iba v kóde po prvom nasadení spustite `azd deploy api`.
 Pri zmenách v Bicep spustite `azd up` na nové vytvorenie a nasadenie.

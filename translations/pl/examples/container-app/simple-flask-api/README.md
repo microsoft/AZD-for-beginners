@@ -27,13 +27,13 @@ wymaga współdzielonego trwałego magazynu. API nie ma uwierzytelniania ani aut
 
 ## Wymagania wstępne
 
-- [Obecna stabilna wersja azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (wydanie opublikowane w czasie recenzji: 1.37.2).
+- [Aktualna stabilna wersja azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (wersja zweryfikowana w czasie przeglądu, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) do weryfikacji.
-- Docker z uruchomionym demonem; wymagany do domyślnego lokalnego budowania obrazu.
-- Subskrypcja Azure, uprawnienia do tworzenia zasobów oraz regionalny limit Container Apps.
+- Docker z uruchomionym demonem; jest wymagany do domyślnego lokalnego kompilowania obrazu.
+- Subskrypcja platformy Azure, uprawnienia do tworzenia zasobów i przypisywania ról oraz regionalny limit przydziału Container Apps.
 - Bash do poniższych poleceń (lub równoważny PowerShell).
-- Python 3.11 do opcjonalnego lokalnego rozwoju.
+- Python 3.15 do opcjonalnego programowania lokalnego.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Początkowe provisionowanie używa publicznego obrazu hello-world nasłuchujące
 wdrożenia usługi, co przełącza obraz, ingress i sondy na port 8000.
 Nie usuwaj tych parametrów wdrożenia.
 
+Na potrzeby integracji główne dane wejściowe Bicep pozostają `environmentName`, `location`,
+oraz opcjonalne `apiImage`. `main.parameters.json` powiązuje je z `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, a `SERVICE_API_IMAGE_NAME` (z awaryjnym rozwiązaniem bootstrapowym).
+Wdrożenie usługi wykorzystuje główne dane wyjściowe `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, a `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Użyj `API_NAME`, `API_ENDPOINT`, oraz `AZURE_RESOURCE_GROUP` do weryfikacji.
+Nie są wymagane żadne nowe dane uwierzytelniające ani parametry aprowizacji podawane przez użytkownika.
+
 ## Weryfikacja CRUD
 
 Uruchom następujące polecenia kolejno, gdy ta sama replika pozostaje aktywna:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Sukces: POST 201, odczyt/PUT 200, DELETE 204 bez ciała, potem brakujący element 404.
-Niepoprawny/nieobiektowy JSON lub pusta nazwa zwraca 400.
-Jeśli element znika między zapytaniami, sprawdź czy nie było restartu lub skalowania do zera;
-to celowe ograniczenie pamięci ulotnej, nie trwałość danych.
+Sukces: POST 201, odczyty/PUT 200, DELETE 204 bez treści, a następnie brakujący element 404.
+Nieprawidłowy/JSON niebędący obiektem, pusta/nazwa niebędąca ciągiem znaków lub opis niebędący ciągiem znaków
+powodują błąd 400. Nieprawidłowe żądania nie tworzą ani nie modyfikują elementów.
+Jeśli element zniknie między żądaniami, sprawdź, czy nie nastąpił restart lub skalowanie do zera;
+to celowe ograniczenie wynikające z przechowywania danych w pamięci, a nie z ich trwałego zapisu.
 
 | Endpoint | Metody |
 |---|---|
@@ -115,6 +124,12 @@ użyj Container Apps/Log Analytics do logów stdout.
 Edytuj `infra/app/api.bicep` dla CPU/pamięci, limitów replik lub reguł skalowania, następnie
 uruchom `azd up`. Domyślnie 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika i
 próg HTTP 50 równoczesnych zapytań. Skalowanie do zera może powodować opóźnienie na zimny start.
+
+Hasła administratora rejestru są wyłączone. Aplikacja pobiera prywatne obrazy, używając
+własnej tożsamości zarządzanej i `AcrPull` przypisania o zakresie ograniczonym do rejestru. Zachowaj tożsamość
+i przypisanie roli w module aplikacji podczas dostosowywania tego przykładu.
+Nazwy środowisk są ograniczone do 25 znaków, aby wygenerowana nazwa aplikacji mieściła się w
+32-znakowym limicie Container Apps.
 
 Dowolne `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` lub
 Wartości `SCALE_TO_ZERO_TIMEOUT` **nie są powiązane z tym szablonem ani aplikacją**.
@@ -144,6 +159,7 @@ Z tego katalogu przykładu:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Lub zbuduj i uruchom faktyczny obraz:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Oczekiwany wynik testów źródłowych: pięć testów przechodzi. Obejmują CRUD, nieprawidłowy JSON,
+nieprawidłowe dane wejściowe bez modyfikacji, kontrolę stanu i brakujące trasy. Obraz działa jako
+użytkownik inny niż root z jednym workerem Gunicorna; nie zwiększaj liczby workerów bez zastąpienia
+słownika lokalnego dla procesu. Zobacz [przewodnik po wersjach i testach HTTP](../README.md#versions-and-local-regression-checks)
+z przypiętymi wydaniami, oficjalnymi odwołaniami, konfiguracją mirrorów i testami w rzeczywistym kontenerze.
 
 Dla zmian tylko w kodzie po pierwszym wdrożeniu uruchom `azd deploy api`.
 Dla zmian w Bicep uruchom `azd up`, aby ponownie przygotować i wdrożyć.

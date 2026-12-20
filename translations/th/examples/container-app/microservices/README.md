@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 แคตตาล็อกผลิตภัณฑ์ประกอบด้วยผลิตภัณฑ์คงที่ห้ารายการในหน่วยความจำ ไม่มี **ตัวจัดการ POST,  
@@ -26,13 +26,12 @@ PUT, หรือ DELETE**, ไม่มีฐานข้อมูล, Service 
 โค้ด C# หรือ Go นั่นเป็นแนวคิดพัฒนาต่อไปในอนาคต ไม่ใช่ฟีเจอร์ที่รวมอยู่ในนี้  
 เกตเวย์ไม่ได้ทำการตรวจสอบผู้ใช้; การเข้าถึงภายในไม่ใช่ตัวแทนของการอนุญาตการใช้งานแอปพลิเคชัน  
 
-
 ## สิ่งที่ต้องมี
 
-ทำ [single Flask API](../../../../../examples/container-app/simple-flask-api) ให้เสร็จก่อน  
-ติดตั้ง azd ที่เสถียรเวอร์ชันล่าสุด (เวอร์ชันที่เผยแพร่ในเวลาทบทวน: 1.37.2), Azure CLI,  
-และ Docker พร้อม daemon ที่กำลังทำงาน คุณต้องมีบัญชี Azure, สิทธิ์สร้างทรัพยากร,  
-และโควต้าภูมิภาคสำหรับ Container Apps  
+ทำ [API Flask แบบเดี่ยว](../../../../../examples/container-app/simple-flask-api) ให้เสร็จก่อน
+ติดตั้ง azd รุ่นเสถียรปัจจุบัน (รุ่นที่ผ่านการตรวจสอบเมื่อ 2026-12-10: 1.40.1), Azure CLI,
+และ Docker ที่มี daemon ทำงานอยู่ คุณต้องมีการสมัครใช้งาน Azure และสิทธิ์ในการสร้างทรัพยากร
+และกำหนดบทบาท รวมถึงโควตาระดับภูมิภาคของ Container Apps
 
 ```bash
 azd version
@@ -72,6 +71,16 @@ curl -i "${GATEWAY_URL}/api/products/999"
 และไฟล์พารามิเตอร์จะถูกแทนที่ด้วยภาพที่สร้างขึ้นและพอร์ต/โพรบของแอปในระหว่าง
 `azd deploy` พารามิเตอร์หลักจะเก็บรักษาชื่อภาพที่เผยแพร่ไว้สำหรับการจัดเตรียมในภายหลัง
 
+สำหรับการผสานรวม อินพุตหลักยังคงเป็น `environmentName`, `location`,
+`apiGatewayImage`, และ `productServiceImage`. ค่าอิมเมจจะผูกกับ
+`SERVICE_API_GATEWAY_IMAGE_NAME` และ `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+พารามิเตอร์บริการใช้ `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, และ `PRODUCT_SERVICE_HOST` เป็นเอาต์พุต ปลายทางรีจิสทรี
+คือ `AZURE_CONTAINER_REGISTRY_ENDPOINT`; ส่วนปลายทางการตรวจสอบสาธารณะคือ
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` เป็น URL HTTPS ภายใน
+ไม่มีข้อมูลรับรองหรือพารามิเตอร์การจัดเตรียมระบบใหม่ที่ผู้ใช้ระบุ
+
 ## บริการและเครือข่าย
 
 | บริการ | จุดสิ้นสุดที่เปิดเผย | ทรัพยากรเริ่มต้น |
@@ -85,9 +94,11 @@ Product ingress มี `external: false` และ `allowInsecure: false` Bicep 
 **ชื่อแอป Container App จริง** ไม่ใช่คีย์บริการเชิงตรรกะ `product-service`
 อย่าพยายามเรียก URL ภายในโดยตรงจากแล็ปท็อปของคุณ
 
-Gateway มีการหมดเวลาห้าวินาทีสำหรับการเรียก product ID ที่ขาดหายจะ
-ส่งต่อเป็น 404; ขัดข้องในการขนส่ง/ข้อผิดพลาดแบ็คเอนด์อื่นๆ ส่งคืน 503 Gateway
-`/health` ตรวจสอบเฉพาะ gateway ไม่ใช่ความพร้อมใช้งานของแบ็คเอนด์
+เกตเวย์กำหนด timeout ห้าวินาทีสำหรับการเรียกใช้ผลิตภัณฑ์ รหัสผลิตภัณฑ์ที่ไม่มีอยู่
+จะส่งต่อเป็น 404; ความล้มเหลวในการรับส่งข้อมูล/ความล้มเหลวของแบ็กเอนด์ประเภทอื่นจะส่งกลับ 503 เกตเวย์
+`/health` ตรวจสอบเฉพาะเกตเวย์ ไม่ได้ตรวจสอบความพร้อมใช้งานของแบ็กเอนด์
+การตอบกลับจะไม่เปิดเผยที่อยู่แบ็กเอนด์หรือรายละเอียดข้อยกเว้น JSON ที่มีรูปแบบไม่ถูกต้อง
+จะส่งกลับ 400, เนื้อหา JSON ที่มีขนาดใหญ่เกินไปจะส่งกลับ 413 และเส้นทางที่ไม่รู้จักจะส่งกลับ JSON 404
 
 ## ไฟล์และการกำหนดค่า
 
@@ -102,7 +113,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +128,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-รูปภาพ Node ใช้ Node 22; รูปภาพ Python ใช้ Python 3.11 ทั้งสองเชื่อมต่อกับ
-`0.0.0.0` Ingress/โพรบใช้พอร์ต 8080 (gateway) และ 8000 (product) ตามลำดับ
+อิมเมจ Node ใช้ Node 26 LTS; อิมเมจ Python ใช้ Python 3.15 ซึ่งตรงตามข้อกำหนดของ
+Microsoft OpenTelemetry 1.6.0 `Python >=3.10` ซึ่งทั้งสองทำงานในฐานะผู้ใช้ที่ไม่ใช่ root และผูกกับ
+`0.0.0.0`. โพรบ Ingress/ใช้พอร์ต 8080 (เกตเวย์) และ 8000 (ผลิตภัณฑ์), ตามลำดับ
+การดึงอิมเมจส่วนตัวใช้ managed identity แยกกัน โดยกำหนดขอบเขตไว้ที่รีจิสทรี `AcrPull`,
+ไม่ใช่รหัสผ่านผู้ดูแลระบบรีจิสทรี บัญชีผู้ดูแลระบบรีจิสทรีถูกปิดใช้งาน
+
+สำหรับการทดสอบรีเกรสชันของซอร์ส ให้ใช้ Python 3.15 และ Node.js 26.12.1 หรือเวอร์ชัน 26.x ที่ใหม่กว่าในเครื่องของคุณ:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+ผลที่คาดหวัง: การทดสอบผลิตภัณฑ์หกรายการและผลการทดสอบ Node แปดรายการผ่าน การทดสอบ Gateway
+ทดสอบแบ็กเอนด์สำหรับทดสอบในเครื่อง รวมถึงกรณีหมดเวลา การตัดการเชื่อมต่อ ข้อผิดพลาด 500 จากแบ็กเอนด์
+ข้อผิดพลาด 404, ID ที่ไม่ถูกต้อง, JSON ที่มีรูปแบบไม่ถูกต้อง และอินพุตที่มีขนาดใหญ่เกินไป การทดสอบเหล่านี้ไม่ต้องใช้
+ข้อมูลรับรอง Azure การทดสอบการถดถอยของ telemetry ที่เปิดใช้งานยังทดสอบ SDK จริงใน
+โปรเซสใหม่ โดยบันทึก spans ไว้ในเครื่องแทนการส่งไปยัง Azure
+ดู [คู่มือการทดสอบเวอร์ชันและ HTTP](../README.md#versions-and-local-regression-checks)
+สำหรับรุ่นเสถียรที่แน่นอน แหล่งที่มาอย่างเป็นทางการ และอาร์กิวเมนต์สำหรับบิลด์ที่ใช้ package mirror ซึ่งเป็นตัวเลือกเสริม
 
 ## การพัฒนาในเครื่องด้วย Docker
 
@@ -129,9 +163,10 @@ azd deploy api-gateway
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +186,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` เปิดมุมมองพอร์ทัล; ไม่สตรีมบันทึกเทอร์มินัล
-SDK Node รวบรวมคำขอ/การพึ่งพาของ gateway Python `AzureLogHandler`
-ส่งออก **ร่องรอยบันทึก** ไม่ใช่คำขอ Flask อัตโนมัติ การพึ่งพา SQL หรือร่องรอย
-แบบกระจายเต็มรูปแบบ OpenCensus เป็น SDK เก่า; ควรใช้ Azure Monitor OpenTelemetry
-เมื่อขยายตัวอย่างนี้
+`azd monitor --logs` เปิดมุมมองพอร์ทัล แต่ไม่ได้สตรีมบันทึกเทอร์มินัล
+Node SDK ต้องเริ่มทำงาน **ก่อนโหลด Express และ Axios**. Application
+Insights 3.17.1 รองรับ runtime Node.js 26.15.0 ที่ผ่านการทดสอบ (engine ของ Node 26
+มีช่วงเวอร์ชันเป็น `^26.12.1`). การกำหนด overrides ของ npm จงใจคง exporter ไว้ที่
+`1.0.0-beta.47`, ซึ่งตรงกับ dependency ของ Azure Monitor 1.21.0 และ OpenTelemetry API
+ที่ `1.9.1`, ซึ่งอยู่ในช่วง peer ของ SDK 2.x ส่วน Exporter `beta.48` นำเข้า dependencies ของ SDK 3.x; การอนุญาตให้ API ทั้งสองรุ่นอยู่ในกราฟนี้ทำให้เกิดการลงทะเบียน
+ผิดพลาดและตัวให้บริการ tracer แบบ no-op
+คงข้อจำกัดด้านความเข้ากันได้นี้ไว้จนกว่า
+การอัปเดต SDK จะผ่านการทดสอบ regression ของ telemetry ที่เปิดใช้งาน
+การ override HTTP instrumentation กำหนดเวอร์ชันของ `@opentelemetry/instrumentation-http` เป็นเวอร์ชัน
+`0.222.0` เพื่อแก้ไข [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+รุ่นนี้ปกปิดพารามิเตอร์ query ที่ทราบว่าอ่อนไหว เช่น URL ที่ลงนามซึ่งมี
+ข้อมูลรับรอง โดยนำออกจาก span ของคำขอขาเข้า การทดสอบ regression ของ telemetry ตรวจสอบการปกปิดนี้
+โดยยังคงพารามิเตอร์ query ที่ไม่อ่อนไหวไว้
+
+SDK ของ Node รวบรวมคำขอจากเกตเวย์/และ dependency ต่าง ๆ Python ใช้
+`microsoft-opentelemetry` distro ที่รองรับ ไม่ใช่ OpenCensus ที่เลิกใช้แล้ว ก่อนสร้าง Flask
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+จะกำหนดค่าการตรวจวัดคำขอ Flask โดยอัตโนมัติ รวมถึงการตรวจวัด dependency ที่รองรับ
+และบันทึกของแอปพลิเคชัน ให้นำเข้า `Flask` **หลังจาก** การเรียกนั้น:
+ตัว instrumentor จะแทนที่ `flask.Flask`, ดังนั้นการนำเข้าก่อนหน้า `from flask import Flask`
+จะคงคลาสที่ไม่ได้รับการติดตั้งเครื่องมือไว้ แม้ว่าการบันทึกและ dependency ของ HTTP จะทำงานได้ก็ตาม
+distro จะอ่านค่า
+`APPLICATIONINSIGHTS_CONNECTION_STRING` จาก environment ซึ่งถูกแทรกเป็น
+secret ของ Container Apps โดย Bicep จะไม่มีการเริ่ม telemetry exporter เมื่อไม่มีค่านั้น
+ดังนั้นการทดสอบในเครื่องจึงทำงานได้โดยไม่เชื่อมต่อเครือข่าย การตรวจวัดของ Node และ Python ควร
+ส่งต่อ trace context มาตรฐาน ส่วนการรับข้อมูลเข้า Azure และการเชื่อมโยงข้ามบริการ
+ยังต้องตรวจสอบในการปรับใช้
+
+สแปน HTTP SERVER ขาเข้าควรถูกบันทึกลงใน `requests`; ส่วนสแปน HTTP CLIENT ขาออก
+สแปนจะถูกบันทึกลงใน `dependencies`. Python `logger.info` ข้อความจะถูกบันทึกลงใน `traces`,
+ไม่ใช่ `requests`, แม้ข้อความจะระบุว่า “Request” ก็ตาม ส่วน Gateway `console.log`
+ข้อความยังคงเป็นบันทึก stdout; telemetry ของคอนโซลไม่ได้เปิดใช้งาน การสุ่มตัวอย่างและ
+ความล่าช้าในการนำเข้าข้อมูลทำให้จำนวนแถวในตารางเหล่านี้อาจไม่เท่ากัน
+รันไทม์ที่ไม่ได้กำหนดค่า `OTEL_SERVICE_NAME` จะสร้าง role สำรอง เช่น
+`unknown_service:python3.15`; เพียงเท่านี้ไม่ได้หมายความว่าการติดตามคำขอมีปัญหา
+ขณะนี้ตัวแปรรันไทม์ดังกล่าวไม่ได้ถูกเพิ่มเข้ามาโดย Bicep หรือแมปมาจาก azd env
 
 ใน Application Insights Logs สร้างคำขอและตรวจสอบ:
 
@@ -234,20 +301,24 @@ curl --fail-with-body http://localhost:8080/api/products
 [เครื่องคำนวณราคา Azure](https://azure.microsoft.com/pricing/calculator/).
 ลบทรัพยากรการเรียนรู้ทันที
 
-งานในสภาพแวดล้อมการผลิตรวมถึงการพิสูจน์ตัวตน/การอนุญาต, ตัวตนที่มีการจัดการแบบกำหนดขอบเขต,
-ข้อมูลถาวร, การตรวจสอบข้อมูลนำเข้า/ตอบกลับ, เครื่องมือสังเกตการณ์ที่รองรับ,
-การทดสอบภาระ/ข้อผิดพลาด, CI/CD, การแจ้งเตือน และกระบวนการกู้คืน เพิ่มบริการคำสั่งซื้อ,
-คิว หรือฐานข้อมูลเป็นงานดำเนินการแยกต่างหาก ไม่ใช่แบบฝึกหัดที่เสร็จสมบูรณ์หรือฟีเจอร์ที่มีอยู่แล้วที่นี่
-
+งานสำหรับใช้งานจริงครอบคลุมการยืนยันตัวตน/การอนุญาต การจัดการตัวตนที่มีขอบเขต
+ข้อมูลถาวร การตรวจสอบอินพุต/การตรวจสอบคำตอบกลับ การยืนยันความสามารถในการสังเกตระบบ
+โหลด/การทดสอบความล้มเหลว CI/CD การแจ้งเตือน และขั้นตอนการกู้คืน การเพิ่มระบบสั่งซื้อ
+บริการ คิว หรือฐานข้อมูลเป็นงานพัฒนาแยกต่างหาก ไม่ใช่สิ่งที่ทำเสร็จแล้ว
+แบบฝึกหัดหรือฟีเจอร์ที่มีให้ใช้งานอยู่แล้วที่นี่
 
 ## การแก้ไขปัญหาและการล้างข้อมูล
 
-- **ไม่พบภาพในระหว่างการจัดเตรียมครั้งแรก:** bootstrap ควรใช้ภาพสาธารณะ;
-  ตรวจสอบค่าพารามิเตอร์ภาพหลักเริ่มต้นและการแมปโมดูลการติดตั้ง
-- **ผลิตภัณฑ์ 503:** ตรวจสอบบันทึกผลิตภัณฑ์, การแก้ไขภาพ และ URL HTTPS ภายในที่ถูกฉีดเข้ามา
-- **เส้นทาง 404 ไม่คาดคิด:** API ผลิตภัณฑ์เป็นแบบอ่านอย่างเดียว; ตรวจสอบเส้นทาง ไม่ใช่ตัวจัดการ CRUD ที่ไม่มีอยู่
-- **ไม่มีข้อมูลโทรเลข:** ตรวจสอบสายการเชื่อมต่อ runtime โดยไม่เปิดเผยและ
-  อนุญาตให้มีความล่าช้าในการบันทึก ตารางคำขอ Python ไม่ถูกเติมข้อมูลโดยตัวจัดการบันทึกของมัน
+- **ไม่พบอิมเมจระหว่างการจัดเตรียมครั้งแรก:** การบูตสแตรปควรใช้อิมเมจสาธารณะ;
+  ตรวจสอบค่าเริ่มต้นของพารามิเตอร์อิมเมจหลักและการแมปของโมดูลการติดตั้งใช้งาน
+- **ผลิตภัณฑ์ 503 รายการ:** ตรวจสอบบันทึกของผลิตภัณฑ์ รุ่นของอิมเมจ และ URL HTTPS ภายในที่แทรกเข้ามา
+- **404 เส้นทางที่ไม่คาดคิด:** API ของผลิตภัณฑ์เป็นแบบอ่านอย่างเดียว ให้ตรวจสอบเส้นทาง ไม่ใช่ตัวจัดการ CRUD ที่ไม่มีอยู่
+- **ไม่มีข้อมูลเทเลเมทรี:** ตรวจสอบสตริงการเชื่อมต่อขณะรันโดยไม่เปิดเผยค่า และ
+  เผื่อเวลาสำหรับการนำเข้าข้อมูลล่าช้า ยืนยันว่าตัวแปรสภาพแวดล้อมของสตริงการเชื่อมต่อ
+  มีอยู่ก่อนเริ่มต้นระบบ; การรันในเครื่องตั้งใจปิดใช้เทเลเมทรีไว้
+  เริ่มต้น SDK ก่อนนำเข้าเฟรมเวิร์ก และติดตั้งไฟล์ล็อกที่คอมมิตไว้
+  ด้วย `npm ci`; API ของ OpenTelemetry ต่างรุ่นกันอาจปิดใช้
+  Node provider ได้โดยไม่แจ้งให้ทราบ การบันทึก trace เพียงอย่างเดียวไม่ได้ยืนยันว่ามีการเก็บข้อมูล instrumentation ของคำขอ Flask
 
 จากไดเรกทอรีตัวอย่างนี้:
 

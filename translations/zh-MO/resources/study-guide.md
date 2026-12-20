@@ -1,295 +1,315 @@
-# 學習指南 - 全面學習目標
+# 學習指南－全面學習目標
 
-<strong>學習路徑導航</strong>
-- **📚 課程首頁**: [AZD 新手入門](../README.md)
-- **📖 開始學習**: [第一章：基礎與快速入門](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 進度追蹤**: [課程完成狀況](../README.md#-course-completion--certification)
+<strong>學習路徑導覽</strong>
+- **📚 課程首頁**: [AZD 初學者指南](../README.md)
+- **📖 開始學習**: [第 1 章：基礎與快速入門](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 進度追蹤**: [課程完成度](../README.md#-course-completion--certification)
 
 ## 簡介
 
-本全面學習指南提供結構化的學習目標、核心概念、實作練習及評量素材，協助您精通 Azure Developer CLI（azd）。使用此指南追蹤您的進度，確保您已涵蓋所有重要主題。
+本全面學習指南提供有系統的學習目標、核心概念、練習及評估材料，協助你掌握 Azure Developer CLI (azd)。使用本指南追蹤進度，並確保已涵蓋所有必要主題。
 
 ## 學習目標
 
-完成本學習指南後，您將能夠：
-- 掌握 Azure Developer CLI 的所有基本及進階概念
-- 發展部署及管理 Azure 應用程式的實務技能
-- 培養故障排除及部署優化的信心
-- 理解生產就緒的部署實務與安全考量
+完成本學習指南後，你將能夠：
+- 掌握 Azure Developer CLI 的所有基礎及進階概念
+- 培養部署及管理 Azure 應用程式的實務技能
+- 建立排解部署問題及最佳化部署的信心
+- 了解適用於正式環境的部署實務及安全考量
 
 ## 學習成果
 
-完成本指南所有章節後，您將能夠：
+完成本學習指南的所有部分後，你將能夠：
 - 使用 azd 設計、部署及管理完整的應用程式架構
-- 實施全面的監控、安全及成本優化策略
-- 獨立故障排除複雜部署問題
-- 創建自訂範本並貢獻於 azd 社群
+- 實施全面的監視、安全及成本最佳化策略
+- 獨立排解複雜的部署問題
+- 建立自訂範本並為 azd 社群作出貢獻
 
 ## 八章學習架構
 
-### 第一章：基礎與快速入門（第 1 週）
-<strong>時長</strong>：30-45 分鐘 | <strong>難度</strong>：⭐
+請將 [附有日期的範例驗證紀錄](../examples/VALIDATION.md) 與
+本指南一併使用。其 12 月基準版本為 **azd 1.40.2**; Foundry 套件的
+**最低版本 1.37.0** 並不表示這是最新版本。冒煙測試是對實際執行中的服務所作的簡單檢查，例如檢查其健康狀態回應。單是成功建置
+並不能證明服務已成功部署或正常運作。
+單是成功建置並不能證明服務已成功部署或正常運作。
+
+請從 [本機應用程式學習路徑](../examples/README.md#recommended-learning-path).
+開始。使用產生的輸入及 Microsoft Entra 身分識別驗證，不要使用已儲存的 API
+金鑰或真實客戶資料。零售範本架構及外部專案在實作、套件網絡及部署方面
+均有各自的限制；請根據已記錄的證據選擇練習，切勿假設每個範例都
+可在不作修改的情況下直接執行。
+可在不作修改的情況下直接執行。
+
+### 第 1 章：基礎與快速入門 (第 1 週)
+<strong>所需時間</strong>: 75–120 分鐘，包括首次部署 | <strong>難度</strong>: ⭐
 
 #### 學習目標
-- 了解 Azure Developer CLI 的核心概念與專有名詞
-- 成功安裝及設定 AZD 開發平台
-- 使用現有範本部署第一個應用程式
-- 有效操作 AZD 指令列介面
+- 了解 Azure Developer CLI 的核心概念及術語
+- 在你的開發平台上成功安裝及設定 AZD
+- 使用現有範本部署你的第一個應用程式
+- 熟練使用 AZD 命令列介面
 
-#### 需要掌握的核心概念
-- AZD 專案結構與組件（azure.yaml、infra/、src/）
-- 基於範本的部署工作流程
+#### 須掌握的核心概念
+- AZD 專案結構及組成部分 (azure.yaml、infra/、src/)
+- 以範本為基礎的部署工作流程
 - 環境設定基礎
 - 資源群組及訂閱管理
 
-#### 實務演練
-1. <strong>安裝驗證</strong>：安裝 AZD 並使用 `azd version` 驗證
-2. <strong>首次部署</strong>：成功部署 todo-nodejs-mongo 範本
-3. <strong>環境設置</strong>：配置第一組環境變數
-4. <strong>資源探索</strong>：於 Azure 入口網站瀏覽已部署的資源
+#### 實務練習
+1. <strong>驗證安裝</strong>: 安裝 AZD，並透過以下指令驗證 `azd version`
+2. <strong>首次部署</strong>: 部署 [本機 Flask API](../../../examples/container-app/simple-flask-api) 並驗證其健康狀態及 CRUD 回應；不要使用已封存的待辦事項範本開始
+3. <strong>環境設定</strong>: 設定你的首批環境變數
+4. <strong>資源探索</strong>: 在 Azure 入口網站瀏覽已部署的資源
+5. <strong>開發環境</strong>: 檢查 `azd version` 開發容器中的 [開發容器](../docs/chapter-01-foundation/dev-containers.md)；區分映像檔建置成功、建立後設定及互動式啟動
+6. <strong>清理驗證</strong>: 檢視 `azd down` 所選環境的相關內容，並確認其資源已消失；不要自動清除或刪除重複使用的專案
 
-#### 評量問題
-- AZD 專案的核心組件有哪些？
+#### 評估問題
+- AZD 專案的核心組成部分有哪些？
 - 如何從範本初始化新專案？
-- `azd up` 與 `azd deploy` 有何不同？
-- 如何以 AZD 管理多個環境？
+- 與 `azd up` 有何分別？ `azd deploy`?
+- 如何使用 AZD 管理多個環境？
 
 ---
 
-### 第二章：AI 優先開發（第 2 週）
-<strong>時長</strong>：4-5 小時含工作坊 | <strong>難度</strong>：⭐⭐
+### 第 2 章：AI 優先開發 (第 2 週)
+<strong>所需時間</strong>: 4–5 小時，包括工作坊 | <strong>難度</strong>: ⭐⭐
 
 #### 學習目標
-- 整合 Microsoft Foundry 服務與 AZD 工作流程
-- 使用 GA `microsoft.foundry` 套件及 AZD 1.37.0 以上版本進行託管代理開發
-- 部署與設定 AI 驅動的應用程式
-- 了解 RAG（檢索增強生成）實作模式
-- 管理 AI 模型部署與擴充
+- 將 Microsoft Foundry 服務整合至 AZD 工作流程
+- 使用正式推出的 `microsoft.foundry` 套件及 AZD 1.37.0 或更新版本進行託管代理程式開發
+- 部署及設定 AI 應用程式
+- 了解 RAG (檢索增強生成) 的實作模式
+- 管理 AI 模型部署及擴展
 
-#### 需要掌握的核心概念
-- Microsoft Foundry 模型服務整合與 API 管理
-- AI 搜尋設定與向量索引
-- 模型部署策略與容量規劃
-- AI 應用監控與效能優化
-- 本地代理檢查器對比雲端追蹤、原始碼部署及版本控制中的評估資產
+#### 須掌握的核心概念
+- Microsoft Foundry Models 服務整合及 API 管理
+- AI Search 設定及向量索引
+- 模型部署策略及容量規劃
+- AI 應用程式監視及效能最佳化
+- 本機 Agent Inspector 與雲端追蹤、原始碼部署及版本控制中的評估資產
 
-#### 實務演練
-1. **AI 聊天部署**：部署 azure-search-openai-demo 範本
-2. **RAG 實作**：配置文件索引與檢索
-3. <strong>模型設定</strong>：建立多個目的不同的 AI 模型
-4. **AI 監控**：為 AI 工作負載實施 Application Insights
-5. **GA 託管代理**：跟隨 [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)；比較本地和雲端回應，檢視評估結果，並確認清理負責權
+#### 實務練習
+1. <strong>免密碼聊天</strong>: 按照 [本機聊天 CLI](../../../examples/azure-openai-chat) 佈建專用資源，並驗證合成回應及對話記錄
+2. **選做 RAG 專案**: 在為產生的文件建立索引之前，先檢視 [Search + OpenAI 部署計劃](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) ；其後端映像檔建置並不能證明整個應用程式已可運作
+3. <strong>模型設定</strong>: 設定多個用途各異的 AI 模型
+4. **AI 監視**: 為 AI 工作負載實施 Application Insights
+5. <strong>正式推出的託管代理程式</strong>: 按照 [託管代理程式操作指南](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)；比較本機與雲端回應、檢視評估結果，並確認清理責任歸屬
 
-#### 評量問題
-- 如何在 AZD 範本中配置 Microsoft Foundry 模型服務？
-- RAG 架構的關鍵組件有哪些？
-- 如何管理 AI 模型容量與擴充？
-- AI 應用重要的監控指標有哪些？
-- `microsoft.foundry` 包含哪些擴充，為何評估功能需另行安裝？
-- 為何本地代理測試仍會產生 Azure 模型費用？
-- 重用既有 Foundry 專案時，`azd down` 會遺留什麼？
+#### 評估問題
+- 如何在 AZD 範本中設定 Microsoft Foundry Models 服務？
+- RAG 架構的主要組成部分有哪些？
+- 如何管理 AI 模型容量及擴展？
+- 哪些監視指標對 AI 應用程式十分重要？
+- 包含哪些擴充功能 `microsoft.foundry`？為甚麼要另外安裝評估功能？
+- 為甚麼本機代理程式測試仍會產生 Azure 模型費用？
+- 重複使用現有 Foundry 專案時， `azd down` 會留下甚麼？
+- 為甚麼本機聊天 CLI 能正常運作，並不能證明託管代理程式或 RAG 應用程式已部署？
 
 ---
 
-### 第三章：設定與認證（第 3 週）
-<strong>時長</strong>：45-60 分鐘 | <strong>難度</strong>：⭐⭐
+### 第 3 章：設定與驗證 (第 3 週)
+<strong>所需時間</strong>: 90–150 分鐘，包括整合練習 | <strong>難度</strong>: ⭐⭐
 
 #### 學習目標
-- 掌握環境設定與管理策略
-- 實施安全認證模式及管理身分
-- 使用適當命名規則進行資源組織
-- 配置多環境部署（開發、測試、正式）
+- 掌握環境設定及管理策略
+- 實施安全的驗證模式及受控識別
+- 使用適當的命名慣例整理資源
+- 設定多環境部署 (dev、staging、prod)
 
-#### 需要掌握的核心概念
-- 環境階層與設定優先權
-- 管理身分與服務主體認證
-- 使用 Key Vault 管理祕密資訊
+#### 須掌握的核心概念
+- 環境層級及設定優先次序
+- 受控識別及服務主體驗證
+- 整合 Key Vault 以管理秘密
 - 環境專屬參數管理
 
-#### 實務演練
-1. <strong>多環境設置</strong>：配置開發、測試與正式環境
-2. <strong>安全配置</strong>：實施管理身分認證
-3. <strong>祕密管理</strong>：整合 Azure Key Vault 管理敏感資料
-4. <strong>參數管理</strong>：建立環境專屬設定
+#### 實務練習
+1. <strong>多環境設定</strong>: 設定 dev、staging 及 prod 環境
+2. <strong>安全設定</strong>: 實施受控識別驗證
+3. <strong>秘密管理</strong>: 整合 Azure Key Vault 以處理敏感資料
+4. <strong>參數管理</strong>: 建立環境專屬設定
 
-#### 評量問題
-- 如何使用 AZD 配置不同環境？
-- 管理身分較服務主體有何優勢？
-- 如何安全地管理應用祕密？
-- AZD 的設定階層為何？
+#### 評估問題
+- 如何使用 AZD 設定不同環境？
+- 使用受控識別相比服務主體有甚麼好處？
+- 如何安全地管理應用程式秘密？
+- AZD 中的設定層級是甚麼？
 
 ---
 
-### 第四章：基礎設施即程式碼與部署（第 4-5 週）
-<strong>時長</strong>：1-1.5 小時 | <strong>難度</strong>：⭐⭐⭐
+### 第 4 章：基礎結構即程式碼與部署 (第 4–5 週)
+<strong>所需時間</strong>: 閱讀需時 2–3 小時；部署另需預留時間 | <strong>難度</strong>: ⭐⭐⭐
 
 #### 學習目標
-- 創建及自訂 Bicep 基礎設施範本
-- 實施進階部署模式與工作流程
-- 了解資源配置策略
-- 設計可擴充的多服務架構
+- 建立及自訂 Bicep 基礎結構範本
+- 實施進階部署模式及工作流程
+- 了解資源佈建策略
+- 設計可擴展的多服務架構
 
 - 使用 Azure Container Apps 及 AZD 部署容器化應用程式
 
 
-#### 需要掌握的核心概念
-- Bicep 範本結構與最佳實踐
-- 資源依賴性與部署順序
-- 參數檔與範本模組化
-- 自訂掛鉤與部署自動化
-- 容器應用部署模式（快速入門、生產、微服務）
+#### 須掌握的核心概念
+- Bicep 範本結構及最佳實務
+- 資源相依性及部署次序
+- 參數檔案及範本模組化
+- 自訂掛勾及部署自動化
+- 容器應用程式部署模式 (快速入門、正式環境、微服務)
 
-#### 實務演練
-1. <strong>自訂範本建立</strong>：構建多服務應用範本
-2. **Bicep 專精**：建立模組化且可重用的基礎設施元件
-3. <strong>部署自動化</strong>：實施部署前後掛鉤
-4. <strong>架構設計</strong>：部署複雜微服務架構
-5. <strong>容器應用部署</strong>：使用 AZD 部署 [Simple Flask API](../../../examples/container-app/simple-flask-api) 及 [Microservices Architecture](../../../examples/container-app/microservices) 範例
+#### 實務練習
+1. <strong>建立自訂範本</strong>: 建置多服務應用程式範本
+2. **精通 Bicep**: 建立模組化、可重複使用的基礎結構元件
+3. <strong>部署自動化</strong>: 實施部署前/及部署後掛勾
+4. <strong>架構設計</strong>: 部署複雜的微服務架構
+5. <strong>容器應用程式部署</strong>: 部署 [Simple Flask API](../../../examples/container-app/simple-flask-api) 及 [Microservices Architecture](../../../examples/container-app/microservices) 範例，並使用 AZD
 
-#### 評量問題
-- 如何為 AZD 創建自訂 Bicep 範本？
-- 組織基礎設施代碼的最佳實踐為何？
-- 如何處理範本中的資源依賴關係？
-- 哪些部署模式支援零停機時間更新？
+#### 評估問題
+- 如何為 AZD 建立自訂 Bicep 範本？
+- 整理基礎結構程式碼的最佳實務有哪些？
+- 如何處理範本中的資源相依性？
+- 哪些部署模式支援零停機更新？
 
 ---
 
-### 第五章：多代理 AI 解決方案（第 6-7 週）
-<strong>時長</strong>：2-3 小時 | <strong>難度</strong>：⭐⭐⭐⭐
+### 第 5 章：多代理程式 AI 解決方案 (第 6–7 週)
+<strong>所需時間</strong>: 2–3 小時 | <strong>難度</strong>: ⭐⭐⭐⭐
 
 #### 學習目標
-- 設計與實作多代理 AI 架構
-- 協調代理間的溝通與合作
-- 部署具生產就緒的 AI 解決方案並監控
-- 理解代理專精與工作流程模式
-- 整合容器化微服務作為多代理解決方案的一部分
+- 設計及實作多代理程式 AI 架構
+- 協調代理程式之間的協作及通訊
+- 識別正式環境所需的實作及監視工作
+- 了解代理程式專業分工及工作流程模式
+- 將容器化微服務整合至多代理程式解決方案
 
-#### 需要掌握的核心概念
-- 多代理架構模式與設計原則
-- 代理通訊協定與資料流
-- AI 代理的負載均衡與擴展策略
-- 多代理系統的生產監控
+#### 須掌握的核心概念
+- 多代理程式架構模式及設計原則
+- 代理程式通訊協定及資料流
+- AI 代理程式的負載平衡及擴展策略
+- 多代理程式系統的正式環境監視
 - 容器化環境中的服務間通訊
 
-#### 實務演練
-1. <strong>零售架構檢視</strong>：分析零售藍圖，辨識部署前必須實現的應用元件
-2. <strong>代理客製化</strong>：修改客戶與庫存代理行為
-3. <strong>架構擴充</strong>：實施負載均衡與自動擴展
-4. <strong>生產監控</strong>：建立全面監控及警示系統
-5. <strong>微服務整合</strong>：擴充 [Microservices Architecture](../../../examples/container-app/microservices) 範例以支援代理工作流程
+#### 實務練習
+1. <strong>零售架構檢視</strong>: 分析零售藍圖，並識別部署前必須實作的應用程式元件
+2. <strong>代理程式設計</strong>: 將 Customer 及 Inventory 代理程式行為列為實作工作；零售容器並不包含代理程式程式碼
+3. <strong>架構擴展</strong>: 擬定負載平衡及容錯移轉測試，不要假設相關測試已提供
+4. <strong>正式環境監視</strong>: 訂定監視及警示要求；佈建 Application Insights 並不會自動為應用程式加入監測功能
+5. <strong>微服務整合</strong>: 擴展 [Microservices Architecture](../../../examples/container-app/microservices) 範例以支援代理程式工作流程
+6. <strong>選做模型冒煙測試</strong>: 檢視零售項目的 [合成推論檢查工具](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) 但須先另行獲准佈建；必須完成全部四項部署，而模型推論並非代理程式端對端測試
 
-#### 評量問題
-- 如何設計有效的多代理通訊模式？
-- AI 代理工作負載擴展的關鍵考量是什麼？
-- 如何監控與除錯多代理 AI 系統？
-- 哪些生產模式可確保 AI 代理的可靠性？
+#### 評估問題
+- 如何設計有效的多代理程式通訊模式？
+- 擴展 AI 代理程式工作負載時有哪些重要考量？
+- 如何監視及偵錯多代理程式 AI 系統？
+- 哪些正式環境模式可確保 AI 代理程式的可靠性？
 
 ---
 
-### 第六章：部署前驗證與規劃（第 8 週）
-<strong>時長</strong>：1 小時 | <strong>難度</strong>：⭐⭐
+### 第 6 章：部署前驗證與規劃 (第 8 週)
+<strong>所需時間</strong>: 閱讀需時 2–4 小時；改編實驗室練習另需預留時間 | <strong>難度</strong>: ⭐⭐
 
 #### 學習目標
-- 執行全面容量規劃與資源驗證
-- 選擇具成本效益的 Azure SKU
-- 實施自動化的預飛行檢查與驗證
-- 以成本優化策略規劃部署
+- 進行全面的容量規劃及資源驗證
+- 選擇最具成本效益的 Azure SKU
+- 實施自動化部署前檢查及驗證
+- 運用成本最佳化策略規劃部署
 
-#### 需要掌握的核心概念
-- Azure 資源配額與容量限制
-- SKU 選擇準則與成本優化
-- 自動化驗證腳本與測試
-- 部署計劃與風險評估
+#### 須掌握的核心概念
+- Azure 資源配額及容量限制
+- SKU 選擇準則及成本最佳化
+- 自動化驗證指令碼及測試
+- 部署規劃及風險評估
 
-#### 實務演練
-1. <strong>容量分析</strong>：分析應用程式的資源需求
-2. **SKU 優化**：比較並選擇成本效益最高的服務階層
-3. <strong>驗證自動化</strong>：實施部署前檢查腳本
-4. <strong>成本規劃</strong>：製作部署成本估算與預算
+#### 實務練習
+1. <strong>容量分析</strong>: 分析應用程式的資源需求
+2. **SKU 最佳化**: 比較並選擇具成本效益的服務層級
+3. <strong>驗證自動化</strong>: 實施部署前檢查指令碼
+4. <strong>成本規劃</strong>: 制定部署成本估算及預算
 
-#### 評量問題
+#### 評估問題
 - 如何在部署前驗證 Azure 容量？
-- 哪些因素影響 SKU 的選擇決策？
-- 如何自動化部署前驗證？
-- 什麼策略有助優化部署成本？
+- 哪些因素會影響 SKU 選擇？
+- 如何自動執行部署前驗證？
+- 哪些策略有助最佳化部署成本？
+- 為甚麼 ARM 驗證及可用模型配額均通過，但服務仍會拒絕佈建？
+- Azure 回報的是帳戶層級佈建限制而非容量不足時，你應如何處理？
 
 ---
 
-### 第七章：疑難排解與除錯（第 9 週）
-<strong>時長</strong>：1-1.5 小時 | <strong>難度</strong>：⭐⭐
+### 第 7 章：疑難排解與偵錯 (第 9 週)
+<strong>所需時間</strong>: 1–1.5 小時 | <strong>難度</strong>: ⭐⭐
 
 #### 學習目標
-- 發展系統化的 AZD 部署除錯方法
-- 解決常見部署與設定問題
-- 除錯 AI 特定問題及效能瓶頸
-- 實施監控與警示以主動發現問題
+- 為 AZD 部署制定有系統的偵錯方法
+- 解決常見的部署及設定問題
+- 偵錯 AI 特定問題及效能問題
+- 實施監視及警示，以主動偵測問題
 
-#### 需要掌握的核心概念
-- 診斷技巧與日誌策略
-- 常見故障模式與解決方案
-- 效能監控與優化
-- 事件響應與復原程序
+#### 須掌握的核心概念
+- 診斷技術及記錄策略
+- 常見故障模式及解決方法
+- 效能監視及最佳化
+- 事件回應及復原程序
 
-#### 實務演練
-1. <strong>診斷技能</strong>：練習故意損壞的部署
-2. <strong>日誌分析</strong>：有效使用 Azure Monitor 與 Application Insights
-3. <strong>效能調校</strong>：優化執行緩慢的應用程式
-4. <strong>復原程序</strong>：實施備份與災難復原
+#### 實務練習
+1. <strong>診斷技能</strong>: 練習排解刻意設定錯誤的部署
+2. <strong>記錄分析</strong>: 有效使用 Azure Monitor 及 Application Insights
+3. <strong>效能調校</strong>: 最佳化效能欠佳的應用程式
+4. <strong>復原程序</strong>: 實施備份及災難復原
+5. <strong>安全處理失敗</strong>: 遮蔽私人診斷資料；如遇服務端佈建限制，應停止操作並聯絡 Azure 支援，不要更改身分識別、區域或 API 以規避限制
 
-#### 評量問題
-- AZD 部署最常見的失敗原因有哪些？
-- 如何除錯認證與權限問題？
-- 哪些監控策略可協助預防生產問題？
-- 如何優化 Azure 中的應用程式效能？
+#### 評估問題
+- 最常見的 AZD 部署失敗有哪些？
+- 如何偵錯驗證及權限問題？
+- 哪些監視策略有助預防正式環境問題？
+- 如何最佳化 Azure 中的應用程式效能？
 
 ---
 
-### 第八章：生產與企業模式（第 10-11 週）
-<strong>時長</strong>：2-3 小時 | <strong>難度</strong>：⭐⭐⭐⭐
+### 第 8 章：正式環境與企業模式 (第 10–11 週)
+<strong>所需時間</strong>: 2–3 小時 | <strong>難度</strong>: ⭐⭐⭐⭐
 
 #### 學習目標
 - 實施企業級部署策略
-- 設計安全模式與合規框架
-- 建立監控、治理與成本管理
-- 創建具 AZD 整合的可擴充 CI/CD 管線
-- 應用生產容器應用部署的最佳實務（安全、監控、成本、CI/CD）
+- 設計安全模式及合規架構
+- 建立監視、管治及成本管理機制
+- 建立可擴展的 CI/CD 管線，並整合 AZD
+- 將最佳實務應用於正式環境的容器應用程式部署 (安全、監視、成本、CI/CD)
 
-#### 需要掌握的核心概念
-- 企業安全與合規需求
-- 治理框架與政策實施
-- 進階監控與成本管理
-- CI/CD 整合與自動部署管線
-- 藍綠部署與金絲雀部署策略於容器化工作負載
+#### 須掌握的核心概念
+- 企業安全及合規要求
+- 管治架構及原則實施
+- 進階監視及成本管理
+- CI/CD 整合及自動化部署管線
+- 適用於容器化工作負載的藍綠部署及金絲雀部署策略
 
-#### 實務演練
-1. <strong>企業安全</strong>：實施全面的安全模式
-2. <strong>治理框架</strong>：設定 Azure Policy 與資源管理
-3. <strong>進階監控</strong>：建立儀表板及自動警示
-4. **CI/CD 整合**：建立自動部署管線
-5. <strong>生產容器應用</strong>：為 [Microservices Architecture](../../../examples/container-app/microservices) 範例應用安全、監控與成本優化
+#### 實務練習
+1. <strong>企業安全</strong>: 實施全面的安全模式
+2. <strong>管治架構</strong>: 設定 Azure Policy 及資源管理
+3. <strong>進階監視</strong>: 建立儀表板及自動化警示
+4. **CI/CD 整合**: 建置自動化部署管線
+5. <strong>正式環境容器應用程式</strong>: 為以下項目套用安全性、監控及成本最佳化： [微服務架構](../../../examples/container-app/microservices) 範例
 
-#### 評量問題
-- 如何在 AZD 部署中實施企業安全？
-- 哪些治理模式能保證合規與成本控管？
-- 如何設計可擴充的生產監控系統？
+#### 評估問題
+- 如何在 AZD 部署中實施企業級安全性？
+- 哪些治理模式可確保合規及成本控制？
+- 如何為正式環境系統設計可擴展的監控？
 - 哪些 CI/CD 模式最適合 AZD 工作流程？
 
 #### 學習目標
-- 了解 Azure Developer CLI 的基本與核心概念
-- 成功於開發環境安裝與設定 azd
+- 了解 Azure Developer CLI 的基礎知識及核心概念
+- 在開發環境中成功安裝及設定 azd
 - 使用現有範本完成首次部署
-- 瀏覽 azd 專案結構並理解關鍵組件
+- 瀏覽 azd 專案結構並了解主要元件
 
-#### 需要掌握的核心概念
+#### 必須掌握的核心概念
 - 範本、環境及服務
-- azure.yaml 的設定結構
-- 基本 azd 指令（init、up、down、deploy）
-- 基礎設施即程式碼原則
-- Azure 認證與授權
+- azure.yaml 設定結構
+- 基本 azd 命令 (init、up、down、deploy)
+- 基礎架構即程式碼原則
+- Azure 驗證及授權
 
 #### 實作練習
 
-**練習 1.1：安裝與設定**
+**練習 1.1：安裝及設定**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -301,12 +321,12 @@
 
 **練習 1.2：首次部署**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **練習 1.3：專案結構分析**
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### 自我評量問題
-1. azd 架構的三大核心概念是什麼？
-2. azure.yaml 檔案的用途為何？
-3. 環境如何幫助管理不同的部署目標？
-4. azd 可使用哪些認證方式？
-5. 初次執行 `azd up` 時會發生什麼事？
+#### 自我評估問題
+1. azd 架構的三個核心概念是甚麼？
+2. azure.yaml 檔案的用途是甚麼？
+3. 環境如何協助管理不同的部署目標？
+4. azd 可使用哪些驗證方法？
+5. 首次執行 `azd up` 時會發生甚麼事？
 
 ---
 
-## 進度追蹤與評量架構
+## 進度追蹤及評估框架
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**練習 2.3：安全設定**
+**練習 2.3：安全性設定**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -355,27 +375,27 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### 自我評量問題
-1. azd 如何處理環境變數優先權？
-2. 什麼是部署掛鉤，何時應該使用？
-3. 如何為不同環境配置不同 SKU？
-4. 不同認證方式的安全性考量？
-5. 如何管理祕密及敏感設定資料？
+#### 自我評估問題
+1. azd 如何處理環境變數的優先次序？
+2. 甚麼是部署掛鉤？應在甚麼情況下使用？
+3. 如何為不同環境設定不同 SKU？
+4. 不同驗證方法會帶來哪些安全影響？
+5. 如何管理秘密及敏感設定資料？
 
-### 模組三：部署與配置（第 4 週）
+### 模組 3：部署及佈建 (第 4 週)
 
 #### 學習目標
-- 熟練部署工作流程與最佳實踐
-- 了解使用 Bicep 範本的基礎設施即程式碼
-- 實作複雜多服務架構
-- 優化部署效能與可靠性
+- 掌握部署工作流程及最佳做法
+- 了解使用 Bicep 範本的基礎架構即程式碼
+- 實施複雜的多服務架構
+- 最佳化部署效能及可靠性
 
-#### 需要掌握的核心概念
-- Bicep 範本結構與模組
-- 資源依賴與順序
-- 部署策略（藍綠部署、滾動更新）
+#### 必須掌握的核心概念
+- Bicep 範本結構及模組
+- 資源相依關係及排序
+- 部署策略 (藍綠部署、滾動更新)
 - 多區域部署
-- 資料庫遷移與資料管理
+- 資料庫遷移及資料管理
 
 #### 實作練習
 
@@ -410,28 +430,28 @@ Analyze the following components:
 ```
 
 #### 自我評估問題
-1. 使用 Bicep 相較於 ARM 範本的優點是什麼？
-2. 你如何在 azd 部署中處理資料庫遷移？
-3. 存在哪些零停機時間部署的策略？
-4. 你如何管理服務之間的相依性？
-5. 多區域部署要考慮哪些事項？
+1. 相較於 ARM 範本，使用 Bicep 有甚麼優點？
+2. 如何在 azd 部署中處理資料庫遷移？
+3. 有哪些實現零停機部署的策略？
+4. 如何管理服務之間的相依關係？
+5. 多區域部署有哪些注意事項？
 
-### 模組 4：部署前驗證（第 5 週）
+### 模組 4：部署前驗證 (第 5 週)
 
 #### 學習目標
-- 實作全面的部署前檢查
-- 掌握容量規劃與資源驗證
-- 了解 SKU 選擇與成本優化
-- 建立自動化驗證流水線
+- 實施全面的部署前檢查
+- 掌握容量規劃及資源驗證
+- 了解 SKU 選擇及成本最佳化
+- 建置自動化驗證管道
 
-#### 需掌握的核心概念
-- Azure 資源配額與限制
-- SKU 選擇標準及相關成本影響
-- 自動化驗證腳本與工具
-- 容量規劃方法論
-- 效能測試與優化
+#### 必須掌握的核心概念
+- Azure 資源配額及限制
+- SKU 選擇準則及成本影響
+- 自動化驗證指令碼及工具
+- 容量規劃方法
+- 效能測試及最佳化
 
-#### 練習
+#### 實作練習
 
 **練習 4.1：容量規劃**
 ```text
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**練習 4.2：預檢驗**
+**練習 4.2：部署前檢查**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**練習 4.3：SKU 優化**
+**練習 4.3：SKU 最佳化**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -464,30 +484,30 @@ Analyze the following components:
 ```
 
 #### 自我評估問題
-1. SKU 選擇決策應受哪些因素影響？
-2. 你如何在部署前驗證 Azure 資源可用性？
-3. 預檢驗系統的關鍵組成是什麼？
-4. 如何估算和控制部署成本？
-5. 容量規劃需要什麼監控？
+1. 哪些因素應影響 SKU 選擇決策？
+2. 如何在部署前驗證 Azure 資源是否可用？
+3. 部署前檢查系統有哪些主要元件？
+4. 如何估算及控制部署成本？
+5. 容量規劃需要哪些監控？
 
-### 模組 5：故障排除與除錯（第 6 週）
+### 模組 5：疑難排解及偵錯 (第 6 週)
 
 #### 學習目標
-- 精通系統化故障排除方法
-- 掌握複雜部署問題的除錯專業技巧
-- 實施全面的監控與警報
+- 掌握系統化疑難排解方法
+- 培養偵錯複雜部署問題的專業能力
+- 實施全面的監控及警示
 - 建立事件回應及復原程序
 
-#### 需掌握的核心概念
+#### 必須掌握的核心概念
 - 常見部署失敗模式
-- 日誌分析與關聯技術
-- 效能監控與優化
-- 安全事件偵測與回應
-- 災難復原與業務持續性
+- 記錄分析及關聯技巧
+- 效能監控及最佳化
+- 安全事件偵測及回應
+- 災難復原及業務持續性
 
-#### 練習
+#### 實作練習
 
-**練習 5.1：故障排除情境**
+**練習 5.1：疑難排解情境**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**練習 5.2：監控實作**
+**練習 5.2：實施監控**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -518,28 +538,28 @@ Analyze the following components:
 ```
 
 #### 自我評估問題
-1. 對 azd 部署，系統化故障排除的做法是什麼？
-2. 如何將來自多服務與資源的日誌進行關聯？
-3. 哪些監控指標對於早期問題偵測最關鍵？
+1. 疑難排解 azd 部署的系統化方法是甚麼？
+2. 如何關聯多個服務及資源的記錄？
+3. 哪些監控指標對及早發現問題最為關鍵？
 4. 如何實施有效的災難復原程序？
-5. 事件回應計畫的主要組成部分是什麼？
+5. 事件回應計劃有哪些主要元件？
 
-### 模組 6：進階主題與最佳實務（第 7-8 週）
+### 模組 6：進階主題及最佳做法 (第 7 至 8 週)
 
 #### 學習目標
 - 實施企業級部署模式
-- 掌握 CI/CD 整合與自動化
-- 開發自訂範本並貢獻社區
-- 了解進階安全與合規需求
+- 掌握 CI/CD 整合及自動化
+- 開發自訂範本並為社群作出貢獻
+- 了解進階安全性及合規要求
 
-#### 需掌握的核心概念
-- CI/CD 流水線整合模式
-- 自訂範本開發與發行
-- 企業治理與合規
-- 進階網路與安全設定
-- 效能優化與成本管理
+#### 必須掌握的核心概念
+- CI/CD 管道整合模式
+- 自訂範本開發及分發
+- 企業治理及合規
+- 進階網絡及安全性設定
+- 效能最佳化及成本管理
 
-#### 練習
+#### 實作練習
 
 **練習 6.1：CI/CD 整合**
 ```text
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**練習 6.3：企業實作**
+**練習 6.3：企業級實施**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -572,294 +592,294 @@ Analyze the following components:
 ```
 
 #### 自我評估問題
-1. 如何將 azd 整合進現有的 CI/CD 流程？
-2. 自訂範本開發的主要考量是什麼？
-3. 如何在 azd 部署中實施治理和合規？
-4. 企業級部署的最佳實務有哪些？
-5. 如何有效貢獻於 azd 社群？
+1. 如何將 azd 整合至現有的 CI/CD 工作流程？
+2. 開發自訂範本時有哪些主要注意事項？
+3. 如何在 azd 部署中實施治理及合規？
+4. 企業級部署有哪些最佳做法？
+5. 如何有效地為 azd 社群作出貢獻？
 
-## 實務專案
+## 實作專案
 
 ### 專案 1：個人作品集網站
-<strong>複雜度</strong>：初級  
-<strong>時間長度</strong>：1-2 週
+<strong>難度</strong>: 初級  
+<strong>所需時間</strong>: 1 至 2 週
 
-使用以下技術建立並部署個人作品集網站：
-- Azure Storage 靜態網站託管
+使用以下項目建置並部署個人作品集網站：
+- 在 Azure Storage 上託管靜態網站
 - 自訂網域設定
-- CDN 整合以提升全球效能
-- 自動化部署流水線
+- 整合 CDN 以提升全球效能
+- 自動化部署管道
 
-<strong>交付成果</strong>：
-- 已部署並可運作的網站
-- 用於作品集部署的自訂 azd 範本
+<strong>交付成果</strong>:
+- 已部署至 Azure 的可運作網站
+- 用於部署作品集的自訂 azd 範本
 - 部署流程文件
-- 成本分析與優化建議
+- 成本分析及最佳化建議
 
 ### 專案 2：任務管理應用程式
-<strong>複雜度</strong>：中級  
-<strong>時間長度</strong>：2-3 週
+<strong>難度</strong>: 中級  
+<strong>所需時間</strong>: 2 至 3 週
 
-建立一個全端任務管理應用程式，包含：
-- React 前端部署至 App Service
-- 具有認證功能的 Node.js API 後端
-- 使用 PostgreSQL 的資料庫及遷移
+建立全端任務管理應用程式，包含：
+- 部署至 App Service 的 React 前端
+- 具備驗證功能的 Node.js API 後端
+- 具備遷移功能的 PostgreSQL 資料庫
 - Application Insights 監控
 
-<strong>交付成果</strong>：
-- 完整具有使用者認證的應用程式
-- 資料庫結構與遷移腳本
-- 監控儀表板及警報規則
+<strong>交付成果</strong>:
+- 具備使用者驗證功能的完整應用程式
+- 資料庫結構描述及遷移指令碼
+- 監控儀表板及警示規則
 - 多環境部署設定
 
 ### 專案 3：微服務電子商務平台
-<strong>複雜度</strong>：進階  
-<strong>時間長度</strong>：4-6 週
+<strong>難度</strong>: 高級  
+<strong>所需時間</strong>: 4 至 6 週
 
-設計並實作基於微服務的電子商務平台：
-- 多個 API 服務（目錄、訂單、支付、使用者）
-- 使用 Service Bus 的訊息佇列整合
-- 使用 Redis 快取以優化效能
-- 完整日誌記錄與監控
+設計及實施以微服務為基礎的電子商務平台：
+- 多個 API 服務 (目錄、訂單、付款、使用者)
+- 整合 Service Bus 訊息佇列
+- 使用 Redis 快取提升效能
+- 全面的記錄及監控
 
-<strong>參考範例</strong>：請參閱 [Microservices Architecture](../../../examples/container-app/microservices) 的兩服務學習範例與部署指南。佇列、持久化、認證、付款處理及生產硬化為獨立專案作業。
+<strong>參考範例</strong>: 請參閱 [微服務架構](../../../examples/container-app/microservices) 以了解雙服務學習範例及部署指南。佇列、持續性、驗證、付款處理及正式環境強化，均屬於獨立的專案工作。
 
-<strong>交付成果</strong>：
-- 完整微服務架構
+<strong>交付成果</strong>:
+- 完整的微服務架構
 - 服務間通訊模式
-- 效能測試與優化
-- 生產就緒的安全實作
+- 效能測試及最佳化
+- 符合正式環境要求的安全性實施
 
-## 評量與認證
+## 評估及認證
 
-### 知識檢測
+### 知識測驗
 
-完成每個模組後進行下列評量：
+請在每個模組完成後進行以下評估：
 
-**模組 1 評量**：基礎概念與安裝
+**模組 1 評估**: 基本概念及安裝
 - 核心概念選擇題
-- 實際安裝與配置任務
+- 實際安裝及設定任務
 - 簡單部署練習
 
-**模組 2 評量**：配置與環境
+**模組 2 評估**: 設定及環境
 - 環境管理情境
-- 配置故障排除練習
-- 安全配置實作
+- 設定疑難排解練習
+- 安全性設定實施
 
-**模組 3 評量**：部署與佈建
+**模組 3 評估**: 部署及佈建
 - 基礎架構設計挑戰
 - 多服務部署情境
-- 效能優化練習
+- 效能最佳化練習
 
-**模組 4 評量**：部署前驗證
-- 容量規劃案例研究
-- 成本優化情境
-- 驗證流水線實作
+**模組 4 評估**: 部署前驗證
+- 容量規劃個案研究
+- 成本最佳化情境
+- 驗證管道實施
 
-**模組 5 評量**：故障排除與除錯
+**模組 5 評估**: 疑難排解及偵錯
 - 問題診斷練習
-- 監控實作任務
+- 監控實施任務
 - 事件回應模擬
 
-**模組 6 評量**：進階主題
-- CI/CD 流水線設計
+**模組 6 評估**: 進階主題
+- CI/CD 管道設計
 - 自訂範本開發
 - 企業架構情境
 
-### 最終專題
+### 期末綜合專案
 
-設計並實作展現所有概念掌握的完整解決方案：
+設計並實施完整方案，以展示您對所有概念的掌握：
 
-<strong>需求</strong>：
+<strong>要求</strong>:
 - 多層應用程式架構
 - 多個部署環境
-- 完整監控與警報
-- 安全與合規實作
-- 成本優化與效能調校
-- 完整文件與操作手冊
+- 全面的監控及警示
+- 安全性及合規實施
+- 成本最佳化及效能調校
+- 完整的文件及操作手冊
 
-<strong>評估標準</strong>：
-- 技術實作品質
-- 文件完整性
-- 安全與最佳實務遵循
-- 效能與成本優化
-- 故障排除與監控成效
+<strong>評核準則</strong>:
+- 技術實施質素
+- 文件完整程度
+- 對安全性及最佳做法的遵循程度
+- 效能及成本最佳化
+- 疑難排解及監控成效
 
-## 學習資源與參考
+## 學習資源及參考資料
 
 ### 官方文件
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Developer CLI 文件](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Bicep 文件](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Azure 架構中心](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### 社群資源
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+- [AZD 範本庫](https://azure.github.io/awesome-azd/)
+- [Azure-Samples GitHub 組織](https://github.com/Azure-Samples)
+- [Azure Developer CLI GitHub 儲存庫](https://github.com/Azure/azure-dev)
 
 ### 練習環境
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Azure 免費帳戶](https://azure.microsoft.com/free/)
+- [Azure DevOps 免費層級](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
-### 額外工具
+### 其他工具
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Azure Tools 擴充套件組](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## 學習計畫建議
+## 學習時間表建議
 
-### 全職學習（8 週）
-- **第 1-2 週**：模組 1-2（入門、配置）
-- **第 3-4 週**：模組 3-4（部署、部署前驗證）
-- **第 5-6 週**：模組 5-6（故障排除、進階主題）
-- **第 7-8 週**：實務專案與最終評量
+### 全日制學習 (8 週)
+- **第 1 至 2 週**: 模組 1 至 2 (入門、設定)
+- **第 3 至 4 週**: 模組 3 至 4 (部署、部署前準備)
+- **第 5 至 6 週**: 模組 5 至 6 (疑難排解、進階主題)
+- **第 7 至 8 週**: 實作專案及期末評估
 
-### 兼職學習（16 週）
-- **第 1-4 週**：模組 1（入門）
-- **第 5-7 週**：模組 2（配置與環境）
-- **第 8-10 週**：模組 3（部署與佈建）
-- **第 11-12 週**：模組 4（部署前驗證）
-- **第 13-14 週**：模組 5（故障排除與除錯）
-- **第 15-16 週**：模組 6（進階主題與評量）
+### 兼讀制學習 (16 週)
+- **第 1 至 4 週**: 模組 1 (入門)
+- **第 5 至 7 週**: 模組 2 (設定及環境)
+- **第 8 至 10 週**: 模組 3 (部署及佈建)
+- **第 11 至 12 週**: 模組 4 (部署前驗證)
+- **第 13 至 14 週**: 模組 5 (疑難排解及偵錯)
+- **第 15 至 16 週**: 模組 6 (進階主題及評估)
 
 ---
 
-## 進度追踪與評量架構
+## 進度追蹤及評估框架
 
-### 章節完成檢查表
+### 章節完成檢查清單
 
-使用這些可衡量的成果追蹤各章學習進度：
+透過以下可衡量的成果追蹤各章節的學習進度：
 
-#### 📚 第 1 章：基礎與快速入門
-- [ ] <strong>安裝完成</strong>：在你的平台上安裝並驗證 AZD
-- [ ] <strong>初次部署</strong>：成功部署 todo-nodejs-mongo 範本
-- [ ] <strong>環境設定</strong>：設置第一組環境變數
-- [ ] <strong>資源瀏覽</strong>：在 Azure 入口網站瀏覽已部署資源
-- [ ] <strong>指令精通</strong>：熟悉基本的 AZD 命令
+#### 📚 第 1 章：基礎知識及快速入門
+- [ ] <strong>完成安裝</strong>: 已在您的平台安裝並驗證 AZD
+- [ ] <strong>首次部署</strong>: 成功部署 todo-nodejs-mongo 範本
+- [ ] <strong>環境設定</strong>: 已設定首批環境變數
+- [ ] <strong>資源瀏覽</strong>: 已在 Azure 入口網站探索已部署的資源
+- [ ] <strong>命令掌握</strong>: 熟悉基本 AZD 命令
 
-#### 🤖 第 2 章：以 AI 為先的開發  
-- [ ] **AI 範本部署**：成功部署 azure-search-openai-demo
-- [ ] **RAG 實作**：設定文件索引與檢索
-- [ ] <strong>模型配置</strong>：設置多種具有不同用途的 AI 模型
-- [ ] **AI 監控**：為 AI 工作負載實施 Application Insights
-- [ ] <strong>效能優化</strong>：調整 AI 應用效能
+#### 🤖 第 2 章：AI 優先開發  
+- [ ] **AI 範本部署**: 成功部署 azure-search-openai-demo
+- [ ] **RAG 實作**: 已設定文件索引及擷取
+- [ ] <strong>模型設定</strong>: 已設定多個用途各異的 AI 模型
+- [ ] **AI 監控**: 已為 AI 工作負載實施 Application Insights
+- [ ] <strong>效能最佳化</strong>: 已調校 AI 應用程式效能
 
-#### ⚙️ 第 3 章：配置與認證
-- [ ] <strong>多環境設定</strong>：設定 dev、staging、prod 環境
-- [ ] <strong>安全實作</strong>：設置 Managed Identity 認證
-- [ ] <strong>機密管理</strong>：整合 Azure Key Vault 管理敏感資料
-- [ ] <strong>參數管理</strong>：製作環境專屬配置
-- [ ] <strong>認證精通</strong>：實施安全存取模式
+#### ⚙️ 第 3 章：設定及驗證
+- [ ] <strong>多環境設定</strong>: 已設定 dev、staging 及 prod 環境
+- [ ] <strong>安全性實施</strong>: 已設定受管理識別驗證
+- [ ] <strong>秘密管理</strong>: 已整合 Azure Key Vault 以處理敏感資料
+- [ ] <strong>參數管理</strong>: 已建立環境專屬設定
+- [ ] <strong>掌握驗證</strong>: 已實施安全存取模式
 
-#### 🏗️ 第 4 章：基礎架構即程式碼與部署
-- [ ] <strong>自訂範本製作</strong>：建立多服務應用程式範本
-- [ ] **Bicep 精通**：製作模組化、可重用基礎架構元件
-- [ ] <strong>部署自動化</strong>：實施部署前後掛勾
-- [ ] <strong>架構設計</strong>：部署複雜微服務架構
-- [ ] <strong>範本優化</strong>：優化範本的效能與成本
+#### 🏗️ 第 4 章：基礎架構即程式碼及部署
+- [ ] <strong>自訂範本建立</strong>: 已建置多服務應用程式範本
+- [ ] **掌握 Bicep**: 已建立模組化、可重用的基礎架構元件
+- [ ] <strong>部署自動化</strong>: 已實施部署前/部署後掛鉤
+- [ ] <strong>架構設計</strong>: 已部署複雜的微服務架構
+- [ ] <strong>範本最佳化</strong>: 已針對效能及成本最佳化範本
 
-#### 🎯 第 5 章：多代理 AI 解決方案
-- [ ] <strong>零售架構檢閱</strong>：識別缺失的應用元件，並規劃其實作與驗證
-- [ ] <strong>代理客製化</strong>：修改客戶與庫存代理的行為
-- [ ] <strong>架構擴充</strong>：實施負載平衡與自動擴充
-- [ ] <strong>生產監控</strong>：建立完整監控與警報系統
-- [ ] <strong>效能調校</strong>：優化多代理系統效能
+#### 🎯 第 5 章：多代理程式 AI 方案
+- [ ] <strong>零售架構檢視</strong>: 已識別缺少的應用程式元件，並規劃其實施及驗證
+- [ ] <strong>代理程式自訂</strong>: 已修改 Customer 及 Inventory 代理程式的行為
+- [ ] <strong>架構擴展</strong>: 已實施負載平衡及自動調整
+- [ ] <strong>正式環境監控</strong>: 已設定全面的監控及警示
+- [ ] <strong>效能調校</strong>: 已最佳化多代理程式系統效能
 
-#### 🔍 第 6 章：部署前驗證與規劃
-- [ ] <strong>容量分析</strong>：分析應用資源需求
-- [ ] **SKU 優化**：選擇具成本效益的服務等級
-- [ ] <strong>自動驗證</strong>：實作部署前檢查腳本
-- [ ] <strong>成本規劃</strong>：製作部署成本估算與預算
-- [ ] <strong>風險評估</strong>：識別並降低部署風險
+#### 🔍 第 6 章：部署前驗證及規劃
+- [ ] <strong>容量分析</strong>: 分析應用程式的資源需求
+- [ ] **SKU 最佳化**: 選擇具成本效益的服務層級
+- [ ] <strong>驗證自動化</strong>: 實作部署前檢查指令碼
+- [ ] <strong>成本規劃</strong>: 制定部署成本估算及預算
+- [ ] <strong>風險評估</strong>: 識別並降低部署風險
 
-#### 🚨 第 7 章：故障排除與除錯
-- [ ] <strong>診斷技能</strong>：成功除錯故意造成的錯誤部署
-- [ ] <strong>日誌分析</strong>：有效使用 Azure Monitor 與 Application Insights
-- [ ] <strong>效能調校</strong>：優化執行緩慢的應用程式
-- [ ] <strong>復原程序</strong>：實施備份與災難復原
-- [ ] <strong>監控設置</strong>：建立主動監控與警報
+#### 🚨 第 7 章：疑難排解與除錯
+- [ ] <strong>診斷技能</strong>: 成功為刻意設置故障的部署進行除錯
+- [ ] <strong>記錄分析</strong>: 有效使用 Azure Monitor 和 Application Insights
+- [ ] <strong>效能調校</strong>: 最佳化效能緩慢的應用程式
+- [ ] <strong>復原程序</strong>: 實作備份和災難復原
+- [ ] <strong>監察設定</strong>: 建立主動監察和警示
 
 #### 🏢 第 8 章：生產環境與企業模式
-- [ ] <strong>企業安全</strong>：實施全面安全模式
-- [ ] <strong>治理架構</strong>：設定 Azure Policy 及資源管理
-- [ ] <strong>進階監控</strong>：建立儀表板與自動警報
-- [ ] **CI/CD 整合**：建立自動化部署流水線
-- [ ] <strong>合規實作</strong>：符合企業合規需求
+- [ ] <strong>企業安全性</strong>: 實作全面的安全模式
+- [ ] <strong>管治架構</strong>: 設定 Azure Policy 和資源管理
+- [ ] <strong>進階監察</strong>: 建立儀表板和自動化警示
+- [ ] **CI/CD 整合**: 建立自動化部署管道
+- [ ] <strong>合規性實作</strong>: 符合企業合規要求
 
-### 學習時程與里程碑
+### 學習時間表與里程碑
 
-#### 第 1-2 週：基礎建置
-- <strong>里程碑</strong>：使用 AZD 部署首個 AI 應用
-- <strong>驗證</strong>：透過公開 URL 存取的工作應用
-- <strong>技能</strong>：基本 AZD 工作流程與 AI 服務整合
+#### 第 1 至 2 週：奠定基礎
+- <strong>里程碑</strong>: 使用 AZD 部署首個 AI 應用程式
+- <strong>驗證</strong>: 可透過公開 URL 存取的正常運作應用程式
+- <strong>技能</strong>: 基本 AZD 工作流程和 AI 服務整合
 
-#### 第 3-4 週：配置精通
-- <strong>里程碑</strong>：多環境部署與安全認證
-- <strong>驗證</strong>：同一應用部署於 dev/staging/prod
-- <strong>技能</strong>：環境管理與安全實施
+#### 第 3 至 4 週：精通設定
+- <strong>里程碑</strong>: 使用安全驗證進行多環境部署
+- <strong>驗證</strong>: 同一個應用程式部署至開發環境/預備環境/正式環境
+- <strong>技能</strong>: 環境管理和安全性實作
 
-#### 第 5-6 週：基礎架構專業
-- <strong>里程碑</strong>：複雜多服務應用的自訂範本
-- <strong>驗證</strong>：由他組成員部署的可重用範本
-- <strong>技能</strong>：Bicep 精通與基礎架構自動化
+#### 第 5 至 6 週：基礎架構專業知識
+- <strong>里程碑</strong>: 適用於複雜多服務應用程式的自訂範本
+- <strong>驗證</strong>: 由另一位團隊成員部署可重用範本
+- <strong>技能</strong>: 精通 Bicep 和基礎架構自動化
 
-#### 第 7-8 週：進階 AI 實作
-- <strong>里程碑</strong>：生產就緒的多代理 AI 解決方案
-- <strong>驗證</strong>：可監控真實負載的系統
-- <strong>技能</strong>：多代理協調與效能優化
+#### 第 7 至 8 週：進階 AI 實作
+- <strong>里程碑</strong>: 可供生產環境使用的多代理程式 AI 解決方案
+- <strong>驗證</strong>: 可在監察下承受真實負載的系統
+- <strong>技能</strong>: 多代理程式協調和效能最佳化
 
-#### 第 9-10 週：生產準備
-- <strong>里程碑</strong>：企業級部署並符合完整合規
-- <strong>驗證</strong>：通過安全審查及成本優化稽核
-- <strong>技能</strong>：治理、監控與 CI/CD 整合
+#### 第 9 至 10 週：做好投入生產環境的準備
+- <strong>里程碑</strong>: 符合全面合規要求的企業級部署
+- <strong>驗證</strong>: 通過安全性審查和成本最佳化稽核
+- <strong>技能</strong>: 管治、監察及 CI/CD 整合
 
-### 評量與認證
+### 評估與認證
 
-#### 知識驗證方式
-1. <strong>實際部署</strong>：每章節的實際應用程式
-2. <strong>程式碼審查</strong>：範本與設定品質評估
-3. <strong>問題解決</strong>：疑難排解情境與解決方案
-4. <strong>同儕教學</strong>：向其他學習者解釋概念
-5. <strong>社群貢獻</strong>：分享範本或改進
+#### 知識驗證方法
+1. <strong>實際部署</strong>: 為每一章建立可運作的應用程式
+2. <strong>程式碼審查</strong>: 評估範本和設定的質素
+3. <strong>解決問題</strong>: 疑難排解情境及解決方案
+4. <strong>同儕教學</strong>: 向其他學員講解概念
+5. <strong>社群貢獻</strong>: 分享範本或改進建議
 
 #### 專業發展成果
-- <strong>作品集專案</strong>：學習部署及架構練習；正式投產需另行實作與審查
-- <strong>技術技能</strong>：業界標準的 AZD 及 AI 部署專業知識
-- <strong>問題解決能力</strong>：獨立排解與優化能力
-- <strong>社群認可</strong>：積極參與 Azure 開發者社群
-- <strong>職涯提升</strong>：技能直接適用於雲端與 AI 相關職務
+- <strong>作品集專案</strong>: 學習部署和架構練習；要做好投入生產環境的準備，仍須另行實作和審查
+- <strong>技術技能</strong>: 掌握業界標準的 AZD 和 AI 部署專業知識
+- <strong>解決問題的能力</strong>: 獨立進行疑難排解和最佳化
+- <strong>社群認可</strong>: 積極參與 Azure 開發人員社群
+- <strong>職涯發展</strong>: 可直接應用於雲端和 AI 職位的技能
 
 #### 成功指標
-- <strong>部署成功率</strong>：>95% 成功部署
-- <strong>疑難排解時間</strong>：常見問題少於 30 分鐘解決
-- <strong>效能優化</strong>：明顯成本及效能改善
-- <strong>安全審查</strong>：記錄控管措施及與組織需求的差距；完成課程不代表合規認證
-- <strong>知識傳承</strong>：具備指導其他開發者能力
+- <strong>部署成功率</strong>: >95% 的部署成功
+- <strong>疑難排解時間</strong>: <常見問題可在 30 分鐘內解決
+- <strong>效能最佳化</strong>: 成本和效能有可展示的改善
+- <strong>安全性審查</strong>: 根據所屬機構的要求，記錄控制措施和仍存在的差距；完成課程並不代表已獲合規認證
+- <strong>知識傳授</strong>: 指導其他開發人員的能力
 
 ### 持續學習與社群參與
 
-#### 保持最新
-- **Azure 更新**：關注 Azure Developer CLI 版本說明
-- <strong>社群活動</strong>：參加 Azure 及 AI 開發者活動
-- <strong>文件貢獻</strong>：參與社群文件與範例貢獻
-- <strong>反饋機制</strong>：針對課程內容及 Azure 服務提供反饋
+#### 緊貼最新資訊
+- **Azure 更新**: 留意 Azure Developer CLI 發行說明
+- <strong>社群活動</strong>: 參與 Azure 和 AI 開發人員活動
+- <strong>文件</strong>: 為社群文件和範例作出貢獻
+- <strong>意見回饋循環</strong>: 就課程內容和 Azure 服務提供意見
 
 #### 職涯發展
-- <strong>專業網絡</strong>：連結 Azure 與 AI 專家
-- <strong>講演機會</strong>：於研討會或聚會分享所學
-- <strong>開源貢獻</strong>：為 AZD 範本與工具貢獻力量
-- <strong>指導他人</strong>：引導其他開發者學習 AZD
+- <strong>專業人脈</strong>: 聯繫 Azure 和 AI 專家
+- <strong>演講機會</strong>: 在會議或聚會上分享所學
+- <strong>開源貢獻</strong>: 為 AZD 範本和工具作出貢獻
+- <strong>指導</strong>: 指導其他開發人員學習 AZD
 
 ---
 
-**章節導覽：**
-- **📚 課程首頁**： [AZD For Beginners](../README.md)
-- **📖 開始學習**： [第 1 章：基礎與快速入門](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 進度追蹤**：透過完整八章學習系統追蹤您的進展
-- **🤝 社群**： [Azure Discord](https://discord.gg/microsoft-azure) 取得協助與討論
+**章節導覽:**
+- **📚 課程首頁**: [AZD 初學者指南](../README.md)
+- **📖 開始學習**: [第 1 章：基礎知識與快速入門](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 進度追蹤**: 追蹤你在這個全面的 8 章學習系統中的進度
+- **🤝 社群**: [Azure Discord](https://discord.gg/microsoft-azure) 以獲取支援和參與討論
 
-<strong>學習進度追蹤</strong>：使用此結構化指南逐步掌握 Azure Developer CLI，透過實務學習達成具體成果與專業發展利益。
+<strong>學習進度追蹤</strong>: 使用這份結構化指南，透過循序漸進、注重實踐的學習，掌握 Azure Developer CLI，並取得可衡量的成果和專業發展裨益。
 
 ---
 

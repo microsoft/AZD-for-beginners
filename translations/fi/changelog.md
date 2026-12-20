@@ -1,78 +1,100 @@
-# Muutosloki – AZD for Beginners
+# Muutosloki – AZD For Beginners
 
 ## Johdanto
 
-Tässä muutoslokissa dokumentoidaan AZD for Beginners -repositoriossa tehdyt merkittävät muutokset, päivitykset ja parannukset. Noudatamme semanttisen versioinnin periaatteita ja ylläpidämme tätä lokia, jotta käyttäjät näkevät, mikä versioiden välillä on muuttunut.
+Tässä muutoslokissa dokumentoidaan AZD For Beginners -tietovaraston kaikki merkittävät muutokset, päivitykset ja parannukset. Noudatamme semanttisen versioinnin periaatteita ja ylläpidämme tätä lokia, jotta käyttäjät ymmärtävät, mitä versioiden välillä on muuttunut.
 
 ## Oppimistavoitteet
 
-Tutustumalla tähän muutoslokiin voit:
-- pysyä ajan tasalla uusista ominaisuuksista ja sisällöstä
+Tämän muutoslokin avulla voit:
+- pysyä ajan tasalla uusista ominaisuuksista ja lisätystä sisällöstä
 - ymmärtää olemassa olevaan dokumentaatioon tehdyt parannukset
-- seurata virheenkorjauksia ja korjauksia tietojen paikkansapitävyyden varmistamiseksi
-- seurata oppimateriaalien kehitystä ajan mittaan
+- seurata virheenkorjauksia ja täsmennyksiä tietojen oikeellisuuden varmistamiseksi
+- seurata oppimateriaalien kehittymistä ajan mittaan
 
 ## Oppimistulokset
 
-Muutoslokimerkintöjen lukemisen jälkeen pystyt:
-- tunnistamaan uudet oppimissisällöt ja -resurssit
-- ymmärtämään, mitä osioita on päivitetty tai parannettu
-- suunnittelemaan oppimispolkusi ajantasaisimpien materiaalien perusteella
-- antamaan palautetta ja ehdotuksia tulevia parannuksia varten
+Muutoslokimerkintöjen lukemisen jälkeen osaat:
+- tunnistaa oppimiseen saatavilla olevan uuden sisällön ja uudet resurssit
+- ymmärtää, mitä osioita on päivitetty tai parannettu
+- suunnitella oppimispolkusi ajantasaisimpien materiaalien perusteella
+- antaa palautetta ja ehdotuksia tulevia parannuksia varten
 
 ## Versiohistoria
 
+### [Unreleased] - 2026-12-10
+
+#### Esimerkkien modernisointi ja varmennus
+- Kirjattiin azd:n **1.40.2**, nykyiset paikallisten sovellusten riippuvuudet sekä nykyisen ydijulkaisun ja Foundry-paketin vähimmäisversion välinen ero.
+- Modernisoitiin neljä paikallista sovellusta ja varmennettiin niiden dokumentoitu Azure-pohjainen toiminta: Flask CRUD, yhdyskäytävä/tuotepyynnöt ja niihin liittyvä telemetria, SQL-pysyvyys oikealla hallitulla identiteetillä sekä salasanaton keskustelusovellus keskusteluhistorialla.
+- Korjattiin vähittäiskaupan mallin/version/SKU-oletusarvot ja lisättiin synteettinen Entra-pohjainen päättelytarkistin, jossa on valmistuneen vastauksen, täsmällisen vastauksen, upotusmuodon, uudelleenohjausten ja yksityisten virheiden suojaukset. Yksitoista vähittäiskaupan regressiotestiä suoritetaan ilman Azure-tunnistetietoja dokumentaation CI:ssä.
+- Koottiin täydellinen Bookworm-kehityssäilön ominaisuuskuva ja korjattiin Docker-ominaisuuteen, valinnaisen Node-paketin asennukseen ja Azure CLI:n paketointiin liittyvät ongelmat.
+- Kiinnitettiin kymmenen ulkoisen tietovaraston versiot ja dokumentoitiin kaikkien 20 komponentin tulokset: neljä kuvaa, kaksi C# API-käännöstä ja viisi Java-moduulin koonti/testitarkistusta valmis; yhdeksän yksikköä on edelleen estynyt.
+
+#### Dokumentaatio ja oppimispolku
+- Linkitettiin [esimerkin varmennustietue](examples/VALIDATION.md) kurssin ja lukujen aloitussivuilta, pitäen aiemmat lukujen katselmoinnit erillään äskettäin suoritetuista esimerkkitarkistuksista.
+- Päivitettiin [opas](resources/study-guide.md) ja aloittelijoiden pikaoppaat käyttämään ylläpidettyä Flask-esimerkkiä arkistoitujen todo-mallipohjien sijaan.
+- Eroteltiin suoritettavat paikalliset sovellukset, vähittäiskaupan paikkamerkit, ulkoisten lähdekoodien koonnit, mallien päättely ja tuotantovalmiuteen liittyvä työ.
+- Dokumentoitiin viisi erillistä ulkoista käyttöönottosuunnitelmaa, vain synteettiset syötteet, salasanaton todennus ja nimenomainen vastuu siivouksesta.
+
+#### Rajoitukset ja tietosuoja
+- Vähittäiskaupan täydellinen monialueellinen käyttöönotto on edelleen estynyt palvelukapasiteetin ja palvelun puoleisen käyttöönottoa koskevan rajoituksen vuoksi. Onnistunut varaston/upotuspäättely ei todista koko vähittäiskaupan sovellusta toimivaksi.
+- Kehityssäilön oletusarvoinen post-create-vaihe törmäsi julkisen PyPI:n TLS-virheisiin; nimenomainen, varmenteen varmennusta käyttävä peilipolku onnistui. Etuoikeutettua Docker-in-Docker-ajonaikaista ympäristöä ja Codespacesin vuorovaikutteista käynnistystä ei testattu.
+- Ulkoisten koontien tarkistuksissa käytettiin puhdasta julkista lähdekoodia, ja vaihtoehtoiset julkiset pakettien siirtotavat merkittiin nimenomaisesti; ulkoisia pilvikäyttöönottoja, yksityisiä tietoja, tallennettuja API-avaimia tai salasanoja ei käytetty.
+- Julkisista tietueista on jätetty pois yksityiset tili- ja/resurssitunnisteet, päätepisteiden arvot, ympäristötulosteet, tunnukset, mallien tulosteet ja vektorit. Arkistoidut viitteet ja vanhemmat muutoslokimerkinnät ovat historiallisia, eivät nykyisiä käyttöönottoa koskevia suosituksia.
+- Erikseen hyväksytty vähittäiskaupan resurssien siivous on valmis, ja resurssiryhmän puuttuminen on nimenomaisesti varmennettu. Erillinen chatin Foundry-ryhmä on yhä olemassa ja säilytetty; alkuperäiset väliaikaiset ryhmät ja käyttämätön vararyhmä puuttuvat. Poistopyyntöä ei lähetetty uudelleen, eikä muita asiaankuulumattomia resursseja poistettu tai pehmeästi poistettuja resursseja tyhjennetty.
+
 ### [v3.25.0] - 2026-11-09
 
-#### Microsoft Foundry -laajennuksen versio 1.0 on nyt yleisesti saatavilla
+#### Microsoft Foundry -laajennus 1.0 on nyt yleisesti saatavilla
 
-Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**, kuten ilmoitettiin [5. marraskuuta 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurssilla opetetaan nyt julkaistua GA-työnkulkua tulevan julkaisun sijaan. Aloita AZD:n käytön opettelu **versiolla 1.37.0 tai uudemmalla** ja `azd ext install microsoft.foundry`.
+Paketin `microsoft.foundry` 1.0 versio on **julkaistu ja yleisesti saatavilla**, kuten ilmoitettiin [5. marraskuuta 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurssilla opetetaan nyt julkaistua GA-työnkulkua, ei tulevaa julkaisua. Aloita AZD-versiolla **1.37.0 tai uudemmalla** ja `azd ext install microsoft.foundry`.
 
-#### Tämän kurssipäivityksen sisältö
-- Englanninkielisissä ohjeissa GA-paketti on oletusarvoinen asennustapa, ja niissä esitellään sen seitsemän itsenäisesti versioitua ydinlaajennusta.
-- Mukana on [isännöidyn agentin vaiheittainen opas](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) joka käsittelee Python Agent Frameworkin Responses API -esimerkkiä, nykyistä uv-versiota, Python 3.13:a tai uudempaa, uutta/aiemmin luodun projektin valintaa, mallin uudelleenkäyttöä ja `azure.yaml`.
-- Paikallisesta pilveen etenevä työnkulku kattaa Agent Inspector -testauksen, Azure-pohjaisten mallikutsujen kustannukset, etänä tehtävät koodikoosteet, käyttöönotetun ratkaisun kutsumisen, pilvipohjaisen jäljityksen, käyttöönoton esikatselun, lokit ja diagnostiikan.
-- Erillisissä arviointiohjeissa käsitellään tietojoukkojen luomista ja tarkastelua/arviointikriteeristöjä, nimetyn arvioinnin määrittämistä, resurssien rekisteröintiä ja tulosten tarkastelua. Vanhemmat arvioinnin/optimointiohjeet ovat edelleen migraatiohistoriaa, eivät nykyisen julkaisuversion perustaso.
-- Foundryn CI/CD-ohjeistus kattaa suorittimen laajennuksen asennuksen, todennetun käyttöönoton, arviointiresurssien/käyttöoikeudet ja nimenomaisen laatutarkistuksen.
-- Siivousohjeissa erotellaan vasta luodut ja uudelleenkäytetyt Foundry-projektit. Työpajan linkki vie erilliseen GA-harjoitukseen korvaamatta sen esimerkkikohtaisia testejä.
-- Kurssin navigointi, oppimistavoitteet, asennuksen ennakkovaatimukset, lunttilappu, usein kysytyt kysymykset ja opiskeluopas vastaavat GA-työnkulkua. Automaattisesti luotuja käännöksiä ei muokata käsin.
+#### Saatavilla tässä kurssipäivityksessä
+- Englanninkielisessä ohjeistuksessa GA-paketti on oletusarvoinen asennustapa, ja siinä selitetään sen seitsemän itsenäisesti versioitavaa ydilaajennusta.
+- A [isännöidyn agentin opastus](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) käsittelee alkuperäistä Python Agent Framework Responses API -esimerkkiä, nykyistä uv:tä, Python 3.13+:aa, uuden/tai olemassa olevan projektin valintaa, mallin uudelleenkäyttöä ja `azure.yaml`.
+- Paikallisesta pilveen etenevä työnkulku kattaa Agent Inspectorilla testaamisen, Azure-pohjaisten mallikutsujen kustannukset, etäkoodin koonnit, käyttöönotetun sovelluksen kutsumisen, pilven jäljitystiedot, käyttöönoton esikatselun, lokit ja diagnostiikan.
+- Erillisissä arviointiohjeissa käsitellään tietojoukkojen luomista ja tarkistamista/arviointiperusteita, nimetyn arvioinnin määrittämistä, resurssien rekisteröintiä ja tulosten tarkastelua. Vanhemmat arvioinnin/optimointiohjeet ovat edelleen siirtymähistoriaa, eivät nykyisen julkaisun perustaso.
+- Foundry CI/CD-ohjeet kattavat suorittimen laajennuksen asennuksen, todennetun käyttöönoton, arviointiresurssien/käyttöoikeudet ja nimenomaisen laatukynnyksen.
+- Siivousohjeissa erotellaan uudet ja uudelleenkäytetyt Foundry-projektit. Työpaja linkittää erilliseen GA-harjoitukseen korvaamatta esimerkkikohtaisia testejään.
+- Kurssin navigointi, oppimistavoitteet, asennuksen ennakkovaatimukset, lunttilappu, usein kysytyt kysymykset ja opas vastaavat GA-työnkulkua. Luotuja käännöksiä ei muokata käsin.
 
-#### Tarkastelun laajuus
-- Perustuu GA-julkaisutiedotteeseen, linkitettyihin Microsoft Learn -ohjeisiin ja ylemmän tason esimerkkimäärityksiin. Azure-resurssien luontia, käyttöönottoa, mallin kutsumista tai arviointia ei tehty käytännössä.
-- Paketti-GA ei tarkoita, että kaikki valinnaiset ominaisuudet, erilliset laajennukset tai SDK:t olisivat yleisesti saatavilla, eikä se takaa esimerkkien soveltuvuutta tuotantoon.
+#### Katselmoinnin laajuus
+- Perustuu GA-ilmoitukseen, linkitettyihin Microsoft Learn -ohjeisiin ja alkuperäisen esimerkin määrityksiin. Azure-resursseja ei otettu käyttöön, sovelluksia ei käyttöönotettu, malleja ei kutsuttu eikä arviointeja suoritettu.
+- Paketin GA-julkaisu ei tarkoita, että kaikki valinnaiset ominaisuudet, erilliset laajennukset tai SDK:t olisivat GA-tilassa, eikä se todista esimerkkejä tuotantokelpoisiksi.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Korjattu
-- Korjattiin englanninkielisen kurssin navigointi, siirrettyjen sivujen polut, puuttuvat ankkurit ja vanhentuneet ulkoiset viittaukset, mukaan lukien luvun 2 linkki tuotantokäytön tekoälyoppaaseen.
-- Ohjeet tarkistettiin suhteessa julkaistuihin versioihin AZD 1.37.2, agents 1.0.0-beta.23 ja evaluations 1.0.0-beta.2. Erillinen `azd ai eval` työnkulku ja optimointimäärityksen migraatio dokumentoitiin.
-- Korjattiin virheelliset CLI-liput, todennuksen rajat, selkokieliset ympäristömuuttujien/salaisuuksia koskevat ohjeet, infrastruktuuripäivitykset, mallimääritykset ja tuhoisat palautusesimerkit.
-- Työpaja päivitettiin nykyisen AI Agents -esimerkin mukaiseksi. Päivitys kattaa todelliset hookit, määritysten syötteet, arviointitestit, red teaming -aloituskohdat ja havainnoitavuuden.
-- Esimerkkien toteutusta koskevat väitteet korjattiin, ja niihin liittyvät sovelluksen/infrastruktuurin/määritysongelmat korjattiin. Vähittäiskaupan arkkitehtuurimateriaali erotetaan selvästi täydellisestä toimivasta sovelluksesta.
-- CodeQL:n kielimatriisi palautettiin, kehityssäilöön valittiin tuettu Node.js 24, ja asennuksen tarkistustyökalut saatiin ilmoittamaan epäonnistuneista versiokomennoista.
+- Korjattiin englanninkielisen kurssin navigointi, siirrettyjen sivujen polut, puuttuvat ankkurit ja vanhentuneet ulkoiset viittaukset, mukaan lukien luvun 2 linkki tuotannon tekoälyoppaaseen.
+- Tarkistettiin nykyiset ohjeet julkaistuja AZD 1.37.2-, agents 1.0.0-beta.23- ja evaluations 1.0.0-beta.2-versioita vasten. Dokumentoitiin erillinen `azd ai eval` työnkulun ja optimointimäärityksen siirtymä.
+- Korjattiin CLI:n tukemattomat liput, todennuksen rajat, ympäristömuuttujien tekstimuotoisia/salaisuuksia koskevat ohjeet, infrastruktuuripäivitykset, mallimääritykset ja tuhoavat palautusesimerkit.
+- Työpaja päivitettiin vastaamaan nykyistä AI Agents -esimerkkiä, mukaan lukien todelliset koukut, määrityksen syötteet, arviointitestit, red teaming -aloituskohdat ja havainnoitavuus.
+- Korjattiin esimerkkien toteutusta koskevat väitteet ja niihin liittyvät sovelluksen/infrastruktuurin/määritysongelmat. Vähittäiskaupan arkkitehtuurimateriaali erotetaan nimenomaisesti täydellisestä toimivasta sovelluksesta.
+- Palautettiin CodeQL:n kielimatriisi, valittiin kehityssäilölle tuettu Node.js 24 ja varmistettiin, että asennuksen tarkistimet ilmoittavat epäonnistuneista versiokomennoista.
 
 #### Lisättiin
-- vain englanninkielinen offline-linkkien/ankkuritarkistin, regressiotestit ja dokumentaation työnkulku, joka myös kokoaa työpajan tiukassa tilassa. Automaattisesti luodut käännökset ja käännetyt kuvat on rajattu pois.
+- vain englanninkielinen, offline-tilassa toimiva linkkien/ankkurien tarkistin, regressiotestit ja dokumentaation työnkulku, joka kokoaa myös työpajan tiukassa tilassa. Luodut käännökset ja käännetyt kuvat jätetään pois.
 
 #### Validoinnin laajuus
-- Lähdekoodin, syntaksin, määritysten, paikallisen toiminnan ja verkkolinkkien tarkistukset eivät osoita, että Azure-käyttöönotto onnistuisi tai että kiintiöt, RBAC, alueellinen mallien saatavuus, laskutus, tietoturvan vaatimustenmukaisuus tai tuotantovalmius olisivat kunnossa.
-- Alla olevat vanhemmat merkinnät ovat historiatietoja, eivät nykyisiä komento- tai julkaisuohjeita.
+- Lähdekoodin, syntaksin, määritysten, paikallisen toiminnan ja verkkolinkkien tarkistukset eivät osoita, että Azure-käyttöönotto onnistuisi käytännössä, eikä niillä varmisteta kiintiöitä, RBAC-oikeuksia, alueellista mallien saatavuutta, laskutusta, tietoturvavaatimusten noudattamista tai tuotantovalmiutta.
+- Alla olevat vanhemmat merkinnät ovat historiallisia tietoja, eivät nykyisiä komento- tai julkaisuohjeita.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 -päivitys: versioiden ajantasaisuuden päivitys
-**Tässä versiossa kurssi validoidaan uudelleen suhteessa versioon `azd` `1.27.1` (heinäkuu 2026, uusin vakaa julkaisu) ja nykyiseen esikatseluvaiheen AI agent -laajennukseen `azure.ai.agents` `1.0.0-beta.5`, jolloin kaikki ”validoitu suhteessa” -ilmoitukset päivitetään 1.26.0-, 1.27.0- ja 1.27.1-julkaisujen jälkeen.**
+#### AZD 1.27.1 -päivitys: versiotietojen päivitys
+**Tässä versiossa kurssi tarkistetaan uudelleen suhteessa `azd` `1.27.1` (heinäkuun 2026 uusimpaan vakaaseen julkaisuun) ja nykyiseen esikatseluvaiheen AI-agenttilaajennukseen `azure.ai.agents` `1.0.0-beta.5`, ja jokainen ”validated against” -banneri päivitetään 1.26.0-, 1.27.0- ja 1.27.1-julkaisujen jälkeen.**
 
 #### Muutettu
-- **✅ Validoinnin perustaso päivitetty** ajankohdasta `azd 1.25.6` (kesäkuu 2026) ajankohtaan `azd 1.27.1` (heinäkuu 2026) päätason README-tiedostossa, kaikkien lukujen README-tiedostoissa, luvun 1 kehityssäilöä käsittelevässä oppitunnissa (mukaan lukien kiinnitettyjen versioiden esimerkit), luvun 4 mukautettujen mallipohjien oppitunnissa, luvun 5 moniagenttioppitunnissa ja työpajan dokumenteissa
-- **🤖 Luvun 2 perustaso päivitetty** ajankohdasta `azd 1.23.12` (maaliskuu 2026) ajankohtaan `azd 1.27.1` kaikkialla `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, ja `microsoft-foundry-integration.md`validointihuomautusten päivämäärät päivitetty muotoon 2026-07-13
-- **🧩 AI agent -laajennus päivitetty** versiosta `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` nykyiseen `1.0.0-beta.5` julkaisuun luvun 2 README-tiedostossa ja `agents.md`
-- **🧪 Työpajan validointiesimerkin** (`azd version` tuloste) päivitetty vastaamaan versiota `1.27.1`
+- **✅ Validoinnin perustaso päivitettiin** ajankohdasta `azd 1.25.6` (kesäkuu 2026) ajankohtaan `azd 1.27.1` (heinäkuu 2026) juuren README-tiedostossa, kaikkien lukujen README-tiedostoissa, luvun 1 kehityssäilöoppitunnissa (mukaan lukien kiinnitettyjen versioiden esimerkit), luvun 4 mukautettujen mallipohjien oppitunnissa, luvun 5 moniagenttioppitunnissa ja työpajan dokumentaatiossa
+- **🤖 Luvun 2 perustaso päivitettiin** ajankohdasta `azd 1.23.12` (maaliskuu 2026) ajankohtaan `azd 1.27.1` kaikkialla `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, ja `microsoft-foundry-integration.md`validointihuomautusten päivämäärät päivitettiin muotoon 2026-07-13
+- **🧩 AI-agenttilaajennus päivitettiin** versiosta `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` nykyiseen `1.0.0-beta.5` julkaisuun luvun 2 README-tiedostossa ja `agents.md`
+- **🧪 Työpajan validointiesimerkin** (`azd version` tuloste) päivitettiin versioon `1.27.1`
 
-#### Huomioita olennaisista azd-julkaisuista (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Azure Functionsin tuki Flex Consumption -käyttömallissa, `azd config sub-filter` tilauskohtaiset suodattimet, itsenäiset laajennuspaketit (`azd x pack --bundle`)sekä `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Azure AI Foundry -projektien mallintaminen/agentit suoraan kohteessa `azure.yaml` (ilman Bicepiä/alustus ilman Terraformia), App Servicen säilöönottotuki (`host: appservice` + `language: docker`)suora `-s/--source` komennoille `azd extension` ja `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` lippu kohteelle `azd extension install`, vanhentuneet mallit rajattu oletusarvoisesti pois luettelosta/kiintiökehotteet oletusarvoisesti sekä useita virheenkorjauksia
+#### Huomautuksia olennaisista azd-julkaisuista (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Azure Functions -tuki Flex Consumptionissa, `azd config sub-filter` tilaajakohtaiset suodattimet, itsenäiset laajennuspaketit (`azd x pack --bundle`)ja `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Azure AI Foundry -projektien ja/agenttien mallintaminen suoraan `azure.yaml` (ilman Bicepiä/ilman Terraformia alustettaessa), App Servicen konttikäyttöönoton tuki (`host: appservice` + `language: docker`), suora `-s/--source` komentoja varten `azd extension` ja `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` lippu varten `azd extension install`, vanhentuneet mallit jätetään luettelosta pois/kiintiökehotteista oletusarvoisesti, sekä useita virheenkorjauksia
 
 #### Päivitetyt tiedostot
 - `README.md`
@@ -98,46 +120,46 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 
 ### [v3.22.0] - 2026-06-16
 
-#### Aloittelijoiden puutteiden paikkaaminen #2: mallien luonti, kehityssäilöt, Pulumi, Azure DevOps, palvelun pään käyttäjät ja muuta
-**Tässä versiossa paikataan azd-coverage-analyysissä esiin tulleet jäljellä olevat keskitason puutteet: omien mallien luonti ja julkaiseminen, toistettavat kehityssäilö-/Codespaces-ympäristöt, Pulumi-infrastruktuurin tarjoaja, Azure DevOpsin CI-/CD-opastus, palvelun pään käyttäjän todennus ja isäntävalintaa koskevat ohjeet (AKS:stä/Spring Appsista), `azd restore`/`azd package` selitykset, hookien virheenkäsittely sekä tiimin/jaettujen ympäristöjen käytännöt.**
+#### Aloittelijoiden tietoaukkojen täydentäminen #2: Mallipohjien luonti, kehityssäilöt, Pulumi, Azure DevOps, palvelun pään objektit ja muuta
+**Tämä versio täyttää azd-coverage-analyysissä havaitut jäljellä olevat keskitason tietoaukot: omien mallipohjien luominen ja julkaiseminen, toistettavat kehityssäilö- ja/Codespaces-ympäristöt, Pulumi-infrastruktuurin tarjoaja, Azure DevOpsin CI-/CD-opastus, palvelun pään objektin todennus, isäntävaihtoehtojen valintaohjeet (AKS:ää ja/Spring Appsia koskevat), `azd restore`/`azd package` selitykset, koukkujen virheenkäsittely ja tiimien/jaettujen ympäristöjen käytännöt.**
 
 #### Lisätty
-- **🧱 Uusi luvun 4 oppitunti** `docs/chapter-04-infrastructure/custom-templates.md` — oman azd-mallin luominen: vaadittu rakenne (`azure.yaml`, `infra/`, `src/`), `metadata.template` kenttä, infrastruktuurin parametrisointi käyttämällä `uniqueString()` resurssitunnusta ja `azd-env-name` tunnistetta, paikallinen testaus komennolla `azd init --template <local-path>`, julkaiseminen GitHubiin ja lähettäminen Awesome AZD -galleriaan
-- **📦 Uusi luvun 1 oppitunti** `docs/chapter-01-foundation/dev-containers.md` — toistettavat azd-ympäristöt kehityssäilöjen ja GitHub Codespacesin avulla: minimaalinen `.devcontainer/devcontainer.json` käyttämällä virallista `ghcr.io/azure/azure-dev/azd` ominaisuutta, kielikohtaisia ominaisuuksia, `docker-in-docker` säilöisännille ja `azd auth login --use-device-code` etäkirjautumiseen
-- **🧩 Pulumi ja azd** -osio kohteessa `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi-kansiorakenne, azd-ympäristöihin yhdistetyt pinot, pakolliset tulosteet/tunnisteiden käyttö ja sama `azd up` / `azd down` työnkulku
-- **🎯 Isännän valintaohjeet** kohteessa `docs/chapter-04-infrastructure/provisioning.md` — aloittelijaystävällinen vertailu vaihtoehdoista `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`ja `springapp`, sekä ohjeita siitä, milloin kannattaa valita AKS tai Azure Spring Apps
-- **🛠️ Azure DevOpsin CI/CD-opastus** kohteessa `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, työyhteys workload identity federationin avulla (OIDC), luotu `azure-dev.yml`ja muuttujaryhmän määritys
-- **🔑 Palvelun pään käyttäjät (kuvio 4)** lisätty kohteeseen `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, ei-vuorovaikutteinen `azd auth login` asiakassalaisuudella verrattuna federatiivisiin/OIDC-tunnistetietoihin, niiden käyttöajankohdat ja tunnistetietojen turvallinen tallennus
-- **🪝 Hookien virheenkäsittely** aliosio kohteessa `docs/chapter-04-infrastructure/deployment-guide.md` — poistumiskoodit ja `set -e`, `continueOnError`, hookien erillistestaus käyttämällä `azd hooks run`, käyttöjärjestelmäkohtaiset komentotulkit ja `--debug`
-- **👥 Tiimin / jaetut ympäristöt** -osio kohteessa `docs/chapter-03-configuration/configuration.md` — mitä kuuluu kohteeseen `.azure/`, mitä lisätään gitignoreen, kehittäjäkohtaiset ympäristöt, `azd env list`/`select`ja ympäristöarvojen välittäminen CI:ssä/CD:ssä
-- **🧰 `azd restore` sekä laajennetut `azd package`** selitykset kohteessa `resources/cheat-sheet.md` — riippuvuuksien palauttaminen ja käyttöönotettavan artefaktin kokoaminen ilman käyttöönottoa
+- **🧱 Uusi luvun 4 oppitunti** `docs/chapter-04-infrastructure/custom-templates.md` — oman azd-mallipohjan luominen: pakollinen rakenne (`azure.yaml`, `infra/`, `src/`), `metadata.template` kenttä, infrastruktuurin parametrien määrittäminen `uniqueString()` resurssitunnisteella ja `azd-env-name` tunnisteella, paikallinen testaus komennolla `azd init --template <local-path>`, julkaiseminen GitHubiin ja ehdotuksen lähettäminen Awesome AZD -valikoimaan
+- **📦 Uusi luvun 1 oppitunti** `docs/chapter-01-foundation/dev-containers.md` — toistettavat azd-ympäristöt kehityssäilöillä ja GitHub Codespacesilla: minimaalinen `.devcontainer/devcontainer.json` virallista `ghcr.io/azure/azure-dev/azd` ominaisuutta käyttäen, kielikohtaiset ominaisuudet, `docker-in-docker` kontti-isännille ja `azd auth login --use-device-code` etäkirjautumiseen
+- **🧩 Pulumi azd:n kanssa** -osio kohdassa `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi-kansiorakenne, azd-ympäristöihin yhdistetyt pinot ja pakolliset tulosteet/tunnisteiden määritys ja identtinen `azd up` / `azd down` työnkulku
+- **🎯 Isäntävaihtoehtojen valintaohjeet** kohdassa `docs/chapter-04-infrastructure/provisioning.md` — aloittelijaystävällinen vertailu seuraavista: `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`ja `springapp`, sekä ohjeita siitä, milloin kannattaa valita AKS tai Azure Spring Apps
+- **🛠️ Azure DevOpsin CI-/CD-opastus** kohdassa `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, työkuorman identiteettien federaatiota käyttävä palveluyhteys ((OIDC)), luotu `azure-dev.yml`ja muuttujaryhmän määritys
+- **🔑 Palvelun pään objektit (– malli 4)** lisättiin kohtaan `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, vuorovaikutuksettomat `azd auth login` asiakassalaisetta tai federoitua/OIDC-tunnistetietoa käyttävät kirjautumiset, niiden käyttötilanteet ja tunnistetietojen turvallinen tallennus
+- **🪝 Koukkujen virheenkäsittely** alaosio kohdassa `docs/chapter-04-infrastructure/deployment-guide.md` — poistumiskoodit ja `set -e`, `continueOnError`, koukkujen erillistestaus komennolla `azd hooks run`, käyttöjärjestelmäkohtaiset komentotulkit ja `--debug`
+- **👥 Tiimien / jaetut ympäristöt** -osio kohdassa `docs/chapter-03-configuration/configuration.md` — mitä tallennetaan kohteeseen `.azure/`, mitä gitignore-tiedostoon merkitään, kehittäjäkohtaiset ympäristöt, `azd env list`/`select`, ja ympäristöarvojen antaminen CI-/CD:ssä
+- **🧰 `azd restore` ja laajennetut `azd package`** selitykset tiedostossa `resources/cheat-sheet.md` — riippuvuuksien palauttaminen ja käyttöönotettavan artefaktin rakentaminen ilman käyttöönottoa
 
 #### Muutettu
-- **🧭 Luvun 4 oppituntitaulukko** päivitetty sisältämään uuden ”Oman mallin luominen” -oppitunnin (oppitunti 3)
-- **🧭 Luvun 1 oppituntitaulukko** päivitetty sisältämään uuden ”Kehityssäilöt ja Codespaces” -oppitunnin (oppitunti 5); navigoinnin alatunnisteet linkitetty toisiinsa kohteiden `bring-your-own-app.md` ja `dev-containers.md`
+- **🧭 Luvun 4 oppituntitaulukko** päivitetty sisältämään uuden oppitunnin ”Oman mallin luominen” (Oppitunti 3)
+- **🧭 Luvun 1 oppituntitaulukko** päivitetty sisältämään uuden oppitunnin ”Dev Containers ja Codespaces” (Oppitunti 5); navigoinnin alatunnisteet on linkitetty oppituntien `bring-your-own-app.md` ja `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Aloittelijoiden puutteiden paikkaaminen: käytännön moniagenttioppitunti, ”Tuo oma sovelluksesi”, Terraform ja CI/CD-opastus
-**Tässä versiossa paikataan täydellisen aloittelijanoppaan suurimmat puutteet lisäämällä kaksi uutta käytännönläheistä oppituntia (käyttöönotettavan moniagenttiesimerkin opastus ja azd:n lisääminen olemassa olevaan sovellukseen), aloittelijaystävällinen johdanto hookeihin, Terraform ja azd -osio, vaiheittainen GitHub Actions -putken opastus, selitys uusille esikatselulaajennuksille ja selkeä käyttöönoton varmistuksen tarkistuslista.**
+#### Aukkojen paikkaaminen aloittelijoille: käytännön monen agentin oppitunti, ”Tuo oma sovelluksesi”, Terraform ja CI/CD-opastus
+**Tämä versio paikkaa aloittelijoille tarkoitetun kattavan oppaan suurimmat puutteet lisäämällä kaksi uutta käytännön oppituntia (käyttöönotettavan monen agentin opastuksen ja azd:n lisäämisen olemassa olevaan sovellukseen), aloittelijoille sopivan koukut-esittelyn, Terraform ja azd -osion, vaiheittaisen GitHub Actions -putken opastuksen, uuden esikatselulaajennuksen selityksen sekä selkeän käyttöönoton tarkistuslistan.**
 
 #### Lisätty
-- **🤝 Uusi luvun 5 oppitunti** `docs/chapter-05-multi-agent/multi-agent-basics.md` — käytännönläheinen, käyttöönotettava kahden agentin opastus (orkestroija + erikoisagentit) käyttämällä todellista mallia (`contoso-creative-writer`), jossa käsitellään moniagenttijärjestelmän käyttötarkoituksia, `azd up` työnkulkua, käyttöönotettujen resurssien ymmärtämistä, agenttien välistä jäljitystä, mukauttamista ja siivousta
-- **📦 Uusi luvun 1 oppitunti** `docs/chapter-01-foundation/bring-your-own-app.md` — azd:n lisääminen olemassa olevaan projektiin komennolla `azd init` (”käytä nykyisen hakemiston koodia”), kohteen ymmärtäminen `azure.yaml` ja `infra/`, `azd infra generate`, isännän tunnistus ja käyttöönotto komennolla `azd up`
-- **🌐 Terraform ja azd** -osio lisätty kohteeseen `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` määritys, `.tf` kansiorakenne, pakolliset `AZURE_*` tulosteet ja `azd-env-name` tunnisteiden käyttö sekä sama `azd up` / `azd down` työnkulku (korjaa puutteen, jossa Terraform-tukea väitettiin olevan, mutta esimerkissä näytettiin vain Bicep)
-- **⚙️ GitHub Actionsin vaiheittainen läpikäynti** kohdassa `docs/chapter-08-production/production-ai-practices.md` — GitHub-repositoriosta automatisoituihin käyttöönottoihin: `azd pipeline config`, OIDC-liitetyt tunnistetiedot (ei tallennettuja salaisuuksia), luotu `azure-dev.yml`, sekä salaisuuksia ja muuttujia koskevat ohjeet
-- **🪝 Aloittelijoille suunnattu ”Uusi hookien parissa?” -johdanto** kohdassa `docs/chapter-04-infrastructure/deployment-guide.md` — mikä hook on, hook-vaiheiden taulukko, ensimmäinen yksinkertainen hook ja hookien manuaalinen suorittaminen komennolla `azd hooks run`
-- **✅ "Käyttöönoton vahvistamisen tarkistuslista”** lisätty vaiheen 5 kohtaan `docs/chapter-01-foundation/first-project.md` — savutesti, terveystarkistuspisteen tarkistus ja selkeät onnistumiskriteerit
-- **🧩 Uusien esikatselulaajennusten selitys** `azure.ai.skills` ja `azure.ai.connections` (mitä ne ovat ja milloin niitä kannattaa käyttää) kohdassa `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Uusi luvun 5 oppitunti** `docs/chapter-05-multi-agent/multi-agent-basics.md` — täysin käytännönläheinen ja käyttöönotettava kahden agentin opastus (orkestroija + asiantuntijat) oikeaa mallia käyttäen (`contoso-creative-writer`), jossa käsitellään, milloin monen agentin ratkaisua kannattaa käyttää, `azd up` työnkulku, käyttöönotettujen resurssien ymmärtäminen, agenttien välinen jäljitys, mukauttaminen ja siivous
+- **📦 Uusi luvun 1 oppitunti** `docs/chapter-01-foundation/bring-your-own-app.md` — miten azd lisätään olemassa olevaan projektiin käyttämällä vaihtoehtoa `azd init` (”käytä nykyisen hakemiston koodia”)ymmärtäminen `azure.yaml` ja `infra/`, `azd infra generate`, isännän tunnistus sekä käyttöönotto komennolla `azd up`
+- **🌐 Terraform ja azd** osio lisätty tiedostoon `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` määritykset, `.tf` kansiorakenne, pakolliset `AZURE_*` tulosteet ja `azd-env-name` tunnisteiden lisääminen sekä samanlainen `azd up` / `azd down` työnkulku (paikkaa aukon, jossa Terraform-tuen väitettiin olevan olemassa mutta esiteltiin vain Bicep)
+- **⚙️ GitHub Actionsin vaiheittainen opastus** osiossa `docs/chapter-08-production/production-ai-practices.md` — GitHub-reposta automatisoituihin käyttöönottoihin: `azd pipeline config`, OIDC:n yhdistetyt tunnistetiedot (ei tallennettuja salaisuuksia), luotu `azure-dev.yml`sekä salaisuuksia ja muuttujia koskevat ohjeet
+- **🪝 Aloittelijoille tarkoitettu ”Tutustutko koukkuihin?” -esittely** osiossa `docs/chapter-04-infrastructure/deployment-guide.md` — mikä koukku on, koukkuvaiheiden taulukko, yksinkertainen ensimmäinen koukku ja koukkujen manuaalinen suorittaminen komennolla `azd hooks run`
+- **✅ "Tarkista käyttöönotto” -tarkistuslista** lisätty vaiheen 5 osioon `docs/chapter-01-foundation/first-project.md` — savutesti, terveystarkistuspisteen tarkistus ja selkeät onnistumiskriteerit
+- **🧩 Uusien esikatselulaajennusten selitys** `azure.ai.skills` ja `azure.ai.connections` (mitä ne ovat ja milloin niitä kannattaa käyttää) osiossa `docs/chapter-08-production/production-ai-practices.md`
 
 #### Muutettu
-- **🧭 Luvun 5 oppituntitaulukko** korjattu: `multi-agent-basics.md` on nyt oppitunti 1 (ainoa täysin käytännönläheinen oppitunti), ja samalla on selkeästi kerrottu, että oppitunti 2 on luvussa 6 ja Retail-skenaario on arkkitehtuurisuunnitelma, ei yhdellä komennolla käytettävä mallipohja
-- **🧭 Luvun 1 oppituntitaulukkoon** on nyt lisätty uusi ”Tuo oma sovelluksesi” -oppitunti (oppitunti 4)
+- **🧭 Luvun 5 oppituntitaulukko** korjattu: `multi-agent-basics.md` on nyt oppitunti 1 (ainoa täysin käytännönläheinen oppitunti), ja rehellisesti on merkitty, että oppitunti 2 on luvussa 6 ja Retail-skenaario on arkkitehtuurin suunnitelma, ei yhdellä komennolla käyttöönotettava malli
+- **🧭 Luvun 1 oppituntitaulukko** sisältää nyt uuden ”Tuo oma sovelluksesi” -oppitunnin (Oppitunti 4)
 - **🔗 Navigoinnin alatunnisteet** päivitetty: `first-project.md` linkittää nyt eteenpäin kohtaan `bring-your-own-app.md`
 
 #### Korjattu
-- **🧱 Korjattu Terraform-tuen ”mainittu mutta puuttuva” aukko** — kurssilla viitattiin aiemmin Terraform-tukeen esittelemättä sitä
-- **🔀 Korjattu harhaanjohtavat luvun 5 ristiviittaukset** joista sai virheellisen käsityksen, että käytettävissä olisi täysi moniagenttitoteutus, vaikka kyseessä oli vain arkkitehtuurisuunnitelma
+- **🧱 Terraformia koskeva ”luvattu mutta puuttuva” aukko on paikattu** — kurssilla viitattiin aiemmin Terraform-tukeen esittelemättä sitä
+- **🔀 Luvun 5 harhaanjohtavat ristilinkit on korjattu** ne antoivat ymmärtää, että käytössä oli täysi monen agentin toteutus, vaikka kyseessä oli vain arkkitehtuurin suunnitelma
 
 #### Päivitetyt tiedostot
 - `changelog.md`
@@ -155,27 +177,27 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 ### [v3.20.0] - 2026-06-16
 
 #### AZD 1.25.6 -päivitys, agentin koko elinkaaren komennot ja Aspire-brändiuudistus
-**Tässä versiossa kurssi on tarkistettu vastaamaan versiota `azd` `1.25.6` (kesäkuun 2026) sekä `azure.ai.agents` `0.1.40-preview` laajennusta; tekoälyohjeistus kattaa nyt agentin luonnin sijaan agentin koko elinkaaren (testaa → arvioi → optimoi → tarkastele → poista), esittelee uuden `azure.ai.skills` ja `azure.ai.connections` esikatselulaajennukset sekä huomauttaa tuotenimen muutoksesta ”.NET Aspire” → ”Aspire”..**
+**Tässä versiossa kurssin vastaavuus tarkistetaan uudelleen versiota vasten `azd` `1.25.6` (kesäkuu 2026) sekä `azure.ai.agents` `0.1.40-preview` laajennusta, ja tekoälyohjeet kattavat nyt koko agentin elinkaaren pelkän ”agentin rungon luomisen” sijaan (testaus → arviointi → optimointi → tarkastus → poisto), esitellään uusi `azure.ai.skills` ja `azure.ai.connections` esikatselulaajennukset ja mainitaan tuotenimen muutos ”.NET Aspire” → ”Aspire”.**
 
 #### Lisätty
-- **🔁 Agentin koko elinkaaren kattava sisältö** aloittelijoille ja tekoälyinsinööreille eri puolille dokumentaatiota:
-  - `docs/chapter-01-foundation/azd-basics.md` — elinkaaritaulukko (luo runko → testaa → mittaa → paranna → tarkastele → siivoa) lisätty Laajennukset ja tekoälykomennot -osioon
-  - `docs/chapter-08-production/production-ai-practices.md` — uusi Agentin elinkaaren hallinta -osio, joka käsittelee aiheita `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, sekä `delete --force`
-  - `resources/cheat-sheet.md` — laajennetut tekoälyagentin komennot, mukaan lukien `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, sekä `delete --force`
-- **🧩 Uudet esikatselulaajennukset** dokumentoitu: `azure.ai.skills` (uudelleenkäytettävät agenttitaidot) ja `azure.ai.connections` (Foundry-yhteydet) lisätty laajennustaulukkoon ja pikaoppaaseen
-- **⏱️ Vastausajan ohjeistus** — `azd ai agent invoke` esimerkeissä mainitaan nyt, että tuloste näyttää kokonaisviiveen ja ajan ensimmäiseen tavuun
-- **📌 Versiobanneri** juurihakemiston README-tiedostossa ohjaa oppijoita tutustumaan kohteisiin `azd version` ja `azd upgrade`
+- **🔁 Agentin koko elinkaaren kattava ohjeistus** aloittelijoille ja tekoälyinsinööreille dokumentaatiossa:
+  - `docs/chapter-01-foundation/azd-basics.md` — elinkaaritaulukko (rungon luominen → testaus → mittaus → parantaminen → tarkastus → siivous) lisätty Laajennukset ja tekoälykomennot -osioon
+  - `docs/chapter-08-production/production-ai-practices.md` — uusi ”Agentin elinkaaren hallinta” -osio, jossa käsitellään `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ja `delete --force`
+  - `resources/cheat-sheet.md` — tekoälyagentin komentoja täydennetty kohdilla `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ja `delete --force`
+- **🧩 Uudet esikatselulaajennukset** dokumentoitu: `azure.ai.skills` (uudelleenkäytettävät agenttitaidot) ja `azure.ai.connections` (Foundry-yhteydet) lisätty laajennustaulukkoon ja lunttilappuun
+- **⏱️ Vastausajan ohjeistus** — `azd ai agent invoke` esimerkeissä mainitaan nyt, että tulosteessa näkyvät kokonaisviive ja aika ensimmäiseen tavuun
+- **📌 Versiobanneri** juuren README-tiedostossa ohjaa oppijat kohtaan `azd version` ja `azd upgrade`
 
 #### Muutettu
-- **✅ Vahvistuksen perustaso päivitetty** ajankohdasta `azd 1.23.12` (maaliskuu 2026) ajankohtaan `azd 1.25.6` (kesäkuu 2026) kaikissa lukujen README-tiedostoissa ja työpajadokumenteissa
-- **🤖 Luvun 2 laajennushuomautus** päivitetty arvosta `azure.ai.agents` `0.1.18-preview` arvoon `0.1.40-preview`
-- **🧪 Työpajan vahvistusesimerkin** (`azd version` tuloste) päivitetty muotoon `1.25.6`
-- **🧭 README-tiedoston ”Mitä uutta azd:ssä tänään”"** päivitetty korostamaan agentin koko elinkaarta, uusia tekoälylaajennuksia ja viimeaikaisia käytettävyyttä parantavia korjauksia (`azd init` idempotenssi, `azd auth login` vanhentuneiden tunnisteiden tyhjennys, `azd tool` ensimmäisen käynnistyskerran kehote)
-- **📖 Luvun 2 agents.md-tiedosto (Vaihtoehto 4)** ohjaa nyt oppijat käyttöönoton jälkeisiin elinkaarikomentoihin sen sijaan, että sisältö päättyisi kohtaan `azd up`
+- **✅ Validoinnin perustaso päivitetty** ajankohdasta `azd 1.23.12` (maaliskuu 2026) ajankohtaan `azd 1.25.6` (kesäkuu 2026) kaikkien lukujen README-tiedostoissa ja työpajan dokumentaatiossa
+- **🤖 Luvun 2 laajennushuomautus** päivitetty ajankohdasta `azure.ai.agents` `0.1.18-preview` ajankohtaan `0.1.40-preview`
+- **🧪 Työpajan validointiesimerkin** (`azd version` tuloste) päivitetty vastaamaan `1.25.6`
+- **🧭 README-tiedoston ”Mitä uutta azd:ssä tänään?” -osiota"** päivitetty nostamaan esiin agentin koko elinkaaren alusta loppuun, uudet tekoälylaajennukset ja viimeaikaiset käytettävyyttä parantavat korjaukset (`azd init` idempotenssi, `azd auth login` vanhentuneiden tunnisteiden tyhjennys, `azd tool` ensimmäisen käynnistyksen kehote)
+- **📖 Luvun 2 agents.md-tiedosto (Vaihtoehto 4)** ohjaa nyt oppijat käyttöönoton jälkeisiin elinkaarikomentoihin eikä pysähdy kohtaan `azd up`
 
 #### Korjattu
 - **🏷️ Tuotenimitys** — lisätty huomautus Aspire-brändiuudistuksesta (”.NET Aspire” on nyt yksinkertaisesti ”Aspire”); azd:n Aspire-tuki ei ole muuttunut
-- **🔎 Julkaisun reaaliaikainen vahvistus** vahvistettu Azure Developer CLI:n julkaisutietosyötteestä: vakaa CLI-versio `1.25.6` (2026-06-12) ja `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🔎 Julkaisun reaaliaikainen validointi** vahvistettu Azure Developer CLI:n julkaisutietosyötteestä: vakaa CLI-versio `1.25.6` (2026-06-12) ja `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### Päivitetyt tiedostot
 - `README.md`
@@ -199,23 +221,23 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 
 ### [v3.19.1] - 2026-03-27
 
-#### Aloittelijoiden perehdytyksen selvennykset, asennuksen vahvistus ja AZD-komentojen viimeistely
-**Tämä versio jatkaa AZD 1.23:n vahvistuskierrosta aloittelijoille suunnatulla dokumentaatiopäivityksellä: se selventää AZD-keskeisiä todennusohjeita, lisää paikallisen asennuksen vahvistuskomentosarjat, tarkistaa tärkeät komennot käytössä olevasta AZD CLI:stä ja poistaa viimeiset vanhentuneet englanninkielisen lähteen komentoviittaukset muualta kuin muutoslokista.**
+#### Aloittelijoiden perehdytyksen selkeytys, asennuksen validointi ja AZD-komentojen viimeistely
+**Tässä versiossa jatketaan AZD 1.23:n validointikierrosta aloittelijoille suunnatulla dokumentaation päivityksellä: AZD:n ensisijainen todennusohje selkeytetään, paikallisen asennuksen validointiskriptit lisätään, tärkeät komennot tarkistetaan käytössä olevan AZD CLI:n avulla ja viimeiset vanhentuneet englanninkielisen lähteen komentoviittaukset poistetaan muualta kuin muutoslokista.**
 
 #### Lisätty
-- **🧪 Aloittelijoiden asennuksen vahvistuskomentosarjat** komentojen `validate-setup.ps1` ja `validate-setup.sh` avulla oppijat voivat tarkistaa tarvittavat työkalut ennen luvun 1 aloittamista
-- **✅ Asennuksen ennakkotarkistusvaiheet** juurihakemiston README-tiedostoon ja luvun 1 README-tiedostoon, jotta puuttuvat edellytykset havaitaan ennen `azd up`
+- **🧪 Aloittelijoiden asennuksen validointiskriptit** komentojen `validate-setup.ps1` ja `validate-setup.sh` avulla oppijat voivat varmistaa tarvittavien työkalujen olemassaolon ennen luvun 1 aloittamista
+- **✅ Asennuksen validointivaiheet heti alussa** juuren README-tiedostoon ja luvun 1 README-tiedostoon, jotta puuttuvat edellytykset havaitaan ennen `azd up`
 
 #### Muutettu
-- **🔐 Aloittelijoiden todennusohjeistus** perustuu nyt johdonmukaisesti `azd auth login` AZD-työnkulkujen ensisijaisena tapana, ja `az login` mainitaan valinnaisena, paitsi jos Azure CLI -komentoja käytetään suoraan
-- **📚 Luvun 1 perehdytyskulku** ohjaa nyt tarkistamaan paikallisen asennuksen ennen asennusta, todennusta ja ensimmäisen käyttöönoton vaiheita
-- **🛠️ Tarkistustyökalun viestit** erottelevat nyt selkeästi estävät vaatimukset valinnaisista Azure CLI -varoituksista AZD:tä käyttävien aloittelijoiden polulla
-- **📖 Määritys-, vianmääritys- ja esimerkkidokumentaatio** erottelee nyt pakollisen AZD-todennuksen ja valinnaisen Azure CLI -sisäänkirjautumisen tilanteissa, joissa niitä aiemmin esiteltiin ilman asiayhteyttä
+- **🔐 Aloittelijoiden todennusohjeet** ohjaavat nyt johdonmukaisesti käyttämään `azd auth login` AZD-työnkuluissa ensisijaisena tapana, ja `az login` mainitaan valinnaisena, ellei Azure CLI -komentoja suoriteta suoraan
+- **📚 Luvun 1 perehdytyspolku** ohjaa nyt tarkistamaan paikallisen asennuksen ennen asennus-, todennus- ja ensimmäisen käyttöönoton vaiheita
+- **🛠️ Validaattorin viestit** erottelevat nyt selkeästi AZD:tä käyttävien aloittelijoiden polun pakolliset vaatimukset valinnaisista Azure CLI:tä koskevista varoituksista
+- **📖 Määritys-, vianmääritys- ja esimerkkidokumentaatio** erottelee nyt AZD:n pakollisen todennuksen Azure CLI:n valinnaisesta kirjautumisesta silloin, kun aiemmin molemmat esitettiin ilman asiayhteyttä
 
 #### Korjattu
-- **📋 Jäljellä olleet englanninkielisen lähteen komentoviittaukset** päivitetty vastaamaan nykyisiä AZD-komentomuotoja, mukaan lukien `azd config show` pikaoppaassa ja `azd monitor --overview` kohdassa, jossa oli tarkoitus esitellä Azure-portaalin yleiskatsaus
-- **🧭 Luvun 1 aloittelijoille suunnattuja väitteitä** lievennetty, jotta ei luvata virheettömyyttä tai palautustoimintaa kaikissa mallipohjissa ja Azure-resursseissa
-- **🔎 CLI:n reaaliaikainen vahvistus** vahvisti nykyisen tuen seuraaville: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`sekä `azd down --force --purge`
+- **📋 Jäljellä olevat englanninkielisen lähteen komentoviittaukset** päivitetty vastaamaan nykyisiä AZD-muotoja, mukaan lukien `azd config show` lunttilapussa ja `azd monitor --overview` kun ohjeena oli Azure-portaalin yleiskatsauksen tarkastelu
+- **🧭 Luvun 1 aloittelijoille suunnattuja väitteitä** lievennetty, jotta ei anneta liian varmaa lupausta virheettömyydestä tai palautustoiminnosta kaikissa malleissa ja Azure-resursseissa
+- **🔎 CLI:n reaaliaikainen validointi** vahvisti nykyisen tuen seuraaville: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, ja `azd down --force --purge`
 
 #### Päivitetyt tiedostot
 - `README.md`
@@ -236,37 +258,37 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12:n vahvistus, työpajaympäristöjen laajennus ja tekoälymallien päivitys
-**Tässä versiossa dokumentaatio on tarkistettu versiota vasten `azd` `1.23.12`, vanhentuneet AZD-komentoesimerkit on päivitetty, tekoälymallien ohjeistus on mukautettu nykyisiin oletusarvoihin ja työpajan ohjeet on laajennettu GitHub Codespacesin lisäksi tukemaan kehityssäilöjä ja paikallisia klooneja.**
+#### AZD 1.23.12:n validointi, työpajaympäristöjen laajennus ja tekoälymallien päivitys
+**Tässä versiossa dokumentaation toimivuus tarkistetaan versiota vasten `azd` `1.23.12`, vanhentuneet AZD-komentoesimerkit päivitetään, tekoälymallien ohjeet saatetaan ajan tasalle vastaamaan nykyisiä oletusarvoja ja työpajan ohjeita laajennetaan GitHub Codespacesin lisäksi kehityssäilöihin ja paikallisiin klooneihin.**
 
 #### Lisätty
-- **✅ Vahvistusta koskevat huomautukset keskeisiin lukuihin ja työpajadokumentteihin** jotta oppijat tietävät, millä AZD-perustasolla sisältö on testattu, ja voivat huomioida uudemmat tai vanhemmat CLI-versiot
+- **✅ Validointihuomautukset keskeisiin lukuihin ja työpajan dokumentaatioon** jotta uudemman tai vanhemman CLI-version käyttäjät tietävät, mitä AZD:n versiota on testattu
 - **⏱️ Käyttöönoton aikakatkaisua koskevat ohjeet** pitkäkestoisille tekoälysovellusten käyttöönotoille, joissa käytetään komentoa `azd deploy --timeout 1800`
-- **🔎 Laajennusten tarkasteluvaiheet** komennolla `azd extension show azure.ai.agents` tekoälyn työnkulkudokumenteissa
-- **🌐 Laajemmat työpajaympäristöjä koskevat ohjeet** GitHub Codespacesista, kehityssäilöistä ja paikallisista klooneista, joissa käytetään MkDocsia
+- **🔎 Laajennusten tarkastusvaiheet** komennolla `azd extension show azure.ai.agents` tekoälyn työnkulkudokumentaatiossa
+- **🌐 Laajemmat työpajaympäristöjen ohjeet** GitHub Codespacesista, kehityssäilöistä ja paikallisista klooneista sekä MkDocsista
 
 #### Muutettu
-- **📚 Lukujen esittely-README-tiedostot** mainitsevat nyt johdonmukaisesti, että sisältö on vahvistettu versiolla `azd 1.23.12` perustan, määrityksen, infrastruktuurin, moniagenttijärjestelmien, käyttöönoton valmistelun, vianmäärityksen ja tuotannon osioissa
-- **🛠️ AZD-komentoviittaukset** päivitetty kautta dokumentaation vastaamaan nykyisiä muotoja:
+- **📚 Lukujen johdantojen README-tiedostot** mainitsevat nyt johdonmukaisesti, että validointi on tehty versiota vasten `azd 1.23.12` perusteiden, määritysten, infrastruktuurin, monen agentin ratkaisujen, käyttöönottoa edeltävien vaiheiden, vianmäärityksen ja tuotanto-osioiden osalta
+- **🛠️ AZD-komentoviittaukset** päivitetty vastaamaan nykyisiä muotoja kautta dokumentaation:
   - `azd config list` → `azd config show`
-  - `azd env show` → `azd env list` tai `azd env get-value(s)` asiayhteyden mukaan
+  - `azd env show` → `azd env list` tai `azd env get-value(s)` asiayhteydestä riippuen
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` kun tarkoitetaan Application Insightsin yleiskatsausta
-- **🧪 Provision-esikatseluesimerkit** yksinkertaistettu nykyiseen tuettuun käyttötapaan, kuten `azd provision --preview` ja `azd provision --preview -e production`
-- **🧭 Työpajan kulku** päivitetty niin, että oppijat voivat suorittaa harjoitukset Codespacesissa, kehityssäilössä tai paikallisessa kloonissa sen sijaan, että oletettaisiin käyttö vain Codespacesissa
-- **🔐 Todennusohjeistus** suosittelee nyt ensisijaisesti komentoa `azd auth login` AZD-työnkuluissa, ja `az login` esitetään valinnaisena, kun Azure CLI -komentoja käytetään suoraan
+  - `azd monitor` → `azd monitor --overview` kun ohjeena oli Application Insightsin yleiskatsauksen tarkastelu
+- **🧪 Esimerkkejä esikatselun käyttöönotosta** yksinkertaistettu vastaamaan nykyisiä tuettuja käyttötapoja, kuten `azd provision --preview` ja `azd provision --preview -e production`
+- **🧭 Työpajan kulku** päivitetty niin, että oppijat voivat suorittaa harjoitukset Codespacesissa, kehityssäilössä tai paikallisessa kloonissa sen sijaan, että oletetaan käytettävän vain Codespacesia
+- **🔐 Todennusohjeissa** suositellaan nyt ensisijaisesti komentoa `azd auth login` AZD-työnkuluissa, ja `az login` esitetään valinnaisena, kun Azure CLI -komentoja suoritetaan suoraan
 
 #### Korjattu
 - **🪟 Windowsin asennuskomennot** yhtenäistetty vastaamaan nykyistä `winget` paketin kirjainkokoa asennusoppaassa
-- **🐧 Linuxin asennusohjeet** korjattu niin, etteivät ne enää sisällä tuettomien jakelukohtaisten `azd` paketinhallintaohjeita, vaan viittaavat tarvittaessa julkaisutiedostoihin
-- **📦 Tekoälymalliesimerkit** päivitetty vanhoista oletuksista, kuten `gpt-35-turbo` ja `text-embedding-ada-002` nykyisiin esimerkkeihin, kuten `gpt-4.1-mini`, `gpt-4.1`, ja `text-embedding-3-large`
-- **📋 Käyttöönotto- ja diagnostiikkakatkelmat** korjattu käyttämään nykyisiä ympäristö- ja tilakomentoja lokeissa, komentosarjoissa ja vianmääritysvaiheissa
-- **⚙️ GitHub Actions -ohjeistus** päivitetty muodosta `Azure/setup-azd@v1.0.0` muotoon `Azure/setup-azd@v2`
-- **🤖 MCP/Copilotin suostumusohjeistus** päivitetty muodosta `azd mcp consent` muotoon `azd copilot consent list`
+- **🐧 Linuxin asennusohjeet** korjattu siten, ettei niissä käytetä jakelukohtaisia, tukemattomia `azd` paketinhallintaohjeita, vaan viitataan tarvittaessa julkaisuosiin
+- **📦 Tekoälymalliesimerkit** päivitetty vanhoista oletusarvoista, kuten `gpt-35-turbo` ja `text-embedding-ada-002` nykyisiin esimerkkeihin, kuten `gpt-4.1-mini`, `gpt-4.1`, ja `text-embedding-3-large`
+- **📋 Käyttöönotto- ja diagnostiikkaesimerkit** korjattu käyttämään nykyisiä ympäristö- ja tilakomentoja lokeissa, skripteissä ja vianmääritysohjeissa
+- **⚙️ GitHub Actions -ohjeistus** päivitetty kohteesta `Azure/setup-azd@v1.0.0` kohteeseen `Azure/setup-azd@v2`
+- **🤖 MCP:n/Copilotin suostumusohjeistus** päivitetty kohteesta `azd mcp consent` kohteeseen `azd copilot consent list`
 
 #### Parannettu
-- **🧠 Tekoälylukujen ohjeistus** selittää nyt paremmin esikatselusta riippuvaista `azd ai` toimintaa, vuokraajakohtaista kirjautumista, nykyisten laajennusten käyttöä ja päivitettyjä mallien käyttöönoton suosituksia
-- **🧪 Työpajan ohjeet** käyttävät nyt realistisempia versioesimerkkejä ja selkeämpiä ympäristön määritysohjeita käytännön harjoituksiin
+- **🧠 tekoälylukua koskeva ohjeistus** selittää nyt paremmin esikatselusta riippuvaista `azd ai` toimintaa, vuokralaiskohtaista kirjautumista, nykyistä laajennusten käyttöä ja päivitettyjä mallien käyttöönottoa koskevia suosituksia
+- **🧪 Työpajaohjeet** käyttävät nyt realistisempia versioesimerkkejä ja selkeämpiä ympäristön määritysohjeita käytännön harjoituksiin
 - **📈 Tuotanto- ja vianmääritysdokumentaatio** vastaa nyt paremmin nykyisiä valvonta-, varamalli- ja kustannustasoesimerkkejä
 
 #### Päivitetyt tiedostot
@@ -302,44 +324,44 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI -komennot, sisällön tarkistus ja mallipohjien laajennus
-**Tämä versio lisää `azd ai`, `azd extension`sekä `azd mcp` komentokattavuuden kaikissa tekoälyyn liittyvissä luvuissa, korjaa rikkoutuneet linkit ja vanhentuneen koodin tiedostossa agents.md, päivittää pikaoppaan ja uudistaa Example Templates -osion validoiduilla kuvauksilla ja uusilla Azure AI AZD -mallipohjilla.**
+#### AZD AI CLI -komennot, sisällön validointi ja mallien laajentaminen
+**Tässä versiossa lisätään `azd ai`, `azd extension`, ja `azd mcp` komentojen kattavuus kaikissa tekoälyä käsittelevissä luvuissa, korjataan rikkinäiset linkit ja vanhentunut koodi tiedostossa agents.md, päivitetään pikaopas ja uudistetaan Esimerkkimallit-osio vahvistetuilla kuvauksilla ja uusilla Azure AI AZD -malleilla.**
 
 #### Lisätty
-- **🤖 AZD AI CLI -sisältö** 7 tiedostoon (aiemmin vain luvussa 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Uusi Extensions and AI Commands -osio, jossa esitellään `azd extension`, `azd ai agent init`ja `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Vaihtoehto 4: `azd ai agent init` vertailutaulukko sisältäen (mallipohja- ja manifestilähestymistavan)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Aliosiot AZD Extensions for Foundry ja Agent-First Deployment
-  - `docs/chapter-05-multi-agent/README.md` — Pika-aloitus esittelee nyt sekä mallipohjaan että manifestiin perustuvat käyttöönoton tavat
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Käyttöönotto-osio sisältää nyt myös `azd ai agent init` vaihtoehdon
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Aliosio AZD AI Extension Commands for Diagnostics
-  - `resources/cheat-sheet.md` — Uusi AI & Extensions Commands -osio, jossa on `azd extension`, `azd ai agent init`, `azd mcp`ja `azd infra generate`
-- **📦 Uudet AZD AI -esimerkkimallipohjat** hakemistoon `microsoft-foundry-integration.md`:
+- **🤖 AZD AI CLI -komentojen kattavuus** 7 tiedostoon (aiemmin vain luvussa 8):
+  - `docs/chapter-01-foundation/azd-basics.md` — Uusi ”Laajennukset ja tekoälykomennot” -osio, jossa esitellään `azd extension`, `azd ai agent init`, ja `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Vaihtoehto 4: `azd ai agent init` vertailutaulukolla (malli- ja manifestipohjainen lähestymistapa)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — ”AZD-laajennukset Foundrylle” ja ”Agenttilähtöinen käyttöönotto” -alaosiot
+  - `docs/chapter-05-multi-agent/README.md` — Pika-aloitus näyttää nyt sekä malli- että manifestipohjaiset käyttöönottotavat
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Käyttöönotto-osio sisältää nyt `azd ai agent init` vaihtoehdon
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — ”AZD AI -laajennuskomennot diagnostiikkaan” -alaosio
+  - `resources/cheat-sheet.md` — Uusi ”Tekoäly- ja laajennuskomennot” -osio, jossa on `azd extension`, `azd ai agent init`, `azd mcp`, ja `azd infra generate`
+- **📦 Uudet AZD AI -esimerkkimallit** kansiossa `microsoft-foundry-integration.md`:
   - **azure-search-openai-demo-csharp** — .NET RAG -keskustelusovellus, jossa on Blazor WebAssembly, Semantic Kernel ja puhekeskustelutuki
-  - **azure-search-openai-demo-java** — Java RAG -keskustelusovellus, joka käyttää Langchain4J:tä ja ACA:ta/AKS-käyttöönottovaihtoehdot
-  - **contoso-creative-writer** — Moniagenttinen luovan kirjoittamisen sovellus, joka käyttää Azure AI Agent Serviceä, Bing Groundingia ja Promptyä
-  - **serverless-chat-langchainjs** — Palvelimeton RAG, joka käyttää Azure Functionsia, LangChain.js:ää ja Cosmos DB:tä sekä tukee paikallista Ollama-kehitystä
+  - **azure-search-openai-demo-java** — Java RAG -keskustelusovellus Langchain4J:llä ja ACA:lla/AKS-käyttöönottovaihtoehdot
+  - **contoso-creative-writer** — Moniagenttinen luovan kirjoittamisen sovellus, jossa käytetään Azure AI Agent Serviceä, Bing Groundingia ja Promptyä
+  - **serverless-chat-langchainjs** — Palvelimeton RAG, jossa käytetään Azure Functionsia, LangChain.js:ää ja Cosmos DB:tä sekä tuetaan Ollama-paikalliskehitystä
   - **chat-with-your-data-solution-accelerator** — Yrityskäyttöön tarkoitettu RAG-kiihdytin, jossa on hallintaportaali, Teams-integraatio ja PostgreSQL/Cosmos DB -vaihtoehdot
   - **azure-ai-travel-agents** — Moniagenttisen MCP-orkestroinnin viitesovellus, jonka palvelimet on toteutettu .NETillä, Pythonilla, Javalla ja TypeScriptillä
-  - **azd-ai-starter** — Azure AI -infrastruktuurin minimaalinen Bicep-aloitusmalli
-  - **🔗 Awesome AZD AI Gallery -linkki** — Viittaus [awesome-azd AI -galleriaan](https://azure.github.io/awesome-azd/?tags=ai) (yli 80 mallipohjaa)
+  - **azd-ai-starter** — Minimaalinen Azure AI -infrastruktuurin Bicep-aloitusmalli
+  - **🔗 Linkki Awesome AZD AI Galleryyn** — Viittaus kohteeseen [awesome-azd AI -galleria](https://azure.github.io/awesome-azd/?tags=ai) (yli 80 mallia)
 
 #### Korjattu
-- **🔗 agents.md:n navigointi**: Edellinen/Seuraava-linkit vastaavat nyt luvun 2 README-oppituntien järjestystä (Microsoft Foundry -integraatio → Agentit → Tekoälymallin käyttöönotto)
-- **🔗 agents.md:n rikkinäiset linkit**: `production-ai-practices.md` korjattu muotoon `../chapter-08-production/production-ai-practices.md` (3 esiintymää)
-- **📦 agents.md:n vanhentunut koodi**: Korvattu `opencensus` arvolla `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 agents.md:n virheellinen API**: Siirretty `max_tokens` kohteesta `create_agent()` kohteeseen `create_run()` muodossa `max_completion_tokens`
-- **🔢 agents.md:n tunnisteiden laskenta**: Karkeat `len//4` arviot korvattu arviolla `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Palvelut korjattu muodosta ”Cognitive Search + App Service” muotoon ”Azure AI Search + Azure Container Apps” (oletusisäntä vaihtui lokakuussa 2024)
-- **contoso-chat**: Kuvaus päivitetty viittaamaan Azure AI Foundryyn ja Promptyyn, jotka vastaavat repositorion varsinaista otsikkoa ja teknologiavalikoimaa
+- **🔗 agents.md-tiedoston navigointi**: Edellinen-/ja Seuraava-linkit vastaavat nyt luvun 2 README-oppituntien järjestystä (Microsoft Foundry -integraatio → Agentit → Tekoälymallin käyttöönotto)
+- **🔗 agents.md-tiedoston rikkinäiset linkit**: `production-ai-practices.md` korjattu muotoon `../chapter-08-production/production-ai-practices.md` (3 esiintymää)
+- **📦 agents.md-tiedoston vanhentunut koodi**: Korvattu `opencensus` seuraavalla: `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 agents.md-tiedoston virheellinen API**: Siirretty `max_tokens` kohteesta `create_agent()` kohteeseen `create_run()` muodossa `max_completion_tokens`
+- **🔢 agents.md-tiedoston tokenien laskenta**: Karkea `len//4` arvio korvattu seuraavalla: `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Palvelut korjattu muotoon ”Cognitive Search + App Service” → ”Azure AI Search + Azure Container Apps” (oletusarvoinen isäntä vaihtui lokakuussa 2024)
+- **contoso-chat**: Kuvaus päivitetty viittaamaan Azure AI Foundryyn ja Promptyyn, jotta se vastaa arkiston varsinaista nimeä ja teknologiapinoa
 
 #### Poistettu
-- **ai-document-processing**: Poistettu toimimaton mallipohjaviittaus (repositorio ei ole julkisesti saatavilla AZD-mallipohjana)
+- **ai-document-processing**: Poistettu toimimaton malliviittaus (arkisto ei ole julkisesti saatavilla AZD-mallina)
 
 #### Parannettu
-- **📝 agents.md:n harjoitukset**: Harjoituksessa 1 näytetään nyt odotettu tulos ja `azd monitor` vaihe; harjoitus 2 sisältää koko `FunctionTool` rekisteröintikoodin; harjoituksessa 3 epämääräinen ohjeistus on korvattu konkreettisilla `prepdocs.py` komennoilla
-- **📚 agents.md:n resurssit**: Dokumentaatiolinkit päivitetty nykyisiin Azure AI Agent Service -ohjeisiin ja pika-aloitusoppaisiin
-- **📋 agents.md:n Seuraavat vaiheet -taulukko**: Lisätty AI Workshop Lab -linkki, joka kattaa koko luvun
+- **📝 agents.md-harjoitukset**: Harjoituksessa 1 näytetään nyt odotettu tuloste ja `azd monitor` vaihe; harjoitus 2 sisältää koko `FunctionTool` rekisteröintikoodin; harjoituksessa 3 epämääräinen ohjeistus on korvattu konkreettisilla `prepdocs.py` komennoilla
+- **📚 agents.md-resurssit**: Dokumentaatiolinkit päivitetty nykyisiin Azure AI Agent Service -dokumentteihin ja pika-aloitusohjeeseen
+- **📋 agents.md-tiedoston Seuraavat vaiheet -taulukko**: Lisätty AI Workshop Lab -linkki kattamaan koko luku
 
 #### Päivitetyt tiedostot
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -355,12 +377,12 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 ### [v3.17.0] - 2026-02-05
 
 #### Kurssin navigoinnin parannus
-**Tässä versiossa README.md:n lukujen navigointia parannetaan uudistetulla taulukkomuodolla.**
+**Tässä versiossa parannetaan README.md-tiedoston lukujen navigointia uudistetulla taulukkomuodolla.**
 
 #### Muutettu
-- **Kurssikarttataulukko**: Parannettu lisäämällä suorat oppituntilinkit, kestoarviot ja vaikeustasot
-- **Kansioiden siivous**: Poistettu tarpeettomat vanhat kansiot (käyttöönotto/, aloitus/, käyttöönottoa edeltävät/, vianmääritys/)
-- **Linkkien tarkistus**: Kaikki yli 21 sisäistä linkkiä kurssikarttataulukossa tarkistettu
+- **Kurssikarttataulukko**: Parannettu suorilla oppituntilinkeillä, kestoarvioilla ja vaikeusluokituksilla
+- **Kansioiden siivous**: Poistettu tarpeettomat vanhat kansiot (käyttöönotto/, käytön aloittaminen/, käyttöönottoa edeltävät vaiheet/, vianmääritys/)
+- **Linkkien validointi**: Kaikki kurssikarttataulukon yli 21 sisäistä linkkiä tarkistettu
 
 ### [v3.16.0] - 2026-02-05
 
@@ -368,7 +390,7 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 **Tässä versiossa tuoteviittaukset päivitetään Microsoftin nykyisen brändäyksen mukaisiksi.**
 
 #### Muutettu
-- **Microsoft Foundry → Microsoft Foundry**: Kaikki viittaukset päivitetty käännöstiedostojen ulkopuolisissa tiedostoissa
+- **Microsoft Foundry → Microsoft Foundry**: Kaikki viittaukset päivitetty muissa kuin käännöstiedostoissa
 - **Azure AI Agent Service → Foundry Agents**: Palvelun nimi päivitetty nykyisen brändäyksen mukaiseksi
 
 #### Päivitetyt tiedostot
@@ -385,11 +407,11 @@ Versio `microsoft.foundry` 1.0-paketti on **julkaistu ja yleisesti saatavilla**,
 
 ### [v3.15.0] - 2026-02-05
 
-#### Merkittävä repositorion uudelleenjärjestely: lukuihin perustuvat kansionimet
-**Tässä versiossa dokumentaatio järjestetään omiin lukukansioihin, jotta navigointi olisi selkeämpää.**
+#### Arkiston merkittävä uudelleenjärjestely: lukujen mukaiset kansioiden nimet
+**Tässä versiossa dokumentaatio järjestetään uudelleen erillisiksi lukukansioiksi, jotta navigointi olisi selkeämpää.**
 
 #### Kansioiden uudelleennimeäminen
-Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
+Vanhat kansiot on korvattu luvunumeron sisältävillä kansioilla:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
@@ -398,7 +420,7 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
 - Lisätty uusi: `docs/chapter-05-multi-agent/`
 
 #### Tiedostojen siirrot
-| Tiedosto | Mistä | Mihin |
+| Tiedosto | Lähteestä | Kohteeseen |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
 | installation.md | getting-started/ | chapter-01-foundation/ |
@@ -416,16 +438,16 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
 | Kaikki vianmääritystiedostot | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Lisätty
-- **📚 Lukujen README-tiedostot**: Luotu README.md jokaiseen lukukansioon. Niissä on:
+- **📚 Lukujen README-tiedostot**: Luotu README.md kuhunkin lukukansioon. Sisältö:
   - Oppimistavoitteet ja kesto
   - Oppituntitaulukko kuvauksineen
   - Pika-aloituskomennot
   - Navigointi muihin lukuihin
 
 #### Muutettu
-- **🔗 Kaikki sisäiset linkit päivitetty**: Yli 78 polkua päivitetty kaikissa dokumentaatiotiedostoissa
-- **🗺️ Pää-README.md**: Kurssikartta päivitetty uuteen lukurakenteeseen
-- **📝 esimerkit/README.md**: Lukukansioihin viittaavat ristiviittaukset päivitetty
+- **🔗 Päivitetty kaikki sisäiset linkit**: Yli 78 polkua päivitetty kaikissa dokumentaatiotiedostoissa
+- **🗺️ README.md-päätiedosto**: Kurssikartta päivitetty uuden lukurakenteen mukaiseksi
+- **📝 esimerkit/README.md**: Lukukansioiden väliset viittaukset päivitetty
 
 #### Poistettu
 - Vanha kansiorakenne (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,61 +456,61 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Repositorion uudelleenjärjestely: lukujen navigointi
-**Tässä versiossa lisättiin lukujen navigointiin tarkoitetut README-tiedostot (korvattu versiolla v3.15.0).**
+#### Arkiston uudelleenjärjestely: lukujen navigointi
+**Tässä versiossa lisättiin lukujen navigointiin tarkoitetut README-tiedostot (korvattu versiossa v3.15.0).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
 #### Uusi tekoälyagenttien opas
-**Tässä versiossa lisätään kattava opas tekoälyagenttien käyttöönottoon Azure Developer CLI:n avulla.**
+**Tässä versiossa lisätään kattava opas tekoälyagenttien käyttöönotosta Azure Developer CLI:n avulla.**
 
 #### Lisätty
 - **🤖 docs/microsoft-foundry/agents.md**: Kattava opas, joka käsittelee seuraavia aiheita:
   - Mitä tekoälyagentit ovat ja miten ne eroavat keskusteluboteista
-  - Kolme agenttimallipohjaa pika-aloitukseen (Foundry Agents, Prompty, RAG)
+  - Kolme agenttimallia pika-aloitukseen (Foundry Agents, Prompty, RAG)
   - Agenttien arkkitehtuurimallit (yksittäinen agentti, RAG, moniagenttijärjestelmä)
   - Työkalujen määritys ja mukauttaminen
-  - Seuranta ja mittareiden tarkkailu
+  - Valvonta ja mittareiden seuranta
   - Kustannuksiin liittyvät näkökohdat ja optimointi
   - Yleiset vianmääritystilanteet
-  - Kolme käytännön harjoitusta onnistumiskriteereineen
+  - Kolme käytännön harjoitusta ja onnistumiskriteerit
 
 #### Sisällön rakenne
 - **Johdanto**: Agenttien perusteet aloittelijoille
-- **Pika-aloitus**: Ota agentteja käyttöön komennolla `azd init --template get-started-with-ai-agents`
+- **Pika-aloitus**: Agenttien käyttöönotto komennolla `azd init --template get-started-with-ai-agents`
 - **Arkkitehtuurimallit**: Agenttimallien visuaaliset kaaviot
-- **Määritys**: Työkalujen asennus ja ympäristömuuttujat
-- **Seuranta**: Application Insights -integraatio
-- **Harjoitukset**: Vaiheittainen käytännön oppiminen (20–45 minuuttia kukin)
+- **Määritys**: Työkalujen käyttöönotto ja ympäristömuuttujat
+- **Valvonta**: Application Insights -integraatio
+- **Harjoitukset**: Vaiheittainen käytännön oppiminen (20–45 minuuttia kullekin)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
 #### DevContainer-ympäristön päivitys
-**Tässä versiossa kehityssäilön määritykset päivitetään nykyaikaisilla työkaluilla ja paremmilla oletusasetuksilla AZD-oppimiskokemusta varten.**
+**Tässä versiossa kehityssäilön kokoonpano päivitetään moderneilla työkaluilla ja paremmilla oletusasetuksilla AZD-oppimiskokemusta varten.**
 
 #### Muutettu
-- **🐳 Perusnäköistiedosto**: Päivitetty versiosta `python:3.12-bullseye` versioon `python:3.12-bookworm` (uusin vakaa Debian-versio)
-- **📛 Säilön nimi**: Nimi muutettu ”Python 3” -nimestä selkeämmäksi nimeksi ”AZD for Beginners”
+- **🐳 Perusnäköistiedosto**: Päivitetty kohteesta `python:3.12-bullseye` kohteeseen `python:3.12-bookworm` (uusin Debianin vakaa versio)
+- **📛 Säilön nimi**: Nimi vaihdettu selkeyden vuoksi ”Python 3” -nimestä muotoon ”AZD for Beginners”
 
 #### Lisätty
 - **🔧 Uudet kehityssäilön ominaisuudet**:
   - `azure-cli` Bicep-tuki käytössä
-  - `node:20` (AZD-mallipohjien LTS-versio)
-  - `github-cli` mallipohjien hallintaan
+  - `node:20` (LTS-versio AZD-malleille)
+  - `github-cli` mallien hallintaan
   - `docker-in-docker` säilösovellusten käyttöönottoon
 
-- **🔌 Porttien välitys**: Valmiiksi määritetyt portit yleiseen kehityskäyttöön:
+- **🔌 Porttien välitys**: Yleiseen kehitykseen esimääritetyt portit:
   - 8000 (MkDocs-esikatselu)
   - 3000 (Verkkosovellukset)
   - 5000 (Python Flask)
   - 8080 (API:t)
 
 - **🧩 Uudet VS Code -laajennukset**:
-  - `ms-python.vscode-pylance` - Pythonin IntelliSense-parannukset
+  - `ms-python.vscode-pylance` - Parannettu Python IntelliSense
   - `ms-azuretools.vscode-azurefunctions` - Azure Functions -tuki
   - `ms-azuretools.vscode-docker` - Docker-tuki
   - `ms-azuretools.vscode-bicep` - Bicep-kielen tuki
@@ -500,81 +522,81 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
   - `eamodio.gitlens` - Git-visualisointi
   - `mhutchie.git-graph` - Git-historia
 
-- **⚙️ VS Code -asetukset**: Lisätty oletusasetukset Python-tulkin valintaan, muotoiluun tallennuksen yhteydessä ja tyhjemerkkien poistamiseen
+- **⚙️ VS Code -asetukset**: Python-tulkin oletusasetukset, muotoilu tallennuksen yhteydessä ja tyhjien merkkien poistaminen käytöstä
 
 - **📦 Päivitetty requirements-dev.txt**:
   - Lisätty MkDocs-minify-laajennus
-  - Lisätty pre-commit koodin laadun varmistamiseen
+  - Lisätty pre-commit koodin laadun varmistamiseksi
   - Lisätty Azure SDK -paketteja (azure-identity, azure-mgmt-resource)
 
 #### Korjattu
-- **Luonnin jälkeinen komento**: Tarkistaa nyt AZD:n ja Azure CLI:n asennuksen säilön käynnistyessä
+- **Luontikomennon jälkeinen komento**: Varmistaa nyt AZD:n ja Azure CLI:n asennuksen säilön käynnistyessä
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
 #### Aloittelijaystävällinen README-uudistus
-**Tässä versiossa README.md:tä parannetaan huomattavasti aloittelijoille sopivammaksi ja lisätään tärkeitä resursseja tekoälykehittäjille.**
+**Tämä versio parantaa README.md-tiedoston käytettävyyttä merkittävästi aloittelijoille ja lisää olennaisia resursseja tekoälykehittäjille.**
 
 #### Lisätty
 - **🆚 Azure CLI:n ja AZD:n vertailu**: Selkeä selitys siitä, milloin kumpaakin työkalua kannattaa käyttää, sekä käytännön esimerkkejä
-- **🌟 Awesome AZD -linkit**: Suorat linkit yhteisön mallipohjagalleriaan ja osallistumisresursseihin:
-  - [Awesome AZD -galleria](https://azure.github.io/awesome-azd/) - Yli 200 käyttövalmista mallipohjaa
-  - [Lähetä mallipohja](https://github.com/Azure/awesome-azd/issues) - Yhteisön osallistuminen
-- **🎯 Pika-aloitusopas**: Yksinkertaistettu kolmivaiheinen aloitusosio (Asenna → Kirjaudu sisään → Ota käyttöön)
-- **📊 Kokemukseen perustuva navigointitaulukko**: Selkeät ohjeet aloituskohdan valintaan kehittäjäkokemuksen perusteella
+- **🌟 Mahtavia AZD-linkkejä**: Suorat linkit yhteisön malligalleriaan ja osallistumisresursseihin:
+  - [Mahtava AZD-galleria](https://azure.github.io/awesome-azd/) - Yli 200 käyttövalmista mallia
+  - [Lähetä malli](https://github.com/Azure/awesome-azd/issues) - Yhteisön osallistuminen
+- **🎯 Pika-aloitusopas**: Yksinkertaistettu kolmivaiheinen aloitusosio (Asenna → kirjaudu sisään → ota käyttöön)
+- **📊 Kokemukseen perustuva navigointitaulukko**: Selkeät ohjeet aloituskohdasta kehittäjäkokemuksen mukaan
 
 #### Muutettu
 - **README-rakenne**: Järjestetty uudelleen vaiheittaista perehtymistä varten – tärkeimmät tiedot ensin
-- **Johdanto-osio**: Kirjoitettu uudelleen selittämään ”The Magic of `azd up`” täysin aloittelijoille
-- **Poistettu päällekkäinen sisältö**: Poistettu päällekkäinen vianmääritysosio
-- **Vianmäärityskomennot**: Korjattu `azd logs` viittaus kelvollisen `azd monitor --logs`
+- **Johdanto-osio**: Kirjoitettu uudelleen selittämään "The Magic of `azd up`" täysin aloittelijoille
+- **Päällekkäinen sisältö poistettu**: Vianmääritysosioiden päällekkäisyys poistettu
+- **Vianmäärityskomennot**: Korjattu `azd logs` viittaus käyttämään kelvollista `azd monitor --logs`
 
 #### Korjattu
 - **🔐 Todennuskomennot**: Lisätty `azd auth login` ja `azd auth logout` tiedostoon cheat-sheet.md
-- **Virheelliset komentoviittaukset**: Poistettu jäljellä olevat `azd logs` README-tiedoston vianmääritysosiosta
+- **Virheelliset komentoviittaukset**: Loput poistettu `azd logs` README-tiedoston vianmääritysosiosta
 
 #### Huomautukset
-- **Laajuus**: Muutokset tehty päätiedostoon README.md ja tiedostoon resources/cheat-sheet.md
-- **Kohdeyleisö**: Parannukset on suunnattu erityisesti AZD:n käyttöä aloitteleville kehittäjille
+- **Laajuus**: Muutokset tehtiin README.md-tiedostoon ja resursseihin/cheat-sheet.md
+- **Kohdeyleisö**: Parannukset on suunnattu erityisesti AZD:n uusille käyttäjille
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
 #### Azure Developer CLI -komentojen tarkkuuspäivitys
-**Tässä versiossa korjataan dokumentaation olemattomat AZD-komennot ja varmistetaan, että kaikissa koodiesimerkeissä käytetään kelvollista Azure Developer CLI -syntaksia.**
+**Tässä versiossa korjataan dokumentaatiosta AZD-komennot, joita ei ole olemassa, ja varmistetaan, että kaikissa koodiesimerkeissä käytetään kelvollista Azure Developer CLI -syntaksia.**
 
 #### Korjattu
-- **🔧 Poistettu olemattomat AZD-komennot**: Virheellisten komentojen kattava tarkastus ja korjaus:
-  - `azd logs` (ei ole olemassa) → korvattu komennoilla `azd monitor --logs` tai Azure CLI -vaihtoehdoilla
-  - `azd service` alikomennot (eivät ole olemassa) → korvattu komennoilla `azd show` ja Azure CLI
-  - `azd infra import/export/validate` (eivät ole olemassa) → poistettu tai korvattu kelvollisilla vaihtoehdoilla
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` valitsimet (eivät ole olemassa) → poistettu
-  - `azd provision --what-if/--rollback` valitsimet (eivät ole olemassa) → päivitetty käyttämään `--preview`
+- **🔧 Poistettu AZD-komennot, joita ei ole olemassa**: Virheelliset komennot tarkastettiin ja korjattiin kattavasti:
+  - `azd logs` (ei ole olemassa) → korvattu komennolla `azd monitor --logs` tai Azure CLI -vaihtoehdoilla
+  - `azd service` alakomentoja (ei ole olemassa) → korvattu komennoilla `azd show` ja Azure CLI:llä
+  - `azd infra import/export/validate` (ei ole olemassa) → poistettu tai korvattu kelvollisilla vaihtoehdoilla
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` valitsimia (ei ole olemassa) → poistettu
+  - `azd provision --what-if/--rollback` valitsimia (ei ole olemassa) → päivitetty käyttämään komentoa `--preview`
   - `azd config validate` (ei ole olemassa) → korvattu komennolla `azd config list`
-  - `azd info`, `azd history`, `azd metrics` (eivät ole olemassa) → poistettu
+  - `azd info`, `azd history`, `azd metrics` (ei ole olemassa) → poistettu
 
-- **📚 Tiedostot, joiden komentoja korjattiin**:
+- **📚 Komentokorjauksilla päivitetyt tiedostot**:
   - `resources/cheat-sheet.md`: Komentoviitteet uudistettu perusteellisesti
-  - `docs/deployment/deployment-guide.md`: Peruutus- ja käyttöönottostrategiat korjattu
-  - `docs/troubleshooting/debugging.md`: Lokien analysointiosiot korjattu
+  - `docs/deployment/deployment-guide.md`: Palautus- ja käyttöönottostrategiat korjattu
+  - `docs/troubleshooting/debugging.md`: Lokianalyysiosiot korjattu
   - `docs/troubleshooting/common-issues.md`: Vianmäärityskomennot päivitetty
-  - `docs/troubleshooting/ai-troubleshooting.md`: AZD-virheenkorjausosio korjattu
+  - `docs/troubleshooting/ai-troubleshooting.md`: AZD-virheenjäljitysosio korjattu
   - `docs/getting-started/azd-basics.md`: Valvontakomennot korjattu
-  - `docs/getting-started/first-project.md`: Valvonta- ja virheenkorjauseimerkit päivitetty
+  - `docs/getting-started/first-project.md`: Valvonta- ja virheenjäljitysesimerkit päivitetty
   - `docs/getting-started/installation.md`: Ohje- ja versiokomennot korjattu
-  - `docs/pre-deployment/application-insights.md`: Lokien tarkastelukomennot korjattu
-  - `docs/pre-deployment/coordination-patterns.md`: Agenttien virheenkorjauskomennot korjattu
+  - `docs/pre-deployment/application-insights.md`: Lokien näyttämiseen käytettävät komennot korjattu
+  - `docs/pre-deployment/coordination-patterns.md`: Agenttien virheenjäljityskomennot korjattu
 
 - **📝 Versioviite päivitetty**: 
-  - `docs/getting-started/installation.md`: Kovakoodattu `1.5.0` versio korvattu yleisellä versiolla `1.x.x` ja linkillä julkaisutietoihin
+  - `docs/getting-started/installation.md`: Kovakoodattu `1.5.0` versio muutettu yleiseksi `1.x.x` ja linkki julkaisutietoihin lisätty
 
 #### Muutettu
-- **Peruutusstrategiat**: Dokumentaatio päivitetty käyttämään Git-pohjaista peruutusta (AZD:ssä ei ole sisäänrakennettua peruutustoimintoa)
-- **Lokien tarkastelu**: Viittaukset `azd logs` korvattu viittauksilla `azd monitor --logs`, `azd monitor --live`sekä Azure CLI -komennoilla
-- **Suorituskykyosio**: Poistettu olemattomat rinnakkaisen/ja inkrementaalisen käyttöönoton valitsimet, ja annettu kelvolliset vaihtoehdot
+- **Palautusstrategiat**: Dokumentaatio päivitetty käyttämään Git-pohjaista palautusta (AZD:ssä ei ole natiivia palautustoimintoa)
+- **Lokien näyttäminen**: Viittaukset korvattu `azd logs` viittauksilla komentoon `azd monitor --logs`, `azd monitor --live`, sekä Azure CLI -komennoilla
+- **Suorituskykyosio**: Poistettu olematon rinnakkaisen/ja inkrementaalisen käyttöönoton valitsimet; tilalle annettu kelvolliset vaihtoehdot
 
 #### Tekniset tiedot
 - **Kelvolliset AZD-komennot**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
@@ -582,209 +604,209 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
 - **Poistetut ominaisuudet**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
 #### Huomautukset
-- **Vahvistus**: Komennot on tarkistettu Azure Developer CLI:n versiota v1.23.x vasten
+- **Varmennus**: Komennot tarkistettu Azure Developer CLI v1.23.x:n mukaisesti
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Työpajan viimeistely ja dokumentaation laadun päivitys
-**Tässä versiossa viimeistellään vuorovaikutteiset työpajamoduulit, korjataan kaikki rikkinäiset dokumentaatiolinkit ja parannetaan sisällön yleistä laatua Microsoft AZD:tä käyttäville tekoälykehittäjille.**
+#### Työpajan valmistuminen ja dokumentaation laadun päivitys
+**Tämä versio viimeistelee vuorovaikutteiset työpajamoduulit, korjaa kaikki rikkinäiset dokumentaatiolinkit ja parantaa Microsoft AZD:tä käyttävien tekoälykehittäjien sisällön yleistä laatua.**
 
 #### Lisätty
-- **📝 CONTRIBUTING.md**: Uusi osallistumisohjeasiakirja, joka sisältää:
-  - Selkeät ohjeet ongelmista ilmoittamiseen ja muutosehdotusten tekemiseen
+- **📝 CONTRIBUTING.md**: Uusi osallistumisohjeasiakirja sisältää:
+  - Selkeät ohjeet ongelmien ilmoittamiseen ja muutosehdotusten tekemiseen
   - Uuden sisällön dokumentointistandardit
   - Koodiesimerkkien ohjeet ja commit-viestien käytännöt
-  - Tietoa yhteisöön osallistumisesta
+  - Yhteisöön osallistumista koskevat tiedot
 
-#### Valmis
-- **🎯 Työpajan moduuli 7 (Yhteenveto)**: Täysin viimeistelty yhteenvetomoduuli, joka sisältää:
-  - Kattava yhteenveto työpajan saavutuksista
-  - Keskeiset opitut käsitteet: AZD, mallit ja Microsoft Foundry
-  - Suosituksia oppimispolun jatkamiseen
+#### Valmistunut
+- **🎯 Työpajamoduuli 7 (Yhteenveto)**: Kokonaan viimeistelty yhteenveto-osio sisältää:
+  - Kattavan yhteenvedon työpajan saavutuksista
+  - Keskeisten opittujen käsitteiden osio, joka käsittelee AZD:tä, malleja ja Microsoft Foundrya
+  - Suosituksia oppimispolun jatkamiseksi
   - Työpajan haastetehtävät vaikeustasoineen
   - Yhteisön palaute- ja tukilinkit
 
-- **📚 Työpajan moduuli 3 (Pura osiin)**: Oppimistavoitteet päivitetty, ja ne sisältävät:
-  - Ohjeet GitHub Copilotin aktivointiin MCP-palvelimien kanssa
+- **📚 Työpajamoduuli 3 (Rakenne)**: Oppimistavoitteet päivitetty sisältämään:
+  - Ohjeet GitHub Copilotin aktivointiin MCP-palvelimilla
   - AZD-mallin kansiorakenteen ymmärtäminen
   - Infrastruktuuri koodina (Bicep) organisointimallit
-  - Käytännön harjoituksen ohjeet
+  - Käytännön harjoitusten ohjeet
 
-- **🔧 Työpajan moduuli 6 (Resurssien purkaminen)**: Valmis, sisältää:
-  - Resurssien siivous- ja kustannustenhallintatavoitteet
+- **🔧 Työpajamoduuli 6 (Resurssien purkaminen)**: Viimeistelty, ja sisältää:
+  - Resurssien siivouksen ja kustannusten hallinnan tavoitteet
   - `azd down` käyttö turvalliseen infrastruktuurin purkamiseen
-  - Ohjeet pehmeästi poistettujen kognitiivisten palveluiden palauttamiseen
-  - Lisätehtäviä GitHub Copilotin ja Azure-portaalin tutkimiseen
+  - Ohjeet pehmeästi poistettujen kognitiivisten palvelujen palauttamiseen
+  - Bonustehtäviä GitHub Copilotin ja Azure Portalin tutkimiseen
 
 #### Korjattu
-- **🔗 Rikkinäisten linkkien korjaukset**: Yli 15 rikkinäistä sisäistä dokumentaatiolinkkiä korjattu:
+- **🔗 Rikkinäisten linkkien korjaukset**: Yli 15 rikkinäistä dokumentaation sisäistä linkkiä korjattu:
   - `docs/ai-foundry/ai-model-deployment.md`: Polut tiedostoon microsoft-foundry-integration.md korjattu
   - `docs/troubleshooting/ai-troubleshooting.md`: Tiedostojen ai-model-deployment.md ja production-ai-practices.md polut korjattu
   - `docs/getting-started/first-project.md`: Olematon cicd-integration.md korvattu tiedostolla deployment-guide.md
-  - `examples/retail-scenario.md`: UKK:n ja vianmääritysoppaan polut korjattu
+  - `examples/retail-scenario.md`: FAQ- ja vianmääritysoppaiden polut korjattu
   - `examples/container-app/microservices/README.md`: Kurssin etusivun ja käyttöönotto-oppaan polut korjattu
   - `resources/faq.md` ja `resources/glossary.md`: Tekoälylukujen viittaukset päivitetty
   - `course-outline.md`: Ohjaajan oppaan ja tekoälytyöpajan harjoitusten viittaukset korjattu
 
-- **📅 Työpajan tilaa koskeva banneri**: Päivitetty tilasta "Rakenteilla" aktiivisen työpajan tilaksi, päivämääränä helmikuu 2026
+- **📅 Työpajan tilailmoitus**: Päivitetty tilasta "Rakenteilla" aktiivisen työpajan tilaan ja lisätty helmikuun 2026 päivämäärä
 
-- **🔗 Työpajan navigointi**: Korjattu työpajan README.md-tiedoston rikkinäiset navigointilinkit, jotka osoittivat olemattomaan lab-1-azd-basics-kansioon
+- **🔗 Työpajan navigointi**: Korjattu rikkinäiset navigointilinkit työpajan README.md-tiedostossa, jotka osoittivat olemattomaan lab-1-azd-basics-kansioon
 
 #### Muutettu
-- **Työpajan esittely**: Poistettu "rakenteilla"-varoitus; työpaja on nyt valmis ja käyttövalmis
+- **Työpajan esitys**: Poistettu "rakenteilla"-varoitus; työpaja on nyt valmis ja käytettävissä
 - **Navigoinnin yhdenmukaisuus**: Varmistettu, että kaikissa työpajamoduuleissa on asianmukainen moduulien välinen navigointi
-- **Oppimispolun viittaukset**: Lukujen ristiviittaukset päivitetty käyttämään oikeita microsoft-foundry-polkuja
+- **Oppimispolun viittaukset**: Lukujen väliset viittaukset päivitetty käyttämään oikeita microsoft-foundry-polkuja
 
-#### Vahvistettu
-- ✅ Kaikissa englanninkielisissä Markdown-tiedostoissa on kelvolliset sisäiset linkit
+#### Varmennettu
+- ✅ Kaikkien englanninkielisten Markdown-tiedostojen sisäiset linkit ovat kelvollisia
 - ✅ Työpajamoduulit 0–7 ovat valmiita ja sisältävät oppimistavoitteet
 - ✅ Lukujen ja moduulien välinen navigointi toimii oikein
-- ✅ Sisältö soveltuu Microsoft AZD:tä käyttäville tekoälykehittäjille
-- ✅ Aloittelijaystävällinen kieli ja rakenne on säilytetty kaikkialla
+- ✅ Sisältö sopii Microsoft AZD:tä käyttäville tekoälykehittäjille
+- ✅ Aloittelijaystävällinen kieli ja rakenne säilyvät koko sisällössä
 - ✅ CONTRIBUTING.md sisältää selkeät ohjeet yhteisön osallistujille
 
 #### Tekninen toteutus
-- **Linkkien tarkistus**: Automaattinen PowerShell-komentosarja tarkisti kaikki .md-tiedostojen sisäiset linkit
-- **Sisällön tarkastus**: Työpajan kattavuuden ja aloittelijoille sopivuuden manuaalinen tarkistus
-- **Navigointijärjestelmä**: Luvuissa ja moduuleissa käytettiin yhtenäisiä navigointimalleja
+- **Linkkien kelpoisuuden tarkistus**: Automaattinen PowerShell-komentosarja tarkisti kaikkien .md-tiedostojen sisäiset linkit
+- **Sisällön tarkastus**: Työpajan valmiuden ja aloittelijoille sopivuuden manuaalinen arviointi
+- **Navigointijärjestelmä**: Lukujen ja moduulien navigointiin sovellettu yhdenmukaisia käytäntöjä
 
 #### Huomautukset
 - **Laajuus**: Muutokset koskivat vain englanninkielistä dokumentaatiota
 - **Käännökset**: Käännöskansioita ei päivitetty tässä versiossa (automaattinen käännös synkronoidaan myöhemmin)
-- **Työpajan kesto**: Valmis työpaja tarjoaa nyt 3–4 tuntia käytännön oppimista
+- **Työpajan kesto**: Valmis työpaja tarjoaa nyt 3–4 tuntia käytännönläheistä oppimista
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
 #### Edistynyt dokumentaatio: valvonta, tietoturva ja usean agentin mallit
-**Tässä versiossa lisätään kattavat A-tason oppitunnit Application Insights -integraatiosta, todennusmalleista ja usean agentin koordinoinnista tuotantokäyttöönottoja varten.**
+**Tässä versiossa lisätään kattavia A-tason oppitunteja Application Insights -integraatiosta, todennusmalleista ja usean agentin koordinoinnista tuotantokäyttöönottoja varten.**
 
 #### Lisätty
-- **📊 Application Insights -integraatio-oppitunti**: kohteessa `docs/pre-deployment/application-insights.md`:
-  - AZD-keskeinen käyttöönotto ja automaattinen valmistelu
+- **📊 Application Insights -integraation oppitunti**: kohteessa `docs/pre-deployment/application-insights.md`:
+  - AZD-painotteinen käyttöönotto automaattisella käyttöönotolla
   - Täydelliset Bicep-mallit Application Insightsille ja Log Analyticsille
   - Toimivat Python-sovellukset mukautetulla telemetrialla (Yli 1 200 riviä)
-  - Tekoälyn/LLM-valvontamallit (Microsoft Foundry Models -mallien tunnusten/kustannusseuranta)
+  - tekoälyn/LLM-valvontamallit (Microsoft Foundry Models -mallien tokenien/kustannusseuranta)
   - 6 Mermaid-kaaviota (arkkitehtuuri, hajautettu jäljitys, telemetrian kulku)
   - 3 käytännön harjoitusta (hälytykset, koontinäytöt, tekoälyn valvonta)
   - Kusto-kyselyesimerkkejä ja kustannusten optimointistrategioita
-  - Suoratoistettavat reaaliaikaiset mittarit ja virheenkorjaus
-  - 40–50 minuutin opiskeluaika ja tuotantovalmiit mallit
+  - Reaaliaikainen mittareiden suoratoisto ja virheenjäljitys
+  - Oppimisaika 40–50 minuuttia, mukana tuotantovalmiita malleja
 
-- **🔐 Todennus- ja tietoturvamallit-oppitunti**: kohteessa `docs/getting-started/authsecurity.md`:
+- **🔐 Todennus- ja tietoturvamallien oppitunti**: kohteessa `docs/getting-started/authsecurity.md`:
   - 3 todennusmallia (yhteysmerkkijonot, Key Vault, hallittu identiteetti)
   - Täydelliset Bicep-infrastruktuurimallit suojattuja käyttöönottoja varten
   - Node.js-sovelluskoodi Azure SDK -integraatiolla
-  - 3 kokonaista harjoitusta (hallittujen identiteettien käyttöönotto, käyttäjälle määritetty identiteetti, Key Vaultin kierto)
+  - 3 kokonaista harjoitusta (hallittujen identiteettien käyttöönotto, käyttäjälle määritetty identiteetti, Key Vaultin kierrätys)
   - Tietoturvan parhaat käytännöt ja RBAC-määritykset
   - Vianmääritysopas ja kustannusanalyysi
   - Tuotantovalmiit salasanattoman todennuksen mallit
 
-- **🤖 Usean agentin koordinointimallit -oppitunti**: kohteessa `docs/pre-deployment/coordination-patterns.md`:
-  - 5 koordinointimallia (peräkkäinen, rinnakkainen, hierarkkinen, tapahtumapohjainen, konsensus)
-  - Täydellinen orkestrointipalvelun toteutus (Python/Flask, yli 1 500 riviä)
-  - 3 erikoistuneen agentin toteutusta (Tutkija, kirjoittaja, toimittaja)
-  - Service Bus -integraatio viestien jonotusta varten
+- **🤖 Usean agentin koordinointimallien oppitunti**: kohteessa `docs/pre-deployment/coordination-patterns.md`:
+  - 5 koordinointimallia (peräkkäinen, rinnakkainen, hierarkkinen, tapahtumaohjattu, konsensus)
+  - Orkestrointipalvelun täydellinen toteutus (Python/Flask, yli 1 500 riviä)
+  - 3 erikoistunutta agenttitoteutusta (Tutkija, kirjoittaja, toimittaja)
+  - Service Bus -integraatio viestijonoja varten
   - Cosmos DB:n tilanhallinta hajautettuja järjestelmiä varten
   - 6 Mermaid-kaaviota agenttien vuorovaikutuksesta
-  - 3 edistynyttä harjoitusta (aikakatkaisujen käsittely, uudelleenyrityslogiikka, sulakekatkaisija)
-  - Kustannuserittely ($240-565/kuukausi) ja optimointistrategiat
+  - 3 edistynyttä harjoitusta (aikakatkaisujen käsittely, uudelleenyrityslogiikka, piirikatkaisija)
+  - Kustannuserittely ($240-565/kuukausi) sekä optimointistrategioita
   - Application Insights -integraatio valvontaa varten
 
 #### Parannettu
 - **Käyttöönottoa edeltävä luku**: Sisältää nyt kattavat valvonta- ja koordinointimallit
-- **Aloitusluku**: Täydennetty ammattimaisilla todennusmalleilla
-- **Tuotantovalmius**: Kattava sisältö tietoturvasta havainnoitavuuteen
-- **Kurssin rakenne**: Päivitetty viittaamaan uusiin oppitunteihin luvuissa 3 ja 6
+- **Aloitusluku**: Parannettu ammattimaisilla todennusmalleilla
+- **Tuotantovalmius**: Kattava kokonaisuus tietoturvasta havainnoitavuuteen
+- **Kurssin runko**: Päivitetty viittaamaan uusiin oppitunteihin luvuissa 3 ja 6
 
 #### Muutettu
-- **Oppimisen eteneminen**: Tietoturva ja valvonta nivoutuvat aiempaa paremmin koko kurssiin
-- **Dokumentaation laatu**: Yhtenäiset A-tason standardit (95-97%) uusissa oppitunneissa
-- **Tuotantomallit**: Kattava päästä päähän -sisältö yrityskäyttöönottoja varten
+- **Oppimisen eteneminen**: Tietoturva ja valvonta nivoutuvat paremmin osaksi kurssia
+- **Dokumentaation laatu**: Yhdenmukaiset A-tason standardit (95-97%) uusissa oppitunneissa
+- **Tuotantomallit**: Kattava päästä päähän -sisältö yritystason käyttöönottoja varten
 
 #### Parannettu
-- **Kehittäjäkokemus**: Selkeä polku kehityksestä tuotannon valvontaan
-- **Tietoturvastandardit**: Ammattimaiset todennus- ja salaisuuksienhallintamallit
+- **Kehittäjäkokemus**: Selkeä polku kehityksestä tuotantovalvontaan
+- **Tietoturvastandardit**: Ammattimaiset todennuksen ja salaisuuksien hallinnan mallit
 - **Havainnoitavuus**: Täydellinen Application Insights -integraatio AZD:n kanssa
-- **Tekoälykuormitukset**: Microsoft Foundry Models -mallien ja usean agentin järjestelmien erikoistunut valvonta
+- **Tekoälykuormat**: Microsoft Foundry Models -mallien ja usean agentin järjestelmien erikoistunut valvonta
 
-#### Vahvistettu
-- ✅ Kaikki oppitunnit sisältävät täydellisen toimivan koodin (eivät pelkkiä katkelmia)
-- ✅ Mermaid-kaaviot tukevat visuaalista oppimista (yhteensä 19 kolmessa oppitunnissa)
-- ✅ Käytännön harjoitukset sisältävät vahvistusvaiheet (yhteensä 9)
+#### Varmennettu
+- ✅ Kaikki oppitunnit sisältävät täydellisen toimivan koodin (ei vain katkelmia)
+- ✅ Mermaid-kaaviot visuaalista oppimista varten (yhteensä 19 kolmessa oppitunnissa)
+- ✅ Käytännön harjoitukset ja tarkistusvaiheet (yhteensä 9)
 - ✅ Tuotantovalmiit Bicep-mallit, jotka voidaan ottaa käyttöön komennolla `azd up`
 - ✅ Kustannusanalyysi ja optimointistrategiat
 - ✅ Vianmääritysoppaat ja parhaat käytännöt
-- ✅ Osaamisen tarkistuspisteet ja vahvistuskomennot
+- ✅ Osaamisen tarkistuspisteet varmennuskomentoineen
 
 #### Dokumentaation arviointitulokset
 - **docs/pre-deployment/application-insights.md**: - Kattava valvontaopas
 - **docs/getting-started/authsecurity.md**: - Ammattimaiset tietoturvamallit
 - **docs/pre-deployment/coordination-patterns.md**: - Edistyneet usean agentin arkkitehtuurit
-- **Uusi sisältö yhteensä**: - Yhtenäisen korkean laadun standardit
+- **Uutta sisältöä kaikkiaan**: - Yhtenäisen korkeat laatustandardit
 
 #### Tekninen toteutus
 - **Application Insights**: Log Analytics + mukautettu telemetria + hajautettu jäljitys
 - **Todennus**: Hallittu identiteetti + Key Vault + RBAC-mallit
-- **Useita agentteja**: Service Bus + Cosmos DB + Container Apps + orkestrointi
+- **Moniagenttijärjestelmä**: Service Bus + Cosmos DB + Container Apps + orkestrointi
 - **Valvonta**: Reaaliaikaiset mittarit + Kusto-kyselyt + hälytykset + koontinäytöt
-- **Kustannustenhallinta**: Otantastrategiat, säilytyskäytännöt, budjetin hallinta
+- **Kustannusten hallinta**: Otantastrategiat, säilytyskäytännöt, budjettirajoitukset
 
 ### [v3.7.0] - 2025-11-19
 
-#### Dokumentaation laadun parannukset ja uusi Microsoft Foundry Models -esimerkki
-**Tässä versiossa parannetaan koko tietovaraston dokumentaation laatua ja lisätään täydellinen Microsoft Foundry Models -käyttöönottuesimerkki gpt-4.1-keskustelukäyttöliittymällä.**
+#### Dokumentaation laadun parannukset ja uusi Microsoft Foundry -malliesimerkki
+**Tämä versio parantaa dokumentaation laatua koko repositoriossa ja lisää kattavan Microsoft Foundry Models -käyttöönottiesimerkin, jossa on gpt-4.1-keskustelukäyttöliittymä.**
 
 #### Lisätty
-- **🤖 Microsoft Foundry Models -keskusteluesimerkki**: Täydellinen gpt-4.1-käyttöönotto toimivalla toteutuksella tiedostossa `examples/azure-openai-chat/`:
+- **🤖 Microsoft Foundry Models -keskusteluesimerkki**: Täydellinen gpt-4.1-käyttöönotto toimivalla toteutuksella hakemistossa `examples/azure-openai-chat/`:
   - Täydellinen Microsoft Foundry Models -infrastruktuuri (gpt-4.1-mallin käyttöönotto)
-  - Python-komentorivin keskustelukäyttöliittymä keskusteluhistorian kanssa
-  - Key Vault -integraatio API-avaimen suojattua tallennusta varten
+  - Python-komentorivikeskustelukäyttöliittymä keskusteluhistorialla
+  - Key Vault -integrointi API-avaimen turvalliseen tallennukseen
   - Tunnusten käytön seuranta ja kustannusarvio
-  - Nopeusrajoitus ja virheenkäsittely
-  - Kattava README, jossa on 35–45 minuutin käyttöönottopas
-  - 11 tuotantovalmista tiedostoa (Bicep-mallit, Python-sovellus, määritykset)
-- **📚 Dokumentaatioharjoitukset**: Määritysoppaaseen lisätty käytännön harjoituksia:
+  - Nopeusrajoitukset ja virheenkäsittely
+  - Kattava README, jossa 35–45 minuutin käyttöönotto-opas
+  - 11 tuotantovalmiita tiedostoa (Bicep-mallit, Python-sovellus, määritykset)
+- **📚 Dokumentaation harjoitukset**: Määritysoppaaseen lisättiin käytännön harjoituksia:
   - Harjoitus 1: Usean ympäristön määritys (15 minuuttia)
   - Harjoitus 2: Salaisuuksien hallinnan harjoittelu (10 minuuttia)
   - Selkeät onnistumiskriteerit ja vahvistusvaiheet
-- **✅ Käyttöönoton vahvistus**: Käyttöönotto-oppaaseen lisätty vahvistusosio:
-  - Kuntotarkistuksen vaiheet
+- **✅ Käyttöönoton vahvistaminen**: Käyttöönotto-oppaaseen lisättiin vahvistusosio:
+  - Kunnon tarkistusmenettelyt
   - Onnistumiskriteerien tarkistuslista
   - Kaikkien käyttöönottokomentojen odotetut tulosteet
   - Vianmäärityksen pikaopas
 
-#### Parannetut
-- **esimerkit/README.md**: Päivitetty A-tason laatutasolle (93%):
-  - azure-openai-chat lisätty kaikkiin asiaankuuluviin osioihin
-  - Paikallisten esimerkkien määrä päivitetty kolmesta neljään
-  - Lisätty tekoälysovellusesimerkkien taulukkoon
-  - Lisätty kokeneiden käyttäjien pika-aloitusosioon
+#### Parannettu
+- **esimerkit/README.md**: Päivitetty A-tason laatua vastaavaksi (93%):
+  - azure-openai-chat lisättiin kaikkiin olennaisiin osioihin
+  - Paikallisten esimerkkien määrä päivitettiin kolmesta neljään
+  - Lisätty tekoälysovellusten esimerkkitaulukkoon
+  - Sisällytetty keskitason käyttäjien pika-aloitukseen
   - Lisätty Microsoft Foundry -mallien osioon
-  - Vertailumatriisi ja teknologian etsimistä käsittelevät osiot päivitetty
-- **Dokumentaation laatu**: Parannettu: B+ (87%) → A- (92%) dokumenttikansiossa:
-  - Lisätty kriittisten komentoesimerkkien yhteyteen odotetut tulokset
-  - Lisätty määritysmuutosten vahvistusvaiheet
-  - Tehostettu käytännön oppimista harjoituksilla
+  - Vertailumatriisi ja teknologian valintaosiot päivitetty
+- **Dokumentaation laatu**: Parannettu tasolta B+ (87%) → tasolle A- (92%) docs-kansiossa:
+  - Kriittisiin komentoesimerkkeihin lisättiin odotetut tulosteet
+  - Muutosten vahvistusvaiheet lisättiin määritysohjeisiin
+  - Käytännön harjoituksilla parannettiin tekemällä oppimista
 
 #### Muutettu
-- **Oppimisen eteneminen**: Tekoälyesimerkit integroituvat paremmin keskitason oppijoille
-- **Dokumentaation rakenne**: Toiminnallisempia harjoituksia, joilla on selkeät tavoitteet
-- **Vahvistusprosessi**: Keskeisiin työnkulkuihin lisätty selkeät onnistumiskriteerit
+- **Oppimisen eteneminen**: Tekoälyesimerkit on integroitu paremmin keskitason oppijoille
+- **Dokumentaation rakenne**: Käytännönläheisempiä harjoituksia, joilla on selkeät tulokset
+- **Vahvistusprosessi**: Keskeisiin työnkulkuihin lisättiin selkeät onnistumiskriteerit
 
 #### Parannettu
-- **Kehittäjäkokemus**: Microsoft Foundry Models -mallien käyttöönotto kestää nyt 35–45 minuuttia (verrattuna monimutkaisten vaihtoehtojen 60–90 minuuttiin)
-- **Kustannusten läpinäkyvyys**: Selkeät kustannusarviot ($50-200/kuukaudessa) Microsoft Foundry Models -esimerkille
-- **Oppimispolku**: Tekoälykehittäjille on selkeä aloituskohta: azure-openai-chat
-- **Dokumentointistandardit**: Yhtenäiset odotetut tulokset ja vahvistusvaiheet
+- **Kehittäjäkokemus**: Microsoft Foundry Models -käyttöönotto kestää nyt 35–45 minuuttia (verrattuna monimutkaisten vaihtoehtojen 60–90 minuuttiin)
+- **Kustannusten läpinäkyvyys**: Selkeät kustannusarviot ($50-200/kuukausi) Microsoft Foundry Models -esimerkille
+- **Oppimispolku**: Tekoälykehittäjille on nyt selkeä aloituskohta: azure-openai-chat
+- **Dokumentaatiostandardit**: Yhtenäiset odotetut tulosteet ja vahvistusvaiheet
 
 #### Vahvistettu
-- ✅ Microsoft Foundry Models -esimerkki toimii täysin komennolla `azd up`
-- ✅ Kaikki 11 toteutustiedostoa ovat syntaktisesti oikein
-- ✅ README-ohjeet vastaavat todellista käyttökokemusta käyttöönotossa
+- ✅ Microsoft Foundry Models -esimerkki toimii kokonaisuudessaan ja sisältää `azd up`
+- ✅ Kaikkien 11 toteutustiedoston syntaksi on oikein
+- ✅ README-ohjeet vastaavat todellista käyttöönottokokemusta
 - ✅ Dokumentaatiolinkit päivitetty yli kahdeksassa kohdassa
 - ✅ Esimerkkihakemisto vastaa tarkasti neljää paikallista esimerkkiä
 - ✅ Taulukoissa ei ole päällekkäisiä ulkoisia linkkejä
@@ -792,66 +814,66 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
 
 #### Tekninen toteutus
 - **Microsoft Foundry Models -arkkitehtuuri**: gpt-4.1 + Key Vault + Container Apps -malli
-- **Tietoturva**: Managed Identity valmiina käyttöön, salaisuudet Key Vaultissa
-- **Valvonta**: Application Insights -integraatio
-- **Kustannusten hallinta**: Tunnisteiden seuranta ja käytön optimointi
+- **Tietoturva**: Valmis hallittuun identiteettiin, salaisuudet Key Vaultissa
+- **Valvonta**: Application Insights -integrointi
+- **Kustannusten hallinta**: Tunnusten seuranta ja käytön optimointi
 - **Käyttöönotto**: Yksi `azd up` komento koko määrityksen tekemiseen
 
 ### [v3.6.0] - 2025-11-19
 
-#### Merkittävä päivitys: Container App -käyttöönott esimerkit
-**Tässä versiossa esitellään kattavat, tuotantovalmiit esimerkit konttisovellusten käyttöönotosta Azure Developer CLI:n avulla (AZD), sisältäen kattavan dokumentaation ja integraation oppimispolkuun.**
+#### Merkittävä päivitys: Container App -käyttöönottiesimerkit
+**Tässä versiossa esitellään kattavat, tuotantovalmiit esimerkit konttisovellusten käyttöönotosta Azure Developer CLI:n avulla (AZD), sekä kattava dokumentaatio ja integrointi oppimispolkuun.**
 
 #### Lisätty
-- **🚀 Container App -esimerkit**: Uudet paikalliset esimerkit kansiossa `examples/container-app/`:
+- **🚀 Container App -esimerkit**: Uudet paikalliset esimerkit hakemistossa `examples/container-app/`:
   - [Pääopas](examples/container-app/README.md): Kattava yleiskatsaus konttikäyttöönottoihin, pika-aloitukseen, tuotantoon ja edistyneisiin malleihin
-  - [Yksinkertainen Flask-rajapinta](../../examples/container-app/simple-flask-api): Aloittelijaystävällinen REST-rajapinta, jossa on skaalautuminen nollaan, kuntotarkistukset, valvonta ja vianmääritys
-  - [Mikropalveluarkkitehtuuri](../../examples/container-app/microservices): Tuotantovalmis usean palvelun käyttöönotto (API-yhdyskäytävä, tuote, tilaus, käyttäjä, ilmoitus), asynkroninen viestintä, Service Bus, Cosmos DB, Azure SQL, hajautettu jäljitys, blue-green-/canary-käyttöönotto
-- **Parhaat käytännöt**: Tietoturva, valvonta, kustannusten optimointi ja CI/CD-ohjeet konttityökuormille
-- **Koodiesimerkit**: Täydelliset `azure.yaml`, Bicep-mallit ja monikieliset palvelutoteutukset (Python, Node.js, C#, Go)
-- **Testaus ja vianmääritys**: Päästä päähän -testausskenaariot, valvontakomennot ja vianmääritysohjeet
+  - [Yksinkertainen Flask-API](../../examples/container-app/simple-flask-api): Aloittelijaystävällinen REST-API, jossa on skaalaus nollaan, kuntotarkistukset, valvonta ja vianmääritys
+  - [Mikropalveluarkkitehtuuri](../../examples/container-app/microservices): Tuotantovalmis usean palvelun käyttöönotto (API-yhdyskäytävä, tuote, tilaus, käyttäjä, ilmoitus), asynkroninen viestintä, Service Bus, Cosmos DB, Azure SQL, hajautettu jäljitys, sinivihreä/kanariakäyttöönotto
+- **Parhaat käytännöt**: Tietoturva, valvonta, kustannusten optimointi sekä CI/CD-ohjeet konttikuormille
+- **Koodiesimerkit**: Täydelliset `azure.yaml`, Bicep-mallit ja usean ohjelmointikielen palvelutoteutukset (Python, Node.js, C#, Go)
+- **Testaus ja vianmääritys**: Kokonaisvaltaiset testausskenaariot, valvontakomennot ja vianmääritysohjeet
 
 #### Muutettu
-- **README.md**: Päivitetty esittelemään ja linkittämään uudet Container App -esimerkit kohdassa ”Paikalliset esimerkit – konttisovellukset”
-- **esimerkit/README.md**: Päivitetty nostamaan esiin Container App -esimerkit, lisäämään vertailumatriisin merkintöjä ja päivittämään teknologia-/arkkitehtuuriviittaukset
+- **README.md**: Päivitetty esittelemään uudet Container App -esimerkit ja linkittämään niihin kohdassa "Paikalliset esimerkit – konttisovellukset"
+- **esimerkit/README.md**: Päivitetty korostamaan Container App -esimerkkejä, lisäämään vertailumatriisin rivejä ja päivittämään teknologia-/arkkitehtuuriviittaukset
 - **Kurssin runko ja opinto-opas**: Päivitetty viittaamaan uusiin Container App -esimerkkeihin ja käyttöönottomalleihin asiaankuuluvissa luvuissa
 
 #### Vahvistettu
 - ✅ Kaikki uudet esimerkit voidaan ottaa käyttöön komennolla `azd up` ja ne noudattavat parhaita käytäntöjä
-- ✅ Dokumentaation ristiviittaukset ja navigointi päivitetty
-- ✅ Esimerkit kattavat skenaariot aloittelijatasolta edistyneisiin, mukaan lukien tuotannon mikropalvelut
+- ✅ Dokumentaation ristilinkit ja navigointi päivitetty
+- ✅ Esimerkit kattavat aloittelijoista edistyneisiin ulottuvat tilanteet, mukaan lukien tuotannon mikropalvelut
 
 #### Huomautukset
 - **Laajuus**: Vain englanninkielinen dokumentaatio ja esimerkit
-- **Seuraavat vaiheet**: Lisätään tulevissa julkaisuissa muita edistyneitä konttimalleja ja CI/CD-automaatio
+- **Seuraavat vaiheet**: Laajennetaan myöhemmissä julkaisuissa muihin edistyneisiin konttimalleihin ja CI/CD-automaatioon
 
 ### [v3.5.0] - 2025-11-19
 
-#### Tuotemerkin uudelleennimeäminen: Microsoft Foundry
-**Tässä versiossa tuotteen nimeksi vaihdetaan kattavasti ”Microsoft Foundry” kaikessa englanninkielisessä dokumentaatiossa Microsoftin virallisen uudelleennimeämisen mukaisesti.**
+#### Tuotemerkin uudistus: Microsoft Foundry
+**Tässä versiossa tuotteen nimeksi muutetaan kattavasti "Microsoft Foundry" kaikessa englanninkielisessä dokumentaatiossa Microsoftin virallisen brändiuudistuksen mukaisesti.**
 
 #### Muutettu
-- **🔄 Tuotenimen päivitys**: Täydellinen uudelleennimeäminen: ”Microsoft Foundry” → ”Microsoft Foundry”
-  - Päivitetty kaikki viittaukset englanninkielisessä dokumentaatiossa `docs/` kansiossa
-  - Kansio nimetty uudelleen: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Tiedosto nimetty uudelleen: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Yhteensä 23 sisältöviittausta päivitetty seitsemässä dokumenttitiedostossa
+- **🔄 Tuotteen nimen päivitys**: Kattava brändiuudistus nimestä "Microsoft Foundry" nimeen "Microsoft Foundry"
+  - Kaikki viittaukset englanninkielisessä dokumentaatiossa päivitetty hakemistossa `docs/` -kansio
+  - Kansion nimi muutettu: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Tiedoston nimi muutettu: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - Yhteensä 23 sisältöviittausta päivitetty seitsemässä dokumentaatiotiedostossa
 
 - **📁 Kansiorakenteen muutokset**:
   - `docs/ai-foundry/` nimetty uudelleen muotoon `docs/microsoft-foundry/`
   - Kaikki ristiviittaukset päivitetty vastaamaan uutta kansiorakennetta
   - Navigointilinkit tarkistettu koko dokumentaatiossa
 
-- **📄 Tiedostojen uudelleennimeämiset**:
+- **📄 Tiedostojen nimien muutokset**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
   - Kaikki sisäiset linkit päivitetty viittaamaan uuteen tiedostonimeen
 
 #### Päivitetyt tiedostot
 - **Lukujen dokumentaatio** (7 tiedostoa):
   - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigointilinkkiä päivitetty
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 tuotenimiviittausta päivitetty
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Microsoft Foundry jo käytössä (aiemmista päivityksistä lähtien)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 viittausta päivitetty (yleiskatsaus, yhteisöpalaute, dokumentaatio)
+  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 tuotteen nimiviittausta päivitetty
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Käyttää jo nimeä Microsoft Foundry (aiemmista päivityksistä)
+  - `docs/microsoft-foundry/production-ai-practices.md` - 3 viittausta päivitetty (yleiskatsaus, yhteisön palaute, dokumentaatio)
   - `docs/getting-started/azd-basics.md` - 4 ristiviittauslinkkiä päivitetty
   - `docs/getting-started/first-project.md` - 2 luvun navigointilinkkiä päivitetty
   - `docs/getting-started/installation.md` - 2 seuraavan luvun linkkiä päivitetty
@@ -860,285 +882,285 @@ Vanhat kansiot on korvattu lukunumeroin varustetuilla kansioilla:
   - `docs/troubleshooting/debugging.md` - 1 navigointilinkki päivitetty
 
 - **Kurssin rakennetiedostot** (2 tiedostoa):
-  - `README.md` - 17 viittausta päivitetty (kurssin yleiskatsaus, lukujen otsikot, mallipohjaosio, yhteisön näkemykset)
-  - `course-outline.md` - 14 viittausta päivitetty (yleiskatsaus, oppimistavoitteet, luvun resurssit)
+  - `README.md` - 17 viittausta päivitetty (kurssin yleiskatsaus, lukujen otsikot, malliosio, yhteisön näkemykset)
+  - `course-outline.md` - 14 viittausta päivitetty (yleiskatsaus, oppimistavoitteet, kurssimateriaalit)
 
 #### Vahvistettu
-- ✅ Englanninkielisissä dokumenteissa ei ole enää ”ai-foundry”-kansiopolkuviittauksia
-- ✅ Englanninkielisissä dokumenteissa ei ole enää ”Microsoft Foundry” -tuotenimiviittauksia
-- ✅ Kaikki navigointilinkit toimivat uudella kansiorakenteella
-- ✅ Tiedostojen ja kansioiden uudelleennimeäminen onnistui
+- ✅ Englanninkielisissä dokumenteissa ei ole jäljellä ai-foundry-kansion polkuviittauksia
+- ✅ Englanninkielisissä dokumenteissa ei ole jäljellä Microsoft Foundry -tuotenimiviittauksia
+- ✅ Kaikki navigointilinkit toimivat uuden kansiorakenteen kanssa
+- ✅ Tiedostojen ja kansioiden nimet muutettu onnistuneesti
 - ✅ Lukujen väliset ristiviittaukset tarkistettu
 
 #### Huomautukset
-- **Laajuus**: Muutokset koskevat englanninkielistä dokumentaatiota vain `docs/` kansiossa
+- **Laajuus**: Muutokset koskevat englanninkielistä dokumentaatiota vain `docs/` -kansiossa
 - **Käännökset**: Käännöskansioita (`translations/`) ei päivitetty tässä versiossa
 - **Työpaja**: Työpajan materiaaleja (`workshop/`) ei päivitetty tässä versiossa
-- **Esimerkit**: Esimerkkitiedostoissa voi yhä olla vanhoja nimityksiä (ne korjataan tulevassa päivityksessä)
-- **Ulkoiset linkit**: Ulkoiset URL-osoitteet ja GitHub-arkistoviittaukset pysyvät ennallaan
+- **Esimerkit**: Esimerkkitiedostoissa saattaa edelleen olla vanhoja nimiviittauksia (jotka käsitellään tulevassa päivityksessä)
+- **Ulkoiset linkit**: Ulkoiset URL-osoitteet ja GitHub-repositorioiden viittaukset pysyvät ennallaan
 
-#### Avustajien siirto-opas
+#### Siirtymisopas osallistujille
 Jos paikallisissa haaroissasi tai dokumentaatiossasi viitataan vanhaan rakenteeseen:
 1. Päivitä kansioviittaukset: `docs/ai-foundry/` → `docs/microsoft-foundry/`
 2. Päivitä tiedostoviittaukset: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Korvaa tuotteen nimi: ”Microsoft Foundry” → ”Microsoft Foundry”
+3. Korvaa tuotteen nimi: "Microsoft Foundry" → "Microsoft Foundry"
 4. Varmista, että kaikki dokumentaation sisäiset linkit toimivat edelleen
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Infrastruktuurin esikatselun ja validoinnin parannukset
+#### Infrastruktuurin esikatselun ja vahvistuksen parannukset
 **Tässä versiossa lisätään kattava tuki uudelle Azure Developer CLI:n esikatseluominaisuudelle ja parannetaan työpajan käyttökokemusta.**
 
 #### Lisätty
 - **🧪 azd provision --preview -ominaisuuden dokumentaatio**: Uuden infrastruktuurin esikatseluominaisuuden kattava käsittely
   - Komentoviite ja käyttöesimerkkejä lunttilapussa
   - Yksityiskohtainen integrointi käyttöönotto-oppaaseen käyttötapauksineen ja hyötyineen
-  - Esitarkistuksen integrointi turvallisempaa käyttöönoton validointia varten
-  - Aloitusoppaan päivitykset, joissa käyttöönoton turvallisuus asetetaan etusijalle
-- **🚧 Työpajan tilapalkki**: Ammattimainen HTML-palkki, joka ilmaisee työpajan kehitysvaiheen
-  - Liukuvärimuotoilu ja rakennustyömaata kuvaavat merkit selkeään viestintään
-  - Viimeisimmän päivityksen aikaleima läpinäkyvyyden lisäämiseksi
-  - Kaikille laitetyypeille mukautuva mobiilimuotoilu
+  - Esitarkistusten integrointi turvallisempaa käyttöönoton vahvistusta varten
+  - Aloitusoppaan päivitykset, joissa korostetaan turvallisuuslähtöisiä käyttöönottokäytäntöjä
+- **🚧 Työpajan tilabanneri**: Ammattimainen HTML-banneri, joka kertoo työpajan kehitystilasta
+  - Liukuvärimuotoilu ja rakennustyömaata kuvaavat merkit selkeää käyttäjäviestintää varten
+  - Viimeisimmän päivityksen aikaleima läpinäkyvyyden varmistamiseksi
+  - Mobiiliystävällinen asettelu kaikille laitetyypeille
 
 #### Parannettu
-- **Infrastruktuurin turvallisuus**: Esikatselutoiminto integroitu koko käyttöönottodokumentaatioon
-- **Käyttöönottoa edeltävä validointi**: Automatisoidut komentosarjat sisältävät nyt infrastruktuurin esikatselutestauksen
-- **Kehittäjän työnkulku**: Komentosarjat päivitetty sisältämään esikatselu parhaana käytäntönä
-- **Työpajakokemus**: Käyttäjille kerrotaan selkeästi sisällön kehitysvaiheesta
+- **Infrastruktuurin turvallisuus**: Esikatselutoiminto integroitu koko käyttöönoton dokumentaatioon
+- **Käyttöönottoa edeltävä vahvistus**: Automaattiset komentosarjat testaavat nyt infrastruktuurin esikatselun
+- **Kehittäjän työnkulku**: Komentosarjat päivitetty siten, että esikatselu sisältyy parhaana käytäntönä
+- **Työpajakokemus**: Käyttäjille on kerrottu selkeästi sisällön kehitystilasta
 
 #### Muutettu
-- **Käyttöönoton parhaat käytännöt**: Esikatselu ensin -työnkulkua suositellaan nyt toimintatavaksi
-- **Dokumentaation eteneminen**: Infrastruktuurin validointi siirretty aiempaan vaiheeseen oppimisprosessissa
-- **Työpajan esittely**: Ammattimainen tilaviestintä ja selkeä kehitysaikataulu
+- **Käyttöönoton parhaat käytännöt**: Esikatseluun perustuva työnkulku on nyt suositeltu toimintatapa
+- **Dokumentaation eteneminen**: Infrastruktuurin vahvistus siirretty oppimisprosessin alkuun
+- **Työpajan esitystapa**: Ammattimainen tilaviestintä ja selkeä kehitysaikataulu
 
 #### Parannettu
-- **Turvallisuus ensin -lähestymistapa**: Infrastruktuurimuutokset voidaan nyt validoida ennen käyttöönottoa
-- **Tiimityö**: Esikatselutuloksia voidaan jakaa tarkistusta ja hyväksyntää varten
+- **Turvallisuuslähtöinen toimintatapa**: Infrastruktuurin muutokset voidaan nyt vahvistaa ennen käyttöönottoa
+- **Tiimityö**: Esikatselutulokset voidaan jakaa tarkistettaviksi ja hyväksyttäviksi
 - **Kustannustietoisuus**: Resurssikustannukset ymmärretään paremmin ennen käyttöönottoa
-- **Riskien vähentäminen**: Ennakkovalidointi vähentää käyttöönottovirheitä
+- **Riskien lieventäminen**: Ennakkovahvistus vähentää epäonnistuneita käyttöönottoja
 
 #### Tekninen toteutus
 - **Integrointi useisiin dokumentteihin**: Esikatseluominaisuus dokumentoitu neljässä keskeisessä tiedostossa
-- **Komentomallit**: Yhtenäinen syntaksi ja esimerkit kaikkialla dokumentaatiossa
-- **Parhaiden käytäntöjen integrointi**: Esikatselu sisällytetty validointityönkulkuihin ja komentosarjoihin
+- **Komentomallit**: Yhtenäinen syntaksi ja esimerkit koko dokumentaatiossa
+- **Parhaiden käytäntöjen integrointi**: Esikatselu sisällytetty vahvistustyönkulkuihin ja komentosarjoihin
 - **Visuaaliset merkit**: Selkeät UUSI-merkinnät ominaisuuden löytämisen helpottamiseksi
 
 #### Työpajan infrastruktuuri
-- **Tilaviestintä**: Ammattimainen liukuvärimuotoiltu HTML-palkki
-- **Käyttökokemus**: Selkeä kehitystila ehkäisee sekaannuksia
-- **Ammattimainen esitystapa**: Arkiston uskottavuus säilyy ja samalla käyttäjien odotukset selkiytyvät
-- **Aikataulun läpinäkyvyys**: Lokakuu 2025 -päivitysaikaleima vastuullisuuden takaamiseksi
+- **Tilaviestintä**: Ammattimainen HTML-banneri liukuvärityylillä
+- **Käyttäjäkokemus**: Selkeä kehitystila ehkäisee sekaannuksia
+- **Ammattimainen esitystapa**: Repositorion uskottavuus säilyy ja odotukset ovat selkeät
+- **Aikataulun läpinäkyvyys**: Lokakuun 2025 viimeisen päivityksen aikaleima vastuullisuuden varmistamiseksi
 
 ### [v3.3.0] - 2025-09-24
 
 #### Parannetut työpajamateriaalit ja vuorovaikutteinen oppimiskokemus
-**Tässä versiossa esitellään kattavat työpajamateriaalit, joissa on selaimessa käytettävät vuorovaikutteiset oppaat ja jäsennellyt oppimispolut.**
+**Tässä versiossa esitellään kattavat työpajamateriaalit, joissa on selaimessa käytettäviä vuorovaikutteisia oppaita ja jäsennellyt oppimispolut.**
 
 #### Lisätty
-- **🎥 Vuorovaikutteinen työpajaopas**: Selainpohjainen työpajakokemus MkDocs-esikatselutoiminnolla
-- **📝 Jäsennellyt työpajaohjeet**: Seitsemän vaiheen ohjattu oppimispolku tutustumisesta mukauttamiseen
+- **🎥 Vuorovaikutteinen työpajaopas**: Selaimessa käytettävä työpajakokemus, jossa on MkDocs-esikatseluominaisuus
+- **📝 Jäsennellyt työpajaohjeet**: Seitsemänvaiheinen ohjattu oppimispolku löytämisestä mukauttamiseen
   - 0-Introduction: Työpajan yleiskatsaus ja käyttöönotto
-  - 1-Select-AI-Template: Mallipohjien etsiminen ja valinta
-  - 2-Validate-AI-Template: Käyttöönotto- ja validointimenettelyt
-  - 3-Deconstruct-AI-Template: Mallipohjan arkkitehtuurin ymmärtäminen
+  - 1-Select-AI-Template: Mallien etsiminen ja valintaprosessi
+  - 2-Validate-AI-Template: Käyttöönotto- ja vahvistusmenettelyt
+  - 3-Deconstruct-AI-Template: Mallin arkkitehtuurin ymmärtäminen
   - 4-Configure-AI-Template: Määritys ja mukauttaminen
-  - 5-Customize-AI-Template: Edistyneet muutokset ja toistot
+  - 5-Customize-AI-Template: Edistyneet muutokset ja iteraatiot
   - 6-Teardown-Infrastructure: Siivous ja resurssien hallinta
   - 7-Wrap-up: Yhteenveto ja seuraavat vaiheet
-- **🛠Työpajan työkalut**: MkDocs-määritys Material-teemalla oppimiskokemuksen parantamiseksi
-- **🎯 Käytännönläheinen oppimispolku**: Kolmen vaiheen menetelmä (Tutustuminen → käyttöönotto → mukauttaminen)
-- **📱 GitHub Codespaces -integraatio**: Kehitysympäristön vaivaton käyttöönotto
+- **🛠️ Työpajan työkalut**: MkDocs-määritys Material-teemalla oppimiskokemuksen parantamiseksi
+- **🎯 Käytännönläheinen oppimispolku**: Kolmivaiheinen menetelmä (Löytäminen → käyttöönotto → mukauttaminen)
+- **📱 GitHub Codespaces -integrointi**: Kehitysympäristön vaivaton käyttöönotto
 
 #### Parannettu
-- **Tekoälytyöpajan laboratorio**: Laajennettu kattavaksi 2–3 tunnin jäsennellyksi oppimiskokemukseksi
-- **Työpajan dokumentaatio**: Ammattimainen esitystapa navigointeineen ja visuaalisine apuvälineineen
-- **Oppimisen eteneminen**: Selkeät vaiheittaiset ohjeet mallipohjan valinnasta tuotantokäyttöönottoon
-- **Kehittäjäkokemus**: Integroidut työkalut sujuvoittavat kehitystyönkulkuja
+- **Tekoälytyöpajalaboratorio**: Laajennettu kattavaksi 2–3 tunnin jäsennellyksi oppimiskokemukseksi
+- **Työpajan dokumentaatio**: Ammattimainen esitystapa, navigointi ja visuaaliset apuvälineet
+- **Oppimisen eteneminen**: Selkeät vaiheittaiset ohjeet mallin valinnasta tuotantokäyttöönottoon
+- **Kehittäjäkokemus**: Integroitu työkalusto sujuvoittaa kehitystyönkulkuja
 
 #### Parannettu
 - **Helppokäyttöisyys**: Selainkäyttöliittymä, jossa on haku, kopiointitoiminto ja teeman vaihto
-- **Omatahtinen oppiminen**: Joustava työpajan rakenne sopii erilaisiin oppimisnopeuksiin
-- **Käytännön soveltaminen**: Tosielämän tekoälymallipohjien käyttöönottoskenaariot
-- **Yhteisöintegraatio**: Discord-integraatio työpajan tukea ja yhteistyötä varten
+- **Omatahtinen oppiminen**: Joustava työpajarakenne, joka huomioi erilaiset oppimisnopeudet
+- **Käytännön soveltaminen**: Tekoälymallien käyttöönoton tosielämän skenaariot
+- **Yhteisöintegraatio**: Discord-integrointi työpajan tukea ja yhteistyötä varten
 
 #### Työpajan ominaisuudet
 - **Sisäänrakennettu haku**: Avainsanojen ja oppituntien nopea haku
-- **Koodilohkojen kopiointi**: Vie hiiri kopioidaksesi kaikki koodiesimerkit
-- **Teeman vaihto**: Tumma/ja vaalea tila eri mieltymyksiä varten
-- **Visuaaliset materiaalit**: Kuvakaappaukset ja kaaviot ymmärtämisen tueksi
-- **Ohjeiden integrointi**: Suora pääsy Discordiin yhteisön tuen saamiseksi
+- **Kopioi koodilohkot**: Kopioi kaikki koodiesimerkit osoittamalla niitä
+- **Teeman vaihto**: Tumma/vaalean tilan tuki eri mieltymyksiä varten
+- **Visuaaliset aineistot**: Näyttökuvia ja kaavioita ymmärtämisen tueksi
+- **Ohjeintegraatio**: Suora Discord-yhteys yhteisön tukea varten
 
 ### [v3.2.0] - 2025-09-17
 
-#### Navigoinnin laaja uudelleenjärjestely ja lukuihin perustuva oppimisjärjestelmä
-**Tässä versiossa otetaan käyttöön kattava lukuihin perustuva oppimisrakenne ja parannetaan navigointia koko arkistossa.**
+#### Merkittävä navigoinnin uudistus ja lukuihin perustuva oppimisjärjestelmä
+**Tässä versiossa esitellään kattava lukuihin perustuva oppimisrakenne sekä parannettu navigointi koko repositoriossa.**
 
 #### Lisätty
 - **📚 Lukuihin perustuva oppimisjärjestelmä**: Koko kurssi järjestetty uudelleen kahdeksaksi eteneväksi oppimisluvuksi
-  - Luku 1: Perusteet ja pika-aloitus (⭐ - 30–45 min)
-  - Luku 2: Tekoäly ensin -kehittäminen (⭐⭐ - 1–2 tuntia)
-  - Luku 3: Määritys ja todennus (⭐⭐ - 45–60 min)
-  - Luku 4: Infrastruktuuri koodina ja käyttöönotto (⭐⭐⭐ - 1–1,5 tuntia)
-  - Luku 5: Usean agentin tekoälyratkaisut (⭐⭐⭐⭐ - 2–3 tuntia)
-  - Luku 6: Käyttöönottoa edeltävä validointi ja suunnittelu (⭐⭐ - 1 tunti)
-  - Luku 7: Vianmääritys ja virheenkorjaus (⭐⭐ - 1–1,5 tuntia)
-  - Luku 8: Tuotanto- ja yritysmallit (⭐⭐⭐⭐ - 2–3 tuntia)
-- **📚 Kattava navigointijärjestelmä**: Yhtenäiset navigointiylä- ja alatunnisteet kaikessa dokumentaatiossa
+  - Luku 1: Perusteet ja pika-aloitus (⭐ – 30–45 min)
+  - Luku 2: Tekoäly edellä tapahtuva kehitys (⭐⭐ – 1–2 tuntia)
+  - Luku 3: Määritys ja todennus (⭐⭐ – 45–60 min)
+  - Luku 4: Infrastruktuuri koodina ja käyttöönotto (⭐⭐⭐ – 1–1,5 tuntia)
+  - Luku 5: Moniagenttiset tekoälyratkaisut (⭐⭐⭐⭐ – 2–3 tuntia)
+  - Luku 6: Käyttöönottoa edeltävä validointi ja suunnittelu (⭐⭐ – 1 tunti)
+  - Luku 7: Vianmääritys ja virheenkorjaus (⭐⭐ – 1–1,5 tuntia)
+  - Luku 8: Tuotanto- ja yritysmallit (⭐⭐⭐⭐ – 2–3 tuntia)
+- **📚 Kattava navigointijärjestelmä**: Yhtenäiset navigointiotsakkeet ja alatunnisteet kaikessa dokumentaatiossa
 - **🎯 Edistymisen seuranta**: Kurssin suorittamisen tarkistuslista ja oppimisen varmistusjärjestelmä
-- **🗺Oppimispolun ohjeistus**: Selkeät aloituskohdat eri kokemustasoille ja tavoitteille
-- **🔗 Ristiviittausnavigointi**: Aiheeseen liittyvät luvut ja esitietovaatimukset linkitetty selkeästi
+- **🗺️ Oppimispolun ohjaus**: Selkeät aloituskohdat eri kokemustasoille ja tavoitteille
+- **🔗 Ristiviitenavigointi**: Aiheeseen liittyvät luvut ja esitietovaatimukset linkitetty selkeästi
 
 #### Parannettu
-- **README-rakenne**: Muutettu jäsennellyksi oppimisalustaksi, jonka rakenne perustuu lukuihin
-- **Dokumentaation navigointi**: Jokaisella sivulla on nyt luvun konteksti ja ohjeet etenemiseen
-- **Mallipohjien järjestely**: Esimerkit ja mallipohjat yhdistetty sopiviin oppimislukuihin
-- **Resurssien integrointi**: Lunttilaput, usein kysytyt kysymykset ja opinto-oppaat yhdistetty asiaankuuluviin lukuihin
-- **Työpajan integrointi**: Käytännön laboratoriot yhdistetty useiden lukujen oppimistavoitteisiin
+- **README-rakenne**: Muutettu rakenteiseksi oppimisalustaksi, jossa sisältö on järjestetty lukuihin
+- **Dokumentaation navigointi**: Jokainen sivu sisältää nyt lukukohtaisen kontekstin ja etenemisohjeet
+- **Mallien järjestely**: Esimerkit ja mallit liitetty sopiviin oppimislukuihin
+- **Resurssien integrointi**: Pikaoppaat, usein kysytyt kysymykset ja opiskeluoppaat yhdistetty aiheeseen liittyviin lukuihin
+- **Työpajojen integrointi**: Käytännön harjoitukset yhdistetty useiden lukujen oppimistavoitteisiin
 
 #### Muutettu
-- **Oppimisen eteneminen**: Siirryttiin lineaarisesta dokumentaatiosta joustavaan lukupohjaiseen oppimiseen
-- **Määritysten sijoittelu**: Määritysopas siirrettiin luvuksi 3 oppimisen sujuvoittamiseksi
-- **Tekoälysisällön integrointi**: Tekoälyä koskeva sisältö integroitiin paremmin koko oppimispolkuun
-- **Tuotantosisältö**: Edistyneet toimintamallit koottiin lukuun 8 yrityskäyttäjille
+- **Oppimisen eteneminen**: Siirrytty lineaarisesta dokumentaatiosta joustavaan, lukuihin perustuvaan oppimiseen
+- **Määrityksen sijoittelu**: Määritysopas siirretty luvuksi 3 oppimisen sujuvoittamiseksi
+- **Tekoälysisällön integrointi**: Tekoälyyn liittyvä sisältö integroitu paremmin koko oppimispolkuun
+- **Tuotantosisältö**: Edistyneet mallit koottu lukuun 8 yrityskäyttäjiä varten
 
 #### Parannettu
-- **Käyttökokemus**: Selkeät navigointipolkuleivänmurut ja luvun etenemisen ilmaisimet
-- **Saavutettavuus**: Yhtenäiset navigointimallit helpottavat kurssin läpikäyntiä
-- **Ammattimainen esitystapa**: Yliopistotyyppinen kurssirakenne soveltuu akateemiseen ja yrityskoulutukseen
-- **Oppimistehokkuus**: Oleellisen sisällön löytämiseen kuluu vähemmän aikaa paremman jäsentelyn ansiosta
+- **Käyttökokemus**: Selkeät navigointipolut ja luvun etenemisen ilmaisimet
+- **Käytettävyys**: Yhtenäiset navigointimallit helpottavat kurssin läpikäyntiä
+- **Ammattimainen esitystapa**: Yliopistotason kurssirakenne soveltuu akateemiseen ja yritysten koulutukseen
+- **Oppimisen tehokkuus**: Aiheeseen liittyvän sisällön löytämiseen kuluu vähemmän aikaa paremman jäsentelyn ansiosta
 
 #### Tekninen toteutus
-- **Navigointiylätunnisteet**: Lukujen navigointi yhdenmukaistettiin yli 40 dokumentaatiotiedostossa
+- **Navigointiotsakkeet**: Lukujen navigointi yhdenmukaistettu yli 40 dokumentaatiotiedostossa
 - **Alatunnisteen navigointi**: Yhtenäiset etenemisohjeet ja luvun suorittamisen ilmaisimet
-- **Ristiinlinkitys**: Kattava sisäinen linkitysjärjestelmä yhdistää toisiinsa liittyvät käsitteet
-- **Lukujen yhdistäminen**: Mallit ja esimerkit liitettiin selkeästi oppimistavoitteisiin
+- **Ristilinkitys**: Kattava sisäinen linkitysjärjestelmä yhdistää aiheeseen liittyvät käsitteet
+- **Lukujen kartoitus**: Mallit ja esimerkit yhdistetty selkeästi oppimistavoitteisiin
 
-#### Opinto-oppaan parannukset
-- **📚 Kattavat oppimistavoitteet**: Opinto-opas jäsenneltiin uudelleen vastaamaan 8 luvun järjestelmää
-- **🎯 Lukukohtainen arviointi**: Jokaisessa luvussa on omat oppimistavoitteet ja käytännön harjoitukset
+#### Opiskeluoppaan parannukset
+- **📚 Kattavat oppimistavoitteet**: Opiskeluopas järjestetty uudelleen kahdeksan luvun järjestelmän mukaiseksi
+- **🎯 Lukukohtainen arviointi**: Jokainen luku sisältää omat oppimistavoitteensa ja käytännön harjoituksensa
 - **📋 Edistymisen seuranta**: Viikoittainen oppimisaikataulu, jossa on mitattavat tulokset ja suorittamisen tarkistuslistat
-- **❓ Arviointikysymykset**: Jokaisen luvun tietämystä arvioivat kysymykset, joilla on ammatilliset oppimistulokset
-- **🛠️ Käytännön harjoitukset**: Käytännön tehtäviä todellisten käyttöönottoesimerkkien ja vianmäärityksen parissa
-- **📊 Taitojen kehittyminen**: Selkeä eteneminen peruskäsitteistä yritystason toimintamalleihin, urakehitys huomioiden
+- **❓ Arviointikysymykset**: Jokaisen luvun osaamisen varmistuskysymykset ja ammatilliset tavoitteet
+- **🛠️ Käytännön harjoitukset**: Käytännön tehtäviä, joissa on todellisia käyttöönottotilanteita ja vianmääritystä
+- **📊 Taitojen kehittäminen**: Selkeä eteneminen peruskäsitteistä yritystason malleihin ja urakehityksen painotus
 - **🎓 Sertifiointikehys**: Ammatillisen kehittymisen tulokset ja yhteisön tunnustusjärjestelmä
-- **⏱️ Aikataulun hallinta**: Jäsennelty 10 viikon oppimissuunnitelma, jossa edistymisen tarkistuspisteet
+- **⏱️ Aikataulun hallinta**: Rakenteinen 10 viikon oppimissuunnitelma, johon sisältyy välitavoitteiden varmistus
 
 ### [v3.1.0] - 2025-09-17
 
-#### Parannetut monitoimijaiset tekoälyratkaisut
-**Tämä versio parantaa monitoimijaista vähittäiskaupparatkaisua selkeämmillä toimijoiden nimillä ja parannetulla dokumentaatiolla.**
+#### Parannetut moniagenttiset tekoälyratkaisut
+**Tässä versiossa vähittäiskaupan moniagenttista ratkaisua on parannettu selkeämmillä agenttien nimillä ja dokumentaatiolla.**
 
 #### Muutettu
-- **Monitoimijaratkaisun terminologia**: "Cora agent" korvattiin kaikkialla vähittäiskaupan monitoimijaratkaisussa ilmauksella "Customer agent" selkeyden parantamiseksi
-- **Toimija-arkkitehtuuri**: Kaikki dokumentaatio, ARM-mallit ja koodiesimerkit päivitettiin käyttämään yhdenmukaista "Customer agent" -nimeä
-- **Määritysesimerkit**: Toimijan määritysmallit uudistettiin ajantasaisilla nimeämiskäytännöillä
-- **Dokumentaation yhdenmukaisuus**: Kaikissa viittauksissa käytetään ammattimaisia ja kuvaavia toimijanimityksiä
+- **Moniagenttijärjestelmän terminologia**: Vähittäiskaupan moniagenttiratkaisussa korvattu "Cora agent" nimellä "Customer agent" selkeyden parantamiseksi
+- **Agenttiarkkitehtuuri**: Kaikki dokumentaatio, ARM-mallit ja koodiesimerkit päivitetty käyttämään johdonmukaista "Customer agent" -nimeä
+- **Määritysesimerkit**: Agenttien määritysmalleja uudistettu ja nimeämiskäytännöt päivitetty
+- **Dokumentaation yhdenmukaisuus**: Varmistettu, että kaikissa viittauksissa käytetään ammattimaisia ja kuvaavia agenttien nimiä
 
 #### Parannettu
-- **ARM-mallipaketti**: retail-multiagent-arm-template päivitettiin Customer agent -viittauksilla
-- **Arkkitehtuurikaaviot**: Mermaid-kaaviot päivitettiin uusilla toimijanimillä
+- **ARM-mallipaketti**: Retail-multiagent-arm-template päivitetty sisältämään Customer agent -viittaukset
+- **Arkkitehtuurikaaviot**: Mermaid-kaaviot päivitetty uusilla agenttien nimillä
 - **Koodiesimerkit**: Python-luokissa ja toteutusesimerkeissä käytetään nyt nimeä CustomerAgent
-- **Ympäristömuuttujat**: Kaikki käyttöönottoskriptit päivitettiin käyttämään CUSTOMER_AGENT_NAME käytäntöjä
+- **Ympäristömuuttujat**: Kaikki käyttöönottoskriptit päivitetty käyttämään CUSTOMER_AGENT_NAME käytäntöjä
 
 #### Parannettu
-- **Kehittäjäkokemus**: Toimijoiden roolit ja vastuut kuvataan dokumentaatiossa selkeämmin
-- **Valmius tuotantokäyttöön**: Parempi yhdenmukaisuus yritysten nimeämiskäytäntöjen kanssa
-- **Oppimateriaalit**: Intuitiivisemmat toimijanimet oppimistarkoituksiin
-- **Mallien käytettävyys**: Toimijoiden tehtävien ja käyttöönottomallien ymmärtäminen on helpompaa
+- **Kehittäjäkokemus**: Agenttien roolit ja vastuut kuvattu dokumentaatiossa selkeämmin
+- **Tuotantovalmius**: Parempi yhdenmukaisuus yritysten nimeämiskäytäntöjen kanssa
+- **Oppimateriaalit**: Havainnollisemmat agenttien nimet opetustarkoituksiin
+- **Mallien käytettävyys**: Agenttien toimintojen ja käyttöönottomallien ymmärtäminen yksinkertaistettu
 
 #### Tekniset tiedot
-- Mermaid-arkkitehtuurikaaviot päivitettiin CustomerAgent-viittauksilla
-- Python-esimerkeissä luokan nimi CoraAgent korvattiin nimellä CustomerAgent
-- ARM-mallien JSON-määritykset muutettiin käyttämään toimijatyyppiä "customer"
-- Ympäristömuuttujat päivitettiin muotoon CORA_AGENT_* muotoon CUSTOMER_AGENT_* käytännöt
-- Kaikki käyttöönottokomennot ja säilömääritykset päivitettiin
+- Mermaid-arkkitehtuurikaaviot päivitetty CustomerAgent-viittauksilla
+- Python-esimerkeissä CoraAgent-luokkien nimet korvattu nimellä CustomerAgent
+- ARM-mallien JSON-määritykset muutettu käyttämään agenttityyppiä "customer"
+- Ympäristömuuttujat päivitetty CORA_AGENT_* muotoon CUSTOMER_AGENT_* käytännöt
+- Kaikki käyttöönottokomennot ja säilömääritykset päivitetty
 
 ### [v3.0.0] - 2025-09-12
 
 #### Merkittävät muutokset – tekoälykehittäjiin keskittyminen ja Microsoft Foundry -integraatio
-**Tässä versiossa tietovarasto muuttuu kattavaksi tekoälyyn keskittyväksi oppimisresurssiksi, johon sisältyy Microsoft Foundry -integraatio.**
+**Tässä versiossa repositoriosta tehdään kattava tekoälyyn keskittyvä oppimisresurssi, johon on integroitu Microsoft Foundry.**
 
 #### Lisätty
-- **🤖 Tekoäly ensisijaisena huomioiva oppimispolku**: Täydellinen uudelleenjärjestely, jossa etusijalla ovat tekoälykehittäjät ja -insinöörit
+- **🤖 Tekoäly edellä -oppimispolku**: Täydellinen uudelleenjärjestely, jossa etusijalla ovat tekoälykehittäjät ja -insinöörit
 - **Microsoft Foundry -integraatio-opas**: Kattava dokumentaatio AZD:n yhdistämisestä Microsoft Foundry -palveluihin
-- **Tekoälymallien käyttöönottomallit**: Yksityiskohtainen opas mallien valintaan, määritykseen ja tuotantoon viemisen strategioihin
+- **Tekoälymallien käyttöönottomallit**: Yksityiskohtainen opas mallien valintaan, määritykseen ja tuotantokäyttöönottostrategioihin
 - **Tekoälytyöpajan laboratorio**: 2–3 tunnin käytännön työpaja tekoälysovellusten muuntamisesta AZD:llä käyttöönotettaviksi ratkaisuiksi
-- **Tekoälyn tuotantokäytön parhaat käytännöt**: Yrityskäyttöön soveltuvat toimintamallit tekoälykuormien skaalaamiseen, valvontaan ja suojaamiseen
+- **Tekoälyn tuotantokäytön parhaat käytännöt**: Yrityskäyttöön valmiit mallit tekoälykuormien skaalaamiseen, valvontaan ja suojaamiseen
 - **Tekoälykohtainen vianmääritysopas**: Kattava vianmääritys Microsoft Foundry Models-, Cognitive Services- ja tekoälyn käyttöönotto-ongelmiin
-- **Tekoälymallien valikoima**: Valikoitu kokoelma Microsoft Foundry -malleja monimutkaisuusluokituksineen
-- **Työpajamateriaalit**: Täydellinen työpajan rakenne käytännön harjoituksineen ja hakuteoksineen
+- **Tekoälymallien valikoima**: Valikoima Microsoft Foundry -malleja, joille on määritetty vaativuusluokitukset
+- **Työpajan materiaalit**: Kattava työpajan rakenne, johon sisältyy käytännön laboratorioita ja viitemateriaaleja
 
 #### Parannettu
-- **README-rakenne**: Tekoälykehittäjiin keskittyvä; Microsoft Foundry Discord -yhteisön kiinnostustiedot osoittavat 45 %:n osuuden
-- **Oppimispolut**: Perinteisten opiskelijoille ja DevOps-insinööreille suunnattujen polkujen rinnalle lisättiin oma tekoälykehittäjän polku
-- **Mallisuositukset**: Esiteltyjä tekoälymalleja ovat azure-search-openai-demo, contoso-chat ja openai-chat-app-quickstart
-- **Yhteisöintegraatio**: Discord-yhteisön tukea parannettiin tekoälyaiheisilla kanavilla ja keskusteluilla
+- **README-rakenne**: Tekoälykehittäjiin keskittyvä rakenne, joka perustuu Microsoft Foundry Discordin 45 prosentin yhteisökiinnostukseen
+- **Oppimispolut**: Tekoälykehittäjille oma oppimispolkunsa perinteisten opiskelijoiden ja DevOps-insinöörien polkujen rinnalla
+- **Mallisuositukset**: Valikoidut tekoälymallit, kuten azure-search-openai-demo, contoso-chat ja openai-chat-app-quickstart
+- **Yhteisöintegraatio**: Discord-yhteisön tukea parannettu tekoälyaiheisilla kanavilla ja keskusteluilla
 
 #### Tietoturva ja tuotantopainotus
-- **Hallitun identiteetin toimintamallit**: Tekoälykohtaiset todennus- ja tietoturvamääritykset
-- **Kustannusten optimointi**: Tekoälykuormien tunnisteiden käytön seuranta ja budjettirajoitukset
+- **Hallittujen identiteettien mallit**: Tekoälykohtaiset todennus- ja tietoturvamääritykset
+- **Kustannusten optimointi**: Tekoälykuormien tunnusten käytön seuranta ja budjettirajoitukset
 - **Monialuekäyttöönotto**: Tekoälysovellusten maailmanlaajuisen käyttöönoton strategiat
 - **Suorituskyvyn valvonta**: Tekoälykohtaiset mittarit ja Application Insights -integraatio
 
 #### Dokumentaation laatu
 - **Lineaarinen kurssirakenne**: Looginen eteneminen aloittelijasta edistyneisiin tekoälyn käyttöönottomalleihin
-- **Vahvistetut URL-osoitteet**: Kaikki ulkoiset tietovarastolinkit tarkistettiin ja todettiin toimiviksi
-- **Täydellinen hakuteos**: Kaikki sisäiset dokumentaatiolinkit tarkistettiin ja todettiin toimiviksi
-- **Valmis tuotantokäyttöön**: Yritystason käyttöönottomallit todellisine esimerkkeineen
+- **Vahvistetut URL-osoitteet**: Kaikki ulkoiset repositoriolinkit tarkistettu ja toimiviksi varmistettu
+- **Täydelliset viitetiedot**: Kaikki dokumentaation sisäiset linkit tarkistettu ja toimiviksi varmistettu
+- **Tuotantovalmis**: Yrityskäyttöönoton mallit ja käytännön esimerkit
 
 ### [v2.0.0] - 2025-09-09
 
-#### Merkittävät muutokset – tietovaraston uudelleenjärjestely ja ammattimaisuuden parantaminen
-**Tämä versio uudistaa merkittävästi tietovaraston rakennetta ja sisällön esitystapaa.**
+#### Merkittävät muutokset – repositorion uudelleenjärjestely ja ammattimainen viimeistely
+**Tässä versiossa repositorion rakenne ja sisällön esitystapa on uudistettu merkittävästi.**
 
 #### Lisätty
-- **Jäsennelty oppimiskehys**: Kaikilla dokumentaatiosivuilla on nyt osiot Johdanto, Oppimistavoitteet ja Oppimistulokset
-- **Navigointijärjestelmä**: Lisättiin edellinen/ja seuraava oppitunti -linkit kaikkeen dokumentaatioon ohjattua oppimista varten
-- **Opinto-opas**: Kattava study-guide.md, joka sisältää oppimistavoitteet, harjoitukset ja arviointimateriaalit
-- **Ammattimainen esitystapa**: Kaikki emojikuvakkeet poistettiin saavutettavuuden ja ammattimaisen ulkoasun parantamiseksi
-- **Parannettu sisällön rakenne**: Oppimateriaalien jäsentelyä ja etenemistä parannettiin
+- **Rakenteinen oppimiskehys**: Kaikilla dokumentaatiosivuilla on nyt osiot johdannolle, oppimistavoitteille ja oppimistuloksille
+- **Navigointijärjestelmä**: Lisätty edellinen/Seuraavan oppitunnin linkit kaikkeen dokumentaatioon ohjaamaan oppimisen etenemistä
+- **Opiskeluopas**: Kattava study-guide.md, joka sisältää oppimistavoitteita, harjoituksia ja arviointimateriaaleja
+- **Ammattimainen esitystapa**: Kaikki emoji-kuvakkeet poistettu käytettävyyden ja ammattimaisen ulkoasun parantamiseksi
+- **Parannettu sisältörakenne**: Oppimateriaalien järjestystä ja sujuvuutta parannettu
 
 #### Muutettu
-- **Dokumentaation muoto**: Kaikki dokumentaatio yhdenmukaistettiin selkeällä oppimiskeskeisellä rakenteella
-- **Navigoinnin kulku**: Kaikkiin oppimateriaaleihin toteutettiin looginen etenemisjärjestys
-- **Sisällön esitystapa**: Koristeelliset elementit poistettiin ja korvattiin selkeällä, ammattimaisella muotoilulla
-- **Linkkirakenne**: Kaikki sisäiset linkit päivitettiin tukemaan uutta navigointijärjestelmää
+- **Dokumentaation muoto**: Kaikki dokumentaatio yhdenmukaistettu yhtenäiseen oppimiseen keskittyvään rakenteeseen
+- **Navigoinnin eteneminen**: Kaikissa oppimateriaaleissa otettu käyttöön looginen etenemisjärjestys
+- **Sisällön esitystapa**: Koriste-elementit poistettu ja korvattu selkeällä, ammattimaisella muotoilulla
+- **Linkkirakenne**: Kaikki sisäiset linkit päivitetty tukemaan uutta navigointijärjestelmää
 
 #### Parannettu
-- **Saavutettavuus**: Emoji-riippuvuudet poistettiin ruudunlukuohjelmien yhteensopivuuden parantamiseksi
-- **Ammattimainen ulkoasu**: Selkeä akateeminen esitystapa sopii yritysten oppimiskäyttöön
-- **Oppimiskokemus**: Jäsennelty lähestymistapa, jossa jokaisen oppitunnin tavoitteet ja tulokset ovat selkeät
-- **Sisällön jäsentely**: Aiheiden looginen eteneminen ja keskinäiset yhteydet ovat paremmat
+- **Käytettävyys**: Emoji-riippuvuudet poistettu näytönlukijoiden yhteensopivuuden parantamiseksi
+- **Ammattimainen ulkoasu**: Selkeä, akateeminen esitystapa, joka soveltuu yritysten oppimiseen
+- **Oppimiskokemus**: Rakenteinen lähestymistapa, jossa jokaisella oppitunnilla on selkeät tavoitteet ja tulokset
+- **Sisällön järjestely**: Aiheiden välinen looginen eteneminen ja yhteys parantunut
 
 ### [v1.0.0] - 2025-09-09
 
-#### Ensimmäinen julkaisu – kattava AZD-oppimistietovarasto
+#### Ensijulkaisu – kattava AZD-oppimisrepositorio
 
 #### Lisätty
 - **Dokumentaation perusrakenne**
   - Kattava aloitusopassarja
-  - Kattava käyttöönotto- ja resurssien valmisteludokumentaatio
+  - Kattava käyttöönotto- ja valmisteludokumentaatio
   - Yksityiskohtaiset vianmääritysresurssit ja virheenkorjausoppaat
-  - Käyttöönottoa edeltävät tarkistustyökalut ja menettelyt
+  - Käyttöönottoa edeltävät validointityökalut ja -menettelyt
 
 - **Aloitusmoduuli**
   - AZD:n perusteet: keskeiset käsitteet ja terminologia
   - Asennusopas: alustakohtaiset asennusohjeet
   - Määritysopas: ympäristön määritys ja todennus
-  - Ensimmäisen projektin opas: vaiheittainen käytännön oppiminen
+  - Ensimmäisen projektin opastus: vaiheittainen käytännön oppiminen
 
 - **Käyttöönotto- ja valmistelumoduuli**
-  - Käyttöönotto-opas: täydellinen työnkulun dokumentaatio
-  - Valmisteluopas: infrastruktuuri koodina Bicepin avulla
-  - Tuotantokäyttöönottojen parhaat käytännöt
-  - Monipalveluarkkitehtuurin toimintamallit
+  - Käyttöönotto-opas: kattava työnkulun dokumentaatio
+  - Valmisteluopas: infrastruktuuri koodina Bicepillä
+  - Tuotantokäyttöönoton parhaat käytännöt
+  - Monipalveluarkkitehtuurin mallit
 
-- **Käyttöönottoa edeltävä tarkistusmoduuli**
-  - Kapasiteettisuunnittelu: Azure-resurssien saatavuuden tarkistus
+- **Käyttöönottoa edeltävä validointimoduuli**
+  - Kapasiteettisuunnittelu: Azure-resurssien saatavuuden validointi
   - SKU-valinta: kattavat ohjeet palvelutasojen valintaan
-  - Käynnistystä edeltävät tarkistukset: automatisoidut vahvistuskomentosarjat (PowerShell ja Bash)
+  - Käynnistystä edeltävät tarkistukset: automatisoidut validointiskriptit (PowerShell ja Bash)
   - Kustannusarviointi- ja budjetointityökalut
 
 - **Vianmääritysmoduuli**
@@ -1147,14 +1169,14 @@ Jos paikallisissa haaroissasi tai dokumentaatiossasi viitataan vanhaan rakentees
   - Edistyneet diagnostiikkatekniikat ja -työkalut
   - Suorituskyvyn valvonta ja optimointi
 
-- **Resurssit ja lähteet**
-  - Komentojen pikaopas: tärkeimpien komentojen tiivis hakuteos
+- **Resurssit ja viitteet**
+  - Komentojen pikaopas: keskeisten komentojen pikaohje
   - Sanasto: kattavat termien ja lyhenteiden määritelmät
-  - UKK: yksityiskohtaiset vastaukset yleisiin kysymyksiin
-  - Linkkejä ulkoisiin resursseihin ja yhteisöihin
+  - Usein kysytyt kysymykset: yksityiskohtaiset vastaukset yleisiin kysymyksiin
+  - Linkit ulkoisiin resursseihin ja yhteydet yhteisöihin
 
 - **Esimerkit ja mallit**
-  - Yksinkertainen verkkosovellusesimerkki
+  - Yksinkertaisen verkkosovelluksen esimerkki
   - Staattisen verkkosivuston käyttöönottomalli
   - Säilösovelluksen määritys
   - Tietokannan integrointimallit
@@ -1162,188 +1184,188 @@ Jos paikallisissa haaroissasi tai dokumentaatiossasi viitataan vanhaan rakentees
   - Palvelimettomien funktioiden toteutukset
 
 #### Ominaisuudet
-- **Monialustainen tuki**: Asennus- ja määritysoppaat Windowsille, macOS:lle ja Linuxille
+- **Monialustatuki**: Asennus- ja määritysoppaat Windowsille, macOS:lle ja Linuxille
 - **Useita taitotasoja**: Sisältö on suunniteltu opiskelijoista ammattikehittäjiin
-- **Käytännönläheisyys**: Käytännön esimerkkejä ja tosielämän tilanteita
-- **Kattava sisältö**: Peruskäsitteistä edistyneisiin yritystason toimintamalleihin
-- **Tietoturva etusijalla**: Tietoturvan parhaat käytännöt on sisällytetty kaikkialle
+- **Käytännönläheisyys**: Käytännön esimerkkejä ja todellisia tilanteita
+- **Kattava sisältö**: Peruskäsitteistä edistyneisiin yritystason malleihin
+- **Tietoturva etusijalla**: Tietoturvan parhaat käytännöt sisällytetty kaikkialle
 - **Kustannusten optimointi**: Ohjeita kustannustehokkaisiin käyttöönottoihin ja resurssien hallintaan
 
 #### Dokumentaation laatu
 - **Yksityiskohtaiset koodiesimerkit**: Käytännöllisiä, testattuja koodiesimerkkejä
-- **Vaiheittaiset ohjeet**: Selkeät ja käytännössä sovellettavat ohjeet
+- **Vaiheittaiset ohjeet**: Selkeät ja käytännönläheiset ohjeet
 - **Kattava virheenkäsittely**: Yleisten ongelmien vianmääritys
-- **Parhaiden käytäntöjen sisällyttäminen**: Alan standardit ja suositukset
+- **Parhaiden käytäntöjen integrointi**: Alan standardit ja suositukset
 - **Versioyhteensopivuus**: Ajantasainen uusimpien Azure-palveluiden ja azd-ominaisuuksien kanssa
 
-## Tulevaisuuteen suunnitellut parannukset
+## Suunnitellut tulevat parannukset
 
-### Versio 3.1.0 (Suunniteltu)
+### Versio 3.1.0 (Suunnitteilla)
 #### Tekoälyalustan laajentaminen
-- **Tuki useille malleille**: Integrointimallit Hugging Facelle, Azure Machine Learningille ja mukautetuille malleille
+- **Tuki useille malleille**: Integrointimallit Hugging Facea, Azure Machine Learningia ja mukautettuja malleja varten
 - **Tekoälyagenttikehykset**: Mallit LangChain-, Semantic Kernel- ja AutoGen-käyttöönottoihin
-- **Edistyneet RAG-mallit**: Vektoritietokantavaihtoehdot Azure AI Searchin lisäksi (Pinecone, Weaviate jne.)
-- **Tekoälyn havainnoitavuus**: Mallien suorituskyvyn, tunnisteiden käytön ja vastausten laadun tehostettu valvonta
+- **Edistyneet RAG-mallit**: Azure AI Searchin lisäksi tarjolla olevat vektoritietokantavaihtoehdot (Pinecone, Weaviate jne.)
+- **Tekoälyn havainnoitavuus**: Parannettu mallien suorituskyvyn, tunnusten käytön ja vastausten laadun valvonta
 
 #### Kehittäjäkokemus
 - **VS Code -laajennus**: Integroitu AZD- ja Microsoft Foundry -kehityskokemus
 - **GitHub Copilot -integraatio**: Tekoälyavusteinen AZD-mallien luonti
-- **Interaktiiviset opetusohjelmat**: Käytännön koodiharjoituksia tekoälytilanteiden automaattisella validoinnilla
-- **Videosisältö**: Täydentäviä video-oppaita visuaalisille oppijoille, painopisteenä tekoälyn käyttöönotot
+- **Vuorovaikutteiset opastukset**: Käytännön koodaus- ja harjoitustehtäviä, joissa tekoälyskenaariot validoidaan automaattisesti
+- **Videosisältö**: Täydentäviä video-opastuksia visuaalisille oppijoille, painopisteenä tekoälyn käyttöönotot
 
-### Versio 4.0.0 (Suunniteltu)
+### Versio 4.0.0 (Suunnitteilla)
 #### Yritystason tekoälymallit
-- **Hallintakehys**: Tekoälymallien hallinta, vaatimustenmukaisuus ja tarkastusketjut
-- **Moniasiakasympäristön tekoäly**: Mallit useiden asiakkaiden palvelemiseen eristetyillä tekoälypalveluilla
-- **Tekoälyn käyttöönotto reunalaitteissa**: Integrointi Azure IoT Edgeen ja säilöinstansseihin
-- **Hybridipilven tekoäly**: Tekoälykuormien monipilvi- ja hybridikäyttöönottomallit
+- **Hallintakehys**: Tekoälymallien hallinta, vaatimustenmukaisuus ja auditointijäljet
+- **Moniasiakasympäristöjen tekoäly**: Mallit useiden asiakkaiden palvelemiseen eristetyillä tekoälypalveluilla
+- **Tekoälyn käyttöönotto reunalla**: Integrointi Azure IoT Edgen ja säilöinstanssien kanssa
+- **Hybridipilven tekoäly**: Monipilvi- ja hybridikäyttöönottomallit tekoälykuormille
 
 #### Edistyneet ominaisuudet
-- **Tekoälyputkien automatisointi**: MLOps-integraatio Azure Machine Learning -putkiin
-- **Edistynyt tietoturva**: Nollaluottamuksen toimintamallit, yksityiset päätepisteet ja edistynyt uhkien torjunta
+- **Tekoälyputkien automatisointi**: MLOps-integrointi Azure Machine Learning -putkiin
+- **Edistynyt tietoturva**: Nollaluottamusmallit, yksityiset päätepisteet ja edistynyt uhkien torjunta
 - **Suorituskyvyn optimointi**: Edistyneet viritys- ja skaalausstrategiat suuren läpimenon tekoälysovelluksille
 - **Maailmanlaajuinen jakelu**: Tekoälysovellusten sisällönjakelu- ja reunavälimuistimallit
 
-### Versio 3.0.0 (Suunniteltu) – Korvattu nykyisellä julkaisulla
+### Versio 3.0.0 (Suunnitteilla) – korvattu nykyisellä julkaisulla
 #### Ehdotetut lisäykset – toteutettu nyt versiossa v3.0.0
 - ✅ **Tekoälyyn keskittyvä sisältö**: Kattava Microsoft Foundry -integraatio (Valmis)
-- ✅ **Interaktiiviset opetusohjelmat**: Käytännön tekoälytyöpajan laboratorio (Valmis)
+- ✅ **Vuorovaikutteiset opastukset**: Käytännön tekoälytyöpajan laboratorio (Valmis)
 - ✅ **Edistynyt tietoturvamoduuli**: Tekoälykohtaiset tietoturvamallit (Valmis)
 - ✅ **Suorituskyvyn optimointi**: Tekoälykuormien viritysstrategiat (Valmis)
 
-### Versio 2.1.0 (Suunniteltu) – Toteutettu osittain versiossa v3.0.0
-#### Pienet parannukset – osa toteutettu nykyisessä julkaisussa
-- ✅ **Lisäesimerkit**: Tekoälyyn keskittyvät käyttöönottoskenaariot (Valmis)
-- ✅ **Laajennettu UKK**: Tekoälykohtaiset kysymykset ja vianmääritys (Valmis)
-- **Työkalujen integrointi**: Parannetut IDE- ja editori-integraatio-oppaat
-- ✅ **Valvonnan laajentaminen**: Tekoälykohtaiset valvonta- ja hälytysmallit (Valmis)
+### Versio 2.1.0 (Suunniteltu) Osittain toteutettu versiossa v3.0.0
+#### Pienet parannukset – osa valmistunut tässä julkaisussa
+- ✅ **Lisäesimerkit**: Tekoälypainotteiset käyttöönoton skenaariot (Valmis)
+- ✅ **Laajennettu usein kysyttyjen kysymysten osio**: Tekoälyyn liittyviä kysymyksiä ja vianmääritystä (Valmis)
+- **Työkalujen integrointi**: Parannetut IDE- ja editori-integrointioppaat
+- ✅ **Valvonnan laajentaminen**: Tekoälyyn liittyvät valvonta- ja hälytysmallit (Valmis)
 
-#### Suunniteltu edelleen tulevaa julkaisua varten
-- **Mobiiliystävällinen dokumentaatio**: Responsiivinen suunnittelu mobiililaitteilla oppimiseen
+#### Suunniteltu tulevaan julkaisuun
+- **Mobiiliystävällinen dokumentaatio**: Mukautuva rakenne mobiililaitteilla opiskeluun
 - **Offline-käyttö**: Ladattavat dokumentaatiopaketit
-- **Parannettu IDE-integraatio**: VS Code -laajennus AZD- ja tekoälytyönkulkuihin
+- **Parannettu IDE-integrointi**: VS Code -laajennus AZD- ja tekoälytyönkulkuihin
 - **Yhteisön koontinäyttö**: Yhteisön reaaliaikaiset mittarit ja osallistumisen seuranta
 
-## Muutoslokiin osallistuminen
+## Muutoslokin päivittäminen
 
-### Muutosten ilmoittaminen
+### Muutoksista ilmoittaminen
 Kun teet muutoksia tähän tietovarastoon, varmista, että muutoslokimerkinnät sisältävät seuraavat tiedot:
 
 1. **Versionumero**: Noudattaa semanttista versiointia (major.minor.patch)
 2. **Päivämäärä**: Julkaisu- tai päivityspäivämäärä muodossa YYYY-MM-DD
-3. **Luokka**: Added, Changed, Deprecated, Removed, Fixed, Security
-4. **Selkeä kuvaus**: Tiivis kuvaus tehdyistä muutoksista
+3. **Luokka**: Lisätty, Muutettu, Vanhentunut, Poistettu, Korjattu, Tietoturva
+4. **Selkeä kuvaus**: Lyhyt kuvaus tehdyistä muutoksista
 5. **Vaikutusten arviointi**: Miten muutokset vaikuttavat nykyisiin käyttäjiin
 
-### Muutosluokat
+### Muutostyypit
 
 #### Lisätty
-- Uudet ominaisuudet, dokumentaatio-osat tai valmiudet
-- Uudet esimerkit, mallit tai oppimisresurssit
+- Uudet ominaisuudet, dokumentaation osiot tai valmiudet
+- Uudet esimerkit, mallit tai oppimateriaalit
 - Lisätyt työkalut, komentosarjat tai apuohjelmat
 
 #### Muutettu
 - Olemassa olevien toimintojen tai dokumentaation muutokset
-- Selkeyttä tai tarkkuutta parantavat päivitykset
+- Selkeyttä tai paikkansapitävyyttä parantavat päivitykset
 - Sisällön tai rakenteen uudelleenjärjestely
 
 #### Vanhentunut
-- Ominaisuudet tai toimintatavat, joiden käytöstä ollaan luopumassa
-- Dokumentaation osat, joiden poistaminen on suunniteltu
+- Ominaisuudet tai toimintatavat, joista ollaan luopumassa
+- Dokumentaation osiot, joiden poistaminen on suunniteltu
 - Menetelmät, joille on parempia vaihtoehtoja
 
 #### Poistettu
-- Ominaisuudet, dokumentaatio tai esimerkit, jotka eivät ole enää olennaisia
-- Vanhentuneet tiedot tai käytöstä poistuvat toimintatavat
+- Ominaisuudet, dokumentaatio tai esimerkit, jotka eivät enää ole ajankohtaisia
+- Vanhentuneet tiedot tai käytöstä poistuneet toimintatavat
 - Päällekkäinen tai yhdistetty sisältö
 
 #### Korjattu
 - Dokumentaation tai koodin virheiden korjaukset
-- Ilmoitettujen ongelmien tai vikojen ratkaisut
-- Tarkkuuden tai toiminnallisuuden parannukset
+- Ilmoitettujen ongelmien ratkaisut
+- Paikkansapitävyyden tai toimivuuden parannukset
 
 #### Tietoturva
 - Tietoturvaan liittyvät parannukset tai korjaukset
 - Tietoturvan parhaiden käytäntöjen päivitykset
-- Tietoturva-aukkojen korjaukset
+- Tietoturva-aukkojen korjaaminen
 
-### Semanttisen versionhallinnan ohjeet
+### Semanttisen versioinnin ohjeet
 
 #### Pääversio (X.0.0)
-- Muutokset, jotka edellyttävät käyttäjän toimia
+- Taaksepäin yhteensopimattomat muutokset, jotka edellyttävät käyttäjältä toimenpiteitä
 - Sisällön tai rakenteen merkittävä uudelleenjärjestely
 - Muutokset, jotka muuttavat perustavanlaatuista lähestymistapaa tai menetelmää
 
-#### Pieni versio (X.Y.0)
-- Uudet ominaisuudet tai sisältölisäykset
-- Parannukset, jotka säilyttävät taaksepäinyhteensopivuuden
+#### Aliversio (X.Y.0)
+- Uudet ominaisuudet tai lisätty sisältö
+- Parannukset, jotka säilyttävät taaksepäin yhteensopivuuden
 - Lisäesimerkit, työkalut tai resurssit
 
 #### Korjausversio (X.Y.Z)
-- Virheenkorjaukset ja korjaukset
-- Nykyisen sisällön pienet parannukset
-- Tarkennukset ja pienet parannukset
+- Virheiden ja puutteiden korjaukset
+- Pienet parannukset olemassa olevaan sisältöön
+- Selvennykset ja pienet parannukset
 
 ## Yhteisön palaute ja ehdotukset
 
-Kannustamme aktiivisesti yhteisöä antamaan palautetta tämän oppimateriaalin parantamiseksi:
+Kannustamme aktiivisesti yhteisöä antamaan palautetta tämän oppimisresurssin parantamiseksi:
 
 ### Palautteen antaminen
-- **GitHub-ongelmat**: Ilmoita ongelmista tai ehdota parannuksia (Myös tekoälyyn liittyvät ongelmat ovat tervetulleita)
-- **Discord-keskustelut**: Jaa ideoita ja osallistu Microsoft Foundry -yhteisön keskusteluihin
-- **Pull-pyynnöt**: Osallistu suoraan sisällön parantamiseen, erityisesti tekoälymalleihin ja -oppaisiin
-- **Microsoft Foundry Discord**: Osallistu #Azure-kanava AZD + AI -keskusteluille
+- **GitHub-ongelmat**: Ilmoita ongelmista tai ehdota parannuksia (Myös tekoälyyn liittyvistä ongelmista voi ilmoittaa)
+- **Discord-keskustelut**: Jaa ideoita ja osallistu Microsoft Foundry -yhteisön toimintaan
+- **Pull-pyynnöt**: Tee suoria parannuksia sisältöön, erityisesti tekoälymalleihin ja -oppaisiin
+- **Microsoft Foundry Discord**: Osallistu #Azure-kanava AZD- ja tekoälykeskusteluille
 - **Yhteisöfoorumit**: Osallistu laajempiin Azure-kehittäjien keskusteluihin
 
 ### Palauteluokat
-- **Tekoälysisällön paikkansapitävyys**: Tekoälypalveluiden integrointia ja käyttöönottoa koskevien tietojen korjaukset
-- **Oppimiskokemus**: Ehdotukset tekoälykehittäjien oppimispolun parantamiseksi
-- **Puuttuva tekoälysisältö**: Pyynnöt uusista tekoälymalleista, toimintamalleista tai esimerkeistä
-- **Esteettömyys**: Parannukset erilaisten oppimistarpeiden huomioimiseksi
-- **Tekoälytyökalujen integrointi**: Ehdotukset tekoälykehityksen työnkulun parempaan integrointiin
-- **Tekoälyn tuotantokäytön toimintamallit**: Pyynnöt yritysten tekoälyn käyttöönottomalleista
+- **Tekoälysisällön paikkansapitävyys**: Tekoälypalvelujen integrointi- ja käyttöönottotietojen korjaukset
+- **Oppimiskokemus**: Ehdotuksia tekoälykehittäjien oppimispolun parantamiseksi
+- **Puuttuva tekoälysisältö**: Pyyntöjä lisätä tekoälymalleja, toimintatapoja tai esimerkkejä
+- **Helppokäyttöisyys**: Parannukset erilaisten oppimistarpeiden huomioimiseksi
+- **Tekoälytyökalujen integrointi**: Ehdotuksia tekoälykehityksen työnkulun parempaan integrointiin
+- **Tuotantokäytön tekoälymallit**: Pyyntöjä yritystason tekoälyn käyttöönottomalleista
 
 ### Vastaussitoumus
 - **Ongelmiin vastaaminen**: Ilmoitettuihin ongelmiin vastataan 48 tunnin kuluessa
 - **Ominaisuuspyynnöt**: Arviointi viikon kuluessa
-- **Yhteisön osallistuminen**: Tarkistus viikon kuluessa
-- **Tietoturvaongelmat**: Välitön priorisointi ja nopeutettu vastaus
+- **Yhteisön osallistuminen**: Tarkastelu viikon kuluessa
+- **Tietoturvaongelmat**: Käsitellään välittömänä prioriteettina ja nopeutetulla vasteajalla
 
 ## Ylläpitoaikataulu
 
 ### Säännölliset päivitykset
-- **Kuukausittaiset tarkistukset**: Sisällön paikkansapitävyys ja linkkien toimivuuden tarkistaminen
-- **Neljännesvuosittaiset päivitykset**: Merkittävät sisällön lisäykset ja parannukset
+- **Kuukausittaiset tarkistukset**: Sisällön paikkansapitävyys ja linkkien toimivuuden tarkistus
+- **Neljännesvuosittaiset päivitykset**: Merkittävät lisäykset ja parannukset sisältöön
 - **Puolivuosittaiset tarkistukset**: Kattava uudelleenjärjestely ja parantaminen
-- **Vuosittaiset julkaisut**: Pääversion päivitykset merkittävin parannuksin
+- **Vuosittaiset julkaisut**: Pääversion päivitykset, joihin sisältyy merkittäviä parannuksia
 
-### Seuranta ja laadunvarmistus
-- **Automaattinen testaus**: Koodiesimerkkien ja linkkien säännöllinen validointi
-- **Yhteisön palautteen hyödyntäminen**: Käyttäjien ehdotusten säännöllinen sisällyttäminen
-- **Teknologiapäivitykset**: Yhdenmukaisuus uusimpien Azure-palveluiden ja azd-julkaisujen kanssa
-- **Esteettömyysauditoinnit**: Osallistavan suunnittelun periaatteiden säännöllinen tarkistaminen
+### Valvonta ja laadunvarmistus
+- **Automaattinen testaus**: Koodiesimerkkien ja linkkien säännöllinen tarkistus
+- **Yhteisön palautteen huomioiminen**: Käyttäjien ehdotusten säännöllinen sisällyttäminen
+- **Teknologiapäivitykset**: Yhteensopivuus uusimpien Azure-palveluiden ja azd-julkaisujen kanssa
+- **Helppokäyttöisyyden auditoinnit**: Osallistavan suunnittelun periaatteiden säännöllinen tarkistus
 
-## Versioiden tukikäytäntö
+## Versiotukikäytäntö
 
 ### Nykyisen version tuki
 - **Uusin pääversio**: Täysi tuki ja säännölliset päivitykset
 - **Edellinen pääversio**: Tietoturvapäivitykset ja kriittiset korjaukset 12 kuukauden ajan
-- **Vanhat versiot**: Vain yhteisön tuki, ei virallisia päivityksiä
+- **Vanhat versiot**: Vain yhteisön tarjoama tuki, ei virallisia päivityksiä
 
 ### Siirtymisohjeet
-Pääversioiden julkaisun yhteydessä tarjoamme:
+Kun pääversio julkaistaan, tarjoamme seuraavat:
 - **Siirtymisoppaat**: Vaiheittaiset siirtymisohjeet
-- **Yhteensopivuushuomiot**: Tietoja yhteensopivuutta rikkovista muutoksista
-- **Työkalutuki**: Komentosarjat tai apuohjelmat siirtymisen helpottamiseksi
-- **Yhteisön tuki**: Siirtymistä koskeville kysymyksille tarkoitetut foorumit
+- **Yhteensopivuushuomiot**: Tiedot taaksepäin yhteensopimattomista muutoksista
+- **Työkalutuki**: Komentosarjat tai apuohjelmat, jotka helpottavat siirtymistä
+- **Yhteisön tuki**: Erilliset foorumit siirtymistä koskeville kysymyksille
 
 ---
 
 **Siirtyminen**
 - **Edellinen oppitunti**: [Opas](resources/study-guide.md)
-- **Seuraava oppitunti**: Palaa kohteeseen [Päätason README](README.md)
+- **Seuraava oppitunti**: Palaa kohteeseen [Päätason README-tiedosto](README.md)
 
-**Pysy ajan tasalla**: Seuraa tätä tietovarastoa saadaksesi ilmoituksia uusista julkaisuista ja tärkeistä oppimateriaalien päivityksistä.
+**Pysy ajan tasalla**: Seuraa tätä tietovarastoa saadaksesi ilmoituksia uusista julkaisuista ja oppimateriaalien tärkeistä päivityksistä.
 
 ---
 

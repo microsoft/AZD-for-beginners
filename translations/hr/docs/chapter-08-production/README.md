@@ -1,51 +1,55 @@
-# Poglavlje 8: Obrasci za proizvodnju i poduzetništvo
+# Poglavlje 8: Produkcijski i poslovni obrasci
 
-**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2-3 sata | **⭐ Kompleksnost**: Napredno
+**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2–3 sata | **⭐ Složenost**: Napredno
 
 ---
 
 ## Pregled
 
-Ovo poglavlje pokriva obrasce za implementaciju spremnu za poduzeće, ojačavanje sigurnosti, nadzor i optimizaciju troškova za proizvodne AI radne zadatke.
+Ovo poglavlje obuhvaća obrasce implementacije spremne za poslovnu upotrebu, ojačavanje sigurnosti, nadzor i optimizaciju troškova za produkcijska AI radna opterećenja.
 
-Ovo je arhitektonski referentni materijal, a ne potpuni model za implementaciju u proizvodnju. Primjeri izostavljaju detalje integracije koje morate sami osigurati i testirati u svojoj aplikaciji; čitanje kontrolne liste ne jamči spremnost za proizvodnju.
+Ovo je arhitekturna referenca, a ne potpuni predložak za produkcijsku implementaciju. U primjerima su izostavljeni detalji integracije koje trebate dodati i testirati u vlastitoj aplikaciji; čitanje kontrolnog popisa ne potvrđuje spremnost za produkciju.
 
-> **Foundry GA ažuriranje (2026-11-09):** Koristite `azd >= 1.37.0` i općenito dostupni `microsoft.foundry` 1.0 paket za Foundry tijek rada; evaluacije se instaliraju zasebno. Pogledajte [opseg izdanja i migraciju](production-ai-practices.md#recent-release-changes-and-fixes) i [primjer autentificiranog tijeka](production-ai-practices.md#cicd-pipeline-configuration). Ovo je pregled dokumentacije, a ne validacija stvarne implementacije ili opća GA status za opcionalne značajke u pregledu.
+> **Ažuriranje Foundry GA (2026-11-09):** Upotrijebite `azd >= 1.37.0` i općenito dostupni paket `microsoft.foundry` 1.0 za tijek rada Foundry; evaluacije se instaliraju zasebno. Pogledajte [opseg izdanja i migraciju](production-ai-practices.md#recent-release-changes-and-fixes) i [primjer autentificiranog cjevovoda](production-ai-practices.md#cicd-pipeline-configuration). Ovo je pregled dokumentacije, a ne provjera aktivne implementacije niti opća potvrda GA statusa za neobavezne pretpregledne značajke.
+
+> **Primjer dokaza (2026-12-10):** Pogledajte [zapisnik provjere azd 1.40.2](../../examples/VALIDATION.md)
+> za konkretne provjere aktivne aplikacije i preostale nedostatke. Te provjere ne
+> potvrđuju spremnost za produkciju, otpornost ni implementaciju ovdje opisanih obrazaca.
 
 ## Ciljevi učenja
 
-Završetkom ovog poglavlja, moći ćete:
-- Implementirati višeregionalne otpornosti aplikacija
-- Primijeniti sigurnosne obrasce za poduzeće
+Po završetku ovog poglavlja moći ćete:
+- Implementirati aplikacije otporne na kvarove u više regija
+- Primijeniti obrasce poslovne sigurnosti
 - Konfigurirati sveobuhvatan nadzor
-- Optimizirati troškove u velikoj skali
-- Postaviti CI/CD pipelineove s AZD-om
+- Optimizirati troškove u velikom opsegu
+- Postaviti cjevovode CI/CD s AZD-om
 
 ---
 
 ## 📚 Lekcije
 
-| # | Lekcija | Opis | Vrijeme |
+| # | Lekcija | Opis | Trajanje |
 |---|--------|-------------|------|
-| 1 | [Prakse za proizvodni AI](production-ai-practices.md) | Obrasci implementacije za poduzeće | 90 min |
+| 1 | [Prakse za produkcijski AI](production-ai-practices.md) | Obrasci poslovne implementacije | 90 min |
 
 ---
 
-## 🚀 Kontrolna lista za proizvodnju
+## 🚀 Produkcijski kontrolni popis
 
-- [ ] Višeregionalna implementacija za otpornost
+- [ ] Implementacija u više regija radi otpornosti
 - [ ] Upravljani identitet za autentifikaciju (bez ključeva)
 - [ ] Application Insights za nadzor
-- [ ] Konfigurirani budžeti i upozorenja za troškove
-- [ ] Omogućeno skeniranje sigurnosti
-- [ ] Integracija CI/CD pipeline-a
+- [ ] Konfigurirani proračuni i upozorenja o troškovima
+- [ ] Omogućeno sigurnosno skeniranje
+- [ ] Integracija cjevovoda CI/CD
 - [ ] Plan oporavka od katastrofe
 
 ---
 
-## 🏗️ Arhitektonski obrasci
+## 🏗️ Arhitekturni obrasci
 
-### Obrasci 1: Mikroservisi i AI
+### Obrazac 1: AI mikrousluge
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Obrasci 2: AI okidač na događaje
+### Obrazac 2: AI vođen događajima
 
 ```mermaid
 graph LR
@@ -87,12 +91,12 @@ properties: {
 
 | Strategija | Glavno ograničenje |
 |----------|---------|
-| Skaliranje na nulu (Container Apps) | Zahtijeva prikladni okidač; ostale usluge i dalje imaju troškove |
-| Korištenje potrošačkih razina za razvoj | Usporedba cijena odabrane usluge i radnog opterećenja |
-| Planirano skaliranje | Skaliranje kroz podržanu infrastrukturu/automatizaciju |
-| Rezervacije/pružena kapacitet | Samo kad je podržano; ugovori mogu povećati troškove kad je neiskorišteno |
+| Skaliranje na nulu (Container Apps) | Potreban je odgovarajući okidač; ostale usluge i dalje stvaraju troškove |
+| Za razvoj koristite razine potrošnje | Usporedite cijene odabranih usluga i radnog opterećenja |
+| Planirano skaliranje | Skalirajte pomoću podržane infrastrukture/automatizacija |
+| Rezervacije/predviđeni kapacitet | Samo ako je podržano; obveze mogu povećati troškove neiskorištenih resursa |
 
-Koristite [potpuni obrazac budžeta resursa](production-ai-practices.md#2-cost-monitoring-and-budgets) s valjanim datumom početka, opsegom naplate, primateljima i dozvolama. Budžet šalje upozorenja; ne ograničava potrošnju. Uštede ovise o izmjerenoj iskorištenosti i nisu zajamčeni postotci.
+Upotrijebite [potpuni obrazac resursa proračuna](production-ai-practices.md#2-cost-monitoring-and-budgets) s valjanim datumom početka, opsegom naplate, primateljima i dozvolama. Proračun šalje upozorenja; ne ograničava potrošnju. Uštede ovise o izmjerenoj iskorištenosti i zajamčeni postoci nisu navedeni.
 
 ---
 
@@ -115,8 +119,8 @@ az monitor metrics list --resource <resource-id>
 
 | Smjer | Poglavlje |
 |-----------|---------|
-| **Prethodno** | [Poglavlje 7: Rješavanje problema](../chapter-07-troubleshooting/README.md) |
-| **Završetak tečaja** | [Početna stranica tečaja](../../README.md) |
+| **Prethodno** | [Poglavlje 7: Otklanjanje poteškoća](../chapter-07-troubleshooting/README.md) |
+| **Tečaj je dovršen** | [Početna stranica tečaja](../../README.md) |
 
 ---
 
@@ -124,8 +128,8 @@ az monitor metrics list --resource <resource-id>
 
 - [Vodič za AI agente](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Višestruka agentska rješenja](../chapter-05-multi-agent/README.md)
-- [Primjer mikroservisa](../../examples/microservices/README.md)
+- [Rješenja s više agenata](../chapter-05-multi-agent/README.md)
+- [Primjer mikrousluga](../../examples/microservices/README.md)
 
 ---
 

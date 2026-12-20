@@ -1,23 +1,26 @@
-# Luku 6: Ennakkoasennuksen suunnittelu ja varmennus
+# Luku 6: Käyttöönottoa edeltävä suunnittelu ja validointi
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 2-4 tuntia lukemista; lisäaikaa mukautetuille harjoituksille | **⭐ Vaativuus**: Keskitaso–Edistynyt
+**📚 Kurssi**: [AZD aloittelijoille](../../README.md) | **⏱Kesto**: 2–4 tuntia lukemista; lisäksi aikaa mukautettuihin harjoituksiin | **⭐ Vaativuus**: Keskitaso–edistynyt
 
 ---
 
 ## Yleiskatsaus
 
-Tässä luvussa käsitellään olennaisia suunnittelu- ja varmennusvaiheita sovelluksesi käyttöönottoa varten. Opit välttämään kalliita virheitä oikean kapasiteettisuunnittelun, SKU-valinnan ja ennakkotarkistusten avulla.
+Tässä luvussa käsitellään olennaisia suunnittelu- ja validointivaiheita ennen sovelluksen käyttöönottoa. Opi välttämään kalliit virheet asianmukaisella kapasiteettisuunnittelulla, SKU-valinnalla ja käyttöönottoa edeltävillä tarkistuksilla.
 
-> Komentojen ohjeistus tarkistettu julkaistua `azd 1.37.2`-viitetta vasten. Pilvikäyttöönottoja ei suoritettu. Pitkissä oppitunneissa on havainnollistavia katkelmia, ei täydellisiä paikallisia asennusprojekteja.
+> **Katselmoinnin laajuus:** Luvun komentojen ohjeistus tarkistettiin seuraavia vasten `azd 1.37.2`
+> marraskuussa. Erillinen [joulukuun esimerkkien validointi](../../examples/VALIDATION.md)
+> käyttää `azd 1.40.2` ja osoittaa, etteivät esikatselut ja kiintiöt ole kapasiteetti
+> varauksia. Pidemmät oppituntikatkelmat eivät ole kokonaisia käyttöönottoprojekteja.
 
 ## Oppimistavoitteet
 
-Tämän luvun suorittamalla osaat:
-- Suorittaa ennakkotarkistukset ennen käyttöönottoa
+Tämän luvun suoritettuasi osaat:
+- Suorittaa käyttöönottoa edeltävät tarkistukset ennen käyttöönottoa
 - Suunnitella kapasiteettia ja arvioida resurssitarpeita
-- Valita sopivat SKU:t kustannusten optimointiin
-- Määrittää Application Insights -valvonnan
-- Ymmärtää moniedustajakoordinaatiomallit ja niiden käyttöönoton vaatimukset
+- Valita sopivat SKU:t kustannusten optimoimiseksi
+- Määrittää Application Insightsin valvontaa varten
+- Ymmärtää usean agentin koordinointimallit ja niiden käyttöönottoa koskevat vaatimukset
 
 ---
 
@@ -25,15 +28,15 @@ Tämän luvun suorittamalla osaat:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Ennakkotarkistukset](preflight-checks.md) | Määrittelyn varmistaminen ennen käyttöönottoa | 15 min |
-| 2 | [Kapasiteettisuunnittelu](capacity-planning.md) | Resurssitarpeiden arviointi | 20 min |
-| 3 | [SKU-valinta](sku-selection.md) | Sopivien hinnoittelutasojen valinta | 15 min |
-| 4 | [Application Insights](application-insights.md) | Valvonnan määrittäminen | 20 min |
-| 5 | [Koordinaatiomallit](coordination-patterns.md) | Kehittynyt moniedustajaorkestroinnin suunnittelu | 60-75 min |
+| 1 | [Käyttöönottoa edeltävät tarkistukset](preflight-checks.md) | Vahvista määritykset ennen käyttöönottoa | 15 min |
+| 2 | [Kapasiteettisuunnittelu](capacity-planning.md) | Arvioi resurssitarpeet | 20 min |
+| 3 | [SKU:n valinta](sku-selection.md) | Valitse sopivat hinnoittelutasot | 15 min |
+| 4 | [Application Insights](application-insights.md) | Määritä valvonta | 20 min |
+| 5 | [Koordinointimallit](coordination-patterns.md) | Edistynyt usean agentin orkestroinnin suunnittelu | 60–75 min |
 
 ---
 
-## 🚀 Nopeasti alkuun
+## 🚀 Pika-aloitus
 
 ```bash
 # Check subscription quotas
@@ -51,48 +54,48 @@ azd env get-values
 
 ---
 
-## ☑️ Ennakkoasennuksen tarkistuslista
+## ☑️ Käyttöönottoa edeltävä tarkistuslista
 
-### Ennen `azd provision`
+### Ennen käyttöönottoa `azd provision`
 
-- [ ] Alueen kiintiö tarkistettu
+- [ ] Alueen kiintiö vahvistettu
 - [ ] SKU:t valittu asianmukaisesti
-- [ ] Kustannusarvio käyty läpi
-- [ ] Nimikonventio yhdenmukainen
-- [ ] Turvallisuus/RBAC määritetty
+- [ ] Kustannusarvio tarkistettu
+- [ ] Nimeämiskäytäntö yhdenmukainen
+- [ ] Tietoturva/RBAC määritetty
 
-### Ennen `azd deploy`
+### Ennen käyttöönottoa `azd deploy`
 
 - [ ] Ympäristömuuttujat asetettu
 - [ ] Salaisuudet Key Vaultissa
-- [ ] Yhteysmerkkijonot tarkistettu
-- [ ] Terveystarkastukset määritetty
+- [ ] Yhteysmerkkijonot vahvistettu
+- [ ] Kuntotarkistukset määritetty
 
 ---
 
-## 💰 SKU-valintaopas
+## 💰 SKU:n valintaopas
 
-| Kuorma | Kehitys | Tuotanto |
+| Työkuorma | Kehitys | Tuotanto |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption tai omistettu kuormaprofili mitatun kuorman perusteella |
-| App Service | B1/B2 | P1v3+ |
-| Azure OpenAI -mallit | Tuettu pay-as-you-go -asennustyyppi | Pay-as-you-go tai varattu läpimenonopeus; malli/aluekohtainen |
-| AI Search | Vapaa/Basic rajoissa | Basic tai Standard taso haun indeksin, replikoiden ja kyselykuorman mukaan |
+| Container Apps | Kulutuksen mukaan | Kulutuksen mukaan tai erillinen työkuormaprofiili mitatun kuormituksen perusteella |
+| App Service | B1/B2 | P1v3 tai uudempi |
+| Azure OpenAI -mallit | Tuettu käytön mukaan laskutettava käyttöönottotyyppi | Käytön mukaan laskutettava tai varattu läpimenokapasiteetti; malli/riippuu alueesta |
+| AI Search | Maksuton/Basic rajoitusten puitteissa | Basic- tai Standard-taso indeksin, replikoiden ja kyselykuorman mukaan mitoitettuna |
 
 ---
 
-## 🔗 Navigointi
+## 🔗 Siirtyminen
 
 | Suunta | Luku |
 |-----------|---------|
-| **Edellinen** | [Luku 5: Moniedustaja](../chapter-05-multi-agent/README.md) |
-| **Seuraava** | [Luku 7: Vianetsintä](../chapter-07-troubleshooting/README.md) |
+| **Edellinen** | [Luku 5: Useita agentteja](../chapter-05-multi-agent/README.md) |
+| **Seuraava** | [Luku 7: Vianmääritys](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Liittyvät resurssit
+## 📖 Aiheeseen liittyvät resurssit
 
-- [Määritysohjeet](../chapter-03-configuration/configuration.md)
+- [Määritysopas](../chapter-03-configuration/configuration.md)
 - [Käyttöönotto-opas](../chapter-04-infrastructure/deployment-guide.md)
 - [Yleiset ongelmat](../chapter-07-troubleshooting/common-issues.md)
 

@@ -1,90 +1,90 @@
-# SKU 選択ガイド - 適切な Azure サービス階層の選び方
+# SKU選択ガイド - 適切な Azure サービス階層の選び方
 
-**章ナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
-- **📖 現在の章**: 第6章 - 事前展開の検証と計画
-- **⬅️ 前へ**: [キャパシティプランニング](capacity-planning.md)
+**章のナビゲーション:**
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
+- **📖 現在の章**: 第6章 - デプロイ前の検証と計画
+- **⬅️ 前へ**: [容量計画](capacity-planning.md)
 - **➡️ 次へ**: [事前チェック](preflight-checks.md)
-- **🚀 次の章**: [第7章: トラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
+- **🚀 次の章**: [第7章：トラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
 
 ## はじめに
 
-この包括的なガイドは、さまざまな環境、ワークロード、および要件に対して最適な Azure サービス SKU（ストックキーピングユニット）を選択するのに役立ちます。パフォーマンスのニーズ、コストの考慮事項、スケーラビリティの要件を分析して、Azure Developer CLI の展開に最も適したサービス階層を選ぶ方法を学びます。
+この包括的なガイドでは、最適な Azure サービス SKU の選択方法を説明します (Stock Keeping Units（在庫管理単位）) さまざまな環境、ワークロード、要件に対応するためのガイドです。パフォーマンスのニーズ、コスト、スケーラビリティ要件を分析し、Azure Developer CLI のデプロイに最適なサービス階層を選択する方法を学びます。
 
 ## 学習目標
 
-このガイドを修了することで、以下を習得できます:
-- Azure SKU の概念、料金モデル、および機能の違いを理解する
-- 開発、ステージング、本番の環境固有の SKU 選択戦略を習得する
-- ワークロードの要件を分析し、適切なサービス階層にマッチさせる
-- インテリジェントな SKU 選択によるコスト最適化戦略を実施する
-- SKU 選択のためのパフォーマンステストと検証技術を適用する
-- 自動 SKU 推奨とモニタリングの設定を行う
+このガイドを修了すると、次のことができるようになります。
+- Azure SKU の概念、価格モデル、機能の違いを理解する
+- 開発、ステージング、本番環境に応じた SKU 選択戦略を習得する
+- ワークロード要件を分析し、適切なサービス階層に対応付ける
+- 適切な SKU 選択によるコスト最適化戦略を実践する
+- SKU の選択に関するパフォーマンステストと検証の手法を適用する
+- SKU の推奨と監視を自動化するように構成する
 
 ## 学習成果
 
-修了時には、次のことが可能になります:
-- ワークロード要件と制約に基づき適切な Azure サービス SKU を選択する
-- 適切な階層選択によるコスト効果の高い複数環境アーキテクチャを設計する
-- SKU 選択に対するパフォーマンスベンチマーキングと検証を実施する
-- SKU 推奨とコスト最適化の自動化ツールを作成する
-- 要件変化に対応した SKU マイグレーションとスケーリング戦略を計画する
-- Azure Well-Architected Framework の原則をサービス階層選択に適用する
+修了後、次のことができるようになります。
+- ワークロード要件と制約に基づいて適切な Azure サービス SKU を選択する
+- 適切な階層を選択して、費用対効果の高いマルチ環境アーキテクチャを設計する
+- SKU の選択についてパフォーマンスのベンチマークと検証を実施する
+- SKU の推奨とコスト最適化を行う自動化ツールを作成する
+- 要件の変化に応じた SKU の移行とスケーリング戦略を計画する
+- サービス階層の選択に Azure Well-Architected Framework の原則を適用する
 
 ## 目次
 
-- [SKU の理解](#understanding-skus)
-- [環境ベースの選択](#environment-based-selection)
-- [サービス固有のガイドライン](#service-specific-guidelines)
+- [SKU を理解する](#understanding-skus)
+- [環境に基づく選択](#environment-based-selection)
+- [サービス別ガイドライン](#service-specific-guidelines)
 - [コスト最適化戦略](#cost-optimization-strategies)
-- [パフォーマンスの考慮事項](#performance-considerations)
-- [クイックリファレンステーブル](#quick-reference-tables)
+- [パフォーマンスに関する考慮事項](#performance-considerations)
+- [クイックリファレンス表](#quick-reference-tables)
 - [検証ツール](#validation-tools)
 
 ---
 
-## SKU の理解
+## SKU を理解する
 
-> **例の範囲:** 以下の YAML SKU マップやパフォーマンス設定は設計ノートであり、`azure.yaml` スキーマやロードツールの設定ではありません。Bicep ブロックは代替案・断片であり、パラメーターと親リソースを宣言し、組み合わせる際には固有のシンボリック名を使い、モジュールを動作するプロジェクトに接続します。価格、制限、地域/SKU の可用性は展開前にサブスクリプションで確認が必要です。
+> **例の範囲:** 以下の YAML SKU マップとパフォーマンス構成は設計上のメモであり、 `azure.yaml` スキーマや負荷テストツールの構成ではありません。Bicep ブロックは代替案です。/それらを組み合わせる場合は、各フラグメントのパラメーターと親リソースを宣言し、一意のシンボル名を使用して、モジュールを実際に動作するプロジェクトに組み込んでください。料金、制限、リージョンでの/SKU の提供状況は、デプロイ前にサブスクリプションで確認する必要があります。
 
-### SKU とは何か？
+### SKU とは？
 
-SKU（ストックキーピングユニット）は、Azure リソースの異なるサービス階層とパフォーマンスレベルを表します。SKUごとに以下が異なります:
+SKU（Stock Keeping Units） (Stock Keeping Units（在庫管理単位）は) Azure リソースのさまざまなサービス階層とパフォーマンスレベルを表します。各 SKU には、次のような違いがあります。
 
-- <strong>パフォーマンス特性</strong>（CPU、メモリ、スループット）
-- <strong>機能の可用性</strong>（スケーリングオプション、SLA レベル）
-- <strong>料金モデル</strong>（消費ベース、予約容量など）
-- <strong>地域の可用性</strong>（すべての SKU が全地域で利用可能とは限らない）
+- <strong>パフォーマンス特性</strong> (CPU、メモリ、スループット)
+- <strong>利用可能な機能</strong> (スケーリングのオプション、SLA レベル)
+- <strong>価格モデル</strong> (従量課金、予約容量)
+- <strong>リージョンでの提供状況</strong> (すべてのリージョンですべての SKU が利用できるわけではありません)
 
-### SKU 選択の重要な要素
+### SKU 選択の主な要因
 
 1. <strong>ワークロード要件</strong>
    - 予想されるトラフィック/負荷パターン
-   - パフォーマンス要件（CPU、メモリ、I/O）
-   - ストレージの必要性とアクセスパターン
+   - パフォーマンス要件 (CPU、メモリ、I/O)
+   - ストレージのニーズとアクセスパターン
 
-2. <strong>環境タイプ</strong>
-   - 開発/テスト環境と本番環境の違い
+2. <strong>環境の種類</strong>
+   - 開発/本番環境とテスト環境の違い
    - 可用性要件
-   - セキュリティとコンプライアンスニーズ
+   - セキュリティとコンプライアンスのニーズ
 
-3. <strong>予算制約</strong>
-   - 初期コスト対運用コスト
-   - 予約容量割引
-   - オートスケーリングのコスト影響
+3. <strong>予算の制約</strong>
+   - 初期費用と運用コスト
+   - 予約容量による割引
+   - 自動スケーリングがコストに与える影響
 
 4. <strong>成長予測</strong>
    - スケーラビリティ要件
-   - 将来の機能ニーズ
-   - マイグレーションの複雑さ
+   - 将来的に必要となる機能
+   - 移行の複雑さ
 
 ---
 
-## 環境ベースの選択
+## 環境に基づく選択
 
 ### 開発環境
 
-<strong>優先事項</strong>: コスト最適化、基本機能、簡単なプロビジョニング/デプロビジョニング
+<strong>優先事項</strong>: コスト最適化、基本機能、簡単なプロビジョニング/プロビジョニング解除
 
 #### 推奨 SKU
 ```yaml
@@ -99,16 +99,16 @@ skus:
   application_insights: "workspace-based" # Consumption billing; no Free SKU
 ```
 
-#### 特徴
-- **App Service**: 単純なテスト用に F1 (無料) または B1 (ベーシック)
-- <strong>データベース</strong>: 最小限のリソースを持つベーシック階層
-- <strong>ストレージ</strong>: ローカル冗長のみの標準
-- <strong>コンピュート</strong>: 共有リソースで許容可能
-- <strong>ネットワーキング</strong>: ベーシック構成
+#### 特性
+- **App Service**: F1 (Free) または B1 (Basic) 簡単なテスト向け
+- <strong>データベース</strong>: リソースを最小限に抑えた Basic 階層
+- <strong>ストレージ</strong>: ローカル冗長のみの Standard
+- <strong>コンピューティング</strong>: 共有リソースでも問題ありません
+- <strong>ネットワーク</strong>: 基本的な構成
 
 ### ステージング/テスト環境
 
-<strong>優先事項</strong>: 本番に近い構成、コストバランス、パフォーマンステスト機能
+<strong>優先事項</strong>: 本番環境に近い構成、コストのバランス、パフォーマンステストの実施能力
 
 #### 推奨 SKU
 ```yaml
@@ -122,12 +122,12 @@ skus:
   container_apps: "Consumption" # Pay-per-use
 ```
 
-#### 特徴
-- <strong>パフォーマンス</strong>: 本番容量の70-80%
-- <strong>機能</strong>: ほとんどの本番機能が有効
-- <strong>冗長性</strong>: 地理的冗長性の一部
-- <strong>スケーリング</strong>: テスト用の限定的なオートスケーリング
-- <strong>モニタリング</strong>: フルモニタリングスタック
+#### 特性
+- <strong>パフォーマンス</strong>: 本番環境の容量の70～80%
+- <strong>機能</strong>: 本番環境の機能の大半を有効化
+- <strong>冗長性</strong>: 一部の地理的冗長性
+- <strong>スケーリング</strong>: テスト向けの限定的な自動スケーリング
+- <strong>監視</strong>: 完全な監視スタック
 
 ### 本番環境
 
@@ -146,28 +146,28 @@ skus:
   key_vault: "Premium"       # Premium with HSM
 ```
 
-#### 特徴
-- <strong>高可用性</strong>: 99.9%以上の SLA 要件
+#### 特性
+- <strong>高可用性</strong>: 99.9% 以上の SLA 要件
 - <strong>パフォーマンス</strong>: 専用リソース、高スループット
-- <strong>セキュリティ</strong>: プレミアムセキュリティ機能
-- <strong>スケーリング</strong>: フルオートスケーリング能力
-- <strong>モニタリング</strong>: 包括的な可観測性
+- <strong>セキュリティ</strong>: プレミアム セキュリティ機能
+- <strong>スケーリング</strong>: 完全な自動スケーリング機能
+- <strong>監視</strong>: 包括的なオブザーバビリティ
 
 ---
 
-## サービス固有のガイドライン
+## サービス別ガイドライン
 
 ### Azure App Service
 
-#### SKU 決定マトリックス
+#### SKU 選択マトリックス
 
-| ユースケース | 推奨 SKU | 理由 |
+| ユースケース | 推奨 SKU | 根拠 |
 |----------|----------------|-----------|
-| 開発/テスト | F1 (無料) または B1 (ベーシック) | コスト効果が高く、テストに十分 |
-| 小規模本番アプリ | S1 (標準) | カスタムドメイン、SSL、自動スケール |
-| 中規模本番アプリ | P1V3 (プレミアム V3) | より良いパフォーマンス、機能拡張 |
-| 高トラフィックアプリ | P2V3 または P3V3 | 専用リソース、高パフォーマンス |
-| ミッションクリティカルアプリ | I1V2 (アイソレーテッド V2) | ネットワーク隔離、専用ハードウェア |
+| 開発/テスト | F1 (Free) または B1 (Basic) | 費用対効果が高く、テストに十分 |
+| 小規模な本番アプリ | S1 (Standard) | カスタム ドメイン、SSL、自動スケーリング |
+| 中規模な本番アプリ | P1V3 (Premium V3) | パフォーマンスと機能が向上 |
+| 高トラフィックのアプリ | P2V3 または P3V3 | 専用リソース、高いパフォーマンス |
+| ミッションクリティカルなアプリ | I1V2 (Isolated V2) | ネットワーク分離、専用ハードウェア |
 
 #### 構成例
 
@@ -187,7 +187,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
 }
 ```
 
-<strong>本番</strong>
+<strong>本番環境</strong>
 ```bicep
 resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
   name: 'asp-${environmentName}-prod'
@@ -207,15 +207,15 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
 
 #### SKU 選択フレームワーク
 
-1. **DTU ベース（Database Transaction Units）**
-   - **Basic**: 5 DTU - 開発/テスト用
-   - **Standard**: S0-S12 (10-3000 DTU) - 汎用
-   - **Premium**: P1-P15 (125-4000 DTU) - パフォーマンス重要
+1. **DTU ベース (Database Transaction Units（データベース トランザクション ユニット）)**
+   - **Basic**: 5 DTU - 開発/テスト
+   - **Standard**: S0～S12 (10～3000 DTU) - 汎用
+   - **Premium**: P1～P15 (125～4000 DTU) - パフォーマンスが重要な用途
 
-2. **vCore ベース**（本番推奨）
-   - **General Purpose**: バランスの取れたコンピュートとストレージ
+2. **vCore ベース** (本番環境に推奨)
+   - <strong>汎用</strong>: コンピューティングとストレージのバランス
    - **Business Critical**: 低レイテンシ、高 IOPS
-   - **Hyperscale**: 高スケーラビリティストレージ；現在のサイズ制限と地域サポートを確認
+   - **Hyperscale**: 高い拡張性を備えたストレージ。現在のサイズ制限とリージョンでの対応状況を確認してください
 
 #### 構成例
 
@@ -254,21 +254,21 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {
 
 ### Azure Container Apps
 
-#### 環境タイプ
+#### 環境の種類
 
-1. <strong>消費ベース</strong>
-   - 従量課金
-   - 開発および変動ワークロードに適合
+1. <strong>従量課金</strong>
+   - 使用量に応じた料金
+   - 開発や変動のあるワークロードに適しています
    - 共有インフラストラクチャ
 
-2. **専用（ワークロードプロファイル）**
-   - 専用計算リソース
+2. **専用 (ワークロード プロファイル)**
+   - 専用コンピューティング リソース
    - 予測可能なパフォーマンス
-   - 本番ワークロードに最適
+   - 本番ワークロードにより適しています
 
 #### 構成例
 
-**開発（消費）**
+**開発 (従量課金)**
 ```bicep
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2022-10-01' = {
   name: 'cae-${environmentName}-dev'
@@ -307,7 +307,7 @@ resource containerApp 'Microsoft.App/containerApps@2022-10-01' = {
 }
 ```
 
-**本番（専用）**
+**本番環境 (専用)**
 ```bicep
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
   name: 'cae-${environmentName}-prod'
@@ -324,28 +324,28 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' 
 }
 ```
 
-ゾーン冗長性には対応地域のインフラおよび適切な VNet/サブネット構成も必要であり、ここでは省略しています。この例では 3 つの専用ノードを予算に計上し、アプリのクロスゾーン配布のため少なくとも 2 つのレプリカを設定し、レプリカとノード共にゾーン障害に備えてサイズを調整します。詳細は [Container Apps の信頼性ガイダンス](https://learn.microsoft.com/azure/reliability/reliability-azure-container-apps)を参照ください。このプロファイルにアプリを配置するには、アプリの `workloadProfileName: 'production-profile'` を設定する必要があり、プロファイル作成だけではアプリは移動しません。
+ゾーン冗長性には、対応リージョンのインフラストラクチャと適切な VNet/サブネット構成も必要ですが、ここでは省略しています。この例では専用ノードを3つ使用します。ゾーン間に分散するには、アプリのレプリカを少なくとも2つ構成し、ゾーン障害に備えて両方のレプリカとノードのサイズを適切に設定してください。詳しくは、 [Container Apps の信頼性に関するガイダンス](https://learn.microsoft.com/azure/reliability/reliability-azure-container-apps)を参照してください。このプロファイルでアプリを実行するには、その `workloadProfileName: 'production-profile'`を設定します。プロファイルを作成しただけでは、アプリはそのプロファイルに移動しません。
 
 ### Azure Cosmos DB
 
-#### スループットモデル
+#### スループット モデル
 
-1. <strong>手動プロビジョニングスループット</strong>
+1. **手動プロビジョニング スループット**
    - 予測可能なパフォーマンス
-   - 予約容量割引
+   - 予約容量による割引
    - 安定したワークロードに最適
 
-2. <strong>オートスケールプロビジョニングスループット</strong>
-   - 使用量に基づく自動スケール
-   - 使用分のみ支払い（最低限あり）
-   - 変動ワークロードに適合
+2. **自動スケーリングによるプロビジョニング スループット**
+   - 使用量に基づく自動スケーリング
+   - 使用した分だけ支払う (最低使用量あり)
+   - 変動のあるワークロードに適しています
 
 3. <strong>サーバーレス</strong>
-   - リクエストごと課金
+   - リクエストごとの従量課金
    - プロビジョニングされたスループットなし
-   - 開発および断続的なワークロードに理想的
+   - 開発や断続的なワークロードに最適
 
-#### SKU 例
+#### SKU の例
 
 ```bicep
 // Development - Serverless
@@ -400,19 +400,19 @@ resource cosmosDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2023
 }
 ```
 
-### Azure Storage アカウント
+### Azure Storage Account
 
-#### ストレージアカウントの種類
+#### ストレージ アカウントの種類
 
-1. **Standard_LRS** - 開発用、重要でないデータ
-2. **Standard_GRS** - 本番用、地理的冗長性を要する場合
-3. **Premium_LRS** - 高性能アプリケーション用
-4. **Premium_ZRS** - ゾーン冗長性付き高可用性
+1. **Standard_LRS** - 開発、重要度の低いデータ
+2. **Standard_GRS** - 本番環境、地理的冗長性が必要
+3. **Premium_LRS** - 高パフォーマンスのアプリケーション
+4. **Premium_ZRS** - ゾーン冗長性による高可用性
 
 #### パフォーマンス階層
 
-- **Standard**: 汎用、コスト効果が高い
-- **Premium**: 高性能、低レイテンシシナリオ
+- **Standard**: 汎用、費用対効果が高い
+- **Premium**: 高パフォーマンス、低レイテンシが求められるシナリオ
 
 ```bicep
 // Development
@@ -457,7 +457,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 
 ### 1. 予約容量
 
-1〜3年分のリソースを予約して大幅割引を得る:
+リソースを1～3年間予約すると、大幅な割引を受けられます。
 
 ```bash
 # With the reservation extension available, inspect the subscription catalog
@@ -466,11 +466,11 @@ az reservations catalog show \
   --reserved-resource-type SqlDatabases
 ```
 
-予約オファリングと対象リソースタイプは異なるため、すべてのサービス/SKU が予約をサポートしていると仮定せず、カタログや購入条件を確認してください。
+予約プランと対象リソースの種類は異なります。すべてのサービスで/SKU が予約の対象になると想定せず、カタログと購入条件を確認してください。
 
-### 2. 適切なサイズ選定
+### 2. 適正なサイズへの調整
 
-小さい SKU から開始し、実際の使用に基づいてスケールアップ:
+小さい SKU から始め、実際の使用状況に応じてスケールアップします。
 
 ```yaml
 # Progressive scaling approach
@@ -484,9 +484,9 @@ production:
   app_service: "P1V3"  # Premium tier
 ```
 
-### 3. オートスケーリング設定
+### 3. 自動スケーリングの構成
 
-コスト最適化のためにインテリジェントなスケーリングを実装:
+インテリジェントなスケーリングを実装してコストを最適化します。
 
 ```bicep
 resource autoScaleSettings 'Microsoft.Insights/autoscalesettings@2022-10-01' = {
@@ -545,9 +545,9 @@ resource autoScaleSettings 'Microsoft.Insights/autoscalesettings@2022-10-01' = {
 }
 ```
 
-### 4. スケジュールスケーリング
+### 4. スケジュールに基づくスケーリング
 
-オフピーク時間に縮小:
+営業時間外にスケールダウンします。
 
 ```json
 {
@@ -592,11 +592,11 @@ resource autoScaleSettings 'Microsoft.Insights/autoscalesettings@2022-10-01' = {
 
 ---
 
-## パフォーマンスの考慮事項
+## パフォーマンスに関する考慮事項
 
-### 基本パフォーマンス要件
+### パフォーマンスのベースライン要件
 
-SKU 選択前に明確なパフォーマンス要件を定義:
+SKU を選択する前に、明確なパフォーマンス要件を定義します。
 
 ```yaml
 performance_requirements:
@@ -614,7 +614,7 @@ performance_requirements:
 
 ### 負荷テスト
 
-異なる SKU をテストしてパフォーマンスを検証:
+さまざまな SKU をテストして、パフォーマンスを検証します。
 
 ```bash
 # Azure Load Testing service (requires an existing load-testing resource,
@@ -626,9 +626,9 @@ az load test create \
   --load-test-config-file load-test-config.yaml
 ```
 
-### モニタリングと最適化
+### 監視と最適化
 
-包括的なモニタリングを設定:
+包括的な監視を設定します。
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -656,41 +656,41 @@ resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10
 
 ---
 
-## クイックリファレンステーブル
+## クイックリファレンス表
 
 ### App Service SKU クイックリファレンス
 
 | SKU | 階層 | vCPU | RAM | ストレージ | 価格帯 | ユースケース |
 |-----|------|------|-----|---------|-------------|----------|
-| F1 | 無料 | 共有 | 1GB | 1GB | 無料 | 開発 |
-| B1 | ベーシック | 1 | 1.75GB | 10GB | $ | 小規模アプリ |
-| S1 | 標準 | 1 | 1.75GB | 50GB | $$ | 本番 |
-| P1V3 | プレミアム V3 | 2 | 8GB | 250GB | $$$ | 高性能 |
-| I1V2 | アイソレーテッド V2 | 2 | 8GB | 1TB | $$$$ | エンタープライズ |
+| F1 | Free | 共有 | 1GB | 1GB | 無料 | 開発 |
+| B1 | Basic | 1 | 1.75GB | 10GB | $ | 小規模アプリ |
+| S1 | Standard | 1 | 1.75GB | 50GB | $$ | 本番環境 |
+| P1V3 | Premium V3 | 2 | 8GB | 250GB | $$$ | 高パフォーマンス |
+| I1V2 | Isolated V2 | 2 | 8GB | 1TB | $$$$ | エンタープライズ |
 
 ### SQL Database SKU クイックリファレンス
 
 | SKU | 階層 | DTU/vCore | ストレージ | 価格帯 | ユースケース |
 |-----|------|-----------|---------|-------------|----------|
-| Basic | ベーシック | 5 DTU | 2GB | $ | 開発 |
-| S2 | 標準 | 50 DTU | 250GB | $$ | 小規模本番 |
-| P2 | プレミアム | 250 DTU | 1TB | $$$ | 高性能 |
+| Basic | Basic | 5 DTU | 2GB | $ | 開発 |
+| S2 | Standard | 50 DTU | 250GB | $$ | 小規模な本番環境 |
+| P2 | Premium | 250 DTU | 1TB | $$$ | 高パフォーマンス |
 | GP_Gen5_4 | 汎用 | 4 vCore | 4TB | $$$ | バランス型 |
-| BC_Gen5_8 | ビジネスクリティカル | 8 vCore | 4TB | $$$$ | ミッションクリティカル |
+| BC_Gen5_8 | Business Critical | 8 vCore | 4TB | $$$$ | ミッションクリティカル |
 
 ### Container Apps SKU クイックリファレンス
 
 | モデル | 料金体系 | CPU/メモリ | ユースケース |
 |-------|---------|------------|----------|
-| 消費ベース | 従量課金 | 環境/プロファイルによりサポートされる CPU/メモリ組み合わせ | 開発または本番、変動負荷 |
-| 専用 D4 | 専用ノード課金 | ノードあたり 4 vCPU、16GiB | 持続的負荷/分離ニーズ |
-| 専用 D8 | 専用ノード課金 | ノードあたり 8 vCPU、32GiB | より高い持続負荷 |
+| 従量課金 | 使用量に応じた料金 | 対応する CPU と/メモリの組み合わせは環境/プロファイルによって異なります | 開発または本番環境、変動する負荷 |
+| 専用 D4 | 専用ノードの課金 | ノードあたり 4 vCPU、16GiB | 継続的な負荷/分離のニーズ |
+| 専用 D8 | 専用ノードの課金 | ノードあたり 8 vCPU、32GiB | より高い継続的な負荷 |
 
 ---
 
 ## 検証ツール
 
-### SKU 可用性チェッカー
+### SKU 提供状況チェッカー
 
 ```bash
 #!/bin/bash
@@ -726,7 +726,7 @@ check_sku_availability "eastus" "app-service" "P1V3"
 
 ### コスト見積もりスクリプト
 
-**擬似コードのみ:** 下記の `Get-ResourceCost` は、現在の地域別/契約料金および使用想定を用いて実装すべきプロジェクト固有関数であり、PowerShell や Azure コマンドレットではありません。
+**疑似コードのみ:** `Get-ResourceCost` 以下は、現在のリージョン別/契約料金と使用量の想定に基づいて実装する必要がある、プロジェクト固有の関数です。PowerShell コマンドレットでも Azure コマンドレットでもありません。
 
 ```powershell
 # PowerShell script for cost estimation
@@ -763,9 +763,9 @@ $resources = @{
 Get-AzureCostEstimate -ResourceGroup "rg-myapp-prod" -Resources $resources
 ```
 
-### パフォーマンス検証
+### パフォーマンスの検証
 
-以下の YAML は要件スケッチであり、**Azure Load Testing、JMeter、Locust、k6 の入力スキーマではありません**。ロードテストコマンドを使う前に、選択したツールの実際の設定に翻訳してください。
+以下の YAML は要件の概要であり、 <strong>では</strong> ありません。上記の負荷テスト コマンドを実行する前に、選択したツールの実際の構成に変換してください。
 
 ```yaml
 # Load test configuration for SKU validation
@@ -800,43 +800,43 @@ test_configuration:
 
 ---
 
-## ベストプラクティスまとめ
+## ベスト プラクティスのまとめ
 
-### やることリスト
+### 推奨事項
 
-1. **小さく始め、使用に応じてスケールアップする**
-2. **環境ごとに異なる SKU を使う**
-3. <strong>パフォーマンスとコストを継続的にモニタリングする</strong>
+1. <strong>小さく始めてスケールアップする</strong> 実際の使用状況に応じて
+2. **環境ごとに異なる SKU を使用する**
+3. <strong>パフォーマンスとコストを継続的に監視する</strong>
 4. <strong>本番ワークロードには予約容量を活用する</strong>
-5. <strong>適切な場所でオートスケーリングを実装する</strong>
-6. <strong>現実的なワークロードでパフォーマンステストを行う</strong>
-7. <strong>成長を見込んだ計画を立てるが過剰プロビジョニングは避ける</strong>
-8. <strong>可能な限り開発には無料階層を使う</strong>
+5. <strong>適切な場合は自動スケーリングを実装する</strong>
+6. <strong>現実的なワークロードでパフォーマンスをテストする</strong>
+7. **成長を見込んで計画しつつ、過剰なプロビジョニングは避ける**
+8. <strong>可能な場合は開発に無料枠を利用する</strong>
 
-### やってはいけないことリスト
+### 避けるべきこと
 
-1. **開発に本番用 SKU を使わない**
-2. **地域の SKU 可用性を無視しない**
+1. **開発に本番 SKU を使用しない**
+2. **リージョンごとの SKU 提供状況を無視しない**
 3. <strong>データ転送コストを忘れない</strong>
-4. <strong>正当な理由なしに過剰プロビジョニングしない</strong>
+4. <strong>根拠なく過剰にプロビジョニングしない</strong>
 5. <strong>依存関係の影響を無視しない</strong>
-6. <strong>オートスケーリングの上限を高く設定しすぎない</strong>
+6. <strong>自動スケーリングの上限を高く設定しすぎない</strong>
 7. <strong>コンプライアンス要件を忘れない</strong>
-8. <strong>価格だけで判断しない</strong>
+8. <strong>価格だけを基準に判断しない</strong>
 
 ---
 
-<strong>プロのヒント</strong>: Azure Cost Management と Advisor を活用して、実際の使用パターンに基づく SKU 選択の最適化のためのパーソナライズされた推奨を受け取ってください。
+<strong>ヒント</strong>: Azure Cost Management と Advisor を活用すると、実際の使用パターンに基づいて SKU 選択を最適化するための、個別の推奨事項を取得できます。
 
 ---
 
 <strong>ナビゲーション</strong>
-- <strong>前のレッスン</strong>: [キャパシティプランニング](capacity-planning.md)
+- <strong>前のレッスン</strong>: [容量計画](capacity-planning.md)
 - <strong>次のレッスン</strong>: [事前チェック](preflight-checks.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-本書はAI翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を使用して翻訳されました。正確性の確保に努めていますが、自動翻訳には誤りや不正確な点が含まれる場合があることにご注意ください。原文（原言語）の文書を正本としてご参照ください。重要な情報については、専門の翻訳者による翻訳を推奨します。本翻訳の利用により生じた誤解や解釈の相違について、当社は一切責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

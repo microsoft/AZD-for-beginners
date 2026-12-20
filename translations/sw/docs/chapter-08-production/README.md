@@ -1,25 +1,29 @@
-# Sura ya 8: Mifumo ya Uzalishaji & Biashara
+# Sura ya 8: Miundo ya Uzalishaji na Biashara
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: masaa 2-3 | **⭐ Ugumu**: Kiwango cha Juu
+**📚 Kozi**: [AZD For Beginners](../../README.md) | **⏱⏱ Muda**: Saa 2–3 | **⭐ Ugumu**: Ya juu
 
 ---
 
 ## Muhtasari
 
-Sura hii inashughulikia mifumo ya ueneaji inayokubalika kwa biashara, kuimarisha usalama, ufuatiliaji, na uboreshaji wa gharama kwa mzigo kazi wa AI wenye uzalishaji.
+Sura hii inashughulikia miundo ya utumiaji iliyo tayari kwa biashara, uimarishaji wa usalama, ufuatiliaji na uboreshaji wa gharama kwa mzigo wa kazi wa AI wa uzalishaji.
 
-Hii ni rejeleo la usanifu, si kiolezo kamili cha kuweza kutumika uzalishaji. Mifano huacha maelezo ya ujumuishaji ambayo lazima yatolewa na kujaribiwa katika programu yako mwenyewe; kusoma orodha ya ukaguzi hakuhakiki utayari wa uzalishaji.
+Huu ni mwongozo wa marejeleo ya usanifu, si kiolezo kamili cha uzalishaji kinachoweza kutumika. Mifano haijumuishi maelezo ya ujumuishaji ambayo lazima uyaongeze na kuyajaribu katika programu yako; kusoma orodha hakuthibitishi kuwa mfumo uko tayari kwa uzalishaji.
 
-> **Sasisho la Foundry GA (2026-11-09):** Tumia `azd >= 1.37.0` na kundi la 1.0 la `microsoft.foundry` lililopatikana kwa ujumla kwa mchakato wa Foundry; tathmini zinawekwa kwa tofauti. Angalia [wigo wa toleo na uhamishaji](production-ai-practices.md#recent-release-changes-and-fixes) na [mfano wa mteremko uliothibitishwa](production-ai-practices.md#cicd-pipeline-configuration). Hii ni mapitio ya nyaraka, si uthibitisho wa uwekaji moja kwa moja au hali ya GA kwa vipengele vya onyesho la hiari.
+> **Taarifa ya Foundry GA (2026-11-09):** Tumia `azd >= 1.37.0` na kifurushi cha `microsoft.foundry` 1.0 kilichopatikana kwa ujumla kwa mtiririko wa kazi wa Foundry; tathmini husakinishwa kando. Tazama [upeo wa toleo na uhamishaji](production-ai-practices.md#recent-release-changes-and-fixes) na [mfano wa pipeline iliyothibitishwa](production-ai-practices.md#cicd-pipeline-configuration). Huu ni ukaguzi wa nyaraka, si uthibitishaji wa utumiaji wa moja kwa moja au hali ya jumla ya GA kwa vipengele vya hiari vya onyesho la kuchungulia.
+
+> **Ushahidi wa mfano (2026-12-10):** Tazama [rekodi ya uthibitishaji ya azd 1.40.2](../../examples/VALIDATION.md)
+> kwa ukaguzi mahususi wa programu ya moja kwa moja na mapengo yaliyosalia. Ukaguzi huo
+> hauthibitishi kuwa mfumo uko tayari kwa uzalishaji, una ustahimilivu, au unatumia miundo iliyo hapa.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utaweza:
-- Kueneza programu zinazoimirika katika mikoa mingi
-- Kutekeleza mifumo ya usalama ya biashara
-- Kusanidi ufuatiliaji kamili
+Baada ya kukamilisha sura hii, utaweza:
+- Kutumia programu zinazostahimili hitilafu katika maeneo mengi
+- Kutumia miundo ya usalama ya biashara
+- Kusanidi ufuatiliaji wa kina
 - Kuboresha gharama kwa kiwango kikubwa
-- Kuanzisha mistari ya CI/CD kwa kutumia AZD
+- Kusanidi pipeline za CI/CD kwa kutumia AZD
 
 ---
 
@@ -27,25 +31,25 @@ Kwa kumaliza sura hii, utaweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Mazingira ya AI ya Uzalishaji](production-ai-practices.md) | Mifumo ya ueneaji wa biashara | Dakika 90 |
+| 1 | [Mbinu Bora za AI ya Uzalishaji](production-ai-practices.md) | Miundo ya utumiaji wa biashara | Dakika 90 |
 
 ---
 
 ## 🚀 Orodha ya Ukaguzi wa Uzalishaji
 
-- [ ] Ueneaji wa mikoa mingi kwa uhimili
-- [ ] Utambulisho ulioendeshwa kwa usimamizi kwa uthibitishaji (bila funguo)
+- [ ] Utumiaji katika maeneo mengi kwa ajili ya ustahimilivu
+- [ ] Utambulisho unaodhibitiwa kwa uthibitishaji (hakuna funguo)
 - [ ] Application Insights kwa ufuatiliaji
-- [ ] Bajeti za gharama na arifa zimewekwa
-- [ ] Usahihishaji wa usalama umewezeshwa
-- [ ] Ujumuishaji wa mteremko wa CI/CD
-- [ ] Mpango wa urejeshaji wa maafa
+- [ ] Bajeti na arifa za gharama zimesanidiwa
+- [ ] Uchanganuzi wa usalama umewashwa
+- [ ] CI/Ujumuishaji wa pipeline ya CD
+- [ ] Mpango wa urejeshaji baada ya janga
 
 ---
 
-## 🏗️ Mifumo ya Usanifu
+## 🏗️ Miundo ya Usanifu
 
-### Mfano 1: Microservices AI
+### Muundo wa 1: AI ya huduma ndogo ndogo
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Mfano 2: AI Inayotegemea Matukio
+### Muundo wa 2: AI inayoendeshwa na matukio
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Mazoezi Bora ya Usalama
+## 🔐 Mbinu Bora za Usalama
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -85,18 +89,18 @@ properties: {
 
 ## 💰 Uboreshaji wa Gharama
 
-| Mikakati | Kizuizi Kikuu |
+| Mkakati | Kizuizi Kikuu |
 |----------|---------|
-| Kupunguza hadi sifuri (Programu za Kontena) | Inahitaji kichocheo kinachofaa; huduma zingine bado zinatoa gharama |
-| Tumia ngazi za matumizi kwa maendeleo | Linganisha bei ya huduma iliyochaguliwa na mzigo wa kazi |
-| Kupanga vifaa kwa ratiba | Punguza kupitia miundombinu/matikio yaliyotumika |
-| Hifadhi / uwezo uliopangwa | Ni pale inapopatikana tu; ahadi zinaweza kuongeza gharama za kusimama pasipo shughuli |
+| Punguza hadi sifuri (Container Apps) | Inahitaji kichochezi kinachofaa; huduma nyingine bado zitatoza gharama |
+| Tumia viwango vya matumizi kwa ajili ya uundaji | Linganisha bei za huduma zilizochaguliwa na mzigo wa kazi |
+| Upimaji uliopangwa | Pima kupitia miundombinu inayotumika/otomatiki |
+| Uhifadhi wa muda mrefu/uwezo uliotolewa | Ni pale tu inapoungwa mkono; ahadi zinaweza kuongeza gharama za uwezo usiotumika |
 
-Tumia [mfano kamili wa rasilimali ya bajeti](production-ai-practices.md#2-cost-monitoring-and-budgets) ikiwa na tarehe halali ya kuanzia, wigo wa bili, wapokeaji, na ruhusa. Bajeti hutuma arifa; haizuizi matumizi. Akiba hutegemea matumizi yaliyopimwa na haina asilimia inayohakikisha.
+Tumia [muundo kamili wa rasilimali ya bajeti](production-ai-practices.md#2-cost-monitoring-and-budgets) ukiwa na tarehe halali ya kuanza, upeo wa utozaji, wapokeaji na ruhusa. Bajeti hutuma arifa; haizuii matumizi. Akiba hutegemea matumizi yaliyopimwa na asilimia zake hazijahakikishwa.
 
 ---
 
-## 📊 Usanidi wa Ufuatiliaji
+## 📊 Kusanidi Ufuatiliaji
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,16 +120,16 @@ az monitor metrics list --resource <resource-id>
 | Mwelekeo | Sura |
 |-----------|---------|
 | **Iliyotangulia** | [Sura ya 7: Utatuzi wa Matatizo](../chapter-07-troubleshooting/README.md) |
-| **Kozi Imekamilika** | [Mwanzo wa Kozi](../../README.md) |
+| **Kozi Imekamilika** | [Ukurasa wa Mwanzo wa Kozi](../../README.md) |
 
 ---
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Mwongozo wa Wakala wa AI](../chapter-02-ai-development/agents.md)
+- [Mwongozo wa Mawakala wa AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Suluhisho za Wakala Wengi](../chapter-05-multi-agent/README.md)
-- [Mfano wa Microservices](../../examples/microservices/README.md)
+- [Suluhisho za Mawakala Wengi](../chapter-05-multi-agent/README.md)
+- [Mfano wa Huduma Ndogo Ndogo](../../examples/microservices/README.md)
 
 ---
 

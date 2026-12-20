@@ -1,22 +1,24 @@
-# 5. peatükk: Mitme agendiga AI lahendused
+# 5. peatükk: mitmeagendilised tehisintellektilahendused
 
-**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 2-3 tundi | **⭐ Keerukus**: Täiustatud
+**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱Kestus**: 2–3 tundi | **⭐ Keerukus**: Edasijõudnutele
 
 ---
 
 ## Ülevaade
 
-Selles peatükis käsitletakse täiustatud mitme agendi arhitektuurimustreid, agentide koordineerimist ja tootmiskõlblikke AI juurutusi keerukate stsenaariumite jaoks.
+Selles peatükis käsitletakse mitmeagendilise arhitektuuri täiustatud mustreid, agentide orkestreerimist ja tootmiskeskkonda juurutamiseks vajalikke kavandustöid.
 
-> Käskude juhised kontrollitud välja antud `azd 1.37.2` viite põhjal. Pilvejuurutusi ei tehtud.
+> **Ülevaatuse ulatus:** Peatüki käsujuhised vaadati üle, võrreldes `azd 1.37.2`
+> versiooniga novembris. [detsembrikuine näidisvalideerimine](../../examples/VALIDATION.md)
+> kasutab `azd 1.40.2`; jaemüügi mudelikutsed ei tõenda töötava mitmeagendilise rakenduse olemasolu.
 
 ## Õpieesmärgid
 
-Selles peatükis õpid:
-- Mõistma mitme agendi arhitektuurimustreid
-- Juurutama koordineeritud AI agentide süsteeme
-- Rakendama agentidevahelist suhtlust
-- Looma tootmiskõlblikke mitme agendi lahendusi
+Selle peatüki läbimise järel oskad:
+- mõista mitmeagendilise arhitektuuri mustreid
+- juurutada koordineeritud tehisintellektiagentide süsteeme
+- rakendada agentidevahelist suhtlust
+- teha enne tootmiskeskkonda viimist kindlaks rakendamise ja käitamise nõuded
 
 ---
 
@@ -24,15 +26,15 @@ Selles peatükis õpid:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Mitme agendi põhialused](multi-agent-basics.md) | Praktiline: töötava mitme agendi rakenduse juurutamine koos `azd up` | 45 min |
-| 2 | [Koordineerimismustrid](../chapter-06-pre-deployment/coordination-patterns.md) | Agentide orkestreerimise strateegiad (jätkub peatükis 6) | 30 min |
-| 3 | [ARM mallide juurutamine](../../examples/retail-multiagent-arm-template/README.md) | Ühe klõpsuga juurutamise näide | 30 min |
+| 1 | [Mitmeagendiliste süsteemide alused](multi-agent-basics.md) | Praktiline: juuruta töötav mitmeagendiline rakendus, kasutades `azd up` | 45 min |
+| 2 | [Koordineerimismustrid](../chapter-06-pre-deployment/coordination-patterns.md) | Agentide orkestreerimise strateegiad (jätkub 6. peatükis) | 30 min |
+| 3 | [ARM-i malliga juurutamine](../../examples/retail-multiagent-arm-template/README.md) | Taristu karkass ja sünteetilise mudeli kontrollid; agendirakendust pole | Plaanist sõltuv |
 
-> **Alusta õppetundist 1.** See on ainus täielikult praktiline ja juurutatav õppetund selles peatükis. Õppetund 2 asub peatükis 6 (see jaguneb eelpaarimisega) ja [Jaemüügi mitme agendi lahendus](../../examples/retail-scenario.md) on arhitektuuri kavand — disaini viide, mitte ühe käsu mall.
+> **Alusta 1. õppetunnist.** See on peatüki ainus täielikult praktiline ja juurutatav õppetund. 2. õppetund asub 6. peatükis ((see on ühine juurutuseelse kavandamisega)), ja [Retaili mitmeagendiline lahendus](../../examples/retail-scenario.md) on arhitektuurikavand – kujunduslik viide, mitte ühe käsuga kasutatav mall.
 
 ---
 
-## 🚀 Kiire algus
+## 🚀 Kiirkäivitus
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Millist lähenemist valida?** Kasuta `azd init --template` selleks, et alustada töötava näidisrakendusega. Kasuta `azd ai agent init` interaktiivselt või `azd ai agent init --template <path-to-azure.yaml>`, et võtta üle olemasolev agendi projekt. Versiooninõuete ja hindamise ülemineku jaoks vaata [AZD AI CLI viidet](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions).
+> **Millist lähenemisviisi?** Kasuta `azd init --template` töötava näidise põhjal alustamiseks. Kasuta `azd ai agent init` interaktiivselt või `azd ai agent init --template <path-to-azure.yaml>` praeguse agendiprojekti kasutuselevõtuks. Vaata [AZD AI CLI viidet](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) versiooninõuete ja hindamise migratsiooni kohta.
 
-Käivita need alternatiivid eraldi tühjades kaustades. GA Foundry töövoog nõuab `azd >= 1.37.0`; selle interaktiivne voog ei loo kohandatud Service Bus torujuhtme koordineerimismustris. Kohalikuks testimiseks, koodi juurutamiseks ning uue ja taaskasutatava projekti puhastamiseks järgi [hostitud agendi samme](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Käivita neid alternatiive eraldi tühjades kaustades. GA Foundry töövoog nõuab `azd >= 1.37.0`; selle interaktiivne voog ei loo koordineerimise õppetunnis kirjeldatud kohandatud Service Busi konveierit. Kohalikuks testimiseks, koodi juurutamiseks ning uue ja taaskasutatud projekti puhastamiseks järgi [majutatud agendi juhendit](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Mitme agendi arhitektuur
+## 🤖 Mitmeagendiline arhitektuur
 
 ```mermaid
 graph TD
@@ -61,24 +63,26 @@ graph TD
 
 ---
 
-## 🎯 Esiletõstetud lahendus: Jaemüügi mitme agendi lahendus
+## 🎯 Esiletõstetud lahendus: Retaili mitmeagendiline lahendus
 
-Lahenduse [Jaemüügi mitme agendi lahendus](../../examples/retail-scenario.md) näide:
+Lahendus [Retaili mitmeagendiline lahendus](../../examples/retail-scenario.md) esitab
+järgmise arhitektuuri; neid agente ei ole selle kohatäite
+konteinerites rakendatud:
 
-- **Kliendiagent**: Halda kasutajate suhtlusi ja eelistusi
-- **Laosagent**: Halda laoseisu ja tellimuste töötlemist
-- **Orkestreerija**: Koordineerib agentide vahel
-- **Jagatud mälu**: Agendiülene konteksti juhtimine
+- **Kliendiagent**: Käsitleb kasutaja suhtlust ja eelistusi
+- **Laoseisuagent**: Haldab laoseisu ja tellimuste töötlemist
+- **Orkestreerija**: Koordineerib agentide tegevust
+- **Jagatud mälu**: Agentideülese konteksti haldamine
 
 ### Kasutatavad teenused
 
 | Teenus | Eesmärk |
 |---------|---------|
-| Microsoft Foundry mudelid | Keeletöötlus |
+| Microsoft Foundry mudelid | Keele mõistmine |
 | Azure AI Search | Tootekataloog |
 | Cosmos DB | Agendi olek ja mälu |
-| Container Apps | Agendi majutamine |
-| Application Insights | Jälgimine |
+| Container Apps | Agentide majutamine |
+| Application Insights | Seire |
 
 ---
 
@@ -86,16 +90,16 @@ Lahenduse [Jaemüügi mitme agendi lahendus](../../examples/retail-scenario.md) 
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [Peatükk 4: Taristu](../chapter-04-infrastructure/README.md) |
-| **Järgmine** | [Peatükk 6: Eelpaigaldus](../chapter-06-pre-deployment/README.md) |
+| **Eelmine** | [4. peatükk: taristu](../chapter-04-infrastructure/README.md) |
+| **Järgmine** | [6. peatükk: juurutuseelne ettevalmistus](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Seotud ressursid
+## 📖 Seotud materjalid
 
-- [AI Agentide juhend](../chapter-02-ai-development/agents.md)
-- [Produktiivse AI tavad](../chapter-08-production/production-ai-practices.md)
-- [AI tõrkeotsing](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Tehisintellektiagentide juhend](../chapter-02-ai-development/agents.md)
+- [Tehisintellekti tootmiskeskkonna head tavad](../chapter-08-production/production-ai-practices.md)
+- [Tehisintellekti tõrkeotsing](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

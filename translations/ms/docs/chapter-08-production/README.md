@@ -1,25 +1,29 @@
 # Bab 8: Corak Pengeluaran & Perusahaan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 2-3 jam | **⭐ Kerumitan**: Lanjutan
+**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱️ Tempoh**: 2-3 jam | **⭐ Kerumitan**: Lanjutan
 
 ---
 
 ## Gambaran Keseluruhan
 
-Bab ini merangkumi corak penyebaran bersedia perusahaan, pengukuhan keselamatan, pemantauan, dan pengoptimuman kos untuk beban kerja AI pengeluaran.
+Bab ini merangkumi corak penggunaan sedia perusahaan, pengukuhan keselamatan, pemantauan dan pengoptimuman kos untuk beban kerja AI pengeluaran.
 
-Ini adalah rujukan seni bina, bukan templat produksi lengkap yang boleh digunakan. Contoh mengabaikan butiran integrasi yang mesti disediakan dan diuji dalam aplikasi anda sendiri; membaca senarai semak tidak mengesahkan kesediaan pengeluaran.
+Ini ialah rujukan seni bina, bukannya templat pengeluaran lengkap yang boleh digunakan terus. Contoh tidak menyertakan butiran integrasi yang perlu disediakan dan diuji dalam aplikasi anda sendiri; membaca senarai semak ini tidak mengesahkan kesediaan untuk pengeluaran.
 
-> **Kemas kini GA Foundry (2026-11-09):** Gunakan `azd >= 1.37.0` dan bundel `microsoft.foundry` 1.0 yang tersedia secara am untuk aliran kerja Foundry; penilaian dipasang secara berasingan. Lihat [skop pelepasan dan migrasi](production-ai-practices.md#recent-release-changes-and-fixes) serta [contoh saluran pengesahan](production-ai-practices.md#cicd-pipeline-configuration). Ini adalah semakan dokumentasi, bukan pengesahan penyebaran langsung atau status GA menyeluruh untuk ciri pratonton pilihan.
+> **Kemas kini Foundry GA (2026-11-09):** Gunakan `azd >= 1.37.0` serta `microsoft.foundry` himpunan 1.0 yang tersedia secara umum untuk aliran kerja Foundry; penilaian dipasang secara berasingan. Lihat [skop keluaran dan penghijrahan](production-ai-practices.md#recent-release-changes-and-fixes) serta [contoh saluran paip yang disahkan](production-ai-practices.md#cicd-pipeline-configuration). Ini ialah semakan dokumentasi, bukannya pengesahan penggunaan langsung atau status GA menyeluruh bagi ciri pratonton pilihan.
+
+> **Bukti sampel (2026-12-10):** Lihat [rekod pengesahan azd 1.40.2](../../examples/VALIDATION.md)
+> untuk semakan aplikasi langsung yang khusus dan jurang yang masih ada. Semakan tersebut tidak
+> membuktikan kesediaan untuk pengeluaran, daya tahan atau penggunaan corak yang dibincangkan di sini.
 
 ## Objektif Pembelajaran
 
-Dengan menyiapkan bab ini, anda akan:
-- Menyebarkan aplikasi tahan lasak pelbagai rantau
+Dengan melengkapkan bab ini, anda akan dapat:
+- Menggunakan aplikasi tahan lasak berbilang rantau
 - Melaksanakan corak keselamatan perusahaan
-- Mengkonfigurasi pemantauan komprehensif
+- Mengkonfigurasi pemantauan menyeluruh
 - Mengoptimumkan kos pada skala besar
-- Menyediakan saluran CI/CD dengan AZD
+- Menyediakan saluran paip CI/CD dengan AZD
 
 ---
 
@@ -27,25 +31,25 @@ Dengan menyiapkan bab ini, anda akan:
 
 | # | Pelajaran | Penerangan | Masa |
 |---|--------|-------------|------|
-| 1 | [Amalan AI Pengeluaran](production-ai-practices.md) | Corak penyebaran perusahaan | 90 min |
+| 1 | [Amalan AI Pengeluaran](production-ai-practices.md) | Corak penggunaan perusahaan | 90 minit |
 
 ---
 
 ## 🚀 Senarai Semak Pengeluaran
 
-- [ ] Penyebaran pelbagai rantau untuk ketahanan
+- [ ] Penggunaan berbilang rantau untuk daya tahan
 - [ ] Identiti terurus untuk pengesahan (tanpa kunci)
 - [ ] Application Insights untuk pemantauan
-- [ ] Bajet kos dan amaran dikonfigurasikan
+- [ ] Belanjawan kos dan amaran dikonfigurasikan
 - [ ] Pengimbasan keselamatan diaktifkan
-- [ ] Integrasi saluran CI/CD
+- [ ] CI/Integrasi saluran paip CD
 - [ ] Pelan pemulihan bencana
 
 ---
 
 ## 🏗️ Corak Seni Bina
 
-### Corak 1: AI Mikroskhidmat
+### Corak 1: AI Perkhidmatan Mikro
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Corak 2: AI Berpandukan Acara
+### Corak 2: AI Dipacu Peristiwa
 
 ```mermaid
 graph LR
@@ -87,16 +91,16 @@ properties: {
 
 | Strategi | Kekangan Utama |
 |----------|---------|
-| Skala ke sifar (Aplikasi Kontena) | Memerlukan pencetus yang sesuai; perkhidmatan lain masih mengenakan kos |
-| Gunakan tahap penggunaan untuk pembangunan | Bandingkan harga perkhidmatan yang dipilih dan beban kerja |
-| Skala berjadual | Skala melalui infrastruktur/automasi yang disokong |
-| Tempahan/kapasiti yang disediakan | Hanya apabila disokong; komitmen boleh meningkatkan kos tidak aktif |
+| Skala kepada sifar (Container Apps) | Memerlukan pencetus yang sesuai; perkhidmatan lain masih dikenakan kos |
+| Gunakan peringkat penggunaan untuk pembangunan | Bandingkan harga perkhidmatan terpilih dan beban kerja |
+| Penskalaan berjadual | Skala melalui infrastruktur yang disokong/automasi |
+| Tempahan/kapasiti yang diperuntukkan | Hanya apabila disokong; komitmen boleh meningkatkan kos masa melahu |
 
-Gunakan [corak sumber bajet lengkap](production-ai-practices.md#2-cost-monitoring-and-budgets) dengan tarikh mula sah, skop pengebilan, penerima, dan kebenaran. Bajet menghantar amaran; ia tidak mengehadkan perbelanjaan. Penjimatan bergantung pada penggunaan yang diukur dan tidak dijamin peratusannya.
+Gunakan [corak sumber belanjawan lengkap](production-ai-practices.md#2-cost-monitoring-and-budgets) dengan tarikh mula, skop pengebilan, penerima dan kebenaran yang sah. Belanjawan menghantar amaran; ia tidak mengehadkan perbelanjaan. Penjimatan bergantung pada penggunaan yang diukur dan peratusan penjimatan tidak dijamin.
 
 ---
 
-## 📊 Pengaturan Pemantauan
+## 📊 Persediaan Pemantauan
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,7 +120,7 @@ az monitor metrics list --resource <resource-id>
 | Arah | Bab |
 |-----------|---------|
 | **Sebelumnya** | [Bab 7: Penyelesaian Masalah](../chapter-07-troubleshooting/README.md) |
-| **Kursus Lengkap** | [Laman Utama Kursus](../../README.md) |
+| **Kursus Selesai** | [Laman Utama Kursus](../../README.md) |
 
 ---
 
@@ -124,8 +128,8 @@ az monitor metrics list --resource <resource-id>
 
 - [Panduan Ejen AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Penyelesaian Pelbagai Ejen](../chapter-05-multi-agent/README.md)
-- [Contoh Mikroskhidmat](../../examples/microservices/README.md)
+- [Penyelesaian Berbilang Ejen](../chapter-05-multi-agent/README.md)
+- [Contoh Perkhidmatan Mikro](../../examples/microservices/README.md)
 
 ---
 

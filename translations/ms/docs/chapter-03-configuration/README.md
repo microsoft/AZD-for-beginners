@@ -1,20 +1,22 @@
 # Bab 3: Konfigurasi & Pengesahan
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 90-150 minit termasuk amalan integrasi | **⭐ Kerumitan**: Pertengahan
+**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 90–150 minit termasuk latihan integrasi | **⭐ Tahap Kesukaran**: Pertengahan
 
 ---
 
 ## Gambaran Keseluruhan
 
-Bab ini merangkumi konfigurasi persekitaran, corak pengesahan, dan amalan keselamatan terbaik untuk penyebaran Azure Developer CLI.
+Bab ini merangkumi konfigurasi persekitaran, corak pengesahan dan amalan terbaik keselamatan untuk penggunaan Azure Developer CLI.
 
-> Sasaran semakan arahan dan konfigurasi: `azd 1.37.2` (November 2026). Penyediaan Azure langsung tidak dijalankan semasa semakan.
+> **Skop semakan:** Perintah bab ini telah disemak berdasarkan `azd 1.37.2` pada bulan November.
+> Pengesahan sampel Disember yang berasingan [Pengesahan sampel Disember](../../examples/VALIDATION.md) menggunakan
+> `azd 1.40.2` dan merangkumi pemeriksaan Azure langsung terpilih, bukannya setiap cebisan pelajaran.
 
 ## Objektif Pembelajaran
 
-Dengan menyelesaikan bab ini, anda akan:
+Dengan melengkapkan bab ini, anda akan dapat:
 - Menguasai hierarki konfigurasi AZD
-- Mengurus beberapa persekitaran (dev, staging, prod)
+- Mengurus berbilang persekitaran (pembangunan, pementasan, produksi)
 - Melaksanakan pengesahan selamat dengan identiti terurus
 - Mengkonfigurasi tetapan khusus persekitaran
 
@@ -23,15 +25,15 @@ Dengan menyelesaikan bab ini, anda akan:
 ## 📚 Pelajaran
 
 | # | Pelajaran | Penerangan | Masa |
-|---|----------|------------|------|
-| 1 | [Panduan Konfigurasi](configuration.md) | Penyediaan dan pengurusan persekitaran | 30 minit |
+|---|--------|-------------|------|
+| 1 | [Panduan Konfigurasi](configuration.md) | Persediaan dan pengurusan persekitaran | 30 minit |
 | 2 | [Pengesahan & Keselamatan](authsecurity.md) | Corak identiti terurus dan RBAC | 30 minit |
 
 ---
 
-## 🚀 Mula Cepat
+## 🚀 Mula Pantas
 
-Jalankan dari akar aplikasi **azd yang sudah diinisialisasi**, bukan repositori kursus. Gunakan nama persekitaran yang belum digunakan jika ini sudah wujud.
+Jalankan dari direktori akar bagi aplikasi **azd yang telah dimulakan**, dan bukannya repositori kursus. Gunakan nama persekitaran yang belum digunakan jika nama ini sudah wujud.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` adalah ilustrasi: ia hanya menjejaskan infrastruktur jika templat anda secara eksplisit menggunakannya. Nilai `azd env set` biasa disimpan secara tempatan dalam teks tulen; ia bukan simpanan rahsia yang selamat.
+`SKU_NAME` hanya bersifat ilustrasi: ia hanya mempengaruhi infrastruktur jika templat anda menggunakannya secara jelas. Nilai biasa `azd env set` disimpan secara setempat dalam teks biasa; nilai tersebut bukan storan rahsia yang selamat.
 
 ---
 
 ## 🔧 Hierarki Konfigurasi
 
-Kekalkan tiga permukaan konfigurasi yang berbeza berasingan: keutamaan global (`azd config`), struktur projek (`azure.yaml`), dan nilai per persekitaran (`azd env`). Bendera hanya menggantikan tetapan yang mereka sokong; tidak ada lapisan sejagat pembolehubah persekitaran sewenang-wenangnya ke atas `azure.yaml` atau Bicep.
+Asingkan tiga aspek konfigurasi yang berbeza: keutamaan global (`azd config`), struktur projek (`azure.yaml`), dan nilai bagi setiap persekitaran (`azd env`). Bendera hanya mengatasi tetapan yang disokongnya; tiada tindanan sejagat bagi pemboleh ubah persekitaran sewenang-wenangnya kepada `azure.yaml` atau Bicep.
 
 ---
 
@@ -85,7 +87,7 @@ az login
 ## 🔗 Navigasi
 
 | Arah | Bab |
-|-------|-----|
+|-----------|---------|
 | **Sebelumnya** | [Bab 2: Pembangunan AI](../chapter-02-ai-development/README.md) |
 | **Seterusnya** | [Bab 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
 
@@ -93,7 +95,7 @@ az login
 
 ## 📖 Sumber Berkaitan
 
-- [Pemeriksaan Pra-Penyebaran](../chapter-06-pre-deployment/README.md)
+- [Pemeriksaan Sebelum Penggunaan](../chapter-06-pre-deployment/README.md)
 - [Penyelesaian Masalah](../chapter-07-troubleshooting/common-issues.md)
 
 ---

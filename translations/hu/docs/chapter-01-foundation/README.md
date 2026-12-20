@@ -1,22 +1,24 @@
-# 1. fejezet: Alapok & Gyors kezdés
+# 1. fejezet: Alapok és gyors kezdés
 
-**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱️ Időtartam**: 75-120 perc az első telepítéssel együtt; további gyakorlatok hosszabbak | **⭐ Nehézségi szint**: Kezdő
+**📚 Kurzus**: [AZD kezdőknek](../../README.md) | **⏱Időtartam**: 75–120 perc az első telepítéssel együtt; a további gyakorlatok több időt vesznek igénybe | **⭐ Nehézség**: Kezdő
 
 ---
 
 ## Áttekintés
 
-Ez a fejezet bemutatja az Azure Developer CLI (azd) alapjait. Megtanulod az alapfogalmakat, telepíted az eszközöket és telepíted első alkalmazásodat az Azure-ra.
+Ez a fejezet bemutatja az Azure Developer CLI (azd) alapjait. Megismered az alapfogalmakat, telepíted az eszközöket, és üzembe helyezed az első alkalmazásodat az Azure-ban.
 
-> Parancs- és konfigurációfelülvizsgálat célpont: `azd 1.37.2` (2026. november). Az élő Azure-provízió nem futott a felülvizsgálat során.
+> **Az ellenőrzés hatóköre:** A fejezet parancsait a következők alapján ellenőriztük: `azd 1.37.2` novemberben.
+> A különálló [decemberi mintavalidálás](../../examples/VALIDATION.md) a következőt használja:
+> `azd 1.40.2` és válogatott, éles Azure-ellenőrzéseket tartalmaz, nem minden lecke minden részletét.
 
 ## Tanulási célok
 
-A fejezet elvégzése után:
-- Megérted, mi az Azure Developer CLI és miben különbözik az Azure CLI-től
-- Telepíted és beállítod az AZD-t a platformodon
-- Az első alkalmazásodat az Azure-ra telepíted az `azd up` segítségével
-- Erőforrásokat törölsz az `azd down` használatával
+A fejezet elvégzésével képes leszel:
+- Megérteni, mi az Azure Developer CLI, és miben különbözik az Azure CLI-től
+- Telepíteni és konfigurálni az AZD-t a platformodon
+- Üzembe helyezni az első alkalmazásodat az Azure-ban a következővel: `azd up`
+- Eltávolítani az erőforrásokat a következővel: `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ A fejezet elvégzése után:
 
 | # | Lecke | Leírás | Idő |
 |---|--------|-------------|------|
-| 1 | [AZD alapok](azd-basics.md) | Alapfogalmak, terminológia és projektstruktúra | 15 perc |
-| 2 | [Telepítés & Beállítás](installation.md) | Platform specifikus telepítési útmutatók | 10 perc |
-| 3 | [Az első projekted](first-project.md) | Gyakorlati feladat: Webalkalmazás telepítése Azure-ra | 20 perc |
-| 4 | [Hoztam egy saját appot](bring-your-own-app.md) | Az azd hozzáadása egy már meglévő projekthez | 15 perc |
-| 5 | [Fejlesztői konténerek & Codespaces](dev-containers.md) | Reprodukálható azd környezetek fejlesztői konténerekkel | 15 perc |
+| 1 | [Az AZD alapjai](azd-basics.md) | Alapfogalmak, terminológia és a projekt felépítése | 15 perc |
+| 2 | [Telepítés és beállítás](installation.md) | Platformonkénti telepítési útmutatók | 10 perc |
+| 3 | [Az első projekted](first-project.md) | Gyakorlat: webalkalmazás üzembe helyezése az Azure-ban | 20 perc |
+| 4 | [Saját alkalmazás használata](bring-your-own-app.md) | Az azd hozzáadása egy már meglévő projekthez | 15 perc |
+| 5 | [Fejlesztői konténerek és Codespaces](dev-containers.md) | Reprodukálható azd-környezetek fejlesztői konténerekkel | 15 perc |
 
 ---
 
-## ✅ Innen kezd: Rendszered ellenőrzése
+## ✅ Kezdés: a beállítás ellenőrzése
 
-Mielőtt elkezdenéd, győződj meg róla, hogy a helyi géped készen áll az 1. fejezet sablonjára:
+Mielőtt elkezded, ellenőrizd, hogy a helyi géped készen áll-e az 1. fejezet sablonjának használatára:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Mielőtt elkezdenéd, győződj meg róla, hogy a helyi géped készen áll az 1
 bash ./validate-setup.sh
 ```
 
-Ha a szkript hiányzó eszközökről jelez, orvosold azokat először, majd folytasd a fejezettel.
+Ha a szkript hiányzó eszközöket jelez, előbb telepítsd azokat, majd folytasd a fejezettel.
 
 ---
 
 ## 🚀 Gyors kezdés
+
+Futtasd ezeket a Bash-parancsokat a Docker futtatása közben, a tároló gyökérkönyvtárából. Használd a
+karbantartott helyi Flask-mintát; a régebbi todo-sablonok archiválva vannak.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Elvárt állapotválasz: HTTP 200, amely tartalmazza ezt: `"status": "healthy"`. Kövesd a
+[minta útmutatóját](../../../../examples/container-app/simple-flask-api) a CRUD-ellenőrzésekhez.
+Ellenőrizd az erőforrások eltávolítását az Azure-ban; alapértelmezésként ne használj force vagy purge műveletet.
 
 ---
 
-## ✅ Siker kritériumok
+## ✅ Sikerkritériumok
 
-A fejezet elvégzése után képes leszel:
+A fejezet elvégzése után képesnek kell lenned a következőkre:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Irány | Fejezet |
 |-----------|---------|
-| **Következő** | [2. fejezet: AI-első fejlesztés](../chapter-02-ai-development/README.md) |
-| **Ugorj** | [3. fejezet: Konfiguráció](../chapter-03-configuration/README.md) |
+| **Következő** | [2. fejezet: AI-központú fejlesztés](../chapter-02-ai-development/README.md) |
+| **Ugrás ide:** | [3. fejezet: Konfiguráció](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Kapcsolódó források
 
-- [Parancs Gyorsútmutató](../../resources/cheat-sheet.md)
+- [Parancsok gyorsreferenciája](../../resources/cheat-sheet.md)
 - [GYIK](../../resources/faq.md)
-- [Fogalomtár](../../resources/glossary.md)
+- [Szójegyzék](../../resources/glossary.md)
 
 ---
 

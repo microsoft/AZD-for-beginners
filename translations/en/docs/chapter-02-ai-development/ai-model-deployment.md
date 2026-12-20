@@ -11,6 +11,12 @@ This guide provides comprehensive instructions for deploying AI models using AZD
 
 > **Release review (2026-11-04):** Related CLI changes were reviewed against `azd` `1.37.2`; model availability, versions, and quota remain region- and subscription-dependent. `azd deploy --timeout <seconds>` controls the service deployment window, not a guarantee of agent activation. See [current release notes and AI migration guidance](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
+> **Model refresh (2026-12-10):** The examples below use catalog-verified GA models,
+> not GPT-4.1 versions now labeled `Legacy`. Check lifecycle **and** SKU/quota before
+> each deployment; exclude legacy, deprecated, and retired versions. For a complete
+> passwordless project and current v1 client, use the
+> [local chat sample](../../examples/azure-openai-chat/README.md).
+
 ## Table of Contents
 
 - [Model Selection Strategy](#model-selection-strategy)
@@ -28,18 +34,25 @@ Choose the right model for your use case:
 
 Declare model deployments in Bicep (below), not in arbitrary `services.*.config.AZURE_OPENAI_MODELS` settings. AZD does not interpret such a setting as a list of model resources. A service's `project` points to application source, not its `infra/` directory.
 
-The examples use the published `gpt-4.1-mini` version **`2025-04-14`** and embedding version **`1`**. Confirm that the model version and deployment SKU are supported in your target region/account before provisioning.
+The examples use `gpt-5.4-mini` version **`2026-03-17`**, `gpt-6.1-sol` version
+**`2026-09-29`**, and embedding version **`1`**. They were listed as
+`GenerallyAvailable` in East US 2 at review time. Confirm each exact model version
+and deployment SKU in your region/account before provisioning.
 
 ### Model Capacity Planning
 
 | Model Type | Use Case | Illustrative Token Demand | Cost Considerations |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, Q&A | 10,000-50,000 TPM | Benchmark cost and quality for your workload |
-| gpt-4.1 | Complex tasks | 20,000-100,000 TPM | Evaluate quality gains against token cost |
+| gpt-5.4-mini | Chat, Q&A | 10,000-50,000 TPM | Benchmark cost and quality for your workload |
+| gpt-6.1-sol | Complex tasks | 20,000-100,000 TPM | Evaluate quality gains against token cost |
 | text-embedding-3-large | Search, RAG | 30,000-120,000 TPM | Account for ingestion as well as query traffic |
 | Whisper | Speech-to-text | Plan using audio duration and request limits | Do not apply a text-model TPM capacity formula |
 
-TPM means tokens per minute. For these Standard text deployments, ARM `sku.capacity` is in **1,000-TPM units**, not individual TPM (capacity `10` means 10,000 TPM). RPM-to-TPM ratios vary by model/deployment type; verify both limits against the [quota documentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). These ranges are examples, not sizing recommendations.
+TPM means tokens per minute. ARM `sku.capacity` uses **model/SKU-specific units**,
+not raw TPM. Do not assume one unit always means 1,000 TPM for a modern reasoning
+model. Verify both TPM-per-unit and RPM-per-unit against the
+[quota documentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+These ranges are illustrative demand, not sizing recommendations.
 
 ## AZD Configuration for AI Models
 
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -117,7 +130,7 @@ Configure your application environment:
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
@@ -135,7 +148,7 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
 Best for:
@@ -207,9 +220,9 @@ Track model versions in your application's configuration or IaC. This JSON is an
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -231,7 +244,7 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
@@ -246,16 +259,16 @@ param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -291,7 +304,9 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Expected output: `Required capacity: 9100 TPM`. With 1,000-TPM capacity units, round up to at least `10`, then verify model-specific RPM and service rate-limit estimation (including requested output budget). This token-demand estimate is not a guarantee against throttling.
+Expected output: `Required capacity: 9100 TPM`. Divide by the selected model/SKU's
+documented TPM-per-unit, round up, and verify RPM and service rate-limit estimation,
+including the requested output budget. This estimate does not guarantee no throttling.
 
 ### Auto-scaling Configuration
 
@@ -441,10 +456,14 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.

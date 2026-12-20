@@ -1,22 +1,25 @@
-# Chương 7: Khắc phục sự cố & Gỡ lỗi
+# Chương 7: Khắc phục sự cố và gỡ lỗi
 
-**📚 Khóa học**: [AZD Dành cho Người mới bắt đầu](../../README.md) | **⏱️ Thời lượng**: 1-1.5 giờ | **⭐ Độ phức tạp**: Trung cấp
+**📚 Khóa học**: [AZD For Beginners](../../README.md) | **⏱Thời lượng**: 1–1,5 giờ | **⭐ Độ phức tạp**: Trung cấp
 
 ---
 
 ## Tổng quan
 
-Chương này giúp bạn chẩn đoán và giải quyết các sự cố phổ biến khi làm việc với Azure Developer CLI. Từ lỗi triển khai đến các vấn đề riêng biệt về AI.
+Chương này giúp bạn chẩn đoán và khắc phục các sự cố thường gặp khi làm việc với Azure Developer CLI, từ lỗi triển khai đến các vấn đề riêng của AI.
 
-> Hướng dẫn lệnh được kiểm tra so với tham khảo `azd 1.37.2` đã phát hành. Việc triển khai trên đám mây không được thực thi. Thay thế tên và ID tài nguyên ví dụ trước khi sử dụng các lệnh.
+> **Phạm vi rà soát:** Hướng dẫn lệnh trong chương đã được đối chiếu với `azd 1.37.2`
+> vào tháng 11. Việc xác thực mẫu riêng vào tháng [12](../../examples/VALIDATION.md)
+> sử dụng `azd 1.40.2` và ghi nhận các lỗi cũng như giới hạn thực tế của dịch vụ.
+> Thay tên và ID tài nguyên ví dụ; không bao giờ công khai dữ liệu chẩn đoán thô, riêng tư.
 
 ## Mục tiêu học tập
 
-Sau khi hoàn thành chương này, bạn sẽ:
-- Chẩn đoán lỗi triển khai AZD thường gặp
-- Gỡ lỗi các vấn đề xác thực và quyền truy cập
-- Giải quyết các vấn đề kết nối dịch vụ AI
-- Sử dụng Cổng Azure và CLI để xử lý sự cố
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Chẩn đoán các lỗi triển khai AZD thường gặp
+- Gỡ lỗi xác thực và sự cố về quyền
+- Khắc phục sự cố kết nối dịch vụ AI
+- Sử dụng Azure Portal và CLI để khắc phục sự cố
 
 ---
 
@@ -24,15 +27,15 @@ Sau khi hoàn thành chương này, bạn sẽ:
 
 | # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Sự cố phổ biến](common-issues.md) | Các vấn đề thường gặp | 30 phút |
-| 2 | [Hướng dẫn Gỡ lỗi](debugging.md) | Chiến lược gỡ lỗi từng bước | 45 phút |
-| 3 | [Khắc phục sự cố AI](ai-troubleshooting.md) | Vấn đề riêng về AI | 30 phút |
+| 1 | [Sự cố thường gặp](common-issues.md) | Các vấn đề thường gặp | 30 phút |
+| 2 | [Hướng dẫn gỡ lỗi](debugging.md) | Các chiến lược gỡ lỗi từng bước | 45 phút |
+| 3 | [Khắc phục sự cố AI](ai-troubleshooting.md) | Các vấn đề riêng của AI | 30 phút |
 
 ---
 
-## 🚨 Sửa lỗi nhanh
+## 🚨 Khắc phục nhanh
 
-### Vấn đề xác thực
+### Sự cố xác thực
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Lỗi Provisioning
+### Lỗi cấp phát tài nguyên
 ```bash
 azd show
 azd monitor --logs
@@ -51,21 +54,21 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Xung đột tài nguyên
-Kiểm tra tài nguyên hiện có và lỗi triển khai trước. Không xóa môi trường dùng chung hoặc môi trường sản xuất để giải quyết xung đột tên. Với **môi trường dùng thử mới**, hãy sử dụng tên duy nhất:
+Trước tiên, hãy kiểm tra tài nguyên hiện có và lỗi triển khai. Đừng xóa môi trường dùng chung hoặc môi trường sản xuất để giải quyết xung đột tên. Với một **môi trường mới dùng một lần**, hãy dùng tên duy nhất:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Quá hạn mức
+### Vượt quá hạn mức
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Thay đổi `AZURE_LOCATION` không di chuyển tài nguyên hiện có và có thể gây ra xung đột vị trí khi triển khai lại.
+Việc thay đổi `AZURE_LOCATION` không di chuyển các tài nguyên hiện có và có thể gây ra xung đột vị trí khi triển khai lại.
 
 ---
 
@@ -77,12 +80,12 @@ Thay đổi `AZURE_LOCATION` không di chuyển tài nguyên hiện có và có 
 | `ResourceNotFound` | Thiếu tài nguyên | Kiểm tra tên tài nguyên |
 | `QuotaExceeded` | Giới hạn đăng ký | Yêu cầu tăng hạn mức |
 | `InvalidTemplate` | Lỗi cú pháp Bicep | `az bicep build` |
-| `Conflict` | Tài nguyên tồn tại | Dùng tên mới hoặc xóa đi |
-| `Forbidden` | Quyền không đủ | Kiểm tra vai trò RBAC |
+| `Conflict` | Tài nguyên đã tồn tại | Dùng tên mới hoặc xóa tài nguyên |
+| `Forbidden` | Không đủ quyền | Kiểm tra vai trò RBAC |
 
 ---
 
-## 🔄 Đặt lại và Khôi phục
+## 🔄 Đặt lại và khôi phục
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Việc đặt lại cứng sẽ xóa dữ liệu và có thể thay đổi điểm cuối. Sao lưu trước và xem lại các lời nhắc xóa tương tác. `--force --purge` chỉ phù hợp cho môi trường dùng thử khi dự định xóa không thể phục hồi.
+Việc đặt lại hoàn toàn sẽ xóa dữ liệu và có thể thay đổi các điểm cuối. Hãy sao lưu trước và xem kỹ các lời nhắc xác nhận xóa. `--force --purge` chỉ phù hợp với môi trường dùng một lần khi bạn chủ ý thực hiện thao tác xóa không thể hoàn tác.
 
 ---
 
@@ -101,16 +104,16 @@ Việc đặt lại cứng sẽ xóa dữ liệu và có thể thay đổi đi�
 
 | Hướng | Chương |
 |-----------|---------|
-| **Trước** | [Chương 6: Trước Triển khai](../chapter-06-pre-deployment/README.md) |
-| **Tiếp** | [Chương 8: Sản xuất](../chapter-08-production/README.md) |
+| **Trước** | [Chương 6: Trước khi triển khai](../chapter-06-pre-deployment/README.md) |
+| **Tiếp theo** | [Chương 8: Sản xuất](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Tài nguyên liên quan
 
-- [Kiểm tra trước triển khai](../chapter-06-pre-deployment/preflight-checks.md)
+- [Kiểm tra trước khi triển khai](../chapter-06-pre-deployment/preflight-checks.md)
 - [Hướng dẫn cấu hình](../chapter-03-configuration/configuration.md)
-- [Sự cố AZD trên GitHub](https://github.com/Azure/azure-dev/issues)
+- [Các vấn đề AZD trên GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 

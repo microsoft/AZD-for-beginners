@@ -1,42 +1,42 @@
 # Dev Containers & GitHub Codespaces cho azd
 
-**Điều hướng Chương:**
-- **📚 Trang Khóa Học**: [AZD Cho Người Mới Bắt Đầu](../../README.md)
-- **📖 Chương Hiện Tại**: Chương 1 - Nền Tảng & Khởi Đầu Nhanh
-- **⬅️ Trước**: [Mang Ứng Dụng Của Bạn](bring-your-own-app.md)
-- **🚀 Chương Tiếp Theo**: [Chương 2: Phát Triển Ưu Tiên AI](../chapter-02-ai-development/README.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD For Beginners](../../README.md)
+- **📖 Chương hiện tại**: Chương 1 - Nền tảng & Bắt đầu nhanh
+- **⬅️ Trước**: [Mang ứng dụng của riêng bạn](bring-your-own-app.md)
+- **🚀 Tiếp theo**: [Chương 2: Phát triển ưu tiên AI](../chapter-02-ai-development/README.md)
 
-> Mục tiêu đánh giá lệnh và cấu hình: `azd 1.37.2` (Tháng 11 năm 2026). Việc xây dựng container và triển khai Azure không được thực hiện trong phần đánh giá này.
+> Mục tiêu rà soát lệnh và cấu hình: `azd 1.37.2` (tháng 11 năm 2026). Quá trình tạo container và triển khai lên Azure không được thực hiện trong đợt rà soát này.
 
 ## Giới thiệu
 
-Cài đặt azd, runtime ngôn ngữ phù hợp, Docker, và Azure CLI trên mỗi máy là một công việc vất vả — và đó là lý do số một khiến một hướng dẫn "hoạt động trên máy tôi" lại không thành công với người khác. Một **dev container** giải quyết vấn đề này bằng cách mô tả toàn bộ công cụ của bạn trong một tệp. Bất kỳ ai mở dự án trong VS Code hoặc GitHub Codespaces sẽ có cùng một môi trường chính xác, với azd đã được cài sẵn. Bài học này sẽ hướng dẫn bạn cách thêm một dev container.
+Cài đặt azd, môi trường chạy ngôn ngữ phù hợp, Docker và Azure CLI trên mọi máy là một việc tốn công—và đây là lý do hàng đầu khiến một hướng dẫn “chạy được trên máy tôi” lại thất bại với người khác. Một **dev container** giải quyết vấn đề này bằng cách mô tả toàn bộ bộ công cụ của bạn trong một tệp. Bất kỳ ai mở dự án trong VS Code hoặc GitHub Codespaces đều có cùng một môi trường chính xác, với azd đã được cài đặt sẵn. Bài học này hướng dẫn bạn cách thêm một dev container.
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn sẽ:
-- Hiểu dev container là gì và tại sao nó giúp ích với azd
-- Thêm một `.devcontainer/devcontainer.json` tối thiểu vào một dự án
-- Bao gồm azd, Azure CLI, và Docker qua các *tính năng* của Dev Container
+Sau khi hoàn thành bài học này, bạn sẽ có thể:
+- Hiểu dev container là gì và vì sao nó hữu ích khi dùng azd
+- Thêm một `.devcontainer/devcontainer.json` vào dự án
+- Đưa azd, Azure CLI và Docker vào qua các *tính năng Dev Container*
 - Mở dự án trong GitHub Codespaces hoặc VS Code
 
 ## Kết quả học tập
 
-Sau khi hoàn thành bài học, bạn có thể:
-- Viết một `devcontainer.json` cho dự án azd
-- Thêm azd và công cụ Azure mà không cần cài đặt thủ công
-- Chạy `azd up` từ bên trong container hoặc Codespace
+Sau khi hoàn thành bài học này, bạn sẽ có thể:
+- Tạo một `devcontainer.json` cho dự án azd
+- Thêm azd và các công cụ Azure mà không cần cài đặt thủ công
+- Chạy `azd up` bên trong container hoặc Codespace
 
 ---
 
 ## Dev Container là gì?
 
-Dev container là một môi trường phát triển dựa trên Docker được định nghĩa qua một tệp `.devcontainer/devcontainer.json` trong kho lưu trữ của bạn. Khi mở dự án:
+Dev container là môi trường phát triển dựa trên Docker, được định nghĩa bằng một tệp `.devcontainer/devcontainer.json` trong kho lưu trữ của bạn. Khi bạn mở dự án:
 
-- **VS Code** (với tiện ích mở rộng Dev Containers) sẽ xây dựng container và gắn kết với nó.
-- **GitHub Codespaces** xây dựng cùng một container trên đám mây và cung cấp cho bạn một trình chỉnh sửa trên trình duyệt.
+- **VS Code** (có phần mở rộng Dev Containers) sẽ tạo container và kết nối vào đó.
+- **GitHub Codespaces** sẽ tạo cùng container đó trên đám mây và cung cấp cho bạn trình soạn thảo trên trình duyệt.
 
-Dù theo cách nào, mỗi cộng tác viên đều nhận được công cụ giống hệt nhau — không cần phải xử lý "bạn có cài azd không?".
+Dù theo cách nào, mọi người đóng góp đều có các công cụ giống hệt nhau—không cần khắc phục sự cố kiểu “bạn đã cài azd chưa?”.
 
 ```mermaid
 graph LR
@@ -58,7 +58,7 @@ Tạo `.devcontainer/devcontainer.json` ở thư mục gốc của dự án:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Tạo `.devcontainer/devcontainer.json` ở thư mục gốc của dự án:
 }
 ```
 
-Mỗi phần có chức năng:
+Chức năng của từng phần:
 
 | Khóa | Mục đích |
-|-----|-----------|
-| `image` | Hệ điều hành nền tảng cho container |
-| `features` | Các trình cài đặt dựng sẵn — ở đây: Azure CLI, **azd**, Docker, và Node.js |
-| `customizations.vscode.extensions` | Tự động cài đặt các phần mở rộng azd và Bicep cho VS Code |
-| `forwardPorts` | Mở cổng ứng dụng của bạn đến trình duyệt |
-| `postCreateCommand` | Chạy một lần sau khi xây dựng container (ở đây, một kiểm tra tính hợp lý) |
+|-----|---------|
+| `image` | Hệ điều hành cơ sở cho container |
+| `features` | Các trình cài đặt dựng sẵn—ở đây gồm: Azure CLI, **azd**, Docker và Node.js |
+| `customizations.vscode.extensions` | Tự động cài đặt các phần mở rộng VS Code cho azd và Bicep |
+| `forwardPorts` | Đưa cổng của ứng dụng ra trình duyệt |
+| `postCreateCommand` | Chạy một lần sau khi tạo container (ở đây là bước kiểm tra sơ bộ) |
 
-> Phiên bản tính năng (`azd:0`) và phiên bản CLI được cài đặt khác nhau. Đặt tùy chọn `version` của tính năng là `"1.37.2"` để khóa phiên bản CLI; không dùng phiên bản CLI như thẻ tính năng.
+> Phiên bản tính năng (`azd:0`) và phiên bản CLI đã cài đặt là hai thứ khác nhau. Đặt tùy chọn `version` của tính năng thành `"1.40.2"` để ghim phiên bản CLI; không dùng phiên bản CLI làm thẻ tính năng. Bản ghim này được cập nhật vào ngày 10 tháng 12 năm 2026; nội dung rà soát tháng 11 ở trên vẫn phản ánh mốc lịch sử.
+
+Kho lưu trữ khóa học sử dụng môi trường phát triển/dựa trên Debian Bookworm với Python 3.15
+và Node.js 26 LTS. Các image ứng dụng đã được kiểm tra riêng;
+điều này không chứng nhận một bản dựng tính năng Codespaces hoặc Dev Containers hoàn chỉnh.
 
 ---
 
-## Bước 2: Khớp tính năng với ngôn ngữ ứng dụng của bạn
+## Bước 2: Khớp tính năng với ngôn ngữ của ứng dụng
 
-Thay thế tính năng `node` cho bất kỳ ngôn ngữ nào ứng dụng bạn sử dụng:
+Thay tính năng `node` bằng tính năng phù hợp với ứng dụng của bạn:
 
 ```jsonc
 // Python project
@@ -107,70 +111,83 @@ Thay thế tính năng `node` cho bất kỳ ngôn ngữ nào ứng dụng bạn
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Giữ `docker-in-docker` khi xây dựng ảnh tại chỗ. Xây dựng ACR từ xa đã cấu hình (`docker.remoteBuild: true`) là lựa chọn thay thế; chỉ loại máy chủ không luôn yêu cầu Docker cục bộ.
+Giữ `docker-in-docker` khi tạo image cục bộ. Việc tạo image ACR từ xa đã cấu hình (`docker.remoteBuild: true`) là một lựa chọn khác; chỉ riêng loại máy chủ không phải lúc nào cũng yêu cầu Docker cục bộ.
 
 ---
 
-## Bước 3: Mở nó lên
+## Bước 3: Mở dự án
 
 **Trong VS Code:**
-1. Cài đặt tiện ích mở rộng **Dev Containers**.
+1. Cài đặt phần mở rộng **Dev Containers** .
 2. Mở thư mục dự án.
-3. Bấm **Mở lại trong Container** khi được hỏi (hoặc chạy *Dev Containers: Reopen in Container*).
+3. Nhấp vào **Mở lại trong Container** khi được nhắc (hoặc chạy *Dev Containers: Mở lại trong Container*).
 
 **Trong GitHub Codespaces:**
-1. Đẩy repo lên GitHub.
-2. Bấm **Code → Codespaces → Tạo codespace trên main**.
-3. Đợi container được xây dựng — azd đã sẵn sàng trong terminal.
+1. Đẩy kho lưu trữ lên GitHub.
+2. Nhấp vào **Code → Codespaces → Tạo codespace trên main**.
+3. Chờ container được tạo—azd đã sẵn sàng trong terminal.
+
+Nếu lệnh sau khi tạo của kho lưu trữ không thể tải các gói Python xuống do
+lỗi bắt tay TLS, trước tiên hãy kiểm tra mạng và hướng dẫn của tổ chức bạn.
+Nếu bạn tin cậy và được phép sử dụng máy nhân bản PyPI công khai của Tsinghua, bạn có thể
+thử chạy lại lệnh một lần trong terminal của container mà không thay đổi cấu hình
+container:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Thao tác này gửi các yêu cầu gói đến máy nhân bản của bên thứ ba đó và giữ nguyên
+việc xác minh TLS. Đây là giải pháp tạm thời tùy chọn, không phải yêu cầu bắt buộc.
 
 ---
 
-## Bước 4: Triển khai từ bên trong Container
+## Bước 4: Triển khai từ bên trong container
 
-Container đã cài sẵn azd, vì vậy quy trình thông thường sẽ hoạt động:
+azd được cài đặt sẵn trong container, vì vậy quy trình thông thường sẽ hoạt động ngay:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Tại sao `--use-device-code`?** Trong container hoặc Codespace từ xa không có trình duyệt cục bộ để chuyển hướng, nên đăng nhập bằng code thiết bị là cách đáng tin cậy. Bạn sẽ dán mã vào tab trình duyệt để hoàn tất đăng nhập.
+> **Vì sao `--use-device-code`?** Trong container từ xa hoặc Codespace không có trình duyệt cục bộ để chuyển hướng đến, nên đăng nhập bằng mã thiết bị là cách đáng tin cậy. Bạn sẽ dán một mã vào tab trình duyệt để hoàn tất đăng nhập.
 
 ---
 
-## Những lỗi phổ biến
+## Các vấn đề thường gặp
 
-| Lỗi | Cách sửa |
-|-------|---------|
-| `azd up` không thể xây hình ảnh | Thêm tính năng `docker-in-docker` |
-| Đăng nhập trình duyệt bị treo trong Codespaces | Dùng `azd auth login --use-device-code` |
-| Công cụ khác nhau giữa các đồng đội | Khóa CLI thông qua tùy chọn `version` của tính năng azd và khóa runtime ngôn ngữ |
-| Không truy cập được ứng dụng trong trình duyệt | Thêm cổng vào `forwardPorts` |
+| Vấn đề | Cách khắc phục |
+|---------|-----|
+| `azd up` không thể tạo image | Thêm tính năng `docker-in-docker` feature |
+| Đăng nhập bằng trình duyệt bị treo trong Codespaces | Sử dụng `azd auth login --use-device-code` |
+| Công cụ giữa các thành viên không giống nhau | Ghim CLI thông qua tùy chọn `version` của tính năng azd và ghim các môi trường chạy ngôn ngữ |
+| Không thể truy cập ứng dụng trong trình duyệt | Thêm cổng vào `forwardPorts` |
 
 ---
 
 ## Tóm tắt
 
-- Một dev container làm cho chuỗi công cụ azd của bạn có thể tái tạo cho mọi người.
-- Thêm azd, Azure CLI, và Docker qua các *tính năng* của Dev Container.
-- Khớp tính năng ngôn ngữ với ứng dụng và giữ `docker-in-docker` cho các máy chủ container.
-- Sử dụng đăng nhập code thiết bị khi chạy trong Codespaces.
+- Dev container giúp mọi người tái tạo nhất quán bộ công cụ azd của bạn.
+- Thêm azd, Azure CLI và Docker thông qua các *tính năng Dev Container*.
+- Chọn tính năng ngôn ngữ phù hợp với ứng dụng và giữ nguyên `docker-in-docker` cho các máy chủ container.
+- Dùng đăng nhập bằng mã thiết bị khi chạy bên trong Codespaces.
 
 ---
 
 ## 🔗 Điều hướng
 
 | Hướng | Tài nguyên |
-|-------|----------|
-| **Trước** | [Mang Ứng Dụng Của Bạn](bring-your-own-app.md) |
-| **Trang Chương** | [Chương 1: Nền Tảng & Khởi Đầu Nhanh](README.md) |
-| **Chương Tiếp Theo** | [Chương 2: Phát Triển Ưu Tiên AI](../chapter-02-ai-development/README.md) |
+|-----------|----------|
+| **Trước** | [Mang ứng dụng của riêng bạn](bring-your-own-app.md) |
+| **Trang chủ chương** | [Chương 1: Nền tảng & Bắt đầu nhanh](README.md) |
+| **Chương tiếp theo** | [Chương 2: Phát triển ưu tiên AI](../chapter-02-ai-development/README.md) |
 
 ## 📖 Tài nguyên liên quan
 
 - [Cài đặt & Thiết lập](installation.md)
-- [Bảng tổng hợp lệnh](../../resources/cheat-sheet.md)
-- [Đặc tả chính thức Dev Containers](https://containers.dev/)
+- [Bảng tham khảo lệnh](../../resources/cheat-sheet.md)
+- [Đặc tả Dev Containers chính thức](https://containers.dev/)
 - [Tính năng Dev Container của azd](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---

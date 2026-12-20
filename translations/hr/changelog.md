@@ -1,78 +1,100 @@
-# Dnevnik promjena - AZD za početnike
+# Zapisnik promjena – AZD For Beginners
 
 ## Uvod
 
-Ovaj dnevnik promjena dokumentira sve značajne promjene, ažuriranja i poboljšanja u spremištu AZD za početnike. Pratimo principe semantičkog verzioniranja i održavamo ovaj zapis kako bismo korisnicima pomogli razumjeti što se promijenilo između verzija.
+Ovaj zapisnik promjena dokumentira sve značajne promjene, ažuriranja i poboljšanja repozitorija AZD For Beginners. Pridržavamo se načela semantičkog verzioniranja i vodimo ovaj zapis kako bismo korisnicima pomogli razumjeti što se promijenilo između verzija.
 
 ## Ciljevi učenja
 
-Pregledom ovog dnevnika promjena moći ćete:
-- Ostati informirani o novim značajkama i dodacima sadržaja
-- Razumjeti poboljšanja postojeće dokumentacije
-- Pratiti ispravke grešaka i korekcije kako bi se osigurala točnost
-- Pratiti razvoj nastavnih materijala tijekom vremena
+Pregledom ovog zapisnika promjena moći ćete:
+- biti informirani o novim značajkama i dodanom sadržaju
+- razumjeti poboljšanja postojeće dokumentacije
+- pratiti ispravke pogrešaka kako biste bili sigurni u točnost sadržaja
+- pratiti razvoj materijala za učenje tijekom vremena
 
 ## Ishodi učenja
 
-Nakon pregleda zapisa dnevnika promjena, moći ćete:
-- Prepoznati novi sadržaj i dostupne resurse za učenje
-- Razumjeti koje su sekcije ažurirane ili poboljšane
-- Planirati svoj put učenja na temelju najnovijih materijala
-- Doprinositi povratnim informacijama i prijedlozima za buduća poboljšanja
+Nakon pregleda unosa u zapisniku promjena moći ćete:
+- prepoznati novi sadržaj i resurse dostupne za učenje
+- razumjeti koji su odjeljci ažurirani ili poboljšani
+- planirati svoj put učenja prema najnovijim materijalima
+- dati povratne informacije i prijedloge za buduća poboljšanja
 
 ## Povijest verzija
 
+### [Unreleased] - 2026-12-10
+
+#### Modernizacija i provjera uzorka
+- Zabilježen je azd **1.40.2**, trenutne ovisnosti lokalnih aplikacija i razlika između trenutačnog osnovnog izdanja i minimalne verzije paketa Foundry.
+- Modernizirane su četiri lokalne aplikacije i provjereno je njihovo dokumentirano ponašanje uz Azure: Flask CRUD, zahtjevi za gateway/proizvoda i korelirana telemetrija, trajnost SQL podataka uz ispravan upravljani identitet te razgovor bez lozinke s poviješću razgovora.
+- Ispravljeni su maloprodajni modeli/verzija/zadane vrijednosti SKU-a te dodan sintetički provjerivač zaključivanja na temelju Entra uz zaštitne mjere za dovršene odgovore, točne odgovore, oblik ugradnji, preusmjeravanja i privatne pogreške. Jedanaest regresijskih testova za maloprodaju pokreće se bez vjerodajnica za Azure u CI-ju dokumentacije.
+- Izrađena je cjelovita slika značajki dev-containera Bookworm te su ispravljeni problemi sa značajkama Dockera, neobaveznom instalacijom paketa Node i pakiranjem Azure CLI-ja.
+- Fiksirano je deset vanjskih repozitorija i dokumentirani su svi ishodi za 20 komponenti: četiri slike, dvije kompilacije C# API-ja i pet provjera izgradnje Java modula/uspješno je dovršeno; devet jedinica i dalje je blokirano.
+
+#### Dokumentacija i put učenja
+- Povezan je [zapis provjere uzorka](examples/VALIDATION.md) s početnih stranica tečaja i poglavlja, pri čemu su povijesni pregledi poglavlja odvojeni od novoprovjerenih uzoraka.
+- Ažurirani su [vodič za učenje](resources/study-guide.md) i kratki vodiči za početnike kako bi koristili održavani uzorak Flask umjesto arhiviranih predložaka popisa zadataka.
+- Razlikuju se pokrenjive lokalne aplikacije, rezervirana mjesta za maloprodaju, izgradnje vanjskog izvornog koda, zaključivanje modela i rad na spremnosti za produkciju.
+- Dokumentirano je pet zasebnih planova vanjske implementacije, isključivo sintetički ulazni podaci, provjera autentičnosti bez lozinke i jasno određena odgovornost za čišćenje.
+
+#### Ograničenja i privatnost
+- Potpuno dodjeljivanje maloprodajnih resursa u više regija i dalje je blokirano zbog ograničenja kapaciteta usluge i ograničenja na strani usluge tijekom dodjele resursa. Uspješno zaključivanje ugrađivanja za inventar/ne potvrđuje ispravnost cjelovite maloprodajne aplikacije.
+- Zadana radnja post-create dev-containera naišla je na TLS pogreške javnog PyPI-ja; izričito navedeni put zrcala s provjerenim certifikatom bio je uspješan. Nisu testirani privilegirano Docker-in-Docker okruženje ni interaktivno pokretanje u Codespacesu.
+- Vanjske provjere izgradnje koristile su čisti javno dostupan izvorni kod, a alternativni javni načini prijenosa paketa izričito su označeni; nisu korištene vanjske implementacije u oblaku, privatni podaci, pohranjeni API ključevi ni lozinke.
+- U javnim zapisima izostavljeni su privatni identifikatori računa i resursa/vrijednosti krajnjih točaka, ispisi okruženja, tokeni, izlazni podaci modela i vektori. Arhivirane reference i stariji unosi u zapisniku promjena ostaju povijesni i nisu aktualne preporuke za implementaciju.
+- Zasebno odobreno čišćenje maloprodajnih resursa dovršeno je, uz izričitu provjeru da grupa resursa ne postoji. Namjenska grupa Foundry za razgovor i dalje postoji i zadržana je; izvorne privremene grupe i neiskorištena zamjenska grupa ne postoje. Brisanje nije ponovno zatraženo i nije obrisan nijedan nepovezani resurs niti su trajno uklonjeni izbrisani resursi.
+
 ### [v3.25.0] - 2026-11-09
 
-#### Microsoft Foundry ekstenzija 1.0 je sada općenito dostupna
+#### Proširenje Microsoft Foundry 1.0 sada je općenito dostupno
 
-Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavljeno [5. studenog 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Tečaj sada uči objavljeni GA tijek rada, ne nadolazeće izdanje. Počnite s AZD **1.37.0 ili novijim** i `azd ext install microsoft.foundry`.
+Paket `microsoft.foundry` 1.0 je **dostupan i općenito dostupan**, prema najavi od [5. studenoga 2026.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Tečaj sada podučava objavljeni GA tijek rada, a ne buduće izdanje. Započnite s AZD-om **1.37.0 ili novijim** i `azd ext install microsoft.foundry`.
 
 #### Dostupno u ovom ažuriranju tečaja
-- Smjernice na engleskom koriste GA paket kao zadani put instalacije i objašnjavaju njegovih sedam neovisno verzioniranih glavnih ekstenzija.
-- [Prikaz hostiranog agenta](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) pokriva uzlazni Python Agent Framework Responses API primjer, trenutne uvjete, Python 3.13+, odabir novog/postojećeg projekta, ponovnu upotrebu modela i pregled `azure.yaml`.
-- Lokalno-u-oblak tijek rada pokriva testiranje Agent Inspector, troškove poziva modela podržane Azureom, daljinske izgradnje koda, implementiranu invokaciju, praćenje u oblaku, pregled implementacije, zapise i dijagnostiku.
-- Posebne smjernice za evaluaciju uključuju generiranje i pregled skupova podataka/rubrika, konfiguraciju imenovane evaluacije, registraciju resursa i inspekciju rezultata. Starije upute za evaluaciju/optimizaciju ostaju kao povijest migracije, a ne trenutna osnova izdanja.
-- Foundry CI/CD smjernice uključuju instalaciju ekstenzije runnera, autentificiranu implementaciju, pristup evaluacijskim resursima i eksplicitni kvalitetni prag.
-- Smjernice za čišćenje razlikuju novoizrađene i ponovno iskorištene Foundry projekte. Radionica povezuje na zasebnu GA vježbu bez zamjene specifičnih testova primjera.
-- Navigacija tečajem, ciljevi učenja, preduvjeti postavljanja, kratica, često postavljana pitanja i vodič za učenje odražavaju GA tijek rada. Generirani prijevodi nisu ručno uređivani.
+- Upute na engleskom jeziku koriste paket GA kao zadani način instalacije i objašnjavaju njegovih sedam neovisno verzioniranih osnovnih proširenja.
+- U [vodiču za hostirane agente](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) obrađuje se uzorak upstream Responses API-ja okvira Python Agent Framework, aktualni uv i Python 3.13+, odabir novog ili/postojećeg projekta, ponovna upotreba modela i pregled `azure.yaml`.
+- Tijek rada od lokalnog okruženja do oblaka obuhvaća testiranje pomoću Agent Inspectora, troškove poziva modela koji koriste Azure, izgradnje udaljenog koda, pozivanje implementiranih rješenja, praćenje u oblaku, pregled implementacije, zapisnike i dijagnostiku.
+- Odvojene upute za evaluaciju obuhvaćaju generiranje i pregled skupova podataka/rubrika, konfiguriranje imenovane evaluacije, registriranje resursa i pregled rezultata. Starije upute za optimizaciju evaluacije/ostaju povijest migracije, a ne temelj trenutačnog izdanja.
+- Upute za Foundry CI/CD obuhvaćaju instalaciju proširenja na izvođaču, implementaciju uz autentifikaciju, pristup resursima za evaluaciju/i izričit prag kvalitete.
+- Upute za čišćenje razlikuju novostvorene i ponovno upotrijebljene projekte Foundry. Radionica povezuje na zasebnu vježbu GA, a da pritom ne zamjenjuje testove specifične za uzorak.
+- Navigacija tečaja, ciljevi učenja, preduvjeti za postavljanje, kratki podsjetnik, česta pitanja i vodič za učenje odražavaju tijek rada GA. Generirani prijevodi ne uređuju se ručno.
 
 #### Opseg pregleda
-- Temeljeno na GA najavi, povezanom Microsoft Learn vodiču i uzlaznoj konfiguraciji primjera. Nije izvršeno uživo Azure provisioniranje, implementacija, pozivanje modela ili evaluacija.
-- GA paketa ne podrazumijeva GA za svaku opcionalnu značajku, neovisnu ekstenziju ili SDK, niti potvrđuje primjere za produkciju.
+- Temelji se na najavi GA, povezanim uputama Microsoft Learn i konfiguraciji uzorka upstream. Nije provedeno dodjeljivanje resursa u Azureu uživo, implementacija, pozivanje modela ni evaluacija.
+- Opća dostupnost paketa ne znači da su općenito dostupne sve neobavezne značajke, neovisna proširenja ili SDK-ovi, niti potvrđuje da su primjeri spremni za produkciju.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Ispravljeno
-- Popravljena navigacija tečaja na engleskom, premješteni putovi stranica, nedostajući sidreni linkovi i zastarjele vanjske reference, uključujući poveznicu na Poglavlje 2 u vodiču za proizvodni AI.
-- Pregledane trenutne smjernice u odnosu na objavljeni AZD 1.37.2, agente 1.0.0-beta.23 i evaluacije 1.0.0-beta.2. Dokumentiran poseban `azd ai eval` tijek rada i migracija konfiguracije optimizacije.
-- Ispravljene neprihvaćene CLI zastavice, granice autentifikacije, vodiči za običan tekst okoliša/tajni, infrastrukturna ažuriranja, konfiguracija modela i primjeri destruktivnog oporavka.
-- Osvježena radionica u odnosu na trenutni AI Agents primjer, uključujući stvarne hooks, ulazne konfiguracije, evaluacijske testove, red-teaming ulazne točke i promatranje.
-- Ispravljeni navodi o implementaciji primjera i popravljeni povezani problemi s aplikacijom/infrastrukturom/konfiguracijom. Materijali o arhitekturi maloprodaje jasno su odvojeni od potpune funkcionalne aplikacije.
-- Vraćena CodeQL jezična matrica, odabran podržani Node.js 24 za razvojni kontejner i uvedeni validatori postavljanja koji prijavljuju neuspješne verzijske naredbe.
+- Popravljeni su navigacija tečaja na engleskom jeziku, putovi do premještenih stranica, sidra koja nedostaju i zastarjele vanjske reference, uključujući poveznicu iz 2. poglavlja na vodič za produkcijski AI.
+- Upute su provjerene prema objavljenim verzijama AZD 1.37.2, agents 1.0.0-beta.23 i evaluations 1.0.0-beta.2. Dokumentirana je zasebna migracija tijeka rada `azd ai eval` i konfiguracije optimizacije.
+- Ispravljene su nepodržane oznake CLI-ja, granice provjere autentičnosti, upute za tajne u tekstu bez enkripcije u okruženju/ažuriranja infrastrukture, konfiguracija modela i primjeri destruktivnog oporavka.
+- Radionica je ažurirana prema aktualnom uzorku AI Agents, uključujući stvarne hookove, ulazne podatke konfiguracije, testove evaluacije, ulazne točke za red teaming i mogućnost opažanja.
+- Ispravljene su tvrdnje o implementaciji primjera i povezani problemi s konfiguracijom aplikacije/i infrastrukture/. Sadržaj o arhitekturi maloprodaje izričito je odvojen od cjelovite funkcionalne aplikacije.
+- Vraćena je jezična matrica CodeQL-a, za dev-container odabran je podržani Node.js 24, a u validatorima postavljanja sada se prijavljuju neuspješne naredbe za provjeru verzije.
 
-#### Dodano
-- Offline provjerivač linkova/sidra samo na engleskom, regresijski testovi i tijek rada dokumentacije koji također gradi radionicu u strogoj izvedbi. Generirani prijevodi i prevedene slike su isključeni.
+#### Dodani su
+- izvanmrežni provjerivač poveznica na engleskom jeziku/, regresijski testovi i tijek rada dokumentacije koji radionicu izrađuje i u strogom načinu rada. Generirani prijevodi i prevedene slike izuzeti su.
 
-#### Opseg validacije
-- Provjere izvora, sintakse, konfiguracije, lokalnog ponašanja i mrežnih poveznica ne potvrđuju mogućnost živog Azure deployanja, kvote, RBAC, regionalne dostupnosti modela, naplate, sigurnosne usklađenosti ili spremnost za produkciju.
-- Stariji unosi ispod su povijesni zapisi, a ne trenutačne naredbe ili upute za izdanja.
+#### Opseg provjere
+- Provjere izvornog koda, sintakse, konfiguracije, lokalnog ponašanja i mrežnih poveznica ne potvrđuju mogućnost implementacije u Azure uživo, kvotu, RBAC, regionalnu dostupnost modela, naplatu, sigurnosnu sukladnost ni spremnost za produkciju.
+- Stariji unosi u nastavku povijesni su zapisi, a ne aktualne upute za naredbe ili izdanja.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 osvježenje: ažuriranje verzije
-**Ova verzija ponovno potvrđuje tečaj protiv `azd` `1.27.1` (srpanj 2026, najnovije stabilno izdanje) i trenutnu preview AI agent ekstenziju `azure.ai.agents` `1.0.0-beta.5`, dovodeći svaki "validated against" baner u red nakon izdanja 1.26.0, 1.27.0 i 1.27.1.**
+#### Osvježavanje AZD 1.27.1: ažuriranje aktualnosti verzija
+**Ovom se verzijom ponovno provjerava usklađenost tečaja s `azd` `1.27.1` (najnovijim stabilnim izdanjem iz srpnja 2026.) i aktualnim proširenjem za AI agente u pretpregledu `azure.ai.agents` `1.0.0-beta.5`, čime se ažuriraju sve oznake „provjereno prema” nakon izdanja 1.26.0, 1.27.0 i 1.27.1.**
 
-#### Promijenjeno
-- **✅ Ažurirana referentna linija validacije** s `azd 1.25.6` (lipanj 2026) na `azd 1.27.1` (srpanj 2026) u root README, svim README-ima poglavlja, lekciji za razvojni kontejner u Poglavlju 1 (uključujući primjere s prikvačenim verzijama), lekciji prilagođenih predložaka u Poglavlju 4, lekciji s više agenata u Poglavlju 5 i dokumentaciji radionice
-- **🤖 Osvježena osnovna linija za Poglavlje 2** s `azd 1.23.12` (ožujak 2026) na `azd 1.27.1` kroz `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` i `microsoft-foundry-integration.md`; datumi napomena o validaciji su ažurirani na 2026-07-13
-- **🧩 Povećana AI agent ekstenzija** s `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` na trenutnu `1.0.0-beta.5` verziju u README-u za Poglavlje 2 i `agents.md`
-- **🧪 Primjer validacije radionice** (`azd version` izlaz) ažuriran na `1.27.1`
+#### Promjene
+- **✅ Ažurirana je osnova provjere** s `azd 1.25.6` (lipnja 2026.) na `azd 1.27.1` (srpanj 2026.) u korijenskom README-u, svim README-ovima poglavlja, lekciji o dev-containeru u 1. poglavlju (uključujući primjere s fiksnim verzijama), lekciji o prilagođenim predlošcima u 4. poglavlju, lekciji o više agenata u 5. poglavlju i dokumentaciji radionice
+- **🤖 Ažurirana je osnova za 2. poglavlje** s `azd 1.23.12` (ožujka 2026.) na `azd 1.27.1` u `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`te su `microsoft-foundry-integration.md`datumi bilježaka o provjeri ažurirani na 2026-07-13
+- **🧩 Ažurirano je proširenje za AI agente** s `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` na aktualnu `1.0.0-beta.5` verziju u README-u 2. poglavlja, a `agents.md`
+- **🧪 primjer provjere radionice** (`azd version` izlaz) ažuriran je na `1.27.1`
 
-#### Bilješke o relevantnim azd izdanjima (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Podrška za Go za Azure Functions na Flex Consumption, `azd config sub-filter` filtri pretplate po zakupcu, samostalni paketi ekstenzija (`azd x pack --bundle`) i `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modeliranje Azure AI Foundry projekata/agenata izravno u `azure.yaml` (pokretanje bez Bicep-a/Terraform-a), podrška implementacije kontejnera za App Service (`host: appservice` + `language: docker`), izravni `-s/--source` za `azd extension` naredbe, i `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` zastavica za `azd extension install`, zastarjeli modeli isključeni iz upita za katalog/kvote prema zadanim postavkama, i nekoliko ispravki grešaka
+#### Napomene o relevantnim izdanjima azd (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Podrška za Go za Azure Functions na Flex Consumption, `azd config sub-filter` filtri pretplata po klijentu i samostalni paketi proširenja (`azd x pack --bundle`), i `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Modeliranje projekata Azure AI Foundry/agenata izravno u `azure.yaml` (inicijalizaciji bez Bicepa/inicijalizaciji bez Terraforma), podrška za implementaciju kontejnera u App Serviceu (`host: appservice` + `language: docker`), izravno `-s/--source` za `azd extension` naredbe i `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` oznaka za `azd extension install`, zastarjeli modeli izuzeti su iz kataloga/upiti za kvote prema zadanim postavkama te više ispravaka pogrešaka
 
 #### Ažurirane datoteke
 - `README.md`
@@ -98,48 +120,48 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.22.0] - 2026-06-16
 
-#### Popunjavanje praznina za početnike #2: Izrada predložaka, razvojni kontejneri, Pulumi, Azure DevOps, Servisni Principali i još mnogo toga
-**Ova verzija zatvara preostale srednjerazredne praznine otkrivene analizom pokrivenosti azd: kako izraditi i objaviti vlastiti predložak, reproducibilna okruženja razvojnih kontejnera/Codespaces, Pulumi pružatelj infrastrukture, Azure DevOps CI/CD vodič, autentikacija servisnog principala, smjernice za odabir hosta (AKS/Spring Apps), objašnjenja `azd restore`/`azd package`, rukovanje pogreškama hooks i prakse timskih/dijeljenih okruženja.**
+#### Popunjavanje praznina za početnike #2: izrada predložaka, dev-containera, Pulumi, Azure DevOps, glavni entiteti usluge i drugo
+**Ova verzija popunjava preostale praznine na srednjoj razini utvrđene analizom pokrivenosti azd: kako izraditi i objaviti vlastiti predložak, ponovljiva okruženja dev-containera/i Codespacesa, pružatelj infrastrukture Pulumi, vodič za CI/CD u Azure DevOpsu, provjera autentičnosti glavnim entitetom usluge, upute za odabir hosta (AKS-a/i Spring Appsa), `azd restore`/`azd package` objašnjenja, rukovanje pogreškama u hookovima te prakse timskih/zajedničkih okruženja.**
 
 #### Dodano
-- **🧱 Nova lekcija u Poglavlju 4** `docs/chapter-04-infrastructure/custom-templates.md` — izrada vlastitog azd predloška: potrebna struktura (`azure.yaml`, `infra/`, `src/`), polje `metadata.template`, parametariziranje infrastrukture s `uniqueString()` tokenom resursa i `azd-env-name` oznakom, lokalno testiranje s `azd init --template <local-path>`, objavljivanje na GitHubu i podnošenje u Awesome AZD galeriju
-- **📦 Nova lekcija u Poglavlju 1** `docs/chapter-01-foundation/dev-containers.md` — reproducibilna azd okruženja s Razvojnim kontejnerima i GitHub Codespaces: minimalni `.devcontainer/devcontainer.json` koristeći službenu `ghcr.io/azure/azure-dev/azd` funkcionalnost, značajke specifične za jezik, `docker-in-docker` za hostove kontejnera i `azd auth login --use-device-code` za daljinsko prijavljivanje
-- **🧩 Pulumi s azd** dio u `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, raspored Pulumi mapa, slojevi mapirani na azd okruženja, potrebni izlazi/oznake i identičan `azd up` / `azd down` tijek rada
-- **🎯 Smjernice za odabir hosta** u `docs/chapter-04-infrastructure/provisioning.md` — početnički prijateljsko uspoređivanje `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` i `springapp`, s uputama kada odabrati AKS ili Azure Spring Apps
-- **🛠️ Azure DevOps CI/CD vodič** u `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, servisna veza s federacijom identiteta radnog opterećenja (OIDC), generirani `azure-dev.yml` i postavljanje grupnih varijabli
-- **🔑 Servisni Principali (obrazac 4)** dodani u `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, neinteraktivni `azd auth login` s tajnom klijenta naspram federiranih/OIDC vjerodajnica, kada koristiti i sigurno pohranjivanje vjerodajnica
-- **🪝 Rukovanje pogreškama hooksa** pododjeljak u `docs/chapter-04-infrastructure/deployment-guide.md` — izlazni kodovi i `set -e`, `continueOnError`, testiranje hooks izolirano s `azd hooks run`, OS-specifični shellovi i `--debug`
-- **👥 Tim / dijeljena okruženja** sekcija u `docs/chapter-03-configuration/configuration.md` — što se nalazi u `.azure/`, što gitignoreati, okruženja po programeru, `azd env list`/`select` i pružanje vrijednosti okruženja u CI/CD
-- **🧰 `azd restore` i proširena objašnjenja `azd package`** u `resources/cheat-sheet.md` — vraćanje ovisnosti i izgradnja deployabilnog artefakta bez implementacije
+- **🧱 Nova lekcija u 4. poglavlju** `docs/chapter-04-infrastructure/custom-templates.md` — izrada vlastitog predloška azd: potrebna struktura (`azure.yaml`, `infra/`, `src/`), `metadata.template` polje, parametriziranje infrastrukture pomoću `uniqueString()` tokena resursa i oznake `azd-env-name` , lokalno testiranje pomoću `azd init --template <local-path>`, objavljivanje na GitHubu i slanje u galeriju Awesome AZD
+- **📦 Nova lekcija u 1. poglavlju** `docs/chapter-01-foundation/dev-containers.md` — ponovljiva okruženja azd uz Dev Containers i GitHub Codespaces: minimalni `.devcontainer/devcontainer.json` uz službenu značajku `ghcr.io/azure/azure-dev/azd` , značajke specifične za jezik, `docker-in-docker` za hostove kontejnera i `azd auth login --use-device-code` za udaljenu prijavu
+- **🧩 Pulumi uz azd** odjeljak u `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, struktura mapa Pulumi, stogovi povezani s okruženjima azd, obavezni izlazi/označavanje i identičan tijek rada `azd up` / `azd down` radni tijek
+- **🎯 Upute za odabir hosta** u `docs/chapter-04-infrastructure/provisioning.md` — usporedba prilagođena početnicima između `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`i `springapp`, s uputama o tome kada odabrati AKS ili Azure Spring Apps
+- **🛠️ Vodič za CI u Azure DevOpsu/i CD** u `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, veza usluge s federacijom identiteta radnog opterećenja (OIDC), generirani `azure-dev.yml`i postavljanje grupa varijabli
+- **🔑 Glavni entiteti usluge (Obrazac 4)** dodan je u `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, neinteraktivni način rada `azd auth login` s klijentskom tajnom ili federiranim/vjerodajnicama OIDC, kada ih koristiti i kako sigurno pohraniti vjerodajnice
+- **🪝 Rukovanje pogreškama u hookovima** pododjeljak u `docs/chapter-04-infrastructure/deployment-guide.md` — izlazni kodovi i `set -e`, `continueOnError`, zasebno testiranje hookova pomoću `azd hooks run`, ljuske specifične za operacijski sustav i `--debug`
+- **👥 Timska / zajednička okruženja** odjeljak u `docs/chapter-03-configuration/configuration.md` — što se nalazi u `.azure/`, što dodati u gitignore, okruženja po razvojnom inženjeru, `azd env list`/`select`, i postavljanje vrijednosti okruženja u CI-ju/i CD-u
+- **🧰 `azd restore` i proširena `azd package`** objašnjenja u `resources/cheat-sheet.md` — obnavljanje ovisnosti i izrada artefakta spremnog za implementaciju bez same implementacije
 
-#### Promijenjeno
-- **🧭 Tablica lekcija Poglavlja 4** ažurirana da uključi novu lekciju "Izrada vlastitog predloška" (Lekcija 3)
-- **🧭 Tablica lekcija Poglavlja 1** ažurirana da uključi novu lekciju "Razvojni kontejneri i Codespaces" (Lekcija 5); navigacijski podnožja povezana između `bring-your-own-app.md` i `dev-containers.md`
+#### Izmijenjeno
+- **🧭 tablica lekcija u 4. poglavlju** ažurirana je kako bi uključivala novu lekciju „Izrada vlastitog predloška” (Lekcija 3)
+- **🧭 tablica lekcija u 1. poglavlju** ažurirana je kako bi uključivala novu lekciju „Razvojni spremnici i Codespaces” (Lekcija 5); navigacijska podnožja povezana su između `bring-your-own-app.md` i `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Popunjavanje praznina za početnike: Praktična lekcija s više agenata, "Donesi vlastitu aplikaciju," Terraform i CI/CD vodič
-**Ova verzija zatvara najveće praznine za potpuni vodič za početnike dodavanjem dvije nove praktične lekcije (implementabilni vodič s više agenata i dodavanje azd postojećoj aplikaciji), uvoda za početnike u hooks, sekcije Terraform s azd-om, korak-po-korak GitHub Actions pipeline vodič, objašnjenja za nove pregledne ekstenzije i eksplicitni kontrolni popis za verifikaciju implementacije.**
+#### Popunjavanje praznina za početnike: praktična lekcija o radu s više agenata, „Upotrijebite vlastitu aplikaciju”, Terraform i vodič za CI/CD
+**Ova verzija zatvara najveće praznine u cjelovitom vodiču za početnike dodavanjem dviju novih praktičnih lekcija (detaljnim vodičem za implementaciju s više agenata i dodavanjem azd-a u postojeću aplikaciju), uvodom u hooks prilagođenim početnicima, odjeljkom o Terraformu s azd-om, detaljnim vodičem za GitHub Actions, objašnjenjem novih pretpreglednih proširenja i izričitim popisom za provjeru implementacije.**
 
 #### Dodano
-- **🤝 Nova lekcija u Poglavlju 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — potpuno praktični, implementabilni vodič s dva agenta (orkestrator + specijalisti) koristeći stvarni predložak (`contoso-creative-writer`), pokrivajući kada koristiti više agenata, `azd up` tijek rada, razumijevanje implementiranih resursa, međugentsko praćenje, prilagodbu i čišćenje
-- **📦 Nova lekcija u Poglavlju 1** `docs/chapter-01-foundation/bring-your-own-app.md` — kako dodati azd postojećem projektu pomoću `azd init` ("koristi kod u trenutnom direktoriju"), razumijevanje `azure.yaml` i `infra/`, `azd infra generate`, detekcija hosta i implementacija pomoću `azd up`
-- **🌐 Sekcija Terraform s azd** dodana u `docs/chapter-04-infrastructure/provisioning.md` — konfiguracija `infra.provider: terraform`, raspored mapa `.tf`, potrebni `AZURE_*` izlazi i označavanje `azd-env-name`, te identičan tijek rada `azd up` / `azd down` (zatvara prazninu gdje je podrska za Terraform obećana, ali je prikazan samo Bicep)
-- **⚙️ Detaljan vodič kroz GitHub Actions** u `docs/chapter-08-production/production-ai-practices.md` — od GitHub repozitorija do automatiziranih deploya: `azd pipeline config`, OIDC federirane vjerodajnice (bez pohranjenih tajni), generirani `azure-dev.yml` i smjernice za tajne u odnosu na varijable
-- **🪝 Uvod za početnike "Novi u hookovima?"** u `docs/chapter-04-infrastructure/deployment-guide.md` — što je hook, tablica faza hooka, minimalni prvi hook i ručno pokretanje hookova s `azd hooks run`
-- **✅ Popis za provjeru "Provjerite svoj deploy"** dodan u Korak 5 od `docs/chapter-01-foundation/first-project.md` — smoke test, provjera health endpointa i eksplicitni kriteriji uspjeha
-- **🧩 Objašnjenje za nove preview ekstenzije** `azure.ai.skills` i `azure.ai.connections` (što su i kada ih koristiti) u `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Nova lekcija u 5. poglavlju** `docs/chapter-05-multi-agent/multi-agent-basics.md` — potpuno praktičan vodič za implementaciju s dva agenta (orkestrator + specijalizirani agenti) uz upotrebu stvarnog predloška (`contoso-creative-writer`), objašnjava kada koristiti više agenata, `azd up` tijek rada, razumijevanje implementiranih resursa, praćenje između agenata, prilagodbu i čišćenje
+- **📦 Nova lekcija u 1. poglavlju** `docs/chapter-01-foundation/bring-your-own-app.md` — kako dodati azd postojećem projektu pomoću opcije `azd init` („upotrijebi kod u trenutačnom direktoriju”), razumijevanje `azure.yaml` i `infra/`, `azd infra generate`, otkrivanje domaćina te implementaciju pomoću `azd up`
+- **🌐 Terraform s azd-om** odjeljak dodan u `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfiguraciju, `.tf` raspored mapa, obavezne `AZURE_*` izlaze i `azd-env-name` označavanje te isti `azd up` / `azd down` tijek rada (zatvara prazninu između tvrdnje o podršci za Terraform i prikazanih primjera koji su koristili samo Bicep)
+- **⚙️ detaljni vodič za GitHub Actions** u `docs/chapter-08-production/production-ai-practices.md` — od GitHub repozitorija do automatiziranih implementacija: `azd pipeline config`, federirane vjerodajnice OIDC-a (bez pohranjenih tajni), generirani `azure-dev.yml`, smjernice za tajne i varijable
+- **🪝 Uvod za početnike „Novi ste u svijetu hooks?”** u `docs/chapter-04-infrastructure/deployment-guide.md` — što je hook, tablica faza hookova, minimalni prvi hook i ručno pokretanje hookova pomoću `azd hooks run`
+- **✅ "„Provjerite implementaciju** dodano u 5. korak odjeljka `docs/chapter-01-foundation/first-project.md` — testna provjera, provjera krajnje točke stanja i izričiti kriteriji uspjeha
+- **🧩 Objašnjenje novih pretpreglednih proširenja** `azure.ai.skills` i `azure.ai.connections` (što su i kada ih koristiti) u `docs/chapter-08-production/production-ai-practices.md`
 
-#### Promijenjeno
-- **🧭 Ispravljena tablica lekcija u Poglavlju 5**: `multi-agent-basics.md` je sada Lekcija 1 (jedina potpuno praktična lekcija), pošteno označeno da Lekcija 2 pripada Poglavlju 6, a scenarij Retail je arhitektonski nacrt, a ne predložak jedne komande
-- **🧭 Tablica lekcija u Poglavlju 1** sada uključuje novu lekciju "Bring Your Own App" (Lekcija 4)
-- **🔗 Navigacijski podnožja** ažurirana: `first-project.md` sada vodi prema naprijed ka `bring-your-own-app.md`
+#### Izmijenjeno
+- **🧭 tablica lekcija u 5. poglavlju** ispravljena: `multi-agent-basics.md` sada je 1. lekcija (jedina potpuno praktična lekcija), uz jasno navođenje da je 2. lekcija u 6. poglavlju, a scenarij za maloprodaju arhitektonski nacrt, a ne predložak koji se pokreće jednom naredbom
+- **🧭 tablica lekcija u 1. poglavlju** sada uključuje novu lekciju „Upotrijebite vlastitu aplikaciju” (4. lekcija)
+- **🔗 Navigacijska podnožja** ažurirana: `first-project.md` sada vode dalje na `bring-your-own-app.md`
 
 #### Ispravljeno
-- **🧱 Zatvoren "navodni ali nedostajući" Terraform jaz** — tečaj je prije spominjao podršku za Terraform bez pokazivanja istog
-- **🔀 Ispravljene zavaravajuće međuspone u Poglavlju 5** koje su implicirale postojanje pune multi-agent implementacije dok je postojalo samo arhitektonsko rješenje
+- **🧱 Zatvorena je praznina u vezi s podrškom za Terraform koja je bila navedena, ali nije prikazana** — tečaj je prije spominjao podršku za Terraform, a da je nije prikazao
+- **🔀 Ispravljene su zavaravajuće unakrsne poveznice u 5. poglavlju** koje su upućivale na postojanje potpune implementacije s više agenata, iako je postojao samo arhitektonski nacrt
 
-#### Datoteke ažurirane
+#### Ažurirane datoteke
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/bring-your-own-app.md` *(novo)*
@@ -154,30 +176,30 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 osvježenje, potpune naredbe životnog ciklusa agenta i Aspire rebranding
-**Ova verzija ponovno potvrđuje tečaj prema `azd` `1.25.6` (lipanj 2026) i ekstenziji `azure.ai.agents` `0.1.40-preview`, proširuje AI smjernice od "kreiraj agenta" do kompletnog životnog ciklusa agenta (testiraj → procijeni → optimiziraj → pregledaj → izbriši), prikazuje nove preview ekstenzije `azure.ai.skills` i `azure.ai.connections` te bilježi promjenu imena proizvoda ".NET Aspire" u "Aspire".**
+#### Osvježavanje AZD-a 1.25.6, potpune naredbe životnog ciklusa agenata i promjena naziva Aspire
+**Ova verzija ponovno provjerava tečaj u odnosu na izdanje `azd` `1.25.6` (iz lipnja 2026.) i `azure.ai.agents` `0.1.40-preview` proširenje, a smjernice za AI proširuje s „izrade kostura agenta” na cjelovit životni ciklus agenta (testiranje → procjena → optimizacija → pregled → brisanje), ističe nova `azure.ai.skills` i `azure.ai.connections` pretpregledna proširenja te navodi promjenu naziva proizvoda iz „.NET Aspire” u „Aspire”.**
 
 #### Dodano
-- **🔁 Potpuna pokrivenost životnog ciklusa agenta** za početnike i AI inženjere kroz dokumentaciju:
-  - `docs/chapter-01-foundation/azd-basics.md` — Tablica životnog ciklusa (kreiranje → testiranje → mjerenje → poboljšanje → pregled → čišćenje) dodana u odjeljak Ekstenzije i AI naredbe
-  - `docs/chapter-08-production/production-ai-practices.md` — Novi odjeljak "Upravljanje životnim ciklusom agenta" koji obuhvaća `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` i `delete --force`
-  - `resources/cheat-sheet.md` — Proširene AI naredbe za agente s `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` i `delete --force`
-- **🧩 Nove preview ekstenzije** dokumentirane: `azure.ai.skills` (ponovno upotrebljive agentove vještine) i `azure.ai.connections` (Foundry veze) dodano na tablicu ekstenzija i prečace
-- **⏱️ Smjernice za vrijeme odziva** — primjeri `azd ai agent invoke` sada prikazuju ukupnu latenciju i vrijeme do prvog bajta
-- **📌 Banner verzije** u glavnom README koji usmjerava polaznike na `azd version` i `azd upgrade`
+- **🔁 Obuhvat cjelovitog životnog ciklusa agenta** za početnike i AI inženjere u cijeloj dokumentaciji:
+  - `docs/chapter-01-foundation/azd-basics.md` — tablica životnog ciklusa (izrada kostura → testiranje → mjerenje → poboljšavanje → pregled → čišćenje) dodana u odjeljak Proširenja i AI naredbe
+  - `docs/chapter-08-production/production-ai-practices.md` — novi odjeljak „Upravljanje životnim ciklusom agenta” koji obuhvaća `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, i `delete --force`
+  - `resources/cheat-sheet.md` — proširene AI naredbe za agente s `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, i `delete --force`
+- **🧩 Nova pretpregledna proširenja** dokumentirana: `azure.ai.skills` (ponovno upotrebljive vještine agenata) i `azure.ai.connections` (veze s Foundryjem) dodana su u tablicu proširenja i podsjetnik
+- **⏱️ Smjernice o vremenu odziva** — `azd ai agent invoke` u primjerima se sada navodi da se ispisuju ukupno kašnjenje i vrijeme do prvog bajta
+- **📌 Natpis verzije** u korijenskom README-u koji usmjerava polaznike na `azd version` i `azd upgrade`
 
-#### Promijenjeno
-- **✅ Ažurirana osnovna validacija** s `azd 1.23.12` (ožujak 2026) na `azd 1.25.6` (lipanj 2026) u svim README datotekama poglavlja i u radionicama
-- **🤖 Napomena o ekstenziji u Poglavlju 2** ažurirana s `azure.ai.agents` `0.1.18-preview` na `0.1.40-preview`
-- **🧪 Primjer validacije radionice** (output `azd version`) ažuriran na `1.25.6`
-- **🧭 README "Što je novo u azd danas"** osvježen da istakne kompletni životni ciklus agenta, nove AI ekstenzije i posljednje popravke kvalitete (`azd init` idempotentnost, `azd auth login` čišćenje nevažećih tokena, `azd tool` prompt prvog pokretanja)
-- **📖 Kapitel 2 agents.md (Opcija 4)** sada usmjerava polaznike na naredbe za životni ciklus nakon deploya umjesto da stane na `azd up`
+#### Izmijenjeno
+- **✅ Ažurirana je osnovna verzija za provjeru** s `azd 1.23.12` (ožujka 2026.) na `azd 1.25.6` (lipnja 2026.) u svim README-ovima poglavlja i dokumentima radionice
+- **🤖 Napomena o proširenju u 2. poglavlju** ažurirana s `azure.ai.agents` `0.1.18-preview` na `0.1.40-preview`
+- **🧪 Primjer provjere radionice** (`azd version` izlaz) ažuriran na `1.25.6`
+- **🧭 README „Što je novo u azd-u danas”"** osvježen je kako bi istaknuo cjelovit životni ciklus agenta, nova AI proširenja i nedavna poboljšanja jednostavnosti korištenja (`azd init` idempotentnost, `azd auth login` uklanjanje zastarjelih tokena, `azd tool` upit pri prvom pokretanju)
+- **📖 agents.md u 2. poglavlju (Opcija 4)** sada polaznike upućuje na naredbe za životni ciklus nakon implementacije umjesto da se zaustavi na `azd up`
 
 #### Ispravljeno
-- **🏷️ Naziv proizvoda** — dodana bilješka o Aspire rebrandingu (".NET Aspire" sada je jednostavno "Aspire"); podrška azd-om za Aspire ostaje nepromijenjena
-- **🔎 Live validacija izdanja** potvrđena uživo sa Azure Developer CLI izdanjem: stabilan CLI `1.25.6` (2026-06-12) i `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷️ Naziv proizvoda** — dodana je napomena o promjeni naziva Aspire („.NET Aspire” sada se jednostavno zove „Aspire”); podrška za Aspire u azd-u ostaje nepromijenjena
+- **🔎 Provjera aktivnog izdanja** potvrđena u odnosu na sažetak izdanja Azure Developer CLI-ja: stabilni CLI `1.25.6` (2026-06-12) i `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
-#### Datoteke ažurirane
+#### Ažurirane datoteke
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -199,25 +221,25 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.19.1] - 2026-03-27
 
-#### Pojašnjenje za početnike, validacija postavki i finalno čišćenje AZD naredbi
-**Ova verzija nastavlja s AZD 1.23 valjdačom i dokumentacijom usmjerenom na početnike: pojašnjava AZD-prvu autentikaciju, dodaje skripte za lokalnu validaciju postavki, potvrđuje ključne naredbe uživo s AZD CLI-jem i uklanja zadnje zastarjele engleske reference naredbi izvan changeloga.**
+#### Pojašnjenje uvođenja za početnike, provjera postavljanja i završno čišćenje AZD naredbi
+**Ova verzija nadovezuje se na provjeru AZD-a 1.23 usmjerenu na početnike: pojašnjava smjernice za autentifikaciju koje daju prednost AZD-u, dodaje skripte za provjeru lokalnog postavljanja, provjerava ključne naredbe prema aktivnom AZD CLI-ju i uklanja posljednje zastarjele reference na naredbe iz izvora na engleskom jeziku izvan dnevnika promjena.**
 
 #### Dodano
-- **🧪 Skripte za validaciju postavki za početnike** s `validate-setup.ps1` i `validate-setup.sh` da polaznici mogu potvrditi potrebne alate prije početka Poglavlja 1
-- **✅ Rano provjeravanje postavki** u glavnom README i README Poglavlja 1 da se otkriju nedostajući preduvjeti prije `azd up`
+- **🧪 Skripte za provjeru početnog postavljanja** s `validate-setup.ps1` i `validate-setup.sh` kako bi polaznici mogli provjeriti potrebne alate prije početka 1. poglavlja
+- **✅ Koraci za provjeru početnog postavljanja** u korijenskom README-u i README-u 1. poglavlja kako bi se nedostajući preduvjeti otkrili prije `azd up`
 
-#### Promijenjeno
-- **🔐 Smjernice za autentikaciju početnika** sada dosljedno tretiraju `azd auth login` kao primarni put za AZD radne tokove, s `az login` označenim kao opcionalno osim ako se direktno ne koriste Azure CLI naredbe
-- **📚 Tijek uvođenja u Poglavlje 1** sada vodi polaznike da validiraju lokalnu postavku prije instalacije, autentikacije i prvog deploya
-- **🛠️ Poruke validatora** sada jasno razlikuju blokirajuće zahtjeve od neobaveznih upozorenja Azure CLI-ja za početnički AZD put
-- **📖 Konfiguracijska, troubleshooting i primjer dokumentacija** sada razlikuje obaveznu AZD autentikaciju i neobavezno prijavljivanje u Azure CLI, gdje je ranije bilo bez konteksta
+#### Izmijenjeno
+- **🔐 Smjernice za autentifikaciju početnika** sada dosljedno predstavljaju `azd auth login` kao primarni način za tijekove rada s AZD-om, dok se `az login` navodi kao neobavezno, osim ako se naredbe Azure CLI-ja ne koriste izravno
+- **📚 Tijek uvođenja u 1. poglavlju** sada upućuje polaznike da provjere lokalno postavljanje prije instalacije, autentifikacije i prvih koraka implementacije
+- **🛠️ Poruke validatora** sada jasno razlikuju obavezne preduvjete od neobaveznih upozorenja Azure CLI-ja za početnički tijek rada koji koristi samo AZD
+- **📖 Dokumentacija o konfiguraciji, otklanjanju poteškoća i primjerima** sada razlikuje obaveznu autentifikaciju AZD-a od neobavezne prijave u Azure CLI kada su se prije prikazivale bez konteksta
 
 #### Ispravljeno
-- **📋 Preostale engleske reference naredbi** ažurirane na trenutne AZD oblike, uključujući `azd config show` u prečacu i `azd monitor --overview` gdje je bila namjera za Azure Portal pregled
-- **🧭 Početničke tvrdnje u Poglavlju 1** ublažene da se ne obećava zajamčeno ponašanje bez grešaka ili rollback u svim predlošcima i Azure resursima
-- **🔎 Live validacija CLI-ja** potvrđuje trenutnu podršku za `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs` i `azd down --force --purge`
+- **📋 Preostale reference na naredbe iz izvora na engleskom jeziku** ažurirane su na trenutačne oblike AZD naredbi, uključujući `azd config show` u podsjetniku i `azd monitor --overview` ondje gdje su bile namijenjene smjernice za pregled u Azure Portalu
+- **🧭 Tvrdnje za početnike u 1. poglavlju** ublažene su kako se ne bi obećavali rezultati bez pogrešaka ili mogućnost vraćanja promjena u svim predlošcima i resursima Azurea
+- **🔎 Provjera aktivnog CLI-ja** potvrdila je trenutačnu podršku za `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, i `azd down --force --purge`
 
-#### Datoteke ažurirane
+#### Ažurirane datoteke
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -236,40 +258,40 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 validacija, širenje okruženja radionice i osvježenje AI modela
-**Ova verzija izvodi dokumentacijsku validaciju prema `azd` `1.23.12`, ažurira zastarjele primjere AZD naredbi, osvježava AI model smjernice na trenutne zadane vrijednosti i proširuje upute radionice izvan GitHub Codespaces podržavajući i dev kontejnere te lokalne kopije.**
+#### Provjera AZD-a 1.23.12, proširenje okruženja radionice i osvježavanje AI modela
+**Ova verzija provodi provjeru dokumentacije prema verziji `azd` `1.23.12`, ažurira zastarjele primjere AZD naredbi, osvježava smjernice za AI modele prema trenutačnim zadanim postavkama i proširuje upute za radionicu izvan GitHub Codespacesa kako bi podržavale i razvojne spremnike i lokalne klonove.**
 
 #### Dodano
-- **✅ Napomene o validaciji u glavnim poglavljima i dokumentaciji radionice** da bi polaznici imali jasnu AZD bazu za testiranje koristeći novije ili starije CLI verzije
-- **⏱️ Smjernice o timeout-u deploya** za dugotrajne AI aplikacije koristeći `azd deploy --timeout 1800`
-- **🔎 Koraci inspekcije ekstenzija** s `azd extension show azure.ai.agents` u dokumentaciji AI radnih tokova
-- **🌐 Šire smjernice za radno okruženje radionice** koje obuhvaćaju GitHub Codespaces, dev kontejnere i lokalne kopije pomoću MkDocs
+- **✅ Napomene o provjeri u temeljnim poglavljima i dokumentima radionice** kako bi se polaznicima koji koriste novije ili starije verzije CLI-ja jasno navela testirana osnovna verzija AZD-a
+- **⏱️ Smjernice o vremenskom ograničenju implementacije** za dugotrajne implementacije AI aplikacija koje koriste `azd deploy --timeout 1800`
+- **🔎 Koraci za pregled proširenja** s `azd extension show azure.ai.agents` u dokumentaciji tijekova rada s AI-jem
+- **🌐 Šire smjernice za okruženje radionice** koje obuhvaćaju GitHub Codespaces, razvojne spremnike i lokalne klonove s MkDocsom
 
-#### Promijenjeno
-- **📚 Uvodni README-i poglavlja** sada redovito bilježe validaciju protiv `azd 1.23.12` kroz temeljne, konfiguracijske, infrastrukturne, multi-agent, preddeploy, troubleshooting i produkcijske dijelove
-- **🛠️ Reference AZD naredbi** ažurirane na trenutačne oblike u dokumentaciji:
+#### Izmijenjeno
+- **📚 Uvodni README-ovi poglavlja** sada dosljedno navode da je provjera provedena prema verziji `azd 1.23.12` u odjeljcima o temeljima, konfiguraciji, infrastrukturi, radu s više agenata, pripremi prije implementacije, otklanjanju poteškoća i produkciji
+- **🛠️ Reference na AZD naredbe** ažurirane su na trenutačne oblike u cijeloj dokumentaciji:
   - `azd config list` → `azd config show`
   - `azd env show` → `azd env list` ili `azd env get-value(s)` ovisno o kontekstu
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` gdje se misli na pregled Application Insights
-- **🧪 Pojednostavljeni preview primjeri** u skladu s trenutačno podržanim korištenjem poput `azd provision --preview` i `azd provision --preview -e production`
-- **🧭 Radni tijek radionice** ažuriran tako da polaznici mogu završiti labove u Codespaces, dev containeru ili lokalnoj kopiji, a ne pretpostavljajući isključivo Codespaces
-- **🔐 Smjernice autentikacije** sada preferiraju `azd auth login` za AZD radne tokove, s `az login` kao opcionalnim ako se direktno koriste Azure CLI naredbe
+  - `azd monitor` → `azd monitor --overview` ondje gdje se misli na pregled u Application Insightsu
+- **🧪 Primjeri za pretpregled dodjele** pojednostavljeni su i prilagođeni trenutačno podržanoj upotrebi, primjerice `azd provision --preview` i `azd provision --preview -e production`
+- **🧭 Tijek radionice** ažuriran je kako bi polaznici mogli dovršiti vježbe u Codespacesu, razvojnom spremniku ili lokalnom klonu, umjesto da se pretpostavlja da se mogu izvoditi samo u Codespacesu
+- **🔐 Smjernice za autentifikaciju** sada daju prednost opciji `azd auth login` za tijekove rada s AZD-om, a `az login` navode kao neobaveznu kada se izravno koriste naredbe Azure CLI-ja
 
 #### Ispravljeno
-- **🪟 Windows instalacijske naredbe** usklađene s trenutnim velikim i malim slovima paketa `winget` u vodiču za instalaciju
-- **🐧 Linux smjernice za instalaciju** ispravljene da izbjegnu nedopuštene distro-specifične upute za upravitelj paketa `azd` i umjesto toga upute prema release assetima gdje je prikladno
-- **📦 AI primjeri modela** osvježeni s starijih zadataka poput `gpt-35-turbo` i `text-embedding-ada-002` na aktualne poput `gpt-4.1-mini`, `gpt-4.1` i `text-embedding-3-large`
-- **📋 Primjeri deploya i dijagnostike** ispravljeni za korištenje trenutačnih naredbi za okruženje i status u zapisima, skriptama i troubleshooting koracima
-- **⚙️ GitHub Actions smjernice** ažurirane s `Azure/setup-azd@v1.0.0` na `Azure/setup-azd@v2`
-- **🤖 Smjernice za MCP/Copilot pristanak** ažurirane s `azd mcp consent` na `azd copilot consent list`
+- **🪟 Naredbe za instalaciju u sustavu Windows** ujednačene su s trenutačnim pisanjem naziva paketa `winget` u vodiču za instalaciju
+- **🐧 Smjernice za instalaciju u sustavu Linux** ispravljene su kako bi se izbjegle nepodržane upute za upravitelje paketa specifične za distribuciju, a umjesto njih upućuje se na artefakte izdanja gdje je to prikladno `azd` upute za upravitelje paketa
+- **📦 Primjeri modela umjetne inteligencije** osvježeni sa starijih zadanih vrijednosti kao što su `gpt-35-turbo` i `text-embedding-ada-002` na aktualne primjere kao što su `gpt-4.1-mini`, `gpt-4.1`, i `text-embedding-3-large`
+- **📋 Isječci za implementaciju i dijagnostiku** ispravljeni kako bi upotrebljavali aktualne naredbe za okruženje i status u zapisnicima, skriptama i koracima za otklanjanje poteškoća
+- **⚙Smjernice za GitHub Actions** ažurirane s `Azure/setup-azd@v1.0.0` na `Azure/setup-azd@v2`
+- **🤖 MCP/Smjernice za pristanak za Copilot** ažurirane s `azd mcp consent` na `azd copilot consent list`
 
 #### Poboljšano
-- **🧠 AI poglavlje smjernice** bolje objašnjavaju ponašanje osjetljivo na preview ekstenzije `azd ai`, prijavu po tenantima, trenutačnu upotrebu ekstenzija i ažurirane preporuke za deploy modela
-- **🧪 Upute radionice** sada koriste realističnije verzijske primjere i jasniji jezik za postavljanje okruženja za praktične labove
-- **📈 Produkcija i troubleshooting dokumentacija** bolje usklađeni s trenutačnim praćenjem, fallback modelom i primjerima razina troškova
+- **🧠 Smjernice za poglavlje o umjetnoj inteligenciji** sada bolje objašnjavaju ponašanje osjetljivo na pretpregled `azd ai` ponašanje, prijavu specifičnu za klijenta, aktualnu upotrebu proširenja i ažurirane preporuke za implementaciju modela
+- **🧪 Upute za radionicu** sada upotrebljavaju realističnije primjere verzija i jasniji opis postavljanja okruženja za praktične laboratorijske vježbe
+- **📈 Dokumentacija za produkciju i otklanjanje poteškoća** sada su bolje usklađene s aktualnim primjerima nadzora, zamjenskih modela i razina troškova
 
-#### Datoteke ažurirane
+#### Ažurirane datoteke
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-01-foundation/installation.md`
@@ -302,44 +324,44 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI naredbe, validacija sadržaja i proširenje predloška
-**Ova verzija dodaje pokrivenost naredbama `azd ai`, `azd extension` i `azd mcp` u svim poglavljima vezanim uz AI, popravlja prekinute poveznice i zastarjeli kod u agents.md, ažurira cheat sheet i potpuno preuređuje odjeljak Primjeri predložaka s provjerenim opisima i novim Azure AI AZD predlošcima.**
+#### Naredbe AZD AI CLI-ja, provjera valjanosti sadržaja i proširenje predložaka
+**Ova verzija dodaje `azd ai`, `azd extension`, i `azd mcp` obuhvat naredbi u svim poglavljima o umjetnoj inteligenciji, popravlja neispravne poveznice i zastarjeli kod u agents.md, ažurira šalabahter i preuređuje odjeljak Example Templates uz provjerene opise i nove predloške Azure AI AZD.**
 
 #### Dodano
-- **🤖 AZD AI CLI pokrivenost** u 7 datoteka (prije samo u Poglavlju 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Novi odjeljak "Proširenja i AI naredbe" koji uvodi `azd extension`, `azd ai agent init` i `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Opcija 4: `azd ai agent init` s tablicom usporedbe (pristup predlošku vs pristup manifestu)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Pododjeljci "AZD Proširenja za Foundry" i "Primjena vođena agentima"
-  - `docs/chapter-05-multi-agent/README.md` — Brzi početak sada prikazuje oba puta primjene: prema predlošku i prema manifestu
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Odjeljak Primjena sada uključuje opciju `azd ai agent init`
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Pododjeljak "AZD AI naredbe za dijagnostiku"
-  - `resources/cheat-sheet.md` — Novi odjeljak "AI & naredbe proširenja" s `azd extension`, `azd ai agent init`, `azd mcp` i `azd infra generate`
-- **📦 Novi AZD AI predlošci primjera** u `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — .NET RAG chat s podrškom za Blazor WebAssembly, Semantic Kernel i glasovni chat
-  - **azure-search-openai-demo-java** — Java RAG chat koristeći Langchain4J s mogućnostima primjene na ACA/AKS
-  - **contoso-creative-writer** — Višeagentna aplikacija za kreativno pisanje koristeći Azure AI Agent Service, Bing Grounding i Prompty
-  - **serverless-chat-langchainjs** — Serverless RAG koristeći Azure Functions + LangChain.js + Cosmos DB s Ollama podrškom za lokalni razvoj
-  - **chat-with-your-data-solution-accelerator** — Enterprise RAG akcelerator s administratorskim portalom, integracijom Teamsa i opcijama PostgreSQL/Cosmos DB
-  - **azure-ai-travel-agents** — Višeagentna MCP orkestracijska referentna aplikacija sa serverima u .NET, Python, Java i TypeScriptu
-  - **azd-ai-starter** — Minimalni Azure AI infrastrukturni Bicep početni predložak
-  - **🔗 Awesome AZD AI Gallery link** — Referenca na [awesome-azd AI galeriju](https://azure.github.io/awesome-azd/?tags=ai) (više od 80 predložaka)
+- **🤖 Obuhvat AZD AI CLI-ja** u 7 datoteka (prethodno samo u 8. poglavlju):
+  - `docs/chapter-01-foundation/azd-basics.md` — Novi odjeljak „Proširenja i naredbe za umjetnu inteligenciju” koji predstavlja `azd extension`, `azd ai agent init`, i `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Opcija 4: `azd ai agent init` s usporednom tablicom (pristupa s predloškom u odnosu na manifest)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Pododjeljci „Proširenja AZD-a za Foundry” i „Implementacija s agentom na prvom mjestu”
+  - `docs/chapter-05-multi-agent/README.md` — Brzi početak sada prikazuje i putove implementacije temeljene na predlošku i manifestu
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Odjeljak Implementacija sada uključuje `azd ai agent init` opciju
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Pododjeljak „Naredbe proširenja AZD AI-ja za dijagnostiku”
+  - `resources/cheat-sheet.md` — Novi odjeljak „Naredbe AI-ja i proširenja” s naredbama `azd extension`, `azd ai agent init`, `azd mcp`, i `azd infra generate`
+- **📦 Novi ogledni predlošci AZD AI-ja** u `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — .NET RAG razgovor s Blazor WebAssemblyjem, Semantic Kernelom i podrškom za glasovni razgovor
+  - **azure-search-openai-demo-java** — Java RAG razgovor uz Langchain4J s ACA-om/mogućnosti implementacije AKS-a
+  - **contoso-creative-writer** — Aplikacija za kreativno pisanje s više agenata koja upotrebljava Azure AI Agent Service, Bing Grounding i Prompty
+  - **serverless-chat-langchainjs** — RAG bez poslužitelja uz Azure Functions + LangChain.js + Cosmos DB te podršku za lokalni razvoj uz Ollama
+  - **chat-with-your-data-solution-accelerator** — Ubrzivač za poslovni RAG s administratorskim portalom, integracijom s Teamsom i PostgreSQL-om/mogućnosti za Cosmos DB
+  - **azure-ai-travel-agents** — Referentna aplikacija za orkestraciju MCP-a s više agenata i poslužiteljima u .NET-u, Pythonu, Javi i TypeScriptu
+  - **azd-ai-starter** — Minimalni početni predložak za infrastrukturu Azure AI-ja u Bicepu
+  - **🔗 Poveznica na galeriju Awesome AZD AI** — Referenca na [galeriju awesome-azd AI](https://azure.github.io/awesome-azd/?tags=ai) (više od 80 predložaka)
 
 #### Ispravljeno
-- **🔗 agents.md navigacija**: Poveznice Prethodno/Sljedeće sada odgovaraju redoslijedu lekcija u Poglavlju 2 README (Microsoft Foundry Integration → Agents → AI Model Deployment)
-- **🔗 prekinute poveznice u agents.md**: `production-ai-practices.md` ispravljeno u `../chapter-08-production/production-ai-practices.md` (3 pojave)
+- **🔗 Navigacija u agents.md**: Prethodna/i Sljedeća poveznica sada su usklađene s redoslijedom lekcija u README-u 2. poglavlja (Microsoft Foundry Integration → Agents → AI Model Deployment)
+- **🔗 neispravne poveznice u agents.md**: `production-ai-practices.md` ispravljene su na `../chapter-08-production/production-ai-practices.md` (3 pojavljivanja)
 - **📦 zastarjeli kod u agents.md**: Zamijenjeno `opencensus` s `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 neispravan API u agents.md**: Premješteno `max_tokens` iz `create_agent()` u `create_run()` kao `max_completion_tokens`
-- **🔢 brojanje tokena u agents.md**: Zamijenjena gruba procjena `len//4` s `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Ispravljene usluge iz "Cognitive Search + App Service" u "Azure AI Search + Azure Container Apps" (zadani host promijenjen u listopadu 2024)
-- **contoso-chat**: Ažuriran opis s referencom na Azure AI Foundry + Prompty, usklađeno s realnim naslovom i tehnološkim stogom repozitorija
+- **🐛 nevažeći API u agents.md**: Premješteno `max_tokens` iz `create_agent()` u `create_run()` kao `max_completion_tokens`
+- **🔢 brojanje tokena u agents.md**: Zamijenjena gruba `len//4` procjena s `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Ispravljene usluge s „Cognitive Search + App Service” na „Azure AI Search + Azure Container Apps” (zadani host promijenjen u listopadu 2024.)
+- **contoso-chat**: Ažuriran opis tako da upućuje na Azure AI Foundry + Prompty, u skladu sa stvarnim nazivom i tehnološkim skupom repozitorija
 
 #### Uklonjeno
-- **ai-document-processing**: Uklonjena nefunkcionalna referenca na predložak (repo nije javno dostupan kao AZD predložak)
+- **ai-document-processing**: Uklonjena je referenca na predložak koji nije funkcionirao (repozitorij nije javno dostupan kao AZD predložak)
 
 #### Poboljšano
-- **📝 vježbe u agents.md**: Vježba 1 sada prikazuje očekivani ispis i korak `azd monitor`; Vježba 2 uključuje kompletan kod registracije `FunctionTool`; Vježba 3 zamjenjuje nejasne upute konkretnim naredbama `prepdocs.py`
-- **📚 njimaice u agents.md**: Ažurirane poveznice na dokumentaciju za Azure AI Agent Service i vodič za brzi početak
-- **📋 tablica Sljedećih koraka u agents.md**: Dodana poveznica na AI Workshop Lab za potpunu pokrivenost poglavlja
+- **📝 vježbe u agents.md**: Vježba 1 sada prikazuje očekivani izlaz i `azd monitor` korak; Vježba 2 uključuje potpuni `FunctionTool` registracijski kod; Vježba 3 zamjenjuje neodređene smjernice konkretnim `prepdocs.py` naredbama
+- **📚 resursi u agents.md**: Ažurirane su poveznice na dokumentaciju s aktualnom dokumentacijom i vodičem za brzi početak usluge Azure AI Agent Service
+- **📋 tablica Sljedeći koraci u agents.md**: Dodana je poveznica na AI Workshop Lab za obuhvat cijelog poglavlja
 
 #### Ažurirane datoteke
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -354,42 +376,42 @@ Paket `microsoft.foundry` 1.0 je **uživo i općenito dostupan**, kako je najavl
 
 ### [v3.17.0] - 2026-02-05
 
-#### Poboljšanje navigacije kroz tečaj
-**Ova verzija poboljšava navigaciju poglavljima u README.md s naprednim tabličnim formatom.**
+#### Poboljšanje navigacije tečajem
+**Ova verzija poboljšava navigaciju po poglavljima u README.md-u s pomoću poboljšanog formata tablice.**
 
 #### Promijenjeno
-- **Tablica karte tečaja**: Poboljšana s izravnim poveznicama na lekcije, procjenama trajanja i ocjenama složenosti
-- **Čišćenje mapa**: Uklonjene suvišne stare mape (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Validacija poveznica**: Provjereno svih 21+ internu poveznica u tablici karte tečaja
+- **Tablica karte tečaja**: Poboljšana izravnim poveznicama na lekcije, procjenama trajanja i ocjenama složenosti
+- **Čišćenje mapa**: Uklonjene su suvišne stare mape (implementacija/, početak rada/, prije implementacije/, otklanjanje poteškoća/)
+- **Provjera valjanosti poveznica**: Provjerene su sve 21+ interne poveznice u tablici karte tečaja
 
 ### [v3.16.0] - 2026-02-05
 
 #### Ažuriranja naziva proizvoda
-**Ova verzija ažurira reference na proizvode prema aktualnom Microsoft brandingu.**
+**Ova verzija ažurira reference na proizvode tako da upotrebljavaju aktualno brendiranje Microsofta.**
 
 #### Promijenjeno
-- **Microsoft Foundry → Microsoft Foundry**: Sve reference ažurirane u svim datotekama koje nisu prijevodi
-- **Azure AI Agent Service → Foundry Agents**: Naziv usluge ažuriran kako bi odražavao aktualni branding
+- **Microsoft Foundry → Microsoft Foundry**: Ažurirane su sve reference u datotekama koje nisu prijevodi
+- **Azure AI Agent Service → Foundry Agents**: Naziv usluge ažuriran je kako bi odražavao aktualno brendiranje
 
 #### Ažurirane datoteke
-- `README.md` - Glavna početna stranica tečaja
+- `README.md` - Glavna odredišna stranica tečaja
 - `changelog.md` - Povijest verzija
 - `course-outline.md` - Struktura tečaja
 - `docs/chapter-02-ai-development/agents.md` - Vodič za AI agente
 - `examples/README.md` - Dokumentacija primjera
-- `workshop/README.md` - Početna stranica radionice
-- `workshop/docs/index.md` - Indeks radionice
+- `workshop/README.md` - Odredišna stranica radionice
+- `workshop/docs/index.md` - Kazalo radionice
 - `workshop/docs/instructions/*.md` - Sve datoteke s uputama za radionicu
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Velika preuređenja spremišta: imena mapa prema poglavljima
-**Ova verzija restrukturira dokumentaciju u namjenske mape po poglavljima radi jasnije navigacije.**
+#### Veliko restrukturiranje repozitorija: nazivi mapa prema poglavljima
+**Ova verzija restrukturira dokumentaciju u namjenske mape poglavlja radi jednostavnije navigacije.**
 
-#### Promjena imena mapa
-Stare mape zamijenjene su mapama numeriranim po poglavljima:
+#### Preimenovanja mapa
+Stare mape zamijenjene su mapama s brojevima poglavlja:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
@@ -397,7 +419,7 @@ Stare mape zamijenjene su mapama numeriranim po poglavljima:
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
 - Dodano novo: `docs/chapter-05-multi-agent/`
 
-#### Migracije datoteka
+#### Premještanje datoteka
 | Datoteka | Iz | U |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
@@ -412,20 +434,20 @@ Stare mape zamijenjene su mapama numeriranim po poglavljima:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Sve datoteke iz pre-deployment/ | pre-deployment/ | chapter-06-pre-deployment/ |
-| Sve datoteke iz troubleshooting/ | troubleshooting/ | chapter-07-troubleshooting/ |
+| Sve datoteke prije implementacije | pre-deployment/ | chapter-06-pre-deployment/ |
+| Sve datoteke za otklanjanje poteškoća | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Dodano
-- **📚 README datoteke po poglavljima**: Kreiran README.md u svakoj mapi poglavlja s:
-  - Ciljevima učenja i trajanjem
-  - Tablicom lekcija s opisima
-  - Naredbama za brzi početak
-  - Navigacijom do ostalih poglavlja
+- **📚 Datoteke README poglavlja**: Stvoren README.md u svakoj mapi poglavlja sa sljedećim sadržajem:
+  - Ciljevi učenja i trajanje
+  - Tablica lekcija s opisima
+  - Naredbe za brzi početak
+  - Navigacija do drugih poglavlja
 
 #### Promijenjeno
-- **🔗 Ažurirane sve interne poveznice**: više od 78 putanja ažurirano u svim dokumentacijskim datotekama
-- **🗺️ Glavni README.md**: Ažurirana karta tečaja s novom strukturom poglavlja
-- **📝 examples/README.md**: Ažurirane unakrsne reference na mape poglavlja
+- **🔗 Ažurirane su sve interne poveznice**: Ažurirano je više od 78 putanja u svim datotekama dokumentacije
+- **🗺Glavni README.md**: Ažurirana je karta tečaja s novom strukturom poglavlja
+- **📝 primjeri/README.md**: Ažurirane su unakrsne reference na mape poglavlja
 
 #### Uklonjeno
 - Stara struktura mapa (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,812 +456,812 @@ Stare mape zamijenjene su mapama numeriranim po poglavljima:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Restrukturiranje spremišta: navigacija po poglavljima
-**Ova verzija je dodala README datoteke za navigaciju po poglavljima (zamijenjeno verzijom v3.15.0).**
+#### Restrukturiranje repozitorija: navigacija po poglavljima
+**Ova verzija dodala je README datoteke za navigaciju po poglavljima (zamijenjeno verzijom v3.15.0).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
 #### Novi vodič za AI agente
-**Ova verzija dodaje opsežan vodič za primjenu AI agenata s Azure Developer CLI.**
+**Ova verzija dodaje sveobuhvatan vodič za implementaciju AI agenata pomoću Azure Developer CLI-ja.**
 
 #### Dodano
-- **🤖 docs/microsoft-foundry/agents.md**: Kompletan vodič koji pokriva:
-  - Što su AI agenti i kako se razlikuju od chatbotova
-  - Tri predloška za brzi početak (Foundry Agents, Prompty, RAG)
-  - Obrasce arhitekture agenata (pojedinačni agent, RAG, više agenata)
-  - Konfiguraciju i prilagodbu alata
-  - Praćenje i metrike
-  - Razmatranje troškova i optimizaciju
-  - Uobičajene situacije za otklanjanje poteškoća
-  - Tri praktične vježbe s kriterijima uspjeha
+- **🤖 docs/microsoft-foundry/agents.md**: Potpuni vodič koji obuhvaća:
+  - Što su AI agenti i po čemu se razlikuju od chatbotova
+  - Tri predloška agenata za brzi početak (Foundry Agents, Prompty, RAG)
+  - Obrasci arhitekture agenata (jedan agent, RAG, više agenata)
+  - Konfiguracija i prilagodba alata
+  - Praćenje nadzora i metrike
+  - Razmatranja troškova i optimizacija
+  - Uobičajeni scenariji otklanjanja poteškoća
+  - Tri praktične vježbe s kriterijima uspješnosti
 
 #### Struktura sadržaja
-- **Uvod**: Koncepti agenata za početnike
-- **Brzi početak**: Primjena agenata koristeći `azd init --template get-started-with-ai-agents`
-- **Obrasci arhitekture**: Vizualni dijagrami obrasca agenata
-- **Konfiguracija**: Postavljanje alata i varijable okruženja
-- **Praćenje**: Integracija s Application Insights
-- **Vježbe**: Postupno praktično učenje (20-45 minuta svaka)
+- **Uvod**: Osnove agenata za početnike
+- **Brzi početak**: Implementacija agenata pomoću `azd init --template get-started-with-ai-agents`
+- **Obrasci arhitekture**: Vizualni dijagrami obrazaca agenata
+- **Konfiguracija**: Postavljanje alata i varijabli okruženja
+- **Nadzor**: Integracija s Application Insightsom
+- **Vježbe**: Postupno praktično učenje (20–45 minuta za svaku)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### Ažuriranje DevContainer okruženja
-**Ova verzija ažurira konfiguraciju razvojne kutije s modernim alatima i boljim zadanim postavkama za AZD iskustvo učenja.**
+#### Ažuriranje okruženja DevContainer
+**Ova verzija ažurira konfiguraciju razvojnog spremnika suvremenim alatima i boljim zadanim postavkama za učenje AZD-a.**
 
 #### Promijenjeno
-- **🐳 Osnovna slika**: Ažurirano s `python:3.12-bullseye` na `python:3.12-bookworm` (najnovija stabilna Debian verzija)
-- **📛 Naziv kontejnera**: Preimenovan iz "Python 3" u "AZD for Beginners" radi jasnosti
+- **🐳 Osnovna slika**: Ažurirana s `python:3.12-bullseye` na `python:3.12-bookworm` (najnoviju stabilnu verziju Debiana)
+- **📛 Naziv spremnika**: Preimenovan iz „Python 3” u „AZD for Beginners” radi jasnoće
 
 #### Dodano
-- **🔧 Nove značajke Dev Container-a**:
+- **🔧 Nove značajke razvojnog spremnika**:
   - `azure-cli` s omogućenom podrškom za Bicep
   - `node:20` (LTS verzija za AZD predloške)
   - `github-cli` za upravljanje predlošcima
-  - `docker-in-docker` za primjenu container aplikacija
+  - `docker-in-docker` za implementacije aplikacija spremnika
 
-- **🔌 Prosljeđivanje portova**: Prije konfigurirani portovi za uobičajeni razvoj:
-  - 8000 (MkDocs pregled)
-  - 3000 (Web aplikacije)
+- **🔌 Prosljeđivanje portova**: Unaprijed konfigurirani portovi za uobičajeni razvoj:
+  - 8000 (Pretpregled MkDocsa)
+  - 3000 (Web-aplikacije)
   - 5000 (Python Flask)
-  - 8080 (API-jevi)
+  - 8080 (API-ji)
 
-- **🧩 Novi VS Code dodaci**:
-  - `ms-python.vscode-pylance` - Poboljšana Python IntelliSense
+- **🧩 Nova proširenja za VS Code**:
+  - `ms-python.vscode-pylance` - Poboljšani Python IntelliSense
   - `ms-azuretools.vscode-azurefunctions` - Podrška za Azure Functions
   - `ms-azuretools.vscode-docker` - Podrška za Docker
-  - `ms-azuretools.vscode-bicep` - Podrška za Bicep jezik
-  - `ms-azure-devtools.azure-resource-groups` - Upravljanje Azure resursima
-  - `yzhang.markdown-all-in-one` - Uređivanje Markdown-a
-  - `DavidAnson.vscode-markdownlint` - Lintanje Markdown-a
-  - `bierner.markdown-mermaid` - Podrška za Mermaid dijagrame
+  - `ms-azuretools.vscode-bicep` - Podrška za jezik Bicep
+  - `ms-azure-devtools.azure-resource-groups` - Upravljanje resursima Azurea
+  - `yzhang.markdown-all-in-one` - Uređivanje Markdowna
+  - `DavidAnson.vscode-markdownlint` - Lintanje Markdowna
+  - `bierner.markdown-mermaid` - Podrška za dijagrame Mermaid
   - `redhat.vscode-yaml` - Podrška za YAML (za azure.yaml)
-  - `eamodio.gitlens` - Vizualizacija Git-a
-  - `mhutchie.git-graph` - Povijest Git-a
+  - `eamodio.gitlens` - Vizualizacija Gita
+  - `mhutchie.git-graph` - Povijest Gita
 
-- **⚙️ VS Code postavke**: Dodane zadane postavke za Python interpreter, formatiranje prilikom spremanja i uklanjanje praznina
+- **⚙️ Postavke VS Codea**: Dodane su zadane postavke za interpreter Pythona, formatiranje pri spremanju i uklanjanje suvišnih razmaka
 
-- **📦 Ažurirani requirements-dev.txt**:
-  - Dodan MkDocs minify plugin
-  - Dodan pre-commit za kvalitetu koda
-  - Dodani Azure SDK paketi (azure-identity, azure-mgmt-resource)
+- **📦 Ažuriran je requirements-dev.txt**:
+  - Dodan je dodatak MkDocs minify
+  - Dodan je pre-commit za kvalitetu koda
+  - Dodani su paketi Azure SDK-a (azure-identity, azure-mgmt-resource)
 
 #### Ispravljeno
-- **Post-Create naredba**: Sada provjerava instalaciju AZD i Azure CLI prilikom pokretanja kontejnera
+- **Naredba nakon stvaranja**: Sada provjerava jesu li AZD i Azure CLI instalirani pri pokretanju spremnika
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Prerađena README datoteka prilagođena početnicima
-**Ova verzija značajno poboljšava README.md da bude pristupačniji početnicima i dodaje bitne resurse za AI developere.**
+#### Temeljita prerada README-a za početnike
+**Ova verzija znatno poboljšava datoteku README.md kako bi bila pristupačnija početnicima te dodaje ključne resurse za razvojne programere umjetne inteligencije.**
 
 #### Dodano
-- **🆚 Usporedba Azure CLI i AZD**: Jasno objašnjenje kada koristiti koji alat s praktičnim primjerima
-- **🌟 Awesome AZD poveznice**: Izravne poveznice na galeriju predložaka zajednice i resurse za doprinos:
-  - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) - više od 200 predložaka spremnih za primjenu
-  - [Submit a Template](https://github.com/Azure/awesome-azd/issues) - Doprinos zajednice
-- **🎯 Vodič za brzi početak**: Pojednostavljen odjeljak s 3 koraka (Instaliraj → Prijavi se → Primijeni)
-- **📊 Tablica navigacije prema iskustvu**: Jasne upute gdje početi prema razini iskustva developera
+- **🆚 Usporedba Azure CLI-ja i AZD-a**: Jasno objašnjenje kada upotrijebiti svaki alat, uz praktične primjere
+- **🌟 Korisne poveznice za AZD**: Izravne poveznice na galeriju predložaka zajednice i resurse za doprinos projektu:
+  - [Galerija Awesome AZD](https://azure.github.io/awesome-azd/) - Više od 200 predložaka spremnih za implementaciju
+  - [Pošaljite predložak](https://github.com/Azure/awesome-azd/issues) - Doprinos zajednice
+- **🎯 Vodič za brzi početak**: Pojednostavljeni odjeljak za početak u 3 koraka (Instalirajte → prijavite se → implementirajte)
+- **📊 Tablica navigacije prema iskustvu**: Jasne upute o tome odakle početi, ovisno o iskustvu razvojnog programera
 
-#### Promijenjeno
-- **Struktura README-a**: Preuređena za postupno otkrivanje - ključne informacije prvo
-- **Uvodni odjeljak**: Prepravljeno za objašnjenje "Magije `azd up`" za potpune početnike
-- **Uklonjen duplicirani sadržaj**: Izbačen duplicirani odjeljak za otklanjanje poteškoća
-- **Naredbe za otklanjanje poteškoća**: Ispravljena referenca `azd logs` za korištenje valjanog `azd monitor --logs`
+#### Izmijenjeno
+- **Struktura README-a**: Preustrojeno radi postupnog otkrivanja informacija — ključne informacije sada su prve
+- **Uvodni odjeljak**: Preoblikovan kako bi početnicima objasnio „Čaroliju `azd up`”
+- **Uklonjen duplicirani sadržaj**: Uklonjen duplicirani odjeljak za otklanjanje poteškoća
+- **Naredbe za otklanjanje poteškoća**: Ispravljene su `azd logs` reference kako bi se koristilo valjano `azd monitor --logs`
 
 #### Ispravljeno
-- **🔐 Naredbe za autentifikaciju**: Dodani `azd auth login` i `azd auth logout` u cheat-sheet.md
-- **Nevažeće reference naredbi**: Uklonjeni preostali `azd logs` iz README odjeljka za otklanjanje poteškoća
+- **🔐 Naredbe za provjeru autentičnosti**: Dodani su `azd auth login` i `azd auth logout` u cheat-sheet.md
+- **Nevažeće reference na naredbe**: Uklonjen je preostali `azd logs` iz odjeljka za otklanjanje poteškoća u README-u
 
-#### Bilješke
-- **Opseg**: Promjene primijenjene na glavni README.md i resources/cheat-sheet.md
-- **Ciljna publika**: Poboljšanja posebno usmjerena na developere nove u AZD
+#### Napomene
+- **Opseg**: Promjene su primijenjene na glavni README.md i resurs/cheat-sheet.md
+- **Ciljana publika**: Poboljšanja su namijenjena posebno razvojnim programerima koji tek počinju koristiti AZD
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Ažuriranje točnosti naredbi Azure Developer CLI
-**Ova verzija ispravlja nepostojeće AZD naredbe u dokumentaciji, osiguravajući da svi primjeri koda koriste važeću sintaksu Azure Developer CLI.**
+#### Ažuriranje točnosti naredbi Azure Developer CLI-ja
+**Ova verzija ispravlja nepostojeće naredbe AZD-a u cijeloj dokumentaciji i osigurava da se u svim primjerima koda koristi valjana sintaksa Azure Developer CLI-ja.**
 
 #### Ispravljeno
-- **🔧 Uklonjene nepostojeće AZD naredbe**: Sveobuhvatni pregled i ispravak nevažećih naredbi:
-  - `azd logs` (ne postoji) → zamijenjeno s `azd monitor --logs` ili Azure CLI alternativama
-  - `azd service` podnaredbe (ne postoje) → zamijenjeno s `azd show` i Azure CLI
-  - `azd infra import/export/validate` (ne postoje) → uklonjeno ili zamijenjeno valjanim alternativama
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` zastavice (ne postoje) → uklonjeno
-  - `azd provision --what-if/--rollback` zastavice (ne postoje) → ažurirano za korištenje `--preview`
+- **🔧 Uklonjene nepostojeće naredbe AZD-a**: Sveobuhvatna provjera i ispravak nevažećih naredbi:
+  - `azd logs` (ne postoji) → zamijenjeno s `azd monitor --logs` ili alternativama za Azure CLI
+  - `azd service` podnaredbe (ne postoje) → zamijenjene s `azd show` i Azure CLI-jem
+  - `azd infra import/export/validate` (ne postoje) → uklonjene ili zamijenjene valjanim alternativama
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` zastavice (ne postoje) → uklonjene
+  - `azd provision --what-if/--rollback` zastavice (ne postoje) → ažurirane tako da koriste `--preview`
   - `azd config validate` (ne postoji) → zamijenjeno s `azd config list`
-  - `azd info`, `azd history`, `azd metrics` (ne postoje) → uklonjeno
+  - `azd info`, `azd history`, `azd metrics` (ne postoje) → uklonjene
 
-- **📚 Datoteke ažurirane s ispravcima naredbi**:
-  - `resources/cheat-sheet.md`: Veliki prepravak referenci naredbi
-  - `docs/deployment/deployment-guide.md`: Ispravljene strategije rollbacka i implementacije
+- **📚 Datoteke ažurirane ispravcima naredbi**:
+  - `resources/cheat-sheet.md`: Temeljito prerađen pregled naredbi
+  - `docs/deployment/deployment-guide.md`: Ispravljene strategije povrata i implementacije
   - `docs/troubleshooting/debugging.md`: Ispravljeni odjeljci za analizu zapisnika
   - `docs/troubleshooting/common-issues.md`: Ažurirane naredbe za otklanjanje poteškoća
-  - `docs/troubleshooting/ai-troubleshooting.md`: Popravljen odjeljak za debugiranje AZD-a
+  - `docs/troubleshooting/ai-troubleshooting.md`: Ispravljen odjeljak za otklanjanje pogrešaka u AZD-u
   - `docs/getting-started/azd-basics.md`: Ispravljene naredbe za nadzor
-  - `docs/getting-started/first-project.md`: Ažurirani primjeri za nadzor i debugiranje
-  - `docs/getting-started/installation.md`: Popravljeni primjeri pomoću i verzije
+  - `docs/getting-started/first-project.md`: Ažurirani primjeri nadzora i otklanjanja pogrešaka
+  - `docs/getting-started/installation.md`: Ispravljeni primjeri pomoći i verzije
   - `docs/pre-deployment/application-insights.md`: Ispravljene naredbe za pregled zapisnika
-  - `docs/pre-deployment/coordination-patterns.md`: Ispravljene naredbe za debugiranje agenta
+  - `docs/pre-deployment/coordination-patterns.md`: Ispravljene naredbe za otklanjanje pogrešaka agenta
 
-- **📝 Ažurirana referenca verzije**: 
-  - `docs/getting-started/installation.md`: Promijenjena hardkodirana verzija `1.5.0` u generičku `1.x.x` s linkom na izdanja
+- **📝 Ažurirana referenca na verziju**: 
+  - `docs/getting-started/installation.md`: Tvrdo kodirana verzija `1.5.0` promijenjena je u generičku verziju `1.x.x` s poveznicom na izdanja
 
-#### Promijenjeno
-- **Strategije rollbacka**: Ažurirana dokumentacija za korištenje rollbacka temeljenog na Git-u (AZD nema ugrađeni rollback)
-- **Pregled zapisnika**: Zamijenjene reference `azd logs` s `azd monitor --logs`, `azd monitor --live` i Azure CLI naredbama
-- **Odjeljak performansi**: Uklonjene nepostojeće zastavice za paralelnu/incrementalnu implementaciju, pružene valjane alternative
+#### Izmijenjeno
+- **Strategije povrata**: Dokumentacija je ažurirana tako da koristi povrat temeljen na Gitu (AZD nema izvornu funkciju povrata)
+- **Pregled zapisnika**: Reference za `azd logs` zamijenjene su s `azd monitor --logs`, `azd monitor --live`, kao i naredbama Azure CLI-ja
+- **Odjeljak o performansama**: Uklonjene su nepostojeće zastavice za paralelnu/i inkrementalnu implementaciju, a navedene su valjane alternative
 
-#### Tehnički detalji
-- **Valjane AZD naredbe**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
-- **Valjane zastavice za azd monitor**: `--live`, `--logs`, `--overview`
+#### Tehničke pojedinosti
+- **Valjane naredbe AZD-a**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Valjane zastavice azd monitor**: `--live`, `--logs`, `--overview`
 - **Uklonjene značajke**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
-#### Bilješke
-- **Provjera**: Naredbe su potvrđene u odnosu na Azure Developer CLI v1.23.x
+#### Napomene
+- **Provjera**: Naredbe su provjerene u odnosu na Azure Developer CLI v1.23.x
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Završetak radionice i ažuriranje kvalitete dokumentacije
-**Ova verzija dovršava interaktivne module radionice, ispravlja sve neispravne veze u dokumentaciji i poboljšava ukupnu kvalitetu sadržaja za AI developere koji koriste Microsoft AZD.**
+#### Završetak radionice i poboljšanje kvalitete dokumentacije
+**Ova verzija dovršava interaktivne module radionice, popravlja sve neispravne poveznice u dokumentaciji i poboljšava ukupnu kvalitetu sadržaja za razvojne programere umjetne inteligencije koji koriste Microsoft AZD.**
 
 #### Dodano
-- **📝 CONTRIBUTING.md**: Novi dokument smjernica za doprinose s:
-  - Jasne upute za prijavu problema i predlaganje promjena
+- **📝 CONTRIBUTING.md**: Novi dokument sa smjernicama za doprinos projektu koji sadrži:
+  - Jasne upute za prijavu problema i predlaganje izmjena
   - Standardi dokumentacije za novi sadržaj
-  - Smjernice za primjere koda i konvencije poruka commit-a
-  - Informacije o angažmanu zajednice
+  - Smjernice za primjere koda i konvencije za poruke commita
+  - Informacije o uključivanju u zajednicu
 
 #### Dovršeno
-- **🎯 Modul radionice 7 (Zaključak)**: Potpuno dovršen modul sa:
-  - Sveobuhvatnim sažetkom postignuća radionice
-  - Odjeljkom ključnih pojmova o AZD-u, predlošcima i Microsoft Foundry-ju
-  - Preporukama za nastavak učenja
-  - Vježbama izazova radionice s ocjenama težine
-  - Povratnim informacijama zajednice i linkovima za podršku
+- **🎯 Modul radionice 7 (Zaključak)**: Potpuno dovršen završni modul koji obuhvaća:
+  - Sveobuhvatan sažetak postignuća na radionici
+  - Odjeljak o usvojenim ključnim konceptima: AZD, predlošci i Microsoft Foundry
+  - Preporuke za nastavak puta učenja
+  - Vježbe izazova na radionici s ocjenama težine
+  - Poveznice za povratne informacije zajednice i podršku
 
-- **📚 Modul radionice 3 (Rasklop)**: Ažurirani ishodi učenja s:
-  - Vodičem za aktivaciju GitHub Copilota s MCP serverima
-  - Razumijevanjem strukture mapa AZD predložaka
-  - Uzorcima organizacije infrastrukture kao koda (Bicep)
-  - Uputama za praktične laboratorijske vježbe
+- **📚 Modul radionice 3 (Raščlanjivanje)**: Ažurirani ciljevi učenja obuhvaćaju:
+  - Upute za aktivaciju GitHub Copilota s MCP poslužiteljima
+  - Razumijevanje strukture mapa predložaka AZD-a
+  - Infrastruktura kao kod (Bicep) obrasci organizacije
+  - Upute za praktične vježbe
 
-- **🔧 Modul radionice 6 (Raspuštanje)**: Dovršen sa:
-  - Ciljevima čišćenja resursa i upravljanja troškovima
-  - Korištenjem `azd down` za sigurno ukidanje infrastrukture
-  - Uputama za oporavak meko obrisanih kognitivnih usluga
-  - Bonus prijedlozima za istraživanje GitHub Copilota i Azure Portala
+- **🔧 Modul radionice 6 (Uklanjanje resursa)**: Dovršeno, uz sljedeće:
+  - Ciljevi čišćenja resursa i upravljanja troškovima
+  - `azd down` korištenje za sigurno uklanjanje infrastrukture
+  - Upute za oporavak izbrisanih kognitivnih servisa
+  - Dodatne ideje za istraživanje GitHub Copilota i portala Azure
 
 #### Ispravljeno
-- **🔗 Popravljene pokvarene veze**: Riješeno preko 15 neispravnih internih veza u dokumentaciji:
-  - `docs/ai-foundry/ai-model-deployment.md`: Ispravljeni putovi do microsoft-foundry-integration.md
-  - `docs/troubleshooting/ai-troubleshooting.md`: Ispravljeni putovi do ai-model-deployment.md i production-ai-practices.md
-  - `docs/getting-started/first-project.md`: Zamijenjen nepostojeći cicd-integration.md s deployment-guide.md
-  - `examples/retail-scenario.md`: Ispravljeni putovi do FAQ i vodiča za otklanjanje poteškoća
-  - `examples/container-app/microservices/README.md`: Ispravljeni putovi do kurseva i vodiča za implementaciju
-  - `resources/faq.md` i `resources/glossary.md`: Ažurirane reference AI poglavlja
-  - `course-outline.md`: Ispravljeni referenci za vodiče instruktora i AI laboratorijske radionice
+- **🔗 Popravci neispravnih poveznica**: Popravljeno je više od 15 neispravnih internih poveznica u dokumentaciji:
+  - `docs/ai-foundry/ai-model-deployment.md`: Ispravljene putanje do microsoft-foundry-integration.md
+  - `docs/troubleshooting/ai-troubleshooting.md`: Ispravljene putanje do ai-model-deployment.md i production-ai-practices.md
+  - `docs/getting-started/first-project.md`: Nepostojeća datoteka cicd-integration.md zamijenjena je datotekom deployment-guide.md
+  - `examples/retail-scenario.md`: Ispravljene putanje do vodiča za česta pitanja i otklanjanje poteškoća
+  - `examples/container-app/microservices/README.md`: Ispravljene putanje do početne stranice tečaja i vodiča za implementaciju
+  - `resources/faq.md` i `resources/glossary.md`: Ažurirane reference na poglavlja o umjetnoj inteligenciji
+  - `course-outline.md`: Ispravljene reference na vodič za predavače i laboratorij radionice o umjetnoj inteligenciji
 
-- **📅 Status radionice**: Ažurirano s "U izradi" na aktivan status radionice sa datumom veljača 2026.
+- **📅 Natpis o statusu radionice**: Status je promijenjen iz „U izradi” u aktivan, s datumom iz veljače 2026.
 
-- **🔗 Navigacija radionice**: Popravljene pokvarene navigacijske veze u workshop README.md koje su upućivale na nepostojeću mapu lab-1-azd-basics
+- **🔗 Navigacija radionicom**: Popravljene su neispravne navigacijske poveznice u README.md-u radionice koje su upućivale na nepostojeću mapu lab-1-azd-basics
 
-#### Promijenjeno
-- **Prezentacija radionice**: Uklonjena upozorenja "u izradi", radionica sada kompletna i spremna za korištenje
-- **Konzistentnost navigacije**: Osigurano pravilno međumodularno povezivanje svih modula radionice
-- **Reference putanje učenja**: Ažurirane međureferencije poglavlja za ispravno korištenje microsoft-foundry putanja
+#### Izmijenjeno
+- **Prezentacija radionice**: Uklonjeno je upozorenje „u izradi”; radionica je sada dovršena i spremna za korištenje
+- **Dosljednost navigacije**: Osigurano je da svi moduli radionice imaju ispravnu međusobnu navigaciju
+- **Reference na put učenja**: Reference među poglavljima ažurirane su tako da koriste ispravne putanje microsoft-foundry
 
-#### Potvrđeno
-- ✅ Sve engleske markdown datoteke imaju valjane interne veze
-- ✅ Moduli radionice 0-7 su dovršeni sa ishodima učenja
-- ✅ Navigacija između poglavlja i modula funkcionira ispravno
-- ✅ Sadržaj je prikladan za AI developere koristeći Microsoft AZD
-- ✅ Održan jednostavan jezik i struktura za početnike
-- ✅ CONTRIBUTING.md daje jasne smjernice za suradnike zajednice
+#### Provjereno
+- ✅ Sve engleske Markdown datoteke sadrže valjane interne poveznice
+- ✅ Moduli radionice od 0 do 7 dovršeni su i imaju ciljeve učenja
+- ✅ Navigacija između poglavlja i modula ispravno funkcionira
+- ✅ Sadržaj je prikladan za razvojne programere umjetne inteligencije koji koriste Microsoft AZD
+- ✅ Jezik i struktura prilagođeni početnicima dosljedno su zadržani u cijelom sadržaju
+- ✅ CONTRIBUTING.md pruža jasne smjernice za suradnike iz zajednice
 
 #### Tehnička implementacija
-- **Provjera veza**: Automatizirani PowerShell skripta provjerila sve unutarnje .md veze
-- **Revizija sadržaja**: Ručni pregled cjelovitosti radionice i prikladnosti za početnike
-- **Sustav navigacije**: Primijenjeni konzistentni obrasci navigacije za poglavlja i module
+- **Provjera poveznica**: Automatizirana skripta PowerShell provjerila je sve interne poveznice na datoteke .md
+- **Provjera sadržaja**: Ručno pregledani su dovršenost radionice i prikladnost za početnike
+- **Navigacijski sustav**: Primijenjeni su dosljedni obrasci navigacije kroz poglavlja i module
 
-#### Bilješke
-- **Opseg**: Promjene primijenjene samo na dokumentaciju na engleskom jeziku
-- **Prijevodi**: Mape prijevoda nisu ažurirane u ovoj verziji (automatizirani prijevod će se kasnije sinkronizirati)
-- **Trajanje radionice**: Kompletna radionica sada pruža 3-4 sata praktičnog učenja
+#### Napomene
+- **Opseg**: Promjene su primijenjene samo na dokumentaciju na engleskom jeziku
+- **Prijevodi**: Mape s prijevodima nisu ažurirane u ovoj verziji (automatski prijevod bit će naknadno sinkroniziran)
+- **Trajanje radionice**: Dovršena radionica sada nudi 3–4 sata praktičnog učenja
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Napredna dokumentacija: Nadziranje, sigurnost i obrasci za višestruke agente
-**Ova verzija dodaje sveobuhvatne lekcije najviše kvalitete o integraciji Application Insights, obrascima autentifikacije i koordinaciji višestrukih agenata za proizvodne implementacije.**
+#### Napredna dokumentacija: nadzor, sigurnost i obrasci za više agenata
+**Ova verzija dodaje sveobuhvatne lekcije najviše ocjene o integraciji servisa Application Insights, obrascima provjere autentičnosti i koordinaciji više agenata za implementacije u produkciji.**
 
 #### Dodano
-- **📊 Lekcija o integraciji Application Insights**: u `docs/pre-deployment/application-insights.md`:
-  - Implementacija usredotočena na AZD s automatskim provizijama
-  - Cjeloviti Bicep predlošci za Application Insights + Log Analytics
-  - Radne Python aplikacije s prilagođenom telemetrijom (1,200+ redaka)
-  - Obrasci nadzora AI/LLM (praćenje tokena/troškova Microsoft Foundry modela)
-  - 6 Mermaid dijagrama (arhitektura, distribuirano praćenje, tok telemetrije)
-  - 3 praktične vježbe (upozorenja, nadzorne ploče, AI nadzor)
+- **📊 Lekcija o integraciji servisa Application Insights**: u `docs/pre-deployment/application-insights.md`:
+  - Implementacija usmjerena na AZD s automatskim dodjeljivanjem resursa
+  - Potpuni predlošci Bicep za Application Insights i Log Analytics
+  - Funkcionalne aplikacije Python s prilagođenom telemetrijom (Više od 1200 redaka)
+  - Umjetna inteligencija/obrasci nadzora LLM-ova (tokeni modela Microsoft Foundry/praćenje troškova)
+  - 6 dijagrama Mermaid (arhitektura, distribuirano praćenje, tijek telemetrije)
+  - 3 praktične vježbe (upozorenja, nadzorne ploče, nadzor umjetne inteligencije)
   - Primjeri Kusto upita i strategije optimizacije troškova
-  - Streaming metrika uživo i debugiranje u stvarnom vremenu
-  - Vrijeme učenja 40-50 minuta s proizvodnim obrascima
+  - Prijenos metrike uživo i otklanjanje pogrešaka u stvarnom vremenu
+  - Vrijeme učenja od 40–50 minuta uz obrasce spremne za produkciju
 
-- **🔐 Lekcija o obrascima autentifikacije i sigurnosti**: u `docs/getting-started/authsecurity.md`:
-  - 3 obrasca autentifikacije (connection strings, Key Vault, upravljani identitet)
-  - Cjeloviti Bicep predlošci infrastrukture za sigurne implementacije
-  - Node.js kod aplikacije s Azure SDK integracijom
-  - 3 kompletne vježbe (omogućavanje upravljanog identiteta, korisnički dodijeljen identitet, rotacija Key Vault-a)
-  - Najbolje prakse sigurnosti i konfiguracija RBAC-a
+- **🔐 Lekcija o obrascima provjere autentičnosti i sigurnosti**: u `docs/getting-started/authsecurity.md`:
+  - 3 obrasca provjere autentičnosti (nizovi za povezivanje, Key Vault, upravljani identitet)
+  - Potpuni predlošci infrastrukture Bicep za sigurne implementacije
+  - Kod aplikacije Node.js s integracijom Azure SDK-a
+  - 3 potpune vježbe (omogućivanje upravljanog identiteta, identitet koji dodjeljuje korisnik, rotacija ključeva u Key Vaultu)
+  - Najbolje sigurnosne prakse i konfiguracije RBAC-a
   - Vodič za otklanjanje poteškoća i analiza troškova
-  - Proizvodni obrasci autentifikacije bez lozinki
+  - Obrasci provjere autentičnosti bez lozinke spremni za produkciju
 
 - **🤖 Lekcija o obrascima koordinacije više agenata**: u `docs/pre-deployment/coordination-patterns.md`:
-  - 5 obrazaca koordinacije (sekvencijalni, paralelni, hijerarhijski, događajno vođeni, konsenzus)
-  - Kompletna implementacija orkestratorske usluge (Python/Flask, 1,500+ redaka)
-  - 3 specijalizirane implementacije agenata (istraživanje, pisac, urednik)
-  - Integracija s Service Bus za redove poruka
-  - Upravljanje stanjem Cosmos DB za distribuirane sustave
-  - 6 Mermaid dijagrama prikazuju interakcije agenata
-  - 3 napredne vježbe (rukovanje timeout-om, logika ponovnog pokušaja, prekidač kruga)
-  - Razrada troškova (240-565 $/mjesečno) sa strategijama optimizacije
-  - Integracija s Application Insights za nadzor
+  - 5 obrazaca koordinacije (sekvencijalni, paralelni, hijerarhijski, vođeni događajima, konsenzusni)
+  - Potpuna implementacija usluge orkestratora (Python/Flask, više od 1500 redaka)
+  - 3 specijalizirane implementacije agenata (Istraživač, autor, urednik)
+  - Integracija servisa Service Bus za stavljanje poruka u red čekanja
+  - Upravljanje stanjem sustava s distribuiranom arhitekturom putem servisa Cosmos DB
+  - 6 dijagrama Mermaid koji prikazuju interakcije agenata
+  - 3 napredne vježbe (rukovanje istekom vremena, logika ponovnih pokušaja, automatski prekidač)
+  - Raščlamba troškova ($240-565/mjesec) uz strategije optimizacije
+  - Integracija servisa Application Insights za nadzor
 
 #### Poboljšano
-- **Poglavlje prije implementacije**: Sada uključuje sveobuhvatne obrasce nadzora i koordinacije
-- **Poglavlje za početak**: Poboljšano profesionalnim obrascima autentifikacije
-- **Spremnost za proizvodnju**: Potpuni pregled od sigurnosti do vidljivosti
-- **Okvir tečaja**: Ažuriran za referencu novih lekcija u Poglavljima 3 i 6
+- **Poglavlje o pripremi za implementaciju**: Sada obuhvaća sveobuhvatne obrasce nadzora i koordinacije
+- **Poglavlje za početak rada**: Prošireno profesionalnim obrascima provjere autentičnosti
+- **Spremnost za produkciju**: Potpuna pokrivenost, od sigurnosti do vidljivosti
+- **Sadržaj tečaja**: Ažurirano kako bi upućivalo na nove lekcije u 3. i 6. poglavlju
 
-#### Promijenjeno
-- **Progresija učenja**: Bolja integracija sigurnosti i nadzora kroz cijeli tečaj
-- **Kvaliteta dokumentacije**: Dosljedni A razredi standarda (95-97%) kroz nove lekcije
-- **Obrasci za proizvodnju**: Potpuni end-to-end pregled za enterprise implementacije
+#### Izmijenjeno
+- **Napredovanje u učenju**: Bolja integracija sigurnosti i nadzora kroz cijeli tečaj
+- **Kvaliteta dokumentacije**: Dosljedni standardi najviše ocjene (95-97%) u novim lekcijama
+- **Produkcijski obrasci**: Potpuna pokrivenost od početka do kraja za implementacije u poduzećima
 
 #### Poboljšano
-- **Iskustvo developera**: Jasan put od razvoja do nadzora proizvodnje
-- **Sigurnosni standardi**: Profesionalni obrasci za autentifikaciju i upravljanje tajnama
-- **Vidljivost**: Potpuna integracija Application Insights s AZD
-- **AI opterećenja**: Specijalizirani nadzor za Microsoft Foundry modele i sustave višestrukih agenata
+- **Iskustvo razvojnog programera**: Jasan put od razvoja do nadzora produkcije
+- **Sigurnosni standardi**: Profesionalni obrasci za upravljanje provjerom autentičnosti i tajnama
+- **Vidljivost**: Potpuna integracija servisa Application Insights s AZD-om
+- **Radna opterećenja umjetne inteligencije**: Specijalizirani nadzor za modele Microsoft Foundry i sustave s više agenata
 
-#### Potvrđeno
-- ✅ Sve lekcije uključuju cjeloviti radni kod (ne isječke)
-- ✅ Mermaid dijagrami za vizualno učenje (ukupno 19 kroz 3 lekcije)
-- ✅ Praktične vježbe s koracima potvrde (ukupno 9)
-- ✅ Produkcijski Bicep predlošci spremni za implementaciju putem `azd up`
+#### Provjereno
+- ✅ Sve lekcije uključuju cjelovit funkcionalni kod (ne samo isječke)
+- ✅ Dijagrami Mermaid za vizualno učenje (ukupno 19 u 3 lekcije)
+- ✅ Praktične vježbe s koracima za provjeru (ukupno 9)
+- ✅ Predlošci Bicep spremni za produkciju, koji se mogu implementirati putem `azd up`
 - ✅ Analiza troškova i strategije optimizacije
 - ✅ Vodiči za otklanjanje poteškoća i najbolje prakse
-- ✅ Čvorišta znanja s naredbama za potvrdu
+- ✅ Provjere znanja s naredbama za provjeru
 
-#### Rezultati ocjene dokumentacije
+#### Rezultati ocjenjivanja dokumentacije
 - **docs/pre-deployment/application-insights.md**: - Sveobuhvatan vodič za nadzor
 - **docs/getting-started/authsecurity.md**: - Profesionalni sigurnosni obrasci
-- **docs/pre-deployment/coordination-patterns.md**: - Napredne arhitekture višestrukih agenata
-- **Ukupno novi sadržaj**: - Dosljedni visoki standardi kvalitete
+- **docs/pre-deployment/coordination-patterns.md**: - Napredne arhitekture s više agenata
+- **Ukupno novog sadržaja**: - Dosljedni standardi visoke kvalitete
 
 #### Tehnička implementacija
 - **Application Insights**: Log Analytics + prilagođena telemetrija + distribuirano praćenje
-- **Autentifikacija**: Upravljani identitet + Key Vault + RBAC obrasci
-- **Višestruki agenti**: Service Bus + Cosmos DB + Container Apps + orkestracija
-- **Nadzor**: Streaming metrika uživo + Kusto upiti + upozorenja + nadzorne ploče
-- **Upravljanje troškovima**: Strategije uzorkovanja, politike zadržavanja, kontrola budžeta
+- **Autentifikacija**: Upravljani identitet + Key Vault + obrasci RBAC-a
+- **Više agenata**: Service Bus + Cosmos DB + Container Apps + orkestracija
+- **Nadzor**: Metrike uživo + upiti Kusto + upozorenja + nadzorne ploče
+- **Upravljanje troškovima**: Strategije uzorkovanja, pravila zadržavanja, kontrola proračuna
 
 ### [v3.7.0] - 2025-11-19
 
-#### Poboljšanja kvalitete dokumentacije i novi primjer Microsoft Foundry modela
-**Ova verzija poboljšava kvalitetu dokumentacije u repo-u te dodaje cjeloviti primjer implementacije Microsoft Foundry modela s gpt-4.1 chat sučeljem.**
+#### Poboljšanja kvalitete dokumentacije i novi primjer za modele Microsoft Foundry
+**Ova verzija poboljšava kvalitetu dokumentacije u cijelom repozitoriju i dodaje cjelovit primjer implementacije modela Microsoft Foundry sa sučeljem za razgovor putem modela gpt-4.1.**
 
 #### Dodano
-- **🤖 Primjer chata Microsoft Foundry modela**: Potpuna implementacija gpt-4.1 s radnim primjerom u `examples/azure-openai-chat/`:
-  - Potpuna infrastruktura Microsoft Foundry modela (implementacija gpt-4.1 modela)
-  - Python chat sučelje za naredbeni redak s poviješću razgovora
-  - Integracija s Key Vault-om za sigurnu pohranu API ključeva
-  - Praćenje potrošnje tokena i procjena troškova
-  - Ograničavanje zahtjeva i rukovanje greškama
-  - Sveobuhvatan README s vodičem za implementaciju od 35-45 minuta
-  - 11 produkcijski spremnih datoteka (Bicep predlošci, Python aplikacija, konfiguracija)
-- **📚 Vježbe za dokumentaciju**: Dodane praktične vježbe u vodič za konfiguraciju:
-  - Vježba 1: konfiguracija za više okruženja (15 minuta)
-  - Vježba 2: praksa upravljanja tajnama (10 minuta)
-  - Jasni kriteriji uspjeha i koraci potvrde
-- **✅ Verifikacija implementacije**: Dodan odjeljak potvrde u vodič za implementaciju:
-  - Postupci za provjeru zdravlja sustava
-  - Popis kriterija uspjeha
-  - Očekivani izlazi za sve implementacijske naredbe
-  - Brza referenca za otklanjanje poteškoća
+- **🤖 Primjer razgovora s modelima Microsoft Foundry**: Cjelovita implementacija modela gpt-4.1 s funkcionalnom implementacijom u `examples/azure-openai-chat/`:
+  - Cjelovita infrastruktura za modele Microsoft Foundry (Implementacija modela gpt-4.1)
+  - Sučelje za razgovor u Pythonu naredbenog retka s poviješću razgovora
+  - Integracija s Key Vaultom za sigurno pohranjivanje API ključa
+  - Praćenje upotrebe tokena i procjena troškova
+  - Ograničavanje brzine i obrada pogrešaka
+  - Opsežan README s vodičem za implementaciju u trajanju od 35–45 minuta
+  - 11 datoteka spremnih za produkciju (Bicep predlošci, aplikacija Python, konfiguracija)
+- **📚 Praktične vježbe u dokumentaciji**: Dodane su praktične vježbe u vodič za konfiguraciju:
+  - Vježba 1: Konfiguracija za više okruženja (15 minuta)
+  - Vježba 2: Vježba upravljanja tajnama (10 minuta)
+  - Jasni kriteriji uspjeha i koraci provjere
+- **✅ Provjera implementacije**: U vodič za implementaciju dodan je odjeljak za provjeru:
+  - Postupci provjere ispravnosti
+  - Kontrolni popis kriterija uspjeha
+  - Očekivani rezultati svih naredbi za implementaciju
+  - Brzi referentni vodič za otklanjanje poteškoća
 
 #### Poboljšano
-- **examples/README.md**: Ažuriran na kvalitetu razreda A (93%):
-  - Dodan azure-openai-chat u sve relevantne sekcije
-  - Ažuriran broj lokalnih primjera s 3 na 4
-  - Dodano u tablicu primjera AI aplikacija
-  - Integrirano u brzo pokretanje za srednje korisnike
-  - Dodano u odjeljak Microsoft Foundry predložaka
-  - Ažurirane sekcije usporednog matriksa i pronalaženja tehnologija
-- **Kvaliteta dokumentacije**: Poboljšano iz B+ (87%) u A- (92%) kroz folder docs:
-  - Dodani očekivani izlazi za kritične primjere naredbi
-  - Uključeni koraci verifikacije za promjene konfiguracije
-  - Poboljšano praktično učenje s vježbama
+- **primjeri/README.md**: Ažurirano na kvalitetu ocjene A (93%):
+  - Dodana je azure-openai-chat u sve relevantne odjeljke
+  - Broj lokalnih primjera ažuriran je s 3 na 4
+  - Dodana je u tablicu primjera AI aplikacija
+  - Integrirana je u brzi početak za korisnike srednje razine
+  - Dodana je u odjeljak s predlošcima Microsoft Foundry
+  - Ažurirane su matrica usporedbe i odjeljci za pronalaženje tehnologija
+- **Kvaliteta dokumentacije**: Poboljšana s B+ (87%) → A- (92%) u cijeloj mapi docs:
+  - Dodani su očekivani rezultati uz primjere ključnih naredbi
+  - Uključeni su koraci provjere za promjene konfiguracije
+  - Praktičnim vježbama unaprijeđeno je iskustvo učenja kroz rad
 
 #### Promijenjeno
-- **Napredak u učenju**: Bolja integracija AI primjera za srednje napredne korisnike
-- **Struktura dokumentacije**: Više praktičnih vježbi s jasnim ishodima
-- **Proces verifikacije**: Dodani eksplicitni kriteriji uspjeha za ključne radne tokove
+- **Napredak u učenju**: Bolja integracija primjera umjetne inteligencije za učenike srednje razine
+- **Struktura dokumentacije**: Praktičnije vježbe s jasnim ishodima
+- **Postupak provjere**: Ključnim tijekovima rada dodani su izričiti kriteriji uspjeha
 
 #### Poboljšano
-- **Iskustvo programera**: Deploy Microsoft Foundry Modela sada traje 35-45 minuta (u odnosu na 60-90 za složenije alternative)
-- **Transparentnost troškova**: Jasne procjene troškova (50-200 $/mjesečno) za primjer Microsoft Foundry Modela
-- **Put učenja**: AI programeri imaju jasan početak s azure-openai-chat
-- **Standardi dokumentacije**: Dosljedni očekivani izlazi i koraci verifikacije
+- **Iskustvo razvojnih inženjera**: Implementacija modela Microsoft Foundry sada traje 35–45 minuta (u usporedbi sa 60–90 minuta za složene alternative)
+- **Transparentnost troškova**: Jasne procjene troškova ($50-200/mjesec) za primjer s modelima Microsoft Foundry
+- **Put učenja**: Razvojni inženjeri umjetne inteligencije imaju jasnu početnu točku uz azure-openai-chat
+- **Standardi dokumentacije**: Dosljedni očekivani rezultati i koraci provjere
 
-#### Validirano
-- ✅ Primjer Microsoft Foundry Modela potpuno funkcionalan s `azd up`
-- ✅ Sve 11 implementacijskih datoteka sintaktički ispravne
-- ✅ Upute u README-u usklađene sa stvarnim iskustvom deploya
-- ✅ Ažurirani linkovi za dokumentaciju na više od 8 mjesta
+#### Provjereno
+- ✅ Primjer za modele Microsoft Foundry potpuno je funkcionalan uz `azd up`
+- ✅ Svih 11 implementacijskih datoteka sintaktički je ispravno
+- ✅ Upute u README-u odgovaraju stvarnom iskustvu implementacije
+- ✅ Veze u dokumentaciji ažurirane su na više od 8 mjesta
 - ✅ Indeks primjera točno prikazuje 4 lokalna primjera
-- ✅ Nema dupliciranih eksternih linkova u tablicama
-- ✅ Sve navigacijske reference ispravne
+- ✅ U tablicama nema dupliciranih vanjskih veza
+- ✅ Sve navigacijske reference su ispravne
 
 #### Tehnička implementacija
-- **Arhitektura Microsoft Foundry Modela**: gpt-4.1 + Key Vault + Container Apps obrazac
-- **Sigurnost**: Managed Identity spreman, tajne u Key Vaultu
-- **Nadzor**: Integracija s Application Insights
-- **Upravljanje troškovima**: Praćenje tokena i optimizacija korištenja
-- **Implementacija**: Jedna naredba `azd up` za kompletno postavljanje
+- **Arhitektura modela Microsoft Foundry**: Obrazac gpt-4.1 + Key Vault + Container Apps
+- **Sigurnost**: Spremno za upravljani identitet, tajne u Key Vaultu
+- **Nadzor**: Integracija s Application Insightsom
+- **Upravljanje troškovima**: Praćenje tokena i optimizacija upotrebe
+- **Implementacija**: Jedna `azd up` naredba za potpuno postavljanje
 
 ### [v3.6.0] - 2025-11-19
 
-#### Glavna nadogradnja: Primjeri deploya Container App-a
-**Ova verzija donosi sveobuhvatne, spremne za produkciju primjere deploya containera koristeći Azure Developer CLI (AZD), s potpunom dokumentacijom i integracijom u put učenja.**
+#### Veliko ažuriranje: primjeri implementacije aplikacije u spremniku
+**Ova verzija uvodi sveobuhvatne primjere implementacije aplikacija u spremnicima spremne za produkciju, uz Azure Developer CLI (AZD), uz cjelovitu dokumentaciju i integraciju u put učenja.**
 
 #### Dodano
-- **🚀 Primjeri Container App-a**: Novi lokalni primjeri u `examples/container-app/`:
-  - [Master Guide](examples/container-app/README.md): Kompletan pregled containeriziranih deploya, brz početak, produkcija i napredni obrasci
-  - [Jednostavni Flask API](../../examples/container-app/simple-flask-api): Početnički REST API s scale-to-zero, health probeovima, nadzorom i dijagnostikom
-  - [Arhitektura Mikroservisa](../../examples/container-app/microservices): Produkcijski multi-service deploy (API Gateway, Product, Order, User, Notification), async poruke, Service Bus, Cosmos DB, Azure SQL, distribuirano praćenje, blue-green/canary deploy
-- **Best Practices**: Sigurnost, nadzor, optimizacija troškova i CI/CD upute za container workloads
-- **Primjeri koda**: Potpuni `azure.yaml`, Bicep template-i i višelingvijalne implementacije servisa (Python, Node.js, C#, Go)
-- **Testiranje i dijagnostika**: End-to-end testni scenariji, naredbe za nadzor, smjernice za otklanjanje problema
+- **🚀 Primjeri aplikacija u spremnicima**: Novi lokalni primjeri u `examples/container-app/`:
+  - [Glavni vodič](examples/container-app/README.md): Cjelovit pregled implementacija u spremnicima, brzi početak, produkcija i napredni obrasci
+  - [Jednostavno Flask API sučelje](../../examples/container-app/simple-flask-api): REST API prilagođen početnicima, s automatskim skaliranjem na nulu, sondama ispravnosti, nadzorom i otklanjanjem poteškoća
+  - [Arhitektura mikrousluga](../../examples/container-app/microservices): Implementacija više usluga spremna za produkciju (API Gateway, Product, Order, User, Notification), asinkrono slanje poruka, Service Bus, Cosmos DB, Azure SQL, distribuirano praćenje, plavo-zelene implementacije/kanarska implementacija
+- **Najbolje prakse**: Sigurnost, nadzor, optimizacija troškova i CI/CD za radna opterećenja u spremnicima
+- **Primjeri koda**: Cjeloviti `azure.yaml`, Bicep predlošci i implementacije usluga na više jezika (Python, Node.js, C#, Go)
+- **Testiranje i otklanjanje poteškoća**: Scenariji testiranja od početka do kraja, naredbe za nadzor, smjernice za otklanjanje poteškoća
 
 #### Promijenjeno
-- **README.md**: Ažuriran da uključi i poveže nove primjere container applikacija pod "Local Examples - Container Applications"
-- **examples/README.md**: Ažuriran za isticanje primjera container aplikacija, dodavanje usporednih matrica i ažuriranje tehnoloških/arhitektonskih referenci
-- **Plan i vodič za učenje**: Ažuriran za referenciranje novih primjera container aplikacija i obrazaca deploya u relevantnim poglavljima
+- **README.md**: Ažurirano kako bi istaknulo i povezalo nove primjere aplikacija u spremnicima u odjeljku „Lokalni primjeri – aplikacije u spremnicima”
+- **primjeri/README.md**: Ažurirano kako bi istaknulo primjere aplikacija u spremnicima, dodalo unose u matricu usporedbe i ažuriralo tehnološke/reference na arhitekturu
+- **Nastavni plan i vodič za učenje**: Ažurirano kako bi se u relevantnim poglavljima naveli novi primjeri aplikacija u spremnicima i obrasci implementacije
 
-#### Validirano
-- ✅ Svi novi primjeri moguće su implementirati s `azd up` i slijede najbolje prakse
-- ✅ Ažurirane unakrsne reference i navigacija u dokumentaciji
-- ✅ Primjeri obuhvaćaju scenarije od početničkih do naprednih, uključujući produkcijske mikroservise
+#### Provjereno
+- ✅ Sve nove primjere moguće je implementirati pomoću `azd up` i slijede najbolje prakse
+- ✅ Unakrsne veze i navigacija u dokumentaciji ažurirane su
+- ✅ Primjeri obuhvaćaju scenarije od početničkih do naprednih, uključujući produkcijske mikrousluge
 
 #### Napomene
-- **Opseg**: Dokumentacija i primjeri samo na engleskom jeziku
-- **Sljedeći koraci**: Proširenje s dodatnim naprednim container obrascima i CI/CD automatizacijom u budućim izdanjima
+- **Opseg**: Samo dokumentacija i primjeri na engleskom jeziku
+- **Sljedeći koraci**: Proširenje dodatnim naprednim obrascima spremnika i automatizacijom/CI/CD-a u budućim izdanjima
 
 ### [v3.5.0] - 2025-11-19
 
-#### Rebranding proizvoda: Microsoft Foundry
-**Ova verzija uvodi sveobuhvatnu promjenu naziva proizvoda s "Microsoft Foundry" na "Microsoft Foundry" kroz svu englesku dokumentaciju, u skladu s službenim Microsoftovim rebrendingom.**
+#### Promjena robne marke proizvoda: Microsoft Foundry
+**Ova verzija provodi sveobuhvatnu promjenu naziva proizvoda iz „Microsoft Foundry” u „Microsoft Foundry” u cijeloj dokumentaciji na engleskom jeziku, odražavajući službenu promjenu robne marke Microsofta.**
 
 #### Promijenjeno
-- **🔄 Ažuriranje naziva proizvoda**: Potpuni rebranding od "Microsoft Foundry" do "Microsoft Foundry"
-  - Ažurirane sve reference u engl. dokumentaciji u folderu `docs/`
-  - Preimenovan folder: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+- **🔄 Promjena naziva proizvoda**: Potpuna promjena robne marke iz „Microsoft Foundry” u „Microsoft Foundry”
+  - Ažurirane su sve reference u dokumentaciji na engleskom jeziku u mapi `docs/` mapa
+  - Preimenovana mapa: `docs/ai-foundry/` → `docs/microsoft-foundry/`
   - Preimenovana datoteka: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Ukupno: 23 reference ažurirane u 7 dokumentacijskih datoteka
+  - Ukupno su ažurirane 23 reference sadržaja u 7 datoteka dokumentacije
 
-- **📁 Promjene strukture foldera**:
-  - `docs/ai-foundry/` preimenovan u `docs/microsoft-foundry/`
-  - Sve unakrsne reference ažurirane za novu strukturu foldera
-  - Navigacijski linkovi provjereni kroz cijelu dokumentaciju
+- **📁 Promjene strukture mapa**:
+  - `docs/ai-foundry/` preimenovana u `docs/microsoft-foundry/`
+  - Sve unakrsne reference ažurirane su kako bi odražavale novu strukturu mapa
+  - Navigacijske veze provjerene su u cijeloj dokumentaciji
 
 - **📄 Preimenovanja datoteka**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Svi interni linkovi ažurirani na novi naziv datoteke
+  - Sve interne veze ažurirane su kako bi upućivale na novi naziv datoteke
 
 #### Ažurirane datoteke
 - **Dokumentacija poglavlja** (7 datoteka):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 ažuriranja navigacijskih linkova
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 reference naziva proizvoda ažurirane
+  - `docs/microsoft-foundry/ai-model-deployment.md` - Ažurirane su 3 navigacijske veze
+  - `docs/microsoft-foundry/ai-workshop-lab.md` - Ažurirane su 4 reference na naziv proizvoda
   - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Već koristi Microsoft Foundry (iz prethodnih ažuriranja)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 reference ažurirane (pregled, povratne informacije zajednice, dokumentacija)
-  - `docs/getting-started/azd-basics.md` - 4 ažuriranja unakrsnih linkova
-  - `docs/getting-started/first-project.md` - 2 ažuriranja navigacijskih linkova poglavlja
-  - `docs/getting-started/installation.md` - 2 ažuriranja linkova za sljedeća poglavlja
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 reference ažurirane (navigacija, Discord zajednica)
-  - `docs/troubleshooting/common-issues.md` - 1 ažuriranje navigacijskog linka
-  - `docs/troubleshooting/debugging.md` - 1 ažuriranje navigacijskog linka
+  - `docs/microsoft-foundry/production-ai-practices.md` - Ažurirane su 3 reference (pregled, povratne informacije zajednice, dokumentacija)
+  - `docs/getting-started/azd-basics.md` - Ažurirane su 4 unakrsne referentne veze
+  - `docs/getting-started/first-project.md` - Ažurirane su 2 navigacijske veze poglavlja
+  - `docs/getting-started/installation.md` - Ažurirane su 2 veze na sljedeće poglavlje
+  - `docs/troubleshooting/ai-troubleshooting.md` - Ažurirane su 3 reference (navigacija, zajednica na Discordu)
+  - `docs/troubleshooting/common-issues.md` - Ažurirana je 1 navigacijska veza
+  - `docs/troubleshooting/debugging.md` - Ažurirana je 1 navigacijska veza
 
-- **Struktura tečaja** (2 datoteke):
-  - `README.md` - 17 ažuriranih referenci (pregled tečaja, naslovi poglavlja, odjeljak predložaka, korisna mišljenja zajednice)
-  - `course-outline.md` - 14 ažuriranih referenci (pregled, ciljevi učenja, resursi poglavlja)
+- **Datoteke strukture tečaja** (2 datoteke):
+  - `README.md` - Ažurirano je 17 referenci (pregled tečaja, naslovi poglavlja, odjeljak predložaka, uvidi zajednice)
+  - `course-outline.md` - Ažurirano je 14 referenci (pregled, ciljevi učenja, resursi poglavlja)
 
-#### Validirano
-- ✅ Nema preostalih referenci na folder putanju "ai-foundry" u engleskoj dokumentaciji
-- ✅ Nema preostalih referenci na naziv proizvoda "Microsoft Foundry" u engleskoj dokumentaciji
-- ✅ Svi navigacijski linkovi funkcionalni s novom strukturom foldera
-- ✅ Preimenovanja datoteka i foldera uspješno završena
-- ✅ Unakrsne reference između poglavlja provjerene
+#### Provjereno
+- ✅ U dokumentaciji na engleskom jeziku više nema referenci na put mape „ai-foundry”
+- ✅ U dokumentaciji na engleskom jeziku više nema referenci na naziv proizvoda „Microsoft Foundry”
+- ✅ Sve navigacijske veze rade u novoj strukturi mapa
+- ✅ Datoteke i mape uspješno su preimenovane
+- ✅ Unakrsne reference između poglavlja provjerene su
 
 #### Napomene
-- **Opseg**: Promjene primijenjene samo na englesku dokumentaciju u folderu `docs/`
-- **Prijevodi**: Folderi prijevoda (`translations/`) nisu ažurirani u ovoj verziji
-- **Radionice**: Materijali radionica (`workshop/`) nisu ažurirani u ovoj verziji
-- **Primjeri**: Primjerni fajlovi još mogu sadržavati stare nazive (bit će otklonjeno u budućim ažuriranjima)
-- **Eksterni linkovi**: Eksterni URL-ovi i referencije GitHub repozitorija ostaju nepromijenjeni
+- **Opseg**: Promjene su primijenjene samo na dokumentaciju na engleskom jeziku u mapi `docs/` mapa
+- **Prijevodi**: Mape prijevoda (`translations/`) nisu ažurirane u ovoj verziji
+- **Radionica**: Materijali radionice (`workshop/`) nisu ažurirani u ovoj verziji
+- **Primjeri**: Datoteke primjera možda još upućuju na zastarjele nazive (što će se obraditi u budućem ažuriranju)
+- **Vanjske veze**: Vanjski URL-ovi i reference na GitHub repozitorij ostaju nepromijenjeni
 
 #### Vodič za migraciju za suradnike
-Ako imate lokalne brancheve ili dokumentaciju koja referencira staru strukturu:
-1. Ažurirajte reference foldera: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Ažurirajte reference datoteka: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Zamijenite naziv proizvoda: "Microsoft Foundry" → "Microsoft Foundry"
-4. Provjerite da svi interni linkovi u dokumentaciji i dalje funkcioniraju
+Ako imate lokalne grane ili dokumentaciju koja upućuje na staru strukturu:
+1. Ažurirajte reference na mape: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Ažurirajte reference na datoteke: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Zamijenite naziv proizvoda: „Microsoft Foundry” → „Microsoft Foundry”
+4. Provjerite funkcioniraju li sve interne veze dokumentacije
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Unapređenja pregleda infrastrukture i validacije
-**Ova verzija uvodi sveobuhvatnu podršku za novu preview funkciju Azure Developer CLI-ja i poboljšava korisničko iskustvo radionica.**
+#### Poboljšanja pregleda i provjere infrastrukture
+**Ova verzija uvodi sveobuhvatnu podršku za novu značajku pretpregleda u Azure Developer CLI-ju i poboljšava korisničko iskustvo radionice.**
 
 #### Dodano
-- **🧪 azd provision --preview funkcijska dokumentacija**: Potpuni opis nove mogućnosti pregleda infrastrukture
-  - Referenca naredbi i primjeri korištenja u cheat sheetu
-  - Detaljna integracija u vodiču za provision s primjerima upotrebe i koristima
-  - Integracija pre-flight provjera radi sigurnijeg deploya
-  - Ažuriranja vodiča za početnike s praktičnim preporukama za sigurnost
-- **🚧 Banner statusa radionice**: Profesionalni HTML banner koji označava status razvoja radionice
-  - Dizajn u gradijentu s indikatorima izrade za jasnu komunikaciju korisnicima
-  - Označeno vrijeme posljednjeg ažuriranja radi transparentnosti
-  - Dizajn prilagođen mobilnim uređajima
+- **🧪 Dokumentacija značajke azd provision --preview**: Sveobuhvatna obrada nove mogućnosti pretpregleda infrastrukture
+  - Referenca naredbe i primjeri upotrebe u sažetom vodiču
+  - Detaljna integracija u vodiču za dodjelu resursa s primjerima upotrebe i prednostima
+  - Integracija provjere prije implementacije radi sigurnije validacije
+  - Ažuriranja vodiča za početak rada s praksama implementacije usmjerenima na sigurnost
+- **🚧 Traka statusa radionice**: Profesionalna HTML traka s naznakom statusa razvoja radionice
+  - Gradijentni dizajn s oznakama radova u tijeku za jasnu komunikaciju s korisnicima
+  - Vremenska oznaka zadnjeg ažuriranja radi transparentnosti
+  - Prilagodljiv dizajn za mobilne uređaje i sve ostale vrste uređaja
 
 #### Poboljšano
-- **Sigurnost infrastrukture**: Preview funkcionalnost integrirana kroz svu dokumentaciju deploya
-- **Validacija prije deploya**: Automatizirani skripti sada uključuju testiranje infrastrukture u preview modu
-- **Radni tok programera**: Ažurirane naredbe s uključivanjem previewa kao najbolje prakse
-- **Iskustvo radionice**: Jasan prikaz očekivanja za korisnike o statusu razvoja sadržaja
+- **Sigurnost infrastrukture**: Funkcionalnost pretpregleda integrirana je u cijelu dokumentaciju za implementaciju
+- **Provjera prije implementacije**: Automatizirane skripte sada uključuju testiranje pretpregleda infrastrukture
+- **Tijek rada razvojnog inženjera**: Ažurirani su nizovi naredbi kako bi uključivali pretpregled kao najbolju praksu
+- **Iskustvo radionice**: Korisnicima su jasno postavljena očekivanja u pogledu statusa razvoja sadržaja
 
 #### Promijenjeno
-- **Najbolje prakse deploya**: Preporučen pristup s pregledom (preview-first workflow)
-- **Tok dokumentacije**: Validacija infrastrukture premještena ranije u procesu učenja
-- **Prezentacija radionice**: Profesionalna komunikacija statusa s jasnim planom razvoja
+- **Najbolje prakse implementacije**: Tijek rada s pretpregledom kao prvim korakom sada je preporučeni pristup
+- **Tijek dokumentacije**: Provjera infrastrukture premještena je ranije u proces učenja
+- **Predstavljanje radionice**: Profesionalna komunikacija statusa s jasnim vremenskim okvirom razvoja
 
 #### Poboljšano
-- **Pristup sigurnosti na prvom mjestu**: Infrastrukturne promjene moguće prije validirati prije deploya
-- **Timsku suradnju**: Rezultate previewa moguće dijeliti radi pregleda i odobrenja
-- **Svijest o troškovima**: Bolje razumijevanje troškova resursa prije provisioninga
-- **Smanjenje rizika**: Manje grešaka u deployu zahvaljujući pred-validaciji
+- **Pristup usmjeren na sigurnost**: Promjene infrastrukture sada se mogu provjeriti prije implementacije
+- **Timska suradnja**: Rezultati pretpregleda mogu se dijeliti radi pregleda i odobrenja
+- **Svijest o troškovima**: Bolje razumijevanje troškova resursa prije dodjele resursa
+- **Ublažavanje rizika**: Manje neuspjelih implementacija zahvaljujući prethodnoj provjeri
 
 #### Tehnička implementacija
-- **Integracija kroz više dokumenata**: Preview funkcija obuhvaćena u 4 ključna dokumenta
-- **Obrasci naredbi**: Dosljedna sintaksa i primjeri kroz čitavu dokumentaciju
-- **Integracija najboljih praksi**: Preview uključen u validacijske tokove i skripte
-- **Vizualni indikatori**: Jasne oznake NOVIH funkcija za olakšanu prepoznatljivost
+- **Integracija u više dokumenata**: Značajka pretpregleda dokumentirana je u 4 ključne datoteke
+- **Obrasci naredbi**: Dosljedna sintaksa i primjeri u cijeloj dokumentaciji
+- **Integracija najboljih praksi**: Pretpregled je uključen u tijekove rada i skripte za provjeru
+- **Vizualne oznake**: Jasne oznake nove značajke radi lakšeg pronalaženja
 
 #### Infrastruktura radionice
-- **Komunikacija statusa**: Profesionalni HTML banner s gradijentnim stilom
-- **Korisničko iskustvo**: Jasan razvojni status sprječava konfuziju
-- **Profesionalna prezentacija**: Održava kredibilitet repozitorija uz postavljanje očekivanja
-- **Transparentnost vremenskih okvira**: Označeno zadnje ažuriranje u listopadu 2025. radi odgovornosti
+- **Komunikacija statusa**: Profesionalna HTML traka s gradijentnim stilom
+- **Korisničko iskustvo**: Jasan status razvoja sprječava zabunu
+- **Profesionalna prezentacija**: Održava vjerodostojnost repozitorija uz jasno postavljena očekivanja
+- **Transparentnost vremenskog okvira**: Vremenska oznaka zadnjeg ažuriranja u listopadu 2025. radi odgovornosti
 
 ### [v3.3.0] - 2025-09-24
 
 #### Poboljšani materijali radionice i interaktivno iskustvo učenja
-**Ova verzija donosi sveobuhvatne materijale za radionicu s interaktivnim vodičima u pregledniku i strukturiranim putovima učenja.**
+**Ova verzija uvodi sveobuhvatne materijale radionice s interaktivnim vodičima u pregledniku i strukturiranim putovima učenja.**
 
 #### Dodano
-- **🎥 Interaktivni vodič za radionicu**: Radionica u pregledniku s podrškom MkDocs previewa
-- **📝 Strukturirane upute radionice**: 7-korak vođen put učenja od otkrivanja do prilagodbe
+- **🎥 Interaktivni vodič za radionicu**: Iskustvo radionice u pregledniku s mogućnošću pretpregleda MkDocsa
+- **📝 Strukturirane upute za radionicu**: Vođeni put učenja u 7 koraka, od otkrivanja do prilagodbe
   - 0-Uvod: Pregled radionice i postavljanje
-  - 1-Selektiranje AI predloška: Proces pronalaska i izbora predloška
-  - 2-Validacija AI predloška: Postupci za deploy i verifikaciju
-  - 3-Razlaganje AI predloška: Razumijevanje arhitekture predloška
-  - 4-Konfiguracija AI predloška: Konfiguracija i prilagodbe
-  - 5-Prilagodba AI predloška: Napredne modifikacije i iteracije
-  - 6-Razgradnja infrastrukture: Čišćenje i upravljanje resursima
-  - 7-Zaključak: Sažetak i daljnji koraci
-- **🛠️ Alat za radionicu**: MkDocs konfiguracija s Material temom za poboljšano iskustvo učenja
-- **🎯 Put prakse učenja**: 3-korak metodologija (Otkrivanje → Deploy → Prilagodba)
-- **📱 Integracija GitHub Codespaces**: Besprijekorno postavljanje razvojnih okruženja
+  - 1-Odabir-AI-predloška: Otkrivanje i odabir predloška
+  - 2-Provjera-AI-predloška: Postupci implementacije i provjere
+  - 3-Razlaganje-AI-predloška: Razumijevanje arhitekture predloška
+  - 4-Konfiguriranje-AI-predloška: Konfiguracija i prilagodba
+  - 5-Prilagodba-AI-predloška: Napredne izmjene i iteracije
+  - 6-Uklanjanje-infrastrukture: Čišćenje i upravljanje resursima
+  - 7-Završetak: Sažetak i sljedeći koraci
+- **🛠️ Alati radionice**: Konfiguracija MkDocsa s temom Material za poboljšano iskustvo učenja
+- **🎯 Put praktičnog učenja**: Metodologija u 3 koraka (Otkrivanje → Implementacija → Prilagodba)
+- **📱 Integracija s GitHub Codespacesom**: Jednostavno postavljanje razvojnog okruženja
 
 #### Poboljšano
-- **AI laboratorij radionice**: Proširen s opsežnim 2-3 satnim strukturiranim iskustvom učenja
+- **Laboratorij radionice o umjetnoj inteligenciji**: Prošireno sveobuhvatnim strukturiranim iskustvom učenja u trajanju od 2–3 sata
 - **Dokumentacija radionice**: Profesionalna prezentacija s navigacijom i vizualnim pomagalima
-- **Napredak u učenju**: Jasno vođstvo korak-po-korak od izbora predloška do produkcijskog deploya
-- **Iskustvo programera**: Integrirani alati za učinkovitije radne tokove razvoja
+- **Napredak u učenju**: Jasne upute korak po korak, od odabira predloška do implementacije u produkciju
+- **Iskustvo razvojnog inženjera**: Integrirani alati za pojednostavljene tijekove rada razvoja
 
 #### Poboljšano
-- **Pristupačnost**: Sučelje u pregledniku s pretragom, funkcijom kopiranja i izborom teme
-- **Učenje vlastitim tempom**: Fleksibilna struktura radionice za različite brzine učenja
-- **Praktična primjena**: Scenariji implementacije AI predložaka iz stvarnog života
-- **Integracija zajednice**: Discord integracija za podršku radionici i suradnju
+- **Pristupačnost**: Sučelje u pregledniku s pretraživanjem, funkcijom kopiranja i promjenom teme
+- **Učenje vlastitim tempom**: Fleksibilna struktura radionice prilagođena različitim brzinama učenja
+- **Praktična primjena**: Scenariji implementacije AI predložaka iz stvarnog svijeta
+- **Integracija zajednice**: Integracija s Discordom za podršku i suradnju tijekom radionice
 
 #### Značajke radionice
-- **Ugrađena pretraga**: Brzo pronalaženje ključnih riječi i lekcija
-- **Kopiranje blokova koda**: Funkcija kopiranja kod primjera s mišem iznad
-- **Izbor teme**: Podrška za tamni/svijetli način rada prema preferencijama
-- **Vizualni sadržaji**: Screenshoti i dijagrami za bolje razumijevanje
-- **Integracija pomoći**: Direktan pristup Discord zajednici za podršku
+- **Ugrađeno pretraživanje**: Brzo pronalaženje ključnih riječi i lekcija
+- **Kopiranje blokova koda**: Mogućnost kopiranja svih primjera koda pokazivačem miša
+- **Promjena teme**: Tamni/i svijetli način rada za različite preference
+- **Vizualni sadržaji**: Snimke zaslona i dijagrami za bolje razumijevanje
+- **Integracija pomoći**: Izravan pristup Discordu za podršku zajednice
 
 ### [v3.2.0] - 2025-09-17
 
-#### Velika reorganizacija navigacije i sustav učenja baziran na poglavljima
-**Ova verzija uvodi sveobuhvatan sustav učenja strukturiran kroz poglavlja s poboljšanom navigacijom kroz cijeli repozitorij.**
+#### Velika reorganizacija navigacije i sustav učenja po poglavljima
+**Ova verzija uvodi sveobuhvatnu strukturu učenja po poglavljima, uz poboljšanu navigaciju kroz cijelo spremište.**
 
 #### Dodano
-- **📚 Sustav učenja po poglavljima**: Cijeli tečaj restrukturiran u 8 progresivnih poglavlja za učenje
-  - Poglavlje 1: Temelji i brz početak (⭐ - 30-45 minuta)
-  - Poglavlje 2: AI-prvo programiranje (⭐⭐ - 1-2 sata)
-  - Poglavlje 3: Konfiguracija i autentikacija (⭐⭐ - 45-60 minuta)
-  - Poglavlje 4: Infrastruktur kao kod & Deploy (⭐⭐⭐ - 1-1.5 sati)
-  - Poglavlje 5: Rješenja s više AI agenata (⭐⭐⭐⭐ - 2-3 sata)
-  - Poglavlje 6: Validacija i planiranje prije deploya (⭐⭐ - 1 sat)
-  - Poglavlje 7: Otklanjanje problema i ispravljanje grešaka (⭐⭐ - 1-1.5 sati)
-  - Poglavlje 8: Produkcijski i enterprise obrasci (⭐⭐⭐⭐ - 2-3 sata)
-- **📚 Sveobuhvatan navigacijski sustav**: Dosljedni zaglavlja i podnožja navigacije u cijeloj dokumentaciji
-- **🎯 Praćenje napretka**: Lista za provjeru završetka tečaja i sustav verificiranja učenja
-- **🗺️ Smjernice za put učenja**: Jasni početni koraci za različite razine iskustva i ciljeve
-- **🔗 Unakrsna navigacija**: Povezana poglavlja i jasne preduvjete
+- **📚 Sustav učenja po poglavljima**: Cijeli je tečaj reorganiziran u 8 progresivnih poglavlja za učenje
+  - Poglavlje 1: Temelji i brzi početak (⭐ - 30–45 min)
+  - Poglavlje 2: Razvoj s pristupom AI-first (⭐⭐ - 1–2 sata)
+  - Poglavlje 3: Konfiguracija i autentifikacija (⭐⭐ - 45–60 min)
+  - Poglavlje 4: Infrastruktura kao kod i implementacija (⭐⭐⭐ - 1–1,5 sati)
+  - Poglavlje 5: Rješenja s više AI agenata (⭐⭐⭐⭐ - 2–3 sata)
+  - Poglavlje 6: Provjera valjanosti i planiranje prije implementacije (⭐⭐ - 1 sat)
+  - Poglavlje 7: Otklanjanje poteškoća i ispravljanje pogrešaka (⭐⭐ - 1–1,5 sati)
+  - Poglavlje 8: Obrasci za produkciju i poduzeća (⭐⭐⭐⭐ - 2–3 sata)
+- **📚 Sveobuhvatan navigacijski sustav**: Dosljedna navigacijska zaglavlja i podnožja u cijeloj dokumentaciji
+- **🎯 Praćenje napretka**: Kontrolni popis za dovršetak tečaja i sustav provjere naučenog
+- **🗺️ Smjernice za put učenja**: Jasne početne točke za različite razine iskustva i ciljeve
+- **🔗 Navigacija s unakrsnim referencama**: Povezana poglavlja i preduvjeti jasno su povezani
 
 #### Poboljšano
-- **Struktura README-a**: Pretvorena u strukturiranu platformu za učenje organiziranu po poglavljima
-- **Navigacija dokumentacijom**: Svaka stranica sada uključuje kontekst poglavlja i smjernice napretka
-- **Organizacija predložaka**: Primjeri i predlošci mapirani u odgovarajuća poglavlja za učenje
-- **Integracija resursa**: Cheat sheet-ovi, često postavljana pitanja i vodiči povezani uz relevantna poglavlja
-- **Integracija radionica**: Praktične laboratorijske vježbe mapirane na više ciljeva učenja po poglavljima
+- **Struktura datoteke README**: Pretvorena je u strukturiranu platformu za učenje s organizacijom po poglavljima
+- **Navigacija dokumentacijom**: Svaka stranica sada sadrži kontekst poglavlja i smjernice za napredovanje
+- **Organizacija predložaka**: Primjeri i predlošci povezani su s odgovarajućim poglavljima za učenje
+- **Integracija resursa**: Sažeci, česta pitanja i vodiči za učenje povezani su s relevantnim poglavljima
+- **Integracija radionica**: Praktične vježbe povezane su s ciljevima učenja iz više poglavlja
 
 #### Promijenjeno
-- **Progres u učenju**: Premješteno s linearne dokumentacije na fleksibilno učenje po poglavljima
-- **Smještaj konfiguracije**: Vodič za konfiguraciju premješten u Poglavlje 3 radi boljeg toka učenja
-- **Integracija AI sadržaja**: Bolja integracija sadržaja specifičnih za AI kroz cijelo putovanje učenja
-- **Sadržaj za produkciju**: Napredni obrasci objedinjeni u Poglavlju 8 za učenike iz poduzeća
+- **Napredovanje u učenju**: Prijelaz s linearne dokumentacije na fleksibilno učenje po poglavljima
+- **Mjesto konfiguracije**: Vodič za konfiguraciju premješten je u 3. poglavlje radi boljeg tijeka učenja
+- **Integracija AI sadržaja**: Bolja integracija sadržaja specifičnog za AI kroz cijeli tijek učenja
+- **Sadržaj za produkciju**: Napredni obrasci objedinjeni su u 8. poglavlju za polaznike iz poduzeća
 
 #### Poboljšano
-- **Korisničko iskustvo**: Jasni putokazi navigacije i indikatori napretka po poglavljima
-- **Pristupačnost**: Dosljedni obrasci navigacije za lakše prolaz kroz tečaj
-- **Profesionalna prezentacija**: Struktura tečaja u stilu sveučilišta pogodna za akademsko i korporativno obrazovanje
-- **Učinkovitost učenja**: Smanjeno vrijeme za pronalaženje relevantnog sadržaja kroz poboljšanu organizaciju
+- **Korisničko iskustvo**: Jasne navigacijske mrvice i pokazatelji napretka kroz poglavlja
+- **Pristupačnost**: Dosljedni navigacijski obrasci za lakše kretanje kroz tečaj
+- **Profesionalno predstavljanje**: Struktura tečaja u stilu sveučilišnog programa, prikladna za akademsko i korporativno osposobljavanje
+- **Učinkovitost učenja**: Poboljšana organizacija skraćuje vrijeme potrebno za pronalaženje relevantnog sadržaja
 
 #### Tehnička implementacija
-- **Zaglavlja navigacije**: Standardizirana navigacija po poglavljima u više od 40 dokumentacijskih datoteka
-- **Navigacija u podnožju**: Dosljedna uputa za napredak i indikatori završetka poglavlja
-- **Međusobno povezivanje**: Sveobuhvatan sustav unutarnjih poveznica koji povezuje povezane koncepte
-- **Mapiranje poglavlja**: Predlošci i primjeri jasno povezani s ciljevima učenja
+- **Navigacijska zaglavlja**: Ujednačena navigacija po poglavljima u više od 40 datoteka dokumentacije
+- **Navigacija u podnožju**: Dosljedne smjernice za napredovanje i pokazatelji dovršetka poglavlja
+- **Povezivanje poveznicama**: Sveobuhvatan sustav internih poveznica koji povezuje povezane koncepte
+- **Mapiranje poglavlja**: Predlošci i primjeri jasno su povezani s ciljevima učenja
 
 #### Poboljšanje vodiča za učenje
-- **📚 Sveobuhvatni ciljevi učenja**: Preuređen vodič za usklađivanje sa sustavom od 8 poglavlja
-- **🎯 Procjena po poglavljima**: Svako poglavlje uključuje specifične ciljeve učenja i praktične vježbe
-- **📋 Praćenje napretka**: Tjedni raspored učenja s mjerljivim rezultatima i kontrolnim listama za dovršenje
-- **❓ Pitanja za procjenu**: Pitanja za potvrdu znanja za svako poglavlje s profesionalnim rezultatima
-- **🛠️ Praktične vježbe**: Radionice s praktičnim aktivnostima i scenarijima implementacije i otklanjanja poteškoća
-- **📊 Napredak u vještinama**: Jasna progresija od osnovnih koncepata do obrazaca za poduzeća s fokusom na profesionalni razvoj
-- **🎓 Okvir certificiranja**: Ishodi profesionalnog razvoja i sustav prepoznavanja zajednice
-- **⏱️ Upravljanje vremenom**: Strukturirani plan učenja od 10 tjedana s validacijom prekretnica
+- **📚 Sveobuhvatni ciljevi učenja**: Vodič za učenje reorganiziran je kako bi bio usklađen sa sustavom od 8 poglavlja
+- **🎯 Provjera znanja po poglavljima**: Svako poglavlje sadrži konkretne ciljeve učenja i praktične vježbe
+- **📋 Praćenje napretka**: Tjedni raspored učenja s mjerljivim rezultatima i kontrolnim popisima za dovršetak
+- **❓ Pitanja za provjeru znanja**: Pitanja za provjeru znanja za svako poglavlje, s profesionalnim ishodima
+- **🛠️ Praktične vježbe**: Praktične aktivnosti sa stvarnim scenarijima implementacije i otklanjanja poteškoća
+- **📊 Napredovanje vještina**: Jasan napredak od osnovnih koncepata do obrazaca za poduzeća, uz usmjerenost na razvoj karijere
+- **🎓 Okvir za certifikaciju**: Ishodi profesionalnog razvoja i sustav priznanja zajednice
+- **⏱️ Upravljanje vremenskim okvirom**: Strukturirani plan učenja od 10 tjedana s provjerom ključnih etapa
 
 ### [v3.1.0] - 2025-09-17
 
-#### Poboljšana rješenja za višestruke AI agente
-**Ova verzija poboljšava višestruko-agentsko maloprodajno rješenje s boljim imenovanjem agenata i poboljšanom dokumentacijom.**
+#### Poboljšana AI rješenja s više agenata
+**Ova verzija poboljšava maloprodajno rješenje s više agenata jasnijim imenovanjem agenata i unaprijeđenom dokumentacijom.**
 
 #### Promijenjeno
-- **Terminologija višestrukih agenata**: Zamijenjen "Cora agent" s "Customer agent" kroz cijelo maloprodajno multi-agent rješenje radi jasnijeg razumijevanja
-- **Arhitektura agenata**: Ažurirana sva dokumentacija, ARM predlošci i primjeri koda s dosljednim nazivom "Customer agent"
-- **Primjeri konfiguracije**: Modernizirani obrasci konfiguracije agenata s ažuriranim nazivima
-- **Dosljednost dokumentacije**: Osigurano da svi navodi koriste profesionalna i opisna imena agenata
+- **Terminologija za više agenata**: „Cora agent” zamijenjen je izrazom „Customer agent” u cijelom maloprodajnom rješenju s više agenata radi jasnijeg razumijevanja
+- **Arhitektura agenata**: Sva dokumentacija, ARM predlošci i primjeri koda ažurirani su tako da dosljedno upotrebljavaju naziv „Customer agent”
+- **Primjeri konfiguracije**: Modernizirani obrasci konfiguracije agenata s ažuriranim pravilima imenovanja
+- **Dosljednost dokumentacije**: Osigurano je da se u svim referencama upotrebljavaju profesionalni, opisni nazivi agenata
 
 #### Poboljšano
-- **Paket ARM predloška**: Ažuriran retail-multiagent-arm-template s referencama na Customer agent
-- **Dijagrami arhitekture**: Osvježeni Mermaid dijagrami s ažuriranim imenovanjem agenata
-- **Primjeri koda**: Python klase i primjeri implementacije sada koriste naziv CustomerAgent
-- **Varijable okoline**: Ažurirani svi skripti za implementaciju kako bi koristili konvencije CUSTOMER_AGENT_NAME
+- **Paket ARM predložaka**: Ažuriran je retail-multiagent-arm-template s referencama na Customer agent
+- **Arhitektonski dijagrami**: Osvježeni su Mermaid dijagrami s ažuriranim nazivima agenata
+- **Primjeri koda**: Klase Python i primjeri implementacije sada upotrebljavaju naziv CustomerAgent
+- **Varijable okruženja**: Ažurirane su sve skripte za implementaciju tako da upotrebljavaju CUSTOMER_AGENT_NAME pravila imenovanja
 
 #### Poboljšano
-- **Iskustvo programera**: Jasnije uloge i odgovornosti agenata u dokumentaciji
-- **Spremnost za produkciju**: Bolja usklađenost s nazivnim konvencijama za poduzeća
-- **Materijali za učenje**: Intuitivnije imenovanje agenata za edukativne svrhe
+- **Iskustvo razvojnih inženjera**: Jasnije uloge i odgovornosti agenata u dokumentaciji
+- **Spremnost za produkciju**: Bolja usklađenost s pravilima imenovanja u poduzećima
+- **Materijali za učenje**: Intuitivnije imenovanje agenata u obrazovne svrhe
 - **Upotrebljivost predložaka**: Pojednostavljeno razumijevanje funkcija agenata i obrazaca implementacije
 
-#### Tehnički detalji
-- Ažurirani Mermaid dijagrami arhitekture s referencama CustomerAgent
-- Zamijenjena imena klasa CoraAgent s CustomerAgent u Python primjerima
-- Modificirane ARM JSON konfiguracije predložaka da koriste tip agenata "customer"
-- Ažurirane varijable okoline sa CORA_AGENT_* na CUSTOMER_AGENT_*
-- Osvježene sve naredbe za implementaciju i konfiguracije kontejnera
+#### Tehničke pojedinosti
+- Ažurirani Mermaid arhitektonski dijagrami s referencama na CustomerAgent
+- Nazivi klasa CoraAgent u primjerima Python zamijenjeni su nazivom CustomerAgent
+- Konfiguracije JSON ARM predloška izmijenjene su tako da upotrebljavaju vrstu agenta „customer”
+- Varijable okruženja ažurirane su iz CORA_AGENT_* u CUSTOMER_AGENT_* obrasce
+- Osvježene su sve naredbe za implementaciju i konfiguracije spremnika
 
 ### [v3.0.0] - 2025-09-12
 
-#### Velike promjene - Fokus na AI programere i integracija Microsoft Foundry
-**Ova verzija pretvara repozitorij u sveobuhvatni resurs za učenje fokusiran na AI s integracijom Microsoft Foundry.**
+#### Velike promjene – usmjerenost na AI razvojne inženjere i integracija s Microsoft Foundryjem
+**Ova verzija pretvara spremište u sveobuhvatan obrazovni resurs usmjeren na AI, s integracijom Microsoft Foundryja.**
 
 #### Dodano
-- **🤖 AI-prvi put učenja**: Potpuno restrukturiranje s prioritetom na AI programere i inženjere
-- **Vodič za integraciju Microsoft Foundry**: Sveobuhvatna dokumentacija za povezivanje AZD-a s Microsoft Foundry uslugama
-- **Obrasci implementacije AI modela**: Detaljni vodič o odabiru modela, konfiguraciji i strategijama produkcijske implementacije
-- **AI radionica laboratorium**: 2-3 sata praktičnih radionica za pretvaranje AI aplikacija u rješenja za implementaciju putem AZD-a
-- **Najbolje prakse za AI u produkciji**: Obrasci spremni za poduzeća za skaliranje, nadzor i sigurnost AI radnih opterećenja
-- **Vodič za rješavanje problema specifičnih za AI**: Sveobuhvatno otklanjanje problema za Microsoft Foundry modele, kognitivne usluge i AI implementacije
-- **Galerija AI predložaka**: Istaknuta kolekcija Microsoft Foundry predložaka s ocjenama složenosti
-- **Materijali za radionice**: Potpuna struktura radionica s praktičnim laboratorijima i referentnim materijalima
+- **🤖 Put učenja s pristupom AI-first**: Potpuna reorganizacija s prioritetom na AI razvojnim inženjerima
+- **Vodič za integraciju s Microsoft Foundryjem**: Sveobuhvatna dokumentacija za povezivanje AZD-a s uslugama Microsoft Foundry
+- **Obrasci implementacije AI modela**: Detaljan vodič za odabir modela, konfiguraciju i strategije implementacije u produkciju
+- **Praktična radionica o AI-ju**: Praktična radionica u trajanju od 2–3 sata za pretvaranje AI aplikacija u rješenja koja se mogu implementirati s AZD-om
+- **Najbolje prakse za AI u produkciji**: Obrasci spremni za poduzeća za skaliranje, praćenje i zaštitu AI radnih opterećenja
+- **Vodič za otklanjanje poteškoća specifičnih za AI**: Sveobuhvatno otklanjanje poteškoća s modelima Microsoft Foundry, Cognitive Services i problemima implementacije AI-ja
+- **Galerija AI predložaka**: Odabrana zbirka predložaka Microsoft Foundry s ocjenama složenosti
+- **Materijali za radionicu**: Cjelovita struktura radionice s praktičnim vježbama i referentnim materijalima
 
 #### Poboljšano
-- **Struktura README**: Fokus na AI programere s 45% podataka o interesu zajednice s Microsoft Foundry Discorda
-- **Putovi učenja**: Posvećeno AI programu uz tradicionalne putove za studente i DevOps inženjere
-- **Preporuke predložaka**: Istaknuti AI predlošci uključuju azure-search-openai-demo, contoso-chat i openai-chat-app-quickstart
-- **Integracija zajednice**: Poboljšana podrška Discord zajednici s AI-specifičnim kanalima i raspravama
+- **Struktura datoteke README**: Usmjerenost na AI razvojne inženjere uz podatke o interesu zajednice od 45 % s Discorda Microsoft Foundry
+- **Putevi učenja**: Poseban put za AI razvojne inženjere, uz tradicionalne putove za studente i DevOps inženjere
+- **Preporuke predložaka**: Istaknuti AI predlošci, uključujući azure-search-openai-demo, contoso-chat i openai-chat-app-quickstart
+- **Integracija zajednice**: Poboljšana podrška zajednice na Discordu s kanalima i raspravama specifičnima za AI
 
-#### Sigurnost i fokus na produkciju
-- **Obrasci upravljanog identiteta**: Autentifikacija i sigurnosne konfiguracije specifične za AI
-- **Optimizacija troškova**: Praćenje uporabe tokena i kontrole proračuna za AI radna opterećenja
+#### Usmjerenost na sigurnost i produkciju
+- **Obrasci upravljanih identiteta**: Konfiguracije autentifikacije i sigurnosti specifične za AI
+- **Optimizacija troškova**: Praćenje upotrebe tokena i kontrola proračuna za AI radna opterećenja
 - **Implementacija u više regija**: Strategije za globalnu implementaciju AI aplikacija
-- **Praćenje performansi**: AI-specifične metrike i integracija s Application Insights
+- **Praćenje performansi**: Metrike specifične za AI i integracija s Application Insightsom
 
 #### Kvaliteta dokumentacije
-- **Linearna struktura tečaja**: Logičan napredak od početničkih do naprednih obrazaca implementacije AI
-- **Provjereni URL-ovi**: Svi vanjski linkovi na repozitorije verificirani i dostupni
-- **Potpuna referenca**: Svi unutarnji linkovi u dokumentaciji potvrđeni i funkcionalni
-- **Spremno za produkciju**: Obrasci implementacije za poduzeća s primjerima iz stvarnog svijeta
+- **Linearna struktura tečaja**: Logičan napredak od početničkih do naprednih obrazaca implementacije AI-ja
+- **Provjerene URL adrese**: Sve poveznice na vanjska spremišta provjerene su i dostupne
+- **Cjelovita referenca**: Sve poveznice na internu dokumentaciju provjerene su i funkcionalne
+- **Spremno za produkciju**: Obrasci implementacije za poduzeća sa stvarnim primjerima
 
 ### [v2.0.0] - 2025-09-09
 
-#### Velike promjene - Restrukturiranje repozitorija i profesionalna nadogradnja
-**Ova verzija predstavlja značajan preokret u strukturi repozitorija i predstavljanju sadržaja.**
+#### Velike promjene – reorganizacija spremišta i profesionalno unaprjeđenje
+**Ova verzija donosi znatnu preinaku strukture spremišta i načina predstavljanja sadržaja.**
 
 #### Dodano
-- **Strukturirani okvir učenja**: Sve dokumentacijske stranice sada uključuju uvod, ciljeve učenja i ishode učenja
-- **Sustav navigacije**: Dodane poveznice za prethodnu/sljedeću lekciju kroz cijelu dokumentaciju radi vođenog napredovanja u učenju
-- **Vodič za učenje**: Sveobuhvatan study-guide.md s ciljevima učenja, praktičnim vježbama i materijalima za procjenu
-- **Profesionalna prezentacija**: Uklonjeni svi emoji ikoni za poboljšanu pristupačnost i profesionalan izgled
-- **Poboljšana struktura sadržaja**: Poboljšana organizacija i protok materijala za učenje
+- **Strukturirani okvir za učenje**: Sve stranice dokumentacije sada sadrže odjeljke Uvod, Ciljevi učenja i Ishodi učenja
+- **Navigacijski sustav**: Dodane su poveznice na prethodnu/i sljedeću lekciju u cijeloj dokumentaciji radi usmjerenog napredovanja kroz učenje
+- **Vodič za učenje**: Sveobuhvatan study-guide.md s ciljevima učenja, praktičnim vježbama i materijalima za provjeru znanja
+- **Profesionalno predstavljanje**: Uklonjene su sve ikone emojija radi bolje pristupačnosti i profesionalnijeg izgleda
+- **Poboljšana struktura sadržaja**: Poboljšana organizacija i tijek nastavnih materijala
 
 #### Promijenjeno
-- **Format dokumentacije**: Standardizirana sva dokumentacija s dosljednom strukturom fokusiranom na učenje
-- **Tok navigacije**: Implementiran logičan napredak kroz sve materijale za učenje
-- **Prezentacija sadržaja**: Uklonjeni ukrasni elementi u korist jasnog, profesionalnog oblikovanja
-- **Struktura poveznica**: Ažurirani svi unutarnji linkovi za podršku novom sustavu navigacije
+- **Format dokumentacije**: Sva je dokumentacija ujednačena dosljednom strukturom usmjerenom na učenje
+- **Tijek navigacije**: Uveden je logičan slijed kroz sve nastavne materijale
+- **Predstavljanje sadržaja**: Dekorativni elementi uklonjeni su i zamijenjeni jasnim, profesionalnim oblikovanjem
+- **Struktura poveznica**: Sve interne poveznice ažurirane su kako bi podržale novi navigacijski sustav
 
 #### Poboljšano
-- **Pristupačnost**: Uklonjena ovisnost o emoji ikonama radi bolje kompatibilnosti sa čitačima zaslona
-- **Profesionalni izgled**: Čist, akademski stil prikaza prikladan za učenje u poduzeću
+- **Pristupačnost**: Uklonjene su ovisnosti o emojijima radi bolje kompatibilnosti s čitačima zaslona
+- **Profesionalni izgled**: Čisto oblikovanje u akademskom stilu, prikladno za učenje u poduzećima
 - **Iskustvo učenja**: Strukturirani pristup s jasnim ciljevima i ishodima za svaku lekciju
-- **Organizacija sadržaja**: Bolji logički protok i povezanost između povezanih tema
+- **Organizacija sadržaja**: Bolji logički tijek i povezanost srodnih tema
 
 ### [v1.0.0] - 2025-09-09
 
-#### Početno izdanje - Sveobuhvatni repozitorij za učenje AZD-a
+#### Početno izdanje – sveobuhvatno spremište za učenje AZD-a
 
 #### Dodano
 - **Osnovna struktura dokumentacije**
-  - Kompletan niz vodiča za početak rada
-  - Sveobuhvatna dokumentacija za implementaciju i provisioning
-  - Detaljni resursi za otklanjanje poteškoća i debugiranje
-  - Alati i procedure za provjeru prije implementacije
+  - Cjelovit niz vodiča za početak rada
+  - Sveobuhvatna dokumentacija o implementaciji i dodjeli resursa
+  - Detaljni resursi za otklanjanje poteškoća i vodiči za ispravljanje pogrešaka
+  - Alati i postupci za provjeru valjanosti prije implementacije
 
 - **Modul za početak rada**
-  - Osnove AZD-a: Temeljni koncepti i terminologija
-  - Vodič za instalaciju: upute specifične za platformu
-  - Vodič za konfiguraciju: postavljanje okoliša i autentifikacija
-  - Prvi tutorial projekta: korak-po-korak praktično učenje
+  - Osnove AZD-a: ključni koncepti i terminologija
+  - Vodič za instalaciju: upute za postavljanje specifične za platformu
+  - Vodič za konfiguraciju: postavljanje okruženja i autentifikacija
+  - Vodič za prvi projekt: praktično učenje korak po korak
 
-- **Modul za implementaciju i provisioning**
-  - Vodič za implementaciju: potpuna dokumentacija radnog procesa
-  - Vodič za provisioning: infrastruktura kao kod s Bicepm
-  - Najbolje prakse za produkcijske implementacije
-  - Obrasci arhitekture za višeservisna okruženja
+- **Modul za implementaciju i dodjelu resursa**
+  - Vodič za implementaciju: cjelovita dokumentacija tijeka rada
+  - Vodič za dodjelu resursa: infrastruktura kao kod uz Bicep
+  - Najbolje prakse za implementacije u produkciju
+  - Obrasci arhitekture s više usluga
 
-- **Modul za provjeru prije implementacije**
-  - Planiranje kapaciteta: provjera dostupnosti Azure resursa
-  - Odabir SKU-a: sveobuhvatne smjernice za slojeve usluge
-  - Pre-flight provjere: automatizirani skripti za validaciju (PowerShell i Bash)
+- **Modul za provjeru valjanosti prije implementacije**
+  - Planiranje kapaciteta: provjera dostupnosti resursa Azurea
+  - Odabir SKU-a: sveobuhvatne smjernice za razine usluga
+  - Provjere prije implementacije: automatizirane skripte za provjeru valjanosti (PowerShell i Bash)
   - Alati za procjenu troškova i planiranje proračuna
 
 - **Modul za otklanjanje poteškoća**
-  - Uobičajeni problemi: često susretani problemi i rješenja
-  - Vodič za debugiranje: sustavne metodologije uklanjanja pogrešaka
+  - Česti problemi: često nailaženi problemi i rješenja
+  - Vodič za ispravljanje pogrešaka: sustavne metode otklanjanja poteškoća
   - Napredne dijagnostičke tehnike i alati
-  - Praćenje performansi i optimizacija
+  - Praćenje i optimizacija performansi
 
 - **Resursi i reference**
-  - Brzi referentni list naredbi
-  - Rječnik: sveobuhvatni termini i definicije akronima
-  - Često postavljana pitanja (FAQ)
-  - Vanjski linkovi na resurse i veze sa zajednicom
+  - Sažetak naredbi: brzi pregled osnovnih naredbi
+  - Pojmovnik: sveobuhvatne definicije terminologije i akronima
+  - Česta pitanja: detaljni odgovori na uobičajena pitanja
+  - Poveznice na vanjske resurse i veze sa zajednicom
 
 - **Primjeri i predlošci**
-  - Primjer jednostavne web aplikacije
-  - Predložak za statičku web stranicu
-  - Konfiguracija kontejnerske aplikacije
+  - Primjer jednostavne web-aplikacije
+  - Predložak za implementaciju statičke web-stranice
+  - Konfiguracija aplikacije u spremniku
   - Obrasci integracije baza podataka
-  - Primjeri mikroservisne arhitekture
-  - Implementacije serverless funkcija
+  - Primjeri arhitekture mikrousluga
+  - Implementacije funkcija bez poslužitelja
 
 #### Značajke
-- **Višeplatformska podrška**: vodiči za instalaciju i konfiguraciju za Windows, macOS i Linux
-- **Više razina vještina**: sadržaj dizajniran za studente do profesionalnih programera
-- **Praktični fokus**: primjeri iz stvarnog svijeta i praktični scenariji
-- **Sveobuhvatna pokrivenost**: od osnovnih koncepata do naprednih obrazaca za poduzeća
-- **Pristup usmjeren na sigurnost**: integrirane najbolje sigurnosne prakse
-- **Optimizacija troškova**: smjernice za isplative implementacije i upravljanje resursima
+- **Podrška za više platformi**: Vodiči za instalaciju i konfiguraciju za Windows, macOS i Linux
+- **Više razina znanja**: Sadržaj namijenjen svima, od studenata do profesionalnih razvojnih inženjera
+- **Praktična usmjerenost**: Praktični primjeri i scenariji iz stvarnog svijeta
+- **Sveobuhvatna pokrivenost**: Od osnovnih koncepata do naprednih obrazaca za poduzeća
+- **Pristup koji sigurnost stavlja na prvo mjesto**: Najbolje sigurnosne prakse integrirane su u cijeli sadržaj
+- **Optimizacija troškova**: Smjernice za isplative implementacije i upravljanje resursima
 
 #### Kvaliteta dokumentacije
-- **Detaljni primjeri koda**: praktični, testirani primjeri koda
-- **Upute korak po korak**: jasne, provedive smjernice
-- **Sveobuhvatno rukovanje pogreškama**: otklanjanje poteškoća za uobičajene probleme
-- **Integracija najboljih praksi**: industrijski standardi i preporuke
-- **Kompatibilnost verzija**: ažurirano s najnovijim Azure uslugama i značajkama azd-a
+- **Detaljni primjeri koda**: Praktični, testirani primjeri koda
+- **Upute korak po korak**: Jasne, primjenjive smjernice
+- **Sveobuhvatno rukovanje pogreškama**: Otklanjanje poteškoća s uobičajenim problemima
+- **Integracija najboljih praksi**: Industrijski standardi i preporuke
+- **Kompatibilnost verzija**: Ažurirano najnovijim uslugama Azurea i značajkama azd-a
 
 ## Planirana buduća poboljšanja
 
-### Verzija 3.1.0 (planirano)
+### Verzija 3.1.0 (Planirano)
 #### Proširenje AI platforme
-- **Podrška za više modela**: obrasci integracije za Hugging Face, Azure Machine Learning i prilagođene modele
-- **Okviri za AI agente**: predlošci za LangChain, Semantic Kernel i AutoGen implementacije
-- **Napredni RAG obrasci**: opcije vektorskih baza podataka izvan Azure AI Search (Pinecone, Weaviate itd.)
-- **AI Prometna vidljivost**: poboljšani nadzor performansi modela, upotrebe tokena i kvalitete odgovora
+- **Podrška za više modela**: Obrasci integracije za Hugging Face, Azure Machine Learning i prilagođene modele
+- **Okviri AI agenata**: Predlošci za implementacije LangChain, Semantic Kernel i AutoGen
+- **Napredni obrasci RAG-a**: Mogućnosti vektorskih baza podataka osim Azure AI Searcha (Pinecone, Weaviate itd.)
+- **Promatranje AI sustava**: Poboljšano praćenje performansi modela, upotrebe tokena i kvalitete odgovora
 
-#### Iskustvo programera
-- **VS Code proširenje**: integrirano razvojno iskustvo AZD + Microsoft Foundry
-- **Integracija GitHub Copilot**: AI-podržana generacija AZD predložaka
-- **Interaktivni tutorijali**: praktične kodirajuće vježbe s automatiziranom validacijom za AI scenarije
-- **Video sadržaj**: dopunski video tutorijali za vizualne učenike fokusirane na AI implementacije
+#### Iskustvo razvojnih inženjera
+- **Proširenje za VS Code**: Integrirano razvojno okruženje AZD + Microsoft Foundry
+- **Integracija s GitHub Copilotom**: Generiranje predložaka AZD-a uz pomoć AI-ja
+- **Interaktivni vodiči**: Praktične vježbe kodiranja s automatiziranom provjerom valjanosti za AI scenarije
+- **Video sadržaj**: Dopunski video vodiči za vizualne polaznike, usmjereni na implementacije AI-ja
 
-### Verzija 4.0.0 (planirano)
-#### Obrasci AI za poduzeća
-- **Okvir upravljanja**: upravljanje AI modelima, usklađenost i revizorski tragovi
-- **Višenajamnički AI**: obrasci za pružanje usluga višestrukim korisnicima s izoliranim AI uslugama
-- **Edge AI implementacija**: integracija s Azure IoT Edge i kontejnerskim instancama
-- **Hibridni cloud AI**: višestruka cloud i hibridni obrasci implementacije za AI radna opterećenja
+### Verzija 4.0.0 (Planirano)
+#### Obrasci AI-ja za poduzeća
+- **Okvir upravljanja**: Upravljanje AI modelima, usklađenost i revizijski tragovi
+- **AI s više korisnika**: Obrasci za posluživanje više korisnika uz izolirane AI usluge
+- **Implementacija rubnog AI-ja**: Integracija s Azure IoT Edgeom i instancama spremnika
+- **AI u hibridnom oblaku**: Obrasci implementacije AI radnih opterećenja u više oblaka i hibridnom oblaku
 
 #### Napredne značajke
-- **Automatizacija AI pipelinea**: MLOps integracija s Azure Machine Learning pipelineima
-- **Napredna sigurnost**: obrasci zero-trust, privatne krajnje točke i napredno zaštita od prijetnji
-- **Optimizacija performansi**: napredne strategije podešavanja i skaliranja za AI aplikacije visoke propusnosti
-- **Globalna distribucija**: obrasci isporuke sadržaja i edge predmemoriranja za AI aplikacije
+- **Automatizacija AI cjevovoda**: Integracija MLOps-a s cjevovodima Azure Machine Learninga
+- **Napredna sigurnost**: Obrasci nultog povjerenja, privatne krajnje točke i napredna zaštita od prijetnji
+- **Optimizacija performansi**: Napredne strategije ugađanja i skaliranja za AI aplikacije s velikom propusnošću
+- **Globalna distribucija**: Obrasci isporuke sadržaja i rubnog predmemoriranja za AI aplikacije
 
-### Verzija 3.0.0 (planirano) - Superseded by Current Release
-#### Predloženi dodaci - Sada implementirani u v3.0.0
-- ✅ **Sadržaj fokusiran na AI**: Sveobuhvatna integracija Microsoft Foundry (dovršeno)
-- ✅ **Interaktivni tutorijali**: praktična AI radionica (dovršeno)
-- ✅ **Napredni modul sigurnosti**: AI-specifični sigurnosni obrasci (dovršeno)
-- ✅ **Optimizacija performansi**: strategije podešavanja radnih opterećenja AI (dovršeno)
+### Verzija 3.0.0 (Planirano) - Zamijenjeno trenutačnim izdanjem
+#### Predloženi dodaci – sada implementirani u v3.0.0
+- ✅ **Sadržaj usmjeren na AI**: Sveobuhvatna integracija Microsoft Foundryja (Dovršeno)
+- ✅ **Interaktivni vodiči**: Praktična radionica o AI-ju (Dovršeno)
+- ✅ **Modul napredne sigurnosti**: Sigurnosni obrasci specifični za AI (Dovršeno)
+- ✅ **Optimizacija performansi**: Strategije podešavanja AI radnih opterećenja (Dovršeno)
 
-### Verzija 2.1.0 (planirano) - Djelomično implementirano u v3.0.0
-#### Manja poboljšanja - Neka dovršena u trenutnom izdanju
-- ✅ **Dodatni primjeri**: scenariji implementacije usmjereni na AI (dovršeno)
-- ✅ **Prošireni FAQ**: AI-specifična pitanja i otklanjanje problema (dovršeno)
-- **Integracija alata**: vodiči za poboljšanu integraciju IDE-a i uređivača
-- ✅ **Proširenje nadzora**: AI-specifični obrasci nadzora i upozorenja (dovršeno)
+### Verzija 2.1.0 (Planirano) - Djelomično implementirano u v3.0.0
+#### Manja poboljšanja – neka su dovršena u aktualnom izdanju
+- ✅ **Dodatni primjeri**: Scenariji implementacije usmjereni na AI (Dovršeno)
+- ✅ **Proširena često postavljana pitanja**: Pitanja i rješavanje problema specifični za AI (Dovršeno)
+- **Integracija alata**: Poboljšani vodiči za integraciju s IDE-ovima i uređivačima
+- ✅ **Proširenje nadzora**: Obrasci nadzora i upozoravanja specifični za AI (Dovršeno)
 
 #### Još planirano za buduće izdanje
-- **Dokumentacija prilagođena mobilnim uređajima**: responzivan dizajn za mobilno učenje
-- **Pristup bez interneta**: paketi dokumentacije za preuzimanje
-- **Poboljšana integracija IDE-a**: VS Code proširenje za AZD + AI tijekove rada
-- **Nadzorna ploča zajednice**: metrike zajednice u stvarnom vremenu i praćenje doprinosa
+- **Dokumentacija prilagođena mobilnim uređajima**: Responzivni dizajn za učenje na mobilnim uređajima
+- **Izvanmrežni pristup**: Paketi dokumentacije za preuzimanje
+- **Poboljšana integracija s IDE-ovima**: Proširenje za VS Code za tijekove rada AZD-a i AI-ja
+- **Nadzorna ploča zajednice**: Metrike zajednice i praćenje doprinosa u stvarnom vremenu
 
-## Doprinos u promjenama promjena
+## Doprinos zapisniku promjena
 
-### Prijava promjena
-Prilikom doprinosa u ovom repozitoriju, molimo osigurajte da zapisi o promjenama uključuju:
+### Prijavljivanje promjena
+Kada dajete doprinos ovom repozitoriju, provjerite sadrže li unosi u zapisniku promjena:
 
-1. **Broj verzije**: prema semantičkom verzioniranju (major.minor.patch)
-2. **Datum**: datum izdavanja ili ažuriranja u formatu GGGG-MM-DD
+1. **Broj verzije**: U skladu sa semantičkim verzioniranjem (major.minor.patch)
+2. **Datum**: Datum izdanja ili ažuriranja u formatu YYYY-MM-DD
 3. **Kategorija**: Dodano, Promijenjeno, Zastarjelo, Uklonjeno, Ispravljeno, Sigurnost
-4. **Jasan opis**: sažeti opis promjene
-5. **Procjena utjecaja**: kako promjene utječu na postojeće korisnike
+4. **Jasan opis**: Sažet opis promjene
+5. **Procjena utjecaja**: Kako promjene utječu na postojeće korisnike
 
 ### Kategorije promjena
 
 #### Dodano
-- Nove značajke, odjeljci dokumentacije ili sposobnosti
-- Novi primjeri, predlošci ili resursi za učenje
+- Nove značajke, odjeljci dokumentacije ili mogućnosti
+- Novi primjeri, predlošci ili obrazovni resursi
 - Dodatni alati, skripte ili uslužni programi
 
 #### Promijenjeno
@@ -1248,18 +1270,18 @@ Prilikom doprinosa u ovom repozitoriju, molimo osigurajte da zapisi o promjenama
 - Restrukturiranje sadržaja ili organizacije
 
 #### Zastarjelo
-- Značajke ili pristupi koji se povlače iz upotrebe
+- Značajke ili pristupi koji se postupno ukidaju
 - Odjeljci dokumentacije predviđeni za uklanjanje
 - Metode za koje postoje bolje alternative
 
 #### Uklonjeno
 - Značajke, dokumentacija ili primjeri koji više nisu relevantni
 - Zastarjele informacije ili zastarjeli pristupi
-- Redundantni ili objedinjeni sadržaj
+- Suvišan ili objedinjeni sadržaj
 
 #### Ispravljeno
 - Ispravci pogrešaka u dokumentaciji ili kodu
-- Rješavanje prijavljenih problema ili poteškoća
+- Rješavanje prijavljenih poteškoća ili problema
 - Poboljšanja točnosti ili funkcionalnosti
 
 #### Sigurnost
@@ -1267,83 +1289,83 @@ Prilikom doprinosa u ovom repozitoriju, molimo osigurajte da zapisi o promjenama
 - Ažuriranja najboljih sigurnosnih praksi
 - Rješavanje sigurnosnih ranjivosti
 
-### Smjernice semantičkog verzioniranja
+### Smjernice za semantičko verzioniranje
 
 #### Glavna verzija (X.0.0)
-- Promjene koje zahtijevaju akciju korisnika
-- Značajna restrukturiranja sadržaja ili organizacije
+- Promjene koje prekidaju kompatibilnost i zahtijevaju djelovanje korisnika
+- Značajno restrukturiranje sadržaja ili organizacije
 - Promjene koje mijenjaju temeljni pristup ili metodologiju
 
 #### Manja verzija (X.Y.0)
-- Nove značajke ili dodaci sadržaju
-- Poboljšanja koja održavaju kompatibilnost unatrag
+- Nove značajke ili dodani sadržaj
+- Poboljšanja koja zadržavaju kompatibilnost sa starijim verzijama
 - Dodatni primjeri, alati ili resursi
 
 #### Verzija zakrpe (X.Y.Z)
-- Ispravci pogrešaka i popravci
+- Ispravci pogrešaka i korekcije
 - Manja poboljšanja postojećeg sadržaja
-- Pojašnjenja i mala poboljšanja
+- Pojašnjenja i manja poboljšanja
 
 ## Povratne informacije i prijedlozi zajednice
 
-Aktivno potičemo povratne informacije zajednice za poboljšanje ovog resursa za učenje:
+Aktivno potičemo povratne informacije zajednice kako bismo poboljšali ovaj obrazovni resurs:
 
-### Kako dati povratnu informaciju
-- **GitHub Issues**: Prijavite probleme ili predložite poboljšanja (dobrodošle teme vezane za AI)
-- **Discord Rasprave**: Dijelite ideje i uključite se u Microsoft Foundry zajednicu
-- **Pull Requests**: Izravno doprinesite poboljšanjima sadržaja, posebno AI predložaka i vodiča
-- **Microsoft Foundry Discord**: Sudjelujte u #Azure kanalu za AZD + AI rasprave
-- **Zajednički Forumi**: Sudjelujte u širim raspravama za Azure developere
+### Kako poslati povratne informacije
+- **GitHub Issues**: Prijavite probleme ili predložite poboljšanja (Dobrodošle su prijave problema specifičnih za AI)
+- **Rasprave na Discordu**: Podijelite ideje i sudjelujte u zajednici Microsoft Foundry
+- **Zahtjevi za povlačenje**: Izravno doprinesite poboljšanju sadržaja, posebice AI predložaka i vodiča
+- **Discord Microsoft Foundryja**: Sudjelujte na kanalu #Azure za rasprave o AZD-u i AI-ju
+- **Forumi zajednice**: Sudjelujte u širim raspravama Azureovih razvojnih programera
 
 ### Kategorije povratnih informacija
 - **Točnost AI sadržaja**: Ispravci informacija o integraciji i implementaciji AI usluga
-- **Iskustvo učenja**: Prijedlozi za poboljšani tijek učenja za AI developere
-- **Nedostajući AI sadržaj**: Zahtjevi za dodatnim AI predlošcima, uzorcima ili primjerima
+- **Iskustvo učenja**: Prijedlozi za poboljšanje tijeka učenja za razvojne programere AI-ja
+- **Nedostajući AI sadržaj**: Zahtjevi za dodatne AI predloške, obrasce ili primjere
 - **Pristupačnost**: Poboljšanja za različite potrebe učenja
-- **Integracija AI alata**: Prijedlozi za bolje povezivanje AI razvojnih tijekova
-- **Produkcijski AI uzorci**: Zahtjevi za obrasce implementacije AI na razini poduzeća
+- **Integracija AI alata**: Prijedlozi za bolju integraciju s tijekovima rada za razvoj AI-ja
+- **Obrasci za AI u produkciji**: Zahtjevi za obrasce implementacije AI-ja u poduzećima
 
-### Obveza odgovora
-- **Odgovor na probleme**: Unutar 48 sati za prijavljene probleme
-- **Zahtjevi za značajke**: Procjena unutar jednog tjedna
-- **Doprinosi zajednice**: Pregled u roku od tjedan dana
-- **Sigurnosna pitanja**: Trenutna prioritetnost s ubrzanim odgovorom
+### Obveza odgovaranja
+- **Odgovor na prijave problema**: U roku od 48 sati za prijavljene probleme
+- **Zahtjevi za značajke**: Procjena u roku od jednog tjedna
+- **Doprinosi zajednice**: Pregled u roku od jednog tjedna
+- **Sigurnosni problemi**: Najviši prioritet uz ubrzani odgovor
 
 ## Raspored održavanja
 
-### Redovna ažuriranja
-- **Mjesečni pregledi**: Točnost sadržaja i provjera poveznica
-- **Kvartalna ažuriranja**: Veliki dodaci i poboljšanja sadržaja
-- **Polugodišnji pregledi**: Sveobuhvatna restrukturiranja i poboljšanja
-- **Godišnja izdanja**: Glavna ažuriranja verzija sa značajnim poboljšanjima
+### Redovita ažuriranja
+- **Mjesečni pregledi**: Provjera točnosti sadržaja i valjanosti poveznica
+- **Tromjesečna ažuriranja**: Glavna dodavanja i poboljšanja sadržaja
+- **Polugodišnji pregledi**: Sveobuhvatno restrukturiranje i poboljšanja
+- **Godišnja izdanja**: Ažuriranja glavne verzije sa značajnim poboljšanjima
 
-### Praćenje i osiguranje kvalitete
-- **Automatsko testiranje**: Redovna validacija kod primjera i poveznica
-- **Integracija povratnih informacija zajednice**: Redovno uključenje korisničkih prijedloga
-- **Ažuriranja tehnologije**: Usklađivanje sa najnovijim Azure uslugama i izdanjima azd
-- **Revizije pristupačnosti**: Redovni pregledi za principe inkluzivnog dizajna
+### Nadzor i osiguranje kvalitete
+- **Automatizirano testiranje**: Redovita provjera primjera koda i poveznica
+- **Uključivanje povratnih informacija zajednice**: Redovito uvrštavanje prijedloga korisnika
+- **Ažuriranja tehnologije**: Usklađenost s najnovijim Azureovim uslugama i izdanjima azd-a
+- **Revizije pristupačnosti**: Redovita provjera načela uključivog dizajna
 
-## Politika podrške verzija
+## Pravila podrške za verzije
 
-### Trenutna podrška verzija
-- **Najnovija glavna verzija**: Potpuna podrška sa redovitim ažuriranjima
-- **Prethodna glavna verzija**: Sigurnosna ažuriranja i kritične ispravke 12 mjeseci
-- **Nasljedne verzije**: Podrška zajednice, bez službenih ažuriranja
+### Podrška za aktualnu verziju
+- **Najnovija glavna verzija**: Potpuna podrška uz redovita ažuriranja
+- **Prethodna glavna verzija**: Sigurnosna ažuriranja i ključni ispravci tijekom 12 mjeseci
+- **Naslijeđene verzije**: Samo podrška zajednice, bez službenih ažuriranja
 
 ### Smjernice za migraciju
-Kada se izdaju glavne verzije, nudimo:
-- **Vodiče za migraciju**: Upute korak-po-korak za prijelaz
-- **Bilješke o kompatibilnosti**: Detalji o promjenama koje prekidaju kompatibilnost
-- **Podršku alata**: Skripte ili alati koji pomažu pri migraciji
-- **Podršku zajednice**: Namjenski forumi za pitanja migracije
+Prilikom izdanja glavnih verzija pružamo:
+- **Vodiči za migraciju**: Detaljne upute za prijelaz
+- **Napomene o kompatibilnosti**: Pojedinosti o promjenama koje prekidaju kompatibilnost
+- **Podrška za alate**: Skripte ili uslužni programi za pomoć pri migraciji
+- **Podrška zajednice**: Namjenski forumi za pitanja o migraciji
 
 ---
 
 **Navigacija**
-- **Prethodna lekcija**: [Study Guide](resources/study-guide.md)
-- **Sljedeća lekcija**: Povratak na [Main README](README.md)
+- **Prethodna lekcija**: [Vodič za učenje](resources/study-guide.md)
+- **Sljedeća lekcija**: Povratak na [Glavni README](README.md)
 
-**Ostanite u toku**: Pratite ovaj repozitorij kako biste dobivali obavijesti o novim izdanjima i važnim ažuriranjima materijala za učenje.
+**Budite u tijeku**: Pratite ovaj repozitorij da biste primali obavijesti o novim izdanjima i važnim ažuriranjima obrazovnih materijala.
 
 ---
 

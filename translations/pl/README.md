@@ -1,24 +1,24 @@
-# AZD dla początkujących: Ustrukturyzowana ścieżka nauki
+# AZD dla początkujących: uporządkowana ścieżka nauki
 
-![AZD-for-beginners](../../translated_images/pl/azdbeginners.5527441dd9f74068.webp) 
+![AZD dla początkujących](../../translated_images/pl/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Obserwujący na GitHubie](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Forki na GitHubie](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Gwiazdy na GitHubie](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automatyczne tłumaczenia (zawsze aktualne)
+### Tłumaczenia automatyczne (Zawsze aktualne)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabski](../ar/README.md) | [Bengalski](../bn/README.md) | [Bułgarski](../bg/README.md) | [Birmański (Myanmar)](../my/README.md) | [Chiński (uproszczony)](../zh-CN/README.md) | [Chiński (tradycyjny, Hongkong)](../zh-HK/README.md) | [Chiński (tradycyjny, Makau)](../zh-MO/README.md) | [Chiński (tradycyjny, Tajwan)](../zh-TW/README.md) | [Chorwacki](../hr/README.md) | [Czeski](../cs/README.md) | [Duński](../da/README.md) | [Niderlandzki](../nl/README.md) | [Estoński](../et/README.md) | [Fiński](../fi/README.md) | [Francuski](../fr/README.md) | [Niemiecki](../de/README.md) | [Grecki](../el/README.md) | [Hebrajski](../he/README.md) | [Hindi](../hi/README.md) | [Węgierski](../hu/README.md) | [Indonezyjski](../id/README.md) | [Włoski](../it/README.md) | [Japoński](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreański](../ko/README.md) | [Litewski](../lt/README.md) | [Malajski](../ms/README.md) | [Malajalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalski](../ne/README.md) | [Nigeryjski pidgin](../pcm/README.md) | [Norweski](../no/README.md) | [Perski (Farsi)](../fa/README.md) | [Polski](./README.md) | [Portugalski (Brazylia)](../pt-BR/README.md) | [Portugalski (Portugalia)](../pt-PT/README.md) | [Pendżabski (Gurmukhi)](../pa/README.md) | [Rumuński](../ro/README.md) | [Rosyjski](../ru/README.md) | [Serbski (cyrylica)](../sr/README.md) | [Słowacki](../sk/README.md) | [Słoweński](../sl/README.md) | [Hiszpański](../es/README.md) | [Suahili](../sw/README.md) | [Szwedzki](../sv/README.md) | [Tagalog (filipiński)](../tl/README.md) | [Tamilski](../ta/README.md) | [Telugu](../te/README.md) | [Tajski](../th/README.md) | [Turecki](../tr/README.md) | [Ukraiński](../uk/README.md) | [Urdu](../ur/README.md) | [Wietnamski](../vi/README.md)
+[Arabski](../ar/README.md) | [Bengalski](../bn/README.md) | [Bułgarski](../bg/README.md) | [Birmański (Mjanma)](../my/README.md) | [Chiński (uproszczony)](../zh-CN/README.md) | [Chiński (tradycyjny, Hongkong)](../zh-HK/README.md) | [Chiński (tradycyjny, Makau)](../zh-MO/README.md) | [Chiński (tradycyjny, Tajwan)](../zh-TW/README.md) | [Chorwacki](../hr/README.md) | [Czeski](../cs/README.md) | [Duński](../da/README.md) | [Niderlandzki](../nl/README.md) | [Estoński](../et/README.md) | [Fiński](../fi/README.md) | [Francuski](../fr/README.md) | [Niemiecki](../de/README.md) | [Grecki](../el/README.md) | [Hebrajski](../he/README.md) | [Hindi](../hi/README.md) | [Węgierski](../hu/README.md) | [Indonezyjski](../id/README.md) | [Włoski](../it/README.md) | [Japoński](../ja/README.md) | [Kannada](../kn/README.md) | [Khmerski](../km/README.md) | [Koreański](../ko/README.md) | [Litewski](../lt/README.md) | [Malajski](../ms/README.md) | [Malajalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalski](../ne/README.md) | [Nigeryjski pidżyn](../pcm/README.md) | [Norweski](../no/README.md) | [Perski (Farsi)](../fa/README.md) | [Polski](./README.md) | [Portugalski (Brazylia)](../pt-BR/README.md) | [Portugalski (Portugalia)](../pt-PT/README.md) | [Pendżabski (Gurmukhi)](../pa/README.md) | [Rumuński](../ro/README.md) | [Rosyjski](../ru/README.md) | [Serbski (cyrylica)](../sr/README.md) | [Słowacki](../sk/README.md) | [Słoweński](../sl/README.md) | [Hiszpański](../es/README.md) | [Suahili](../sw/README.md) | [Szwedzki](../sv/README.md) | [Tagalski (Filipiński)](../tl/README.md) | [Tamilski](../ta/README.md) | [Telugu](../te/README.md) | [Tajski](../th/README.md) | [Turecki](../tr/README.md) | [Ukraiński](../uk/README.md) | [Urdu](../ur/README.md) | [Wietnamski](../vi/README.md)
 
-> **Wolisz klonować lokalnie?**
+> **Preferujesz klonowanie lokalne?**
 >
-> To repozytorium zawiera tłumaczenia na ponad 50 języków, co znacznie zwiększa rozmiar pobierania. Aby sklonować bez tłumaczeń, użyj sparse checkout:
+> To repozytorium zawiera tłumaczenia na ponad 50 języków, co znacznie zwiększa rozmiar pobieranych danych. Aby sklonować repozytorium bez tłumaczeń, użyj rzadkiego pobierania:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,33 +34,57 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> To zapewnia wszystko, co potrzebne do ukończenia kursu, przy znacznie szybszym pobieraniu.
+> Dzięki temu pobierzesz wszystko, czego potrzebujesz, aby ukończyć kurs, znacznie szybciej.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Co nowego dzisiaj w azd
+## 🆕 Co nowego w azd
 
-> 📌 **Aktualizacja Foundry GA (2026-11-09):** Pakiet **`microsoft.foundry` 1.0 jest ogólnie dostępny**, ogłoszony [5 listopada 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Użyj **`azd >= 1.37.0`** i zainstaluj go przez `azd ext install microsoft.foundry`. Skorzystaj z [przewodnika po hostowanym agencie](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) aby skonfigurować, testować lokalnie i wdrażać. Ta aktualizacja opiera się na opublikowanych wytycznych, a nie na działającym wdrożeniu Azure; pakiet GA nie udostępnia wszystkich opcjonalnych funkcji, rozszerzeń czy SDK.
+> **Bazowy stan walidacji przykładów (2026-12-10):** Najnowsza stabilna wersja głównego komponentu to
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Ta wersja zmienia podstawianie zmiennych środowiskowych, aby zachowywać cudzysłowy, ukośniki odwrotne
+> i znaki nowej linii w Bicep/oraz parametrach Terraform. Istniejące potoki powinny ponownie uruchomić
+> `azd pipeline config` i sprawdzić wygenerowane zmiany. Nowa obsługa
+> `azd infra generate` dostawców rozszerzeń pozostaje w **wersji zapoznawczej**.
+> Zobacz [zapis walidacji przykładów](examples/VALIDATION.md) — zawiera on informacje o tym, co faktycznie
+> sprawdzono; przegląd wydania nie jest dowodem pomyślnego wdrożenia w chmurze.
 
-Azure Developer CLI obsługuje wiele typów aplikacji, między innymi aplikacje webowe, API i agentów AI, dzięki obsługiwanym hostom, szablonom i rozszerzeniom.
+### Co oznaczają grudniowe testy przykładów dla Twojej nauki
 
-Oto co to oznacza dla Ciebie:
+Zacznij od [czterech lokalnych przykładów aplikacji](examples/README.md)z udokumentowanymi dowodami weryfikacji w Azure.
+Inwentarz handlowy i wywołania osadzania również przeszły testy, ale pełne wdrożenie handlowe w wielu regionach nadal jest zablokowane;
+jego kontenery to symbole zastępcze, a nie działająca aplikacja wieloagentowa.
+Pełne wdrożenie handlowe w wielu regionach nadal jest zablokowane;
 
-- **Pakiet GA dla tworzenia Foundry.** `microsoft.foundry` instaluje siedem podstawowych rozszerzeń, w tym agentów, projekty i Agent Inspector. Kod agenta i ustawienia wdrożenia pozostają razem w `azure.yaml`.
-- **Testuj lokalnie, a następnie wdrażaj kod.** Użyj `azd ai agent init --deploy-mode code`, `azd provision` i `azd ai agent run` do inspekcji lokalnych żądań i odpowiedzi. Następnie użyj `azd deploy` do zdalnego buildu w Foundry, bez lokalnego builda kontenera.
-- **Mierz jakość osobno.** Zainstaluj **`azure.ai.evaluations`** do `azd ai eval generate`, `init`, i `run start`; nie jest wliczony w pakiet. Przechowuj przeglądane zestawy danych i rubryki z kodem. Starsze projekty powinny stosować się do [przewodnika migracji ewaluacji i optymalizacji](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Wykorzystaj konfigurację w CI/CD.** Po pomyślnym `azd up`, skonfiguruj pipeline z `azd pipeline config`. Zainstaluj pakiet na runnerze i zachowaj wygenerowane ustawienia uwierzytelniania i środowiska.
-- **Płynniejsza codzienna praca.** Ostatnie wersje uczyniły `azd init` idempotentnym (bezpiecznym do powtórnego uruchomienia), automatycznie czyściły przestarzałe tokeny w `azd auth login` i dodały przyjazny monit `azd tool` przy pierwszym uruchomieniu.
-- **Podstawowy przepływ pracy nie uległ zmianie.** Niezależnie od tego czy wdrażasz aplikację todo, mikroserwis, czy rozwiązanie AI wieloagentowe, polecenia są takie same.
+Pełny obraz Bookworm [kontenera deweloperskiego](docs/chapter-01-foundation/dev-containers.md)
+buduje się. Domyślne czynności wykonywane po utworzeniu napotkały błędy TLS publicznego PyPI w sieci walidacyjnej;
+jawnie wskazany, zweryfikowany certyfikatem serwer lustrzany umożliwił ukończenie konfiguracji. W dziesięciu przypiętych
+zewnętrznych repozytoriach zakończono 11 z 20 kontroli testów/komponentów, a dziewięć
+nadal jest zablokowanych. Wyniki te nie potwierdzają poprawności zewnętrznych wdrożeń Azure.
+Skorzystaj z [przewodnika do nauki](resources/study-guide.md) z planem ćwiczeń oraz z
+[zapisu walidacji](examples/VALIDATION.md) z dokładnymi dowodami i ograniczeniami.
 
-> **Uwaga dla użytkowników Aspire:** Microsoft nazywa teraz produkt po prostu **Aspire** (wcześniej ".NET Aspire"). Wsparcie azd dla Aspire pozostaje bez zmian – zmieniono tylko nazwę.
+> 📌 **Aktualizacja Foundry GA (2026-11-09):** Pakiet **`microsoft.foundry` 1.0 jest już ogólnie dostępny**, — ogłoszono to [5 listopada 2026 r.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Użyj **`azd >= 1.37.0`** i zainstaluj go za pomocą `azd ext install microsoft.foundry`. Skorzystaj z [instrukcji dotyczących hostowanego agenta](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) konfiguracji, testowania lokalnego i wdrażania. Ta aktualizacja opiera się na opublikowanych wskazówkach, a nie na wdrożeniu w działającej usłudze Azure; ogólna dostępność pakietu nie oznacza, że każda opcjonalna funkcja, rozszerzenie lub zestaw SDK jest ogólnie dostępny.
 
-Jeśli wcześniej używałeś azd, wsparcie AI jest naturalnym rozszerzeniem – nie osobnym narzędziem ani zaawansowanym kursem. Jeśli zaczynasz od zera, nauczysz się jednego przepływu pracy działającego dla wszystkiego.
+Azure Developer CLI obsługuje wiele typów aplikacji, w tym aplikacje internetowe, interfejsy API i agentów AI, za pośrednictwem obsługiwanych hostów, szablonów i rozszerzeń.
+
+Oto, co to oznacza dla Ciebie:
+
+- **Pakiet GA do tworzenia aplikacji w Foundry.** `microsoft.foundry` instaluje siedem podstawowych rozszerzeń, w tym rozszerzenia agentów, projektów i Agent Inspector. Kod agenta i ustawienia wdrożenia pozostają razem w `azure.yaml`.
+- **Testuj lokalnie, a następnie wdrażaj swój kod.** Użyj `azd ai agent init --deploy-mode code`, `azd provision`oraz `azd ai agent run` do sprawdzania lokalnych żądań i odpowiedzi. Następnie użyj `azd deploy` do zdalnego kompilowania w Foundry, bez lokalnego tworzenia obrazu kontenera.
+- **Oceniaj jakość oddzielnie.** Zainstaluj **`azure.ai.evaluations`** na potrzeby `azd ai eval generate`, `init`oraz `run start`; nie jest ono częścią pakietu. Przechowuj sprawdzone zestawy danych i rubryki wraz z kodem. W przypadku starszych projektów skorzystaj z [przewodnika migracji dotyczącego oceny i optymalizacji](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Wykorzystaj konfigurację ponownie w CI/CD.** Po pomyślnym `azd up`skonfiguruj potok za pomocą `azd pipeline config`. Zainstaluj pakiet na agencie wykonawczym i zachowaj wygenerowane ustawienia uwierzytelniania i środowiska.
+- **Łatwiejsze codzienne korzystanie.** Najnowsze wersje sprawiły, że `azd init` jest idempotentne (i bezpieczne do ponownego uruchomienia), automatycznie `azd auth login` usuwają nieaktualne tokeny i dodają przyjazny `azd tool` monit konfiguracji przy pierwszym uruchomieniu.
+- **Podstawowy przepływ pracy się nie zmienił.** Niezależnie od tego, czy wdrażasz aplikację z listą zadań, mikrousługę, czy wieloagentowe rozwiązanie AI — polecenia są takie same.
+
+> **Uwaga dla użytkowników Aspire:** Microsoft nazywa teraz ten produkt po prostu **Aspire** (wcześniej „.NET Aspire”). Obsługa Aspire w azd pozostaje bez zmian — zmieniła się tylko nazwa.
+
+Jeśli korzystasz już z azd, obsługa AI jest naturalnym rozszerzeniem, a nie osobnym narzędziem czy zaawansowaną ścieżką. Jeśli dopiero zaczynasz, poznasz jeden przepływ pracy, który sprawdzi się w każdym przypadku.
 
 ---
 
 ## 🚀 Czym jest Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** to przyjazne dla deweloperów narzędzie wiersza poleceń, które upraszcza wdrażanie aplikacji do Azure. Zamiast ręcznego tworzenia i łączenia dziesiątek zasobów Azure, możesz wdrożyć całą aplikację jednym poleceniem.
+**Azure Developer CLI (azd)** to przyjazne dla programistów narzędzie wiersza poleceń, które ułatwia wdrażanie aplikacji w Azure. Zamiast ręcznie tworzyć i łączyć dziesiątki zasobów Azure, możesz wdrożyć całe aplikacje za pomocą jednego polecenia.
 
 ### Magia `azd up`
 
@@ -74,40 +98,40 @@ Jeśli wcześniej używałeś azd, wsparcie AI jest naturalnym rozszerzeniem –
 azd up
 ```
 
-Szablon dostarcza konfigurację aplikacji i infrastruktury. Pomyślne wdrożenie wymaga jednak obsługiwanych usług/modeli, wystarczającego limitu i uprawnień, prawidłowych danych wejściowych oraz weryfikacji wdrożonej aplikacji. `azd up` nie zapewnia automatycznie, że szablon jest bezpieczny, zgodny albo gotowy do produkcji.
+Szablon dostarcza aplikację i konfigurację infrastruktury. Pomyślne wdrożenie nadal wymaga obsługiwanych usług,/modeli, wystarczających limitów przydziału i uprawnień, prawidłowych danych wejściowych oraz weryfikacji wdrożonej aplikacji. `azd up` nie sprawia automatycznie, że szablon jest bezpieczny, zgodny z przepisami ani gotowy do użycia w środowisku produkcyjnym.
 
 ---
 
-## ❓ Azure Developer CLI a Azure CLI: jaka jest różnica?
+## ❓ Azure Developer CLI a Azure CLI: czym się różnią?
 
-To najczęściej zadawane pytanie przez początkujących. Oto prosta odpowiedź:
+To najczęstsze pytanie zadawane przez początkujących. Oto prosta odpowiedź:
 
-| Cecha | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Funkcja | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Cel** | Zarządzanie pojedynczymi zasobami Azure | Wdrażanie kompletnych aplikacji |
-| **Nastawienie** | Skupienie na infrastrukturze | Skupienie na aplikacji |
+| **Przeznaczenie** | Zarządzanie pojedynczymi zasobami Azure | Wdrażanie kompletnych aplikacji |
+| **Podejście** | Skupienie na infrastrukturze | Skupienie na aplikacji |
 | **Przykład** | `az webapp create --name myapp...` | `azd up` |
-| **Krzywa nauki** | Trzeba znać usługi Azure | Trzeba znać swoją aplikację |
-| **Najlepsze zastosowanie** | DevOps, infrastruktura | Deweloperzy, prototypowanie |
+| **Krzywa uczenia się** | Trzeba znać usługi Azure | Wystarczy znać swoją aplikację |
+| **Najlepsze do** | DevOps, infrastruktury | Programowania, prototypowania |
 
 ### Prosta analogia
 
-- **Azure CLI** to jak posiadanie wszystkich narzędzi do budowy domu - młotki, piły, gwoździe. Możesz zbudować wszystko, ale musisz znać się na budownictwie.
-- **Azure Developer CLI** to jak zatrudnienie wykonawcy - opisujesz, czego chcesz, a on zajmuje się budową.
+- **Azure CLI** przypomina posiadanie wszystkich narzędzi do budowy domu — młotków, pił i gwoździ. Możesz zbudować wszystko, ale musisz znać się na budownictwie.
+- **Azure Developer CLI** przypomina wynajęcie wykonawcy — opisujesz, czego chcesz, a on zajmuje się budową.
 
-### Kiedy używać którego z nich
+### Kiedy używać którego narzędzia
 
 | Scenariusz | Użyj tego |
 |----------|----------|
-| "Chcę szybko wdrożyć aplikację webową" | `azd up` |
-| "Potrzebuję utworzyć tylko konto magazynu" | `az storage account create` |
-| "Tworzę pełną aplikację AI" | `azd init --template azure-search-openai-demo` |
-| "Muszę debugować konkretny zasób Azure" | `az resource show` |
-| "Chcę wdrożyć do mojego skonfigurowanego środowiska produkcyjnego" | Przejrzyj konfigurację, dostęp, koszty i bramki operacyjne przed `azd up --environment production` |
+| „Chcę szybko wdrożyć moją aplikację internetową” | `azd up` |
+| „Muszę utworzyć tylko konto magazynu” | `az storage account create` |
+| „Tworzę kompletną aplikację AI” | `azd init --template azure-search-openai-demo` |
+| „Muszę zdiagnozować konkretny zasób Azure” | `az resource show` |
+| „Chcę wdrożyć aplikację w skonfigurowanym środowisku produkcyjnym” | Przed kontynuowaniem sprawdź konfigurację, dostęp, koszty i zabezpieczenia operacyjne `azd up --environment production` |
 
-### Działają razem!
+### Współpracują ze sobą!
 
-AZD i Azure CLI mają oddzielne uwierzytelnianie i konfigurację. Używaj `azd auth login` dla AZD i `az login`, gdy polecenie potrzebuje wyraźnie Azure CLI. Można korzystać z obu:
+AZD i Azure CLI mają oddzielne uwierzytelnianie i konfigurację. Używaj `azd auth login` w przypadku AZD, a `az login` gdy hak lub polecenie diagnostyczne wyraźnie wymaga Azure CLI. Możesz używać obu narzędzi:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -124,13 +148,13 @@ Nie zaczynaj od zera! **Awesome AZD** to społecznościowa kolekcja gotowych do 
 
 | Zasób | Opis |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Przeglądaj 200+ szablonów z wdrożeniem jednym kliknięciem |
-| 🔗 [**Prześlij szablon**](https://github.com/Azure/awesome-azd/issues) | Wnieś swój własny szablon do społeczności |
-| 🔗 [**Repozytorium GitHub**](https://github.com/Azure/awesome-azd) | Oceniaj i przeglądaj kod źródłowy |
+| 🔗 [**Galeria Awesome AZD**](https://azure.github.io/awesome-azd/) | Przeglądaj ponad 200 szablonów i wdrażaj je jednym kliknięciem |
+| 🔗 [**Prześlij szablon**](https://github.com/Azure/awesome-azd/issues) | Współtwórz społeczność, dodając własny szablon |
+| 🔗 [**Repozytorium GitHub**](https://github.com/Azure/awesome-azd) | Dodaj gwiazdkę i poznaj kod źródłowy |
 
-### Popularne szablony AI z Awesome AZD
+### Popularne szablony AI w Awesome AZD
 
-Wybierz jeden szablon w pustym katalogu; poniższe polecenia to alternatywy. Końcowy `.` inicjalizuje ten katalog.
+Wybierz jeden szablon i umieść go w osobnym, pustym katalogu; poniższe polecenia są alternatywne. Końcowe `.` inicjuje ten katalog.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Zacznij w 3 krokach
+## 🎯 Pierwsze kroki w 3 etapach
 
-Zanim zaczniesz, upewnij się, że Twój komputer jest gotowy do szablonu, który chcesz wdrożyć:
+Zanim zaczniesz, upewnij się, że komputer jest gotowy na wdrożenie wybranego szablonu:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ Zanim zaczniesz, upewnij się, że Twój komputer jest gotowy do szablonu, któr
 bash ./validate-setup.sh
 ```
 
-Jeśli któryś wymóg nie zostanie spełniony, napraw to najpierw, a następnie kontynuuj szybki start.
+Jeśli którykolwiek z wymaganych testów zakończy się niepowodzeniem, najpierw rozwiąż problem, a następnie przejdź do szybkiego startu.
 
-### Krok 1: Zainstaluj AZD (2 minuty)
+### Etap 1: Instalacja AZD (2 minuty)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Krok 2: Uwierzytelnij się do AZD
+### Etap 2: Uwierzytelnianie na potrzeby AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-Jeśli nie wiesz, który potrzebujesz, przejdź przez pełny proces konfiguracji w [Instalacja i konfiguracja](docs/chapter-01-foundation/installation.md#authentication-setup).
+Jeśli nie masz pewności, której opcji potrzebujesz, skorzystaj z pełnego procesu konfiguracji opisanego w [Instalacja i konfiguracja](docs/chapter-01-foundation/installation.md#authentication-setup).
 
 ### Krok 3: Wdróż swoją pierwszą aplikację
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 To wszystko!** Twoja aplikacja jest teraz dostępna na Azure.
+Oczekiwany wynik: HTTP 200 z `"status": "healthy"`. Komunikat o zakończeniu wdrażania
+sam w sobie nie dowodzi, że aplikacja działa. Starszy `todo-nodejs-mongo`
+szablon został zarchiwizowany; w tym krótkim przewodniku użyj aktualizowanego lokalnego przykładu.
 
-### Sprzątaj (nie zapomnij!)
+### Czyszczenie zasobów (Nie zapomnij!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Uruchom czyszczenie z wybranego katalogu przykładu i przed potwierdzeniem sprawdź dokładnie środowisko
+oraz grupę zasobów. Zweryfikuj usunięcie w Azure; wysłanie żądania
+usunięcia nie oznacza, że zasoby zostały usunięte. Ponownie używane zasoby Foundry i
+wdrożenia ARM dla handlu detalicznego wymagają osobnego [sprawdzenia przed czyszczeniem](examples/README.md#cleanup).
+Nie umieszczaj danych logowania, prywatnych identyfikatorów zasobów/ani zrzutów środowiska
+w commitach, zgłoszeniach ani pull requestach.
 
 ---
 
 ## 📚 Jak korzystać z tego kursu
 
-Ten kurs jest zaprojektowany do **stopniowej nauki** – zacznij tam, gdzie czujesz się komfortowo, i stopniowo poszerzaj wiedzę:
+Ten kurs został zaprojektowany z myślą o **stopniowym przyswajaniu wiedzy** — zacznij od materiałów odpowiadających Twoim umiejętnościom i stopniowo przechodź dalej:
 
 | Twoje doświadczenie | Zacznij tutaj |
 |-----------------|------------|
-| **Całkiem nowy w Azure** | [Rozdział 1: Podstawy](#-chapter-1-foundation--quick-start) |
-| **Znasz Azure, nowy w AZD** | [Rozdział 1: Podstawy](#-chapter-1-foundation--quick-start) |
-| **Chcesz wdrażać aplikacje AI** | [Rozdział 2: Rozwój z AI na pierwszym miejscu](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Chcesz praktyki „hands-on”** | [🎓 Interaktywny warsztat](workshop/README.md) – 3-4 godziny prowadzonych ćwiczeń |
-| **Potrzebujesz wzorców produkcyjnych** | [Rozdział 8: Produkcja i przedsiębiorstwa](#-chapter-8-production--enterprise-patterns) |
+| **Dopiero zaczynasz przygodę z Azure** | [Rozdział 1: Podstawy](#-chapter-1-foundation--quick-start) |
+| **Znasz Azure, ale dopiero zaczynasz z AZD** | [Rozdział 1: Podstawy](#-chapter-1-foundation--quick-start) |
+| **Chcesz wdrażać aplikacje AI** | [Rozdział 2: Programowanie z myślą o AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Chcesz zdobyć praktyczne doświadczenie** | [🎓 Interaktywne warsztaty](workshop/README.md) — laboratorium z przewodnikiem, 3–4 godziny |
+| **Potrzebujesz wzorców dla środowiska produkcyjnego** | [Rozdział 8: Produkcja i przedsiębiorstwa](#-chapter-8-production--enterprise-patterns) |
 
 ### Szybka konfiguracja
 
-1. **Wykonaj fork repozytorium**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Sklonuj**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Uzyskaj pomoc**: [Społeczność Azure Discord](https://discord.com/invite/ByRwuEEgH4)
+1. **Utwórz fork tego repozytorium**: [![forki w serwisie GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Sklonuj repozytorium**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Uzyskaj pomoc**: [Społeczność Azure na Discordzie](https://discord.com/invite/ByRwuEEgH4)
 
-> **Wolisz klonować lokalnie?**
+> **Wolisz sklonować repozytorium lokalnie?**
 
-> To repozytorium zawiera tłumaczenia na ponad 50 języków, co znacznie zwiększa rozmiar pobierania. Aby sklonować bez tłumaczeń, użyj sparse checkout:
+> To repozytorium zawiera ponad 50 tłumaczeń językowych, co znacznie zwiększa rozmiar pobieranych danych. Aby sklonować repozytorium bez tłumaczeń, użyj funkcji sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> To daje wszystko, czego potrzebujesz do ukończenia kursu przy znacznie szybszym pobieraniu.
+> Dzięki temu uzyskasz wszystko, czego potrzebujesz do ukończenia kursu, a pobieranie będzie znacznie szybsze.
 
 
 ## Przegląd kursu
 
-Opanuj Azure Developer CLI (azd) dzięki ustrukturyzowanym rozdziałom zaprojektowanym do stopniowej nauki. **Szczególny nacisk na wdrażanie aplikacji AI z integracją Microsoft Foundry.**
+Opanuj Azure Developer CLI (azd) w ramach uporządkowanych rozdziałów zaprojektowanych z myślą o stopniowym przyswajaniu wiedzy. **Szczególny nacisk położono na wdrażanie aplikacji AI z integracją Microsoft Foundry.**
 
-### Dlaczego ten kurs jest niezbędny dla nowoczesnych programistów
+### Dlaczego ten kurs jest niezbędny współczesnym programistom
 
 Programiści wdrażający obciążenia AI często potrzebują wskazówek dotyczących:
-- Złożonych architektur AI z wieloma usługami
-- Najlepszych praktyk produkcyjnego wdrażania AI  
-- Integracji i konfiguracji usług Azure AI
-- Optymalizacji kosztów obciążeń AI
-- Rozwiązywania problemów specyficznych dla wdrożeń AI
+- złożonych architektur AI obejmujących wiele usług
+- najlepszych praktyk wdrażania AI w środowisku produkcyjnym  
+- integracji i konfiguracji usług Azure AI
+- optymalizacji kosztów obciążeń AI
+- rozwiązywania problemów związanych z wdrażaniem AI
 
 ### Cele nauki
 
-Po ukończeniu tego ustrukturyzowanego kursu:
-- **Opanujesz podstawy AZD**: Podstawowe koncepcje, instalację i konfigurację
-- **Wdrożysz aplikacje AI**: Korzystając z AZD i usług Microsoft Foundry
-- **Zaimplementujesz Infrastrukturę jako Kod**: Zarządzanie zasobami Azure za pomocą szablonów Bicep
-- **Rozwiążesz problemy z wdrożeniami**: Usuwanie typowych błędów i debugowanie
-- **Zoptymalizujesz pod kątem produkcji**: Bezpieczeństwo, skalowanie, monitorowanie i zarządzanie kosztami
-- **Zbudujesz rozwiązania wieloagentowe**: Wdrażanie złożonych architektur AI
+Po ukończeniu tego kursu:
+- **Opanujesz podstawy AZD**: podstawowe pojęcia, instalację i konfigurację
+- **Wdrożysz aplikacje AI**: użyjesz AZD z usługami Microsoft Foundry
+- **Zaimplementujesz infrastrukturę jako kod**: będziesz zarządzać zasobami Azure za pomocą szablonów Bicep
+- **Rozwiążesz problemy z wdrażaniem**: rozwiążesz typowe problemy i będziesz debugować błędy
+- **Zoptymalizujesz rozwiązania pod kątem produkcji**: bezpieczeństwo, skalowanie, monitorowanie i zarządzanie kosztami
+- **Zbudujesz rozwiązania wieloagentowe**: wdrożysz złożone architektury AI
 
-## Przed rozpoczęciem: konta, dostęp i założenia
+## Zanim zaczniesz: konta, dostęp i założenia
 
-Przed rozpoczęciem Rozdziału 1 upewnij się, że masz następujące elementy. Kroki instalacji w tym przewodniku zakładają, że te podstawy są już spełnione.
+Przed rozpoczęciem rozdziału 1 upewnij się, że masz przygotowane poniższe elementy. Opisane dalej kroki instalacji zakładają, że te podstawowe kwestie zostały już załatwione.
 
-- **Subskrypcja Azure**: Możesz użyć istniejącej subskrypcji służbowej lub prywatnej albo utworzyć [bezpłatną wersję próbną](https://aka.ms/azurefreetrial), aby zacząć.
-- **Uprawnienia do tworzenia zasobów Azure**: Do większości ćwiczeń potrzebujesz co najmniej dostępu **Współtwórcy** do docelowej subskrypcji lub grupy zasobów. W niektórych rozdziałach może być wymagane tworzenie grup zasobów, zarządzanych tożsamości i przypisań RBAC.
-- [**Konto GitHub**](https://github.com): Przydatne do forka repozytorium, śledzenia swoich zmian oraz korzystania z GitHub Codespaces podczas warsztatów.
-- **Wymagania wstępne do uruchamiania szablonów**: Niektóre szablony wymagają lokalnych narzędzi, takich jak Node.js, Python, Java lub Docker. Uruchom walidator środowiska przed rozpoczęciem, aby na wczesnym etapie wykryć brakujące narzędzia.
-- **Podstawowa znajomość terminala**: Nie musisz być ekspertem, ale powinieneś swobodnie używać poleceń takich jak `git clone`, `azd auth login` i `azd up`.
+- **Subskrypcja Azure**: Możesz użyć istniejącej subskrypcji służbowej lub prywatnej albo utworzyć [bezpłatną wersję próbną](https://aka.ms/azurefreetrial) na początek.
+- **Uprawnienia do tworzenia zasobów Azure**: W przypadku większości ćwiczeń potrzebujesz co najmniej roli **Współautor** w docelowej subskrypcji lub grupie zasobów. W niektórych rozdziałach zakłada się również możliwość tworzenia grup zasobów, tożsamości zarządzanych i przypisań RBAC.
+- [**Konto GitHub**](https://github.com): Przyda się do tworzenia forka repozytorium, śledzenia własnych zmian i korzystania z GitHub Codespaces podczas warsztatów.
+- **Wymagania wstępne dotyczące środowiska uruchomieniowego szablonów**: Niektóre szablony wymagają lokalnych narzędzi, takich jak Node.js, Python, Java lub Docker. Przed rozpoczęciem uruchom narzędzie sprawdzające konfigurację, aby wcześniej wykryć brakujące narzędzia.
+- **Podstawowa znajomość terminala**: Nie musisz być ekspertem, ale powinieneś swobodnie uruchamiać polecenia takie jak `git clone`, `azd auth login`, i `azd up`.
 
-> **Pracujesz w subskrypcji korporacyjnej?**
-> Jeśli Twoje środowisko Azure jest zarządzane przez administratora, wcześniej potwierdź, czy możesz wdrażać zasoby w subskrypcji lub grupie zasobów, którą planujesz użyć. W przeciwnym razie poproś o subskrypcję typu sandbox lub dostęp Współtwórcy przed rozpoczęciem.
+> **Praca w subskrypcji przedsiębiorstwa?**
+> Jeśli środowiskiem Azure zarządza administrator, z wyprzedzeniem upewnij się, że możesz wdrażać zasoby w subskrypcji lub grupie zasobów, której zamierzasz użyć. Jeśli nie, przed rozpoczęciem poproś o subskrypcję piaskownicy lub dostęp współautora.
 
-> **Nowy w Azure?**
-> Zacznij od własnej subskrypcji testowej Azure lub płatności według zużycia na https://aka.ms/azurefreetrial, aby zakończyć ćwiczenia od początku do końca bez oczekiwania na zatwierdzenia na poziomie dzierżawy.
+> **Dopiero zaczynasz przygodę z Azure?**
+> Rozpocznij od własnej subskrypcji próbnej Azure lub subskrypcji z płatnością zgodnie z rzeczywistym użyciem dostępnej pod adresem https://aka.ms/azurefreetrial aby wykonać wszystkie ćwiczenia bez czekania na zatwierdzenia na poziomie dzierżawy.
 
-## 🗺️ Mapa kursu: szybka nawigacja według rozdziału
+## 🗺️ Mapa kursu: szybki dostęp do rozdziałów
 
-Każdy rozdział ma dedykowany plik README zawierający cele nauki, szybkie starty oraz ćwiczenia:
+Każdy rozdział ma własny plik README z celami nauki, krótkimi wprowadzeniami i ćwiczeniami:
 
-| Rozdział | Temat | Lekcje | Czas trwania | Trudność |
+| Rozdział | Temat | Lekcje | Czas trwania | Poziom trudności |
 |---------|-------|---------|----------|------------|
-| **[Rozdział 1: Podstawy](docs/chapter-01-foundation/README.md)** | Początki | [Podstawy AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalacja](docs/chapter-01-foundation/installation.md) &#124; [Pierwszy projekt](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Rozdział 2: Rozwój AI](docs/chapter-02-ai-development/README.md)** | Aplikacje AI-First | [Integracja Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenci AI](docs/chapter-02-ai-development/agents.md) &#124; [Wdrożenie modelu](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Warsztat](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 godziny | ⭐⭐ |
-| **[Rozdział 3: Konfiguracja](docs/chapter-03-configuration/README.md)** | Uwierzytelnianie i bezpieczeństwo | [Konfiguracja](docs/chapter-03-configuration/configuration.md) &#124; [Uwierzytelnianie i bezpieczeństwo](docs/chapter-03-configuration/authsecurity.md) | 45-60 minut | ⭐⭐ |
-| **[Rozdział 4: Infrastruktura](docs/chapter-04-infrastructure/README.md)** | IaC i wdrożenie | [Przewodnik wdrożeniowy](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 godziny | ⭐⭐⭐ |
-| **[Rozdział 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | Rozwiązania agentów AI | [Scenariusz detaliczny](examples/retail-scenario.md) &#124; [Wzorce koordynacji](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 godziny | ⭐⭐⭐⭐ |
-| **[Rozdział 6: Przed wdrożeniem](docs/chapter-06-pre-deployment/README.md)** | Planowanie i walidacja | [Kontrole wstępne](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Planowanie pojemności](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Wybór SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [Application Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 godzina | ⭐⭐ |
-| **[Rozdział 7: Rozwiązywanie problemów](docs/chapter-07-troubleshooting/README.md)** | Debugowanie i naprawa | [Typowe problemy](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugowanie](docs/chapter-07-troubleshooting/debugging.md) &#124; [Problemy AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 godziny | ⭐⭐ |
-| **[Rozdział 8: Produkcja](docs/chapter-08-production/README.md)** | Wzorce korporacyjne | [Praktyki produkcyjne](docs/chapter-08-production/production-ai-practices.md) | 2-3 godziny | ⭐⭐⭐⭐ |
-| **[🎓 Warsztat](workshop/README.md)** | Praktyczne laboratorium | [Wprowadzenie](workshop/docs/instructions/0-Introduction.md) &#124; [Wybór](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Walidacja](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Analiza](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguracja](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Dostosowanie](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Zamknięcie](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Podsumowanie](workshop/docs/instructions/7-Wrap-up.md) | 3-4 godziny | ⭐⭐ |
+| **[Rozdz. 1: Podstawy](docs/chapter-01-foundation/README.md)** | Pierwsze kroki | [Podstawy AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalacja](docs/chapter-01-foundation/installation.md) &#124; [Pierwszy projekt](docs/chapter-01-foundation/first-project.md) | 30–45 min | ⭐ |
+| **[Rozdz. 2: Programowanie AI](docs/chapter-02-ai-development/README.md)** | Aplikacje oparte na AI | [Integracja z Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenci AI](docs/chapter-02-ai-development/agents.md) &#124; [Wdrażanie modeli](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Warsztaty](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 godz. | ⭐⭐ |
+| **[Rozdz. 3: Konfiguracja](docs/chapter-03-configuration/README.md)** | Uwierzytelnianie i bezpieczeństwo | [Konfiguracja](docs/chapter-03-configuration/configuration.md) &#124; [Uwierzytelnianie i bezpieczeństwo](docs/chapter-03-configuration/authsecurity.md) | 45–60 min | ⭐⭐ |
+| **[Rozdz. 4: Infrastruktura](docs/chapter-04-infrastructure/README.md)** | IaC i wdrażanie | [Przewodnik wdrażania](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Inicjowanie obsługi](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 godz. | ⭐⭐⭐ |
+| **[Rozdz. 5: Wiele agentów](docs/chapter-05-multi-agent/README.md)** | Rozwiązania z agentami AI | [Scenariusz handlu detalicznego](examples/retail-scenario.md) &#124; [Wzorce koordynacji](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 godz. | ⭐⭐⭐⭐ |
+| **[Rozdz. 6: Przygotowanie do wdrożenia](docs/chapter-06-pre-deployment/README.md)** | Planowanie i walidacja | [Kontrole wstępne](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Planowanie pojemności](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Wybór jednostki SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [Application Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 godz. | ⭐⭐ |
+| **[Rozdz. 7: Rozwiązywanie problemów](docs/chapter-07-troubleshooting/README.md)** | Debugowanie i naprawianie | [Typowe problemy](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugowanie](docs/chapter-07-troubleshooting/debugging.md) &#124; [Problemy AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 godz. | ⭐⭐ |
+| **[Rozdz. 8: Produkcja](docs/chapter-08-production/README.md)** | Wzorce dla przedsiębiorstw | [Praktyki produkcyjne](docs/chapter-08-production/production-ai-practices.md) | 2–3 godz. | ⭐⭐⭐⭐ |
+| **[🎓 Warsztaty](workshop/README.md)** | Ćwiczenia praktyczne | [Wprowadzenie](workshop/docs/instructions/0-Introduction.md) &#124; [Wybór](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Walidacja](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Analiza](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguracja](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Dostosowywanie](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Usuwanie zasobów](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Podsumowanie](workshop/docs/instructions/7-Wrap-up.md) | 3–4 godz. | ⭐⭐ |
 
-**Całkowity czas kursu:** ~10-14 godzin | **Rozwój umiejętności:** Początkujący → Gotowy do produkcji
+**Łączny czas trwania kursu:** ~10–14 godzin | **Rozwój umiejętności:** Od początkującego do gotowości do pracy w środowisku produkcyjnym
 
 ---
 
 ## 📚 Rozdziały edukacyjne
 
-*Wybierz ścieżkę nauki w zależności od poziomu doświadczenia i celów*
+*Wybierz ścieżkę nauki odpowiednią do swojego doświadczenia i celów*
 
 ### 🚀 Rozdział 1: Podstawy i szybki start
-**Wymagania wstępne**: subskrypcja Azure, podstawowa znajomość linii poleceń  
-**Czas trwania**: 30-45 minut  
-**Trudność**: ⭐
+**Wymagania wstępne**: Subskrypcja Azure, podstawowa znajomość wiersza poleceń  
+**Czas trwania**: 30–45 minut  
+**Poziom trudności**: ⭐
 
 #### Czego się nauczysz
-- Zrozumienie podstaw Azure Developer CLI
-- Instalacja AZD na Twojej platformie
-- Pierwsze udane wdrożenie
+- Poznasz podstawy Azure Developer CLI
+- Zainstalujesz AZD na swojej platformie
+- Wykonasz pierwsze udane wdrożenie
 
 #### Materiały edukacyjne
 - **🎯 Zacznij tutaj**: [Czym jest Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teoria**: [Podstawy AZD](docs/chapter-01-foundation/azd-basics.md) - Kluczowe koncepcje i terminologia
-- **⚙️ Instalacja**: [Instalacja i konfiguracja](docs/chapter-01-foundation/installation.md) - Przewodniki platformowe
-- **🛠️ Praktyka**: [Twój pierwszy projekt](docs/chapter-01-foundation/first-project.md) - Poradnik krok po kroku
-- **📋 Szybkie odniesienie**: [Skróty poleceń](resources/cheat-sheet.md)
+- **📖 Teoria**: [Podstawy AZD](docs/chapter-01-foundation/azd-basics.md) — podstawowe pojęcia i terminologia
+- **⚙️ Konfiguracja**: [Instalacja i konfiguracja](docs/chapter-01-foundation/installation.md) — przewodniki dla poszczególnych platform
+- **🛠️ Ćwiczenia praktyczne**: [Twój pierwszy projekt](docs/chapter-01-foundation/first-project.md) — samouczek krok po kroku
+- **📋 Szybki przewodnik**: [Ściągawka z poleceniami](resources/cheat-sheet.md)
 
 #### Ćwiczenia praktyczne
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Wynik rozdziału**: Skutecznie wdrożona prosta aplikacja webowa w Azure z użyciem AZD
+**💡 Efekt rozdziału**: Pomyślnie wdrożysz prostą aplikację internetową w Azure za pomocą AZD
 
 **✅ Weryfikacja sukcesu:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Nakład czasu:** 30-45 minut  
-**📈 Poziom umiejętności:** Potrafi samodzielnie wdrażać podstawowe aplikacje
+**📊 Nakład czasu:** 30–45 minut  
+**📈 Poziom umiejętności po ukończeniu:** Potrafisz samodzielnie wdrażać podstawowe aplikacje
 
 ---
 
-### 🤖 Rozdział 2: Rozwój AI-First (polecany dla programistów AI)
-**Wymagania wstępne**: ukończony Rozdział 1  
-**Czas trwania**: 1-2 godziny  
-**Trudność**: ⭐⭐
+### 🤖 Rozdział 2: Programowanie z myślą o AI (Polecany programistom AI)
+**Wymagania wstępne**: Ukończony rozdział 1  
+**Czas trwania**: 1–2 godziny  
+**Poziom trudności**: ⭐⭐
 
 #### Czego się nauczysz
-- Integracja Microsoft Foundry z AZD
-- Wdrażanie aplikacji wspomaganych AI
-- Zrozumienie konfiguracji usług AI
+- Integracji Microsoft Foundry z AZD
+- Wdrażania aplikacji opartych na AI
+- Rozumienia konfiguracji usług AI
 
 #### Materiały edukacyjne
-- **🎯 Zacznij tutaj**: [Integracja Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 Agenci AI**: [Przewodnik po agentach AI](docs/chapter-02-ai-development/agents.md) - Wdrażanie inteligentnych agentów z AZD
-- **📖 Wzorce**: [Wdrożenie modeli AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Wdrażanie i zarządzanie modelami AI
-- **🛠️ Warsztat**: [Laboratorium AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Przygotuj rozwiązania AI do AZD
-- **🎥 Przewodnik interaktywny**: [Materiały warsztatowe](workshop/README.md) - Nauka przeglądarkowa z MkDocs * środowisko DevContainer
+- **🎯 Zacznij tutaj**: [Integracja z Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 Agenci AI**: [Przewodnik po agentach AI](docs/chapter-02-ai-development/agents.md) — wdrażanie inteligentnych agentów za pomocą AZD
+- **📖 Wzorce**: [Wdrażanie modeli AI](docs/chapter-02-ai-development/ai-model-deployment.md) — wdrażanie modeli AI i zarządzanie nimi
+- **🛠️ Warsztaty**: [Laboratorium warsztatowe AI](docs/chapter-02-ai-development/ai-workshop-lab.md) — przygotuj swoje rozwiązania AI do współpracy z AZD
+- **🎥 Przewodnik interaktywny**: [Materiały warsztatowe](workshop/README.md) — nauka w przeglądarce za pomocą MkDocs * Środowisko DevContainer
 - **📋 Szablony**: [Szablony Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 Przykłady**: [Przykłady wdrożeń AZD](examples/README.md)
+- **📝 Przykłady**: [Przykłady wdrażania AZD](examples/README.md)
 
 #### Ćwiczenia praktyczne
 ```bash
@@ -378,7 +415,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Wynik rozdziału**: Wdrożona i skonfigurowana aplikacja czatu napędzana AI z funkcjami RAG
+**💡 Efekt rozdziału**: Wdrożysz i skonfigurujesz aplikację czatu opartą na AI z obsługą RAG
 
 **✅ Weryfikacja sukcesu:**
 ```bash
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Nakład czasu:** 1-2 godziny  
-**📈 Poziom umiejętności:** Potrafi wdrażać aplikacje uczące się AI i identyfikować dodatkowe wymagania produkcyjne
-**💰 Świadomość kosztów:** Znajomość kosztów deweloperskich $80-150/miesiąc, produkcyjnych $300-3500/miesiąc
+**📊 Nakład czasu:** 1–2 godziny  
+**📈 Poziom umiejętności po ukończeniu:** Potrafisz wdrażać aplikacje AI oraz wskazywać dodatkowe wymagania dotyczące gotowości do pracy w środowisku produkcyjnym
+**💰 Świadomość kosztów:** Poznasz $80-150/miesięczne koszty programistyczne, $300-3500/miesięczne koszty produkcyjne
 
-#### 💰 Rozważania kosztowe dla wdrożeń AI
+#### 💰 Koszty wdrażania AI
 
-**Środowisko deweloperskie (szacowane $80-150/miesiąc):**
-- Modele Microsoft Foundry (płatność za użycie): $0-50/miesiąc (w zależności od użycia tokenów)
-- AI Search (poziom podstawowy): $75/miesiąc
-- Container Apps (zużycie): $0-20/miesiąc
-- Storage (standard): $1-5/miesiąc
+**Środowisko programistyczne (Szacunkowo $80-150/miesiąc):**
+- Modele Microsoft Foundry (Płatność zgodnie z rzeczywistym użyciem): $0-50/miesiąc (w zależności od liczby użytych tokenów)
+- AI Search (Warstwa Basic): $75/miesiąc
+- Container Apps (Warstwa Consumption): $0-20/miesiąc
+- Magazyn (Warstwa Standard): $1-5/miesiąc
 
-**Środowisko produkcyjne (szacowane $300-3500+/miesiąc):**
-- Modele Microsoft Foundry (PTU dla stałej wydajności): $3,000+/miesiąc LUB płatność za użycie przy dużym wolumenie
-- AI Search (poziom standard): $250/miesiąc
-- Container Apps (dedykowane): $50-100/miesiąc
+**Środowisko produkcyjne (Szacunkowo $300-3,500+/miesiąc):**
+- Modele Microsoft Foundry (PTU zapewniające stałą wydajność): $3,000+/miesiąc LUB płatność zgodnie z rzeczywistym użyciem przy dużym wolumenie
+- AI Search (Warstwa Standard): $250/miesiąc
+- Container Apps (Warstwa Dedicated): $50-100/miesiąc
 - Application Insights: $5-50/miesiąc
-- Storage (premium): $10-50/miesiąc
+- Magazyn (Warstwa Premium): $10-50/miesiąc
 
-**💡 Wskazówki optymalizacji kosztów:**
-- Sprawdź cennik inferencji modelu i dostępne kredyty specyficzne dla konta; Azure OpenAI nie obejmuje uniwersalnego darmowego limitu 50,000 tokenów miesięcznie
-- Uruchom `azd down`, aby usuwać zasoby po zakończeniu korzystania, po przejrzeniu wybranego środowiska
-- Zacznij od rozliczenia według zużycia, uaktualnij do PTU tylko w produkcji
-- Użyj `azd provision --preview`, aby sprawdzić planowaną infrastrukturę, a następnie wyceń zasoby kalkulatorem cen Azure
-- Włącz automatyczne skalowanie: płać tylko za faktyczne użycie
+**💡 Wskazówki dotyczące optymalizacji kosztów:**
+- Sprawdź ceny wnioskowania modelu i środki przypisane do konta; Azure OpenAI nie zapewnia uniwersalnego bezpłatnego limitu 50 000 tokenów miesięcznie
+- Uruchom `azd down` aby usunąć zasoby, gdy nie są już potrzebne; wcześniej sprawdź wybrane środowisko
+- Zacznij od rozliczania zależnego od zużycia; na PTU przejdź tylko w przypadku produkcji
+- Użyj `azd provision --preview` aby sprawdzić planowaną infrastrukturę, a następnie oszacuj ceny wynikowych zasobów w kalkulatorze cen Azure
+- Włącz automatyczne skalowanie: płać tylko za rzeczywiste zużycie
 
 **Monitorowanie kosztów:**
 ```bash
@@ -430,65 +467,65 @@ az consumption budget list --resource-group <your-rg>
 ---
 
 ### ⚙️ Rozdział 3: Konfiguracja i uwierzytelnianie
-**Wymagania wstępne**: ukończony Rozdział 1  
-**Czas trwania**: 45-60 minut  
-**Trudność**: ⭐⭐
+**Wymagania wstępne**: Ukończony rozdział 1  
+**Czas trwania**: 45–60 minut  
+**Poziom trudności**: ⭐⭐
 
 #### Czego się nauczysz
-- Konfiguracja i zarządzanie środowiskiem
-- Najlepsze praktyki uwierzytelniania i bezpieczeństwa
-- Nazewnictwo i organizacja zasobów
+- Konfigurowania i zarządzania środowiskami
+- Najlepszych praktyk dotyczących uwierzytelniania i zabezpieczeń
+- Nazywania i organizowania zasobów
 
-#### Materiały edukacyjne
-- **📖 Konfiguracja**: [Przewodnik konfiguracji](docs/chapter-03-configuration/configuration.md) - Ustawienia środowiska
-- **🔐 Bezpieczeństwo**: [Wzorce uwierzytelniania i zarządzane tożsamości](docs/chapter-03-configuration/authsecurity.md) - Wzorce uwierzytelniania
-- **📝 Przykłady**: [Przykład aplikacji bazodanowej](examples/database-app/README.md) - Przykłady baz danych AZD
+#### Materiały do nauki
+- **📖 Konfiguracja**: [Przewodnik konfiguracji](docs/chapter-03-configuration/configuration.md) - Konfiguracja środowiska
+- **🔐 Zabezpieczenia**: [Wzorce uwierzytelniania i tożsamość zarządzana](docs/chapter-03-configuration/authsecurity.md) - Wzorce uwierzytelniania
+- **📝 Przykłady**: [Przykład aplikacji bazodanowej](examples/database-app/README.md) - Przykłady AZD z bazą danych
 
 #### Ćwiczenia praktyczne
-- Konfiguracja wielu środowisk (dev, staging, prod)
-- Konfiguracja uwierzytelniania przy użyciu zarządzanej tożsamości
-- Implementacja konfiguracji specyficznych dla środowisk
+- Konfigurowanie wielu środowisk (dev, staging, prod)
+- Konfigurowanie uwierzytelniania za pomocą tożsamości zarządzanej
+- Implementowanie konfiguracji specyficznych dla środowiska
 
-**💡 Wynik rozdziału**: Zarządzanie wieloma środowiskami z właściwym uwierzytelnianiem i bezpieczeństwem
+**💡 Efekt rozdziału**: Zarządzanie wieloma środowiskami z odpowiednim uwierzytelnianiem i zabezpieczeniami
 
 ---
 
-### 🏗️ Rozdział 4: Infrastruktura jako kod i wdrożenie
-**Wymagania wstępne**: ukończone Rozdziały 1-3  
-**Czas trwania**: 1-1,5 godziny  
-**Trudność**: ⭐⭐⭐
+### 🏗️ Rozdział 4: Infrastruktura jako kod i wdrażanie
+**Wymagania wstępne**: Ukończone rozdziały 1–3  
+**Czas trwania**: 1–1,5 godziny  
+**Poziom trudności**: ⭐⭐⭐
 
 #### Czego się nauczysz
-- Zaawansowane wzorce wdrożeniowe
-- Infrastruktura jako Kod z Bicep
-- Strategie provisioningu zasobów
+- Zaawansowanych wzorców wdrażania
+- Infrastruktury jako kod z użyciem Bicep
+- Strategii aprowizacji zasobów
 
-#### Materiały edukacyjne
-- **📖 Wdrożenie**: [Przewodnik wdrożeniowy](docs/chapter-04-infrastructure/deployment-guide.md) - Kompletne workflow
-- **🏗️ Provisioning**: [Provisioning zasobów](docs/chapter-04-infrastructure/provisioning.md) - Zarządzanie zasobami Azure
-- **📝 Przykłady**: [Przykład Container App](../../examples/container-app) - Wdrożenia konteneryzowane
+#### Materiały do nauki
+- **📖 Wdrażanie**: [Przewodnik wdrażania](docs/chapter-04-infrastructure/deployment-guide.md) - Kompleksowe przepływy pracy
+- **🏗️ Aprowizacja**: [Aprowizowanie zasobów](docs/chapter-04-infrastructure/provisioning.md) - Zarządzanie zasobami Azure
+- **📝 Przykłady**: [Przykład aplikacji kontenerowej](../../examples/container-app) - Wdrażanie aplikacji w kontenerach
 
 #### Ćwiczenia praktyczne
-- Tworzenie własnych szablonów Bicep
-- Wdrażanie aplikacji wielousługowych
-- Implementacja strategii blue-green deployment
+- Tworzenie niestandardowych szablonów Bicep
+- Wdrażanie aplikacji złożonych z wielu usług
+- Implementowanie strategii wdrażania typu blue-green
 
-**💡 Wynik rozdziału**: Wdrażanie złożonych aplikacji wielousługowych za pomocą niestandardowych szablonów infrastruktury
+**💡 Efekt rozdziału**: Wdrażanie złożonych aplikacji wielousługowych przy użyciu niestandardowych szablonów infrastruktury
 
 ---
 
-### 🎯 Rozdział 5: Rozwiązania AI wieloagentowe (zaawansowany)
-**Wymagania wstępne**: ukończone Rozdziały 1-2  
-**Czas trwania**: 2-3 godziny  
-**Trudność**: ⭐⭐⭐⭐
+### 🎯 Rozdział 5: Wieloagentowe rozwiązania AI (Zaawansowany)
+**Wymagania wstępne**: Ukończone rozdziały 1–2  
+**Czas trwania**: 2–3 godziny  
+**Poziom trudności**: ⭐⭐⭐⭐
 
 #### Czego się nauczysz
-- Wzorce architektury wieloagentowej
-- Orkiestracja i koordynacja agentów
-- Wdrożenia AI gotowe do produkcji
+- Wzorców architektury wieloagentowej
+- Orkiestracji i koordynacji agentów
+- Wdrażania AI gotowego do użytku produkcyjnego
 
-#### Materiały edukacyjne
-- **🤖 Polecany Projekt**: [Rozwiązanie detaliczne wieloagentowe](examples/retail-scenario.md) - Plan architektury, nie kompletna aplikacja
+#### Materiały do nauki
+- **🤖 Wyróżniony projekt**: [Wieloagentowe rozwiązanie dla handlu detalicznego](examples/retail-scenario.md) - Schemat architektury, a nie kompletna aplikacja
 - **🛠️ Szablony ARM**: [Pakiet szablonów ARM](../../examples/retail-multiagent-arm-template) - Szkielet infrastruktury; sprawdź wymagania wstępne i brakujące komponenty aplikacji
 - **📖 Architektura**: [Wzorce koordynacji wieloagentowej](docs/chapter-06-pre-deployment/coordination-patterns.md) - Wzorce
 
@@ -502,114 +539,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Rezultat rozdziału**: Zrozumieć projektowanie wieloagentowe i zidentyfikować implementację, walidację oraz prace operacyjne potrzebne poza szkieletem infrastruktury
+**💡 Efekt rozdziału**: Poznaj projektowanie systemów wieloagentowych i określ prace związane z implementacją, walidacją i eksploatacją, które są niezbędne poza przygotowaniem szkieletu infrastruktury
 
 ---
 
 ### 🔍 Rozdział 6: Walidacja i planowanie przed wdrożeniem
 **Wymagania wstępne**: Ukończony rozdział 4  
 **Czas trwania**: 1 godzina  
-**Złożoność**: ⭐⭐
+**Poziom trudności**: ⭐⭐
 
 #### Czego się nauczysz
-- Planowanie pojemności i walidacja zasobów
-- Strategie wyboru SKU
-- Kontrole przedwdrożeniowe i automatyzacja
+- Planowania pojemności i walidacji zasobów
+- Strategii wyboru jednostek SKU
+- Kontroli przedwdrożeniowych i automatyzacji
 
 #### Materiały do nauki
 - **📊 Planowanie**: [Planowanie pojemności](docs/chapter-06-pre-deployment/capacity-planning.md) - Walidacja zasobów
-- **💰 Wybór**: [Wybór SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Wybory opłacalne kosztowo
-- **✅ Walidacja**: [Kontrole przedwdrożeniowe](docs/chapter-06-pre-deployment/preflight-checks.md) - Skrypty automatyczne
+- **💰 Wybór**: [Wybór jednostek SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Ekonomiczne rozwiązania
+- **✅ Walidacja**: [Kontrole przedwdrożeniowe](docs/chapter-06-pre-deployment/preflight-checks.md) - Zautomatyzowane skrypty
 
 #### Ćwiczenia praktyczne
-- Uruchom skrypty walidacji pojemności
-- Optymalizuj wybory SKU pod kątem kosztów
-- Wdroż automatyczne kontrole przedwdrożeniowe
+- Uruchamianie skryptów walidacji pojemności
+- Optymalizowanie wyboru jednostek SKU pod kątem kosztów
+- Implementowanie zautomatyzowanych kontroli przed wdrożeniem
 
-**💡 Rezultat rozdziału**: Zweryfikuj i zoptymalizuj wdrożenia przed ich wykonaniem
+**💡 Efekt rozdziału**: Walidowanie i optymalizowanie wdrożeń przed ich uruchomieniem
 
 ---
 
 ### 🚨 Rozdział 7: Rozwiązywanie problemów i debugowanie
-**Wymagania wstępne**: Ukończony dowolny rozdział dotyczący wdrożenia  
-**Czas trwania**: 1-1,5 godziny  
-**Złożoność**: ⭐⭐
+**Wymagania wstępne**: Ukończony dowolny rozdział dotyczący wdrażania  
+**Czas trwania**: 1–1,5 godziny  
+**Poziom trudności**: ⭐⭐
 
 #### Czego się nauczysz
-- Systematyczne podejścia do debugowania
-- Typowe problemy i rozwiązania
-- Specyficzne dla AI rozwiązywanie problemów
+- Systematycznego podejścia do debugowania
+- Typowych problemów i ich rozwiązań
+- Rozwiązywania problemów specyficznych dla AI
 
 #### Materiały do nauki
 - **🔧 Typowe problemy**: [Typowe problemy](docs/chapter-07-troubleshooting/common-issues.md) - FAQ i rozwiązania
 - **🕵️ Debugowanie**: [Przewodnik debugowania](docs/chapter-07-troubleshooting/debugging.md) - Strategie krok po kroku
-- **🤖 Problemy AI**: [Specyficzne rozwiązywanie problemów AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemy z usługami AI
+- **🤖 Problemy z AI**: [Rozwiązywanie problemów specyficznych dla AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemy z usługami AI
 
 #### Ćwiczenia praktyczne
-- Diagnozuj błędy wdrożenia
-- Rozwiązuj problemy z uwierzytelnianiem
-- Debuguj łączność z usługą AI
+- Diagnozowanie błędów wdrażania
+- Rozwiązywanie problemów z uwierzytelnianiem
+- Debugowanie łączności usług AI
 
-**💡 Rezultat rozdziału**: Samodzielnie diagnozuj i rozwiązuj typowe problemy wdrożeniowe
+**💡 Efekt rozdziału**: Samodzielne diagnozowanie i rozwiązywanie typowych problemów z wdrażaniem
 
 ---
 
-### 🏢 Rozdział 8: Wzorce produkcyjne i korporacyjne
-**Wymagania wstępne**: Ukończone rozdziały 1-4  
-**Czas trwania**: 2-3 godziny  
-**Złożoność**: ⭐⭐⭐⭐
+### 🏢 Rozdział 8: Wzorce dla środowisk produkcyjnych i przedsiębiorstw
+**Wymagania wstępne**: Ukończone rozdziały 1–4  
+**Czas trwania**: 2–3 godziny  
+**Poziom trudności**: ⭐⭐⭐⭐
 
 #### Czego się nauczysz
-- Strategie wdrożeń produkcyjnych
-- Korporacyjne wzorce bezpieczeństwa
-- Monitorowanie i optymalizacja kosztów
+- Strategii wdrażania produkcyjnego
+- Wzorców zabezpieczeń dla przedsiębiorstw
+- Monitorowania i optymalizacji kosztów
 
 #### Materiały do nauki
-- **🏭 Produkcja**: [Najlepsze praktyki AI produkcyjnego](docs/chapter-08-production/production-ai-practices.md) - Wzorce korporacyjne
-- **📝 Przykłady**: [Przykład mikroserwisów](../../examples/microservices) - Złożone architektury
+- **🏭 Środowisko produkcyjne**: [Najlepsze praktyki dotyczące produkcyjnego AI](docs/chapter-08-production/production-ai-practices.md) - Wzorce dla przedsiębiorstw
+- **📝 Przykłady**: [Przykład mikrousług](../../examples/microservices) - Złożone architektury
 - **📊 Monitorowanie**: [Integracja z Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Monitorowanie
 
 #### Ćwiczenia praktyczne
-- Wdroż wzorce bezpieczeństwa korporacyjnego
-- Skonfiguruj kompleksowe monitorowanie
-- Wdroż produkcyjnie z odpowiednim zarządzaniem
+- Implementowanie wzorców zabezpieczeń dla przedsiębiorstw
+- Konfigurowanie kompleksowego monitorowania
+- Wdrażanie na produkcję z odpowiednim nadzorem
 
-**💡 Rezultat rozdziału**: Wdróż aplikacje gotowe do produkcji z pełnymi możliwościami produkcyjnymi
+**💡 Efekt rozdziału**: Wdrażanie aplikacji gotowych dla przedsiębiorstw z pełnymi możliwościami produkcyjnymi
 
 ---
 
-## 🎓 Przegląd warsztatów: Praktyczne doświadczenie edukacyjne
+## 🎓 Przegląd warsztatów: praktyczna nauka
 
-> **⚠️ STATUS WARSZTATU: Aktywny rozwój**  
-> Materiały warsztatowe są obecnie opracowywane i dopracowywane. Kluczowe moduły działają, ale niektóre zaawansowane sekcje są nieukończone. Aktywnie pracujemy nad ukończeniem całej zawartości. [Śledź postęp →](workshop/README.md)
+> **⚠️ STATUS WARSZTATÓW: trwają prace nad materiałami**  
+> Materiały warsztatowe są obecnie opracowywane i udoskonalane. Podstawowe moduły działają, ale niektóre zaawansowane sekcje są niekompletne. Aktywnie pracujemy nad ukończeniem wszystkich treści. [Śledź postępy →](workshop/README.md)
 
 ### Interaktywne materiały warsztatowe
-**Kompleksowe praktyczne nauczanie z użyciem narzędzi przeglądarkowych i prowadzonych ćwiczeń**
+**Kompleksowa nauka przez praktykę z narzędziami w przeglądarce i ćwiczeniami z instrukcjami**
 
-Nasze materiały warsztatowe zapewniają usystematyzowane, interaktywne doświadczenie edukacyjne uzupełniające program nauki oparty na rozdziałach powyżej. Warsztat jest zaprojektowany zarówno do samodzielnej nauki, jak i sesji prowadzonych przez instruktora.
+Materiały warsztatowe zapewniają uporządkowaną, interaktywną naukę, która uzupełnia przedstawiony powyżej program podzielony na rozdziały. Warsztaty są przeznaczone zarówno do samodzielnej nauki we własnym tempie, jak i do zajęć prowadzonych przez instruktora.
 
-#### 🛠️ Cechy warsztatów
-- **Interfejs przeglądarkowy**: Kompletny warsztat oparty na MkDocs z funkcjami wyszukiwania, kopiowania oraz motywów
-- **Integracja GitHub Codespaces**: Konfiguracja środowiska deweloperskiego jednym kliknięciem
-- **Ustrukturyzowana ścieżka nauki**: 8 modułów prowadzonych ćwiczeń (łącznie 3-4 godziny)
-- **Metodologia progresywna**: Wprowadzenie → Wybór → Walidacja → Rozbiórka → Konfiguracja → Personalizacja → Zakończenie → Podsumowanie
+#### 🛠️ Funkcje warsztatów
+- **Interfejs w przeglądarce**: Kompletne warsztaty oparte na MkDocs z wyszukiwaniem, kopiowaniem i wyborem motywu
+- **Integracja z GitHub Codespaces**: Konfigurowanie środowiska programistycznego jednym kliknięciem
+- **Ustrukturyzowana ścieżka nauki**: Ćwiczenia z instrukcjami podzielone na 8 modułów (Łącznie 3–4 godziny)
+- **Metodyka stopniowego postępu**: Wprowadzenie → Wybór → Walidacja → Analiza struktury → Konfiguracja → Dostosowanie → Usuwanie → Podsumowanie
 - **Interaktywne środowisko DevContainer**: Wstępnie skonfigurowane narzędzia i zależności
 
-#### 📚 Struktura modułów warsztatowych
-Warsztat realizuje **8-modułową metodologię progresywną**, która prowadzi od odkrycia do mistrzostwa we wdrożeniach:
+#### 📚 Struktura modułów warsztatów
+Warsztaty wykorzystują **metodykę obejmującą 8 modułów i stopniowy postęp** która prowadzi od rozpoznania do biegłości we wdrażaniu:
 
-| Moduł | Temat | Co zrobisz | Czas trwania |
+| Moduł | Temat | Zakres działań | Czas trwania |
 |--------|-------|----------------|----------|
-| **0. Wprowadzenie** | Przegląd warsztatu | Poznasz cele nauki, wymagania i strukturę warsztatu | 15 min |
-| **1. Wybór** | Odkrywanie szablonów | Przeglądniesz szablony AZD i wybierzesz odpowiedni AI szablon dla swojego scenariusza | 20 min |
-| **2. Walidacja** | Wdrożenie i weryfikacja | Wdrożysz szablon za pomocą `azd up` i zweryfikujesz działanie infrastruktury | 30 min |
-| **3. Rozbiórka** | Zrozumienie struktury | Użyjesz GitHub Copilot do poznania architektury szablonu, plików Bicep i organizacji kodu | 30 min |
-| **4. Konfiguracja** | Głębokie zanurzenie w azure.yaml | Opanujesz konfigurację `azure.yaml`, haczyki cyklu życia i zmienne środowiskowe | 30 min |
-| **5. Personalizacja** | Dostosuj do siebie | Włączysz AI Search, śledzenie, ewaluację i dostosujesz scenariusz do swoich potrzeb | 45 min |
-| **6. Zakończenie** | Sprzątanie | Bezpiecznie zwolnisz zasoby za pomocą `azd down --purge` | 15 min |
-| **7. Podsumowanie** | Kolejne kroki | Podsumujesz osiągnięcia, kluczowe koncepcje i dalej będziesz kontynuować naukę | 15 min |
+| **0. Wprowadzenie** | Przegląd warsztatów | Poznaj cele nauki, wymagania wstępne i strukturę warsztatów | 15 min |
+| **1. Wybór** | Odkrywanie szablonów | Poznaj szablony AZD i wybierz odpowiedni szablon AI do swojego scenariusza | 20 min |
+| **2. Walidacja** | Wdrażanie i weryfikacja | Wdróż szablon za pomocą `azd up` i sprawdź, czy infrastruktura działa | 30 min |
+| **3. Analiza struktury** | Poznawanie struktury | Użyj GitHub Copilot, aby poznać architekturę szablonu, pliki Bicep i organizację kodu | 30 min |
+| **4. Konfiguracja** | Szczegółowe omówienie azure.yaml | Opanuj `azure.yaml` konfigurację, haki cyklu życia i zmienne środowiskowe | 30 min |
+| **5. Dostosowanie** | Dostosuj do swoich potrzeb | Włącz AI Search, śledzenie i ewaluację oraz dostosuj rozwiązanie do swojego scenariusza | 45 min |
+| **6. Usuwanie** | Czyszczenie | Bezpiecznie wycofaj aprowizację zasobów za pomocą `azd down --purge` | 15 min |
+| **7. Podsumowanie** | Następne kroki | Podsumuj osiągnięcia i kluczowe pojęcia, a następnie kontynuuj naukę | 15 min |
 
-**Przebieg warsztatu:**
+**Przebieg warsztatów:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Rozpoczęcie warsztatu
+#### 🚀 Rozpoczęcie warsztatów
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Rezultaty nauki w warsztacie
-Po ukończeniu warsztatu uczestnicy będą potrafili:
-- **Wdrożyć produkcyjne aplikacje AI**: Używać AZD z usługami Microsoft Foundry
-- **Opanować architektury wieloagentowe**: Wdrażać skoordynowane rozwiązania agentów AI
-- **Wdrażać najlepsze praktyki bezpieczeństwa**: Konfigurować uwierzytelnianie i kontrolę dostępu
-- **Optymalizować pod skalę**: Projektować opłacalne i wydajne wdrożenia
-- **Rozwiązywać problemy wdrożeń**: Samodzielnie usuwać typowe problemy
+#### 🎯 Efekty nauki podczas warsztatów
+Po ukończeniu warsztatów uczestnicy będą potrafili:
+- **Wdrażać produkcyjne aplikacje AI**: Korzystać z AZD i usług Microsoft Foundry
+- **Opanować architektury wieloagentowe**: Implementować skoordynowane rozwiązania z agentami AI
+- **Stosować najlepsze praktyki zabezpieczeń**: Konfigurować uwierzytelnianie i kontrolę dostępu
+- **Optymalizować rozwiązania pod kątem skali**: Projektować wydajne i ekonomiczne wdrożenia
+- **Rozwiązywać problemy z wdrażaniem**: Samodzielnie rozwiązywać typowe problemy
 
-#### 📖 Materiały warsztatowe
-- **🎥 Interaktywny przewodnik**: [Materiały warsztatowe](workshop/README.md) - Środowisko do nauki oparte na przeglądarce
-- **📋 Instrukcje moduł po module**:
-  - [0. Wprowadzenie](workshop/docs/instructions/0-Introduction.md) - Przegląd warsztatu i cele
-  - [1. Wybór](workshop/docs/instructions/1-Select-AI-Template.md) - Znajdź i wybierz szablony AI
-  - [2. Walidacja](workshop/docs/instructions/2-Validate-AI-Template.md) - Wdroż i zweryfikuj szablony
-  - [3. Rozbiórka](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Poznaj architekturę szablonu
-  - [4. Konfiguracja](workshop/docs/instructions/4-Configure-AI-Template.md) - Opanuj azure.yaml
-  - [5. Personalizacja](workshop/docs/instructions/5-Customize-AI-Template.md) - Dostosuj do scenariusza
-  - [6. Zakończenie](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Sprzątnij zasoby
-  - [7. Podsumowanie](workshop/docs/instructions/7-Wrap-up.md) - Podsumowanie i kolejne kroki
-- **🛠️ Laboratorium AI Workshop**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Ćwiczenia skupione na AI
-- **💡 Szybki start**: [Przewodnik konfiguracji warsztatu](workshop/README.md#browser-based-guide) - Konfiguracja środowiska
+#### 📖 Zasoby warsztatów
+- **🎥 Interaktywny przewodnik**: [Materiały warsztatowe](workshop/README.md) - Środowisko nauki w przeglądarce
+- **📋 Instrukcje poszczególnych modułów**:
+  - [0. Wprowadzenie](workshop/docs/instructions/0-Introduction.md) - Przegląd warsztatów i cele
+  - [1. Wybór](workshop/docs/instructions/1-Select-AI-Template.md) - Wyszukiwanie i wybieranie szablonów AI
+  - [2. Walidacja](workshop/docs/instructions/2-Validate-AI-Template.md) - Wdrażanie i weryfikowanie szablonów
+  - [3. Analiza struktury](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Poznawanie architektury szablonu
+  - [4. Konfiguracja](workshop/docs/instructions/4-Configure-AI-Template.md) - Opanowanie azure.yaml
+  - [5. Dostosowanie](workshop/docs/instructions/5-Customize-AI-Template.md) - Dostosowywanie do swojego scenariusza
+  - [6. Usuwanie](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Usuwanie zasobów
+  - [7. Podsumowanie](workshop/docs/instructions/7-Wrap-up.md) - Przegląd i następne kroki
+- **🛠️ Laboratorium warsztatów AI**: [Laboratorium warsztatów AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Ćwiczenia poświęcone AI
+- **💡 Szybki start**: [Przewodnik konfiguracji warsztatów](workshop/README.md#browser-based-guide) - Konfiguracja środowiska
 
-**Idealny dla**: szkoleń korporacyjnych, zajęć uniwersyteckich, samodzielnej nauki oraz bootcampów dla deweloperów.
+**Idealne dla**: Szkolenia firmowe, kursy uniwersyteckie, samodzielna nauka i intensywne kursy dla programistów.
 
 ---
 
-## 📖 Dogłębna analiza: możliwości AZD
+## 📖 Szczegółowe omówienie: możliwości AZD
 
-Poza podstawami, AZD oferuje potężne funkcje dla wdrożeń produkcyjnych:
+Oprócz podstaw AZD oferuje zaawansowane funkcje na potrzeby wdrożeń produkcyjnych:
 
-- **Wdrożenia oparte na szablonach** - Używaj gotowych szablonów dla powszechnych wzorców aplikacji
-- **Infrastruktura jako kod** - Zarządzaj zasobami Azure za pomocą Bicep lub Terraform  
-- **Zintegrowane przepływy pracy** - Bezproblemowo twórz, wdrażaj i monitoruj aplikacje
-- **Przyjazny dla deweloperów** - Optymalizowany pod produktywność i doświadczenie dewelopera
+- **Wdrażanie na podstawie szablonów** - Używaj gotowych szablonów dla typowych wzorców aplikacji
+- **Infrastruktura jako kod** - Zarządzaj zasobami Azure przy użyciu Bicep lub Terraform  
+- **Zintegrowane przepływy pracy** - Bezproblemowo aprowizuj, wdrażaj i monitoruj aplikacje
+- **Przyjazne dla programistów** - Rozwiązanie zoptymalizowane pod kątem produktywności i wygody programistów
 
-### **AZD + Microsoft Foundry: idealne do wdrożeń AI**
+### **AZD i Microsoft Foundry: idealne połączenie do wdrażania AI**
 
-**Dlaczego AZD dla rozwiązań AI?** AZD rozwiązuje główne wyzwania programistów AI:
+**Dlaczego warto używać AZD w rozwiązaniach AI?** AZD odpowiada na najważniejsze wyzwania, przed którymi stają programiści AI:
 
-- **Szablony gotowe na AI** - Wstępnie skonfigurowane szablony dla Microsoft Foundry Models, Azure AI Services i obciążeń ML
-- **Bezpieczne wdrożenia AI** - Wbudowane wzorce bezpieczeństwa dla usług AI, kluczy API i punktów końcowych modeli  
-- **Wzorce produkcyjne AI** - Najlepsze praktyki skalowalnych i opłacalnych wdrożeń AI
-- **Kompleksowe przepływy AI** - Od rozwoju modelu do wdrożenia produkcyjnego z odpowiednim monitorowaniem
-- **Optymalizacja kosztów** - Inteligentne zarządzanie zasobami i skalowaniem AI
+- **Szablony gotowe do użycia z AI** - Wstępnie skonfigurowane szablony dla modeli Microsoft Foundry, Azure AI Services i obciążeń ML
+- **Bezpieczne wdrażanie AI** - Wbudowane wzorce zabezpieczeń dla usług AI, kluczy API i punktów końcowych modeli  
+- **Produkcyjne wzorce AI** - Najlepsze praktyki dotyczące skalowalnego i ekonomicznego wdrażania aplikacji AI
+- **Kompleksowe przepływy pracy AI** - Od tworzenia modeli do wdrożenia produkcyjnego z odpowiednim monitorowaniem
+- **Optymalizacja kosztów** - Inteligentna alokacja zasobów i strategie skalowania obciążeń AI
 - **Integracja z Microsoft Foundry** - Bezproblemowe połączenie z katalogiem modeli i punktami końcowymi Microsoft Foundry
 
 ---
 
 ## 🎯 Biblioteka szablonów i przykładów
 
-### Polecane: szablony Microsoft Foundry
+### Wyróżnione: szablony Microsoft Foundry
 **Zacznij tutaj, jeśli wdrażasz aplikacje AI!**
 
-> **Uwaga:** Te szablony demonstrują różne wzorce AI. Niektóre pochodzą z zewnętrznych przykładów Azure, inne to lokalne implementacje.
+> **Uwaga:** Te szablony prezentują różne wzorce AI. Niektóre pochodzą z zewnętrznego repozytorium Azure Samples, a inne są implementacjami lokalnymi.
 
-| Szablon | Rozdział | Złożoność | Usługi | Typ |
+| Szablon | Rozdział | Poziom trudności | Usługi | Typ |
 |----------|---------|------------|----------|------|
-| [**Rozpocznij rozmowę AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Rozdział 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Zewnętrzny |
-| [**Rozpocznij z agentami AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Rozdział 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Zewnętrzny |
-| [**Demonstracja Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Rozdział 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (domyślnie) + Storage | Zewnętrzny |
-| [**Szybki start aplikacji OpenAI Chat**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Rozdział 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Zewnętrzny |
+| [**Rozpocznij pracę z czatem AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Rozdział 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Zewnętrzny |
+| [**Rozpocznij pracę z agentami AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Rozdział 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Zewnętrzny |
+| [**Demo Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Rozdział 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (domyślnie) + Storage | Zewnętrzny |
+| [**Szybki start aplikacji czatu OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Rozdział 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Zewnętrzny |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Rozdział 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Zewnętrzny |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Rozdział 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Zewnętrzny |
-| [**Rozwiązanie detalicznego wieloagenta**](examples/retail-scenario.md) | Rozdział 5 | ⭐⭐⭐⭐ | Proponowana architektura i szkielet infrastruktury; wymagana implementacja aplikacji | **Lokalny plan** |
+| [**Wieloagentowe rozwiązanie dla handlu detalicznego**](examples/retail-scenario.md) | Rozdział 5 | ⭐⭐⭐⭐ | Proponowana architektura i szkielet infrastruktury; wymagana implementacja aplikacji | **Lokalny projekt** |
 
-### Polecane: kompletne scenariusze edukacyjne
-**Szablony aplikacji produkcyjnych powiązane z rozdziałami nauki**
+### Wyróżnione: kompletne scenariusze nauki
+**Szablony do nauki przypisane do rozdziałów; sprawdź stan każdego projektu źródłowego**
 
-| Szablon | Rozdział nauki | Złożoność | Kluczowa nauka |
+Repozytoria `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, oraz `contoso-chat` zostały **zarchiwizowane**
+w chwili sprawdzania, 10 grudnia 2026 r. Linki poniżej mają charakter historyczny,
+a nie są aktualnymi rekomendacjami wdrożeniowymi. Skorzystaj z
+[lokalnych aplikacji](examples/README.md) lub aktywnego szablonu, którego wymagania wstępne
+zostały przez Ciebie sprawdzone. Żaden zewnętrzny szablon nie jest tu certyfikowany jako gotowy do użycia w środowisku produkcyjnym.
+
+| Szablon | Rozdział szkoleniowy | Poziom trudności | Najważniejsze zagadnienie |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Rozdział 2 | ⭐ | Podstawowe wzorce wdrożeń AI |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Rozdział 2 | ⭐ | Podstawowe wzorce wdrażania AI |
 | [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Rozdział 2 | ⭐⭐ | Implementacja RAG z Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Rozdział 2 | ⭐⭐ | Chat wspierany agentem i testy ewaluacji specyficzne dla przykładu |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Rozdział 5 | ⭐⭐⭐ | Framework agenta i wywoływanie funkcji |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Rozdział 2 | ⭐⭐ | Czat z agentem i testy ewaluacyjne dostosowane do przykładu |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Rozdział 5 | ⭐⭐⭐ | Struktura agenta i wywoływanie funkcji |
 | [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Rozdział 8 | ⭐⭐⭐ | Orkiestracja AI w przedsiębiorstwie |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Rozdział 5 | ⭐⭐⭐⭐ | Architektura wieloagentowa z agentami Klienta i Zapasów |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Rozdział 5 | ⭐⭐⭐⭐ | Architektura wielu agentów z agentami ds. klientów i zapasów |
 
-### Nauka poprzez typ przykładu
+### Typ przykładów do nauki
 
-> **📌 Lokalne vs. zewnętrzne przykłady:**  
-> **Lokalne przykłady** (w tym repozytorium) = Sprawdź README przykładu dla statusu implementacji i wymagań
-> **Zewnętrzne przykłady** (Azure Samples) = Klonuj z powiązanych repozytoriów
+> **📌 Przykłady lokalne i zewnętrzne:**  
+> **Przykłady lokalne** (w tym repozytorium) = Sprawdź plik README przykładu, aby poznać stan implementacji i wymagania wstępne
+> **Przykłady zewnętrzne** (Przykłady platformy Azure) = Sklonuj repozytoria z podanych linków
 
-#### Lokalne przykłady (gotowe do użycia)
-- [**Rozwiązanie detalicznego wieloagenta**](examples/retail-scenario.md) - Plan architektury z szkieletowym szablonem ARM
-  - Proponowane role agentów Klienta i Zapasów
-  - Wymagana implementacja monitorowania, ewaluacji oraz kodu aplikacji i ich weryfikacja
-  - Samo udostępnienie zasobów nie skutkuje działającą aplikacją detaliczną
+#### Przykłady lokalne (Gotowe do użycia)
+- [**Wielagentowe rozwiązanie dla handlu detalicznego**](examples/retail-scenario.md) - Plan architektury ze szkieletem infrastruktury ARM
+  - Proponowane role agentów ds. klientów i zapasów
+  - Monitorowanie, ewaluację i kod aplikacji należy zaimplementować i zweryfikować
+  - Samo aprowizowanie zasobów nie tworzy działającej aplikacji detalicznej
 
-#### Lokalne przykłady - aplikacje kontenerowe (rozdziały 2-5)
-**Kompleksowe przykłady wdrożeń kontenerowych w tym repozytorium:**
-- [**Przykłady aplikacji kontenerowych**](examples/container-app/README.md) - Kompletny przewodnik po wdrożeniach kontenerów
+#### Przykłady lokalne — aplikacje kontenerowe (Rozdziały 2–5)
+**Kompleksowe przykłady wdrażania kontenerów w tym repozytorium:**
+- [**Przykłady aplikacji kontenerowych**](examples/container-app/README.md) - Kompletny przewodnik po wdrożeniach konteneryzowanych
   - [Proste API Flask](../../examples/container-app/simple-flask-api) - Podstawowe REST API ze skalowaniem do zera
-  - [Architektura mikroserwisów](../../examples/container-app/microservices) - Przykład uczenia z dwoma usługami; usztywnienie produkcyjne jest dodatkową pracą
-  - Wzorce szybkiego startu, produkcji i zaawansowane wdrożenia
-  - Poradniki monitorowania, bezpieczeństwa i optymalizacji kosztów
+  - [Architektura mikrousług](../../examples/container-app/microservices) - Przykład edukacyjny z dwiema usługami; przygotowanie do produkcji wymaga dodatkowych prac
+  - Wzorce wdrażania: szybki start, produkcja i poziom zaawansowany
+  - Wskazówki dotyczące monitorowania, bezpieczeństwa i optymalizacji kosztów
 
-#### Zewnętrzne przykłady - proste aplikacje (rozdziały 1-2)
-**Sklonuj te repozytoria przykładów Azure, aby zacząć:**
-- [Prosta aplikacja webowa - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Podstawowe wzorce wdrożeń
-- [Statyczna strona - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Wdrożenie statycznych treści
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Wdrażanie REST API
+#### Przykłady zewnętrzne — proste aplikacje (Rozdziały 1–2)
+**Materiały referencyjne, które mogą być nieaktualne, oraz aktywny przykład kontenerowy (sprawdź stan przed użyciem):**
+- [Prosta aplikacja internetowa — Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Podstawowe wzorce wdrażania
+- [Witryna statyczna — React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Wdrażanie treści statycznych
+- [Aplikacja Container Apps — Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Wdrażanie REST API
 
-#### Przykłady zewnętrzne - Integracja z bazą danych (rozdziały 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Wzorce łączności z bazą danych
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverless workflow danych
+#### Przykłady zewnętrzne — integracja z bazami danych (Rozdziały 3–4)  
+- [Aplikacja bazodanowa — C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Wzorce łączności z bazą danych
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Bezserwerowy przepływ danych
 
-#### Przykłady zewnętrzne - Zaawansowane wzorce (rozdziały 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architektury wieloserwisowe
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Przetwarzanie w tle  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - Wzorce referencyjne MLOps; nie jest to gotowy szablon AZD
+#### Przykłady zewnętrzne — zaawansowane wzorce (Rozdziały 4–8)
+- [Mikrousługi Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architektury wielousługowe
+- [Zadania Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - Przetwarzanie w tle  
+- [Przedsiębiorczy potok ML](https://github.com/Azure/mlops-v2) - Wzorce referencyjne MLOps; nie jest to gotowy do użycia szablon AZD
 
-### Kolekcje szablonów zewnętrznych
-- [**Oficjalna galeria szablonów AZD**](https://azure.github.io/awesome-azd/) - Wyselekcjonowana kolekcja oficjalnych i społecznościowych szablonów
-- [**Szablony Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentacja szablonów Microsoft Learn
-- [**Katalog przykładów**](examples/README.md) - Lokalne przykłady do nauki z obszernymi wyjaśnieniami
+### Zewnętrzne kolekcje szablonów
+- [**Oficjalna galeria szablonów AZD**](https://azure.github.io/awesome-azd/) - Wyselekcjonowana kolekcja oficjalnych szablonów i szablonów społeczności
+- [**Szablony Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentacja szablonów w Microsoft Learn
+- [**Katalog przykładów**](examples/README.md) - Lokalne przykłady edukacyjne ze szczegółowymi objaśnieniami
 
 ---
 
-## 📚 Zasoby do nauki i odniesienia
+## 📚 Materiały i źródła do nauki
 
-### Szybkie odniesienia
-- [**Skrót Poleceń**](resources/cheat-sheet.md) - Podstawowe polecenia azd zorganizowane według rozdziałów
-- [**Słownik Terminów**](resources/glossary.md) - Terminologia związana z Azure i azd  
-- [**FAQ**](resources/faq.md) - Często zadawane pytania zorganizowane według rozdziałów nauki
-- [**Przewodnik do Nauki**](resources/study-guide.md) - Kompleksowe ćwiczenia praktyczne
+### Szybkie materiały referencyjne
+- [**Ściąga poleceń**](resources/cheat-sheet.md) - Niezbędne polecenia azd uporządkowane według rozdziałów
+- [**Słowniczek**](resources/glossary.md) - Terminologia Azure i azd  
+- [**FAQ**](resources/faq.md) - Często zadawane pytania uporządkowane według rozdziałów kursu
+- [**Przewodnik do nauki**](resources/study-guide.md) - Kompleksowe ćwiczenia praktyczne
 
-### Warsztaty Praktyczne
-- [**Laboratorium Warsztatowe AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Spraw, aby Twoje rozwiązania AI były gotowe do wdrożenia przez AZD (2-3 godziny)
-- [**Warsztat Interaktywny**](workshop/README.md) - 8 modułowych ćwiczeń prowadzonych z MkDocs i GitHub Codespaces
-  - Następuje: Wprowadzenie → Wybór → Walidacja → Dekonstrukcja → Konfiguracja → Dostosowanie → Zakończenie → Podsumowanie
+### Warsztaty praktyczne
+- [**Laboratorium warsztatowe AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Przygotuj rozwiązania AI do wdrożenia za pomocą AZD (2–3 godziny)
+- [**Warsztaty interaktywne**](workshop/README.md) - 8 modułów ćwiczeń z instrukcjami, z MkDocs i GitHub Codespaces
+  - Obejmuje etapy: Wprowadzenie → Wybór → Weryfikacja → Analiza → Konfiguracja → Dostosowanie → Usuwanie → Podsumowanie
 
-### Zewnętrzne Źródła Nauki
+### Zewnętrzne materiały edukacyjne
 - [Dokumentacja Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centrum Architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Kalkulator Cen Azure](https://azure.microsoft.com/pricing/calculator/)
-- [Status Azure](https://status.azure.com/)
+- [Centrum architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Kalkulator cen platformy Azure](https://azure.microsoft.com/pricing/calculator/)
+- [Stan platformy Azure](https://status.azure.com/)
 
-### Umiejętności AI Agenta dla Twojego Edytora
-- [**Umiejętności Microsoft Azure na skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 otwartych umiejętności agenta dla Azure AI, Foundry, wdrożeń, diagnostyki, optymalizacji kosztów i innych. Zainstaluj je w GitHub Copilot, Cursor, Claude Code lub dowolnym wspieranym agencie:
+### Umiejętności agentów AI w edytorze
+- [**Umiejętności Microsoft Azure w skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 otwartych umiejętności agentów dotyczących Azure AI, Foundry, wdrażania, diagnostyki, optymalizacji kosztów i nie tylko. Zainstaluj je w GitHub Copilot, Cursor, Claude Code lub dowolnym obsługiwanym agencie:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Szybki Przewodnik Rozwiązywania Problemów
+## 🔧 Skrócony przewodnik rozwiązywania problemów
 
-**Typowe problemy, z którymi borykają się początkujący, i szybkie rozwiązania:**
+**Typowe problemy początkujących i natychmiastowe rozwiązania:**
 
 <details>
-<summary><strong>❌ "azd: polecenie nie znalezione"</strong></summary>
+<summary><strong>❌ „azd: nie znaleziono polecenia”</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Brak subskrypcji" lub "Subskrypcja nie ustawiona"</strong></summary>
+<summary><strong>❌ „Nie znaleziono subskrypcji” lub „Nie ustawiono subskrypcji”</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" lub "Limit przekroczony"</strong></summary>
+<summary><strong>❌ „InsufficientQuota” lub „Przekroczono limit przydziału”</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" nie powiódł się w połowie</strong></summary>
+<summary><strong>❌ „azd up” kończy się niepowodzeniem w trakcie działania</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Uwierzytelnianie nie powiodło się" lub "Token wygasł"</strong></summary>
+<summary><strong>❌ „Uwierzytelnianie nie powiodło się” lub „Token wygasł”</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Zasób już istnieje" lub konflikty nazw</strong></summary>
+<summary><strong>❌ „Zasób już istnieje” lub konflikt nazw</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -882,10 +926,10 @@ azd up
 <details>
 <summary><strong>❌ Wdrażanie szablonu trwa zbyt długo</strong></summary>
 
-**Normalne czasy oczekiwania:**
-- Prosta aplikacja internetowa: 5-10 minut
-- Aplikacja z bazą danych: 10-15 minut
-- Aplikacje AI: 15-25 minut (prowizjonowanie OpenAI jest wolne)
+**Typowe czasy oczekiwania:**
+- Prosta aplikacja internetowa: 5–10 minut
+- Aplikacja z bazą danych: 10–15 minut
+- Aplikacje AI: 15–25 minut (Aprowizowanie OpenAI trwa długo)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Odmowa dostępu" lub "Zakazane"</strong></summary>
+<summary><strong>❌ „Odmowa dostępu” lub „Zabronione”</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Nie można znaleźć URL wdrożonej aplikacji</strong></summary>
+<summary><strong>❌ Nie można znaleźć adresu URL wdrożonej aplikacji</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +971,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 Pełne Zasoby Rozwiązywania Problemów
+### 📚 Pełne materiały dotyczące rozwiązywania problemów
 
 - **Przewodnik po typowych problemach:** [Szczegółowe rozwiązania](docs/chapter-07-troubleshooting/common-issues.md)
-- **Problemy specyficzne dla AI:** [Rozwiązywanie problemów AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Przewodnik debugowania:** [Krok po kroku debugowanie](docs/chapter-07-troubleshooting/debugging.md)
-- **Uzyskaj pomoc:** [Discord Azure](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Problemy specyficzne dla AI:** [Rozwiązywanie problemów z AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Przewodnik debugowania:** [Debugowanie krok po kroku](docs/chapter-07-troubleshooting/debugging.md)
+- **Uzyskaj pomoc:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
 ## 🎓 Ukończenie kursu i certyfikacja
 
 ### Śledzenie postępów
-Śledź swoje postępy w nauce przez każdy rozdział:
+Śledź postępy w nauce w kolejnych rozdziałach:
 
 - [ ] **Rozdział 1**: Podstawy i szybki start ✅
-- [ ] **Rozdział 2**: Rozwój AI w pierwszej kolejności ✅  
+- [ ] **Rozdział 2**: Rozwój zorientowany na AI ✅  
 - [ ] **Rozdział 3**: Konfiguracja i uwierzytelnianie ✅
-- [ ] **Rozdział 4**: Infrastruktura jako kod i wdrożenia ✅
-- [ ] **Rozdział 5**: Wieloagentowe rozwiązania AI ✅
-- [ ] **Rozdział 6**: Walidacja i planowanie przed wdrożeniem ✅
+- [ ] **Rozdział 4**: Infrastruktura jako kod i wdrażanie ✅
+- [ ] **Rozdział 5**: Rozwiązania AI oparte na wielu agentach ✅
+- [ ] **Rozdział 6**: Weryfikacja i planowanie przed wdrożeniem ✅
 - [ ] **Rozdział 7**: Rozwiązywanie problemów i debugowanie ✅
 - [ ] **Rozdział 8**: Wzorce produkcyjne i korporacyjne ✅
 
-### Weryfikacja nauki
-Po ukończeniu każdego rozdziału, zweryfikuj swoją wiedzę poprzez:
-1. **Ćwiczenie praktyczne**: Wykonaj praktyczne wdrożenie z rozdziału
+### Weryfikacja wiedzy
+Po ukończeniu każdego rozdziału sprawdź swoją wiedzę, wykonując następujące czynności:
+1. **Ćwiczenie praktyczne**: Wykonaj praktyczne wdrożenie opisane w rozdziale
 2. **Sprawdzenie wiedzy**: Przejrzyj sekcję FAQ dla danego rozdziału
-3. **Dyskusję w społeczności**: Podziel się swoimi doświadczeniami na Discord Azure
-4. **Następny rozdział**: Przejdź do kolejnego poziomu zaawansowania
+3. **Dyskusja społeczności**: Podziel się swoimi doświadczeniami na Azure Discord
+4. **Następny rozdział**: Przejdź do kolejnego poziomu trudności
 
 ### Korzyści z ukończenia kursu
-Po ukończeniu wszystkich rozdziałów zdobędziesz:
-- **Doświadczenie produkcyjne**: Wdrożone rzeczywiste aplikacje AI w Azure
-- **Umiejętności zawodowe**: Zdolność do wdrożeń gotowych na potrzeby przedsiębiorstw  
-- **Uznanie w społeczności**: Aktywny członek społeczności programistów Azure
-- **Rozwój kariery**: Poszukiwane kompetencje AZD i wdrażania AI
+Po ukończeniu wszystkich rozdziałów będziesz mieć:
+- **Doświadczenie produkcyjne**: Wdrożone rzeczywiste aplikacje AI na platformie Azure
+- **Umiejętności zawodowe**: Możliwość wdrażania rozwiązań gotowych dla przedsiębiorstw  
+- **Uznanie społeczności**: Aktywne członkostwo w społeczności deweloperów Azure
+- **Rozwój kariery**: Poszukiwane kompetencje w zakresie AZD i wdrażania AI
 
 ---
 
-## 🤝 Społeczność i wsparcie
+## 🤝 Społeczność i pomoc
 
 ### Uzyskaj pomoc i wsparcie
-- **Problemy techniczne**: [Zgłaszaj błędy i prośby o funkcje](https://github.com/microsoft/azd-for-beginners/issues)
+- **Problemy techniczne**: [Zgłaszaj błędy i proś o dodanie funkcji](https://github.com/microsoft/azd-for-beginners/issues)
 - **Pytania dotyczące nauki**: [Społeczność Microsoft Azure Discord](https://discord.gg/microsoft-azure) oraz [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Pomoc specyficzna dla AI**: Dołącz do [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Pomoc dotycząca AI**: Dołącz do [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Dokumentacja**: [Oficjalna dokumentacja Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Wgląd społeczności z Microsoft Foundry Discord
+### Wnioski społeczności z Microsoft Foundry Discord
 
-**Tematy dyskutowane przez społeczność:**
-- Wdrożenia wielousługowe, zarządzanie poświadczeniami i gotowość produkcyjna
-- Specyficzne dla AI szablony, przewodniki rozwiązywania problemów i najlepsze praktyki
+**Tematy omawiane przez społeczność:**
+- Wdrażanie wielu usług, zarządzanie poświadczeniami i gotowość do produkcji
+- Szablony specyficzne dla AI, przewodniki rozwiązywania problemów i najlepsze praktyki
 
 **Dołącz do naszej społeczności, aby:**
-- Dzielenie się doświadczeniami z AZD + AI i uzyskiwanie pomocy
-- Uzyskać wczesny dostęp do nowych szablonów AI
-- Wspierać najlepsze praktyki wdrożeń AI
-- Mieć wpływ na przyszły rozwój funkcji AI + AZD
+- Dzielić się doświadczeniami z AZD i AI oraz uzyskać pomoc
+- Uzyskać wcześniejszy dostęp do nowych szablonów AI
+- Współtworzyć najlepsze praktyki wdrażania AI
+- Wpływać na przyszły rozwój funkcji AI i AZD
 
 ### Współtworzenie kursu
-Zapraszamy do współpracy! Prosimy o zapoznanie się z naszym [Przewodnikiem dla współtwórców](CONTRIBUTING.md) zawierającym:
-- **Ulepszanie treści**: Rozwijanie istniejących rozdziałów i przykładów
-- **Nowe przykłady**: Dodawanie scenariuszy ze świata rzeczywistego i szablonów  
-- **Tłumaczenie**: Pomoc w utrzymaniu wsparcia wielojęzycznego
-- **Zgłaszanie błędów**: Poprawa dokładności i przejrzystości
-- **Standardy społeczności**: Przestrzeganie naszych wytycznych inkluzywności
+Zachęcamy do współtworzenia! Zapoznaj się z naszym [Przewodnikiem dla współtwórców](CONTRIBUTING.md) aby dowiedzieć się więcej na temat:
+- **Ulepszeń treści**: Ulepszania istniejących rozdziałów i przykładów
+- **Nowych przykładów**: Dodawania rzeczywistych scenariuszy i szablonów  
+- **Tłumaczeń**: Pomocy w utrzymaniu obsługi wielu języków
+- **Zgłaszania błędów**: Poprawiania dokładności i przejrzystości
+- **Standardów społeczności**: Przestrzegania naszych zasad inkluzywnej społeczności
 
 ---
 
 ## 📄 Informacje o kursie
 
 ### Licencja
-Ten projekt jest licencjonowany na podstawie licencji MIT - zapoznaj się z plikiem [LICENSE](../../LICENSE) po szczegóły.
+Ten projekt jest udostępniany na licencji MIT — szczegóły znajdziesz w pliku [LICENSE](../../LICENSE) .
 
-### Powiązane zasoby szkoleniowe Microsoft
+### Powiązane materiały edukacyjne Microsoft
 
-Nasz zespół tworzy inne kompleksowe kursy szkoleniowe:
+Nasz zespół tworzy również inne kompleksowe kursy edukacyjne:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1020,42 +1064,42 @@ Nasz zespół tworzy inne kompleksowe kursy szkoleniowe:
 
 ---
  
-### Seria Generatywnego AI
-[![Generatywne AI dla początkujących](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generatywne AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generatywne AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generatywne AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Seria o generatywnej AI
+[![Generatywna AI dla początkujących](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generatywna AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generatywna AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generatywna AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Podstawy Nauki
-[![ML dla początkujących](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science dla początkujących](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+### Podstawowe zagadnienia
+[![Uczenie maszynowe dla początkujących](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Nauka o danych dla początkujących](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI dla początkujących](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Cyberbezpieczeństwo dla początkujących](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev dla początkujących](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tworzenie stron internetowych dla początkujących](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT dla początkujących](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development dla początkujących](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tworzenie XR dla początkujących](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Seria Copilot
-[![Copilot do AI w programowaniu parami](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Seria o Copilot
+[![Copilot do programowania w parach z AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot dla C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Przygoda z Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
 ## 🗺️ Nawigacja po kursie
 
-**🚀 Gotowy, by zacząć naukę?**
+**🚀 Gotowi na rozpoczęcie nauki?**
 
 **Początkujący**: Zacznij od [Rozdział 1: Podstawy i szybki start](#-chapter-1-foundation--quick-start)  
-**Programiści AI**: Przejdź do [Rozdział 2: Rozwój AI w pierwszej kolejności](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Doświadczeni programiści**: Zacznij od [Rozdział 3: Konfiguracja i uwierzytelnianie](#️-chapter-3-configuration--authentication)
+**Programiści AI**: Przejdź do [Rozdział 2: Programowanie z podejściem AI-first](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Doświadczeni programiści**: Rozpocznij od [Rozdział 3: Konfiguracja i uwierzytelnianie](#️-chapter-3-configuration--authentication)
 
-**Kolejne kroki**: [Rozpocznij rozdział 1 - Podstawy AZD](docs/chapter-01-foundation/azd-basics.md) →
+**Następne kroki**: [Rozpocznij rozdział 1 — podstawy AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

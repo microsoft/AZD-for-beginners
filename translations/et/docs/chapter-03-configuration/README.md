@@ -1,22 +1,24 @@
-# 3. peatükk: Konfiguratsioon ja autentimine
+# 3. peatükk: konfigureerimine ja autentimine
 
-**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 90-150 minutit koos integratsiooni praktikaga | **⭐ Tase**: Kesktase
+**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱Kestus**: 90–150 minutit, sealhulgas integratsiooni harjutamine | **⭐ Keerukus**: Kesktase
 
 ---
 
 ## Ülevaade
 
-Selles peatükis käsitletakse keskkonna konfiguratsiooni, autentimismustreid ja turvalisuse parimaid tavasid Azure Developer CLI rakendusteks.
+Selles peatükis käsitletakse keskkonna konfigureerimist, autentimismustreid ja Azure Developer CLI juurutuste turvalisuse parimaid tavasid.
 
-> Käskude ja konfiguratsiooni ülevaate siht: `azd 1.37.2` (november 2026). Live Azure proovisüsteemi seadistust ei toimunud ülevaate ajal.
+> **Ülevaatuse ulatus:** Peatüki käsud vaadati üle versiooni `azd 1.37.2` põhjal novembris.
+> Eraldi [detsembrikuine näidiste valideerimine](../../examples/VALIDATION.md) kasutab
+> `azd 1.40.2` ning hõlmab valitud Azure'i reaalajas kontrolle, mitte iga õppetüki fragmenti.
 
 ## Õpieesmärgid
 
-Selle peatüki lõpetamisel:
-- Omandad AZD konfiguratsiooni hierarhia kasutamise oskuse
-- Halda mitut keskkonda (arendus, staging, tootmine)
-- Rakenda turvalist autentimist hallatavate identiteetidega
-- Sea keskkonnapõhised sätted
+Peatüki läbimise järel oskad:
+- AZD konfiguratsioonihierarhiat hallata
+- hallata mitut keskkonda (arendus-, test- ja tootmiskeskkond)
+- rakendada hallatavate identiteetidega turvalist autentimist
+- konfigureerida keskkonnapõhiseid sätteid
 
 ---
 
@@ -24,14 +26,14 @@ Selle peatüki lõpetamisel:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Konfiguratsiooni juhend](configuration.md) | Keskkonna seadistamine ja haldamine | 30 min |
-| 2 | [Autentimine & turvalisus](authsecurity.md) | Hallatavate identiteetide ja RBAC mustrid | 30 min |
+| 1 | [Konfigureerimise juhend](configuration.md) | Keskkonna seadistamine ja haldamine | 30 min |
+| 2 | [Autentimine ja turvalisus](authsecurity.md) | Hallatavate identiteetide ja RBAC-i mustrid | 30 min |
 
 ---
 
-## 🚀 Kiirkäivitus
+## 🚀 Kiirstart
 
-Käivita **juba initsialiseeritud azd rakenduse juurest**, mitte kursuse hoidlast. Kasuta vabu keskkonnanimesid, kui olemasolevad on juba kasutusel.
+Käivita **juba lähtestatud azd-rakenduse juurkaustast**, mitte kursusehoidlast. Kui need on juba olemas, kasuta kasutamata keskkonnanimesid.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` on illustratiivne: see mõjutab infrastruktuuri ainult siis, kui sinu mall seda otseselt kasutab. Tavalised `azd env set` väärtused salvestatakse lokaalselt tekstina; need ei ole turvalised salajased andmed.
+`SKU_NAME` on näitlik: see mõjutab taristut ainult siis, kui sinu mall seda selgesõnaliselt kasutab. Tavalised `azd env set` väärtused salvestatakse kohapeal lihttekstina; need ei ole turvaline saladuste hoidmise viis.
 
 ---
 
-## 🔧 Konfiguratsiooni hierarhia
+## 🔧 Konfiguratsioonihierarhia
 
-Hoia kolm erinevat konfiguratsiooni tasandit eraldi: ülemaailmsed sätted (`azd config`), projekti struktuur (`azure.yaml`) ja keskkonnaspetsiifilised väärtused (`azd env`). Lipud muudavad ainult neid sätteid, mida nad toetavad; pole universaalset kattekihina toimivat suvaliste keskkonnamuutujate kihi lisamist `azure.yaml` või Bicep-i peale.
+Hoia lahus kolm erinevat konfiguratsioonikihti: globaalsed eelistused (`azd config`), projekti struktuur (`azure.yaml`)ja keskkonnapõhised väärtused (`azd env`). Lipud alistavad ainult neid sätteid, mida need tegelikult toetavad; suvaliste keskkonnamuutujate automaatset ülekandmist `azure.yaml` ega Bicepisse ei toimu.
 
 ---
 
@@ -86,14 +88,14 @@ az login
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [2. peatükk: AI arendus](../chapter-02-ai-development/README.md) |
-| **Järgmine** | [4. peatükk: Infrastruktuur](../chapter-04-infrastructure/README.md) |
+| **Eelmine** | [2. peatükk: tehisintellekti arendus](../chapter-02-ai-development/README.md) |
+| **Järgmine** | [4. peatükk: taristu](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Seotud ressursid
+## 📖 Seotud materjalid
 
-- [Enne juurutamist kontrollimine](../chapter-06-pre-deployment/README.md)
+- [Juurutuseelsed kontrollid](../chapter-06-pre-deployment/README.md)
 - [Tõrkeotsing](../chapter-07-troubleshooting/common-issues.md)
 
 ---

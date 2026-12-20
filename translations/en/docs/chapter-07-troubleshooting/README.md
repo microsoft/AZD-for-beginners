@@ -8,7 +8,10 @@
 
 This chapter helps you diagnose and resolve common issues when working with Azure Developer CLI. From deployment failures to AI-specific problems.
 
-> Command guidance reviewed against the released `azd 1.37.2` reference. Cloud deployments were not executed. Replace example resource names and IDs before using commands.
+> **Review scope:** Chapter command guidance was reviewed against `azd 1.37.2`
+> in November. The separate [December sample validation](../../examples/VALIDATION.md)
+> uses `azd 1.40.2` and records actual service failures and boundaries.
+> Replace example resource names and IDs; never publish raw private diagnostics.
 
 ## Learning Objectives
 

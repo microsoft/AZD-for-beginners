@@ -28,12 +28,12 @@ requires shared persistent storage. The API has no authentication or authorizati
 ## Prerequisites
 
 - [Current stable azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (published release at review time: 1.37.2).
+  (validated release at review time, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verification.
 - Docker with its daemon running; it is required for the default local image build.
-- Azure subscription, resource-creation permissions, and Container Apps regional quota.
+- Azure subscription, resource-creation and role-assignment permissions, and Container Apps regional quota.
 - Bash for the commands below (or equivalent PowerShell).
-- Python 3.11 for optional local development.
+- Python 3.15 for optional local development.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Initial provisioning uses a public hello-world image listening on port 80.
 service deployment, which switches the image, ingress, and probes to port 8000.
 Do not delete those deployment parameters.
 
+For integration, the main Bicep inputs remain `environmentName`, `location`,
+and optional `apiImage`. `main.parameters.json` binds those to `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, and `SERVICE_API_IMAGE_NAME` (with the bootstrap fallback).
+Service deployment consumes the main outputs `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, and `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Use `API_NAME`, `API_ENDPOINT`, and `AZURE_RESOURCE_GROUP` for verification.
+There are no new user-supplied credentials or provisioning parameters.
+
 ## Verify CRUD
 
 Run the following sequentially while the same replica remains active:
@@ -90,7 +98,8 @@ curl -i "${API_URL}/api/items/1"
 ```
 
 Success: POST 201, reads/PUT 200, DELETE 204 with no body, then missing item 404.
-Malformed/non-object JSON or an empty name returns 400.
+Malformed/non-object JSON, an empty/non-string name, or a non-string description
+returns 400. Invalid requests do not create or modify items.
 If an item disappears between requests, check for a restart or scale-to-zero;
 this is an intentional in-memory limitation, not persistence.
 
@@ -115,6 +124,12 @@ use Container Apps/Log Analytics for stdout logs.
 Edit `infra/app/api.bicep` for CPU/memory, replica limits, or scale rules, then
 run `azd up`. Defaults are 0.5 vCPU, 1 GiB, minimum 0 / maximum 1 replica, and an
 HTTP threshold of 50 concurrent requests. Scale-to-zero can add cold-start latency.
+
+Registry admin passwords are disabled. The app pulls private images using its
+own managed identity and a registry-scoped `AcrPull` assignment. Keep the identity
+and role assignment with the app module when adapting this example.
+Environment names are limited to 25 characters so the generated app name fits
+Container Apps' 32-character limit.
 
 Arbitrary `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, or
 `SCALE_TO_ZERO_TIMEOUT` values are **not wired to this template or app**.
@@ -144,6 +159,7 @@ From this example directory:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Or build and run the actual image:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Expected source-test result: five tests pass. They cover CRUD, malformed JSON,
+invalid input without mutation, health, and missing routes. The image runs as a
+non-root user with one Gunicorn worker; do not increase workers without replacing
+the process-local dictionary. See the [version and HTTP test guide](../README.md#versions-and-local-regression-checks)
+for pinned releases, official references, mirror configuration, and real-container tests.
 
 For code-only changes after first deployment, run `azd deploy api`.
 For Bicep changes, run `azd up` to re-provision and deploy.

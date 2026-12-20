@@ -1,23 +1,26 @@
-# 6. peatükk: ETTELAEVITUSPLANEERIMINE JA KINNITAMINE
+# 6. peatükk: juurutuseelne planeerimine ja valideerimine
 
-**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 2-4 tundi lugemist; lisaks kohandatud laborid | **⭐ keerukus**: Kesktase–edasijõudnud
+**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱Kestus**: 2–4 tundi lugemist; kohandatud laboritöödeks kulub lisaaega | **⭐ Keerukus**: Kesktase–edasijõudnud
 
 ---
 
 ## Ülevaade
 
-See peatükk käsitleb olulisi planeerimis- ja kinnitusetappe enne rakenduse juurutamist. Õpi vältima kulukaid vigu õige mahutavuse planeerimise, SKU-de valiku ja eelkontrollide abil.
+Selles peatükis käsitletakse olulisi planeerimis- ja valideerimistoiminguid enne rakenduse juurutamist. Õpi õige võimsuse planeerimise, SKU-de valimise ja juurutuseelsete kontrollidega kulukaid vigu vältima.
 
-> Käsuviidad kontrolliti vabastatud `azd 1.37.2` referentsi vastu. Pilvejuurutusi ei teostatud. Pikemad õppetunnid sisaldavad illustratiivseid fragmente, mitte täis kohalikke juurutusprojekte.
+> **Ülevaatuse ulatus:** Peatüki käsujuhiseid võrreldi versiooniga `azd 1.37.2`
+> novembris. Eraldi [detsembrikuu näidisvalideerimine](../../examples/VALIDATION.md)
+> kasutab `azd 1.40.2` ja näitab, et eelvaated ja kvoodid ei ole võimsuse
+> reserveeringud. Pikemad õppetükkide fragmendid ei ole täielikud juurutusprojektid.
 
 ## Õpieesmärgid
 
-Selle peatüki lõpetamisel:
-- Teed eelkontrolle enne juurutamist
-- Planeerid mahutavust ja hindad ressursside vajadust
-- Valid kulude optimeerimiseks sobivad SKU-d
-- Konfigureerid rakenduse jälgimiseks Application Insightsi
-- Mõistad mitme agendi koordineerimise mustreid ja nende juurutamise nõudeid
+Peatüki läbimise järel oskad:
+- teha enne juurutamist juurutuseelseid kontrolle
+- planeerida võimsust ja hinnata ressursivajadust
+- valida kulude optimeerimiseks sobivaid SKU-sid
+- seadistada jälgimiseks Application Insightsi
+- mõista mitme agendi koostöömustreid ja nende juurutusnõudeid
 
 ---
 
@@ -25,15 +28,15 @@ Selle peatüki lõpetamisel:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Eelkontrollid](preflight-checks.md) | Kinnita konfiguratsioon enne juurutamist | 15 min |
-| 2 | [Mahutavuse planeerimine](capacity-planning.md) | Hinda ressursside vajadust | 20 min |
-| 3 | [SKU valik](sku-selection.md) | Vali sobivad hinnatasemed | 15 min |
-| 4 | [Application Insights](application-insights.md) | Konfigureeri jälgimine | 20 min |
-| 5 | [Koordineerimismustrid](coordination-patterns.md) | Edasijõudnud mitme agendi orkestreerimise disain | 60-75 min |
+| 1 | [Juurutuseelsed kontrollid](preflight-checks.md) | Kontrolli konfiguratsiooni enne juurutamist | 15 min |
+| 2 | [Võimsuse planeerimine](capacity-planning.md) | Hinda ressursivajadust | 20 min |
+| 3 | [SKU valimine](sku-selection.md) | Vali sobivad hinnatasemed | 15 min |
+| 4 | [Application Insights](application-insights.md) | Seadista jälgimine | 20 min |
+| 5 | [Koostöömustrid](coordination-patterns.md) | Täpsem mitme agendi orkestreerimise kavandamine | 60–75 min |
 
 ---
 
-## 🚀 Kiirkäivitus
+## 🚀 Kiirstart
 
 ```bash
 # Check subscription quotas
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Kontrollnimekiri enne juurutamist
+## ☑️ Juurutuseelne kontrollnimekiri
 
 ### Enne `azd provision`
 
-- [ ] Piirangud piirkonnas kontrollitud
-- [ ] SKU-d õigesti valitud
-- [ ] Kuluarvestus üle vaadatud
-- [ ] Nimekonventsioon järjepidev
-- [ ] Turve/RBAC konfigureeritud
+- [ ] Piirkonna kvoot kontrollitud
+- [ ] Sobivad SKU-d valitud
+- [ ] Kuluhinnang üle vaadatud
+- [ ] Nimetamistava järjepidev
+- [ ] Turbe/RBAC seadistatud
 
 ### Enne `azd deploy`
 
-- [ ] Keskkonnamuutujad seatud
-- [ ] Salajased võtmed Key Vaultis
-- [ ] Ühendusread kontrollitud
-- [ ] Tervisekontrollid konfigureeritud
+- [ ] Keskkonnamuutujad määratud
+- [ ] Saladused Key Vaultis
+- [ ] Ühendusstringid kontrollitud
+- [ ] Tervisekontrollid seadistatud
 
 ---
 
-## 💰 SKU valiku juhend
+## 💰 SKU valimise juhend
 
-| Koormus | Arendus | Tootmine |
+| Töökoormus | Arendus | Tootmine |
 |----------|-------------|------------|
-| Container Apps | Tarbimine | Tarbimine või pühendatud töökoormuse profiil, vastavalt mõõdetud koormusele |
+| Container Apps | Tarbimispõhine | Tarbimispõhine või spetsiaalne töökoormusprofiil, mõõdetud koormuse põhjal |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI mudelid | Toetatud pay-as-you-go juurutustüüp | Pay-as-you-go või pühendatud läbilaskevõime; mudelipiirkonnast sõltuv |
-| AI Search | Tasuta/Põhiline piirides | Põhiline või Standard tase, suurus sõltub indeksist, koopiatest ja päringukoormusest |
+| Azure OpenAI mudelid | Toetatud juurutustüüp, mille eest tasutakse kasutuse järgi | Kasutuspõhine tasumine või reserveeritud läbilaskevõime; mudeli/piirkonnast sõltuv |
+| AI Search | Free/Basic piirangute piires | Basic- või Standard-tase, mille suurus vastab indeksi, koopiate ja päringute koormusele |
 
 ---
 
@@ -85,16 +88,16 @@ azd env get-values
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [5. peatükk: Mitme agendi](../chapter-05-multi-agent/README.md) |
+| **Eelmine** | [5. peatükk: Mitme agendi süsteemid](../chapter-05-multi-agent/README.md) |
 | **Järgmine** | [7. peatükk: Tõrkeotsing](../chapter-07-troubleshooting/README.md) |
 
 ---
 
 ## 📖 Seotud ressursid
 
-- [Konfiguratsioonijuhend](../chapter-03-configuration/configuration.md)
+- [Konfigureerimisjuhend](../chapter-03-configuration/configuration.md)
 - [Juurutusjuhend](../chapter-04-infrastructure/deployment-guide.md)
-- [Tavalised probleemid](../chapter-07-troubleshooting/common-issues.md)
+- [Levinud probleemid](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

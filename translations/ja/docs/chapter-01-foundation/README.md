@@ -1,40 +1,42 @@
-# 第1章: 基礎とクイックスタート
+# 第1章：基礎とクイックスタート
 
-**📚 コース**: [初心者向け AZD](../../README.md) | **⏱️ 時間**: 初回デプロイ含む75-120分；追加演習はさらに時間がかかります | **⭐ 難易度**: 初心者
+**📚 コース**: [初心者向け AZD](../../README.md) | **⏱所要時間**: 初回デプロイを含めて75～120分。追加の演習にはさらに時間がかかります | **⭐ 難易度**: 初級
 
 ---
 
 ## 概要
 
-この章ではAzure Developer CLI（azd）の基本を紹介します。コアコンセプトを学び、ツールをインストールし、最初のアプリケーションをAzureにデプロイします。
+この章では Azure Developer CLI (azd) の基礎を紹介します。基本概念を学び、ツールをインストールして、最初のアプリケーションを Azure にデプロイします。
 
-> コマンドと設定のレビュー対象: `azd 1.37.2` (2026年11月時点)。レビュー時にライブAzureプロビジョニングは実行していません。
+> **レビュー範囲:** この章のコマンドは、11月に `azd 1.37.2` を基に確認しました。
+> 別途実施した [12月のサンプル検証](../../examples/VALIDATION.md) では
+> `azd 1.40.2` を使用し、すべてのレッスンの断片ではなく、一部について Azure 上でのライブチェックを実施しています。
 
 ## 学習目標
 
-この章を終えることで、以下ができるようになります:
-- Azure Developer CLIとは何か、Azure CLIとどう異なるかを理解する
-- あなたのプラットフォームにAZDをインストールおよび設定する
-- `azd up`を使って最初のアプリケーションをAzureにデプロイする
-- `azd down`を使ってリソースをクリーンアップする
+この章を終えると、次のことができるようになります。
+- Azure Developer CLI とは何か、Azure CLI とどう違うのかを理解する
+- 使用するプラットフォームに AZD をインストールして設定する
+- Azure に最初のアプリケーションをデプロイする `azd up`
+- でリソースをクリーンアップする `azd down`
 
 ---
 
-## 📚 レッスン一覧
+## 📚 レッスン
 
-| # | レッスン | 説明 | 時間 |
+| # | レッスン | 説明 | 所要時間 |
 |---|--------|-------------|------|
-| 1 | [AZDの基本](azd-basics.md) | コアコンセプト、用語、およびプロジェクト構造 | 15分 |
-| 2 | [インストールとセットアップ](installation.md) | プラットフォーム別インストールガイド | 10分 |
-| 3 | [最初のプロジェクト](first-project.md) | 実践：WebアプリをAzureにデプロイ | 20分 |
-| 4 | [独自アプリの持ち込み](bring-your-own-app.md) | 既存プロジェクトにazdを追加 | 15分 |
-| 5 | [DevコンテナとCodespaces](dev-containers.md) | Devコンテナで再現可能なazd環境 | 15分 |
+| 1 | [AZD の基本](azd-basics.md) | 基本概念、用語、プロジェクト構成 | 15分 |
+| 2 | [インストールとセットアップ](installation.md) | プラットフォーム別のインストールガイド | 10分 |
+| 3 | [最初のプロジェクト](first-project.md) | 実践：Web アプリを Azure にデプロイする | 20分 |
+| 4 | [既存アプリを使用する](bring-your-own-app.md) | 既存のプロジェクトに azd を追加する | 15分 |
+| 5 | [Dev Containers と Codespaces](dev-containers.md) | Dev Containers を使った再現可能な azd 環境 | 15分 |
 
 ---
 
-## ✅ ここから開始: セットアップの検証
+## ✅ ここから始める：セットアップを検証する
 
-開始前に、ローカルマシンが第1章のテンプレートに対応しているか確認してください:
+始める前に、お使いのマシンが第1章のテンプレートに対応できる状態であることを確認してください。
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@
 bash ./validate-setup.sh
 ```
 
-スクリプトがツールの不足を報告した場合は、先にそれらを修正し、その後章を続けてください。
+スクリプトで不足しているツールが報告された場合は、先にそれらを準備してから章を進めてください。
 
 ---
 
 ## 🚀 クイックスタート
+
+Docker を起動した状態で、リポジトリのルートから次の Bash コマンドを実行します。
+メンテナンスされているローカルの Flask サンプルを使用してください。以前の todo テンプレートはアーカイブされています。
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+正常な場合のヘルスチェック応答：HTTP 200 と `"status": "healthy"`。CRUD の確認には
+[サンプルガイド](../../../../examples/container-app/simple-flask-api) を参照してください。
+Azure でリソースが削除されたことを確認してください。既定の方法として force や purge を使用しないでください。
 
 ---
 
-## ✅ 成功基準
+## ✅ 完了条件
 
-この章を終えたら、以下ができるはずです:
+この章を終えると、次のことができるようになります。
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,14 +101,14 @@ azd down --force --purge # Cleans up resources
 
 | 方向 | 章 |
 |-----------|---------|
-| <strong>次へ</strong> | [第2章: AIファースト開発](../chapter-02-ai-development/README.md) |
-| <strong>スキップして</strong> | [第3章: 設定](../chapter-03-configuration/README.md) |
+| <strong>次へ</strong> | [第2章：AI ファースト開発](../chapter-02-ai-development/README.md) |
+| <strong>スキップ先</strong> | [第3章：構成](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 関連リソース
 
-- [コマンド チートシート](../../resources/cheat-sheet.md)
+- [コマンド早見表](../../resources/cheat-sheet.md)
 - [よくある質問](../../resources/faq.md)
 - [用語集](../../resources/glossary.md)
 

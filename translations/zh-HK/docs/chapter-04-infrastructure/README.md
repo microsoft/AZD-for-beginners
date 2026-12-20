@@ -1,43 +1,46 @@
-# 第4章：基礎設施即代碼與部署
+# 第 4 章：基礎架構即程式碼與部署
 
-**📚 課程**: [AZD 入門](../../README.md) | **⏱️ 時長**: 2-3 小時閱讀；部署練習需要額外時間 | **⭐ 複雜度**: 中級
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 閱讀需時 2–3 小時；部署練習請預留額外時間 | **⭐ 難度**: 中級
 
 ---
 
 ## 概覽
 
-本章涵蓋使用 Bicep 範本的基礎設施即代碼 (IaC) 範例、資源配置，以及使用 Azure Developer CLI 的部署策略。
+本章介紹基礎架構即程式碼 (IaC) 模式、Bicep 範本、資源佈建，以及使用 Azure Developer CLI 的部署策略。
 
-> 命令及設定審查目標: `azd 1.37.2` (2026年11月)。審查期間未進行實時 Azure 配置。
+> **審閱範圍:** 本章的命令已根據 `azd 1.37.2` 於 11 月
+> 另外， [12 月範例驗證](../../examples/VALIDATION.md) 採用
+> `azd 1.40.2` 並包含部分即時 Azure 檢查，並非涵蓋每個課程片段。
 
 ## 學習目標
 
 完成本章後，你將能夠：
-- 理解 Bicep 範本的結構與語法
-- 使用 `azd provision` 配置 Azure 資源
-- 使用 `azd deploy` 部署應用程式
-- 實作藍綠部署與滾動部署策略
+- 了解 Bicep 範本的結構和語法
+- 使用 `azd provision`
+- 使用 `azd deploy`
+- 實施藍綠部署和滾動部署策略
 
 ---
 
-## 📚 課程單元
+## 📚 課程
 
-| # | 單元 | 說明 | 時間 |
+| # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [資源配置](provisioning.md) | 使用 AZD 管理 Azure 資源 | 45 分鐘 |
+| 1 | [佈建資源](provisioning.md) | 使用 AZD 管理 Azure 資源 | 45 分鐘 |
 | 2 | [部署指南](deployment-guide.md) | 應用程式部署策略 | 45 分鐘 |
-| 3 | [撰寫自訂範本](custom-templates.md) | 建立並發佈可重複使用的 azd 範本 | 30 分鐘 |
+| 3 | [撰寫自己的範本](custom-templates.md) | 建立並發佈可重用的 azd 範本 | 30 分鐘 |
 
 ---
 
-## 🚀 快速開始
+## 🚀 快速入門
+
+在存放庫根目錄中，確保 Docker 正在執行，然後使用維護中的 Flask 範例。
+先預覽，再只在你選擇的學習環境中佈建和部署。
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+或者， `azd up` 會結合佈建和部署；不要將它當作
+另一個必要步驟。驗證後，請檢視 `azd down` 並確認
+移除所選環境的資源。
 
 ---
 
@@ -71,32 +79,32 @@ my-project/
 
 ---
 
-## 🔧 常用指令
+## 🔧 基本命令
 
-| 指令 | 說明 |
+| 命令 | 說明 |
 |---------|-------------|
 | `azd init` | 初始化專案 |
 | `azd provision` | 建立 Azure 資源 |
 | `azd deploy` | 部署應用程式程式碼 |
-| `azd up` | 配置 + 部署 |
-| `azd down` | 刪除所有資源 |
+| `azd up` | 佈建 + 部署 |
+| `azd down` | 檢視並刪除所選環境的受管理資源 |
 
 ---
 
-## 🔗 導航
+## 🔗 導覽
 
 | 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第3章：設定](../chapter-03-configuration/README.md) |
-| <strong>下一章</strong> | [第5章：多代理解決方案](../chapter-05-multi-agent/README.md) |
+| <strong>上一章</strong> | [第 3 章：設定](../chapter-03-configuration/README.md) |
+| <strong>下一章</strong> | [第 5 章：多代理程式解決方案](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 關聯資源
+## 📖 相關資源
 
 - [部署前檢查](../chapter-06-pre-deployment/README.md)
-- [容器應用範例](../../examples/container-app/README.md)
-- [資料庫應用範例](../../examples/database-app/README.md)
+- [容器應用程式範例](../../examples/container-app/README.md)
+- [資料庫應用程式範例](../../examples/database-app/README.md)
 
 ---
 

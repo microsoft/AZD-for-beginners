@@ -1,42 +1,42 @@
-# Dev Containers & GitHub Codespaces voor azd
+# Dev Containers en GitHub Codespaces voor azd
 
 **Hoofdstuknavigatie:**
-- **📚 Cursus Home**: [AZD Voor Beginners](../../README.md)
-- **📖 Huidig Hoofdstuk**: Hoofdstuk 1 - Basis & Snelle Start
-- **⬅️ Vorige**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Volgend Hoofdstuk**: [Hoofdstuk 2: AI-First Ontwikkeling](../chapter-02-ai-development/README.md)
+- **📚 Cursusoverzicht**: [AZD voor beginners](../../README.md)
+- **📖 Huidig hoofdstuk**: Hoofdstuk 1 - Basis en snelle start
+- **⬅️ Vorige**: [Neem je eigen app mee](bring-your-own-app.md)
+- **🚀 Volgend hoofdstuk**: [Hoofdstuk 2: AI-firstontwikkeling](../chapter-02-ai-development/README.md)
 
-> Doel van commando- en configuratiebeoordeling: `azd 1.37.2` (november 2026). Container builds en Azure-implementaties zijn niet uitgevoerd als onderdeel van deze beoordeling.
+> Doel van de controle van opdrachten en configuratie: `azd 1.37.2` (november 2026). Containerbuilds en Azure-implementaties zijn niet uitgevoerd als onderdeel van deze controle.
 
-## Introductie
+## Inleiding
 
-Het installeren van azd, de juiste taalruntime, Docker en de Azure CLI op elke machine is een klus — en het is de belangrijkste reden dat een tutorial die "werkt op mijn machine" faalt bij iemand anders. Een **dev container** lost dit op door je hele toolchain in een bestand te beschrijven. Iedereen die het project opent in VS Code of GitHub Codespaces krijgt exact dezelfde omgeving, met azd al geïnstalleerd. Deze les laat je zien hoe je er een toevoegt.
+azd, de juiste taalruntime, Docker en de Azure CLI op elke computer installeren is een hele klus — en dit is de belangrijkste reden waarom een tutorial die 'op mijn computer werkt' bij iemand anders mislukt. Een **ontwikkelcontainer** lost dit op door je volledige toolchain in een bestand te beschrijven. Iedereen die het project opent in VS Code of GitHub Codespaces krijgt precies dezelfde omgeving, waarin azd al is geïnstalleerd. In deze les zie je hoe je er een toevoegt.
 
 ## Leerdoelen
 
-Aan het einde van deze les zul je:
-- Begrijpen wat een dev container is en waarom het helpt met azd
+Na deze les kun je:
+- Uitleggen wat een ontwikkelcontainer is en waarom die handig is voor azd
 - Een minimale `.devcontainer/devcontainer.json` aan een project toevoegen
-- azd, de Azure CLI en Docker via Dev Container *features* opnemen
+- azd, de Azure CLI en Docker toevoegen via Dev Container *features*
 - Het project openen in GitHub Codespaces of VS Code
 
 ## Leerresultaten
 
-Na het voltooien van deze les kun je:
-- Een `devcontainer.json` voor een azd-project schrijven
-- azd en Azure-tools toevoegen zonder handmatige installaties
-- `azd up` uitvoeren vanuit een container of Codespace
+Na afloop van deze les kun je:
+- Een `devcontainer.json` voor een azd-project maken
+- azd en Azure-hulpmiddelen toevoegen zonder handmatige installatie
+- Uitvoeren `azd up` vanuit een container of Codespace
 
 ---
 
-## Wat is een Dev Container?
+## Wat is een ontwikkelcontainer?
 
-Een dev container is een Docker-gebaseerde ontwikkelomgeving die wordt gedefinieerd door een `.devcontainer/devcontainer.json` bestand in je repository. Wanneer je het project opent:
+Een ontwikkelcontainer is een op Docker gebaseerde ontwikkelomgeving die is gedefinieerd in een `.devcontainer/devcontainer.json` bestand in je repository. Wanneer je het project opent:
 
-- **VS Code** (met de Dev Containers-extensie) bouwt de container en koppelt eraan.
+- **VS Code** (met de Dev Containers-extensie) bouwt de container en maakt er verbinding mee.
 - **GitHub Codespaces** bouwt dezelfde container in de cloud en biedt je een browsergebaseerde editor.
 
-Hoe dan ook, elke bijdrager krijgt identieke tools — geen "heb je azd geïnstalleerd?" problemen.
+Hoe dan ook krijgt elke bijdrager dezelfde hulpprogramma's — zonder problemen als 'heb je azd wel geïnstalleerd?'
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## Stap 1: Maak het devcontainer-bestand aan
+## Stap 1: Maak het devcontainer-bestand
 
-Maak `.devcontainer/devcontainer.json` aan in de root van je project:
+Maak `.devcontainer/devcontainer.json` in de hoofdmap van je project:
 
 ```json
 {
@@ -58,7 +58,7 @@ Maak `.devcontainer/devcontainer.json` aan in de root van je project:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Maak `.devcontainer/devcontainer.json` aan in de root van je project:
 }
 ```
 
-Wat elk onderdeel doet:
+Dit doet elk onderdeel:
 
 | Sleutel | Doel |
 |-----|---------|
 | `image` | Het basisbesturingssysteem voor de container |
-| `features` | Vooraf gebouwde installateurs — hier: Azure CLI, **azd**, Docker en Node.js |
-| `customizations.vscode.extensions` | Installeert automatisch de azd en Bicep VS Code extensies |
-| `forwardPorts` | Maakt de poort van je app toegankelijk in je browser |
-| `postCreateCommand` | Wordt één keer uitgevoerd nadat de container is gebouwd (hier een saniteitscontrole) |
+| `features` | Vooraf gebouwde installatieprogramma's — hier: Azure CLI, **azd**, Docker en Node.js |
+| `customizations.vscode.extensions` | Installeert automatisch de VS Code-extensies voor azd en Bicep |
+| `forwardPorts` | Stelt de poort van je app beschikbaar in je browser |
+| `postCreateCommand` | Wordt één keer uitgevoerd nadat de container is gebouwd (hier een snelle controle) |
 
-> De feature-versie (`azd:0`) en de geïnstalleerde CLI-versie zijn verschillend. Stel de `version` optie van de feature in op `"1.37.2"` om de CLI vast te zetten; gebruik geen CLI-versie als feature tag.
+> De featureversie (`azd:0`) en de geïnstalleerde CLI-versie zijn verschillend. Stel de `version` optie van de feature in op `"1.40.2"` om de CLI-versie vast te zetten; gebruik geen CLI-versie als feature-tag. Deze vastgezette versie is op 10 december 2026 bijgewerkt; de bovenstaande controle van november blijft historisch.
+
+De repository van de cursus gebruikt de gepubliceerde Python 3.15/Debian Bookworm-ontwikkel
+image en Node.js 26 LTS. De applicatie-images zijn afzonderlijk getest;
+dit certificeert geen volledige Codespaces- of Dev Containers-featurebuild.
 
 ---
 
-## Stap 2: Pas de feature aan op de taal van je app
+## Stap 2: Stem de feature af op de programmeertaal van je app
 
-Vervang de `node` feature door wat jouw app gebruikt:
+Vervang de `node` feature door de feature voor de taal die je app gebruikt:
 
 ```jsonc
 // Python project
@@ -107,71 +111,84 @@ Vervang de `node` feature door wat jouw app gebruikt:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Houd `docker-in-docker` als je afbeeldingen lokaal bouwt. Een geconfigureerde remote ACR build (`docker.remoteBuild: true`) is een alternatief; het hosttype alleen vereist niet altijd lokale Docker.
+Behoud `docker-in-docker` bij het lokaal bouwen van images. Een geconfigureerde externe ACR-build (`docker.remoteBuild: true`) is een alternatief; het type host vereist niet altijd lokale Docker.
 
 ---
 
-## Stap 3: Open het
+## Stap 3: Open de omgeving
 
 **In VS Code:**
-1. Installeer de **Dev Containers** extensie.
+1. Installeer de **Dev Containers-** extensie.
 2. Open de projectmap.
-3. Klik op **Heropenen in Container** wanneer daarom gevraagd wordt (of voer *Dev Containers: Reopen in Container* uit).
+3. Klik op **Opnieuw openen in container** wanneer daarom wordt gevraagd (of voer *Dev Containers: Opnieuw openen in container*).
 
 **In GitHub Codespaces:**
-1. Push de repo naar GitHub.
-2. Klik op **Code → Codespaces → Create codespace on main**.
-3. Wacht tot de container is gebouwd—azd is klaar in de terminal.
+1. Push de repository naar GitHub.
+2. Klik op **Code → Codespaces → Codespace maken op main**.
+3. Wacht tot de container is gebouwd — azd is klaar in de terminal.
+
+Als de opdracht na het maken van de repository geen Python-pakketten kan downloaden vanwege
+een TLS-handshakefout, controleer dan eerst je netwerk en de richtlijnen van je organisatie.
+Als je de openbare Tsinghua PyPI-mirror vertrouwt en mag gebruiken, kun je
+de opdracht één keer opnieuw proberen in de terminal van de container, zonder de containerconfiguratie te
+wijzigen:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Hierdoor worden pakketverzoeken naar die externe mirror gestuurd en blijft de TLS-
+verificatie ingeschakeld. Dit is een optionele oplossing, geen vereiste.
 
 ---
 
 ## Stap 4: Implementeer vanuit de container
 
-De container heeft azd vooraf geïnstalleerd, dus de normale workflow werkt gewoon:
+azd is vooraf geïnstalleerd in de container, dus de normale workflow werkt direct:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Waarom `--use-device-code`?** In een remote container of Codespace is er geen lokale browser om naar door te sturen, dus device-code login is het betrouwbare pad. Je plakt een code in een browsertab om aanmelding te voltooien.
+> **Waarom `--use-device-code`?** In een externe container of Codespace is er geen lokale browser waarnaar je kunt worden doorgestuurd, dus aanmelden met een apparaatcode is de betrouwbare optie. Je plakt een code in een browsertabblad om het aanmelden te voltooien.
 
 ---
 
 ## Veelvoorkomende valkuilen
 
 | Valkuil | Oplossing |
-|---------|---------|
-| `azd up` kan geen afbeelding bouwen | Voeg de `docker-in-docker` feature toe |
-| Browser-login hangt in Codespaces | Gebruik `azd auth login --use-device-code` |
-| Tools verschillen tussen teamleden | Zet de CLI vast via de `version` optie van de azd feature en zet taaltimes vast |
-| App is niet bereikbaar in browser | Voeg de poort toe aan `forwardPorts` |
+|---------|-----|
+| `azd up` kan geen image bouwen | Voeg de `docker-in-docker` feature toe |
+| Aanmelden via de browser blijft hangen in Codespaces | Gebruik `azd auth login --use-device-code` |
+| Hulpmiddelen verschillen per teamlid | Zet de CLI-versie vast via de `version` optie van de azd-feature en zet de taalruntimes vast |
+| App is niet bereikbaar in de browser | Voeg de poort toe aan `forwardPorts` |
 
 ---
 
 ## Samenvatting
 
-- Een dev container maakt je azd toolchain reproduceerbaar voor iedereen.
+- Met een ontwikkelcontainer is je azd-toolchain voor iedereen reproduceerbaar.
 - Voeg azd, de Azure CLI en Docker toe via Dev Container *features*.
-- Pas de taalfeature aan op je app en houd `docker-in-docker` voor containerhosts.
-- Gebruik device-code login bij gebruik in Codespaces.
+- Stem de taalfeature af op je app en behoud `docker-in-docker` voor containerhosts.
+- Gebruik aanmelden met een apparaatcode wanneer je in Codespaces werkt.
 
 ---
 
 ## 🔗 Navigatie
 
 | Richting | Bron |
-|-----------|-----------|
-| **Vorige** | [Bring Your Own App](bring-your-own-app.md) |
-| **Hoofdstuk Home** | [Hoofdstuk 1: Basis & Snelle Start](README.md) |
-| **Volgend Hoofdstuk** | [Hoofdstuk 2: AI-First Ontwikkeling](../chapter-02-ai-development/README.md) |
+|-----------|----------|
+| **Vorige** | [Neem je eigen app mee](bring-your-own-app.md) |
+| **Hoofdstukoverzicht** | [Hoofdstuk 1: Basis en snelle start](README.md) |
+| **Volgend hoofdstuk** | [Hoofdstuk 2: AI-firstontwikkeling](../chapter-02-ai-development/README.md) |
 
 ## 📖 Gerelateerde bronnen
 
-- [Installatie & Setup](installation.md)
-- [Command Cheat Sheet](../../resources/cheat-sheet.md)
-- [Officiële Dev Containers-specificatie](https://containers.dev/)
-- [azd Dev Container feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Installatie en configuratie](installation.md)
+- [Spiekbriefje met opdrachten](../../resources/cheat-sheet.md)
+- [Officiële specificatie van Dev Containers](https://containers.dev/)
+- [azd Dev Container-feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

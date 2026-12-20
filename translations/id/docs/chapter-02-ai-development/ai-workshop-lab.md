@@ -64,7 +64,7 @@ azd auth login
 # Login to Azure CLI only if you plan to run az commands during diagnostics
 az login
 ```
-  
+
 Jika Anda bekerja lintas tenant atau langganan Anda tidak terdeteksi otomatis, coba ulang dengan `azd auth login --tenant-id <tenant-id>`.  
 
 2. **Clone repositori workshop:**  
@@ -72,7 +72,7 @@ Jika Anda bekerja lintas tenant atau langganan Anda tidak terdeteksi otomatis, c
 git clone https://github.com/Azure-Samples/azure-search-openai-demo
 cd azure-search-openai-demo
 ```
-  
+
 ## Modul 1: Memahami Struktur AZD untuk Aplikasi AI  
 
 ### Anatomi Template AI AZD  
@@ -91,7 +91,7 @@ azure-search-openai-demo/
 ├── scripts/               # Deployment scripts
 └── .azure/               # AZD environment files
 ```
-  
+
 Contoh checkout dapat berubah; `.azure/` muncul setelah inisialisasi lingkungan, tidak harus di clone baru. Periksa checkout yang sebenarnya daripada membuat direktori hilang untuk mencocokkan skema ini.  
 
 ### **Latihan Lab 1.1: Menjelajahi Konfigurasi**  
@@ -100,7 +100,7 @@ Contoh checkout dapat berubah; `.azure/` muncul setelah inisialisasi lingkungan,
 ```bash
 cat azure.yaml
 ```
-  
+
 **Hal yang diperhatikan:**  
 - Definisi layanan untuk komponen AI  
 - Pemetaan variabel lingkungan  
@@ -110,7 +110,7 @@ cat azure.yaml
 ```bash
 cat infra/main.bicep
 ```
-  
+
 **Pola AI penting yang diidentifikasi:**  
 - Provision layanan Microsoft Foundry Models  
 - Integrasi Azure AI Search  
@@ -132,7 +132,7 @@ cat infra/main.bicep
 ```bash
 azd env new myai-workshop
 ```
-  
+
 2. **Setel parameter yang dibutuhkan:**  
 ```bash
 # Set your preferred Azure region
@@ -141,14 +141,14 @@ azd env set AZURE_LOCATION eastus
 # Optional: select a chat model supported by your region and quota
 azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
 ```
-  
+
 ### Langkah 2.2: Deploy Infrastruktur dan Aplikasi  
 
 1. **Deploy dengan AZD:**  
 ```bash
 azd up
 ```
-  
+
 **Yang terjadi selama `azd up`:**  
 - ✅ Meng-provision layanan Microsoft Foundry Models  
 - ✅ Membuat layanan Azure AI Search  
@@ -165,12 +165,12 @@ azd up
 ```bash
 azd show
 ```
-  
+
 2. **Buka aplikasi yang dideploy:**  
 ```bash
 azd show
 ```
-  
+
 Buka endpoint web yang ditampilkan di output `azd show`.  
 
 3. **Uji fungsionalitas AI:**  
@@ -199,7 +199,7 @@ azd monitor --logs
 # Check OpenAI deployment status
 az cognitiveservices account deployment list --name YOUR_OPENAI_NAME --resource-group YOUR_RG
 ```
-  
+
 ## Modul 3: Kustomisasi Aplikasi AI Sesuai Kebutuhan Anda  
 
 ### Langkah 3.1: Modifikasi Konfigurasi AI  
@@ -212,7 +212,7 @@ azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1
 # Apply the model infrastructure change, then deploy the application
 azd up
 ```
-  
+
 2. **Tambahkan layanan AI tambahan:**  
 
 Edit `infra/main.bicep` untuk menambahkan Document Intelligence:  
@@ -233,7 +233,7 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
   }
 }
 ```
-  
+
 ### Langkah 3.2: Konfigurasi Spesifik Lingkungan  
 
 **Praktik Terbaik**: Konfigurasi berbeda untuk pengembangan vs produksi.  
@@ -242,7 +242,7 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 ```bash
 azd env new myai-production
 ```
-  
+
 2. **Setel parameter khusus produksi:**  
 ```bash
 # Use the sample's actual Search SKU parameter
@@ -251,7 +251,7 @@ azd env set AZURE_SEARCH_SERVICE_SKU standard
 # Enable private endpoints using the sample's parameter
 azd env set AZURE_USE_PRIVATE_ENDPOINT true
 ```
-  
+
 Nama-nama ini berasal dari [main.parameters.json](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/infra/main.parameters.json) contoh. `azd env set` menyimpan nilai tapi tidak membuat variabel arbitrer efektif: template harus menggunakannya. Tinjau [panduan isolasi jaringan](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/deploy_private.md) contoh sebelum menonaktifkan akses publik, dan gunakan `azd up` untuk menerapkan perubahan infrastruktur. SKU OpenAI `S0` sendiri tidak menentukan throughput model; tipe deployment model dan kapasitas juga penting.  
 
 ### **Latihan Lab 3.1: Optimasi Biaya**  
@@ -284,13 +284,13 @@ Nama-nama ini berasal dari [main.parameters.json](https://github.com/Azure-Sampl
 # Look for Key Vault and Managed Identity configuration
 grep -r "keyVault\|managedIdentity" infra/
 ```
-  
+
 2. **Verifikasi Managed Identity berfungsi:**  
 ```bash
 # For the sample's default Container Apps host
 az containerapp identity show --name YOUR_CONTAINER_APP_NAME --resource-group YOUR_RG
 ```
-  
+
 ### Langkah 4.2: Keamanan Jaringan  
 
 1. **Aktifkan private endpoint** menggunakan konfigurasi jaringan yang didukung contoh (jika belum dikonfigurasi).  
@@ -317,7 +317,7 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
   }
 }
 ```
-  
+
 ### Langkah 4.3: Pemantauan dan Observabilitas  
 
 1. **Konfigurasikan Application Insights:**  
@@ -326,14 +326,14 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 # Check the configuration:
 az monitor app-insights component show --app YOUR_APP_INSIGHTS_NAME --resource-group YOUR_RG
 ```
-  
+
 2. **Aktifkan integrasi Application Insights contoh:**  
 ```bash
 azd env set AZURE_USE_APPLICATION_INSIGHTS true
 azd up
 azd monitor --overview
 ```
-  
+
 Instrumentasi contoh mengirim telemetri; pengaturan `OPENAI_MONITOR_ENABLED` sewenang-wenang tidak mengaktifkan metrik AI. Tinjau jejak panggilan model, latensi, kegagalan, dan penggunaan token, dan hindari merekam prompt atau respons sensitif.  
 
 ### **Latihan Lab 4.1: Audit Keamanan**  
@@ -383,7 +383,7 @@ cd my-ai-app-azd
 # Initialize AZD template
 azd init --template minimal .
 ```
-  
+
 2. **Buat azure.yaml:**  
 ```yaml
 # Metadata
@@ -406,7 +406,7 @@ hooks:
     shell: sh
     run: echo "Preparing AI models..."
 ```
-  
+
 3. **Buat template infrastruktur:**  
 
 **infra/main.bicep** - Template utama:  
@@ -426,7 +426,7 @@ module openAI 'modules/openai.bicep' = {
   }
 }
 ```
-  
+
 **infra/modules/openai.bicep** - Modul OpenAI:  
 ```bicep
 @description('Name of the OpenAI service')
@@ -451,7 +451,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
 output endpoint string = openAIAccount.properties.endpoint
 output name string = openAIAccount.name
 ```
-  
+
 ### **Latihan Lab 5.1: Tantangan Pembuatan Template**  
 
 **Tantangan:** Buat template AZD untuk aplikasi AI pemrosesan dokumen.  
@@ -485,7 +485,7 @@ azd env new myai-quota-test
 azd env set AZURE_LOCATION westus2
 azd up
 ```
-  
+
 #### Masalah 2: Model Tidak Tersedia di Wilayah  
 **Gejala:** Respons AI gagal atau kesalahan deployment model  
 **Solusi:**  
@@ -497,7 +497,7 @@ az cognitiveservices model list --location eastus
 azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
 azd up
 ```
-  
+
 #### Masalah 3: Masalah Izin  
 **Gejala:** Kesalahan 403 Forbidden saat memanggil layanan AI  
 **Solusi:**  
@@ -511,7 +511,7 @@ az role assignment create \
   --role "Cognitive Services OpenAI User" \
   --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 ```
-  
+
 ### Masalah Kinerja  
 
 #### Masalah 4: Respons AI Lambat  

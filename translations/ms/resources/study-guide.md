@@ -1,34 +1,47 @@
-# Panduan Kajian - Objektif Pembelajaran Komprehensif
+# Panduan Belajar - Objektif Pembelajaran Komprehensif
 
 **Navigasi Laluan Pembelajaran**
 - **📚 Laman Utama Kursus**: [AZD untuk Pemula](../README.md)
 - **📖 Mula Belajar**: [Bab 1: Asas & Mula Pantas](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Penjejakan Kemajuan**: [Penyelesaian Kursus](../README.md#-course-completion--certification)
+- **🎯 Penjejakan Kemajuan**: [Penyiapan Kursus](../README.md#-course-completion--certification)
 
 ## Pengenalan
 
-Panduan kajian komprehensif ini menyediakan objektif pembelajaran berstruktur, konsep utama, latihan amali dan bahan penilaian untuk membantu anda menguasai Azure Developer CLI (azd). Gunakan panduan ini untuk menjejaki kemajuan anda dan memastikan anda telah merangkumi semua topik penting.
+Panduan belajar komprehensif ini menyediakan objektif pembelajaran berstruktur, konsep utama, latihan amali dan bahan penilaian untuk membantu anda menguasai Azure Developer CLI (azd). Gunakan panduan ini untuk menjejaki kemajuan anda dan memastikan anda telah merangkumi semua topik penting.
 
 ## Matlamat Pembelajaran
 
-Dengan melengkapkan panduan kajian ini, anda akan:
+Dengan melengkapkan panduan belajar ini, anda akan dapat:
 - Menguasai semua konsep asas dan lanjutan Azure Developer CLI
 - Membangunkan kemahiran praktikal dalam menggunakan dan mengurus aplikasi Azure
-- Membina keyakinan dalam menyelesaikan masalah dan mengoptimumkan penggunaan
-- Memahami amalan penggunaan yang sedia untuk produksi serta pertimbangan keselamatan
+- Membina keyakinan untuk menyelesaikan masalah dan mengoptimumkan penggunaan
+- Memahami amalan penggunaan sedia produksi dan pertimbangan keselamatan
 
 ## Hasil Pembelajaran
 
-Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
+Selepas melengkapkan semua bahagian panduan belajar ini, anda akan dapat:
 - Mereka bentuk, menggunakan dan mengurus seni bina aplikasi lengkap menggunakan azd
-- Melaksanakan strategi pemantauan, keselamatan dan pengoptimuman kos yang menyeluruh
+- Melaksanakan strategi pemantauan, keselamatan dan pengoptimuman kos yang komprehensif
 - Menyelesaikan masalah penggunaan yang rumit secara kendiri
 - Mencipta templat tersuai dan menyumbang kepada komuniti azd
 
 ## Struktur Pembelajaran 8 Bab
 
+Gunakan [rekod pengesahan sampel bertarikh](../examples/VALIDATION.md) bersama-sama dengan
+panduan ini. Asas rujukan Disembernya ialah **azd 1.40.2**; ; minimum untuk himpunan Foundry ialah
+**1.37.0** dan bukan dakwaan bahawa itu versi terkini. Ujian asap ialah semakan ringkas
+terhadap perkhidmatan sebenar yang sedang berjalan, seperti respons kesihatannya. Binaan yang berjaya
+sahaja tidak membuktikan bahawa perkhidmatan itu berjaya digunakan atau berfungsi.
+
+Mulakan dengan [laluan pembelajaran aplikasi setempat](../examples/README.md#recommended-learning-path).
+Gunakan input yang dijana dan pengesahan identiti Microsoft Entra, bukan kunci API
+yang disimpan atau data pelanggan sebenar. Rangka asas runcit dan projek luaran mempunyai
+had pelaksanaan, rangkaian pakej dan penggunaan yang berasingan; gunakan bukti
+yang direkodkan untuk memilih latihan, dan jangan anggap setiap contoh
+sedia dijalankan tanpa perubahan.
+
 ### Bab 1: Asas & Mula Pantas (Minggu 1)
-**Tempoh**: 30-45 minit | **Kerumitan**: ⭐
+**Tempoh**: 75-120 minit termasuk penggunaan pertama | **Kerumitan**: ⭐
 
 #### Objektif Pembelajaran
 - Memahami konsep teras dan istilah Azure Developer CLI
@@ -44,9 +57,11 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 
 #### Latihan Amali
 1. **Pengesahan Pemasangan**: Pasang AZD dan sahkan dengan `azd version`
-2. **Penggunaan Pertama**: Berjaya gunakan templat todo-nodejs-mongo
+2. **Penggunaan Pertama**: Gunakan [API Flask setempat](../../../examples/container-app/simple-flask-api) dan sahkan respons kesihatan serta CRUD-nya; jangan mulakan daripada templat todo yang telah diarkibkan
 3. **Persediaan Persekitaran**: Konfigurasikan pemboleh ubah persekitaran pertama anda
-4. **Penerokaan Sumber**: Navigasi sumber yang telah digunakan dalam Azure Portal
+4. **Penerokaan Sumber**: Layari sumber yang telah digunakan dalam Azure Portal
+5. **Persekitaran Pembangunan**: Semak `azd version` dalam [bekas pembangunan](../docs/chapter-01-foundation/dev-containers.md); bezakan kejayaan pembinaan imej daripada persediaan selepas penciptaan dan permulaan interaktif
+6. **Pengesahan Pembersihan**: Semak `azd down` untuk persekitaran pilihan anda dan sahkan sumbernya telah hilang; jangan automatik mengosongkan atau memadam projek yang digunakan semula
 
 #### Soalan Penilaian
 - Apakah komponen teras projek AZD?
@@ -61,9 +76,9 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 
 #### Objektif Pembelajaran
 - Mengintegrasikan perkhidmatan Microsoft Foundry dengan aliran kerja AZD
-- Gunakan `microsoft.foundry` pakej dengan AZD 1.37.0+ untuk pembangunan ejen hos
+- Gunakan `microsoft.foundry` himpunan GA dengan AZD 1.37.0+ untuk pembangunan ejen terhos
 - Menggunakan dan mengkonfigurasi aplikasi berkuasa AI
-- Memahami RAG (Penjanaan Diperkukuh Carian) corak pelaksanaan
+- Memahami RAG (Penjanaan Diperkukuh Pengambilan) corak pelaksanaan
 - Mengurus penggunaan dan penskalaan model AI
 
 #### Konsep Utama untuk Dikuasai
@@ -74,25 +89,26 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 - Local Agent Inspector berbanding jejak awan, penggunaan kod sumber dan aset penilaian dalam kawalan versi
 
 #### Latihan Amali
-1. **Penggunaan Sembang AI**: Gunakan templat azure-search-openai-demo
-2. **Pelaksanaan RAG**: Konfigurasikan pengindeksan dan dapatan semula dokumen
-3. **Konfigurasi Model**: Sediakan berbilang model AI untuk tujuan yang berbeza
+1. **Sembang Tanpa Kata Laluan**: Ikuti [CLI sembang setempat](../../../examples/azure-openai-chat) untuk menyediakan sumber khususnya dan mengesahkan respons sintetik serta sejarah perbualan
+2. **Projek RAG Pilihan**: Semak [pelan penggunaan Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) sebelum mengindeks dokumen yang dijana; binaan imej bahagian belakangnya tidak mengesahkan keseluruhan aplikasi
+3. **Konfigurasi Model**: Sediakan beberapa model AI untuk tujuan berbeza
 4. **Pemantauan AI**: Laksanakan Application Insights untuk beban kerja AI
-5. **Ejen Hos GA**: Ikuti [panduan langkah demi langkah ejen hos](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); bandingkan respons setempat dan awan, semak hasil penilaian dan sahkan pemilikan pembersihan
+5. **Ejen Terhos GA**: Ikuti [panduan langkah demi langkah ejen terhos](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); bandingkan respons setempat dan awan, semak hasil penilaian dan sahkan pemilikan pembersihan
 
 #### Soalan Penilaian
 - Bagaimanakah anda mengkonfigurasi perkhidmatan Microsoft Foundry Models dalam templat AZD?
 - Apakah komponen utama seni bina RAG?
 - Bagaimanakah anda mengurus kapasiti dan penskalaan model AI?
-- Metrik pemantauan apakah yang penting untuk aplikasi AI?
+- Metrik pemantauan manakah yang penting untuk aplikasi AI?
 - Sambungan manakah yang disertakan dalam `microsoft.foundry`, dan mengapakah penilaian dipasang secara berasingan?
 - Mengapakah ujian ejen setempat masih dikenakan caj model Azure?
-- Apakah yang ditinggalkan oleh `azd down` apabila anda menggunakan semula projek Foundry sedia ada?
+- Apakah yang `azd down` tinggalkan apabila anda menggunakan semula projek Foundry sedia ada?
+- Mengapakah CLI sembang setempat yang berfungsi tidak membuktikan bahawa aplikasi ejen terhos atau RAG telah digunakan?
 
 ---
 
 ### Bab 3: Konfigurasi & Pengesahan (Minggu 3)
-**Tempoh**: 45-60 minit | **Kerumitan**: ⭐⭐
+**Tempoh**: 90-150 minit termasuk latihan integrasi | **Kerumitan**: ⭐⭐
 
 #### Objektif Pembelajaran
 - Menguasai strategi konfigurasi dan pengurusan persekitaran
@@ -102,7 +118,7 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 
 #### Konsep Utama untuk Dikuasai
 - Hierarki persekitaran dan keutamaan konfigurasi
-- Pengesahan identiti terurus dan prinsipal perkhidmatan
+- Identiti terurus dan pengesahan prinsipal perkhidmatan
 - Integrasi Key Vault untuk pengurusan rahsia
 - Pengurusan parameter khusus persekitaran
 
@@ -114,43 +130,43 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 
 #### Soalan Penilaian
 - Bagaimanakah anda mengkonfigurasi persekitaran yang berbeza dengan AZD?
-- Apakah manfaat menggunakan identiti terurus berbanding prinsipal perkhidmatan?
+- Apakah faedah menggunakan identiti terurus berbanding prinsipal perkhidmatan?
 - Bagaimanakah anda mengurus rahsia aplikasi dengan selamat?
 - Apakah hierarki konfigurasi dalam AZD?
 
 ---
 
 ### Bab 4: Infrastruktur sebagai Kod & Penggunaan (Minggu 4-5)
-**Tempoh**: 1-1.5 jam | **Kerumitan**: ⭐⭐⭐
+**Tempoh**: 2-3 jam membaca; peruntukkan masa tambahan untuk penggunaan | **Kerumitan**: ⭐⭐⭐
 
 #### Objektif Pembelajaran
 - Mencipta dan menyesuaikan templat infrastruktur Bicep
 - Melaksanakan corak dan aliran kerja penggunaan lanjutan
-- Memahami strategi penyediaan sumber
-- Mereka bentuk seni bina berbilang perkhidmatan yang boleh diskalakan
+- Memahami strategi peruntukan sumber
+- Mereka bentuk seni bina berbilang perkhidmatan yang boleh diskala
 
-- Menggunakan aplikasi berbekas menggunakan Azure Container Apps dan AZD
+- Menggunakan aplikasi berbekas dengan Azure Container Apps dan AZD
 
 
 #### Konsep Utama untuk Dikuasai
 - Struktur templat Bicep dan amalan terbaik
-- Kebergantungan sumber dan turutan penggunaan
+- Kebergantungan sumber dan susunan penggunaan
 - Fail parameter dan modulariti templat
-- Cangkuk tersuai dan automasi penggunaan
+- Hook tersuai dan automasi penggunaan
 - Corak penggunaan aplikasi kontena (mula pantas, produksi, perkhidmatan mikro)
 
 #### Latihan Amali
 1. **Penciptaan Templat Tersuai**: Bina templat aplikasi berbilang perkhidmatan
 2. **Penguasaan Bicep**: Cipta komponen infrastruktur modular yang boleh digunakan semula
-3. **Automasi Penggunaan**: Laksanakan cangkuk sebelum/dan selepas penggunaan
+3. **Automasi Penggunaan**: Laksanakan hook pra/dan pasca penggunaan
 4. **Reka Bentuk Seni Bina**: Gunakan seni bina perkhidmatan mikro yang kompleks
-5. **Penggunaan Aplikasi Kontena**: Gunakan [API Flask Ringkas](../../../examples/container-app/simple-flask-api) dan [Seni Bina Perkhidmatan Mikro](../../../examples/container-app/microservices) contoh menggunakan AZD
+5. **Penggunaan Aplikasi Kontena**: Gunakan [Simple Flask API](../../../examples/container-app/simple-flask-api) dan [Microservices Architecture](../../../examples/container-app/microservices) contoh menggunakan AZD
 
 #### Soalan Penilaian
 - Bagaimanakah anda mencipta templat Bicep tersuai untuk AZD?
 - Apakah amalan terbaik untuk menyusun kod infrastruktur?
 - Bagaimanakah anda mengendalikan kebergantungan sumber dalam templat?
-- Corak penggunaan apakah yang menyokong kemas kini tanpa masa henti?
+- Corak penggunaan manakah yang menyokong kemas kini tanpa masa henti?
 
 ---
 
@@ -160,7 +176,7 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 #### Objektif Pembelajaran
 - Mereka bentuk dan melaksanakan seni bina AI berbilang ejen
 - Mengatur penyelarasan dan komunikasi ejen
-- Menggunakan penyelesaian AI sedia produksi dengan pemantauan
+- Mengenal pasti kerja pelaksanaan dan pemantauan yang diperlukan sebelum produksi
 - Memahami pengkhususan ejen dan corak aliran kerja
 - Mengintegrasikan perkhidmatan mikro berbekas sebagai sebahagian daripada penyelesaian berbilang ejen
 
@@ -168,15 +184,16 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 - Corak seni bina berbilang ejen dan prinsip reka bentuk
 - Protokol komunikasi ejen dan aliran data
 - Strategi pengimbangan beban dan penskalaan untuk ejen AI
-- Pemantauan produksi untuk sistem berbilang ejen
+- Pemantauan produksi bagi sistem berbilang ejen
 - Komunikasi antara perkhidmatan dalam persekitaran berbekas
 
 #### Latihan Amali
-1. **Semakan Seni Bina Runcit**: Analisis pelan tindakan runcit dan kenal pasti komponen aplikasi yang perlu dilaksanakan sebelum penggunaan
-2. **Penyesuaian Ejen**: Ubah suai tingkah laku ejen Customer dan Inventory
-3. **Penskalaan Seni Bina**: Laksanakan pengimbangan beban dan penskalaan automatik
-4. **Pemantauan Produksi**: Sediakan pemantauan dan pemberitahuan yang menyeluruh
-5. **Integrasi Perkhidmatan Mikro**: Lanjutkan contoh [Seni Bina Perkhidmatan Mikro](../../../examples/container-app/microservices) untuk menyokong aliran kerja berasaskan ejen
+1. **Semakan Seni Bina Runcit**: Analisis pelan tindakan runcit dan kenal pasti komponen aplikasi yang mesti dilaksanakan sebelum penggunaan
+2. **Reka Bentuk Ejen**: Tentukan tingkah laku ejen Customer dan Inventory sebagai kerja pelaksanaan; kontena runcit tidak mengandungi kod ejen
+3. **Penskalaan Seni Bina**: Rangka ujian pengimbangan beban dan failover dan bukannya menganggap ujian tersebut telah disediakan
+4. **Pemantauan Produksi**: Tentukan keperluan pemantauan dan amaran; peruntukan Application Insights tidak melengkapkan aplikasi dengan instrumentasi
+5. **Integrasi Perkhidmatan Mikro**: Kembangkan contoh [Microservices Architecture](../../../examples/container-app/microservices) untuk menyokong aliran kerja berasaskan ejen
+6. **Ujian Asap Model Pilihan**: Semak [pemeriksa inferens sintetik](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) runcit selepas peruntukan diluluskan secara berasingan; keempat-empat penggunaan diperlukan dan inferens model bukan ujian ejen hujung ke hujung
 
 #### Soalan Penilaian
 - Bagaimanakah anda mereka bentuk corak komunikasi berbilang ejen yang berkesan?
@@ -187,18 +204,18 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 ---
 
 ### Bab 6: Pengesahan & Perancangan Sebelum Penggunaan (Minggu 8)
-**Tempoh**: 1 jam | **Kerumitan**: ⭐⭐
+**Tempoh**: 2-4 jam membaca; peruntukkan masa tambahan untuk makmal yang disesuaikan | **Kerumitan**: ⭐⭐
 
 #### Objektif Pembelajaran
-- Melaksanakan perancangan kapasiti dan pengesahan sumber yang menyeluruh
+- Melakukan perancangan kapasiti dan pengesahan sumber yang menyeluruh
 - Memilih SKU Azure yang optimum untuk keberkesanan kos
-- Melaksanakan semakan awal dan pengesahan automatik
+- Melaksanakan semakan awal automatik dan pengesahan
 - Merancang penggunaan dengan strategi pengoptimuman kos
 
 #### Konsep Utama untuk Dikuasai
 - Kuota sumber Azure dan had kapasiti
 - Kriteria pemilihan SKU dan pengoptimuman kos
-- Skrip pengesahan dan pengujian automatik
+- Skrip pengesahan dan ujian automatik
 - Perancangan penggunaan dan penilaian risiko
 
 #### Latihan Amali
@@ -210,8 +227,10 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 #### Soalan Penilaian
 - Bagaimanakah anda mengesahkan kapasiti Azure sebelum penggunaan?
 - Faktor apakah yang mempengaruhi keputusan pemilihan SKU?
-- Bagaimanakah anda mengautomatikkan pengesahan sebelum penggunaan?
+- Bagaimanakah anda mengautomasikan pengesahan sebelum penggunaan?
 - Strategi apakah yang membantu mengoptimumkan kos penggunaan?
+- Mengapakah pengesahan ARM dan kuota model yang tersedia boleh lulus walaupun perkhidmatan masih menolak peruntukan?
+- Apakah yang patut anda lakukan apabila Azure melaporkan sekatan peruntukan pada peringkat akaun dan bukannya kekurangan kapasiti?
 
 ---
 
@@ -219,10 +238,10 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 **Tempoh**: 1-1.5 jam | **Kerumitan**: ⭐⭐
 
 #### Objektif Pembelajaran
-- Membangunkan pendekatan penyahpepijatan sistematik untuk penggunaan AZD
+- Membangunkan pendekatan penyahpepijatan yang sistematik untuk penggunaan AZD
 - Menyelesaikan masalah penggunaan dan konfigurasi yang lazim
 - Menyahpepijat masalah khusus AI dan isu prestasi
-- Melaksanakan pemantauan dan pemberitahuan untuk pengesanan isu secara proaktif
+- Melaksanakan pemantauan dan amaran untuk mengesan masalah secara proaktif
 
 #### Konsep Utama untuk Dikuasai
 - Teknik diagnostik dan strategi pengelogan
@@ -231,10 +250,11 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 - Prosedur tindak balas insiden dan pemulihan
 
 #### Latihan Amali
-1. **Kemahiran Diagnostik**: Berlatih dengan penggunaan yang sengaja dirosakkan
+1. **Kemahiran Diagnostik**: Berlatih menggunakan penggunaan yang sengaja dirosakkan
 2. **Analisis Log**: Gunakan Azure Monitor dan Application Insights dengan berkesan
 3. **Penalaan Prestasi**: Optimumkan aplikasi yang berprestasi perlahan
 4. **Prosedur Pemulihan**: Laksanakan sandaran dan pemulihan bencana
+5. **Pengendalian Kegagalan yang Selamat**: Redaksikan diagnostik peribadi; hentikan proses dan hubungi sokongan Azure jika berlaku sekatan peruntukan di pihak perkhidmatan, bukannya menukar identiti, rantau atau API untuk memintasnya
 
 #### Soalan Penilaian
 - Apakah kegagalan penggunaan AZD yang paling lazim?
@@ -248,43 +268,43 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 **Tempoh**: 2-3 jam | **Kerumitan**: ⭐⭐⭐⭐
 
 #### Objektif Pembelajaran
-- Melaksanakan strategi penggunaan bertaraf perusahaan
+- Melaksanakan strategi penggunaan gred perusahaan
 - Mereka bentuk corak keselamatan dan rangka kerja pematuhan
 - Mewujudkan pemantauan, tadbir urus dan pengurusan kos
-- Mencipta saluran paip CI/CD yang boleh diskalakan dengan integrasi AZD
+- Mencipta saluran paip CI/CD dengan integrasi AZD
 - Menggunakan amalan terbaik untuk penggunaan aplikasi kontena produksi (keselamatan, pemantauan, kos, CI/CD)
 
 #### Konsep Utama untuk Dikuasai
 - Keperluan keselamatan dan pematuhan perusahaan
 - Rangka kerja tadbir urus dan pelaksanaan dasar
 - Pemantauan lanjutan dan pengurusan kos
-- CI/Integrasi CD dan saluran paip penggunaan automatik
-- Strategi penggunaan biru-hijau dan kenari untuk beban kerja berbekas
+- CI/CD serta integrasi dan saluran paip penggunaan automatik
+- Strategi penggunaan blue-green dan canary untuk beban kerja berbekas
 
 #### Latihan Amali
 1. **Keselamatan Perusahaan**: Laksanakan corak keselamatan yang menyeluruh
 2. **Rangka Kerja Tadbir Urus**: Sediakan Azure Policy dan pengurusan sumber
-3. **Pemantauan Lanjutan**: Cipta papan pemuka dan pemberitahuan automatik
+3. **Pemantauan Lanjutan**: Cipta papan pemuka dan amaran automatik
 4. **CI/Integrasi CD**: Bina saluran paip penggunaan automatik
-5. **Aplikasi Kontena Produksi**: Terapkan keselamatan, pemantauan dan pengoptimuman kos pada contoh [Seni Bina Perkhidmatan Mikro](../../../examples/container-app/microservices) tersebut
+5. **Aplikasi Kontena Pengeluaran**: Terapkan keselamatan, pemantauan dan pengoptimuman kos pada [Seni Bina Mikrop Perkhidmatan](../../../examples/container-app/microservices) contoh
 
 #### Soalan Penilaian
 - Bagaimanakah anda melaksanakan keselamatan perusahaan dalam penggunaan AZD?
-- Corak tadbir urus apakah yang memastikan pematuhan dan kawalan kos?
-- Bagaimanakah anda mereka bentuk pemantauan berskala untuk sistem produksi?
-- Corak CI/CD manakah yang paling sesuai dengan aliran kerja AZD?
+- Apakah corak tadbir urus yang memastikan pematuhan dan kawalan kos?
+- Bagaimanakah anda mereka bentuk pemantauan berskala untuk sistem pengeluaran?
+- Apakah corak CI/CD yang paling sesuai dengan aliran kerja AZD?
 
 #### Objektif Pembelajaran
 - Memahami asas dan konsep teras Azure Developer CLI
 - Berjaya memasang dan mengkonfigurasi azd dalam persekitaran pembangunan anda
 - Melengkapkan penggunaan pertama anda menggunakan templat sedia ada
-- Menavigasi struktur projek azd dan memahami komponen utama
+- Menelusuri struktur projek azd dan memahami komponen utamanya
 
 #### Konsep Utama untuk Dikuasai
 - Templat, persekitaran dan perkhidmatan
 - Struktur konfigurasi azure.yaml
 - Perintah asas azd (init, up, down, deploy)
-- Prinsip Infrastruktur sebagai Kod
+- Prinsip Infrastructure as Code
 - Pengesahan dan kebenaran Azure
 
 #### Latihan Amali
@@ -301,12 +321,12 @@ Selepas melengkapkan semua bahagian panduan kajian ini, anda akan dapat:
 
 **Latihan 1.2: Penggunaan Pertama**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Latihan 1.3: Analisis Struktur Projek**
@@ -322,12 +342,12 @@ Analyze the following components:
 1. Apakah tiga konsep teras seni bina azd?
 2. Apakah tujuan fail azure.yaml?
 3. Bagaimanakah persekitaran membantu mengurus sasaran penggunaan yang berbeza?
-4. Kaedah pengesahan apakah yang boleh digunakan dengan azd?
+4. Apakah kaedah pengesahan yang boleh digunakan dengan azd?
 5. Apakah yang berlaku apabila anda menjalankan `azd up` buat kali pertama?
 
 ---
 
-## Rangka Kerja Penjejakan Kemajuan dan Penilaian
+## Penjejakan Kemajuan dan Rangka Kerja Penilaian
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -362,18 +382,18 @@ Analyze the following components:
 4. Apakah implikasi keselamatan bagi kaedah pengesahan yang berbeza?
 5. Bagaimanakah anda mengurus rahsia dan data konfigurasi sensitif?
 
-### Modul 3: Penggunaan dan Penyediaan (Minggu 4)
+### Modul 3: Penggunaan dan Peruntukan (Minggu 4)
 
 #### Objektif Pembelajaran
 - Menguasai aliran kerja penggunaan dan amalan terbaik
-- Memahami Infrastruktur sebagai Kod dengan templat Bicep
+- Memahami Infrastructure as Code menggunakan templat Bicep
 - Melaksanakan seni bina berbilang perkhidmatan yang kompleks
 - Mengoptimumkan prestasi dan kebolehpercayaan penggunaan
 
 #### Konsep Utama untuk Dikuasai
 - Struktur dan modul templat Bicep
-- Kebergantungan dan turutan sumber
-- Strategi penggunaan (biru-hijau, kemas kini beransur-ansur)
+- Kebergantungan dan susunan sumber
+- Strategi penggunaan (blue-green, kemas kini berperingkat)
 - Penggunaan berbilang rantau
 - Migrasi pangkalan data dan pengurusan data
 
@@ -411,15 +431,15 @@ Analyze the following components:
 
 #### Soalan Penilaian Kendiri
 1. Apakah kelebihan menggunakan Bicep berbanding templat ARM?
-2. Bagaimanakah anda mengendalikan migrasi pangkalan data dalam pelaksanaan azd?
-3. Apakah strategi yang boleh digunakan untuk pelaksanaan tanpa masa henti?
+2. Bagaimanakah anda mengendalikan migrasi pangkalan data dalam penggunaan azd?
+3. Apakah strategi yang tersedia untuk penggunaan tanpa masa henti?
 4. Bagaimanakah anda mengurus kebergantungan antara perkhidmatan?
-5. Apakah yang perlu dipertimbangkan untuk pelaksanaan berbilang rantau?
+5. Apakah pertimbangan untuk penggunaan berbilang rantau?
 
-### Modul 4: Pengesahan Sebelum Pelaksanaan (Minggu 5)
+### Modul 4: Pengesahan Sebelum Penggunaan (Minggu 5)
 
 #### Objektif Pembelajaran
-- Melaksanakan pemeriksaan menyeluruh sebelum pelaksanaan
+- Melaksanakan pemeriksaan menyeluruh sebelum penggunaan
 - Menguasai perancangan kapasiti dan pengesahan sumber
 - Memahami pemilihan SKU dan pengoptimuman kos
 - Membina saluran pengesahan automatik
@@ -427,8 +447,8 @@ Analyze the following components:
 #### Konsep Utama untuk Dikuasai
 - Kuota dan had sumber Azure
 - Kriteria pemilihan SKU dan implikasi kos
-- Skrip dan alat pengesahan automatik
-- Metodologi perancangan kapasiti
+- Skrip dan alatan pengesahan automatik
+- Kaedah perancangan kapasiti
 - Ujian dan pengoptimuman prestasi
 
 #### Latihan Amali
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Latihan 4.2: Pengesahan Pra-penerbangan**
+**Latihan 4.2: Pengesahan Sebelum Pelancaran**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -465,22 +485,22 @@ Analyze the following components:
 
 #### Soalan Penilaian Kendiri
 1. Apakah faktor yang patut mempengaruhi keputusan pemilihan SKU?
-2. Bagaimanakah anda mengesahkan ketersediaan sumber Azure sebelum pelaksanaan?
-3. Apakah komponen utama sistem pemeriksaan pra-penerbangan?
-4. Bagaimanakah anda menganggarkan dan mengawal kos pelaksanaan?
-5. Pemantauan apakah yang penting untuk perancangan kapasiti?
+2. Bagaimanakah anda mengesahkan ketersediaan sumber Azure sebelum penggunaan?
+3. Apakah komponen utama sistem pemeriksaan sebelum pelancaran?
+4. Bagaimanakah anda menganggarkan dan mengawal kos penggunaan?
+5. Apakah pemantauan yang penting untuk perancangan kapasiti?
 
 ### Modul 5: Penyelesaian Masalah dan Penyahpepijatan (Minggu 6)
 
 #### Objektif Pembelajaran
-- Menguasai metodologi penyelesaian masalah yang sistematik
-- Membangunkan kepakaran dalam penyahpepijatan isu pelaksanaan yang rumit
+- Menguasai kaedah penyelesaian masalah yang sistematik
+- Membangunkan kepakaran dalam penyahpepijatan isu penggunaan yang kompleks
 - Melaksanakan pemantauan dan pemberitahuan yang menyeluruh
 - Membina prosedur tindak balas insiden dan pemulihan
 
 #### Konsep Utama untuk Dikuasai
-- Corak kegagalan pelaksanaan yang lazim
-- Teknik analisis dan korelasi log
+- Corak kegagalan penggunaan yang lazim
+- Teknik analisis dan perkaitan log
 - Pemantauan dan pengoptimuman prestasi
 - Pengesanan dan tindak balas insiden keselamatan
 - Pemulihan bencana dan kesinambungan perniagaan
@@ -518,17 +538,17 @@ Analyze the following components:
 ```
 
 #### Soalan Penilaian Kendiri
-1. Apakah pendekatan sistematik untuk menyelesaikan masalah pelaksanaan azd?
+1. Apakah pendekatan sistematik untuk menyelesaikan masalah penggunaan azd?
 2. Bagaimanakah anda mengaitkan log merentas berbilang perkhidmatan dan sumber?
-3. Metrik pemantauan apakah yang paling penting untuk mengesan masalah lebih awal?
+3. Metrik pemantauan manakah yang paling penting untuk mengesan masalah lebih awal?
 4. Bagaimanakah anda melaksanakan prosedur pemulihan bencana yang berkesan?
 5. Apakah komponen utama pelan tindak balas insiden?
 
 ### Modul 6: Topik Lanjutan dan Amalan Terbaik (Minggu 7-8)
 
 #### Objektif Pembelajaran
-- Melaksanakan corak pelaksanaan bertaraf perusahaan
-- Menguasai integrasi CI/CD serta automasi
+- Melaksanakan corak penggunaan bertaraf perusahaan
+- Menguasai integrasi CI/CD dan automasi
 - Membangunkan templat tersuai dan menyumbang kepada komuniti
 - Memahami keperluan keselamatan dan pematuhan lanjutan
 
@@ -573,85 +593,85 @@ Analyze the following components:
 
 #### Soalan Penilaian Kendiri
 1. Bagaimanakah anda mengintegrasikan azd ke dalam aliran kerja CI/CD sedia ada?
-2. Apakah pertimbangan utama dalam pembangunan templat tersuai?
-3. Bagaimanakah anda melaksanakan tadbir urus dan pematuhan dalam pelaksanaan azd?
-4. Apakah amalan terbaik untuk pelaksanaan berskala perusahaan?
+2. Apakah pertimbangan utama untuk pembangunan templat tersuai?
+3. Bagaimanakah anda melaksanakan tadbir urus dan pematuhan dalam penggunaan azd?
+4. Apakah amalan terbaik untuk penggunaan berskala perusahaan?
 5. Bagaimanakah anda menyumbang dengan berkesan kepada komuniti azd?
 
 ## Projek Praktikal
 
 ### Projek 1: Laman Web Portfolio Peribadi
-**Tahap Kesukaran**: Pemula  
+**Tahap Kerumitan**: Pemula  
 **Tempoh**: 1-2 minggu
 
-Bina dan laksanakan laman web portfolio peribadi menggunakan:
+Bina dan gunakan laman web portfolio peribadi menggunakan:
 - Pengehosan laman web statik pada Azure Storage
 - Konfigurasi domain tersuai
 - Integrasi CDN untuk prestasi global
-- Saluran paip pelaksanaan automatik
+- Saluran paip penggunaan automatik
 
-**Hasil Kerja**:
-- Laman web berfungsi yang dilaksanakan pada Azure
-- Templat azd tersuai untuk pelaksanaan portfolio
-- Dokumentasi proses pelaksanaan
-- Analisis kos dan saranan pengoptimuman
+**Hasil Serahan**:
+- Laman web berfungsi yang digunakan pada Azure
+- Templat azd tersuai untuk penggunaan portfolio
+- Dokumentasi proses penggunaan
+- Analisis kos dan cadangan pengoptimuman
 
 ### Projek 2: Aplikasi Pengurusan Tugasan
-**Tahap Kesukaran**: Pertengahan  
+**Tahap Kerumitan**: Pertengahan  
 **Tempoh**: 2-3 minggu
 
 Cipta aplikasi pengurusan tugasan tindanan penuh dengan:
-- Bahagian hadapan React yang dilaksanakan pada App Service
+- Bahagian hadapan React yang digunakan ke App Service
 - Bahagian belakang API Node.js dengan pengesahan
 - Pangkalan data PostgreSQL dengan migrasi
 - Pemantauan Application Insights
 
-**Hasil Kerja**:
+**Hasil Serahan**:
 - Aplikasi lengkap dengan pengesahan pengguna
 - Skema pangkalan data dan skrip migrasi
 - Papan pemuka pemantauan dan peraturan pemberitahuan
-- Konfigurasi pelaksanaan berbilang persekitaran
+- Konfigurasi penggunaan berbilang persekitaran
 
-### Projek 3: Platform E-dagang Mikroperkhidmatan
-**Tahap Kesukaran**: Lanjutan  
+### Projek 3: Platform E-dagang Mikrop Perkhidmatan
+**Tahap Kerumitan**: Lanjutan  
 **Tempoh**: 4-6 minggu
 
-Reka bentuk dan laksanakan platform e-dagang berasaskan mikroperkhidmatan:
+Reka bentuk dan laksanakan platform e-dagang berasaskan mikrop perkhidmatan:
 - Berbilang perkhidmatan API (katalog, pesanan, pembayaran, pengguna)
 - Integrasi baris gilir mesej dengan Service Bus
 - Cache Redis untuk pengoptimuman prestasi
 - Pengelogan dan pemantauan menyeluruh
 
-**Contoh Rujukan**: Lihat [Seni Bina Mikroperkhidmatan](../../../examples/container-app/microservices) untuk contoh pembelajaran dua perkhidmatan dan panduan pelaksanaan. Baris gilir, kegigihan data, pengesahan, pemprosesan pembayaran dan pengukuhan untuk pengeluaran ialah kerja projek yang berasingan.
+**Contoh Rujukan**: Lihat [Seni Bina Mikrop Perkhidmatan](../../../examples/container-app/microservices) untuk contoh pembelajaran dua perkhidmatan dan panduan penggunaan. Baris gilir, penyimpanan berterusan, pengesahan, pemprosesan pembayaran dan pengukuhan untuk pengeluaran ialah kerja projek yang berasingan.
 
-**Hasil Kerja**:
-- Seni bina mikroperkhidmatan lengkap
+**Hasil Serahan**:
+- Seni bina mikrop perkhidmatan yang lengkap
 - Corak komunikasi antara perkhidmatan
 - Ujian dan pengoptimuman prestasi
-- Pelaksanaan keselamatan yang sedia untuk pengeluaran
+- Pelaksanaan keselamatan sedia untuk pengeluaran
 
 ## Penilaian dan Pensijilan
 
-### Semakan Pengetahuan
+### Ujian Pengetahuan
 
-Selesaikan penilaian ini selepas setiap modul:
+Lengkapkan penilaian ini selepas setiap modul:
 
 **Penilaian Modul 1**: Konsep asas dan pemasangan
 - Soalan aneka pilihan tentang konsep teras
 - Tugasan pemasangan dan konfigurasi praktikal
-- Latihan pelaksanaan mudah
+- Latihan penggunaan mudah
 
 **Penilaian Modul 2**: Konfigurasi dan persekitaran
 - Senario pengurusan persekitaran
 - Latihan penyelesaian masalah konfigurasi
 - Pelaksanaan konfigurasi keselamatan
 
-**Penilaian Modul 3**: Pelaksanaan dan peruntukan
+**Penilaian Modul 3**: Penggunaan dan peruntukan
 - Cabaran reka bentuk infrastruktur
-- Senario pelaksanaan berbilang perkhidmatan
+- Senario penggunaan berbilang perkhidmatan
 - Latihan pengoptimuman prestasi
 
-**Penilaian Modul 4**: Pengesahan sebelum pelaksanaan
+**Penilaian Modul 4**: Pengesahan sebelum penggunaan
 - Kajian kes perancangan kapasiti
 - Senario pengoptimuman kos
 - Pelaksanaan saluran paip pengesahan
@@ -666,17 +686,17 @@ Selesaikan penilaian ini selepas setiap modul:
 - Pembangunan templat tersuai
 - Senario seni bina perusahaan
 
-### Projek Batu Penjuru Akhir
+### Projek Kemuncak Akhir
 
 Reka bentuk dan laksanakan penyelesaian lengkap yang menunjukkan penguasaan semua konsep:
 
 **Keperluan**:
 - Seni bina aplikasi berbilang tingkat
-- Berbilang persekitaran pelaksanaan
+- Berbilang persekitaran penggunaan
 - Pemantauan dan pemberitahuan menyeluruh
 - Pelaksanaan keselamatan dan pematuhan
 - Pengoptimuman kos dan penalaan prestasi
-- Dokumentasi dan runbook lengkap
+- Dokumentasi dan buku panduan operasi yang lengkap
 
 **Kriteria Penilaian**:
 - Kualiti pelaksanaan teknikal
@@ -705,158 +725,158 @@ Reka bentuk dan laksanakan penyelesaian lengkap yang menunjukkan penguasaan semu
 ### Alat Tambahan
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Pek Sambungan Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Saranan Jadual Pembelajaran
+## Cadangan Jadual Pembelajaran
 
 ### Pembelajaran Sepenuh Masa (8 minggu)
-- **Minggu 1-2**: Modul 1-2 (Pengenalan, Konfigurasi)
-- **Minggu 3-4**: Modul 3-4 (Pelaksanaan, Pra-pelaksanaan)
+- **Minggu 1-2**: Modul 1-2 (Bermula, Konfigurasi)
+- **Minggu 3-4**: Modul 3-4 (Penggunaan, Sebelum penggunaan)
 - **Minggu 5-6**: Modul 5-6 (Penyelesaian Masalah, Topik Lanjutan)
 - **Minggu 7-8**: Projek Praktikal dan Penilaian Akhir
 
 ### Pembelajaran Separuh Masa (16 minggu)
-- **Minggu 1-4**: Modul 1 (Pengenalan)
+- **Minggu 1-4**: Modul 1 (Bermula)
 - **Minggu 5-7**: Modul 2 (Konfigurasi dan Persekitaran)
-- **Minggu 8-10**: Modul 3 (Pelaksanaan dan Peruntukan)
-- **Minggu 11-12**: Modul 4 (Pengesahan Sebelum Pelaksanaan)
+- **Minggu 8-10**: Modul 3 (Penggunaan dan Peruntukan)
+- **Minggu 11-12**: Modul 4 (Pengesahan Sebelum Penggunaan)
 - **Minggu 13-14**: Modul 5 (Penyelesaian Masalah dan Penyahpepijatan)
 - **Minggu 15-16**: Modul 6 (Topik Lanjutan dan Penilaian)
 
 ---
 
-## Rangka Kerja Penjejakan Kemajuan dan Penilaian
+## Penjejakan Kemajuan dan Rangka Kerja Penilaian
 
 ### Senarai Semak Penyelesaian Bab
 
-Jejaki kemajuan anda dalam setiap bab menggunakan hasil yang boleh diukur ini:
+Jejaki kemajuan anda bagi setiap bab dengan hasil yang boleh diukur ini:
 
-#### 📚 Bab 1: Asas & Permulaan Pantas
+#### 📚 Bab 1: Asas dan Mula Pantas
 - [ ] **Pemasangan Selesai**: AZD dipasang dan disahkan pada platform anda
-- [ ] **Pelaksanaan Pertama**: Templat todo-nodejs-mongo berjaya dilaksanakan
+- [ ] **Penggunaan Pertama**: Templat todo-nodejs-mongo berjaya digunakan
 - [ ] **Persediaan Persekitaran**: Pemboleh ubah persekitaran pertama dikonfigurasikan
-- [ ] **Navigasi Sumber**: Meneroka sumber yang dilaksanakan dalam Azure Portal
+- [ ] **Penerokaan Sumber**: Meneroka sumber yang digunakan dalam Azure Portal
 - [ ] **Penguasaan Perintah**: Mahir menggunakan perintah AZD asas
 
 #### 🤖 Bab 2: Pembangunan Berteraskan AI  
-- [ ] **Pelaksanaan Templat AI**: azure-search-openai-demo berjaya dilaksanakan
+- [ ] **Penggunaan Templat AI**: azure-search-openai-demo berjaya digunakan
 - [ ] **Pelaksanaan RAG**: Pengindeksan dan pengambilan dokumen dikonfigurasikan
-- [ ] **Konfigurasi Model**: Menyediakan berbilang model AI untuk tujuan yang berbeza
+- [ ] **Konfigurasi Model**: Menyediakan berbilang model AI dengan tujuan yang berbeza
 - [ ] **Pemantauan AI**: Application Insights dilaksanakan untuk beban kerja AI
 - [ ] **Pengoptimuman Prestasi**: Prestasi aplikasi AI ditala
 
-#### ⚙️ Bab 3: Konfigurasi & Pengesahan
+#### ⚙️ Bab 3: Konfigurasi dan Pengesahan
 - [ ] **Persediaan Berbilang Persekitaran**: Persekitaran dev, staging dan prod dikonfigurasikan
 - [ ] **Pelaksanaan Keselamatan**: Pengesahan identiti terurus disediakan
-- [ ] **Pengurusan Rahsia**: Azure Key Vault disepadukan untuk data sensitif
+- [ ] **Pengurusan Rahsia**: Azure Key Vault diintegrasikan untuk data sensitif
 - [ ] **Pengurusan Parameter**: Konfigurasi khusus persekitaran diwujudkan
-- [ ] **Penguasaan Pengesahan**: Corak capaian selamat dilaksanakan
+- [ ] **Penguasaan Pengesahan**: Corak akses selamat dilaksanakan
 
-#### 🏗️ Bab 4: Infrastruktur sebagai Kod & Pelaksanaan
+#### 🏗️ Bab 4: Infrastructure as Code dan Penggunaan
 - [ ] **Penciptaan Templat Tersuai**: Templat aplikasi berbilang perkhidmatan dibina
-- [ ] **Penguasaan Bicep**: Komponen infrastruktur modular dan boleh guna semula diwujudkan
-- [ ] **Automasi Pelaksanaan**: Cangkuk sebelum pelaksanaan/selepas pelaksanaan dilaksanakan
-- [ ] **Reka Bentuk Seni Bina**: Seni bina mikroperkhidmatan kompleks dilaksanakan
+- [ ] **Penguasaan Bicep**: Komponen infrastruktur modular dan boleh digunakan semula diwujudkan
+- [ ] **Automasi Penggunaan**: Cangkuk sebelum/dan selepas penggunaan dilaksanakan
+- [ ] **Reka Bentuk Seni Bina**: Seni bina mikrop perkhidmatan yang kompleks digunakan
 - [ ] **Pengoptimuman Templat**: Templat dioptimumkan untuk prestasi dan kos
 
 #### 🎯 Bab 5: Penyelesaian AI Berbilang Ejen
 - [ ] **Semakan Seni Bina Peruncitan**: Komponen aplikasi yang tiada dikenal pasti dan pelaksanaan serta pengesahannya dirancang
 - [ ] **Penyesuaian Ejen**: Tingkah laku ejen Customer dan Inventory diubah suai
 - [ ] **Penskalaan Seni Bina**: Pengimbangan beban dan penskalaan automatik dilaksanakan
-- [ ] **Pemantauan Pengeluaran**: Pemantauan dan pemberitahuan menyeluruh disediakan
+- [ ] **Pemantauan Pengeluaran**: Pemantauan menyeluruh dan pemberitahuan disediakan
 - [ ] **Penalaan Prestasi**: Prestasi sistem berbilang ejen dioptimumkan
 
-#### 🔍 Bab 6: Pengesahan dan Perancangan Sebelum Pelaksanaan
-- [ ] **Analisis Kapasiti**: Keperluan sumber untuk aplikasi dianalisis
-- [ ] **Pengoptimuman SKU**: Peringkat perkhidmatan yang menjimatkan kos dipilih
-- [ ] **Automasi Pengesahan**: Skrip pemeriksaan sebelum pelaksanaan dilaksanakan
-- [ ] **Perancangan Kos**: Anggaran kos pelaksanaan dan belanjawan disediakan
-- [ ] **Penilaian Risiko**: Risiko pelaksanaan dikenal pasti dan dikurangkan
+#### 🔍 Bab 6: Pengesahan dan Perancangan Sebelum Penggunaan
+- [ ] **Analisis Kapasiti**: Menganalisis keperluan sumber untuk aplikasi
+- [ ] **Pengoptimuman SKU**: Memilih peringkat perkhidmatan yang menjimatkan kos
+- [ ] **Automasi Pengesahan**: Melaksanakan skrip semakan sebelum penggunaan
+- [ ] **Perancangan Kos**: Menyediakan anggaran kos penggunaan dan belanjawan
+- [ ] **Penilaian Risiko**: Mengenal pasti dan mengurangkan risiko penggunaan
 
 #### 🚨 Bab 7: Penyelesaian Masalah & Penyahpepijatan
-- [ ] **Kemahiran Diagnostik**: Pelaksanaan yang sengaja dirosakkan berjaya dinyahpepijat
-- [ ] **Analisis Log**: Azure Monitor dan Application Insights digunakan dengan berkesan
-- [ ] **Penalaan Prestasi**: Aplikasi berprestasi perlahan dioptimumkan
-- [ ] **Prosedur Pemulihan**: Sandaran dan pemulihan bencana dilaksanakan
-- [ ] **Persediaan Pemantauan**: Pemantauan proaktif dan pemberitahuan diwujudkan
+- [ ] **Kemahiran Diagnostik**: Berjaya menyahpepijat penggunaan yang sengaja dirosakkan
+- [ ] **Analisis Log**: Menggunakan Azure Monitor dan Application Insights dengan berkesan
+- [ ] **Penalaan Prestasi**: Mengoptimumkan aplikasi yang berprestasi perlahan
+- [ ] **Prosedur Pemulihan**: Melaksanakan sandaran dan pemulihan bencana
+- [ ] **Persediaan Pemantauan**: Menyediakan pemantauan dan pemberitahuan proaktif
 
-#### 🏢 Bab 8: Corak Pengeluaran & Perusahaan
-- [ ] **Keselamatan Perusahaan**: Corak keselamatan menyeluruh dilaksanakan
-- [ ] **Rangka Kerja Tadbir Urus**: Azure Policy dan pengurusan sumber disediakan
-- [ ] **Pemantauan Lanjutan**: Papan pemuka dan pemberitahuan automatik diwujudkan
-- [ ] **CI/Integrasi CD**: Saluran paip pelaksanaan automatik dibina
-- [ ] **Pelaksanaan Pematuhan**: Keperluan pematuhan perusahaan dipenuhi
+#### 🏢 Bab 8: Corak Produksi & Perusahaan
+- [ ] **Keselamatan Perusahaan**: Melaksanakan corak keselamatan yang komprehensif
+- [ ] **Rangka Kerja Tadbir Urus**: Menyediakan Azure Policy dan pengurusan sumber
+- [ ] **Pemantauan Lanjutan**: Menyediakan papan pemuka dan pemberitahuan automatik
+- [ ] **CI/Integrasi CD**: Membina saluran paip penggunaan automatik
+- [ ] **Pelaksanaan Pematuhan**: Memenuhi keperluan pematuhan perusahaan
 
 ### Garis Masa Pembelajaran dan Pencapaian
 
 #### Minggu 1-2: Membina Asas
-- **Pencapaian**: Melaksanakan aplikasi AI pertama menggunakan AZD
-- **Pengesahan**: Aplikasi berfungsi dan boleh dicapai melalui URL awam
-- **Kemahiran**: Aliran kerja AZD asas dan integrasi perkhidmatan AI
+- **Pencapaian**: Menggunakan aplikasi AI pertama menggunakan AZD
+- **Pengesahan**: Aplikasi berfungsi yang boleh diakses melalui URL awam
+- **Kemahiran**: Aliran kerja asas AZD dan integrasi perkhidmatan AI
 
-#### Minggu 3-4: Menguasai Konfigurasi
-- **Pencapaian**: Pelaksanaan berbilang persekitaran dengan pengesahan selamat
-- **Pengesahan**: Aplikasi yang sama dilaksanakan pada dev/staging/prod
+#### Minggu 3-4: Penguasaan Konfigurasi
+- **Pencapaian**: Penggunaan berbilang persekitaran dengan pengesahan selamat
+- **Pengesahan**: Aplikasi yang sama digunakan dalam persekitaran pembangunan/pementasan/produksi
 - **Kemahiran**: Pengurusan persekitaran dan pelaksanaan keselamatan
 
 #### Minggu 5-6: Kepakaran Infrastruktur
-- **Pencapaian**: Templat tersuai untuk aplikasi berbilang perkhidmatan yang kompleks
-- **Pengesahan**: Templat boleh guna semula dilaksanakan oleh ahli pasukan lain
+- **Pencapaian**: Templat tersuai untuk aplikasi kompleks yang menggunakan berbilang perkhidmatan
+- **Pengesahan**: Templat boleh guna semula yang digunakan oleh ahli pasukan lain
 - **Kemahiran**: Penguasaan Bicep dan automasi infrastruktur
 
 #### Minggu 7-8: Pelaksanaan AI Lanjutan
-- **Pencapaian**: Penyelesaian AI berbilang ejen yang sedia untuk pengeluaran
-- **Pengesahan**: Sistem mengendalikan beban dunia sebenar dengan pemantauan
+- **Pencapaian**: Penyelesaian AI berbilang ejen yang sedia untuk produksi
+- **Pengesahan**: Sistem yang mengendalikan beban dunia sebenar dengan pemantauan
 - **Kemahiran**: Orkestrasi berbilang ejen dan pengoptimuman prestasi
 
-#### Minggu 9-10: Kesediaan Pengeluaran
-- **Pencapaian**: Pelaksanaan bertaraf perusahaan dengan pematuhan penuh
+#### Minggu 9-10: Kesediaan Produksi
+- **Pencapaian**: Penggunaan bertaraf perusahaan dengan pematuhan penuh
 - **Pengesahan**: Lulus semakan keselamatan dan audit pengoptimuman kos
-- **Kemahiran**: Tadbir urus, pemantauan dan CI/Integrasi CD
+- **Kemahiran**: Tadbir urus, pemantauan dan CI/integrasi CD
 
 ### Penilaian dan Pensijilan
 
 #### Kaedah Pengesahan Pengetahuan
-1. **Pelaksanaan Praktikal**: Aplikasi berfungsi untuk setiap bab
+1. **Penggunaan Praktikal**: Aplikasi berfungsi untuk setiap bab
 2. **Semakan Kod**: Penilaian kualiti templat dan konfigurasi
-3. **Penyelesaian Masalah**: Senario penyelesaian masalah dan penyelesaian
-4. **Pengajaran Rakan Sebaya**: Terangkan konsep kepada pelajar lain
-5. **Sumbangan Komuniti**: Kongsi templat atau penambahbaikan
+3. **Penyelesaian Masalah**: Senario penyelesaian masalah dan penyelesaiannya
+4. **Pengajaran Rakan Sebaya**: Menerangkan konsep kepada pelajar lain
+5. **Sumbangan Komuniti**: Berkongsi templat atau penambahbaikan
 
 #### Hasil Pembangunan Profesional
-- **Projek Portfolio**: Latihan pelaksanaan pembelajaran dan seni bina; kesediaan untuk pengeluaran memerlukan pelaksanaan dan semakan yang berasingan
-- **Kemahiran Teknikal**: Kepakaran AZD dan pelaksanaan AI mengikut piawaian industri
+- **Projek Portfolio**: Penggunaan pembelajaran dan latihan seni bina; kesediaan produksi memerlukan pelaksanaan dan semakan yang berasingan
+- **Kemahiran Teknikal**: Kepakaran AZD dan penggunaan AI yang mematuhi piawaian industri
 - **Keupayaan Menyelesaikan Masalah**: Penyelesaian masalah dan pengoptimuman secara kendiri
 - **Pengiktirafan Komuniti**: Penyertaan aktif dalam komuniti pembangun Azure
 - **Kemajuan Kerjaya**: Kemahiran yang boleh digunakan secara langsung dalam peranan awan dan AI
 
 #### Metrik Kejayaan
-- **Kadar Kejayaan Pelaksanaan**: >95% pelaksanaan berjaya
+- **Kadar Kejayaan Penggunaan**: >95% penggunaan berjaya
 - **Masa Penyelesaian Masalah**: <30 minit untuk isu lazim
-- **Pengoptimuman Prestasi**: Penambahbaikan kos dan prestasi yang boleh ditunjukkan
-- **Semakan Keselamatan**: Dokumentasikan kawalan dan jurang yang masih ada berdasarkan keperluan organisasi anda; penyelesaian kursus tidak mengesahkan pematuhan
-- **Pemindahan Pengetahuan**: Keupayaan untuk membimbing pembangun lain
+- **Pengoptimuman Prestasi**: Penambahbaikan kos dan prestasi yang boleh dibuktikan
+- **Semakan Keselamatan**: Dokumentasikan kawalan dan jurang yang masih ada berbanding keperluan organisasi anda; tamat kursus tidak mengesahkan pematuhan
+- **Pemindahan Pengetahuan**: Keupayaan membimbing pembangun lain
 
 ### Pembelajaran Berterusan dan Penglibatan Komuniti
 
-#### Kekal Terkini
+#### Sentiasa Ikuti Perkembangan
 - **Kemas Kini Azure**: Ikuti nota keluaran Azure Developer CLI
 - **Acara Komuniti**: Sertai acara pembangun Azure dan AI
-- **Dokumentasi**: Sumbang kepada dokumentasi dan contoh komuniti
-- **Gelung Maklum Balas**: Berikan maklum balas tentang kandungan kursus dan perkhidmatan Azure
+- **Dokumentasi**: Menyumbang kepada dokumentasi dan contoh komuniti
+- **Maklum Balas**: Berikan maklum balas tentang kandungan kursus dan perkhidmatan Azure
 
 #### Pembangunan Kerjaya
 - **Rangkaian Profesional**: Berhubung dengan pakar Azure dan AI
-- **Peluang Ceramah**: Bentangkan pembelajaran di persidangan atau perjumpaan
-- **Sumbangan Sumber Terbuka**: Sumbang kepada templat dan alat AZD
-- **Pementoran**: Bimbing pembangun lain dalam perjalanan pembelajaran AZD mereka
+- **Peluang Berucap**: Bentangkan perkara yang dipelajari di persidangan atau pertemuan komuniti
+- **Sumbangan Sumber Terbuka**: Menyumbang kepada templat dan alatan AZD
+- **Pementoran**: Membimbing pembangun lain dalam perjalanan pembelajaran AZD mereka
 
 ---
 
 **Navigasi Bab:**
 - **📚 Laman Utama Kursus**: [AZD untuk Pemula](../README.md)
 - **📖 Mula Belajar**: [Bab 1: Asas & Mula Pantas](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Penjejakan Kemajuan**: Jejaki kemajuan anda melalui sistem pembelajaran komprehensif 8 bab
+- **🎯 Penjejakan Kemajuan**: Jejaki kemajuan anda dalam sistem pembelajaran komprehensif 8 bab ini
 - **🤝 Komuniti**: [Azure Discord](https://discord.gg/microsoft-azure) untuk sokongan dan perbincangan
 
 **Penjejakan Kemajuan Pembelajaran**: Gunakan panduan berstruktur ini untuk menguasai Azure Developer CLI melalui pembelajaran praktikal berperingkat dengan hasil yang boleh diukur serta manfaat pembangunan profesional.

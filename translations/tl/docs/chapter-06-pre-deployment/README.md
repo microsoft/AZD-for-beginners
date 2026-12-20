@@ -1,23 +1,26 @@
-# Kabanata 6: Plano at Beripikasyon Bago ang Pag-deploy
+# Kabanata 6: Pagpaplano at Pagpapatunay Bago ang Deployment
 
-**📚 Kurso**: [AZD Para sa mga Baguhan](../../README.md) | **⏱️ Tagal**: 2-4 na oras ng pagbabasa; karagdagang oras para sa mga naangkop na lab | **⭐ Kahirapan**: Intermediate–Advanced
+**📚 Kurso**: [AZD Para sa mga Baguhan](../../README.md) | **⏱️ Tagal**: 2–4 na oras ng pagbabasa; dagdag na oras para sa mga inangkop na lab | **⭐ Antas ng Kahirapan**: Katamtaman–Masulong
 
 ---
 
 ## Pangkalahatang-ideya
 
-Sinasaklaw ng kabanatang ito ang mahahalagang hakbang sa pagpaplano at beripikasyon bago i-deploy ang iyong aplikasyon. Matutunan kung paano maiwasan ang magagastos na pagkakamali sa tamang pagpaplano ng kapasidad, pagpili ng SKU, at mga preflight check.
+Saklaw ng kabanatang ito ang mahahalagang hakbang sa pagpaplano at pagpapatunay bago i-deploy ang iyong application. Alamin kung paano maiwasan ang magastos na pagkakamali sa pamamagitan ng wastong pagpaplano ng kapasidad, pagpili ng SKU, at mga pagsusuri bago ang deployment.
 
-> Sinuri ang gabay sa utos laban sa inilabas na `azd 1.37.2` reperensya. Hindi isinagawa ang mga pag-deploy sa cloud. Ang mas mahahabang aralin ay naglalaman ng mga ilustratibong bahagi, hindi kumpletong mga lokal na proyekto ng pag-deploy.
+> **Saklaw ng pagsusuri:** Sinuri ang gabay sa mga command ng kabanata batay sa `azd 1.37.2`
+> noong Nobyembre. Ang hiwalay na [pagpapatunay ng sample noong Disyembre](../../examples/VALIDATION.md)
+> ay gumagamit ng `azd 1.40.2` at nagpapakita na ang mga preview at quota ay hindi reserbasyon ng kapasidad
+> Hindi kumpletong mga deployment project ang mas mahahabang bahagi ng aralin.
 
-## Mga Layunin ng Pagkatuto
+## Mga Layunin sa Pag-aaral
 
-Sa pagkumpleto ng kabanatang ito, ikaw ay:
-- Gagawa ng mga preflight check bago ang pag-deploy
-- Magpaplano ng kapasidad at magtataya ng mga pangangailangan sa resources
-- Pipili ng angkop na mga SKU para sa optimisasyon ng gastos
-- Magkokonpigura ng Application Insights para sa pagmamanman
-- Mauunawaan ang mga pattern ng koordinasyon ng multi-agent at ang kanilang mga pangangailangan sa pag-deploy
+Pagkatapos makumpleto ang kabanatang ito, magagawa mong:
+- Magpatakbo ng mga pagsusuri bago ang deployment
+- Magplano ng kapasidad at tantiyahin ang mga kinakailangang resource
+- Pumili ng mga angkop na SKU para ma-optimize ang gastos
+- I-configure ang Application Insights para sa monitoring
+- Unawain ang mga pattern ng koordinasyon ng maraming agent at ang mga kinakailangan sa deployment ng mga ito
 
 ---
 
@@ -25,15 +28,15 @@ Sa pagkumpleto ng kabanatang ito, ikaw ay:
 
 | # | Aralin | Paglalarawan | Oras |
 |---|--------|-------------|------|
-| 1 | [Mga Preflight Check](preflight-checks.md) | Beripikahin ang konfigurasyon bago ang pag-deploy | 15 min |
-| 2 | [Pagpaplano ng Kapasidad](capacity-planning.md) | Tayahin ang mga pangangailangan sa resources | 20 min |
-| 3 | [Pagpili ng SKU](sku-selection.md) | Pumili ng angkop na mga antas ng presyo | 15 min |
-| 4 | [Application Insights](application-insights.md) | I-configure ang pagmamanman | 20 min |
-| 5 | [Mga Pattern ng Koordinasyon](coordination-patterns.md) | Advanced na disenyo ng multi-agent orchestration | 60-75 min |
+| 1 | [Mga Pagsusuri Bago ang Deployment](preflight-checks.md) | Patunayan ang configuration bago ang deployment | 15 minuto |
+| 2 | [Pagpaplano ng Kapasidad](capacity-planning.md) | Tantiyahin ang mga kinakailangang resource | 20 minuto |
+| 3 | [Pagpili ng SKU](sku-selection.md) | Pumili ng mga angkop na antas ng presyo | 15 minuto |
+| 4 | [Application Insights](application-insights.md) | I-configure ang monitoring | 20 minuto |
+| 5 | [Mga Pattern ng Koordinasyon](coordination-patterns.md) | Masulong na disenyo ng orkestrasyon ng maraming agent | 60–75 minuto |
 
 ---
 
-## 🚀 Mabilisang Simula
+## 🚀 Mabilisang Pagsisimula
 
 ```bash
 # Check subscription quotas
@@ -51,50 +54,50 @@ azd env get-values
 
 ---
 
-## ☑️ Listahan ng Suriin Bago Mag-Deploy
+## ☑️ Checklist Bago ang Deployment
 
-### Bago ang `azd provision`
+### Bago `azd provision`
 
-- [ ] Nasuri ang quota para sa rehiyon
-- [ ] Nakapili ng angkop na mga SKU
-- [ ] Nasuri ang pagtataya ng gastos
-- [ ] Konsistente ang naming convention
-- [ ] Nakonpigura ang Seguridad/RBAC
+- [ ] Napatunayan ang quota para sa rehiyon
+- [ ] Nakapili ng mga angkop na SKU
+- [ ] Nasuri ang tantiya ng gastos
+- [ ] Pare-pareho ang kombensiyon sa pagbibigay ng pangalan
+- [ ] Seguridad/Na-configure ang RBAC
 
-### Bago ang `azd deploy`
+### Bago `azd deploy`
 
-- [ ] Nakapag-set ng mga environment variables
-- [ ] May mga sikreto sa Key Vault
-- [ ] Nasuri ang mga connection string
-- [ ] Nakonpigura ang mga health check
+- [ ] Naitakda ang mga variable ng environment
+- [ ] Nasa Key Vault ang mga lihim
+- [ ] Napatunayan ang mga connection string
+- [ ] Na-configure ang mga pagsusuri sa kalusugan
 
 ---
 
 ## 💰 Gabay sa Pagpili ng SKU
 
-| Gawain | Development | Production |
+| Workload | Pagbuo | Produksyon |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption o dedikadong workload profile, batay sa nasuring load |
-| App Service | B1/B2 | P1v3+ |
-| Azure OpenAI models | Sinusuportahan na pay-as-you-go na uri ng pag-deploy | Pay-as-you-go o provisioned throughput; depende sa modelo/rehiyon |
-| AI Search | Libre/Basic sa loob ng mga limitasyon | Basic o Standard na tier na naayon sa index, mga repleka, at load ng query |
+| Container Apps | Consumption | Consumption o nakalaang profile ng workload, batay sa nasukat na load |
+| App Service | B1/B2 | P1v3 pataas |
+| Mga modelo ng Azure OpenAI | Sinusuportahang uri ng deployment na bayad batay sa paggamit | Bayad batay sa paggamit o naka-provision na throughput; nakadepende ang modelo sa/rehiyon |
+| AI Search | Libre/Basic sa loob ng mga limitasyon | Basic o Standard na antas na iniangkop sa index, mga replica, at load ng query |
 
 ---
 
 ## 🔗 Nabigasyon
 
-| Direksyon | Kabanata |
+| Direksiyon | Kabanata |
 |-----------|---------|
-| **Nakaraan** | [Kabanata 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
+| **Nauna** | [Kabanata 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
 | **Susunod** | [Kabanata 7: Pag-troubleshoot](../chapter-07-troubleshooting/README.md) |
 
 ---
 
 ## 📖 Mga Kaugnay na Mapagkukunan
 
-- [Gabay sa Konfigurasyon](../chapter-03-configuration/configuration.md)
-- [Gabay sa Pag-deploy](../chapter-04-infrastructure/deployment-guide.md)
-- [Karaniwang mga Isyu](../chapter-07-troubleshooting/common-issues.md)
+- [Gabay sa Configuration](../chapter-03-configuration/configuration.md)
+- [Gabay sa Deployment](../chapter-04-infrastructure/deployment-guide.md)
+- [Mga Karaniwang Isyu](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

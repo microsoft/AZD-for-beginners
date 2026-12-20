@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — CLI מקומי ותשתית AZD
+# שיחת Azure OpenAI ללא סיסמה
 
-**רמה:** בינוני · **זמן:** 35–60 דקות כולל התקנה
+דוגמת הביניים הזו יוצרת **חשבון Microsoft Foundry ייעודי, פרויקט,
+ופריסת מודל**, ואז מריצה במחשב שלך ממשק שורת פקודה לצ'אט ב-Python. היא משתמשת ב
+כניסה באמצעות Microsoft Entra וב-OpenAI **v1 Responses API**. אין צורך במפתח API, בסיסמה,
+בסוד של Key Vault או ביישום צ'אט מתארח.
 
-דוגמה זו מתבססת משאב **Azure OpenAI ומאגר מפתחות**, ואז מפעילה
-CLI שיחת פייתון אינטראקטיבי **על המחשב שלך**. היא אינה מארחת יישום רשת
-או אפליקציית מכולה. הדגם הבסיסי הוא `gpt-4.1`, גרסה `2025-04-14`, עם
-קיבולת פריסה `GlobalStandard` של 20. בדוק זמינות נוכחית ומכסה באזור שנבחר
-לפני ההקצאה; תאריכי מחזור חיים של הדגם יכולים להשתנות.
+ברירת המחדל היא `gpt-6.1-sol`, גרסה `2026-09-29`, `GlobalStandard`, קיבולת 10.
+קטלוג המודלים של Azure דיווח שגרסה זו היא `GenerallyAvailable` באזור East US 2
+ב-10 בדצמבר 2026. הזמינות והמכסות תלויות במנוי שלך. בדוק
+את הקטלוג העדכני ואת [ההנחיות לגבי מחזור החיים של המודל](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+לפני הפריסה; אין לבחור גרסאות שהוצאו משימוש או שהוצאו משירות.
 
-## מטרות הלמידה
+## מה תלמדו
 
-- פריסת תשתית עם Bicep ו-azd.
-- שליפת מפתח API מ-Key Vault מבלי להכניסו לפלט ההפקה.
-- שליחת בקשות Chat Completions ושמירת היסטוריית שיחה.
-- פרשנות של ספירת טוקנים ומגבלות של הערכות עלות.
+- הקצה פרויקט Foundry ומודל מבודדים באמצעות azd/Bicep.
+- הענק לזהות המחוברת `Cognitive Services OpenAI User` גישה.
+- השתמש ברענון אוטומטי של אסימונים בלי לשמור פרטי כניסה באפליקציה.
+- שמור את היסטוריית השיחות באופן מקומי ופרש את נתוני השימוש בלי להמציא עלויות.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-אין אינטגרציה של זיהוי מנוהל בזמן ריצה, כשל רב-אזורי, מגביל קצב מותאם אישית, מצב סטרימינג או חישוב מתארח בדוגמה זו. SDK של OpenAI
-מבצע עד שתי ניסיונות מחדש לכשלים הניתנים לניסיון חוזר; ה-CLI מדווח על שגיאות שנותרו.
-
 
 ## דרישות מוקדמות
 
-- גרסה יציבה נוכחית של [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (גרסה מפורסמת בזמן הסקירה: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (מומלץ 3.11) וסביבה וירטואלית.
-- מנוי Azure עם הרשאה ליצירת משאבי Cognitive Services ו-Key Vault,
-  לפריסת מודלים ולקריאת הסודות במאגר.
-- זמינות לפי אזור ו`GlobalStandard` למכסת `gpt-4.1`. דרישות הגישה
-  תלויות במנוי ובתכונה; אין פרק זמן מובטח לאישור.
+השתמשו בגרסה היציבה העדכנית של [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(הגרסה שנבדקה: **1.40.2**), Azure CLI ו-Python **3.11+**. החשבון שמבצע את
+הפריסה חייב להיות מורשה ליצור משאבי Foundry, פריסות מודלים ו
+הקצאות תפקידים. ההסקה משתמשת בזהות המחוברת, ולא בהרשאות לניהול משאבים
+בלבד.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-אלו הן הפעלות אימות נפרדות. יש לבחור את אותו מנוי בשני
-הכלים לפני הרצת הפקודות מטה.
+בחר את המינוי המיועד לכל כלי. אל תעתיק טוקנים או פרטי חשבון
+לקוד המקור, לצילומי מסך, לדיווחי תקלות או לתיאורי PR.
 
-## התחלה מהירה (Bash)
+## הקצה והפעל
 
-הרץ משורש המאגר:
+מתיקיית השורש של המאגר, אתחלו את סביבת הדוגמה:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-בחר אזור נתמך. ההקצאה יוצרת קבוצת משאבים, חשבון OpenAI,
-פריסת מודל, Key Vault, ואת הסודות `openai-endpoint`/`openai-api-key`.
-אין **שירותים לפרוס** ב-`azure.yaml`.
+בדוק את השינויים במשאב ובהקצאת התפקיד לפני האישור. אין
+שירותי יישומים ב `azure.yaml`; `azd provision` יוצר את התשתית.
+שם הפרויקט הוא `chat-learning` בחשבון החדש שנוצר.
 
-טען את הפלטים הלא-סודיים ושלוף את הסוד לקליפה הנוכחית שלך:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-ב-PowerShell, הפעל עם `.\.venv\Scripts\Activate.ps1` והקצה משתני סביבה
-עם `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(ובאופן דומה עבור המודל). שלוף את מפתח ה-API באמצעות
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-הגדר את `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` תחילה.
+**PowerShell:**
 
-אל תדפיס, תבצע commit, או תדביק את מפתח ה-API בדיווחי בעיות. ה-CLI קורא משתני סביבה של התהליך;
-הוא **לא** מושך סודות מ-Key Vault או טוען קבצי `.env`.
-`config.py` מאמת נקודת קצה, מגבלת אסימון וטמפרטורה בעת ההפעלה.
-
-פלט צפוי (התוכן והשימוש משתנים):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-פקודות: `stats` מציג סך הכל, `clear` מנקה את היסטוריית השיחה, ו-
-`quit`/`exit` מסיימים את המפגש. אין פקודות `--stream`, `--show-tokens`, `tokens`,
-או `cost`.
+צפוי: שם המודל ומגבלת האסימונים מופיעים, ולאחריהם `You:`. בקש ברכה קצרה
+תשובה מוצלחת כוללת טקסט ומספר אסימונים שאינו אפס.
+ערכת ה-SDK משתמשת ב־ `DefaultAzureCredential` ומרעננת אסימונים באופן אוטומטי.
+אימות באמצעות מפתח מקומי מושבת בחשבון.
 
-## אמת את הפריסה
+פקודות: `stats`, `clear`, וגם `quit`/`exit`. `clear` מסירה את היסטוריית השיחה
+אך משמרת את סיכומי השימוש בהפעלה. בקשות מגדירות `store=False`; היישום
+שומר את ההיסטוריה שלו בזיכרון בלבד. אין בכך ערובה לכך שלא יתבצע רישום או שלא תישמרנה נתונים בצד השירות
+או לכך שלא יישמרו נתונים: עיינו במדיניות הטיפול בנתונים של השירות שלכם.
 
-לאחר טעינת משתני Shell שלמעלה:
+## הגדרות ועלויות
+
+| משתנה בזמן ריצה | משמעות |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | נקודת קצה נדרשת של משאב HTTPS, ללא נתיב API |
+| `AZURE_OPENAI_MODEL` | שם הפריסה; ברירת מחדל `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | תקציב הפלט, כולל reasoning; ברירת מחדל 4096, טווח 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | תעריף אופציונלי בדולר ארה״ב לכל 1,000 אסימוני קלט |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | תעריף אופציונלי בדולר ארה״ב לכל 1,000 אסימוני פלט |
+
+הגדירו את **שני** המחירים או אף אחד מהם. בלעדיהם ה-CLI מדווח `not configured`,
+ולא אומדן מטעה של אפס דולר. התעריפים לעולם אינם מוסקים משם פריסה
+השם. אומדנים שהוגדרו אינם מביאים בחשבון הנחות על קלט שנשמר במטמון, הבדלי SKU לפי/אזור
+ים, ניסיונות חוזרים או מסים; אמתו את [התמחור הנוכחי](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+כדי לבחור מודל נוכחי אחר, יש לשנות את `openAIModelName`, `openAIModelVersion`,
+ו- `openAICapacity` ב- `infra/main.bicep`, בדקו את מחזור החיים של הקטלוג/SKU/מכסה, ו-
+הקצו מחדש. משתנה מודל בזמן ריצה רק בוחר פריסה קיימת.
+הדוגמה משמיטה בכוונה את הטמפרטורה, שאינה נתמכת בכל
+מודל הסקה. היא משתמשת ב- `max_output_tokens` במקום בגרסה מדור קודם של `max_tokens`.
+
+## אימות ופתרון בעיות
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-הצלחה: ה-API מחזיר HTTP 200 עם `choices[0].message.content` ו-`usage`;
-הארון מפרט את `openai-api-key` ו-`openai-endpoint`. פריסת ARM מוצלחת
-לבדה אינה מאמתת את המסקנה.
+אלה בדיקות רגרסיה מדומות, לא הוכחה להסקה בענן. ודאו שההסקה בזמן אמת מתבצעת
+על ידי הפעלת ה-CLI לאחר ההקצאה. בדקו את ההקשר בכך שתבקשו ממנו לזכור
+`cedar`, ואז לשאול אותו איזו מילה סיפקתם. הניסוח המדויק של המודל משתנה.
 
-## קבצים וקונפיגורציה
+- **403:** בדקו את הדייר המחובר ואת `Cognitive Services OpenAI User` התפקיד;
+  הקצאות תפקידים חדשות עשויות להימשך כמה דקות עד שהן ייכנסו לתוקף.
+- **404:** בדקו את נקודת הקצה, את שם הפריסה, את מצב המודל ואת הסביבה שנבחרה.
+- **429:** המתינו ובדקו את המכסה האזורית. תורות שנכשלו לא נשמרות בהיסטוריה המקומית.
+- **תגובה חלקית:** הגדילו את תקציב אסימוני הפלט או בדקו את מסנני התוכן.
+- **שיחה ארוכה:** השתמשו ב־ `clear`; הדוגמה אינה מקצצת את ההקשר.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+נקודות קצה ציבוריות מופעלות לצורכי למידה. הוסיפו אימות יישומים ואבטחת רשת
+ובקרות, הערכה, ניטור ואחסון מתמשך לפני בניית שירות מתארח.
+הפרויקט הזה אינו פורס סוכנים, מעבר אוטומטי לגיבוי או הקשחה לסביבת ייצור.
 
-לשנות את הדגם/הגרסה/הקיבולת שסופקו, ערוך את ברירות המחדל ב-
-`infra/main.bicep` והרץ את `azd provision`. הגדרת `AZURE_OPENAI_MODEL` ב-
-ה-shell שלך בוחרת רק **שם פריסה קיים**; זה לא מפרוס דגם אחר.
+## ניקוי
 
-| משתנה ב-runtime | ברירת מחדל / מקור |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | דרוש; פלט azd שאינו סודי |
-| `AZURE_OPENAI_API_KEY` | דרוש; יש להשיג מ-Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; שם פריסת Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (טווח אימות 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (טווח 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 דולר; שיעור קלט לא מקונן להמחשה |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 דולר; שיעור פלט להמחשה |
-
-## עלויות ומגבלות אבטחה
-
-תצוגת העלות היא **הערכה**, לא חיוב של Azure. היא מכפילה את שימוש ב-API token
-לפי השיעורים המוגדרים ואינה מתחשבת בהנחות קלט מקוננות,
-הבדלים אזוריים/SKU, מיסים, שינויים במחיר, או שיחות שנכשלו/ניסו שוב.
-יש לדרוס **את שני השיעורים** בעת שימוש בדגם או SKU אחר ואמת את
-[תמחור Azure OpenAI](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/) הנוכחי.
-
-להמחשה, 100 בקשות המשתמשות ב-500 טוקנים של קלט לא מקונן ו-200 טוקנים של פלט כל אחת
-בעלויות ברירת המחדל הן `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-פעולות/אחסון ב-Key Vault גורמות לחיובים נפרדים. אין חיוב חודשי קבוע של 50$ 
-עבור CLI מקומי זה ואין מחשוב מתארח בתבנית.
-
-הכיפה משתמשת במדיניות גישה למוביל; זה אינו דוגמה ל-RBAC או
-ליישום זהות מנוהלת. נקודות קצה ציבוריות ואימות מפתח API 
-משמשים ללמידה. הגבילו הרשאות והוסיפו בקרות זהות/רשת מתאימות לפני שתתאימו לשימוש בפרודקשן.
-
-
-## תרגילים מעשיים
-
-### 1. אמת הקשר ואפס אותו
-
-**התחלה:** מפעיל CLI. **מטרה:** התבוננות בהיסטוריה.
-אמור "זכור את המילה ארז," ואז שאל "איזו מילה ביקשתי ממך לזכור?"
-הפעל `stats`; שני סבבים מוצלחים צריכים להיחשב כשתי הודעות שהוחלפו.
-הפעל `clear` ו-`stats`; ההודעות שהוחלפו אמורות להיות אפס (סך הטוקנים נשאר).
-הניסוח המדויק של המודל אינו דטרמיניסטי.
-
-### 2. שנה את מגבלת התגובה
-
-**התחל:** צא מ-CLI, תוך שמירת אותה מעטפת.
-הפעל `export AZURE_OPENAI_MAX_TOKENS=100`, הפעל מחדש את `python src/chat.py`, ובקש
-הסבר קצר על azd. בדוק שהבאנר מציג 100.
-שחזר עם `unset AZURE_OPENAI_MAX_TOKENS`. הגבלת תגובה קטנה יותר לא
-מפחיתה את אסימוני ההיסטוריה שכבר נשלחו.
-
-### בעיות נפוצות
-
-- **משתני סביבה חסרים:** הפרוביזיונינג לא מייצא ערכי shell;
-  חזור על צעדי הייצוא. טרמינל חדש זקוק להם שוב.
-- **403 קריאת Key Vault:** אמת את ההרשאה והכניסה של Azure CLI ואת הראשי במדיניות הגישה לאוצר.
-  שינויים במדיניות יכולים לקחת זמן להתפשט.
-- **404 הסקה:** בדוק את שם הפריסה, נקודת הקצה, ומצב הפריסה.
-- **429 הסקה:** המתן לאיפוס מגבלות קצב; אמת מכסת דגם אזורית.
-  ה-CLI מסיר סיבובים שנכשלו מההיסטוריה כדי שניסיון חוזר לא יכפיל אותם.
-- **אורך הקשר:** הדוגמה אינה קוצצת שיחות ארוכות; השתמש ב-`clear`.
-- **דגם לא זמין/פורש:** עיין בזמינות הדגם הנוכחית ועדכן
-  דגם/גרסה/SKU יחד; גרסת ה-API וגרסת הדגם הן הגדרות שונות.
-
-## ניקוי וצעדים הבאים
+מתוך ספריית הדוגמה הזו, בדקו את המשאבים המדויקים לפני האישור:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-שמירת המחקה בעבור Key Vault היא שבעה ימים; ניקוי דורש הרשאות נפרדות.
-אין ערכת בדיקה מחויבת; אל תפעיל פקודת `pytest tests/` שאינה קיימת.
-הוסף בדיקות API מדומות לפני הרחבת הקוד.
+**העברה:** גרסאות קודמות יצרו חשבון OpenAI המבוסס על מפתח API ואת Key
+Vault. גרסה זו יוצרת חשבון אחר, ללא סיסמה/טופולוגיית הפרויקט.
+השתמשו ב־ **סביבה חדשה**, ואז בדקו בנפרד והסירו כל סביבה ישנה;
+פריסה מחדש מצטברת אינה מוחקת אוטומטית את הכספת הישנה/סודות.
 
-[דוגמאות למיכלים](../../../../examples/container-app) · [מפת ארכיטקטורת קמעונאות](../retail-scenario.md) ·
-[עמוד הקורס](../../README.md) · [דווח על בעיה](https://github.com/microsoft/AZD-for-beginners/issues)
+[API v1 ואימות](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [אינדקס הדוגמאות](../README.md) · [דף הבית של הקורס](../../README.md)
 
 ---
 

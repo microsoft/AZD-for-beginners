@@ -1,51 +1,64 @@
 # Bereitstellung von KI-Modellen mit Azure Developer CLI
 
-**Kapitelnavigation:**
-- **📚 Kursstartseite**: [AZD für Anfänger](../../README.md)
-- **📖 Aktuelles Kapitel**: Kapitel 2 - KI-First-Entwicklung
-- **⬅️ Vorheriges**: [KI-Agenten](agents.md)
-- **➡️ Nächstes**: [KI-Workshop-Labor](ai-workshop-lab.md)
+**Kapitel-Navigation:**
+- **📚 Kursübersicht**: [AZD für Einsteiger](../../README.md)
+- **📖 Aktuelles Kapitel**: Kapitel 2 – KI-first-Entwicklung
+- **⬅️ Zurück**: [KI-Agenten](agents.md)
+- **➡️ Weiter**: [KI-Workshop-Lab](ai-workshop-lab.md)
 - **🚀 Nächstes Kapitel**: [Kapitel 3: Konfiguration](../chapter-03-configuration/configuration.md)
 
-Dieser Leitfaden liefert umfassende Anleitungen zur Bereitstellung von KI-Modellen mit AZD-Vorlagen, die alles von der Modellauswahl bis zu Produktionsbereitstellungsmustern abdecken.
+Dieser Leitfaden enthält umfassende Anweisungen zur Bereitstellung von KI-Modellen mithilfe von AZD-Vorlagen und behandelt alles von der Modellauswahl bis hin zu Bereitstellungsmustern für die Produktion.
 
-> **Versionsüberprüfung (2026-11-04):** Zugehörige CLI-Änderungen wurden gegen `azd` `1.37.2` geprüft; Verfügbarkeit von Modellen, Versionen und Kontingent bleiben regions- und abonnementsabhängig. `azd deploy --timeout <seconds>` steuert das Zeitfenster der Service-Bereitstellung, aber keine Garantie für Agentenaktivierung. Siehe [aktuelle Versionshinweise und KI-Migrationshinweise](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Versionsprüfung (2026-11-04):** Zugehörige CLI-Änderungen wurden abgeglichen mit `azd` `1.37.2`; Modellverfügbarkeit, Versionen und Kontingente hängen weiterhin von Region und Abonnement ab. `azd deploy --timeout <seconds>` steuert das Zeitfenster für die Dienstbereitstellung und garantiert nicht die Aktivierung des Agents. Siehe [aktuelle Versionshinweise und Migrationshinweise für KI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Modellaktualisierung (2026-12-10):** Die folgenden Beispiele verwenden im Katalog verifizierte GA-Modelle,
+> nicht GPT-4.1-Versionen, die jetzt als `Legacy`gekennzeichnet sind. Prüfe den Lebenszyklus **und** SKU-/Kontingente vor
+> jeder Bereitstellung; verwende keine älteren, veralteten oder außer Betrieb genommenen Versionen. Ein vollständiges
+> passwortloses Projekt mit einem aktuellen v1-Client findest du im
+> [lokalen Chatbeispiel](../../examples/azure-openai-chat/README.md).
 
 ## Inhaltsverzeichnis
 
-- [Modellauswahlstrategie](#model-selection-strategy)
+- [Strategie zur Modellauswahl](#model-selection-strategy)
 - [AZD-Konfiguration für KI-Modelle](#azd-configuration-for-ai-models)
 - [Bereitstellungsmuster](#deployment-patterns)
 - [Modellverwaltung](#model-management)
-- [Produktionsüberlegungen](#production-considerations)
+- [Überlegungen zur Produktion](#production-considerations)
 - [Überwachung und Beobachtbarkeit](#monitoring-and-observability)
 
-## Modellauswahlstrategie
+## Strategie zur Modellauswahl
 
 ### Azure OpenAI-Modelle in Microsoft Foundry
 
-Wählen Sie das richtige Modell für Ihren Anwendungsfall:
+Wähle das richtige Modell für deinen Anwendungsfall:
 
-Deklarieren Sie Modellbereitstellungen in Bicep (siehe unten), nicht in beliebigen `services.*.config.AZURE_OPENAI_MODELS`-Einstellungen. AZD interpretiert solche Einstellungen nicht als Liste von Modellressourcen. Der `project` eines Dienstes zeigt auf den Anwendungscode, nicht sein `infra/`-Verzeichnis.
+Deklariere Modellbereitstellungen in Bicep (weiter unten), nicht in beliebigen `services.*.config.AZURE_OPENAI_MODELS` Einstellungen. AZD interpretiert eine solche Einstellung nicht als Liste von Modellressourcen. Der `project` eines Diensts verweist auf den Anwendungscode, nicht auf sein `infra/` Verzeichnis.
 
-Die Beispiele verwenden die veröffentlichte `gpt-4.1-mini` Version **`2025-04-14`** und Einbettungsversion **`1`**. Stellen Sie sicher, dass Modellversion und Bereitstellungssku in Ihrer Zielregion/Ihrem Konto unterstützt werden, bevor Sie bereitstellen.
+Die Beispiele verwenden `gpt-5.4-mini` Version **`2026-03-17`**, `gpt-6.1-sol` Version
+**`2026-09-29`**, und die Einbettungsversion **`1`**. Sie waren zum Zeitpunkt der Prüfung in East US 2 als
+`GenerallyAvailable` aufgeführt. Prüfe jede genaue Modellversion
+und Bereitstellungs-SKU in deiner Region/und deinem Konto, bevor du die Bereitstellung startest.
 
-### Modellkapazitätsplanung
+### Planung der Modellkapazität
 
-| Modelltyp | Anwendungsfall | Illustrativer Token-Bedarf | Kostenüberlegungen |
+| Modelltyp | Anwendungsfall | Beispielhafter Tokenbedarf | Kostenüberlegungen |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, Q&A | 10.000-50.000 TPM | Benchmark-Kosten und Qualität für Ihre Arbeitslast |
-| gpt-4.1 | Komplexe Aufgaben | 20.000-100.000 TPM | Qualitätserhöhungen gegen Token-Kosten abwägen |
-| text-embedding-3-large | Suche, RAG | 30.000-120.000 TPM | Berücksichtigen Sie sowohl Ingestion als auch Abfrageverkehr |
-| Whisper | Sprache-zu-Text | Planen Sie anhand der Audiodauer und Anfrage-Limits | Wenden Sie keine TPM-Kapazitätsformel für Textmodelle an |
+| gpt-5.4-mini | Chat, Fragen und Antworten | 10.000–50.000 TPM | Kosten und Qualität für deinen Workload vergleichen |
+| gpt-6.1-sol | Komplexe Aufgaben | 20.000–100.000 TPM | Qualitätssteigerungen im Verhältnis zu den Tokenkosten bewerten |
+| text-embedding-3-large | Suche, RAG | 30.000–120.000 TPM | Sowohl die Aufnahmemenge als auch den Abfrageverkehr berücksichtigen |
+| Whisper | Sprache-zu-Text | Anhand der Audiodauer und der Anforderungslimits planen | Keine TPM-Kapazitätsformel für Textmodelle anwenden |
 
-TPM bedeutet Tokens pro Minute. Für diese Standard-Text-Bereitstellungen ist ARM `sku.capacity` in **1.000-TPM-Einheiten**, nicht einzelne TPM (Kapazität `10` bedeutet 10.000 TPM). RPM-zu-TPM-Verhältnisse variieren je nach Modell-/Bereitstellungstyp; prüfen Sie beide Limits anhand der [Kontingentdokumentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Diese Bereiche sind Beispiele, keine Größensempfehlungen.
+TPM steht für Token pro Minute. ARM `sku.capacity` verwendet **modell-/spezifische SKU-Einheiten**,
+und nicht rohe TPM-Werte. Geh bei einem modernen Reasoning-
+Modell nicht davon aus, dass eine Einheit immer 1.000 TPM entspricht. Prüfe sowohl TPM pro Einheit als auch RPM pro Einheit anhand der
+[Kontingentdokumentation](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Diese Bereiche veranschaulichen den Bedarf und sind keine Dimensionierungsempfehlungen.
 
 ## AZD-Konfiguration für KI-Modelle
 
 ### Bicep-Vorlagenkonfiguration
 
-Erstellen Sie Modellbereitstellungen durch Bicep-Vorlagen:
+Erstelle Modellbereitstellungen mithilfe von Bicep-Vorlagen:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Dies ist ein ressourcengruppenbezogenes **Entwicklungsinfrastrukturbeispiel**, keine vollständige AZD-Anwendungsvorlage. Das Konto erlaubt öffentlichen Netzwerkzugriff und erfordert Entra ID/RBAC-Authentifizierung (`Cognitive Services OpenAI User` für Aufrufer). Produktionsumgebungen benötigen die im Kapitel 8 beschriebenen private Endpunkte, DNS und Anwendungs-Konnektivität. AZD benötigt auch eine Hauptvorlage/Parameterzuordnung und Anwendungs-Host-Ressourcen; nutzen Sie ein funktionierendes Beispiel für eine vollständige Bereitstellung.
+Dies ist ein auf Ressourcengruppen beschränktes **Beispiel für eine Entwicklungsinfrastruktur**, und keine vollständige AZD-Anwendungsvorlage. Das Konto erlaubt den Zugriff über öffentliche Netzwerke und erfordert Entra ID-/RBAC-Authentifizierung (`Cognitive Services OpenAI User` für Aufrufer). Für die Produktion sind der in Kapitel 8 beschriebene private Endpunkt, DNS und die Anwendungskonnektivität erforderlich. AZD benötigt außerdem eine Zuordnung von Vorlagenparametern in der Hauptvorlage/und Ressourcen für den Anwendungshost; verwende für eine vollständige Bereitstellung ein funktionsfähiges Beispiel.
 
 ### Umgebungsvariablen
 
-Konfigurieren Sie Ihre Anwendungsumgebung:
+Konfiguriere die Anwendungsumgebung:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Dies sind anwendungsdefinierte Namen; binden Sie sie in Ihre Hostkonfiguration ein. Der von der Health-Check-Funktion unten verwendete Azure OpenAI v1-Endpunkt benötigt den veralteten `api-version` Abfrageparameter nicht; ältere `AzureOpenAI`-Clients jedoch schon, beachten Sie daher die von Ihrer Anwendung verwendete API-Generation.
+Dies sind anwendungsdefinierte Namen; binde sie in die Hostkonfiguration ein. Der unten für die Integritätsprüfung verwendete Azure OpenAI-v1-Endpunkt benötigt den datumsbasierten `api-version` Abfrageparameter nicht; ältere `AzureOpenAI` Clients benötigen ihn, richte dich daher nach der von deiner Anwendung verwendeten API-Generation.
 
 ## Bereitstellungsmuster
 
-### Muster 1: Einzelregion-Bereitstellung
+### Muster 1: Bereitstellung in einer einzelnen Region
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
 Am besten geeignet für:
 - Entwicklung und Tests
-- Einmarkt-Anwendungen
+- Anwendungen für einen einzelnen Markt
 - Kostenoptimierung
 
-### Muster 2: Mehrregionen-Bereitstellung
+### Muster 2: Bereitstellung in mehreren Regionen
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,16 +170,16 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Die ausgelassenen Konto-Eigenschaften/SKU müssen ergänzt werden; dieses Fragment ist so nicht bereitstellbar. Stellen Sie Modelle in jedem Konto bereit und implementieren Sie Routing/Failover sowie Datenresidenz-Kontrollen separat.
+Die ausgelassenen Kontoeigenschaften/SKU müssen angegeben werden; dieses Fragment ist unverändert nicht bereitstellbar. Stelle Modelle in jedem Konto bereit und implementiere Routing,/Failover und Kontrollen zur Datenresidenz separat.
 
 Am besten geeignet für:
 - Globale Anwendungen
-- Hohe Verfügbarkeitsanforderungen
+- Anforderungen an hohe Verfügbarkeit
 - Lastverteilung
 
 ### Muster 3: Hybride Bereitstellung
 
-Kombinieren Sie Microsoft Foundry-Modelle mit anderen KI-Diensten:
+Kombiniere Microsoft Foundry-Modelle mit anderen KI-Diensten:
 
 Die folgenden Fragmente setzen voraus, dass Namen und `location` von der umgebenden Vorlage bereitgestellt werden.
 
@@ -199,17 +212,17 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## Modellverwaltung
 
-### Versionsverwaltung
+### Versionskontrolle
 
-Verfolgen Sie Modellversionen in der Konfiguration Ihrer Anwendung oder IaC. Dieses JSON ist ein **anwendungsdefiniertes Beispiel**, kein integriertes AZD-Modellschema; eine Fallback-Lösung muss explizit implementiert und bereitgestellt werden:
+Verfolge Modellversionen in der Konfiguration deiner Anwendung oder in IaC. Dieses JSON ist ein **anwendungsdefiniertes Beispiel**, und kein integriertes AZD-Modellschema; ein Fallback muss ausdrücklich implementiert und bereitgestellt werden:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Verfolgen Sie Modellversionen in der Konfiguration Ihrer Anwendung oder IaC. Die
 }
 ```
 
-### Modell-Updates
+### Modellaktualisierungen
 
-Verwenden Sie einen AZD-Hook für eine schreibgeschützte Verfügbarkeitsprüfung, aktualisieren Sie dann IaC und provisionieren Sie:
+Verwende einen AZD-Hook für eine schreibgeschützte Verfügbarkeitsprüfung und aktualisiere anschließend IaC und stelle es bereit:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Führen Sie `azd up` **außerhalb** des Hooks aus, um geänderte Modelinfrastruktur und Bereitstellungscode anzuwenden. Rufen Sie niemals `azd deploy` von einem `predeploy` Hook auf: es löst rekursiv denselben Hook aus. `azd deploy --timeout 1800` verlängert ein Anwendungsbereitstellungs-Timeout; es aktualisiert keine Bicep-Ressourcen.
+Führe `azd up` **außerhalb** des Hooks aus, um geänderte Modellinfrastruktur anzuwenden und Code bereitzustellen. Rufe niemals `azd deploy` aus einem `predeploy` Hook auf: Dadurch wird derselbe Hook rekursiv ausgelöst. `azd deploy --timeout 1800` verlängert das Timeout einer Anwendungsbereitstellung; es aktualisiert keine Bicep-Ressourcen.
 
-### A/B-Tests
+### Ein/A/B-Test
 
-Die untenstehende Beispielressource wählt einen Bereitstellungsnamen und Kapazität; sie erstellt **eine** Bereitstellung, keinen A/B-Test. Für ein echtes Experiment stellen Sie zwei unterschiedliche Bereitstellungsressourcen bereit, leiten Sie kontrolliert einen Anteil der Anfragen zu jedem und vergleichen Qualität, Latenz und Kosten. Es wird `openAi` aus dem Konto-Beispiel angenommen:
+Die folgende beispielhafte Ressource wählt einen Bereitstellungsnamen und eine Kapazität aus; sie erstellt **eine** Bereitstellung und keinen A/B-Test. Für ein echtes Experiment solltest du zwei unterschiedliche Bereitstellungsressourcen bereitstellen, einen kontrollierten Anteil der Anforderungen an jede weiterleiten und Qualität, Latenz und Kosten vergleichen. Vorausgesetzt wird `openAi` aus dem Kontobeispiel:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Produktionsüberlegungen
+## Überlegungen zur Produktion
 
 ### Kapazitätsplanung
 
-Berechnen Sie die erforderliche Kapazität basierend auf Nutzungsmustern:
+Berechne die erforderliche Kapazität anhand der Nutzungsmuster:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Erwartete Ausgabe: `Required capacity: 9100 TPM`. Mit 1.000 TPM-Kapazitätseinheiten auf mindestens `10` aufrunden, dann modell-spezifische RPM- und Service-Ratenlimit-Schätzung überprüfen (einschließlich gewünschtem Ausgabe-Budget). Diese Token-Bedarfs-Schätzung garantiert keinen Schutz vor Drosselung.
+Erwartete Ausgabe: `Required capacity: 9100 TPM`. Teile durch die dokumentierten/TPM pro Einheit der ausgewählten
+SKU, runde auf und prüfe RPM sowie die Schätzung der Dienst-Ratenbegrenzung;
+beziehe dabei auch das angeforderte Ausgabebudget ein. Diese Schätzung garantiert nicht, dass keine Drosselung auftritt.
 
-### Auto-Skalierungskonfiguration
+### Konfiguration der automatischen Skalierung
 
-Konfigurieren Sie Auto-Skalierung für Container Apps:
+Konfiguriere die automatische Skalierung für Container Apps:
 
-**Teilressource:** Fügen Sie die `template.scale` Einstellungen in eine vollständige Container App mit Standort, verwalteter Umgebung, Container-Image, Ressourcen und Ingress ein. Das Skalieren der Replikate erhöht nicht das Modellkontingent.
+**Unvollständige Ressource:** Füge die `template.scale` Einstellungen in eine vollständige Container App mit Standort, verwalteter Umgebung, Containerimage, Ressourcen und Ingress ein. Die Skalierung der Replikate erhöht das Modellkontingent nicht.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Kostenoptimierung
 
-Implementieren Sie Kostenkontrollen:
+Implementiere Kostenkontrollen:
 
-**Illustrative Budgetressource:** Definieren Sie `budgetStartDate` als den ersten Tag des aktuellen Monats in UTC (z. B. `2026-11-01T00:00:00Z` für diese Überprüfung) und ersetzen Sie die Kontaktadresse. Der Start muss den aktuellen Datumsbeschränkungen des Dienstes entsprechen. Budgets warnen bei verzögerten Abrechnungsdaten; sie stoppen keine Ausgaben.
+**Beispielhafte Budgetressource:** definiere `budgetStartDate` als den ersten Tag des aktuellen Monats in UTC (zum Beispiel `2026-11-01T00:00:00Z` für diese Prüfung), und ersetze die Kontaktadresse. Das Startdatum muss den aktuellen Datumsanforderungen des Diensts entsprechen. Budgets lösen bei verzögerten Abrechnungsdaten Warnungen aus; sie verhindern keine Ausgaben.
 
 ```bicep
 param budgetStartDate string
@@ -370,9 +385,9 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 
 ## Überwachung und Beobachtbarkeit
 
-### Application Insights-Integration
+### Integration von Application Insights
 
-Konfigurieren Sie die Überwachung für KI-Workloads:
+Konfiguriere die Überwachung für KI-Workloads:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Das Ressourcenfragment setzt `applicationInsightsName`, `location` und eine bestehende `logAnalyticsWorkspace` voraus. Es stellt Monitoring bereit, instrumentiert die App jedoch nicht und erstellt keine benutzerdefinierten Metriken.
+Das Ressourcenfragment setzt `applicationInsightsName`, `location`und eine vorhandene `logAnalyticsWorkspace`voraus. Es stellt Überwachungsressourcen bereit, instrumentiert aber weder die App noch erstellt es benutzerdefinierte Metriken.
 
 ### Benutzerdefinierte Metriken
 
-Verfolgen Sie KI-spezifische Metriken:
+Verfolge KI-spezifische Metriken:
 
-Verwenden Sie die unterstützte [Azure Monitor OpenTelemetry-Distribution](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nicht das veraltete `applicationinsights` Python SDK. Installieren Sie `azure-monitor-opentelemetry`, konfigurieren Sie `APPLICATIONINSIGHTS_CONNECTION_STRING` und initialisieren Sie einmal beim Start:
+Verwende die unterstützte [Azure Monitor OpenTelemetry-Distribution](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nicht das veraltete `applicationinsights` Python SDK. Installiere `azure-monitor-opentelemetry`, konfiguriere `APPLICATIONINSIGHTS_CONNECTION_STRING`und initialisiere einmal beim Start:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Dies illustriert Attribut-Emission, nicht die tatsächliche Instrumentierung der Modellaufrufe. Umhüllen Sie echte Anfragen mit einem Span, um die Dauer zu messen; überprüfen Sie `dependencies`/`traces` in Application Insights. Senden Sie keine Eingaben, Antworten, Schlüssel oder rohe Ausnahme-Nachrichten mit sensiblen Daten.
+Dies veranschaulicht die Ausgabe von Attributen, nicht die Instrumentierung tatsächlicher Modellaufrufe. Umschließe die echte Anforderung mit einem Span, um ihre Dauer zu messen; untersuche `dependencies`/`traces` in Application Insights. Sende keine Prompts, Antworten, Schlüssel oder unbereinigten Ausnahmemeldungen mit vertraulichen Daten.
 
-### Health Checks
+### Integritätsprüfungen
 
-Implementieren Sie die Überwachung des KI-Service-Status:
+Implementiere die Überwachung des Zustands von KI-Diensten:
 
-Installieren Sie `fastapi`, `uvicorn`, `httpx` und `azure-identity`. Legen Sie die Endpunkt-/Bereitstellungsvariablen oben fest und gewähren Sie dem Aufrufer `Cognitive Services OpenAI User`. Diese **Readiness-Probe** verwendet die Azure OpenAI v1-Datenebene mit Entra ID; sie führt einen abrechenbaren Modellaufruf aus. Starten Sie mit `uvicorn health:app` nach Speichern als `health.py`. Verwenden Sie eine separate leichte Liveness-Prüfung, begrenzen/cachen Sie Readiness-Ergebnisse und geben Sie diese Route nicht ohne Zugriffskontrollen öffentlich frei.
+Installiere `fastapi`, `uvicorn`, `httpx`und `azure-identity`. Lege den Endpunkt/der Bereitstellungsvariablen oben fest und erteile dem Aufrufer `Cognitive Services OpenAI User`. Diese **Bereitschaftsprüfung** verwendet die Azure OpenAI-v1-Datenebene mit Entra ID; dabei wird ein kostenpflichtiger Modellaufruf ausgeführt. Führe sie mit `uvicorn health:app` aus, nachdem du sie als `health.py`gespeichert hast. Verwende eine separate, leichtgewichtige Lebendigkeitsprüfung, begrenze die Rate,/zwischenspeichere Bereitschaftsergebnisse und mache diese Route ohne Zugriffskontrollen nicht öffentlich zugänglich.
 
 ```python
 # health.py
@@ -441,39 +456,43 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Erwartet: `GET /health/ai-models` gibt `200 {"status":"healthy"}` zurück, wenn die konfigurierte Chat-Bereitstellung nutzbar ist, oder `503` ohne upstream-Details preiszugeben. Das Auflisten von Bereitstellungen ist eine Operation der Managementebene und keine gültige Health-Probe der Datenebene.
+Erwartet: `GET /health/ai-models` gibt `200 {"status":"healthy"}` zurück, wenn die konfigurierte Chatbereitstellung verwendet werden kann, oder `503` ohne Details des vorgelagerten Diensts preiszugeben. Das Auflisten von Bereitstellungen ist ein Vorgang auf der Verwaltungsebene und keine gültige Integritätsprüfung der Datenebene.
 
 ## Nächste Schritte
 
-1. **Überprüfen Sie den [Microsoft Foundry Integrationsleitfaden](microsoft-foundry-integration.md)** für Service-Integrationsmuster
-2. **Schließen Sie das [KI Workshop Labor](ai-workshop-lab.md)** für praktische Erfahrung ab
-3. **Implementieren Sie [Produktions-KI-Praktiken](../chapter-08-production/production-ai-practices.md)** für Unternehmenseinsätze
-4. **Erkunden Sie den [KI-Fehlerbehebungsleitfaden](../chapter-07-troubleshooting/ai-troubleshooting.md)** für häufige Probleme
+1. **Sieh dir den [Leitfaden zur Microsoft Foundry-Integration](microsoft-foundry-integration.md)** mit Mustern zur Dienstintegration an
+2. **Absolviere das [KI-Workshop-Lab](ai-workshop-lab.md)** für praktische Erfahrung
+3. **Implementiere [bewährte Verfahren für KI in der Produktion](../chapter-08-production/production-ai-practices.md)** für Unternehmensbereitstellungen
+4. **Sieh dir den [Leitfaden zur KI-Problembehandlung](../chapter-07-troubleshooting/ai-troubleshooting.md)** für häufige Probleme an
 
 ## Ressourcen
 
-- [Microsoft Foundry Modelle Modellverfügbarkeit](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Skalierung](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [KI-Modell Kostenoptimierung](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Verfügbarkeit von Microsoft Foundry-Modellen](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Dokumentation zu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Skalierung von Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Kostenoptimierung für KI-Modelle](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Kapitelnavigation:**
-- **📚 Kursstartseite**: [AZD für Anfänger](../../README.md)
-- **📖 Aktuelles Kapitel**: Kapitel 2 - KI-First-Entwicklung
-- **⬅️ Vorheriges**: [KI-Agenten](agents.md)
-- **➡️ Nächstes**: [KI-Workshop-Labor](ai-workshop-lab.md)
+**Kapitel-Navigation:**
+- **📚 Kursübersicht**: [AZD für Einsteiger](../../README.md)
+- **📖 Aktuelles Kapitel**: Kapitel 2 – KI-first-Entwicklung
+- **⬅️ Zurück**: [KI-Agenten](agents.md)
+- **➡️ Weiter**: [KI-Workshop-Lab](ai-workshop-lab.md)
 - **🚀 Nächstes Kapitel**: [Kapitel 3: Konfiguration](../chapter-03-configuration/configuration.md)
 
 ---

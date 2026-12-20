@@ -1,24 +1,28 @@
-# Bab 2: Pembangunan AI-Pertama
+# Bab 2: Pembangunan Berteraskan AI
 
-**📚 Kursus**: [AZD Untuk Pemula](../../README.md) | **⏱️ Tempoh**: 4-5 jam termasuk bengkel | **⭐ Kerumitan**: Pertengahan
+**📚 Kursus**: [AZD untuk Pemula](../../README.md) | **⏱Tempoh**: 4–5 jam termasuk bengkel | **⭐ Kerumitan**: Pertengahan
 
 ---
 
 ## Gambaran Keseluruhan
 
-Bab ini memfokuskan kepada penyebaran aplikasi berasaskan AI menggunakan Azure Developer CLI dan perkhidmatan Microsoft Foundry. Dari aplikasi chat AI mudah hingga ejen pintar dengan alat.
+Bab ini memfokuskan penggunaan Azure Developer CLI dan perkhidmatan Microsoft Foundry untuk melaksanakan aplikasi berkuasa AI. Daripada aplikasi sembang AI ringkas kepada ejen pintar dengan alat.
 
-> **Kemas kini Foundry GA (2026-11-09):** Bundel `microsoft.foundry` 1.0 adalah [secara umumnya tersedia](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan `azd >= 1.37.0`; penilaian kekal sebagai pemasangan berasingan. [Panduan ejen yang dihos](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) merangkumi ujian Inspector Ejen tempatan dan penyebaran kod dari jauh. Ini adalah ulasan dokumentasi, bukan pengesahan penyebaran langsung; ciri pratonton pilihan mengekalkan status tersendiri.
+> **Kemas kini GA Foundry (2026-11-09):** Pakej `microsoft.foundry` 1.0 kini [tersedia secara umum](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan `azd >= 1.37.0`; penilaian kekal sebagai pemasangan berasingan. Panduan [langkah demi langkah ejen yang dihoskan](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) merangkumi ujian Agent Inspector setempat dan penggunaan kod dari jauh. Ini ialah semakan dokumentasi, bukannya pengesahan penggunaan langsung; ciri pratonton pilihan mengekalkan statusnya sendiri.
+
+> **Bukti sampel (2026-12-10):** Rekod pengesahan [azd 1.40.2](../../examples/VALIDATION.md)
+> merangkumi inferens CLI sembang setempat tanpa kata laluan. Ini tidak mengesahkan
+> panduan langkah demi langkah ejen yang dihoskan, penilaian atau RAG luaran yang lengkap/aplikasi ejen.
 
 ## Objektif Pembelajaran
 
-Dengan menyiapkan bab ini, anda akan:
-- Menyebarkan aplikasi AI menggunakan templat AZD sedia ada
-- Memahami integrasi Microsoft Foundry dengan AZD
-- Pasang bundel GA dan uji ejen yang dihos secara tempatan sebelum menyebarkan sumbernya ke Foundry
-- Semak `azure.yaml`, aset penilaian, dan pembersihan projek baru berbanding projek guna semula
-- Konfigurasi dan sesuaikan ejen AI dengan alat
-- Menyebarkan aplikasi RAG (Generasi Augmented Retrieval)
+Selepas melengkapkan bab ini, anda akan dapat:
+- Menggunakan templat AZD sedia bina untuk melaksanakan aplikasi AI
+- Memahami penyepaduan Microsoft Foundry dengan AZD
+- Memasang pakej GA dan menguji ejen yang dihoskan secara setempat sebelum menggunakan kod sumbernya ke Foundry
+- Semak `azure.yaml`, aset penilaian dan pembersihan projek baharu berbanding projek sedia ada
+- Mengkonfigurasi dan menyesuaikan ejen AI dengan alat
+- Melaksanakan aplikasi RAG (Penjanaan Diperkukuh Pengambilan Semula) aplikasi
 
 ---
 
@@ -26,18 +30,18 @@ Dengan menyiapkan bab ini, anda akan:
 
 | # | Pelajaran | Penerangan | Masa |
 |---|--------|-------------|------|
-| 1 | [Integrasi Microsoft Foundry](microsoft-foundry-integration.md) | Bundel GA, aliran kerja ejen yang dihos dari tempatan ke awan, dan penilaian | 60 min |
-| 2 | [Panduan Ejen AI](agents.md) | Menyebarkan ejen pintar dengan alat | 45 min |
-| 3 | [Penyebaran Model AI](ai-model-deployment.md) | Menyebar dan konfigurasi model AI | 30 min |
-| 4 | [Makmal Bengkel AI](ai-workshop-lab.md) | Hands-on: Terokai templat dan rancang penukaran anda | 2-3 jam |
+| 1 | [Penyepaduan Microsoft Foundry](microsoft-foundry-integration.md) | Pakej GA, aliran kerja ejen dihoskan dari setempat ke awan dan penilaian | 60 minit |
+| 2 | [Panduan Ejen AI](agents.md) | Laksanakan ejen pintar dengan alat | 45 minit |
+| 3 | [Penggunaan Model AI](ai-model-deployment.md) | Laksanakan dan konfigurasikan model AI | 30 minit |
+| 4 | [Makmal Bengkel AI](ai-workshop-lab.md) | Amali: Teroka templat dan rancang penukaran anda | 2–3 jam |
 
 ---
 
 ## 🚀 Mula Pantas
 
-Pilih satu pilihan dalam direktori kosong baru. `.` yang diapit memulakan direktori semasa; jika tidak AZD boleh mencipta subdirektori tanpa menukar direktori kerja shell anda.
+Pilih satu pilihan dalam direktori kosong yang baharu. Akhiran `.` memulakan direktori semasa; jika tidak, AZD boleh mencipta subdirektori tanpa mengubah direktori kerja shell anda.
 
-Untuk **laluan penyebaran kod ejen yang dihos GA**, mulakan dengan [panduan langkah demi langkah](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ia memerlukan AZD 1.37.0+, uv terkini, Python 3.13+, kebenaran Foundry, dan kuota model. Templat aplikasi penuh di bawah adalah alternatif, bukan prasyarat untuk panduan itu.
+Bagi **laluan penggunaan kod ejen dihoskan GA**, mulakan dengan [panduan langkah demi langkah](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ia memerlukan AZD 1.37.0+, uv semasa, Python 3.13+, kebenaran Foundry dan kuota model. Templat aplikasi penuh di bawah ialah pilihan alternatif, bukannya prasyarat untuk panduan langkah demi langkah itu.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -59,23 +63,23 @@ azd up
 
 | Templat | Penerangan | Perkhidmatan |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Chat RAG dengan sitasi | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Sembang RAG dengan petikan | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Ejen AI dengan alat | Perkhidmatan Ejen AI |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chat AI Asas | OpenAI + Container Apps |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Sembang AI asas | OpenAI + Container Apps |
 
 ---
 
 ## 💰 Kesedaran Kos
 
-Ini adalah julat ilustratif, bukan sebut harga atau had; trafik model, SKU Pengiraan/Carian, rantau, dan ciri pilihan boleh melebihi mereka. Semak panduan harga terkini sampel pilihan anda sebelum menyediakan.
+Julat ini hanyalah anggaran ilustrasi, bukannya sebut harga atau had; trafik model, SKU pengiraan Search/wilayah dan ciri pilihan boleh menyebabkan kos melebihinya. Semak panduan harga semasa bagi sampel pilihan anda sebelum menyediakan sumber.
 
 | Persekitaran | Anggaran Kos Bulanan |
 |-------------|----------------------|
 | Pembangunan | $80-150 |
-| Staging | $150-300 |
+| Pementasan | $150-300 |
 | Pengeluaran | $300-3,500+ |
 
-**Pembersihan:** Semak `azd down` sebelum mengesahkan: untuk projek Foundry yang baru dibuat ia memadamkan kumpulan sumber dan segala isinya. Untuk projek Foundry yang digunakan semula, ia meninggalkan projek dan sumber ejen di tempatnya; ikut [panduan pembersihan langkah demi langkah](microsoft-foundry-integration.md#7-clean-up-deliberately) untuk mengalih keluar sumber yang tidak diingini secara berasingan.
+**Pembersihan:** Semak `azd down` sebelum mengesahkan: bagi projek Foundry yang baru dicipta, tindakan ini memadam kumpulan sumber dan semua kandungannya. Bagi projek Foundry yang digunakan semula, projek dan sumber ejen akan dikekalkan; ikuti [panduan pembersihan panduan langkah demi langkah](microsoft-foundry-integration.md#7-clean-up-deliberately) untuk mengalih keluar sumber yang tidak dikehendaki secara berasingan.
 
 ---
 

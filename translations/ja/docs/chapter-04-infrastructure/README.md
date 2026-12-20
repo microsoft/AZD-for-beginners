@@ -1,43 +1,46 @@
-# 第4章: インフラストラクチャー・アズ・コードとデプロイメント
+# 第4章：Infrastructure as Codeとデプロイ
 
-**📚 コース**: [AZD For Beginners](../../README.md) | **⏱️ 所要時間**: 読了2～3時間；デプロイ練習に追加時間を確保してください | **⭐ 難易度**: 中級
+**📚 コース**: [AZD For Beginners](../../README.md) | **⏱所要時間**: 読了まで2～3時間。デプロイ演習には追加の時間を確保してください | **⭐ 難易度**: 中級
 
 ---
 
 ## 概要
 
-本章では、Bicepテンプレートを用いたインフラストラクチャー・アズ・コード（IaC）パターン、リソースプロビジョニング、およびAzure Developer CLIを使ったデプロイ戦略について解説します。
+この章ではInfrastructure as Code (IaC) のパターン、Bicepテンプレート、リソースのプロビジョニング、Azure Developer CLIを使用したデプロイ戦略を扱います。
 
-> コマンドと設定のレビュー対象: `azd 1.37.2` (2026年11月)。レビュー時にはライブのAzureプロビジョニングは実行されていません。
+> **レビュー範囲:** この章のコマンドは、 `azd 1.37.2` 11月にレビューされました。
+> 別途実施された [12月のサンプル検証](../../examples/VALIDATION.md) では
+> `azd 1.40.2` 一部のライブAzureチェックを実施しましたが、すべてのレッスンの断片を対象としたものではありません。
 
 ## 学習目標
 
-本章を修了すると、以下が習得できます：
+この章を完了すると、次のことができるようになります。
 - Bicepテンプレートの構造と構文を理解する
-- `azd provision` を用いたAzureリソースのプロビジョニング
-- `azd deploy` を用いたアプリケーションのデプロイ
-- ブルーグリーンとローリングデプロイメント戦略の実装
+- を使用してAzureリソースをプロビジョニングする `azd provision`
+- を使用してアプリケーションをデプロイする `azd deploy`
+- ブルーグリーンおよびローリングデプロイ戦略を実装する
 
 ---
 
 ## 📚 レッスン
 
 | # | レッスン | 説明 | 時間 |
-|---|--------|-------|------|
-| 1 | [リソースのプロビジョニング](provisioning.md) | AZDを使ったAzureリソース管理 | 45分 |
-| 2 | [デプロイメントガイド](deployment-guide.md) | アプリケーションデプロイ戦略 | 45分 |
-| 3 | [独自テンプレートの作成](custom-templates.md) | 再利用可能なazdテンプレートの作成と公開 | 30分 |
+|---|--------|-------------|------|
+| 1 | [リソースのプロビジョニング](provisioning.md) | AZDを使用したAzureリソース管理 | 45分 |
+| 2 | [デプロイガイド](deployment-guide.md) | アプリケーションのデプロイ戦略 | 45分 |
+| 3 | [独自のテンプレートを作成する](custom-templates.md) | 再利用可能なazdテンプレートを作成して公開する | 30分 |
 
 ---
 
 ## 🚀 クイックスタート
 
+リポジトリのルートから、Dockerを起動した状態で、メンテナンスされているFlaskサンプルを使用します。
+まずプレビューを行い、次に選択した学習環境でのみプロビジョニングとデプロイを実行してください。
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+または、 `azd up` はプロビジョニングとデプロイをまとめて実行します。次のものとして実行しないでください。
+追加で必須となる手順です。検証後、選択した環境のリソースを確認し、 `azd down` 削除を確認してください。
+。
 
 ---
 
-## 📁 AZDプロジェクト構造
+## 📁 AZDプロジェクトの構造
 
 ```
 my-project/
@@ -71,31 +79,31 @@ my-project/
 
 ---
 
-## 🔧 重要コマンド
+## 🔧 基本コマンド
 
 | コマンド | 説明 |
-|---------|-------|
-| `azd init` | プロジェクトの初期化 |
-| `azd provision` | Azureリソースの作成 |
-| `azd deploy` | アプリケーションコードのデプロイ |
-| `azd up` | プロビジョニング + デプロイ |
-| `azd down` | すべてのリソース削除 |
+|---------|-------------|
+| `azd init` | プロジェクトを初期化する |
+| `azd provision` | Azureリソースを作成する |
+| `azd deploy` | アプリケーションコードをデプロイする |
+| `azd up` | プロビジョニング＋デプロイ |
+| `azd down` | 選択した環境の管理対象リソースを確認して削除する |
 
 ---
 
 ## 🔗 ナビゲーション
 
 | 方向 | 章 |
-|---------|---------|
-| <strong>前へ</strong> | [第3章: 設定](../chapter-03-configuration/README.md) |
-| <strong>次へ</strong> | [第5章: マルチエージェントソリューション](../chapter-05-multi-agent/README.md) |
+|-----------|---------|
+| <strong>前へ</strong> | [第3章：構成](../chapter-03-configuration/README.md) |
+| <strong>次へ</strong> | [第5章：マルチエージェントソリューション](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 関連資料
+## 📖 関連リソース
 
-- [事前デプロイメントチェック](../chapter-06-pre-deployment/README.md)
-- [コンテナアプリの例](../../examples/container-app/README.md)
+- [デプロイ前のチェック](../chapter-06-pre-deployment/README.md)
+- [コンテナーアプリの例](../../examples/container-app/README.md)
 - [データベースアプリの例](../../examples/database-app/README.md)
 
 ---

@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — CLI ya Ndani na Miundombinu ya AZD
+# Mazungumzo ya Azure OpenAI Bila Nenosiri
 
-**Kiwango:** Kati · **Muda:** Dakika 35–60 pamoja na usanidi
+Sampuli hii ya kiwango cha kati huunda **akaunti mahususi ya Microsoft Foundry, mradi,
+na uwekaji wa modeli**, kisha huendesha CLI ya mazungumzo ya Python kwenye mashine yako. Inatumia
+kuingia kwa Microsoft Entra na OpenAI **v1 Responses API**. Hakuna ufunguo wa API, nenosiri,
+siri ya Key Vault, au programu ya mazungumzo inayopangishwa inayohitajika.
 
-Sampuli hii inapangia **rasilimali ya Azure OpenAI na Key Vault**, kisha inaendesha
-CLI ya mazungumzo ya Python inayoshirikiana **kwenye mashine yako**. Haikakai tovuti ya wavuti
-au Container App. Mfano wa default ni `gpt-4.1`, toleo `2025-04-14`, yenye
-uwezo wa uwekezaji `GlobalStandard` 20. Angalia upatikanaji wa sasa na kikao katika
-eneo ulilolichagua kabla ya kupanga; tarehe za mzunguko wa maisha wa mfano zinaweza kubadilika.
+Chaguomsingi ni `gpt-6.1-sol`, toleo `2026-09-29`, `GlobalStandard`, uwezo wa 10.
+Katalogi ya miundo ya Azure iliripoti toleo hili kuwa `GenerallyAvailable` katika East US 2
+mnamo Desemba 10, 2026. Upatikanaji na viwango vya matumizi hutegemea usajili wako. Angalia
+katalogi ya sasa na [mwongozo wa mzunguko wa maisha wa modeli](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+kabla ya kusambaza; usichague matoleo yaliyopitwa na wakati au yaliyositishwa.
 
-## Malengo ya kujifunza
+## Utajifunza nini
 
-- Kuandaa miundombinu ya mfano kwa Bicep na azd.
-- Kupata ufunguo wa API kutoka Key Vault bila kuiweka kwenye matokeo ya uwekezaji.
-- Kutuma maombi ya Kukamilisha Mazungumzo na kuhifadhi historia ya mazungumzo.
-- Kuelewa hesabu za tokeni na vikwazo vya makadirio ya gharama.
+- Sanidi mradi na modeli ya Foundry iliyotengwa kwa kutumia azd/Bicep.
+- Ipe utambulisho ulioingia katika akaunti `Cognitive Services OpenAI User` ufikiaji.
+- Tumia usasishaji wa tokeni kiotomatiki bila kuhifadhi vitambulisho kwenye programu.
+- Hifadhi historia ya mazungumzo kwenye kifaa na ufasiri matumizi bila kubuni gharama.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-Hakuna ushirikiano wa utambulisho wa kusimamiwa wakati wa kukimbia, usababisha
-makosa kwa maeneo mengi, kipunguza kasi maalum, hali ya mtiririko, au kompyuta iliyoandaliwa katika sampuli hii. SDK ya OpenAI
-hufanya jaribio hadi mara mbili kwa makosa yanayoweza jaribio tena; CLI inaripoti makosa yaliyobaki.
 
 ## Masharti ya awali
 
-- Toleo thabiti la sasa la [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (toleo lililotangazwa wakati wa mapitio: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (3.11 inapendekezwa) na mazingira ya mtandao.
-- Usajili wa Azure wenye idhini ya kuunda Huduma za Kihisia na Key Vault
-  rasilimali, kuweka mifano, na kusoma siri za hazina.
-- Upatikanaji wa kikanda na `GlobalStandard` kiwango kwa `gpt-4.1`. Mahitaji ya upatikanaji
-  hutegemea usajili na kipengele; hakuna muda uliodhamiriwa wa kuthibitishwa.
+Tumia toleo thabiti la sasa [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(toleo lililothibitishwa: **1.40.2**), Azure CLI, na Python **3.11+**. Akaunti inayotekeleza
+utumaji lazima iwe na ruhusa ya kuunda rasilimali za Foundry, utumaji wa modeli, na
+majukumu. Inferensi hutumia utambulisho wa mtumiaji aliyeingia, si ruhusa za usimamizi wa rasilimali
+pekee.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Hizi ni vikao tofauti vya uthibitishaji. Chagua usajili uleule katika zana zote mbili kabla ya kuendesha amri hapa chini.
+Chagua usajili unaofaa kwa kila zana. Usinakili tokeni au maelezo ya akaunti
+kwenye msimbo wa chanzo, picha za skrini, ripoti za hitilafu, au maelezo ya PR.
 
+## Sanidi na uendeshe
 
-## Anza Haraka (Bash)
-
-Endesha kutoka mzizi wa hifadhidata:
+Kutoka kwenye mzizi wa hazina, anzisha mazingira ya sampuli:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Chagua mkoa unaounga mkono. Utoaji huunda kundi la rasilimali, akaunti ya OpenAI,
-usambazaji wa modeli, Key Vault, na siri za `openai-endpoint`/`openai-api-key`.
-Hakuna **huduma za kupeleka** kwenye `azure.yaml`.
+Kagua mabadiliko ya rasilimali na ugawaji wa majukumu kabla ya kuyakubali. Hakuna
+huduma za programu katika `azure.yaml`; `azd provision` huunda miundombinu.
+Mradi umepewa jina `chat-learning` ndani ya akaunti iliyoundwa hivi karibuni.
 
-Pakia matokeo yasiyo ya siri na chukua siri kwenye shell yako ya sasa:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-Katika PowerShell, washawishi na `.\.venv\Scripts\Activate.ps1` na wape vigezo vya mazingira
-kwa `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(na kwa mfano vilevile). Pata funguo ya API kwa kutumia
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Weka `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` kwanza.
+**PowerShell:**
 
-Usichapishe, kutie, au kubandika funguo ya API katika ripoti za matatizo. CLI husoma mchakato
-mabadiliko ya mazingira; **haitoi** siri za Key Vault wala haipakii faili za `.env`.
-`config.py` inathibitisha kituo, kikomo cha token, na joto wakati wa kuanzisha.
-
-Matokeo yaliyotarajiwa (maudhui na matumizi hubadilika):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Amri: `stats` inaonyesha jumla, `clear` inafuta historia ya mazungumzo, na
-`quit`/`exit` huta sesseni. Hakuna amri za `--stream`, `--show-tokens`, `tokens`,
-au `cost`.
+Inatarajiwa: jina la modeli na kikomo cha tokeni vinaonekana, zikifuatiwa na `You:`. Omba
+salamu fupi. Jibu lililofanikiwa linajumuisha maandishi na idadi ya tokeni isiyo sifuri.
+SDK hutumia `DefaultAzureCredential` na huonyesha upya tokeni kiotomatiki.
+Uthibitishaji kwa kutumia ufunguo wa ndani umezimwa kwenye akaunti.
 
-## Thibitisha usambazaji
+Amri: `stats`, `clear`, na `quit`/`exit`. `clear` huondoa historia ya mazungumzo
+lakini huhifadhi jumla ya matumizi ya kipindi. Maombi huweka `store=False`; programu
+huhifadhi historia yake kwenye kumbukumbu pekee. Hii si hakikisho la kutokuwepo kwa
+uhifadhi wa kumbukumbu au wa data upande wa huduma: kagua sera za huduma yako kuhusu ushughulikiaji wa data.
 
-Baada ya kupakia vigezo vya shell hapo juu:
+## Usanidi na gharama
+
+| Kigezo cha wakati wa utekelezaji | Maana |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | Ncha ya rasilimali ya HTTPS inayohitajika, bila njia ya API |
+| `AZURE_OPENAI_MODEL` | Jina la deployment; chaguomsingi `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Kikomo cha matokeo kinachojumuisha tokeni za tafakari; chaguomsingi 4096, masafa 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | Kiwango cha hiari cha USD kwa kila tokeni 1,000 za ingizo |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | Kiwango cha hiari cha USD kwa kila tokeni 1,000 za matokeo |
+
+Weka **bei zote mbili** au usiweke yoyote. Bila hizo, CLI huripoti `not configured`,
+si makadirio ya kupotosha ya dola sifuri. Viwango havikadiriwi kamwe kutokana na jina la deployment
+jina. Makadirio yaliyosanidiwa hayazingatii punguzo la ingizo lililohifadhiwa kwenye akiba, SKU za/maeneo
+tofauti, majaribio ya kurudia, au kodi; hakiki [bei za sasa](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+Ili kuchagua modeli nyingine ya sasa, badilisha `openAIModelName`, `openAIModelVersion`,
+na `openAICapacity` katika `infra/main.bicep`, kagua mzunguko wa maisha wa katalogi/SKU/kikomo cha matumizi, na
+toa tena rasilimali. Kigezo cha modeli ya wakati wa utekelezaji huchagua tu uwekaji uliopo.
+Sampuli huacha kwa makusudi halijoto, ambayo haitumiki kwa kila
+modeli ya kufikiri. Inatumia `max_output_tokens` badala ya ile ya zamani `max_tokens`.
+
+## Thibitisha na utatue matatizo
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Mafanikio: API inarudisha HTTP 200 na `choices[0].message.content` na `usage`;
-hazina inaorodhesha `openai-api-key` na `openai-endpoint`. Utekelezaji wa ARM uliopata mafanikio
-pekee hautathibiti utambuzi.
+Haya ni majaribio ya regression yaliyoigwa, si uthibitisho wa inferensi ya wingu. Thibitisha inferensi ya moja kwa moja
+kwa kuendesha CLI baada ya kusanidi. Jaribu muktadha kwa kuiuliza ikumbuke
+`cedar`, kisha uulize ni neno gani ulilotoa. Maneno halisi ya modeli hutofautiana.
 
-## Faili na usanidi
+- **403:** hakikisha tenant uliyoingia nayo na `Cognitive Services OpenAI User` jukumu;
+  ugawaji mpya wa majukumu unaweza kuchukua dakika kadhaa kuanza kutumika.
+- **404:** hakikisha endpoint, jina la deployment, hali ya modeli na mazingira yaliyochaguliwa.
+- **429:** subiri na uthibitishe kiwango cha juu cha matumizi cha eneo. Majaribio yaliyoshindwa hayaingii kwenye historia ya ndani.
+- **Jibu lisilokamilika:** ongeza bajeti ya tokeni za matokeo au kagua vichujio vya maudhui.
+- **Mazungumzo marefu:** tumia `clear`; mfano haupunguzi muktadha.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Endpoint za umma zimewashwa kwa ajili ya kujifunza. Ongeza uthibitishaji wa programu na mtandao
+vidhibiti, tathmini, ufuatiliaji na uhifadhi wa data kabla ya kujenga huduma inayopangishwa.
+Mradi huu hautoi mawakala, uhamishaji wa kiotomatiki hitilafu inapotokea, wala uimarishaji wa mifumo kwa matumizi ya uzalishaji.
 
-Kubadilisha mfano/ toleo/ uwezo uliotolewa, hariri chaguo-msingi huko
-`infra/main.bicep` na endesha `azd provision`. Kuweka `AZURE_OPENAI_MODEL` kwenye
-shell yako kunachagua tu **jina la utekelezaji lililopo**; haiwezi kupeleka mfano mwingine.
+## Usafishaji
 
-| Kigezo cha wakati wa utekelezaji | Chaguo-msingi / chanzo |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Inahitajika; matokeo yasiyo ya siri ya azd |
-| `AZURE_OPENAI_API_KEY` | Inahitajika; pata kutoka Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Jina la usambazaji wa Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (kibali cha uthibitisho 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (kibali 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; kiwango cha mfano cha pembejeo isiyohifadhiwa |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; kiwango cha mfano cha pato |
-
-## Gharama na vikwazo vya usalama
-
-Onyesho la gharama ni **makisio**, si bili ya Azure. Linazidisha matumizi ya tokeni ya API
-kwa viwango vilivyowekwa na halihesabu punguzo la pembejeo zilizohifadhiwa,
-tofauti za kikanda/SKU, kodi, mabadiliko ya bei, au simu zilizoshindikana/kujaribu tena.
-Badilisha **viwango vyote viwili** unapotumia mfano mwingine au SKU na hakiki
-[bei ya Azure OpenAI](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/) ya sasa.
-
-Kwa mfano, maombi 100 yanayotumia 500 pembejeo zisizo na hifadhi na tokeni 200 za pato kila
-moja kwa viwango vya chaguo-msingi ni gharama ya `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Operesheni/uhifadhi wa Key Vault huleta malipo tofauti. Hakuna malipo thabiti ya $50/kwa mwezi
-kwa CLI hii ya eneo hili na hakuna kompyuta iliyojiendesha mwenyewe kwenye mfano.
-
-Ghala linatumia sera ya ufikiaji kwa mtendaji anayewekza; si mfano wa programu ya
-RBAC au kitambulisho kinachosimamiwa. Vituo vya umma na uthibitishaji wa funguo za API
-vinatumiwa kwa kufundisha. Punguza ruhusa na ongeza udhibiti unaofaa wa kitambulisho/mtandao
-kabla ya kuibadilisha kwa uzalishaji.
-
-## Mazoezi ya vitendo
-
-### 1. Thibitisha muktadha na uurejeshe
-
-**Anza:** kuendesha CLI. **Lengo:** kuangalia historia.
-Sema "Kumbuka neno cedar," kisha uliza "Neno gani niliokuomba ukumbuke?"
-Endesha `stats`; mabadiliko mawili yaliyofanikiwa yanapaswa kuhesabiwa kama jumbe mbili zilizobadilishana.
-Endesha `clear` na `stats`; jumbe zilizobadilishana zinapaswa kuwa sifuri (jumla ya tokeni zinabaki).
-Maneno halisi ya mfano si jambo linalotabirika.
-
-### 2. Badilisha kikomo cha jibu
-
-**Anza:** toka kwenye CLI, ukihifadhi shell ile ile.
-Endesha `export AZURE_OPENAI_MAX_TOKENS=100`, anzisha upya `python src/chat.py`, na uliza
-Maelezo mafupi ya azd. Angalia kuwa bendera inaonyesha 100.
-Rudisha na `unset AZURE_OPENAI_MAX_TOKENS`. Kikwazo kidogo cha majibu hakipunguzi
-tokeni za historia zilizotumwa tayari.
-
-### Masuala ya kawaida
-
-- **Mazingira ya mabadiliko hayapo:** utekelezaji haulizi thamani za shell;
-  rudia hatua za kuuza. Terminal mpya inazihitaji tena.
-- **403 kusoma Key Vault:** hakiki usajili/ingia katika Azure CLI na mhusika
-  katika sera ya upatikanaji wa hazina. Mabadiliko ya sera yanaweza kuchukua muda kusambaa.
-- **404 upelelezi:** angalia jina la utekelezaji, sehemu ya mwisho, na hali ya utekelezaji.
-- **429 upelelezi:** subiri mipaka ya kiwango irejee upya; hakiki ukubwa wa mfano wa kikanda.
-  CLI inafuta zamu zilizoshindikana kutoka kwenye historia hivyo kujaribu tena hakufanyi rudufu.
-- **Urefu wa muktadha:** sampuli haisafi mazungumzo marefu; tumia `clear`.
-- **Mfano haupatikani/umeachwa:** angalia upatikanaji wa mfano wa sasa na sasisha
-  mfano/toleo/SKU pamoja; toleo la API na toleo la mfano ni mipangilio tofauti.
-
-## Usafishaji na hatua zinazofuata
+Kagua rasilimali mahususi katika saraka hii ya sampuli kabla ya kuthibitisha:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Uhifadhi laini wa kufuta Key Vault ni siku saba; kufuta kabisa kunahitaji ruhusa tofauti.
-Hakuna msururu wa majaribio uliodhaminiwa; usifanye amri isiyoipo ya `pytest tests/`.
-Ongeza majaribio ya API yaliyodhibitiwa kabla ya kuongeza msimbo.
+**Uhamishaji:** matoleo ya awali yaliunda akaunti ya OpenAI inayotumia ufunguo wa API na Key
+Vault. Toleo hili linaunda topolojia tofauti ya mradi wa akaunti isiyotumia nenosiri/wa mradi.
+Tumia **mazingira mapya**, kisha kagua na uondoe kando mazingira yoyote ya zamani;
+uwekaji upya wa hatua kwa hatua hauondoi kiotomatiki siri za vault ya zamani/siri.
 
-[Mifano ya kontena](../../../../examples/container-app) · [Mpango wa usanifu wa rejareja](../retail-scenario.md) ·
-[Nyumbani kwa kozi](../../README.md) · [Ripoti tatizo](https://github.com/microsoft/AZD-for-beginners/issues)
+[API ya v1 na uthibitishaji](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Orodha ya mifano](../README.md) · [Ukurasa wa nyumbani wa kozi](../../README.md)
 
 ---
 

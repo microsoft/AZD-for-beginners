@@ -59,7 +59,7 @@ az vm list-usage --location eastus2 --output table
 az network list-usages --location eastus2 --output table
 az storage account show-usage --location eastus2 --output table
 ```
-  
+
 ## Pengecekan Kapasitas Pra-Penerapan  
 
 ### Skrip Validasi Kapasitas Otomatis  
@@ -123,7 +123,7 @@ check_quota "network" 1      # Need 1 virtual network
 echo "======================================================"
 echo "✅ Capacity check completed successfully!"
 ```
-  
+
 ### Pengecekan Kapasitas Spesifik Layanan  
 
 #### Kapasitas App Service  
@@ -157,7 +157,7 @@ check_app_service_capacity() {
 # Usage
 check_app_service_capacity "eastus2" "P1v3"
 ```
-  
+
 #### Kapasitas Database  
 ```bash
 # Check PostgreSQL capacity
@@ -211,7 +211,7 @@ check_cosmos_capacity() {
     fi
 }
 ```
-  
+
 #### Kapasitas Container Apps  
 ```bash
 # Check Container Apps capacity
@@ -247,7 +247,7 @@ check_container_apps_capacity() {
     fi
 }
 ```
-  
+
 ## 📍 Validasi Ketersediaan Regional  
 
 ### Ketersediaan Layanan menurut Wilayah  
@@ -282,7 +282,7 @@ for service in appservice containerapp postgres cosmosdb; do
     echo ""
 done
 ```
-  
+
 ### Diskusi Pemilihan Wilayah (Ilustrasi)  
 
 Label berikut adalah petunjuk untuk investigasi, bukan peringkat harga, perangkat keras, atau kepatuhan yang diverifikasi. Bandingkan harga regional saat ini dan latensi yang diukur. GDPR tidak mengharuskan wilayah Jerman secara spesifik; domisili, fitur layanan, dan persyaratan organisasi/hukum harus dinilai bersama.  
@@ -315,7 +315,7 @@ recommend_region() {
     esac
 }
 ```
-  
+
 ## 💰 Perencanaan dan Estimasi Biaya  
 
 ### Estimasi Biaya Sumber Daya  
@@ -340,7 +340,7 @@ estimate_costs() {
     echo "   https://portal.azure.com/#blade/Microsoft_Azure_CostManagement/Menu/overview"
 }
 ```
-  
+
 ### Rekomendasi Optimasi SKU  
 ```bash
 # Recommend optimal SKUs based on requirements
@@ -405,7 +405,7 @@ recommend_sku() {
     esac
 }
 ```
-  
+
 ## 🚀 Pengecekan Pra-Penerbangan Otomatis  
 
 ### Skrip Pra-Penerbangan Komprehensif  
@@ -621,7 +621,7 @@ echo "  1. Run 'azd up' to deploy"
 echo "  2. Monitor deployment progress"
 echo "  3. Verify application health post-deployment"
 ```
-  
+
 ### Template File Konfigurasi  
 ```json
 {
@@ -655,7 +655,7 @@ echo "  3. Verify application health post-deployment"
   }
 }
 ```
-  
+
 ## 📈 Pemantauan Kapasitas Selama Penerapan  
 
 ### Pemantauan Kapasitas Waktu Nyata  
@@ -690,7 +690,7 @@ monitor_deployment_capacity() {
     done
 }
 ```
-  
+
 ## 🔗 Integrasi dengan AZD  
 
 ### Tambahkan Hook Pra-Penerbangan ke azure.yaml  
@@ -711,7 +711,7 @@ hooks:
       
       echo "Pre-flight checks passed, proceeding with deployment"
 ```
-  
+
 ## Praktik Terbaik  
 
 1. **Selalu jalankan pengecekan kapasitas** sebelum menerapkan ke wilayah baru  
@@ -741,7 +741,7 @@ hooks:
 **Navigasi**  
 - **Pelajaran Sebelumnya**: [Panduan Debugging](../chapter-07-troubleshooting/debugging.md)  
 
-- **Pelajaran Berikutnya**: [Pemilihan SKU](sku-selection.md)  
+- **Pelajaran Berikutnya**: [Pemilihan SKU](sku-selection.md)
 
 ---
 

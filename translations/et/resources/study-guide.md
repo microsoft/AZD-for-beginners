@@ -1,295 +1,315 @@
-# Õppematerjal - Kõikehõlmavad õpieesmärgid
+# Õppejuhend – põhjalikud õpieesmärgid
 
-**Õppeteekonna navigeerimine**
+**Õpiteekonna navigeerimine**
 - **📚 Kursuse avaleht**: [AZD algajatele](../README.md)
-- **📖 Alusta õppimist**: [1. peatükk: Alused ja kiire algus](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Edenemise jälgimine**: [Kursuse lõpuleviimine](../README.md#-course-completion--certification)
+- **📖 Alusta õppimist**: [1. peatükk: alused ja kiirkäivitus](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Edenemise jälgimine**: [Kursuse läbimine](../README.md#-course-completion--certification)
 
 ## Sissejuhatus
 
-See põhjalik õppematerjal pakub struktureeritud õpieesmärke, võtmekontseptsioone, praktilisi harjutusi ja hindematerjale, et aidata sul Azure Developer CLI (azd) valdamisel. Kasuta seda juhendit oma edenemise jälgimiseks ja veendumaks, et oled katnud kõik olulised teemad.
+See põhjalik õppejuhend sisaldab struktureeritud õpieesmärke, põhimõisteid, praktilisi harjutusi ja hindamismaterjale, mis aitavad sul Azure Developer CLI-d omandada (azd). Kasuta seda juhendit oma edusammude jälgimiseks ja veendumaks, et oled käsitlenud kõiki olulisi teemasid.
 
 ## Õpieesmärgid
 
-Selle õppematerjali lõpetamisel saad:
-- Valdada kõiki Azure Developer CLI põhiosa ja arenenud kontseptsioone
-- Arendada praktilisi oskusi Azure rakenduste juurutamisel ja haldamisel
-- Tõsta enesekindlust tõrkeotsingus ja juurutuste optimeerimises
-- Mõista tootmiseks valmis juurutamise tavasid ja turvaküsimusi
+Selle õppejuhendi läbimise järel oskad:
+- omandada kõik Azure Developer CLI põhi- ja edasijõudnute kontseptsioonid
+- arendada Azure'i rakenduste juurutamise ja haldamise praktilisi oskusi
+- suurendada kindlustunnet juurutuste tõrkeotsingul ja optimeerimisel
+- mõista tootmiskõlbliku juurutamise tavasid ja turvalisusega seotud kaalutlusi
 
 ## Õpitulemused
 
-Pärast kõigi selle õppematerjali osade läbimist suudad:
-- Kujundada, juurutada ja hallata täisväärtuslikke rakenduse arhitektuure, kasutades azd
-- Rakendada terviklikke jälgimise, turvalisuse ja kulude optimeerimise strateegiaid
-- Ise sõltumatult lahendada keerukaid juurutusprobleeme
-- Luua kohandatud malle ja panustada azd kogukonda
+Pärast õppejuhendi kõigi osade läbimist oskad:
+- kavandada, juurutada ja hallata terviklikke rakendusearhitektuure azd abil
+- rakendada terviklikke seire-, turbe- ja kulude optimeerimise strateegiaid
+- lahendada iseseisvalt keerukaid juurutusprobleeme
+- luua kohandatud malle ja panustada azd kogukonda
 
-## 8-peatükiline õpistruktuur
+## Õppestruktuur: 8 peatükki
 
-### 1. peatükk: Alused ja kiire algus (1. nädal)
-**Kestus**: 30-45 minutit | **Raskusaste**: ⭐
+Kasuta [kuupäevaga näidisvalideerimise kirjet](../examples/VALIDATION.md) kõrval
+seda juhendit. Selle detsembrikuu baasversioon on **azd 1.40.2**; Foundry komplekti
+**miinimumversioon 1.37.0** ei tähenda väidet uusima versiooni kohta. Suitsukontroll on väike kontroll
+päriselt töötava teenuse kohta, näiteks selle tervisekontrolli vastus. Edukas järk
+üksi ei tõesta, et teenus juurutatakse või töötab.
+
+Alusta [kohaliku rakenduse õpiteekonnast](../examples/README.md#recommended-learning-path).
+Kasuta genereeritud sisendeid ja Microsoft Entra identiteedipõhist autentimist, mitte salvestatud API
+võtmeid ega päris klientide andmeid. Jaemüügi näidislahendusel ja välistel projektidel on
+eraldi teostuse, pakettide võrgust allalaadimise ja juurutamise piirangud; kasuta nende
+dokumenteeritud tõendeid harjutuse valimiseks, selle asemel et eeldada, et kõik näited on
+muutmata kujul käivitamiseks valmis.
+
+### 1. peatükk: alused ja kiirkäivitus (1. nädal)
+**Kestus**: 75–120 minutit, sealhulgas esimene juurutus | **Keerukus**: ⭐
 
 #### Õpieesmärgid
 - Mõista Azure Developer CLI põhikontseptsioone ja terminoloogiat
-- Edukalt paigaldada ja konfigureerida AZD oma arendusplatvormil
-- Juurutada oma esimene rakendus olemasolevat malli kasutades
-- Tõhusalt navigeerida AZD käsureal
+- Paigalda ja konfigureeri AZD edukalt oma arendusplatvormil
+- Juuruta oma esimene rakendus olemasoleva malli abil
+- Kasuta AZD käsurealiidest tõhusalt
 
-#### Olulised kontseptsioonid, mida valdada
+#### Omandatavad põhimõisted
 - AZD projekti struktuur ja komponendid (azure.yaml, infra/, src/)
-- Mallipõhised juurutusprotsessid
-- Keskkonna konfiguratsiooni alused
+- Mallipõhised juurutuse töövood
+- Keskkonna konfigureerimise alused
 - Ressursirühma ja tellimuse haldamine
 
 #### Praktilised harjutused
-1. **Paigalduse kontroll**: Paigalda AZD ja kontrolli `azd version` abil
-2. **Esimene juurutus**: Juuruta edukalt todo-nodejs-mongo mall
-3. **Keskkonna seadistus**: Määra oma esimene keskkonnamuutuja
-4. **Ressursside uurimine**: Liigu Azure portaali juurutatud ressursside vahel
+1. **Paigalduse kontrollimine**: Paigalda AZD ja kontrolli seda käsuga `azd version`
+2. **Esimene juurutus**: Juuruta [kohalik Flask API](../../../examples/container-app/simple-flask-api) ning kontrolli selle tervisekontrolli ja CRUD-vastuseid; ära alusta arhiveeritud todo-mallidest
+3. **Keskkonna seadistamine**: Konfigureeri oma esimesed keskkonnamuutujad
+4. **Ressurssidega tutvumine**: Tutvu juurutatud ressurssidega Azure'i portaalis
+5. **Arenduskeskkond**: Kontrolli `azd version` jaotises [arenduskonteiner](../docs/chapter-01-foundation/dev-containers.md); erista pildi järgu edukust loomisejärgsest seadistamisest ja interaktiivsest käivitamisest
+6. **Puhastamise kontrollimine**: Vaata üle `azd down` valitud keskkonna puhul ja veendu, et selle ressursid kaovad; ära kustuta automaatselt ega puhasta uuesti kasutatavaid projekte
 
 #### Hindamisküsimused
 - Millised on AZD projekti põhikomponendid?
-- Kuidas algatada uus projekt mallist?
-- Mis vahe on `azd up` ja `azd deploy` vahel?
-- Kuidas hallata mitut keskkonda AZD abil?
+- Kuidas lähtestada mallist uus projekt?
+- Mis vahe on `azd up` ja `azd deploy`?
+- Kuidas hallata AZD abil mitut keskkonda?
 
 ---
 
-### 2. peatükk: AI-eelnev areng (2. nädal)
-**Kestus**: 4-5 tundi koos töötubadega | **Raskusaste**: ⭐⭐
+### 2. peatükk: tehisintellektikeskne arendus (2. nädal)
+**Kestus**: 4–5 tundi, sealhulgas töötuba | **Keerukus**: ⭐⭐
 
 #### Õpieesmärgid
-- Integreerida Microsoft Foundry teenused AZD töövoogudesse
-- Kasutada GA `microsoft.foundry` paketti AZD 1.37.0+ versioonis majutatud-agendi arenduseks
-- Juurutada ja konfigureerida tehisintellektil põhinevaid rakendusi
-- Mõista RAG (Retrieval-Augmented Generation) rakenduspõhimõtteid
-- Hallata AI mudelite juurutusi ja skaleerimist
+- Lõimi Microsoft Foundry teenused AZD töövoogudega
+- Kasuta üldiselt kättesaadavat `microsoft.foundry` paketti koos AZD 1.37.0 või uuema versiooniga majutatud agentide arendamiseks
+- Juuruta ja konfigureeri tehisintellektipõhiseid rakendusi
+- Mõista RAG-i (otsingu abil täiendatud genereerimine) teostusmustreid
+- Halda tehisintellekti mudelite juurutusi ja skaleerimist
 
-#### Olulised kontseptsioonid, mida valdada
-- Microsoft Foundry Models teenuse integreerimine ja API haldus
-- AI otsingu konfiguratsioon ja vektorindekseerimine
-- Mudeli juurutusstrateegiad ja mahu planeerimine
-- AI rakenduste jälgimine ja jõudluse optimeerimine
-- Kohalik agentuurija versus pilvejäljed, koodis juurutamine ja hindamisvarad versioonihalduses
+#### Omandatavad põhimõisted
+- Microsoft Foundry Models teenuse lõimimine ja API haldamine
+- AI Searchi konfigureerimine ja vektorindekseerimine
+- Mudelite juurutamise strateegiad ja võimsuse planeerimine
+- Tehisintellektirakenduste seire ja jõudluse optimeerimine
+- Kohalik Agent Inspector võrrelduna pilvejälgede, lähtekoodi juurutamise ja versioonihalduses olevate hindamisvaradega
 
 #### Praktilised harjutused
-1. **AI vestluse juurutus**: Juuruta azure-search-openai-demo mall
-2. **RAG rakendus**: Seadista dokumentide indekseerimine ja otsing
-3. **Mudeli konfiguratsioon**: Sea üles mitu AI mudelit erinevate eesmärkidega
-4. **AI jälgimine**: Rakenda Application Insights AI töökoormustele
-5. **GA majutatud agent**: Järgi [hosted-agent juhendit](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); võrdle kohalikke ja pilveresponsse, vaata hindamistulemust ja kontrolli koristamise omandiõigust
+1. **Paroolivaba vestlus**: Järgi juhiseid [kohaliku vestluse CLI](../../../examples/azure-openai-chat) ressursside eraldamiseks ning sünteetilise vastuse ja vestlusajaloo kontrollimiseks
+2. **Valikuline RAG-projekt**: Vaata üle [Search + OpenAI juurutusplaan](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) enne genereeritud dokumentide indekseerimist; taustaprogrammi pildi järk ei tõenda, et kogu rakendus töötab
+3. **Mudeli konfigureerimine**: Seadista mitu eri otstarbega tehisintellekti mudelit
+4. **Tehisintellekti seire**: Rakenda tehisintellekti töökoormuste jaoks Application Insights
+5. **Majutatud agent, üldiselt kättesaadav**: Järgi juhiseid [majutatud agendi läbikäik](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); võrdle kohalikke ja pilvevastuseid, vaata hindamistulemust ning kontrolli puhastamise eest vastutajat
 
 #### Hindamisküsimused
 - Kuidas konfigureerida Microsoft Foundry Models teenuseid AZD mallis?
-- Millised on RAG arhitektuuri põhikomponendid?
-- Kuidas hallata AI mudelite mahtu ja skaleerimist?
-- Millised jälgimismõõdikud on AI rakenduste puhul olulised?
-- Millised laiendused on kaasatud `microsoft.foundry` ja miks paigaldatakse hindamised eraldi?
-- Miks kohalikud agenditestid põhjustavad ikkagi Azure mudelite tasusid?
-- Mida `azd down` jätab maha, kui taaskasutad olemasolevat Foundry projekti?
+- Millised on RAG-arhitektuuri põhikomponendid?
+- Kuidas hallata tehisintellekti mudeli võimsust ja skaleerimist?
+- Millised seiremõõdikud on tehisintellektirakenduste puhul olulised?
+- Millised laiendused on kaasatud `microsoft.foundry`, ja miks paigaldatakse hindamistööriistad eraldi?
+- Miks tekitavad kohaliku agendi testid endiselt Azure'i mudelitasusid?
+- Mida `azd down` jätab alles, kui kasutad olemasolevat Foundry projekti uuesti?
+- Miks ei tõesta töötav kohalik vestluse CLI, et majutatud agent või RAG-rakendus on juurutatud?
 
 ---
 
-### 3. peatükk: Konfiguratsioon ja autentimine (3. nädal)
-**Kestus**: 45-60 minutit | **Raskusaste**: ⭐⭐
+### 3. peatükk: konfigureerimine ja autentimine (3. nädal)
+**Kestus**: 90–150 minutit, sealhulgas lõimimise harjutus | **Keerukus**: ⭐⭐
 
 #### Õpieesmärgid
-- Valdada keskkonna konfiguratsiooni ja halduse strateegiaid
-- Rakendada turvalisi autentimismustreid ja hallatud identiteeti
-- Korraldada ressursse õige nimetamiskonventsiooniga
-- Konfigureerida mitmekeskkonna juurutusi (arendus, testimine, tootmine)
+- Omanda keskkonna konfigureerimise ja haldamise strateegiad
+- Rakenda turvalisi autentimismustreid ja hallatavat identiteeti
+- Korralda ressursid sobivate nimetamistavade abil
+- Konfigureeri mitme keskkonnaga juurutused (dev, staging, prod)
 
-#### Olulised kontseptsioonid, mida valdada
-- Keskkonna hierarhia ja konfiguratsiooni prioriteet
-- Hallatud identiteet ja teenusepealkirja autentimine
-- Key Vault integreerimine saladuste haldamiseks
-- Keskkonnapõhine parameetrite haldus
+#### Omandatavad põhimõisted
+- Keskkondade hierarhia ja konfiguratsiooni ülimuslikkus
+- Hallatav identiteet ja teenusepõhise identiteedi autentimine
+- Key Vaulti lõimimine saladuste haldamiseks
+- Keskkonnapõhine parameetrite haldamine
 
 #### Praktilised harjutused
-1. **Mitmekeskkonna seadistus**: Konfigureeri arendus-, testimis- ja tootmiskeskkonnad
-2. **Turvakonfiguratsioon**: Rakenda hallatud identiteedi autentimine
-3. **Saladuste haldamine**: Integreeri Azure Key Vault tundlike andmete jaoks
-4. **Parameetrite haldus**: Loo keskkonnapõhised konfiguratsioonid
+1. **Mitme keskkonna seadistamine**: Konfigureeri dev-, staging- ja prod-keskkonnad
+2. **Turbekonfiguratsioon**: Rakenda hallatava identiteedi autentimine
+3. **Saladuste haldamine**: Lõimi tundlike andmete jaoks Azure Key Vault
+4. **Parameetrite haldamine**: Loo keskkonnapõhised konfiguratsioonid
 
 #### Hindamisküsimused
-- Kuidas konfigureerida erinevaid keskkondi AZD-s?
-- Millised on hallatud identiteedi kasutamise eelised teenusepealkirjade ees?
-- Kuidas turvaliselt hallata rakenduse saladusi?
-- Milline on AZD konfiguratsiooni hierarhia?
+- Kuidas konfigureerida AZD abil eri keskkondi?
+- Mis eelised on hallatava identiteedi kasutamisel teenusepõhise identiteedi asemel?
+- Kuidas hallata rakenduse saladusi turvaliselt?
+- Milline on AZD konfiguratsioonihierarhia?
 
 ---
 
-### 4. peatükk: Infrastruktuur kui kood & juurutus (4.-5. nädal)
-**Kestus**: 1-1,5 tundi | **Raskusaste**: ⭐⭐⭐
+### 4. peatükk: taristu koodina ja juurutamine (4.–5. nädal)
+**Kestus**: 2–3 tundi lugemiseks; arvesta lisaks juurutamiseks kuluva ajaga | **Keerukus**: ⭐⭐⭐
 
 #### Õpieesmärgid
-- Loo ja kohanda Bicep infrastruktuuri malle
-- Rakenda keerukaid juurutusmustreid ja töövooge
-- Mõista ressursside provisjonimise strateegiaid
-- Kujunda skaleeritavaid mitme teenusega arhitektuure
+- Loo ja kohanda Bicepi taristumalle
+- Rakenda täiustatud juurutusmustreid ja töövooge
+- Mõista ressursside ettevalmistamise strateegiaid
+- Kavanda skaleeritavaid mitme teenusega arhitektuure
 
-- Juuruta konteineripõhiseid rakendusi Azure Container Apps ja AZD abil
+- Juuruta konteinerrakendusi Azure Container Appsi ja AZD abil
 
 
-#### Olulised kontseptsioonid, mida valdada
-- Bicep malli struktuur ja parimad praktikad
-- Ressursside sõltuvused ja juurutuse järjekord
-- Parameetrite failid ja malli moodulisus
-- Kohandatud hookid ja juurutamise automatiseerimine
-- Konteinerirakenduse juurutusmustrid (kiire algus, tootmine, mikroteenused)
+#### Omandatavad põhimõisted
+- Bicepi mallide struktuur ja head tavad
+- Ressursside sõltuvused ja juurutamise järjekord
+- Parameetrifailid ja mallide modulaarsus
+- Kohandatud hook'id ja juurutamise automatiseerimine
+- Konteinerrakenduste juurutusmustrid (kiirkäivitus, tootmiskeskkond, mikroteenused)
 
 #### Praktilised harjutused
-1. **Kohandatud malli loomine**: Koosta mitme teenusega rakenduse mall
-2. **Bicep valdamine**: Loo modulaarseid, korduvkasutatavaid infrastruktuuri komponente
-3. **Juurutamise automatiseerimine**: Rakenda eelsed ja järelsed juurutusega seotud hookid
-4. **Arhitektuuri kujundus**: Juuruta keerukas mikroteenuste arhitektuur
-5. **Konteinerirakenduse juurutus**: Juuruta [Lihtne Flask API](../../../examples/container-app/simple-flask-api) ja [Mikroteenuste arhitektuuri](../../../examples/container-app/microservices) näited AZD abil
+1. **Kohandatud malli loomine**: Loo mitme teenusega rakenduse mall
+2. **Bicepi valdamine**: Loo modulaarseid ja korduskasutatavaid taristukomponente
+3. **Juurutamise automatiseerimine**: Rakenda juurutamiseelseid/ja -järgseid hook'e
+4. **Arhitektuuri kavandamine**: Juuruta keerukas mikroteenuste arhitektuur
+5. **Konteinerrakenduse juurutamine**: Juuruta [lihtne Flask API](../../../examples/container-app/simple-flask-api) ja [mikroteenuste arhitektuuri](../../../examples/container-app/microservices) näited AZD abil
 
 #### Hindamisküsimused
-- Kuidas luua kohandatud Bicep malle AZD jaoks?
-- Millised on parimad praktikad infrastruktuuri koodi korraldamisel?
-- Kuidas käsitleda ressursisõltuvusi mallides?
-- Millised juurutusmustid toetavad katkestusteta uuendusi?
+- Kuidas luua AZD jaoks kohandatud Bicepi malle?
+- Millised on taristukoodi korraldamise head tavad?
+- Kuidas hallata mallides ressursside sõltuvusi?
+- Millised juurutusmustrid toetavad seisakuta uuendusi?
 
 ---
 
-### 5. peatükk: Mitmeagendiline AI lahendused (6.-7. nädal)
-**Kestus**: 2-3 tundi | **Raskusaste**: ⭐⭐⭐⭐
+### 5. peatükk: mitme agendiga tehisintellektilahendused (6.–7. nädal)
+**Kestus**: 2–3 tundi | **Keerukus**: ⭐⭐⭐⭐
 
 #### Õpieesmärgid
-- Kujundada ja ellu viia mitmeagendilisi AI arhitektuure
-- Otsustada agentide koordineerimine ja suhtlus
-- Juurutada tootmisküpsed AI lahendused koos jälgimisega
-- Mõista agentide spetsialiseerumist ja töövoo mustreid
-- Integreerida konteineripõhiseid mikroteenuseid mitmeagentiliste lahendustena
+- Kavanda ja teosta mitme agendiga tehisintellektiarhitektuure
+- Korralda agentide koostööd ja suhtlust
+- Selgita välja tootmiskeskkonna jaoks vajalik teostus- ja seiretöö
+- Mõista agentide spetsialiseerumist ja töövoomustreid
+- Lõimi mitme agendiga lahenduse osana konteineripõhiseid mikroteenuseid
 
-#### Olulised kontseptsioonid, mida valdada
-- Mitmeagendilise arhitektuuri mustrid ja disainiprintsiibid
+#### Omandatavad põhimõisted
+- Mitme agendiga arhitektuurimustrid ja kujunduspõhimõtted
 - Agentide suhtlusprotokollid ja andmevoog
-- Koormuse tasakaalustamine ja skaleerimisstrateegiad AI agentidele
-- Tootmismehe jälgimine mitmeagendiliste süsteemide jaoks
-- Teenustevaheline suhtlus konteinerikeskkondades
+- Tehisintellekti agentide koormuse tasakaalustamise ja skaleerimise strateegiad
+- Mitme agendiga süsteemide seire tootmiskeskkonnas
+- Teenustevaheline suhtlus konteinerkeskkondades
 
 #### Praktilised harjutused
-1. **Jaekaubanduse arhitektuuri ülevaade**: Analüüsi jaekaubanduse plaani ning märgi rakenduse komponendid, mida tuleb juurutuse eelselt ellu viia
-2. **Agendi kohandamine**: Muuda Customer ja Inventory agendi käitumist
-3. **Arhitektuuri skaleerimine**: Rakenda koormuse tasakaalustamine ja automaatne skaleerimine
-4. **Tootmismehe jälgimine**: Sea üles põhjalik jälgimine ja alertimine
-5. **Mikroteenuste integratsioon**: Laienda [Mikroteenuste arhitektuuri](../../../examples/container-app/microservices) näidet, et toetada agendipõhiseid töövooge
+1. **Jaemüügi arhitektuuri ülevaatus**: Analüüsi jaemüügi lahendusjoonist ja selgita välja, millised rakendusekomponendid tuleb enne juurutamist valmis teha
+2. **Agentide kavandamine**: Määra Customer- ja Inventory-agendi käitumine teostustööna; jaemüügi konteinerid ei sisalda agendikoodi
+3. **Arhitektuuri skaleerimine**: Koosta koormuse tasakaalustamise ja tõrkesiirde testid, selle asemel et eeldada, et need on juba olemas
+4. **Tootmiskeskkonna seire**: Määra seire- ja teavitamisnõuded; Application Insightsi ettevalmistamine ei lisa rakendusele seireinstrumentatsiooni
+5. **Mikroteenuste lõimimine**: Laienda näidet [mikroteenuste arhitektuur](../../../examples/container-app/microservices) agendipõhiste töövoogude toetamiseks
+6. **Valikuline mudeli suitsutest**: Vaata jaemüügi [sünteetilise järeldamise kontrollijat](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) pärast eraldi heaks kiidetud ressursside ettevalmistamist; vajalikud on kõik neli juurutust ning mudeli järeldamine ei ole agentide otsast lõpuni test
 
 #### Hindamisküsimused
-- Kuidas kujundada efektiivseid mitmeagendilisi suhtlusmustreid?
-- Millised on võtmeküsimused AI agentatiivsete töökoormuste skaleerimisel?
-- Kuidas jälgida ja siluda mitmeagendilisi AI süsteeme?
-- Millised tootmispraktikad tagavad AI agentide töökindluse?
+- Kuidas kavandada tõhusaid mitme agendi suhtlusmustreid?
+- Millised on tehisintellekti agentide töökoormuste skaleerimise peamised kaalutlused?
+- Kuidas seirata ja siluda mitme agendiga tehisintellektisüsteeme?
+- Millised tootmismustrid tagavad tehisintellekti agentide töökindluse?
 
 ---
 
-### 6. peatükk: Enne juurutust valideerimine ja planeerimine (8. nädal)
-**Kestus**: 1 tund | **Raskusaste**: ⭐⭐
+### 6. peatükk: juurutuseelne valideerimine ja planeerimine (8. nädal)
+**Kestus**: 2–4 tundi lugemiseks; arvesta kohandatud laboritööks lisajaga | **Keerukus**: ⭐⭐
 
 #### Õpieesmärgid
-- Teosta põhjalik mahtude planeerimine ja ressursside valideerimine
-- Vali optimaalsed Azure SKU-d kuluefektiivsuse tagamiseks
-- Rakenda automatiseeritud eelkontrolle ja valideerimist
-- Planeeri juurutusi koos kulude optimeerimise strateegiatega
+- Tee põhjalikku võimsuse planeerimist ja valideeri ressursse
+- Vali kulutõhususe tagamiseks optimaalsed Azure'i SKU-d
+- Rakenda automaatseid juurutuseelseid kontrolle ja valideerimist
+- Planeeri juurutusi kulude optimeerimise strateegiaid kasutades
 
-#### Olulised kontseptsioonid, mida valdada
-- Azure ressursside kvantiteedi- ja mahu piirangud
+#### Omandatavad põhimõisted
+- Azure'i ressursikvoodid ja võimsuspiirangud
 - SKU valikukriteeriumid ja kulude optimeerimine
-- Automatiseeritud valideerimisskriptid ja testimine
+- Automaatsed valideerimisskriptid ja testimine
 - Juurutuse planeerimine ja riskihindamine
 
 #### Praktilised harjutused
-1. **Mahuanalüüs**: Hinda oma rakenduste ressursinõudeid
-2. **SKU optimeerimine**: Võrdle ning vali kulutõhusad teenustasemed
-3. **Valideerimise automatiseerimine**: Rakenda eeljooksvad valideerimisskriptid
-4. **Kulude planeerimine**: Koosta juurutamise kulude hinnangud ja eelarved
+1. **Võimsuse analüüs**: Analüüsi oma rakenduste ressursivajadusi
+2. **SKU optimeerimine**: Võrdle ja vali kulutõhusad teenusetasemed
+3. **Valideerimise automatiseerimine**: Rakenda juurutuseelse kontrolli skripte
+4. **Kulude planeerimine**: Koosta juurutuse kuluhinnangud ja eelarved
 
 #### Hindamisküsimused
-- Kuidas teha Azure mahu valideerimist enne juurutust?
-- Millised tegurid mõjutavad SKU valiku otsuseid?
-- Kuidas automatiseerida juurutuseelsed valideerimised?
-- Millised strateegiad aitavad optimeerida juurutuskulusid?
+- Kuidas valideerida Azure'i võimsust enne juurutamist?
+- Millised tegurid mõjutavad SKU valimise otsuseid?
+- Kuidas automatiseerida juurutuseelset valideerimist?
+- Millised strateegiad aitavad juurutuskulusid optimeerida?
+- Miks võib ARM-i valideerimine ja saadaolev mudelikvoot olla korras, kuid teenus keelduda siiski ressursside ettevalmistamisest?
+- Mida tuleks teha, kui Azure teatab kontotaseme ressursside ettevalmistamise piirangust, mitte võimsuse puudujäägist?
 
 ---
 
-### 7. peatükk: Tõrkeotsing ja silumine (9. nädal)
-**Kestus**: 1-1,5 tundi | **Raskusaste**: ⭐⭐
+### 7. peatükk: tõrkeotsing ja silumine (9. nädal)
+**Kestus**: 1–1,5 tundi | **Keerukus**: ⭐⭐
 
 #### Õpieesmärgid
-- Arenda süsteemseid silumismeetodeid AZD juurutuste jaoks
-- Lahenda korduvaid juurutus- ja konfiguratsiooniprobleeme
-- Silu AI-spetsiifilisi probleeme ja jõudlusküsimusi
-- Rakenda jälgimist ja teavitusi probleemide varajaseks avastamiseks
+- Arenda AZD juurutuste süstemaatilisi silumisvõtteid
+- Lahenda levinud juurutus- ja konfiguratsiooniprobleeme
+- Siluge tehisintellektiga seotud probleeme ja jõudlusmuresid
+- Rakenda seiret ja teavitusi probleemide ennetavaks tuvastamiseks
 
-#### Olulised kontseptsioonid, mida valdada
-- Diagnostika tehnikad ja logimise strateegiad
-- Levinud rikete mustrid ja nende lahendused
-- Jõudluse jälgimine ja optimeerimine
-- Intsidendi reageerimis- ja taastamistoimingud
+#### Omandatavad põhimõisted
+- Diagnostikameetodid ja logimisstrateegiad
+- Levinud tõrkemustrid ja nende lahendused
+- Jõudluse seire ja optimeerimine
+- Intsidentidele reageerimise ja taastamise protseduurid
 
 #### Praktilised harjutused
-1. **Diagnostikavõimed**: Harjuta tahtlikult rikete põhjustatud juurutustega
-2. **Logide analüüs**: Kasuta tõhusalt Azure Monitorit ja Application Insightsi
-3. **Jõudluse häälestus**: Optimeeri aeglaselt toimivaid rakendusi
-4. **Taastamisprotseduurid**: Rakenda varundamist ja katastroofi taastamist
+1. **Diagnostikaoskused**: Harjuta tahtlikult rikkis juurutustega
+2. **Logide analüüs**: Kasuta Azure Monitori ja Application Insightsi tõhusalt
+3. **Jõudluse häälestamine**: Optimeeri aeglase jõudlusega rakendusi
+4. **Taastamisprotseduurid**: Rakenda varundus- ja avariitaaste lahendusi
+5. **Tõrgete turvaline käsitlemine**: Eemalda privaatsetest diagnostikaandmetest tundlik teave; teenusepoolsest ressursside ettevalmistamise piirangust teavita Azure'i tuge ning ära püüa sellest mööda minna identiteete, piirkondi või API-sid muutes
 
 #### Hindamisküsimused
-- Millised on kõige tavalisemad AZD juurutusvead?
-- Kuidas siluda autentimis- ja õiguste küsimusi?
-- Millised jälgimisstrateegiad aitavad tootmisprobleeme ennetada?
-- Kuidas optimeerida rakenduste jõudlust Azure's?
+- Millised on kõige levinumad AZD juurutustõrked?
+- Kuidas siluda autentimis- ja õiguste probleeme?
+- Millised seirestrateegiad aitavad tootmiskeskkonna probleeme ennetada?
+- Kuidas optimeerida Azure'i rakenduse jõudlust?
 
 ---
 
-### 8. peatükk: Tootmise ja ettevõtte mustrid (10.-11. nädal)
-**Kestus**: 2-3 tundi | **Raskusaste**: ⭐⭐⭐⭐
+### 8. peatükk: tootmis- ja ettevõttemustrid (10.–11. nädal)
+**Kestus**: 2–3 tundi | **Keerukus**: ⭐⭐⭐⭐
 
 #### Õpieesmärgid
-- Rakenda ettevõtte taseme juurutusstrateegiaid
-- Kujunda turva- ja vastavusraamistikke
-- Loo jälgimise, juhtimise ja kulude halduse protsessid
-- Loo skaleeritavaid CI/CD torustikke AZD integratsiooniga
-- Rakenda parimaid tavasid tootmiskonteinerirakenduste juurutamiseks (turvalisus, jälgimine, kulud, CI/CD)
+- Rakenda ettevõtte tasemel juurutusstrateegiaid
+- Kavanda turbemustreid ja vastavusraamistikke
+- Kehtesta seire, haldus ja kulude juhtimine
+- Loo skaleeritavad CI/ja CD-konveierid AZD lõiminguga
+- Rakenda konteinerrakenduste tootmiskeskkonda juurutamise häid tavasid (turve, seire, kulud, CI/CD)
 
-#### Olulised kontseptsioonid, mida valdada
-- Ettevõtte turva- ja vastavusnõuded
-- Juhtimisraamistikud ja poliitikate rakendamine
-- Arendatud jälgimine ja kulude haldamine
-- CI/CD integratsioon ja automatiseeritud juurutusprotsessid
-- Sinine-roheline ja kanarinnatuse juurutusstrateegiad konteinerikoormustele
+#### Omandatavad põhimõisted
+- Ettevõtte turbe- ja vastavusnõuded
+- Haldusraamistikud ja poliitikate rakendamine
+- Täiustatud seire ja kulude haldamine
+- CI/ja CD lõimimine ning automaatsed juurutuskonveierid
+- Sinise-rohelise ja kanaarilinnu juurutusstrateegiad konteineripõhiste töökoormuste jaoks
 
 #### Praktilised harjutused
-1. **Ettevõtte turvalisus**: Rakenda põhjalikke turvamustreid
-2. **Juhtimisraamistik**: Sea üles Azure Policy ja ressursihaldus
-3. **Arendatud jälgimine**: Loo juhtpaneelid ja automatiseeritud teavitused
-4. **CI/CD integratsioon**: Koosta automatiseeritud juurutustorustikud
-5. **Tootmiskonteinerirakendused**: Rakenda turbe-, jälgimis- ja kulude optimeerimist [Mikroteenuste arhitektuuri](../../../examples/container-app/microservices) näitele
+1. **Ettevõtte turve**: Rakenda põhjalikke turbemustreid
+2. **Haldusraamistik**: Seadista Azure Policy ja ressursihaldus
+3. **Täiustatud seire**: Loo armatuurlaudu ja automaatseid teavitusi
+4. **CI/ja CD lõimimine**: Loo automaatsed juurutuskonveierid
+5. **Tootmiskeskkonna Container Apps**: Rakendage turvet, seiret ja kulude optimeerimist [Mikroteenuste arhitektuur](../../../examples/container-app/microservices) näite puhul
 
 #### Hindamisküsimused
-- Kuidas rakendada ettevõtte turvalisust AZD juurutustes?
-- Millised juhtimismustrid tagavad vastavuse ja kulude kontrolli?
-- Kuidas kujundada skaleeritavat jälgimist tootmissüsteemide jaoks?
-- Millised CI/CD mustrid sobivad kõige paremini AZD töövoogudega?
+- Kuidas rakendada AZD juurutustes ettevõttetaseme turvet?
+- Millised juhtimismustrid tagavad nõuetele vastavuse ja kulude kontrolli?
+- Kuidas kavandada tootmissüsteemidele skaleeritavat seiret?
+- Millised CI/CD-mustrid sobivad AZD töövoogudega kõige paremini?
 
 #### Õpieesmärgid
-- Mõista Azure Developer CLI alust ja põhikontseptsioone
-- Edukalt paigaldada ja konfigureerida azd oma arenduskeskkonnas
-- Lõpetada oma esimene juurutus olemasolevat malli kasutades
-- Navigeerida azd projekti struktuuris ja mõista võtmekomponente
+- Mõista Azure Developer CLI põhialuseid ja põhimõisteid
+- Paigaldada ja konfigureerida azd edukalt oma arenduskeskkonnas
+- Teha esimene juurutus olemasoleva malli abil
+- Tutvuda azd projekti struktuuriga ja mõista selle põhikomponente
 
-#### Olulised kontseptsioonid, mida valdada
+#### Olulised mõisted
 - Mallid, keskkonnad ja teenused
 - azure.yaml konfiguratsiooni struktuur
-- Põhilised azd käsud (init, up, down, deploy)
-- Infrastruktuur kui kood printsiibid
+- azd põhikäsud (init, up, down, deploy)
+- Taristu koodina põhimõtted
 - Azure autentimine ja autoriseerimine
 
 #### Praktilised harjutused
 
-**Harjutus 1.1: Paigaldamine ja seadistus**
+**Harjutus 1.1: paigaldamine ja seadistamine**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -299,17 +319,17 @@ Pärast kõigi selle õppematerjali osade läbimist suudad:
 5. Explore available templates: azd template list
 ```
 
-**Harjutus 1.2: Esimene juurutus**
+**Harjutus 1.2: esimene juurutus**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Harjutus 1.3: Projekti struktuuri analüüs**
+**Harjutus 1.3: projekti struktuuri analüüs**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -319,15 +339,15 @@ Analyze the following components:
 ```
 
 #### Enesehindamise küsimused
-1. Millised on azd arhitektuuri kolm põhikontseptsiooni?
-2. Mis on azure.yaml faili eesmärk?
-3. Kuidas aitavad keskkonnad hallata erinevaid juurutuse sihtkohti?
+1. Millised on azd arhitektuuri kolm põhimõistet?
+2. Mis otstarve on failil azure.yaml?
+3. Kuidas aitavad keskkonnad hallata erinevaid juurutamise sihtkohti?
 4. Milliseid autentimismeetodeid saab azd-ga kasutada?
-5. Mis juhtub, kui käivitad esimest korda `azd up`?
+5. Mis juhtub, kui käivitate esimest korda `azd up` ?
 
 ---
 
-## Edenemise jälgimine ja hindamisraamistik
+## Edenemise jälgimise ja hindamise raamistik
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Harjutus 2.2: Täiustatud konfiguratsioon**
+**Harjutus 2.2: täpsem konfigureerimine**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Harjutus 2.3: Turvakonfiguratsioon**
+**Harjutus 2.3: turbekonfiguratsioon**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -356,30 +376,30 @@ Analyze the following components:
 ```
 
 #### Enesehindamise küsimused
-1. Kuidas korraldab azd keskkonnamuutujate prioriteete?
-2. Mis on juurutus hookid ja millal neid kasutada?
-3. Kuidas konfigureerida erinevaid SKU-sid erinevates keskkondades?
-4. Millist turvariske kaasneb erinevate autentimismeetoditega?
-5. Kuidas hallata saladusi ja tundlikku konfiguratsiooniteavet?
+1. Kuidas käsitleb azd keskkonnamuutujate prioriteetsust?
+2. Mis on juurutuskäivitid ja millal neid kasutada?
+3. Kuidas konfigureerida eri keskkondade jaoks erinevaid SKU-sid?
+4. Millised on eri autentimismeetodite turvamõjud?
+5. Kuidas hallata saladusi ja tundlikke konfiguratsiooniandmeid?
 
-### Moodul 3: Juurutus ja provisjonimine (4. nädal)
+### Moodul 3: juurutamine ja ettevalmistamine (4. nädal)
 
 #### Õpieesmärgid
-- Valdada juurutustöövood ja parimaid praktikaid
-- Mõista infrastruktuuri kui koodi Bicep mallidega
-- Rakendada keerukaid mitme teenuse arhitektuure
-- Optimeerida juurutuse jõudlust ja töökindlust
+- Omandada juurutamise töövood ja head tavad
+- Mõista Bicepi mallide abil taristut koodina
+- Rakendada keerukaid mitme teenusega arhitektuure
+- Optimeerida juurutamise jõudlust ja töökindlust
 
-#### Olulised kontseptsioonid, mida valdada
-- Bicep malli struktuur ja moodulid
-- Ressursside sõltuvused ja juurutuse järjekord
-- Juurutusstrateegiad (sinine-roheline, järkjärguline uuendus)
-- Mitme regiooni juurutused
-- Andmebaaside migratsioonid ja andmehooldus
+#### Olulised mõisted
+- Bicepi mallide struktuur ja moodulid
+- Ressursside sõltuvused ja järjestus
+- Juurutusstrateegiad (sinine-roheline juurutus, jooksvalt uuendamine)
+- Mitme regiooniga juurutused
+- Andmebaaside migreerimine ja andmehaldus
 
 #### Praktilised harjutused
 
-**Harjutus 3.1: Kohandatud infrastruktuur**
+**Harjutus 3.1: kohandatud taristu**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Harjutus 3.2: Mitme teenusega rakendus**
+**Harjutus 3.2: mitme teenusega rakendus**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Harjutus 3.3: Andmebaasi integratsioon**
+**Harjutus 3.3: andmebaasi integreerimine**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -410,30 +430,30 @@ Analyze the following components:
 ```
 
 #### Enesehindamise küsimused
-1. Millised on Bicepi kasutamise eelised võrreldes ARM-mallidega?
-2. Kuidas käsitled andmebaasi migratsioone azd juurutustes?
-3. Millised strateegiad on olemas nullseisaku juurutusteks?
-4. Kuidas haldad teenustevahelisi sõltuvusi?
-5. Millised on mitmeregiooniliste juurutuste kaalutlused?
+1. Millised on Bicepi kasutamise eelised ARM-mallide ees?
+2. Kuidas käsitleda andmebaaside migreerimist azd juurutustes?
+3. Millised strateegiad võimaldavad juurutamist ilma katkestuseta?
+4. Kuidas hallata teenustevahelisi sõltuvusi?
+5. Mida tuleb mitme regiooniga juurutuste puhul arvesse võtta?
 
-### Moodul 4: Eel-juurutuse valideerimine (5. nädal)
+### Moodul 4: juurutuseelne valideerimine (5. nädal)
 
 #### Õpieesmärgid
-- Rakendada kõikehõlmavaid eel-juurutuse kontrollid
-- Valdada mahukavandamist ja ressursside valideerimist
-- Mõista SKU valikut ja kulu optimeerimist
-- Luua automatiseeritud valideerimisread
+- Rakendada põhjalikke juurutuseelseid kontrolle
+- Omandada võimsuse planeerimine ja ressursside valideerimine
+- Mõista SKU valimist ja kulude optimeerimist
+- Luua automatiseeritud valideerimistorustikke
 
-#### Peamised mõisted, mida valdada
-- Azure'i ressursside kvoodid ja piirangud
-- SKU valikukriteeriumid ja kuluga seotud tagajärjed
+#### Olulised mõisted
+- Azure'i ressursikvoodid ja piirangud
+- SKU valimise kriteeriumid ja kulumõjud
 - Automatiseeritud valideerimisskriptid ja tööriistad
-- Mahukavandamise metoodikad
-- Jõudluse testimine ja optimeerimine
+- Võimsuse planeerimise metoodikad
+- Jõudlustestimine ja optimeerimine
 
 #### Praktilised harjutused
 
-**Harjutus 4.1: Mahukavandamine**
+**Harjutus 4.1: võimsuse planeerimine**
 ```text
 # Implement capacity validation:
 1. Create scripts to check Azure quotas
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Harjutus 4.2: Eelkontroll**
+**Harjutus 4.2: juurutuseelne kontroll**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -464,30 +484,30 @@ Analyze the following components:
 ```
 
 #### Enesehindamise küsimused
-1. Millised tegurid peaksid mõjutama SKU valiku otsuseid?
-2. Kuidas valideerid Azure'i ressursi saadavust enne juurutust?
-3. Millised on eelkontrolli süsteemi võtmekomponendid?
-4. Kuidas hindad ja kontrollid juurutuskulusid?
-5. Millist jälgimist on mahukavandamiseks hädavajalik teha?
+1. Millised tegurid peaksid mõjutama SKU valimise otsuseid?
+2. Kuidas valideerida Azure'i ressursside saadavust enne juurutamist?
+3. Millised on juurutuseelse kontrollisüsteemi põhikomponendid?
+4. Kuidas hinnata ja kontrollida juurutuskulusid?
+5. Milline seire on võimsuse planeerimiseks hädavajalik?
 
-### Moodul 5: Tõrkeotsing ja silumine (6. nädal)
+### Moodul 5: tõrkeotsing ja silumine (6. nädal)
 
 #### Õpieesmärgid
-- Valdada süsteemsete tõrkeotsingu metoodikate kasutamist
-- Arendada oskust siluda keerukaid juurutusprobleeme
-- Rakendada kõikehõlmavat jälgimist ja hoiatussüsteeme
-- Luua intsidentide reageerimise ja taastamise protseduurid
+- Omandada süstemaatilised tõrkeotsingu meetodid
+- Arendada oskusi keerukate juurutusprobleemide silumiseks
+- Rakendada põhjalik seire ja häirete teavitus
+- Luua intsidentidele reageerimise ja taastamise protseduurid
 
-#### Peamised mõisted, mida valdada
-- Levinud juurutusvigade mustrid
-- Logianalüüsi ja seoste loomise tehnikad
-- Jõudluse jälgimine ja optimeerimine
-- Turvaintsidentide tuvastamine ja reageerimine
-- Katastroofide taastamine ja ärikatkestuse juhtimine
+#### Olulised mõisted
+- Levinud juurutustõrgete mustrid
+- Logide analüüsi ja seostamise meetodid
+- Jõudluse seire ja optimeerimine
+- Turvaintsidentide tuvastamine ja neile reageerimine
+- Taastamine katastroofi korral ja talitluspidevus
 
 #### Praktilised harjutused
 
-**Harjutus 5.1: Tõrkeotsingu stsenaariumid**
+**Harjutus 5.1: tõrkeotsingu olukorrad**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Harjutus 5.2: Jälgimisrakenduse loomine**
+**Harjutus 5.2: seire rakendamine**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Harjutus 5.3: Intsidentide reageerimine**
+**Harjutus 5.3: intsidentidele reageerimine**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -518,30 +538,30 @@ Analyze the following components:
 ```
 
 #### Enesehindamise küsimused
-1. Milline on süsteemne lähenemine azd juurutuste tõrkeotsingule?
-2. Kuidas korreleerid logisid mitme teenuse ja ressursi vahel?
-3. Millised jälgimisnäitajad on kõige kriitilisemad varajase probleemide avastamise jaoks?
-4. Kuidas rakendad tõhusaid katastroofitaastamise protseduure?
-5. Millised on intsidentide reageerimiskava võtmekomponendid?
+1. Milline on azd juurutuste tõrkeotsingu süstemaatiline lähenemine?
+2. Kuidas seostada logisid mitme teenuse ja ressursi lõikes?
+3. Millised seiremõõdikud on probleemide varajaseks tuvastamiseks kõige olulisemad?
+4. Kuidas rakendada tõhusaid katastroofijärgse taastamise protseduure?
+5. Millised on intsidendile reageerimise plaani põhikomponendid?
 
-### Moodul 6: Täiustatud teemad ja parimad praktikad (7.-8. nädal)
+### Moodul 6: edasijõudnute teemad ja head tavad (7.–8. nädal)
 
 #### Õpieesmärgid
 - Rakendada ettevõttetaseme juurutusmustreid
-- Valdada CI/CD integratsiooni ja automatiseerimist
-- Arendada kohandatud malle ja panustada kogukonda
-- Mõista täiustatud turva- ja vastavusnõudeid
+- Omandada CI/CD integreerimine ja automatiseerimine
+- Arendada kohandatud malle ja panustada kogukonna töösse
+- Mõista täiustatud turbe- ja nõuetele vastavuse nõudeid
 
-#### Peamised mõisted, mida valdada
-- CI/CD torujuhtme integratsioonimustrid
-- Kohandatud mallide arendus ja levitamine
-- Ettevõtte haldus ja vastavus
-- Täiustatud võrgustike ja turvakonfiguratsioonid
-- Jõudluse optimeerimine ja kulude juhtimine
+#### Olulised mõisted
+- CI/CD torujuhtme integreerimise mustrid
+- Kohandatud mallide arendamine ja levitamine
+- Ettevõtte juhtimine ja nõuetele vastavus
+- Täiustatud võrgu- ja turbekonfiguratsioonid
+- Jõudluse optimeerimine ja kulude haldus
 
 #### Praktilised harjutused
 
-**Harjutus 6.1: CI/CD integratsioon**
+**Harjutus 6.1: CI/CD integreerimine**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Harjutus 6.2: Kohandatud malli arendus**
+**Harjutus 6.2: kohandatud mallide arendamine**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Harjutus 6.3: Ettevõtte juurutus**
+**Harjutus 6.3: ettevõttetaseme rakendus**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -573,293 +593,293 @@ Analyze the following components:
 
 #### Enesehindamise küsimused
 1. Kuidas integreerida azd olemasolevatesse CI/CD töövoogudesse?
-2. Millised on võtmekaalutlused kohandatud mallide arendamisel?
-3. Kuidas rakendada haldus- ja vastavusnõudeid azd juurutustes?
-4. Millised on parimad praktikad ettevõtte suurusega juurutusteks?
-5. Kuidas panustada tõhusalt azd kogukonda?
+2. Mida tuleb kohandatud mallide arendamisel arvesse võtta?
+3. Kuidas rakendada azd juurutustes juhtimist ja nõuetele vastavust?
+4. Millised on ettevõttemastaabis juurutamise head tavad?
+5. Kuidas panustada tõhusalt azd kogukonna töösse?
 
 ## Praktilised projektid
 
-### Projekt 1: Isiklik portfoolio veebisait
-**Kompleksus**: Algaja  
-**Kestus**: 1-2 nädalat
+### Projekt 1: isiklik portfoolioleht
+**Keerukus**: Algaja  
+**Kestus**: 1–2 nädalat
 
-Ehita ja juuruta isiklik portfoolio veebisait kasutades:
-- Staatiline veebimajutus Azure Storage'is
-- Kohandatud domeeni konfiguratsioon
-- CDN integratsioon globaalsete jõudluse tagamiseks
-- Automatiseeritud juurutustorud
-
-**Tulemid**:
-- Töötav veebisait juurutatud Azure'is
-- Kohandatud azd mall portfoolio juurutusteks
-- Juurutuse protsessi dokumentatsioon
-- Kulude analüüs ja optimeerimise soovitused
-
-### Projekt 2: Ülesannete halduse rakendus
-**Kompleksus**: Kesktase  
-**Kestus**: 2-3 nädalat
-
-Loo täisfunktsionaalne ülesannete halduse rakendus koos:
-- React front-end App Service'is
-- Node.js API taustalahendus autentimisega
-- PostgreSQL andmebaas migratsioonidega
-- Application Insights jälgimine
+Looge ja juurutage isiklik portfoolioleht, kasutades järgmist:
+- Staatilise veebisaidi majutus Azure Storage'is
+- Kohandatud domeeni seadistamine
+- CDN-i integreerimine üleilmse jõudluse tagamiseks
+- Automatiseeritud juurutustorustik
 
 **Tulemid**:
-- Täisfunktsionaalne rakendus kasutaja autentimisega
-- Andmebaasi skeem ja migratsiooniskriptid
-- Jälgimis-dashboardid ja hoiatusreeglid
-- Mitmekesiste keskkondade juurutuse konfiguratsioon
+- Azure'is juurutatud toimiv veebisait
+- Kohandatud azd mall portfoolio juurutamiseks
+- Juurutusprotsessi dokumentatsioon
+- Kulude analüüs ja optimeerimissoovitused
 
-### Projekt 3: Mikroteenuste e-kaubanduse platvorm
-**Kompleksus**: Täiustatud  
-**Kestus**: 4-6 nädalat
+### Projekt 2: ülesannete haldamise rakendus
+**Keerukus**: Kesktase  
+**Kestus**: 2–3 nädalat
 
-Kujunda ja rakenda mikroteenustel põhinev e-kaubanduse platvorm:
-- Mitmed API-teenused (kataloog, tellimused, maksed, kasutajad)
-- Sõnumijärjekorra integratsioon Service Bus'iga
-- Redis vahemälu jõudluse optimeerimiseks
-- Kõikehõlmav logimine ja jälgimine
-
-**Võrdlusnäide**: Vaata [Microservices Architecture](../../../examples/container-app/microservices) kahe teenuse õpimudelit ja juurutusjuhendit. Järjekorrad, püsimine, autentimine, maksete töötlemine ja tootmisvalmiduse tugevdamine on eraldi projektitööd.
+Looge täisvirna ülesannete haldamise rakendus, milles on:
+- Reacti kasutajaliides, mis on juurutatud App Service'i
+- Node.js API taustateenus koos autentimisega
+- PostgreSQL-i andmebaas koos migreerimistega
+- Application Insightsi seire
 
 **Tulemid**:
-- Täis mikroteenuste arhitektuur
-- Teenustevahelised suhtlemismustrid
-- Jõudluse testimine ja optimeerimine
-- Tootmisvalmis turvalahendus
+- Täielik rakendus koos kasutajate autentimisega
+- Andmebaasi skeem ja migreerimisskriptid
+- Seire armatuurlauad ja häirereeglid
+- Mitme keskkonna juurutuse konfiguratsioon
+
+### Projekt 3: mikroteenustel põhinev e-kaubanduse platvorm
+**Keerukus**: Edasijõudnu  
+**Kestus**: 4–6 nädalat
+
+Kavandage ja juurutage mikroteenustel põhinev e-kaubanduse platvorm:
+- Mitu API-teenust (kataloog, tellimused, maksed, kasutajad)
+- Sõnumijärjekorra integreerimine Service Busiga
+- Redise vahemälu jõudluse optimeerimiseks
+- Põhjalik logimine ja seire
+
+**Viitenäide**: Vaadake [Mikroteenuste arhitektuuri](../../../examples/container-app/microservices) kahe teenusega õppenäite ja juurutusjuhendi saamiseks. Järjekorrad, püsisalvestus, autentimine, maksete töötlemine ja tootmiskeskkonna tugevdamine on eraldi projektitööd.
+
+**Tulemid**:
+- Täielik mikroteenuste arhitektuur
+- Teenustevahelise suhtluse mustrid
+- Jõudlustestimine ja optimeerimine
+- Tootmiskeskkonna jaoks valmis turberakendus
 
 ## Hindamine ja sertifitseerimine
 
-### Teadmiste kontrollid
+### Teadmiste kontroll
 
-Täida need hinnangud pärast iga moodulit:
+Pärast iga moodulit tehke järgmised hindamised:
 
-**Mooduli 1 hindamine**: Põhimõisted ja paigaldus
-- Mitmevalikvastustega küsimused põhikontseptsioonidest
-- Praktilised paigaldus- ja konfiguratsioonitööd
+**Mooduli 1 hindamine**: Põhimõisted ja paigaldamine
+- Valikvastustega küsimused põhimõistete kohta
+- Praktilised paigaldus- ja seadistamisülesanded
 - Lihtne juurutusharjutus
 
-**Mooduli 2 hindamine**: Konfiguratsioon ja keskkonnad
-- Keskkonna halduse stsenaariumid
+**Mooduli 2 hindamine**: Konfigureerimine ja keskkonnad
+- Keskkondade haldamise olukorrad
 - Konfiguratsiooni tõrkeotsingu harjutused
-- Turvakonfiguratsiooni rakendamine
+- Turbekonfiguratsiooni rakendamine
 
-**Mooduli 3 hindamine**: Juurutus ja provisioning
-- Infrastruktuuri disaini väljakutsed
-- Mitme teenuse juurutuse stsenaariumid
+**Mooduli 3 hindamine**: Juurutamine ja ettevalmistamine
+- Taristu kavandamise ülesanded
+- Mitme teenuse juurutamise olukorrad
 - Jõudluse optimeerimise harjutused
 
-**Mooduli 4 hindamine**: Eel-juurutuse valideerimine
-- Mahukavandamise juhtumiuuringud
-- Kulude optimeerimise stsenaariumid
-- Valideerimistoru rakendamine
+**Mooduli 4 hindamine**: Juurutuseelne valideerimine
+- Võimsuse planeerimise juhtumiuuringud
+- Kulude optimeerimise olukorrad
+- Valideerimistorustiku rakendamine
 
 **Mooduli 5 hindamine**: Tõrkeotsing ja silumine
 - Probleemide diagnoosimise harjutused
-- Jälgimise rakendamise ülesanded
+- Seire rakendamise ülesanded
 - Intsidentidele reageerimise simulatsioonid
 
-**Mooduli 6 hindamine**: Täiustatud teemad
-- CI/CD torujuhtme disain
-- Kohandatud mallide arendus
-- Ettevõtte arhitektuuri stsenaariumid
+**Mooduli 6 hindamine**: Edasijõudnute teemad
+- CI/CD torujuhtme kavandamine
+- Kohandatud mallide arendamine
+- Ettevõtte arhitektuuri olukorrad
 
 ### Lõplik lõputööprojekt
 
-Kujunda ja rakenda täielik lahendus, mis demonstreerib kõigi kontseptsioonide valdamist:
+Kavandage ja rakendage terviklik lahendus, mis tõendab kõigi mõistete valdamist:
 
 **Nõuded**:
-- Mitmekihiline rakendusarhitektuur
-- Mitmed juurutuskeskkonnad
-- Kõikehõlmav jälgimine ja teadete süsteem
-- Turve ja vastavuse rakendamine
-- Kulude optimeerimine ja jõudluse häälestus
-- Täielik dokumentatsioon ja tööprotseduurid
+- Mitmekihiline rakenduse arhitektuur
+- Mitu juurutuskeskkonda
+- Põhjalik seire ja häirete teavitus
+- Turbe ja nõuetele vastavuse rakendamine
+- Kulude optimeerimine ja jõudluse häälestamine
+- Täielik dokumentatsioon ja tegevusjuhendid
 
 **Hindamiskriteeriumid**:
-- Tehnilise rakenduse kvaliteet
+- Tehnilise teostuse kvaliteet
 - Dokumentatsiooni täielikkus
-- Turvalisuse ja parimate tavade järgimine
-- Jõudluse ja kulu optimeerimine
-- Tõrkeotsingu ja jälgimise tõhusus
+- Turbe ja heade tavade järgimine
+- Jõudluse ja kulude optimeerimine
+- Tõrkeotsingu ja seire tõhusus
 
 ## Õppematerjalid ja viited
 
 ### Ametlik dokumentatsioon
 - [Azure Developer CLI dokumentatsioon](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep dokumentatsioon](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Architectuuri keskus](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Bicepi dokumentatsioon](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Azure'i arhitektuurikeskus](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Kogukonna ressursid
-- [AZD malligalerii](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub organisatsioon](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub hoidla](https://github.com/Azure/azure-dev)
+### Kogukonna materjalid
+- [AZD mallide galerii](https://azure.github.io/awesome-azd/)
+- [Azure-Samplesi GitHubi organisatsioon](https://github.com/Azure-Samples)
+- [Azure Developer CLI GitHubi hoidla](https://github.com/Azure/azure-dev)
 
 ### Harjutuskeskkonnad
-- [Azure tasuta konto](https://azure.microsoft.com/free/)
-- [Azure DevOps tasuta tasand](https://azure.microsoft.com/services/devops/)
+- [Azure'i tasuta konto](https://azure.microsoft.com/free/)
+- [Azure DevOpsi tasuta kasutustase](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Lisatööriistad
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Azure Toolsi laienduste komplekt](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Õppimise ajakava soovitused
+## Soovitused õppekava koostamiseks
 
-### Täistööaegne õpe (8 nädalat)
-- **1.-2. nädal**: Moodulid 1-2 (Sissejuhatus, konfiguratsioon)
-- **3.-4. nädal**: Moodulid 3-4 (Juurutus, eeljuurutus)
-- **5.-6. nädal**: Moodulid 5-6 (Tõrkeotsing, täiustatud teemad)
-- **7.-8. nädal**: Praktilised projektid ja lõplik hindamine
+### Täiskoormusega õpe (8 nädalat)
+- **1.–2. nädal**: moodulid 1–2 (Alustamine, konfigureerimine)
+- **3.–4. nädal**: moodulid 3–4 (Juurutamine, juurutuseelne etapp)
+- **5.–6. nädal**: moodulid 5–6 (Tõrkeotsing, edasijõudnute teemad)
+- **7.–8. nädal**: Praktilised projektid ja lõpphindamine
 
-### Osalise tööajaga õpe (16 nädalat)
-- **1.-4. nädal**: Moodul 1 (Sissejuhatus)
-- **5.-7. nädal**: Moodul 2 (Konfiguratsioon ja keskkonnad)
-- **8.-10. nädal**: Moodul 3 (Juurutus ja provisioning)
-- **11.-12. nädal**: Moodul 4 (Eeljuurutuse valideerimine)
-- **13.-14. nädal**: Moodul 5 (Tõrkeotsing ja silumine)
-- **15.-16. nädal**: Moodul 6 (Täiustatud teemad ja hindamine)
+### Osakoormusega õpe (16 nädalat)
+- **1.–4. nädal**: moodul 1 (Alustamine)
+- **5.–7. nädal**: moodul 2 (Konfigureerimine ja keskkonnad)
+- **8.–10. nädal**: moodul 3 (Juurutamine ja ettevalmistamine)
+- **11.–12. nädal**: moodul 4 (Juurutuseelne valideerimine)
+- **13.–14. nädal**: moodul 5 (Tõrkeotsing ja silumine)
+- **15.–16. nädal**: moodul 6 (Edasijõudnute teemad ja hindamine)
 
 ---
 
-## Edenemise jälgimine ja hindamisraamistik
+## Edenemise jälgimise ja hindamise raamistik
 
-### Peatüki lõpetamise kontrollnimekiri
+### Peatükkide läbimise kontrollnimekiri
 
-Jälgi oma edenemist iga peatüki jooksul nende mõõdetavate tulemustega:
+Jälgige oma edenemist igas peatükis järgmiste mõõdetavate tulemuste abil:
 
-#### 📚 Peatükk 1: Alused ja kiire algus
-- [ ] **Paigaldus lõpetatud**: AZD paigaldatud ja kontrollitud sinu platvormil
-- [ ] **Esimene juurutus**: Edukalt juurutatud todo-nodejs-mongo mall
-- [ ] **Keskkonna seadistamine**: Konfigureeritud esimesed keskkonna muutujad
-- [ ] **Ressursside uurimine**: Uuritud juurutatud ressursse Azure portaali kaudu
-- [ ] **Käskude valdamine**: Mugav põhiliste AZD käskude kasutamisel
+#### 📚 Peatükk 1: alused ja kiire alustamine
+- [ ] **Paigaldamine lõpetatud**: AZD on teie platvormile paigaldatud ja kontrollitud
+- [ ] **Esimene juurutus**: todo-nodejs-mongo mall on edukalt juurutatud
+- [ ] **Keskkonna seadistamine**: Esimesed keskkonnamuutujad on konfigureeritud
+- [ ] **Ressurssidega tutvumine**: Tutvusite Azure'i portaalis juurutatud ressurssidega
+- [ ] **Käskude valdamine**: AZD põhikäskude kasutamine on käpas
 
-#### 🤖 Peatükk 2: AI-esimene arendus  
-- [ ] **AI malli juurutus**: Juurutatud azure-search-openai-demo edukalt
-- [ ] **RAG rakendus**: Konfigureeritud dokumendindeks ja päring
-- [ ] **Mudeli konfiguratsioon**: Määratud mitu erinevat AI mudelit erinevate eesmärkidega
-- [ ] **AI jälgimine**: Rakendatud Application Insights AI töökoormusele
-- [ ] **Jõudluse optimeerimine**: Häälestatud AI rakenduse jõudlust
+#### 🤖 Peatükk 2: tehisintellektikeskne arendus  
+- [ ] **Tehisintellekti malli juurutamine**: azure-search-openai-demo on edukalt juurutatud
+- [ ] **RAG-i rakendamine**: Dokumentide indekseerimine ja otsing on konfigureeritud
+- [ ] **Mudelite konfigureerimine**: Seadistasite mitu eri otstarbega tehisintellekti mudelit
+- [ ] **Tehisintellekti seire**: Rakendasite tehisintellekti töökoormuste jaoks Application Insightsi
+- [ ] **Jõudluse optimeerimine**: Häälestasite tehisintellekti rakenduse jõudlust
 
-#### ⚙️ Peatükk 3: Konfiguratsioon ja autentimine
-- [ ] **Mitmekeskkonna seadistus**: Konfigureeritud arendus-, testimis- ja tootmiskeskkonnad
-- [ ] **Turbe rakendus**: Määratud haldatud identiteedi autentimine
-- [ ] **Saladuste haldus**: Integreeritud Azure Key Vault tundlike andmete jaoks
-- [ ] **Parameetrite haldus**: Loodud keskkonnapõhised konfiguratsioonid
-- [ ] **Autentimise valdamine**: Rakendatud turvalised juurdepääsumustrid
+#### ⚙️ Peatükk 3: konfigureerimine ja autentimine
+- [ ] **Mitme keskkonna seadistamine**: Arendus-, testimis- ja tootmiskeskkonnad on konfigureeritud
+- [ ] **Turbe rakendamine**: Seadistasite hallatava identiteedi autentimise
+- [ ] **Saladuste haldamine**: Integreerisite tundlike andmete jaoks Azure Key Vaulti
+- [ ] **Parameetrite haldamine**: Lõite keskkonnapõhised konfiguratsioonid
+- [ ] **Autentimise valdamine**: Rakendasite turvalise juurdepääsu mustrid
 
-#### 🏗️ Peatükk 4: Infrastruktuur koodina ja juurutus
-- [ ] **Kohandatud malli loomine**: Koostatud mitme teenusega rakenduse mall
-- [ ] **Bicepi valdumine**: Loodud modulaarseid, taaskasutatavaid infrastruktuurikomponente
-- [ ] **Juurutuse automatiseerimine**: Rakendatud eel- ja järeljuurutuse kinnituspooled
-- [ ] **Arhitektuuridisain**: Juurutatud keeruka mikroteenuste arhitektuuri
-- [ ] **Malli optimeerimine**: Optimeeritud malle jõudluse ja kulude seisukohalt
+#### 🏗️ Peatükk 4: taristu koodina ja juurutamine
+- [ ] **Kohandatud malli loomine**: Lõite mitme teenusega rakenduse malli
+- [ ] **Bicepi valdamine**: Lõite moodulpõhised korduskasutatavad taristukomponendid
+- [ ] **Juurutamise automatiseerimine**: Rakendasite juurutuseelsed/ja -järgsed käivitid
+- [ ] **Arhitektuuri kavandamine**: Juurutasite keeruka mikroteenuste arhitektuuri
+- [ ] **Mallide optimeerimine**: Optimeerisite malle jõudluse ja kulude seisukohast
 
-#### 🎯 Peatükk 5: Mitmeagendi AI lahendused
-- [ ] **Jaekauba arhitektuuri ülevaade**: Tuvastatud rakenduse puuduvad komponendid ning planeeritud nende rakendus ja valideerimine
-- [ ] **Agendi kohandamine**: Muudetud Kliendi ja Laoseisu agendi käitumist
-- [ ] **Arhitektuuri skaleerimine**: Rakendatud koormuse tasakaalustamine ja automaatne skaleerimine
-- [ ] **Tootmise jälgimine**: Loodud kõikehõlmav jälgimis- ja hoiatussüsteem
-- [ ] **Jõudluse häälestus**: Optimeeritud mitmeagendilise süsteemi jõudlust
+#### 🎯 Peatükk 5: mitme agendiga tehisintellektilahendused
+- [ ] **Jaemüügi arhitektuuri ülevaatus**: Tuvastasite puuduvad rakenduse komponendid ning kavandasite nende rakendamise ja valideerimise
+- [ ] **Agentide kohandamine**: Muutsite Customeri ja Inventory agendi käitumist
+- [ ] **Arhitektuuri skaleerimine**: Rakendasite koormuse tasakaalustamise ja automaatse skaleerimise
+- [ ] **Tootmiskeskkonna seire**: Seadistasite põhjaliku seire ja häirete teavituse
+- [ ] **Jõudluse häälestamine**: Optimeerisite mitme agendiga süsteemi jõudlust
 
-#### 🔍 Peatükk 6: Eel-juurutuse valideerimine ja planeerimine
-- [ ] **Mahtude analüüs**: Analüüsitud rakenduste ressursivajadused
-- [ ] **SKU optimeerimine**: Valitud kuluefektiivsed teenusetasemed
-- [ ] **Valideerimise automatiseerimine**: Rakendatud eeljuurutuse kontrollskriptid
-- [ ] **Kulude planeerimine**: Koostatud juurutuse kulude hinnangud ja eelarved
-- [ ] **Riskide hindamine**: Tuvastatud ja maandatud juurutusriskid
+#### 🔍 Peatükk 6: juurutuseelne valideerimine ja planeerimine
+- [ ] **Mahutavuse analüüs**: Analüüsiti rakenduste ressursivajadusi
+- [ ] **SKU-de optimeerimine**: Valiti kulutõhusad teenusetasemed
+- [ ] **Valideerimise automatiseerimine**: Rakendati juurutamiseelseid kontrollskripte
+- [ ] **Kulude planeerimine**: Koostati juurutuskulude hinnangud ja eelarved
+- [ ] **Riskianalüüs**: Tuvastati ja maandati juurutamisega seotud riskid
 
 #### 🚨 Peatükk 7: Tõrkeotsing ja silumine
-- [ ] **Diagnoosioskused**: Edukalt silunud intentionaalselt vigaseid juurutusi
-- [ ] **Logianalüüs**: Kasutanud efektiivselt Azure Monitorit ja Application Insightsi
-- [ ] **Jõudluse häälestus**: Optimeerinud aeglaselt töötavaid rakendusi
-- [ ] **Taastamisprotseduurid**: Rakendanud varundust ja katastroofitaastust
-- [ ] **Jälgimise seadistamine**: Loodud proaktiivsed jälgimis- ja hoiatussüsteemid
+- [ ] **Diagnostikaoskused**: Siluti edukalt tahtlikult vigaseks muudetud juurutusi
+- [ ] **Logide analüüs**: Kasutati tõhusalt Azure Monitori ja Application Insightsi
+- [ ] **Jõudluse häälestamine**: Optimeeriti aeglaselt töötavaid rakendusi
+- [ ] **Taastetoimingud**: Rakendati varundus- ja avariitaaste lahendused
+- [ ] **Seire seadistamine**: Loodi ennetav seire ja häirete edastamine
 
-#### 🏢 Peatükk 8: Tootmis- ja ettevõtte mustrid
-- [ ] **Ettevõtte turve**: Rakendanud kõikehõlmavaid turvamustreid
-- [ ] **Haldusraamistik**: Määranud Azure Policy ja ressursside halduse
-- [ ] **Täiustatud jälgimine**: Loodud dashboardid ja automatiseeritud hoiatused
-- [ ] **CI/CD integratsioon**: Koostanud automatiseeritud juurutustorud
-- [ ] **Vastavuse rakendus**: Täitnud ettevõtte vastavusnõuded
+#### 🏢 Peatükk 8: Tootmis- ja ettevõttemustrid
+- [ ] **Ettevõtte turvalisus**: Rakendati terviklikud turvamustrid
+- [ ] **Juhtimisraamistik**: Seadistati Azure Policy ja ressursihaldus
+- [ ] **Täiustatud seire**: Loodi armatuurlauad ja automatiseeritud häirete edastamine
+- [ ] **CI/CD-integratsioon**: Koostati automatiseeritud juurutustorud
+- [ ] **Vastavuse tagamine**: Täideti ettevõtte vastavusnõuded
 
-### Õppimise ajakava ja verstapostid
+### Õpiteekond ja vahe-eesmärgid
 
-#### 1.-2. nädal: Aluste loomine
-- **Verstapost**: Juurutada esimene AI rakendus AZD abil
-- **Valideerimine**: Töötav rakendus avaliku URL-iga
-- **Oskused**: Põhilised AZD töövood ja AI teenuste integratsioon
+#### 1.–2. nädal: vundamendi rajamine
+- **Vahe-eesmärk**: Juurutada esimene tehisintellektirakendus AZD abil
+- **Valideerimine**: Töötav rakendus, millele pääseb ligi avaliku URL-i kaudu
+- **Oskused**: AZD põhitöövood ja tehisintellektiteenuste integreerimine
 
-#### 3.-4. nädal: Konfiguratsiooni valdamine
-- **Verstapost**: Mitmekeskkondne juurutus turvalise autentimisega
-- **Valideerimine**: Sama rakendus juurutatud arendus-, testimis- ja tootmiskeskkondadesse
-- **Oskused**: Keskkondade haldus ja turbe rakendus
+#### 3.–4. nädal: konfiguratsiooni valdamine
+- **Vahe-eesmärk**: Mitme keskkonna juurutamine turvalise autentimisega
+- **Valideerimine**: Sama rakendus juurutatud keskkonda dev/staging/prod
+- **Oskused**: Keskkondade haldus ja turvalisuse rakendamine
 
-#### 5.-6. nädal: Infrastruktuuri ekspertiis
-- **Verstapost**: Kohandatud mall keeruka mitme teenusega rakenduse jaoks
-- **Valideerimine**: Taaskasutatav mall juurutatud teise meeskonnaliikme poolt
-- **Oskused**: Bicepi valdamine ja infrastruktuuri automatiseerimine
+#### 5.–6. nädal: taristu asjatundlikkus
+- **Vahe-eesmärk**: Kohandatud mall keeruka, mitmest teenusest koosneva rakenduse jaoks
+- **Valideerimine**: Teine meeskonnaliige juurutas korduskasutatava malli
+- **Oskused**: Bicepi valdamine ja taristu automatiseerimine
 
-#### 7.-8. nädal: Täiustatud AI rakendus
-- **Verstapost**: Tootmisvalmis mitmeagendiline AI lahendus
-- **Valideerimine**: Süsteem haldab reaalmaailma koormust jälgimisega
-- **Oskused**: Mitmeagendiline orkestreerimine ja jõudluse optimeerimine
+#### 7.–8. nädal: täiustatud tehisintellekti rakendamine
+- **Vahe-eesmärk**: Tootmiskõlblik mitme agendiga tehisintellektilahendus
+- **Valideerimine**: Seirega süsteem, mis tuleb toime reaalse koormusega
+- **Oskused**: Mitme agendi orkestreerimine ja jõudluse optimeerimine
 
-#### 9.-10. nädal: Tootmisvalmidus
-- **Verstapost**: Ettevõttetaseme juurutus täiskorraldusega
-- **Valideerimine**: Läbinud turvalisuse ülevaate ja kulude optimeerimise audit
-- **Oskused**: Haldus, jälgimine ja CI/CD integratsioon
+#### 9.–10. nädal: tootmisvalmidus
+- **Vahe-eesmärk**: Ettevõttetasemel juurutus koos täieliku vastavusega
+- **Valideerimine**: Läbib turvaülevaatuse ja kulude optimeerimise auditi
+- **Oskused**: Juhtimine, seire ja CI/CD-integratsioon
 
 ### Hindamine ja sertifitseerimine
 
 #### Teadmiste valideerimise meetodid
 1. **Praktilised juurutused**: Töötavad rakendused iga peatüki jaoks
-2. **Koodi ülevaated**: Mallide ja konfiguratsioonide kvaliteedi hindamine
-3. **Probleemide lahendamine**: Tõrkeotsingu stsenaariumid ja lahendused
-4. **Võrdõppimine**: Selgitage kontseptsioone teistele õppijatele
-5. **Kogukonna panus**: Jagage malle või täiustusi
+2. **Koodiülevaatused**: Malli ja konfiguratsiooni kvaliteedi hindamine
+3. **Probleemide lahendamine**: Tõrkeotsingu olukorrad ja lahendused
+4. **Õpetamine kaaslastele**: Mõistete selgitamine teistele õppijatele
+5. **Kogukonda panustamine**: Mallide või täiustuste jagamine
 
-#### Professionaalse arengu tulemused
-- **Portfoolio projektid**: Õppesuhted ja arhitektuuriharjutused; tootmiskõlblikkus nõuab eraldi rakendamist ja ülevaatust
-- **Tehnilised oskused**: Tööstusharu standard AZD ja tehisintellekti juurutamise ekspertteadmised
-- **Probleemide lahendamise võimed**: Iseseisev tõrkeotsing ja optimeerimine
-- **Kogukonna tunnustus**: Aktiivne osalemine Azure arendajate kogukonnas
-- **Karjääri areng**: Oskused, mis on otseselt rakendatavad pilve- ja tehisintellektiroolides
+#### Tööalase arengu tulemused
+- **Portfelliprojektid**: Õppejuurutused ja arhitektuuriharjutused; tootmisvalmidus eeldab eraldi rakendamist ja ülevaatust
+- **Tehnilised oskused**: Valdkonna standarditele vastav AZD ja tehisintellekti juurutamise asjatundlikkus
+- **Probleemide lahendamise oskus**: Iseseisev tõrkeotsing ja optimeerimine
+- **Tunnustus kogukonnas**: Aktiivne osalemine Azure'i arendajate kogukonnas
+- **Karjääri edendamine**: Oskused, mida saab vahetult rakendada pilve- ja tehisintellektiga seotud ametites
 
 #### Edu mõõdikud
-- **Juurutuste õnnestumise määr**: >95% edukad juurutused
-- **Tõrkeotsingu aeg**: <30 minutit tavapäraste probleemide puhul
-- **Jõudluse optimeerimine**: Märgatavad parandused kuludes ja jõudluses
-- **Turvakontroll**: Kirjeldage oma organisatsiooni nõuetele vastavad kontrollid ja järelejäänud lüngad; kursuse lõpetamine ei kinnita vastavust
-- **Teadmiste edasiandmine**: Võime juhendada teisi arendajaid
+- **Juurutuste edukuse määr**: >95% juurutustest õnnestub
+- **Tõrkeotsingule kuluv aeg**: <Levinud probleemide korral 30 minutit
+- **Jõudluse optimeerimine**: Tõendatavad kulude ja jõudluse parandused
+- **Turvaülevaatus**: Dokumenteerige kontrollmeetmed ja allesjäänud puudujäägid võrreldes oma organisatsiooni nõuetega; kursuse läbimine ei tõenda vastavust
+- **Teadmiste edasiandmine**: Oskus teisi arendajaid juhendada
 
-### Jätkuv õppimine ja kogukonna kaasamine
+### Pidev õppimine ja kogukonna kaasatus
 
-#### Ole kursis
-- **Azure uuendused**: Jälgi Azure Developer CLI väljaannete märkusi
-- **Kogukonna üritused**: Osale Azure ja tehisintellekti arendajate üritustel
-- **Dokumentatsioon**: Panusta kogukonna dokumentatsiooni ja näidistesse
-- **Tagasiside tsükkel**: Anna tagasisidet kursuse sisu ja Azure teenuste kohta
+#### Hoia end kursis
+- **Azure'i värskendused**: Jälgi Azure Developer CLI väljalaskemärkmeid
+- **Kogukonnaüritused**: Osale Azure'i ja tehisintellekti arendajate üritustel
+- **Dokumentatsioon**: Panusta kogukonna dokumentatsiooni ja näidete loomisse
+- **Tagasiside**: Anna tagasisidet kursuse sisu ja Azure'i teenuste kohta
 
-#### Karjääri areng
-- **Professionaalne võrgustik**: Loo ühendus Azure ja tehisintellekti ekspertidega
-- **Ettekandmisvõimalused**: Esitle oma õppimisi konverentsidel või kohtumistel
-- **Avatud lähtekoodiga panus**: Panusta AZD mallidesse ja tööriistadesse
+#### Karjääri arendamine
+- **Professionaalne võrgustik**: Loo kontakte Azure'i ja tehisintellekti ekspertidega
+- **Esinemisvõimalused**: Jaga õpitut konverentsidel või kohtumistel
+- **Avatud lähtekoodiga projektidesse panustamine**: Panusta AZD mallidesse ja tööriistadesse
 - **Mentorlus**: Juhenda teisi arendajaid nende AZD õpiteekonnal
 
 ---
 
-**Peatükkide navigeerimine:**
+**Peatükkide vahel liikumine:**
 - **📚 Kursuse avaleht**: [AZD algajatele](../README.md)
-- **📖 Alusta õppimist**: [Peatükk 1: Alused & Kiire algus](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Edusammude jälgimine**: Jälgi oma edenemist põhjalikus 8-peatükilises õppesüsteemis
-- **🤝 Kogukond**: [Azure Discord](https://discord.gg/microsoft-azure) toe ja arutelu jaoks
+- **📖 Alusta õppimist**: [Peatükk 1: Alused ja kiirstart](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Edusammude jälgimine**: Jälgi oma edenemist põhjalikus kaheksapeatükilises õppesüsteemis
+- **🤝 Kogukond**: [Azure Discord](https://discord.gg/microsoft-azure) toe ja arutelude jaoks
 
-**Õppe edenemise jälgimine**: Kasuta seda struktureeritud juhendit Azure Developer CLI valdamiseks läbi järkjärgulise, praktilise õppimise mõõdetavate tulemite ja professionaalse arengu eelistega.
+**Õpiedusammude jälgimine**: Kasuta seda struktureeritud juhendit Azure Developer CLI valdamiseks järkjärgulise ja praktilise õppe kaudu, mille tulemused on mõõdetavad ning millest on kasu ka tööalases arengus.
 
 ---
 

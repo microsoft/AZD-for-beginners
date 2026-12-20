@@ -1,32 +1,35 @@
 # Kapitola 7: Riešenie problémov a ladenie
 
-**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Dĺžka**: 1-1,5 hodiny | **⭐ Zložitosť**: Stredná
+**📚 Kurz**: [AZD For Beginners](../../README.md) | **⏱Trvanie**: 1 – 1,5 hodiny | **⭐ Zložitosť**: Stredne pokročilá
 
 ---
 
 ## Prehľad
 
-Táto kapitola vám pomôže diagnostikovať a vyriešiť bežné problémy pri práci s Azure Developer CLI. Od zlyhaní nasadenia až po problémy špecifické pre AI.
+Táto kapitola vám pomôže diagnostikovať a riešiť bežné problémy pri práci s Azure Developer CLI. Zaoberá sa všetkým od zlyhaní nasadenia až po problémami špecifickými pre AI.
 
-> Návod na príkazy overený voči vydanému referenčnému `azd 1.37.2`. Nasadenia do cloudu neboli vykonané. Pred použitím príkazov nahraďte príkladové názvy zdrojov a ID.
+> **Rozsah kontroly:** Pokyny ku príkazom v kapitole boli skontrolované podľa `azd 1.37.2`
+> v novembri. Samostatná [decembrová validácia ukážok](../../examples/VALIDATION.md)
+> používa `azd 1.40.2` a zaznamenáva skutočné zlyhania služieb a ich obmedzenia.
+> Nahraďte ukážkové názvy a ID prostriedkov; nikdy nezverejňujte nespracované súkromné diagnostické údaje.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto kapitoly budete:
+Po absolvovaní tejto kapitoly budete vedieť:
 - Diagnostikovať bežné zlyhania nasadenia AZD
 - Ladiť problémy s overovaním a povoleniami
-- Riešiť problémy s konektivitou služieb AI
-- Používať Azure Portal a CLI na riešenie problémov
+- Riešiť problémy s pripojením k službám AI
+- Riešiť problémy pomocou Azure Portal a CLI
 
 ---
 
 ## 📚 Lekcie
 
-| # | Lekcia | Popis | Čas |
+| # | Lekcia | Opis | Čas |
 |---|--------|-------------|------|
 | 1 | [Bežné problémy](common-issues.md) | Často sa vyskytujúce problémy | 30 min |
-| 2 | [Sprievodca ladením](debugging.md) | Postupné stratégie ladenia | 45 min |
-| 3 | [Riešenie problémov AI](ai-troubleshooting.md) | Problémy špecifické pre AI | 30 min |
+| 2 | [Sprievodca ladením](debugging.md) | Stratégie ladenia krok za krokom | 45 min |
+| 3 | [Riešenie problémov s AI](ai-troubleshooting.md) | Problémy špecifické pre AI | 30 min |
 
 ---
 
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Zlyhania pri poskytovaní
+### Zlyhania pri zriaďovaní
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Konflikty zdrojov
-Najprv skontrolujte existujúci zdroj a chyby nasadenia. Neodstraňujte zdieľané alebo produkčné prostredie na vyriešenie konfliktu názvov. Pre **nové jednorazové prostredie** použite jedinečný názov:
+### Konflikty prostriedkov
+Najprv skontrolujte existujúci prostriedok a chyby nasadenia. Neodstraňujte zdieľané ani produkčné prostredie, aby ste vyriešili konflikt názvov. Pre **nové jednorazové prostredie**, použite jedinečný názov:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Prekročenie kvóty
+### Prekročená kvóta
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Zmena `AZURE_LOCATION` nepremiestni existujúce zdroje a môže spôsobiť konflikty miest na opätovnom nasadení.
+Zmena `AZURE_LOCATION` nepresunie existujúce prostriedky a pri opätovnom nasadení môže spôsobiť konflikty umiestnenia.
 
 ---
 
-## 📋 Referencia kódu chyby
+## 📋 Referenčný zoznam kódov chýb
 
 | Chyba | Príčina | Riešenie |
 |-------|-------|----------|
-| `AuthenticationError` | Nie ste prihlásený | `azd auth login` |
-| `ResourceNotFound` | Chýbajúci zdroj | Skontrolujte názvy zdrojov |
+| `AuthenticationError` | Nie ste prihlásení | `azd auth login` |
+| `ResourceNotFound` | Chýbajúci prostriedok | Skontrolujte názvy prostriedkov |
 | `QuotaExceeded` | Limity predplatného | Požiadajte o zvýšenie kvóty |
-| `InvalidTemplate` | Syntaxová chyba Bicep | `az bicep build` |
-| `Conflict` | Zdroj existuje | Použite nový názov alebo odstráňte |
-| `Forbidden` | Nedostatočné povolenia | Skontrolujte RBAC roly |
+| `InvalidTemplate` | Chyba syntaxe Bicep | `az bicep build` |
+| `Conflict` | Prostriedok už existuje | Použite nový názov alebo prostriedok odstráňte |
+| `Forbidden` | Nedostatočné povolenia | Skontrolujte roly RBAC |
 
 ---
 
-## 🔄 Reset a obnovenie
+## Obnovenie a zotavenie
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Tvrdý reset vymaže dáta a môže zmeniť koncové body. Najskôr si zálohujte a prečítajte si interaktívne výzvy na odstránenie. `--force --purge` je vhodný iba pre jednorazové prostredia, keď je zamýšľané nevratné vymazanie.
+Úplné obnovenie vymaže údaje a môže zmeniť koncové body. Najprv vytvorte zálohu a skontrolujte interaktívne výzvy na potvrdenie odstránenia. `--force --purge` je vhodné iba pre jednorazové prostredia, keď sa počíta s nevratným odstránením.
 
 ---
 
@@ -101,7 +104,7 @@ Tvrdý reset vymaže dáta a môže zmeniť koncové body. Najskôr si zálohujt
 
 | Smer | Kapitola |
 |-----------|---------|
-| **Predchádzajúca** | [Kapitola 6: Pred-Deployment](../chapter-06-pre-deployment/README.md) |
+| **Predchádzajúca** | [Kapitola 6: Pred nasadením](../chapter-06-pre-deployment/README.md) |
 | **Nasledujúca** | [Kapitola 8: Produkcia](../chapter-08-production/README.md) |
 
 ---
@@ -110,7 +113,7 @@ Tvrdý reset vymaže dáta a môže zmeniť koncové body. Najskôr si zálohujt
 
 - [Kontroly pred nasadením](../chapter-06-pre-deployment/preflight-checks.md)
 - [Sprievodca konfiguráciou](../chapter-03-configuration/configuration.md)
-- [Problémy AZD na GitHub](https://github.com/Azure/azure-dev/issues)
+- [Problémy AZD na GitHube](https://github.com/Azure/azure-dev/issues)
 
 ---
 

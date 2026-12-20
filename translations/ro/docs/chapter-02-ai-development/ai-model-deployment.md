@@ -1,51 +1,64 @@
 # Implementarea modelelor AI cu Azure Developer CLI
 
-**Navigare capitole:**
-- **📚 Acasă curs**: [AZD Pentru Începători](../../README.md)
-- **📖 Capitolul curent**: Capitolul 2 - Dezvoltare AI-First
+**Navigarea capitolelor:**
+- **📚 Pagina principală a cursului**: [AZD pentru începători](../../README.md)
+- **📖 Capitolul curent**: Capitolul 2 - Dezvoltare bazată pe AI
 - **⬅️ Anterior**: [Agenți AI](agents.md)
-- **➡️ Următor**: [Laborator AI Workshop](ai-workshop-lab.md)
+- **➡️ Următorul**: [Laborator practic AI](ai-workshop-lab.md)
 - **🚀 Capitolul următor**: [Capitolul 3: Configurare](../chapter-03-configuration/configuration.md)
 
-Acest ghid oferă instrucțiuni complete pentru implementarea modelelor AI folosind șabloanele AZD, acoperind totul de la selectarea modelului până la tiparele de implementare în producție.
+Acest ghid oferă instrucțiuni complete pentru implementarea modelelor AI folosind șabloane AZD și acoperă totul, de la selectarea modelului până la modelele de implementare în producție.
 
-> **Revizuire lansare (2026-11-04):** Modificările CLI aferente au fost revizuite față de `azd` `1.37.2`; disponibilitatea modelului, versiunile și cota sunt în continuare dependente de regiune și abonament. `azd deploy --timeout <seconds>` controlează fereastra de implementare a serviciului, nu este o garanție a activării agentului. Consultați [notele de lansare actuale și ghidul de migrare AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Revizuirea versiunii (2026-11-04):** Modificările CLI aferente au fost verificate în raport cu `azd` `1.37.2`; disponibilitatea modelelor, versiunile și cotele depind în continuare de regiune și de abonament. `azd deploy --timeout <seconds>` controlează fereastra de implementare a serviciului, nu garantează activarea agentului. Consultați [notele versiunii curente și îndrumările privind migrarea AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Actualizarea modelelor (2026-12-10):** Exemplele de mai jos folosesc modele GA verificate în catalog,
+> nu versiunile GPT-4.1 etichetate acum ca `Legacy`. Verificați ciclul de viață **și** SKU-ul/cota înainte de
+> fiecare implementare; excludeți versiunile vechi, depreciate și retrase. Pentru un proiect fără parolă și clientul v1 actual, folosiți
+> exemplul de chat local
+> [exemplul de chat local](../../examples/azure-openai-chat/README.md).
 
 ## Cuprins
 
-- [Strategia de selecție a modelului](#model-selection-strategy)
+- [Strategia de selectare a modelelor](#model-selection-strategy)
 - [Configurarea AZD pentru modele AI](#azd-configuration-for-ai-models)
-- [Tipare de implementare](#deployment-patterns)
-- [Managementul modelului](#model-management)
+- [Modele de implementare](#deployment-patterns)
+- [Gestionarea modelelor](#model-management)
 - [Considerații pentru producție](#production-considerations)
 - [Monitorizare și observabilitate](#monitoring-and-observability)
 
-## Strategia de selecție a modelului
+## Strategia de selectare a modelelor
 
 ### Modele Azure OpenAI în Microsoft Foundry
 
-Alege modelul potrivit pentru cazul tău de utilizare:
+Alegeți modelul potrivit pentru cazul dumneavoastră de utilizare:
 
-Declară implementările modelelor în Bicep (mai jos), nu în setări arbitrare `services.*.config.AZURE_OPENAI_MODELS`. AZD nu interpretează astfel de setări ca o listă de resurse model. Un `project` al unui serviciu indică sursa aplicației, nu directorul sau `infra/`.
+Declarați implementările modelelor în Bicep (mai jos), nu în setări `services.*.config.AZURE_OPENAI_MODELS` arbitrare. AZD nu interpretează o astfel de setare ca pe o listă de resurse de modele. Calea `project` unui serviciu indică sursa aplicației, nu directorul `infra/` .
 
-Exemplele utilizează versiunea publicată `gpt-4.1-mini` **`2025-04-14`** și versiunea embedding **`1`**. Confirmă că versiunea modelului și SKU-ul de implementare sunt acceptate în regiunea/contul tău țintă înainte de aprovizionare.
+Exemplele folosesc `gpt-5.4-mini` versiunea **`2026-03-17`**, `gpt-6.1-sol` versiunea
+**`2026-09-29`**, și versiunea pentru încorporări **`1`**. Acestea erau listate ca
+`GenerallyAvailable` în East US 2 la momentul revizuirii. Confirmați versiunea exactă a fiecărui model
+și SKU-ul de implementare în regiunea/și contul dumneavoastră înainte de alocarea resurselor.
 
-### Planificarea capacității modelului
+### Planificarea capacității modelelor
 
-| Tip model | Caz de utilizare | Cerere ilustrativă de tokeni | Considerații de cost |
+| Tipul modelului | Caz de utilizare | Cererea ilustrativă de tokenuri | Considerații privind costurile |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, Întrebări & Răspunsuri | 10,000-50,000 TPM | Marchează costul și calitatea pentru sarcina ta |
-| gpt-4.1 | Sarcini complexe | 20,000-100,000 TPM | Evaluează câștigurile de calitate față de costul tokenilor |
-| text-embedding-3-large | Căutare, RAG | 30,000-120,000 TPM | Ia în calcul atât ingestia cât și traficul de interogări |
-| Whisper | Transcriere audio-text | Planifică folosind durata audio și limitele de cereri | Nu aplica o formulă TPM pentru modelele text |
+| gpt-5.4-mini | Chat, întrebări și răspunsuri | 10.000-50.000 TPM | Evaluați costul și calitatea pentru volumul dumneavoastră de lucru |
+| gpt-6.1-sol | Sarcini complexe | 20.000-100.000 TPM | Evaluați câștigurile de calitate în raport cu costul tokenurilor |
+| text-embedding-3-large | Căutare, RAG | 30.000-120.000 TPM | Luați în calcul atât traficul de ingestie, cât și pe cel de interogare |
+| Whisper | Vorbire în text | Planificați în funcție de durata audio și de limitele solicitărilor | Nu aplicați o formulă de calcul a capacității TPM pentru modele textuale |
 
-TPM înseamnă tokeni pe minut. Pentru aceste implementări Standard de text, ARM `sku.capacity` este în unități de **1,000-TPM**, nu TPM individuali (capacitatea `10` înseamnă 10,000 TPM). Raporturile RPM-la-TPM variază în funcție de model/tip implementare; verifică ambele limite contra [documentației de cotă](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Aceste intervale sunt exemple, nu recomandări de dimensiune.
+TPM înseamnă tokenuri pe minut. ARM `sku.capacity` folosește **unități specifice SKU-ului/modelului**,
+nu TPM brut. Nu presupuneți că o unitate înseamnă întotdeauna 1.000 TPM pentru un model modern de raționament
+. Verificați atât TPM per unitate, cât și RPM per unitate în documentația privind
+[cotele](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Aceste intervale ilustrează cererea, nu sunt recomandări de dimensionare.
 
 ## Configurarea AZD pentru modele AI
 
-### Configurarea șabloanelor Bicep
+### Configurarea șablonului Bicep
 
-Creează implementări de modele prin șabloane Bicep:
+Creați implementările modelelor prin șabloane Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Acesta este un exemplu de **infrastructură de dezvoltare** pe grup de resurse, nu un șablon complet de aplicație AZD. Contul permite accesul la rețeaua publică și necesită autentificare Entra ID/RBAC (`Cognitive Services OpenAI User` pentru solicitanti). Producția necesită punctul final privat, DNS și conectivitatea aplicației descrise în Capitolul 8. AZD necesită, de asemenea, un șablon principal/hartă de parametri și resurse de găzduire a aplicației; folosește un exemplu funcțional pentru o implementare completă.
+Acesta este un exemplu de infrastructură cu domeniul de aplicare la nivel de grup de resurse, pentru **dezvoltare**, nu un șablon complet de aplicație AZD. Contul permite accesul la rețeaua publică și necesită autentificare RBAC cu Entra ID/pentru (`Cognitive Services OpenAI User` apelanti). Producția necesită punctul final privat, DNS-ul și conectivitatea aplicației descrise în Capitolul 8. AZD necesită, de asemenea, maparea parametrilor șablonului principal/și resurse pentru gazda aplicației; folosiți un exemplu funcțional pentru o implementare completă.
 
 ### Variabile de mediu
 
-Configurează mediul aplicației tale:
+Configurați mediul aplicației:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Acestea sunt nume definite de aplicație; integrează-le în configurarea gazdei tale. Endpoint-ul Azure OpenAI v1 folosit mai jos pentru verificarea stării nu necesită parametrul de interogare `api-version` depășit; clienții mai vechi `AzureOpenAI` îl cer, deci urmează generarea API folosită de aplicația ta.
+Acestea sunt nume definite de aplicație; integrați-le în configurația gazdei. Punctul final Azure OpenAI v1 folosit de verificarea de stare de mai jos nu necesită parametrul de interogare `api-version` cu dată; clienții `AzureOpenAI` mai vechi îl necesită, așadar urmați generația API folosită de aplicația dumneavoastră.
 
-## Tipare de implementare
+## Modele de implementare
 
-### Tipar 1: Implementare într-o singură regiune
+### Modelul 1: Implementare într-o singură regiune
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Ideal pentru:
+Potrivit pentru:
 - Dezvoltare și testare
-- Aplicații pentru o singură piață
-- Optimizare costuri
+- Aplicații destinate unei singure piețe
+- Optimizarea costurilor
 
-### Tipar 2: Implementare multi-regiune
+### Modelul 2: Implementare în mai multe regiuni
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Proprietățile contului/SKU omise trebuie furnizate; acest fragment nu este implementabil așa cum este scris. Implementează modelele în fiecare cont și implementează rutare, failover și controale de rezidență a datelor separat.
+Proprietățile omise ale contului/SKU trebuie furnizat; fragmentul nu poate fi implementat așa cum este scris. Implementați modelele în fiecare cont și implementați separat rutarea/mecanismele de failover și controalele privind rezidența datelor.
 
-Ideal pentru:
+Potrivit pentru:
 - Aplicații globale
 - Cerințe de disponibilitate ridicată
-- Distribuție a încărcăturii
+- Distribuirea încărcării
 
-### Tipar 3: Implementare hibridă
+### Modelul 3: Implementare hibridă
 
-Combină modelele Microsoft Foundry cu alte servicii AI:
+Combinați modelele Microsoft Foundry cu alte servicii AI:
 
-Următoarele fragmente presupun că numele și `location` sunt furnizate de șablonul conținător.
+Fragmentele următoare presupun că numele și valorile `location` sunt furnizate de șablonul care le conține.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## Managementul modelului
+## Gestionarea modelelor
 
 ### Controlul versiunilor
 
-Urmărește versiunile modelului în configurația aplicației sau IaC. Acest JSON este un **exemplu definit de aplicație**, nu un schema model încorporată AZD; trebuie implementat și implementat un fallback explicit:
+Urmăriți versiunile modelelor în configurația aplicației sau în IaC. Acest JSON este un exemplu **definit de aplicație**, nu o schemă de model AZD încorporată; o alternativă de rezervă trebuie implementată și implementată explicit:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Urmărește versiunile modelului în configurația aplicației sau IaC. Acest JS
 }
 ```
 
-### Actualizări ale modelului
+### Actualizările modelelor
 
-Folosește un hook AZD pentru o verificare read-only a disponibilității, apoi actualizează IaC și aprovizionarea:
+Folosiți un hook AZD pentru o verificare de disponibilitate doar în citire, apoi actualizați IaC și alocați resursele:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Rulează `azd up` **în afara** hook-ului pentru a aplica infrastructura modificată a modelului și codul de implementare. Niciodată să nu apelezi `azd deploy` dintr-un hook `predeploy`: declanșează recursiv același hook. `azd deploy --timeout 1800` extinde timeout-ul implementării aplicației; nu actualizează resursele Bicep.
+Rulați `azd up` **în afara** hook-ului pentru a aplica modificările la infrastructura modelului și a implementa codul. Nu apelați niciodată `azd deploy` dintr-un `predeploy` hook: acesta declanșează recursiv același hook. `azd deploy --timeout 1800` extinde timpul de expirare al unei implementări de aplicație; nu actualizează resursele Bicep.
 
-### Testare A/B
+### Testare/A/B
 
-Resursa ilustrativă de mai jos selectează un nume de implementare și capacitate; creează **o singură** implementare, nu un test A/B. Pentru un experiment real, aprovizionează două resurse distincte de implementare, direcționează o fracțiune controlată a cererilor către fiecare și compară calitatea, latența și costul. Presupune `openAi` din exemplul contului:
+Resursa ilustrativă de mai jos selectează un nume de implementare și capacitatea; creează **o singură** implementare, nu un test A/B. Pentru un experiment real, alocați resurse pentru două implementări distincte, direcționați către fiecare o fracțiune controlată a solicitărilor și comparați calitatea, latența și costul. Presupune `openAi` din exemplul contului:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -265,7 +278,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ### Planificarea capacității
 
-Calculează capacitatea necesară pe baza modelelor de utilizare:
+Calculați capacitatea necesară în funcție de tiparele de utilizare:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Ieșire așteptată: `Required capacity: 9100 TPM`. Cu unități de capacitate 1,000-TPM, rotunjește în sus la cel puțin `10`, apoi verifică estimările specifice RPM și limitele de rată a serviciului (inclusiv bugetul de ieșire solicitat). Această estimare a cererii de tokeni NU garantează evitarea throttling-ului.
+Rezultatul estimat: `Required capacity: 9100 TPM`. Împărțiți la TPM per unitate documentat pentru/SKU-ul
+modelului selectat, rotunjiți în sus și verificați RPM-ul și estimarea limitelor de solicitare ale serviciului,
+inclusiv bugetul de ieșire solicitat. Această estimare nu garantează absența limitărilor de trafic.
 
-### Configurarea auto-scalării
+### Configurarea scalării automate
 
-Configurează auto-scalarea pentru Container Apps:
+Configurați scalarea automată pentru Container Apps:
 
-**Resursă parțială:** combină setările `template.scale` într-o Container App completă cu locație, mediu gestionat, imagine container, resurse și ingress. Scalarea replicilor NU mărește cota modelului.
+**Resursă parțială:** îmbinați setările `template.scale` într-o aplicație Container completă, cu locație, mediu gestionat, imagine de container, resurse și intrare. Scalarea replicilor nu mărește cota modelului.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Optimizarea costurilor
 
-Implementează controale de cost:
+Implementați controale de cost:
 
-**Resursă ilustrativă de buget:** definește `budgetStartDate` ca prima zi a lunii curente în UTC (de exemplu `2026-11-01T00:00:00Z` pentru această revizuire) și înlocuiește adresa de contact. Începutul trebuie să respecte constrângerile curente de dată ale serviciului. Bugetele alertează asupra întârzierii datelor de facturare; nu opresc cheltuielile.
+**Resursă bugetară ilustrativă:** definiți `budgetStartDate` ca prima zi a lunii curente în UTC (de exemplu `2026-11-01T00:00:00Z` pentru această revizuire), și înlocuiți adresa de contact. Data de început trebuie să respecte restricțiile de dată curente ale serviciului. Bugetele trimit alerte pe baza unor date de facturare întârziate; nu opresc cheltuielile.
 
 ```bicep
 param budgetStartDate string
@@ -372,7 +387,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 
 ### Integrarea Application Insights
 
-Configurează monitorizarea pentru sarcinile AI:
+Configurați monitorizarea pentru sarcinile de lucru AI:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Fragmentul de resursa presupune `applicationInsightsName`, `location` și un `logAnalyticsWorkspace` existent. Se provisionează monitorizarea, dar nu se instrumentează aplicația sau nu se creează metrici personalizate.
+Fragmentul de resursă presupune `applicationInsightsName`, `location`și o `logAnalyticsWorkspace`existentă. Acesta asigură monitorizarea, dar nu instrumentează aplicația și nu creează valori metrice personalizate.
 
-### Metrici personalizate
+### Valori metrice personalizate
 
-Monitorizează metrici specifice AI:
+Urmăriți valori metrice specifice AI:
 
-Folosește distribuția suportată [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nu SDK-ul Python `applicationinsights` vechi. Instalează `azure-monitor-opentelemetry`, configurează `APPLICATIONINSIGHTS_CONNECTION_STRING` și inițializează o dată la pornire:
+Folosiți distribuția acceptată [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), nu SDK-ul `applicationinsights` Python vechi. Instalați `azure-monitor-opentelemetry`, configurați `APPLICATIONINSIGHTS_CONNECTION_STRING`și inițializați o singură dată la pornire:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Aceasta ilustrează emiterea atributelor, nu instrumentarea efectivă a apelului modelului. Încapsulează cererea reală într-un span pentru a măsura durata; inspectează `dependencies`/`traces` în Application Insights. Nu trimite prompturi, răspunsuri, chei sau mesaje de excepție brute cu date sensibile.
+Acesta ilustrează emiterea atributelor, nu instrumentarea efectivă a apelurilor modelului. Încapsulați solicitarea reală într-un span pentru a-i măsura durata; examinați `dependencies`/`traces` în Application Insights. Nu trimiteți prompturi, răspunsuri, chei sau mesaje brute de excepție care conțin date sensibile.
 
-### Verificări de sănătate
+### Verificări de stare
 
-Implementează monitorizarea sănătății serviciului AI:
+Implementați monitorizarea stării serviciilor AI:
 
-Instalați `fastapi`, `uvicorn`, `httpx` și `azure-identity`. Configurați variabilele endpoint/deployment de mai sus și acordați apelantului `Cognitive Services OpenAI User`. Această **sondă de pregătire** folosește planul de date Azure OpenAI v1 cu Entra ID; face un apel la model care se taxează. Rulați cu `uvicorn health:app` după salvarea ca `health.py`. Utilizați o verificare separată ușoară de liveness, limitați rata/cache rezultatelor de pregătire și nu expuneți această rută public fără controale de acces.
+Instalați `fastapi`, `uvicorn`, `httpx`și `azure-identity`. Setați punctul final/la variabilele de implementare de mai sus și acordați apelantului `Cognitive Services OpenAI User`. Această **verificare de disponibilitate** folosește planul de date Azure OpenAI v1 cu Entra ID; efectuează un apel de model facturabil. Rulați cu `uvicorn health:app` după salvarea ca `health.py`. Folosiți o verificare de disponibilitate separată și ușoară, limitați frecvența solicitărilor,/memorați în cache rezultatele verificării disponibilității și nu expuneți această rută public fără controale de acces.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Așteptat: `GET /health/ai-models` returnează `200 {"status":"healthy"}` când deploymentul chat configurat este utilizabil, sau `503` fără a dezvălui detalii upstream. Listarea deploymenturilor este o operațiune de management-plane și nu este o sondă validă de sănătate data-plane.
+Rezultatul estimat: `GET /health/ai-models` returnează `200 {"status":"healthy"}` când implementarea de chat configurată poate fi folosită sau `503` fără a divulga detalii despre serviciile din amonte. Listarea implementărilor este o operațiune a planului de gestionare și nu reprezintă o verificare validă a stării planului de date.
 
-## Pași Următori
+## Pașii următori
 
-1. **Consultați [Ghidul de integrare Microsoft Foundry](microsoft-foundry-integration.md)** pentru tipare de integrare a serviciilor
-2. **Finalizați [Laboratorul AI Workshop](ai-workshop-lab.md)** pentru experiență practică
-3. **Implementați [Practici AI pentru Producție](../chapter-08-production/production-ai-practices.md)** pentru deploymenturi enterprise
-4. **Explorați [Ghidul de depanare AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** pentru probleme comune
+1. **Consultați [Ghidul de integrare Microsoft Foundry](microsoft-foundry-integration.md)** pentru modele de integrare a serviciilor
+2. **Parcurgeți [Laboratorul practic AI](ai-workshop-lab.md)** pentru experiență practică
+3. **Implementați [Practicile AI pentru producție](../chapter-08-production/production-ai-practices.md)** pentru implementări la nivel de întreprindere
+4. **Explorați [Ghidul de depanare AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** pentru probleme frecvente
 
 ## Resurse
 
-- [Disponibilitatea Modelului Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Disponibilitatea modelelor Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Scalarea Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Optimizarea Costurilor Modelului AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Optimizarea costurilor modelelor AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Navigarea Capitolului:**
-- **📚 Acasă Curs**: [AZD Pentru Începători](../../README.md)
-- **📖 Capitolul Curent**: Capitolul 2 - Dezvoltare AI-First
-- **⬅️ Anterior**: [Agenti AI](agents.md)
-- **➡️ Următor**: [Laborator AI Workshop](ai-workshop-lab.md)
-- **🚀 Capitolul Următor**: [Capitolul 3: Configurare](../chapter-03-configuration/configuration.md)
+**Navigarea capitolelor:**
+- **📚 Pagina principală a cursului**: [AZD pentru începători](../../README.md)
+- **📖 Capitolul curent**: Capitolul 2 - Dezvoltare bazată pe AI
+- **⬅️ Anterior**: [Agenți AI](agents.md)
+- **➡️ Următorul**: [Laborator practic AI](ai-workshop-lab.md)
+- **🚀 Capitolul următor**: [Capitolul 3: Configurare](../chapter-03-configuration/configuration.md)
 
 ---
 

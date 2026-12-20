@@ -1,50 +1,64 @@
-# Contoh — Sumber Bahasa Inggris dan Sampel Azure
+# Contoh — Sumber Berbahasa Inggris dan Azure Samples
 
-Ini adalah sampel pembelajaran, bukan aplikasi bersertifikat untuk produksi. Bacalah setiap
-persyaratan, batasan, biaya, dan instruksi pembersihan sebelum menjalankan
-perintah. Ketersediaan dan kuota Azure harus diperiksa dalam langganan Anda.
+Ini adalah sampel pembelajaran, bukan aplikasi yang tersertifikasi untuk produksi. Baca
+prasyarat, batasan, biaya, dan petunjuk pembersihan setiap contoh sebelum
+menjalankan perintah. Ketersediaan dan kuota Azure harus diperiksa dalam langganan Anda.
 
 - [Beranda kursus](../README.md)
 - [Instalasi](../docs/chapter-01-foundation/installation.md)
 - [Pemecahan masalah](../docs/chapter-07-troubleshooting/common-issues.md)
 
-## Apa yang sebenarnya ada secara lokal
+## Apa yang tersedia secara lokal
 
 Terdapat **empat sampel aplikasi** dan **satu kerangka infrastruktur**:
 
-| Contoh | Implementasi lokal | Fokus pembelajaran | Level |
+| Contoh | Implementasi lokal | Fokus pembelajaran | Tingkat |
 |---|---|---|---|
-| [Simple Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Penyebaran container, probe, log | Pemula |
-| [Microservices dua layanan](../../../examples/container-app/microservices) | Gateway Node.js dan layanan produk Python hanya baca, Dockerfile, Bicep, `azure.yaml` | Komunikasi HTTPS internal, penskalaan independen | Menengah |
+| [API Flask sederhana](../../../examples/container-app/simple-flask-api) | API CRUD Flask, Dockerfile, Bicep, `azure.yaml` | Deployment kontainer, probe, log | Pemula |
+| [Mikroservis dua layanan](../../../examples/container-app/microservices) | Gateway Node.js dan layanan produk Python hanya baca, Dockerfile, Bicep, `azure.yaml` | Komunikasi HTTPS internal, penskalaan independen | Menengah |
 | [Aplikasi basis data](../../../examples/database-app) | API baca Flask, Azure SQL, App Service, Bicep, `azure.yaml` | Konektivitas SQL, inisialisasi, log | Menengah |
-| [Chat Azure OpenAI](../../../examples/azure-openai-chat) | CLI Python lokal, Azure OpenAI dan Key Vault Bicep, hanya infrastruktur `azure.yaml` | Penyediaan model, riwayat chat, perkiraan token | Menengah |
-| [Infrastruktur retail](../../../examples/retail-multiagent-arm-template) | Template ARM, parameter, skrip deployment Bash; **hanya container hello-world** | Infrastruktur untuk aplikasi multi-agen masa depan | Lanjutan |
+| [Chat Azure OpenAI](../../../examples/azure-openai-chat) | CLI Python lokal, akun Foundry tanpa kata sandi/proyek/Bicep model, hanya infrastruktur `azure.yaml` | Autentikasi Entra, Responses v1, riwayat chat | Menengah |
+| [Infrastruktur ritel](../../../examples/retail-multiagent-arm-template) | Templat ARM, parameter, skrip deployment Bash; **hanya kontainer hello-world** | Infrastruktur untuk aplikasi multiagen mendatang | Lanjutan |
 
-Skenario [retail](retail-scenario.md) adalah **cetakan arsitektur**, bukan
-implementasi multi-agen lengkap. Tidak termasuk kode agen retail, frontend chat,
+Adapun [skenario ritel](retail-scenario.md) adalah **cetak biru arsitektur**, bukan
+implementasi multiagen yang lengkap. Tidak ada kode agen ritel, frontend chat,
 API router, pipeline data pencarian, CLI evaluasi, failover otomatis, atau
-penguatan produksi. Ini harus dirancang, dibangun, dan diuji secara terpisah.
+penguatan keamanan produksi. Semua itu harus dirancang, dibangun, dan diuji secara terpisah.
 
-Gambaran umum [microservices](microservices/README.md) mengarah ke
-sampel dua layanan yang dapat dijalankan; ini bukan direktori deploy lainnya.
+Adapun [ikhtisar mikroservis](microservices/README.md) merujuk ke
+sampel dua layanan yang dapat dijalankan; bukan direktori deployment lain.
 
-## Jalur pembelajaran yang direkomendasikan
+## Apa yang telah divalidasi
+
+Adapun [catatan validasi 10 Desember 2026](VALIDATION.md) mencantumkan pemeriksaan yang tepat
+untuk setiap aplikasi lokal menggunakan azd 1.40.2. Ini mencakup pemeriksaan HTTP nyata,
+pemanggilan model tanpa kata sandi, pemeriksaan persistensi SQL dan identitas terkelola, serta
+telemetri lintas layanan jika diimplementasikan. Aplikasi chat tetap berupa
+CLI lokal yang memanggil Azure, bukan aplikasi web yang dihosting.
+
+Ritel memiliki bukti keberhasilan inferensi inventaris dan embedding, tetapi
+kerangka multilokasi lengkapnya masih terblokir dan tidak ada aplikasi agen
+yang berfungsi. Build image dev-container lengkap juga lolos, dengan batasan
+jaringan paket pascapembuatan bawaan yang terdokumentasi. Anggap build sumber, build image,
+pemeriksaan layanan aktif, dan deployment Azure lengkap sebagai hasil yang berbeda.
+
+## Jalur pembelajaran yang disarankan
 
 1. Deploy API Flask dan verifikasi `/health` serta operasi CRUD.
-2. Deploy aplikasi basis data dan verifikasi lima produk yang sudah dipersiapkan.
-3. Deploy contoh dua layanan dan verifikasi permintaan dari gateway ke produk.
-4. Sediakan sumber daya chat dan jalankan CLI interaktif **secara lokal**.
-5. Pelajari cetakan retail setelah menyelesaikan contoh kerja.
+2. Deploy aplikasi basis data dan verifikasi lima produk awalnya.
+3. Deploy contoh dua layanan dan verifikasi permintaan dari gateway ke layanan produk.
+4. Siapkan sumber daya chat dan jalankan CLI interaktif **secara lokal**.
+5. Pelajari cetak biru ritel setelah menyelesaikan contoh yang berfungsi.
 
-Perkiraan waktu sekitar 30–60 menit per sampel aplikasi termasuk persyaratan
-dan verifikasi. Implementasi retail adalah proyek pengembangan terpisah, bukan
-workshop 30 menit. Membaca arsitekturnya memakan waktu sekitar 2–3 jam;
-implementasi dan kesiapan produksi bisa memakan waktu jauh lebih lama daripada
-80–120 jam pengembangan ilustratif dalam panduan.
+Sediakan sekitar 30–60 menit untuk setiap sampel aplikasi, termasuk prasyarat dan
+verifikasi. Implementasi ritel adalah proyek pengembangan tersendiri, bukan
+lokakarya 30 menit. Membaca arsitekturnya memerlukan sekitar 2–3 jam; implementasi
+dan kesiapan produksi dapat memakan waktu jauh lebih lama daripada perkiraan
+80–120 jam pengembangan yang diberikan sebagai ilustrasi dalam panduan.
 
 ## Mulai cepat
 
-Dari akar repositori, untuk sampel container pertama:
+Dari direktori root repositori, untuk sampel kontainer pertama:
 
 ```bash
 cd examples/container-app/simple-flask-api
@@ -55,52 +69,61 @@ API_URL=$(azd env get-value API_ENDPOINT)
 curl --fail-with-body "${API_URL}/health"
 ```
 
-Harapan: HTTP 200 dan JSON yang berisi `"status": "healthy"`.
-Anda perlu menjalankan Docker untuk membangun container secara lokal.
+Hasil yang diharapkan: HTTP 200 dan JSON yang berisi `"status": "healthy"`.
+Docker harus berjalan untuk build kontainer lokal.
 
 Untuk chat, ikuti [README chat](azure-openai-chat/README.md): gunakan
-`azd provision`, muat API key dari Key Vault ke shell saat ini, install
-`src/requirements.txt`, dan jalankan `python src/chat.py`. Tidak ada layanan obrolan yang dihosting.
+`azd provision`, muat output endpoint nonrahasia/deployment, masuk menggunakan
+Azure CLI, instal `src/requirements.txt`, dan jalankan `python src/chat.py`.
+Tidak ada layanan chat yang dihosting maupun kunci API yang perlu diambil.
 
-Untuk retail, gunakan [panduan ARM](retail-multiagent-arm-template/README.md).
-Ini tidak memiliki `azure.yaml` dan **tidak** dikerahkan atau dihapus oleh `azd up`/`azd down`.
+Untuk ritel, gunakan [panduan ARM](retail-multiagent-arm-template/README.md).
+Panduan tersebut tidak memiliki `azure.yaml` dan **tidak** di-deploy atau dihapus oleh `azd up`/`azd down`.
 
 ## Biaya dan batasan
 
-- Semua penyebaran membuat sumber daya Azure yang dapat ditagih. Scale-to-zero hanya berlaku untuk
-  komputasi aplikasi; ini tidak menghilangkan biaya registry, database, penyimpanan, pencarian, atau log.
-- Harga tepat tergantung pada wilayah, mata uang, lalu lintas, model/SKU, dan retensi.
+- Semua deployment membuat sumber daya Azure yang dikenai biaya. Penskalaan ke nol hanya berlaku untuk
+  komputasi aplikasi; hal ini tidak menghilangkan biaya registry, basis data, penyimpanan, pencarian, atau log.
+- Harga tepatnya bergantung pada wilayah, mata uang, lalu lintas, model/SKU, dan retensi.
   Gunakan [kalkulator harga Azure](https://azure.microsoft.com/pricing/calculator/)
-  sebelum penyebaran dan konfigurasikan anggaran di Azure Cost Management.
-- Data CRUD Flask ada di memori, terbatas pada satu worker dan paling banyak satu replika secara
-  default. Data ini hilang saat restart atau scale-to-zero. Ini bukan penyimpanan yang tahan lama.
-- Mikroservis produk hanya mengekspos endpoint GET. Tidak termasuk layanan pesanan, layanan pengguna,
-  database, Service Bus, implementasi C#, atau Go.
-- Sumber daya Application Insights tidak otomatis menginstumen setiap aplikasi.
-  Lihat masing-masing contoh untuk telemetri yang benar-benar dikirim.
-- Contoh tidak mengimplementasikan autentikasi aplikasi. Tambahkan identitas, otorisasi,
+  sebelum deployment dan konfigurasikan anggaran di Azure Cost Management.
+- Data CRUD Flask disimpan dalam memori, dibatasi secara default pada satu worker dan paling banyak satu replika
+  Data ini hilang saat dimulai ulang atau diskalakan ke nol. Ini bukan penyimpanan persisten.
+- Mikroservis produk hanya menyediakan endpoint GET. Tidak ada layanan pesanan, layanan
+  pengguna, basis data, Service Bus, implementasi C#, atau Go yang disertakan.
+- Sumber daya Application Insights tidak secara otomatis menginstrumentasi setiap aplikasi.
+  Lihat setiap contoh untuk mengetahui telemetri yang benar-benar dihasilkan.
+- Sampel tidak menerapkan autentikasi aplikasi. Tambahkan identitas, otorisasi,
   penyimpanan persisten, kontrol jaringan, pengujian, dan prosedur operasional sebelum produksi.
 
-## Contoh Azure Eksternal — kloning secara terpisah
+## Azure Samples eksternal — kloning secara terpisah
 
-Tautan-tautan ini adalah referensi ke repositori terpisah, **bukan contoh lokal**.
-Pemeliharanya memiliki instruksi pemasangan, implementasi, dependensi, dan biaya masing-masing.
+Tautan ini merujuk ke repositori terpisah, **bukan contoh lokal**.
+Pengelolanya bertanggung jawab atas petunjuk penyiapan, implementasi, dependensi, dan biaya.
 
-| Contoh | Fokus |
+| Sampel | Fokus |
 |---|---|
-| [Node.js + MongoDB todo](https://github.com/Azure-Samples/todo-nodejs-mongo) | Aplikasi Node.js dengan database |
+| [Todo Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) | Aplikasi Node.js dengan basis data |
 | [C# + SQL todo](https://github.com/Azure-Samples/todo-csharp-sql) | C# dan Azure SQL |
 | [Static Web Apps + Functions](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | Frontend statis dengan C# Functions dan SQL |
 | [Python Functions + MongoDB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | Aplikasi serverless Python |
-| [Container Apps store API](https://github.com/Azure-Samples/container-apps-store-api-microservice) | Backend toko yang dikontainerisasi |
-| [AI chat quickstart](https://github.com/Azure-Samples/get-started-with-ai-chat) | Aplikasi obrolan AI |
-| [AI agents quickstart](https://github.com/Azure-Samples/get-started-with-ai-agents) | Aplikasi agen |
-| [Search + OpenAI demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG dengan pencarian dan kutipan |
-| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Contoh AI percakapan |
-| [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Mikroservis Java |
+| [API toko Container Apps](https://github.com/Azure-Samples/container-apps-store-api-microservice) | Backend toko dalam kontainer |
+| [Mulai cepat chat AI](https://github.com/Azure-Samples/get-started-with-ai-chat) | Aplikasi chat AI |
+| [Mulai cepat agen AI](https://github.com/Azure-Samples/get-started-with-ai-agents) | Aplikasi agen |
+| [Demo Search + OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG dengan pencarian dan sitasi |
+| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Sampel AI percakapan |
+| [Java di Container Apps](https://github.com/Azure-Samples/java-on-aca) | Mikroservis Java |
 
-Temukan lebih banyak proyek di [galeri template AZD](https://azure.github.io/awesome-azd/).
-Jangan mengasumsikan proyek eksternal mendukung `azd` tanpa memeriksa README saat ini.
+**Status upstream diperiksa pada 10 Desember 2026:** keempat `todo-*` repositori
+dan `contoso-chat` dalam tabel ini **telah diarsipkan**. Gunakan repositori tersebut hanya sebagai
+referensi historis, bukan titik awal deployment saat ini. Lima repositori lainnya
+tidak diarsipkan. Adapun [tindak lanjut yang disematkan](VALIDATION.md#external-source-pins-and-validation-scope)
+mencatat 11 pemeriksaan build/pengujian komponen yang selesai dari 20, termasuk transport paket publik
+alternatif. Sembilan unit masih terblokir; tidak satu pun aplikasi eksternal
+ini menerima deployment Azure baru dalam audit ini.
+
+Temukan lebih banyak proyek di [galeri templat AZD](https://azure.github.io/awesome-azd/).
+Jangan berasumsi bahwa proyek eksternal mendukung `azd` tanpa memeriksa README terkininya.
 
 ## Struktur repositori
 
@@ -116,27 +139,29 @@ examples/
 └── retail-scenario.md               # Architecture blueprint
 ```
 
-Tidak ada `configurations/`, `scripts/`, atau direktori tes bersama yang dijanjikan oleh
-indeks ini. File sebenarnya dan ide ekstensi opsional diidentifikasi di setiap panduan.
+Tidak ada `configurations/`, `scripts/`, atau direktori pengujian bersama yang dijanjikan oleh
+indeks ini. File yang sebenarnya dan ide ekstensi opsional dijelaskan dalam setiap panduan.
 
 ## Pembersihan
 
-Untuk empat sampel AZD, jalankan ini **dari direktori sampel yang dipilih**:
+Untuk keempat sampel AZD, jalankan perintah ini **dari direktori sampel yang dipilih**:
 
 ```bash
 azd down
 ```
 
-Tinjau prompt penghapusan. Untuk retail, hapus hanya grup sumber daya khusus
-yang Anda buat, menggunakan instruksi di panduan ARM-nya. Periksa Azure Cost Management
-setelah pembersihan; data penagihan dapat tiba kemudian.
+Tinjau permintaan konfirmasi penghapusan. Untuk ritel, hapus hanya grup sumber daya khusus
+yang Anda buat, dengan mengikuti petunjuk dalam panduan ARM-nya. Periksa Azure Cost Management
+setelah pembersihan; data penagihan dapat muncul belakangan. Pastikan penghapusan telah selesai,
+bukan sekadar diajukan. Jangan hapus proyek Foundry yang digunakan kembali atau hapus permanen
+item yang telah dihapus sementara tanpa peninjauan kepemilikan terpisah dan persetujuan eksplisit.
 
 ## Berkontribusi
 
-Sertakan sumber, infrastruktur, konfigurasi penerapan, langkah pengaturan dan
-verifikasi yang dapat ditindaklanjuti, batasan, dan instruksi pembersihan dengan setiap contoh aplikasi.
-Beri label materi hanya arsitektur dan potongan kode yang tidak lengkap secara eksplisit.
-Jangan mengklaim kesiapan produksi tanpa pengujian penerapan, fungsional, dan operasional.
+Sertakan sumber, infrastruktur, konfigurasi deployment, langkah penyiapan dan
+verifikasi yang dapat diikuti, batasan, serta petunjuk pembersihan untuk setiap
+sampel aplikasi. Beri label yang jelas pada materi yang hanya berupa arsitektur dan cuplikan yang belum lengkap.
+Jangan mengklaim kesiapan produksi tanpa pengujian deployment, fungsional, dan operasional.
 
 [FAQ](../resources/faq.md) · [Panduan belajar](../resources/study-guide.md) ·
 [Laporkan masalah](https://github.com/microsoft/AZD-for-beginners/issues)

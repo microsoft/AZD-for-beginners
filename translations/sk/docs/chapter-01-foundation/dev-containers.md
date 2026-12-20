@@ -1,42 +1,42 @@
-# Vývojárske kontajnery a GitHub Codespaces pre azd
+# Vývojové kontajnery a GitHub Codespaces pre azd
 
-**Navigácia kapitolou:**
-- **📚 Domov kurzu**: [AZD pre začiatočníkov](../../README.md)
-- **📖 Aktuálna kapitola**: Kapitola 1 - Základy a rýchly štart
-- **⬅️ Predchádzajúca**: [Prineste si vlastnú aplikáciu](bring-your-own-app.md)
-- **🚀 Ďalšia kapitola**: [Kapitola 2: Vývoj s prioritou AI](../chapter-02-ai-development/README.md)
+**Navigácia v kapitole:**
+- **📚 Domovská stránka kurzu**: [AZD pre začiatočníkov](../../README.md)
+- **📖 Aktuálna kapitola**: Kapitola 1 – Základy a rýchly začiatok
+- **⬅️ Predchádzajúca**: [Použite vlastnú aplikáciu](bring-your-own-app.md)
+- **🚀 Nasledujúca kapitola**: [Kapitola 2: Vývoj s dôrazom na AI](../chapter-02-ai-development/README.md)
 
-> Cieľ kontroly príkazu a konfigurácie: `azd 1.37.2` (november 2026). Stavby kontajnerov a nasadenia na Azure neboli súčasťou tejto kontroly.
+> Cieľ kontroly príkazov a konfigurácie: `azd 1.37.2` (november 2026). Zostavenie kontajnerov a nasadenia v Azure neboli súčasťou tejto kontroly.
 
 ## Úvod
 
-Inštalácia azd, správneho runtime jazyka, Dockeru a Azure CLI na každý počítač je otrava — a je to hlavný dôvod, prečo tutoriál, ktorý „funguje na mojom počítači“, zlyhá u niekoho iného. **Vývojársky kontajner** to vyrieši tým, že celý váš nástrojový reťazec popisuje v súbore. Každý, kto otvorí projekt vo VS Code alebo GitHub Codespaces, dostane presne rovnaké prostredie s už nainštalovaným azd. Táto lekcia vám ukáže, ako pridať takýto kontajner.
+Inštalovať azd, správny jazykový runtime, Docker a Azure CLI na každý počítač je otrava – a je to hlavný dôvod, prečo návod, ktorý „funguje na mojom počítači“, zlyhá u niekoho iného. Vývojový kontajner **vývojový kontajner** to rieši tým, že v súbore opíše celý váš reťazec nástrojov. Každý, kto otvorí projekt vo VS Code alebo GitHub Codespaces, získa úplne rovnaké prostredie, v ktorom je azd už nainštalované. V tejto lekcii sa dozviete, ako ho pridať.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po absolvovaní tejto lekcie budete:
-- Rozumieť čo je vývojársky kontajner a prečo pomáha s azd
-- Pridať minimálny `.devcontainer/devcontainer.json` do projektu
-- Zahrnúť azd, Azure CLI a Docker cez funkcie vývojárskeho kontajnera
+Po skončení tejto lekcie budete vedieť:
+- Vysvetliť, čo je vývojový kontajner a ako pomáha pri práci s azd
+- Pridať do projektu minimálny `.devcontainer/devcontainer.json` do projektu
+- Zahrnúť azd, Azure CLI a Docker pomocou funkcií Dev Container *funkcie*
 - Otvoriť projekt v GitHub Codespaces alebo VS Code
 
-## Výsledky učenia
+## Výsledky vzdelávania
 
-Po absolvovaní tejto lekcie budete schopní:
+Po absolvovaní tejto lekcie budete vedieť:
 - Vytvoriť `devcontainer.json` pre projekt azd
-- Pridať azd a nástroje Azure bez manuálnych inštalácií
-- Spustiť `azd up` z kontajnera alebo Codespace
+- Pridať nástroje azd a Azure bez manuálnej inštalácie
+- Spúšťať `azd up` z kontajnera alebo Codespace
 
 ---
 
-## Čo je vývojársky kontajner?
+## Čo je vývojový kontajner?
 
-Vývojársky kontajner je Dockerom založené vývojové prostredie definované v súbore `.devcontainer/devcontainer.json` vo vašom repozitári. Keď otvoríte projekt:
+Vývojový kontajner je vývojové prostredie založené na Dockeri, definované súborom `.devcontainer/devcontainer.json` v repozitári. Keď otvoríte projekt:
 
-- **VS Code** (s rozšírením Dev Containers) postaví kontajner a pripojí sa k nemu.
-- **GitHub Codespaces** postaví ten istý kontajner v cloude a ponúkne vám prehliadačový editor.
+- **VS Code** (s rozšírením Dev Containers) zostaví kontajner a pripojí sa k nemu.
+- **GitHub Codespaces** zostaví rovnaký kontajner v cloude a poskytne vám editor v prehliadači.
 
-Každý prispievateľ tak dostane identické nástroje — žiadne „nainštaloval si azd?“ vyriešenie problémov.
+V oboch prípadoch má každý prispievateľ rovnaké nástroje – odpadá riešenie problémov typu „nainštalovali ste azd?“
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## Krok 1: Vytvorte súbor devcontainer
+## Krok 1: Vytvorenie súboru devcontainer
 
-Vytvorte `.devcontainer/devcontainer.json` v koreňovom priečinku vášho projektu:
+Vytvorte súbor `.devcontainer/devcontainer.json` v koreňovom priečinku projektu:
 
 ```json
 {
@@ -58,7 +58,7 @@ Vytvorte `.devcontainer/devcontainer.json` v koreňovom priečinku vášho proje
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Vytvorte `.devcontainer/devcontainer.json` v koreňovom priečinku vášho proje
 }
 ```
 
-Čo každá časť robí:
+Čo robí každá časť:
 
 | Kľúč | Účel |
 |-----|---------|
 | `image` | Základný operačný systém kontajnera |
-| `features` | Predinštalované inštalátory — tu: Azure CLI, **azd**, Docker a Node.js |
-| `customizations.vscode.extensions` | Automaticky inštaluje rozšírenia VS Code pre azd a Bicep |
-| `forwardPorts` | Zverejňuje port vašej aplikácie do prehliadača |
-| `postCreateCommand` | Spustí sa raz po postavení kontajnera (tu kontrola sanity) |
+| `features` | Predpripravené inštalátory – v tomto prípade: Azure CLI, **azd**, Docker a Node.js |
+| `customizations.vscode.extensions` | Automaticky nainštaluje rozšírenia azd a Bicep pre VS Code |
+| `forwardPorts` | Sprístupní port vašej aplikácie v prehliadači |
+| `postCreateCommand` | Spustí sa raz po zostavení kontajnera (v tomto prípade kontrola správneho fungovania) |
 
-> Verzia funkcie (`azd:0`) a nainštalovaná verzia CLI sa líšia. Nastavte možnosť `version` pre funkciu na hodnotu `"1.37.2"`, aby ste prichytávali verziu CLI; nepoužívajte verziu CLI ako značku funkcie.
+> Verzia funkcie (`azd:0`) a verzia nainštalovaného CLI sa líšia. Nastavte možnosť funkcie `version` na `"1.40.2"` na pripnutie verzie CLI; ako značku funkcie nepoužívajte verziu CLI. Táto pripnutá verzia bola aktualizovaná 10. decembra 2026; novembrová kontrola uvedená vyššie zostáva historickým záznamom.
+
+Repozitár kurzu používa zverejnený obraz vývojového prostredia Python 3.15/pre Debian Bookworm
+a Node.js 26 LTS. Obrazy aplikácií boli testované samostatne;
+to nepotvrdzuje úplné zostavenie funkcií Codespaces ani Dev Containers.
 
 ---
 
-## Krok 2: Prispôsobte funkciu jazyku vašej aplikácii
+## Krok 2: Prispôsobenie funkcie jazyku vašej aplikácie
 
-Vymeňte funkciu `node` za tú, ktorú vaša aplikácia používa:
+Nahraďte funkciu `node` funkciou pre jazyk, ktorý používa vaša aplikácia:
 
 ```jsonc
 // Python project
@@ -107,54 +111,67 @@ Vymeňte funkciu `node` za tú, ktorú vaša aplikácia používa:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Zachovajte `docker-in-docker` pri lokálnom budovaní obrazov. Alternatívou je nakonfigurovaná vzdialená buildácia ACR (`docker.remoteBuild: true`); samotný typ hostiteľa však nevyžaduje vždy lokálny Docker.
+Ponechajte `docker-in-docker` pri lokálnom zostavovaní obrazov. Alternatívou je nakonfigurované vzdialené zostavenie ACR (`docker.remoteBuild: true`) ; samotný typ hostiteľa si nie vždy vyžaduje lokálny Docker.
 
 ---
 
-## Krok 3: Otvorte ho
+## Krok 3: Otvorenie prostredia
 
 **Vo VS Code:**
-1. Nainštalujte rozšírenie **Dev Containers**.
+1. Nainštalujte rozšírenie **Dev Containers** .
 2. Otvorte priečinok projektu.
-3. Kliknite na **Znovu otvoriť v kontajneri**, keď sa zobrazí výzva (alebo spustite *Dev Containers: Reopen in Container*).
+3. Po zobrazení výzvy kliknite na **Znovu otvoriť v kontajneri** po zobrazení výzvy (alebo spustite príkaz *Dev Containers: Reopen in Container*).
 
 **V GitHub Codespaces:**
-1. Pushnite repozitár do GitHub.
-2. Kliknite na **Code → Codespaces → Vytvoriť codespace na main**.
-3. Počkajte na postavenie kontajnera — azd je pripravené v termináli.
+1. Odošlite repozitár do GitHubu.
+2. Kliknite na **Code → Codespaces → Create codespace on main**.
+3. Počkajte, kým sa kontajner zostaví – azd bude pripravené v termináli.
+
+Ak sa príkazu po vytvorení v repozitári nepodarí stiahnuť balíky Pythonu
+pre zlyhanie nadviazania spojenia TLS, najprv skontrolujte svoju sieť a pokyny organizácie.
+Ak dôverujete verejnému zrkadlu PyPI Tsinghua a máte povolenie ho používať, môžete
+skúsiť príkaz znova, a to raz v termináli kontajnera bez zmeny jeho
+konfigurácie:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Týmto sa požiadavky na balíky odosielajú na toto zrkadlo tretej strany a overovanie
+TLS zostáva zapnuté. Ide o dobrovoľné náhradné riešenie, nie o povinný postup.
 
 ---
 
-## Krok 4: Nasadenie zvnútra kontajnera
+## Krok 4: Nasadenie z kontajnera
 
-Kontajner má azd predinštalované, takže bežný pracovný postup jednoducho funguje:
+azd je v kontajneri predinštalované, takže bežný postup funguje bez úprav:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Prečo `--use-device-code`?** V vzdialenom kontajneri alebo Codespace nie je lokálny prehliadač na presmerovanie, preto je prihlásenie cez device-code spoľahlivá cesta. Kód vložíte do karty prehliadača na dokončenie prihlásenia.
+> **Prečo `--use-device-code`?** Vo vzdialenom kontajneri alebo Codespace nie je k dispozícii lokálny prehliadač, do ktorého by sa dalo presmerovať, preto je spoľahlivou voľbou prihlásenie pomocou kódu zariadenia. Na dokončenie prihlásenia zadáte kód na karte prehliadača.
 
 ---
 
-## Bežné úskalia
+## Časté úskalia
 
-| Problém | Riešenie |
+| Úskalie | Riešenie |
 |---------|-----|
-| `azd up` nemôže postaviť obraz | Pridajte funkciu `docker-in-docker` |
-| Prihlásenie cez prehliadač v Codespaces zablokované | Použite `azd auth login --use-device-code` |
-| Nástroje sa líšia medzi členmi tímu | Prichyťte verziu CLI cez možnosť `version` v azd funkcii a prichyťte runtime jazyka |
-| Aplikácia nedostupná v prehliadači | Pridajte port do `forwardPorts` |
+| `azd up` nedá sa zostaviť obraz | Pridajte funkciu `docker-in-docker` funkciu |
+| Prihlásenie cez prehliadač v Codespaces sa zasekne | Použite `azd auth login --use-device-code` |
+| Členovia tímu majú odlišné nástroje | Pripnite verziu CLI pomocou možnosti funkcie azd `version` a pripnite aj verzie jazykových runtimeov |
+| Aplikácia nie je dostupná v prehliadači | Pridajte port do `forwardPorts` |
 
 ---
 
 ## Zhrnutie
 
-- Vývojársky kontajner robí váš nástrojový reťazec azd reprodukovateľným pre každého.
-- Pridajte azd, Azure CLI a Docker cez funkcie Dev Container.
-- Prispôsobte funkciu jazyka vašej aplikácii a zachovajte `docker-in-docker` pre hostiteľov kontajnerov.
-- Pri behu v Codespaces používajte device-code prihlásenie.
+- Vývojový kontajner zabezpečuje, že každý má rovnakú reprodukovateľnú sadu nástrojov azd.
+- Pridajte azd, Azure CLI a Docker pomocou funkcií Dev Container *funkcie*.
+- Prispôsobte jazykovú funkciu svojej aplikácii a ponechajte `docker-in-docker` pre hostiteľov kontajnerov.
+- Pri práci v Codespaces použite prihlásenie pomocou kódu zariadenia.
 
 ---
 
@@ -162,14 +179,14 @@ azd up
 
 | Smer | Zdroj |
 |-----------|----------|
-| **Predchádzajúca** | [Prineste si vlastnú aplikáciu](bring-your-own-app.md) |
-| **Domov kapitoly** | [Kapitola 1: Základy a rýchly štart](README.md) |
-| **Ďalšia kapitola** | [Kapitola 2: Vývoj s prioritou AI](../chapter-02-ai-development/README.md) |
+| **Predchádzajúca** | [Použite vlastnú aplikáciu](bring-your-own-app.md) |
+| **Domovská stránka kapitoly** | [Kapitola 1: Základy a rýchly začiatok](README.md) |
+| **Nasledujúca kapitola** | [Kapitola 2: Vývoj s dôrazom na AI](../chapter-02-ai-development/README.md) |
 
 ## 📖 Súvisiace zdroje
 
 - [Inštalácia a nastavenie](installation.md)
-- [Cheat Sheet pre príkazy](../../resources/cheat-sheet.md)
+- [Stručný prehľad príkazov](../../resources/cheat-sheet.md)
 - [Oficiálna špecifikácia Dev Containers](https://containers.dev/)
 - [Funkcia azd Dev Container](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 

@@ -1,21 +1,27 @@
-# Driftsättning av AI-modeller med Azure Developer CLI
+# Distribution av AI-modeller med Azure Developer CLI
 
-**Kapitelnavigering:**
-- **📚 Kursstart**: [AZD För Nybörjare](../../README.md)
-- **📖 Nuvarande kapitel**: Kapitel 2 - AI-först-utveckling
+**Kapitelöversikt:**
+- **📚 Kursens startsida**: [AZD för nybörjare](../../README.md)
+- **📖 Aktuellt kapitel**: Kapitel 2 – AI-först utveckling
 - **⬅️ Föregående**: [AI-agenter](agents.md)
 - **➡️ Nästa**: [AI Workshop Lab](ai-workshop-lab.md)
 - **🚀 Nästa kapitel**: [Kapitel 3: Konfiguration](../chapter-03-configuration/configuration.md)
 
-Denna guide ger omfattande instruktioner för driftsättning av AI-modeller med AZD-mallar, och täcker allt från modellval till produktionsdriftsättningsmönster.
+Den här guiden ger omfattande instruktioner för att distribuera AI-modeller med AZD-mallar och täcker allt från modellval till mönster för produktionsdistribution.
 
-> **Versionsgranskning (2026-11-04):** Relaterade ändringar i CLI granskades mot `azd` `1.37.2`; tillgång till modeller, versioner och kvoter är fortfarande regions- och abonnemangsberoende. `azd deploy --timeout <seconds>` styr service-driftsättningsfönstret, inte en garanti för agentaktivering. Se [aktuella versionsanteckningar och AI-migreringsvägledning](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Versionsgranskning (2026-11-04):** Relaterade CLI-ändringar granskades mot `azd` `1.37.2`; modellernas tillgänglighet, versioner och kvoter beror fortfarande på region och prenumeration. `azd deploy --timeout <seconds>` styr tidsfönstret för tjänstedistributionen, men garanterar inte att agenten aktiveras. Se [aktuella versionsanteckningar och vägledning för AI-migrering](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Modelluppdatering (2026-12-10):** Exemplen nedan använder GA-modeller som verifierats i katalogen,
+> inte GPT-4.1-versioner som nu betecknas som `Legacy`. Kontrollera livscykel **och** SKU-/kvot före
+> varje distribution; uteslut äldre, föråldrade och utgångna versioner. Använd
+> exemplet med lokal chatt för ett komplett lösenordsfritt projekt och den aktuella v1-klienten:
+> [exemplet med lokal chatt](../../examples/azure-openai-chat/README.md).
 
 ## Innehållsförteckning
 
 - [Strategi för modellval](#model-selection-strategy)
 - [AZD-konfiguration för AI-modeller](#azd-configuration-for-ai-models)
-- [Driftsättningsmönster](#deployment-patterns)
+- [Distributionsmönster](#deployment-patterns)
 - [Modellhantering](#model-management)
 - [Produktionsöverväganden](#production-considerations)
 - [Övervakning och observerbarhet](#monitoring-and-observability)
@@ -26,26 +32,33 @@ Denna guide ger omfattande instruktioner för driftsättning av AI-modeller med 
 
 Välj rätt modell för ditt användningsfall:
 
-Deklarera modell-driftsättningar i Bicep (nedan), inte i godtyckliga `services.*.config.AZURE_OPENAI_MODELS`-inställningar. AZD tolkar inte en sådan inställning som en lista över modellresurser. En tjänsts `project` pekar på applikationskällan, inte dess `infra/`-katalog.
+Deklarera modelldistributioner i Bicep (nedan), inte i godtyckliga `services.*.config.AZURE_OPENAI_MODELS` inställningar. AZD tolkar inte en sådan inställning som en lista över modellresurser. En tjänsts `project` pekar på programmets källkod, inte dess `infra/` katalog.
 
-Exemplen använder den publicerade `gpt-4.1-mini`-versionen **`2025-04-14`** och inbäddningsversionen **`1`**. Bekräfta att modellversion och driftsättnings-SKU stöds i din målnregion/konto innan provisionering.
+Exemplen använder `gpt-5.4-mini` version **`2026-03-17`**, `gpt-6.1-sol` version
+**`2026-09-29`**, och inbäddningsversion **`1`**. De angavs som
+`GenerallyAvailable` i East US 2 vid granskningstillfället. Bekräfta den exakta modellversionen
+och distributions-SKU:n i regionen för ditt/konto innan du etablerar resurserna.
 
-### Planering av modellkapacitet
+### Kapacitetsplanering för modeller
 
 | Modelltyp | Användningsfall | Illustrativ tokenefterfrågan | Kostnadsöverväganden |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chatt, Frågor & Svar | 10 000-50 000 TPM | Jämför kostnad och kvalitet för din arbetsbelastning |
-| gpt-4.1 | Komplexa uppgifter | 20 000-100 000 TPM | Utvärdera kvalitetsvinster mot tokenkostnad |
-| text-embedding-3-large | Sök, RAG | 30 000-120 000 TPM | Ta hänsyn till både inmatning och förfrågnings trafik |
-| Whisper | Tal-till-text | Planera med ljudduration och förfrågningsgränser | Använd inte text-modell TPM kapacitetsformel |
+| gpt-5.4-mini | Chatt, frågor och svar | 10 000–50 000 TPM | Jämför kostnad och kvalitet för din arbetsbelastning |
+| gpt-6.1-sol | Komplexa uppgifter | 20 000–100 000 TPM | Utvärdera kvalitetsförbättringar i förhållande till tokenkostnaden |
+| text-embedding-3-large | Sökning, RAG | 30 000–120 000 TPM | Ta hänsyn till både inläsnings- och frågetrafik |
+| Whisper | Tal till text | Planera utifrån ljudlängd och begärandegränser | Använd inte en kapacitetsformel för TPM för textmodeller |
 
-TPM betyder tokens per minut. För dessa Standard textdriftsättningar är ARM `sku.capacity` i **1 000-TPM-enheter**, inte individuella TPM (kapacitet `10` betyder 10 000 TPM). RPM-till-TPM förhållanden varierar med modell/driftsättningstyp; verifiera båda gränserna mot [kvotdokumentationen](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Dessa intervall är exempel, inte dimensioneringsrekommendationer.
+TPM betyder token per minut. ARM `sku.capacity` använder **modell-/SKU-specifika enheter**,
+inte råa TPM. Utgå inte från att en enhet alltid motsvarar 1 000 TPM för en modern resonemangs-
+modell. Kontrollera TPM per enhet och RPM per enhet mot
+[kvotdokumentationen](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Dessa intervall visar illustrativ efterfrågan, inte rekommendationer för dimensionering.
 
 ## AZD-konfiguration för AI-modeller
 
-### Bicep-mallkonfiguration
+### Konfiguration av Bicep-mall
 
-Skapa modell-driftsättningar via Bicep-mallar:
+Skapa modelldistributioner med Bicep-mallar:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Detta är ett resursgruppsbegränsat **exempel på utvecklingsinfrastruktur**, inte en fullständig AZD applikationsmall. Kontot tillåter offentlig nätverksåtkomst och kräver Entra ID/RBAC-autentisering (`Cognitive Services OpenAI User` för anropare). Produktion kräver den privata slutpunkten, DNS och applikationsuppkoppling som beskrivs i Kapitel 8. AZD behöver även en huvudmall/parametermappning och applikationsvärdsresurser; använd ett fungerande exempel för fullständig driftsättning.
+Det här är ett exempel på infrastruktur med omfång på resursgruppsnivå för **utveckling**, inte en komplett AZD-programmall. Kontot tillåter offentlig nätverksåtkomst och kräver Entra ID/RBAC-autentisering (`Cognitive Services OpenAI User` för anropare). Produktion kräver den privata slutpunkten, DNS och programanslutning som beskrivs i kapitel 8. AZD behöver också en parameterkoppling för huvudmallen/och resurser för programvärden; använd ett fungerande exempel för en komplett distribution.
 
 ### Miljövariabler
 
-Konfigurera din applikationsmiljö:
+Konfigurera programmets miljö:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Dessa är applikationsdefinierade namn; koppla ihop dem med din värdkonfiguration. Azure OpenAI v1-endpoint som används av hälsokontrollen nedan kräver inte den föråldrade `api-version`-sökparameter; äldre `AzureOpenAI`-klienter gör det, så följ API-genereringen som din applikation använder.
+Det här är namn som definieras av programmet. Koppla dem till värdkonfigurationen. Azure OpenAI v1-slutpunkten som används av hälsokontrollen nedan kräver inte den daterade `api-version` frågeparametern; äldre `AzureOpenAI` klienter gör det, så följ det API som används av programmets version.
 
-## Driftsättningsmönster
+## Distributionsmönster
 
-### Mönster 1: Driftsättning i en region
+### Mönster 1: Distribution i en region
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Bäst för:
+Passar bäst för:
 - Utveckling och testning
-- Applikationer för en marknad
+- Program för en enda marknad
 - Kostnadsoptimering
 
-### Mönster 2: Driftsättning i flera regioner
+### Mönster 2: Distribution i flera regioner
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-De utelämnade kontoegenskaperna/SKU måste anges; denna fragment är inte driftsättningsbar som skriven. Driftsätt modeller i varje konto och implementera routning/failover och datalokaliseringskontroller separat.
+De utelämnade kontoegenskaperna/SKU måste anges; det här fragmentet kan inte distribueras som det är skrivet. Distribuera modeller i varje konto och implementera separat routning,/reservväxling och kontroller för datahemvist.
 
-Bäst för:
-- Globala applikationer
+Passar bäst för:
+- Globala program
 - Krav på hög tillgänglighet
 - Lastfördelning
 
-### Mönster 3: Hybriddriftsättning
+### Mönster 3: Hybrid distribution
 
 Kombinera Microsoft Foundry-modeller med andra AI-tjänster:
 
-Följande fragment antar att namn och `location` tillhandahålls av den omslutande mallen.
+Följande fragment förutsätter att namn och `location` tillhandahålls av den omgivande mallen.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Versionshantering
 
-Spåra modellversioner i din applikations konfiguration eller IaC. Denna JSON är ett **applikationsdefinierat exempel**, inte ett inbyggt AZD-modellschema; en reservplan måste implementeras och driftsättas explicit:
+Håll reda på modellversioner i programmets konfiguration eller IaC. Den här JSON-filen är ett **exempel definierat av programmet**, inte ett inbyggt AZD-modellschema; en reservmodell måste implementeras och distribueras uttryckligen:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -221,7 +234,7 @@ Spåra modellversioner i din applikations konfiguration eller IaC. Denna JSON ä
 
 ### Modelluppdateringar
 
-Använd en AZD-hook för en read-only tillgänglighetskontroll, uppdatera sedan IaC och provisionera den:
+Använd en AZD-hook för en skrivskyddad tillgänglighetskontroll och uppdatera sedan IaC och etablera resurserna:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Kör `azd up` **utanför** hooken för att tillämpa ändrad modellinfrastruktur och driftsätta kod. Anropa aldrig `azd deploy` från en `predeploy`-hook: det triggar rekursivt samma hook. `azd deploy --timeout 1800` förlänger en applikationsdriftsättningstid utan att uppdatera Bicep-resurser.
+Kör `azd up` **utanför** hooken för att tillämpa ändrad modellinfrastruktur och distribuera kod. Anropa aldrig `azd deploy` från en `predeploy` hook: det utlöser samma hook rekursivt. `azd deploy --timeout 1800` förlänger tidsgränsen för en programdistribution; den uppdaterar inte Bicep-resurser.
 
-### A/B-testning
+### Ett/B-test
 
-Den illustrativa resursen nedan väljer ett driftsättningsnamn och kapacitet; den skapar **en** driftsättning, inte ett A/B-test. För ett verkligt experiment, provisionera två distinkta driftsättningsresurser, rutt en kontrollerad andel av förfrågningar till varje, och jämför kvalitet, latens och kostnad. Den antar `openAi` från kontoexemplet:
+Den illustrativa resursen nedan väljer ett distributionsnamn och en kapacitet; den skapar **en** distribution, inte ett A/B-test. För ett verkligt experiment etablerar du två separata distributionsresurser, dirigerar en kontrollerad andel begäranden till var och en och jämför kvalitet, svarstid och kostnad. Den förutsätter `openAi` från kontoexemplet:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -265,7 +278,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ### Kapacitetsplanering
 
-Beräkna nödvändig kapacitet baserat på användningsmönster:
+Beräkna den nödvändiga kapaciteten utifrån användningsmönster:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Förväntad output: `Required capacity: 9100 TPM`. Med 1 000-TPM kapacitetenheter, avrunda upp till minst `10`, verifiera sedan modell-specifika RPM- och servicerate-limit uppskattningar (inklusive efterfrågad outputbudget). Denna tokenefterfrågeuppskattning är inte en garanti mot begränsning.
+Förväntad utdata: `Required capacity: 9100 TPM`. Dividera med den valda modellens/SKU:ers
+dokumenterade TPM per enhet, avrunda uppåt och verifiera RPM samt tjänstens uppskattning av hastighetsbegränsningar,
+inklusive den begärda utdatakvoten. Den här uppskattningen garanterar inte att begränsning undviks.
 
-### Automatisk skalningskonfiguration
+### Konfiguration av automatisk skalning
 
-Konfigurera autoskalning för Container Apps:
+Konfigurera automatisk skalning för Container Apps:
 
-**Delresurs:** slå ihop `template.scale`-inställningarna till en komplett Container App med plats, hanterad miljö, containerbild, resurser och ingress. Att skala repliker ökar inte modellkvoten.
+**Delvis resursdefinition:** sammanfoga `template.scale` inställningarna med en komplett Container App som har plats, hanterad miljö, containeravbildning, resurser och inkommande trafik. Skalning av repliker ökar inte modellkvoten.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -337,7 +352,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 Implementera kostnadskontroller:
 
-**Illustrativ budgetresurs:** definiera `budgetStartDate` som den första dagen i aktuella månaden i UTC (t.ex. `2026-11-01T00:00:00Z` för denna granskning), och ersätt kontaktadressen. Starten måste uppfylla tjänstens aktuella datumkrav. Budgetar varnar vid fördröjd faktureringsdata; de stoppar inte utgifter.
+**Illustrativ budgetresurs:** ange `budgetStartDate` som den första dagen i den aktuella månaden i UTC (till exempel `2026-11-01T00:00:00Z` för den här granskningen), och byt ut kontaktadressen. Startdatumet måste uppfylla tjänstens aktuella datumkrav. Budgetar skickar aviseringar baserade på fördröjda faktureringsdata; de stoppar inte utgifter.
 
 ```bicep
 param budgetStartDate string
@@ -370,7 +385,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 
 ## Övervakning och observerbarhet
 
-### Integration med Application Insights
+### Application Insights-integrering
 
 Konfigurera övervakning för AI-arbetsbelastningar:
 
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Resursfragmentet antar `applicationInsightsName`, `location` och en befintlig `logAnalyticsWorkspace`. Det provisionerar övervakning men instrumenterar inte appen eller skapar anpassade mätvärden.
+Resursfragmentet förutsätter `applicationInsightsName`, `location`, och en befintlig `logAnalyticsWorkspace`. Det etablerar övervakning, men instrumenterar inte appen eller skapar anpassade mått.
 
-### Anpassade mätvärden
+### Anpassade mått
 
-Spåra AI-specifika mätvärden:
+Spåra AI-specifika mått:
 
-Använd den stödda [Azure Monitor OpenTelemetry-distributionen](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), inte den äldre `applicationinsights` Python SDK. Installera `azure-monitor-opentelemetry`, konfigurera `APPLICATIONINSIGHTS_CONNECTION_STRING`, och initiera en gång vid start:
+Använd den stödda [Azure Monitor OpenTelemetry-distributionen](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), inte det äldre `applicationinsights` Python SDK. Installera `azure-monitor-opentelemetry`, konfigurera `APPLICATIONINSIGHTS_CONNECTION_STRING`, och initiera en gång vid start:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Detta illustrerar attribututsläpp, inte faktisk instrumentering av modellanrop. Omslut den verkliga förfrågan i ett span för att mäta dess varaktighet; inspektera `dependencies`/`traces` i Application Insights. Skicka inte prompts, svar, nycklar eller råa undantagsmeddelanden som innehåller känslig data.
+Detta visar utsändning av attribut, inte faktisk instrumentering av modellanrop. Omslut det verkliga anropet i ett spann för att mäta dess varaktighet; granska `dependencies`/`traces` i Application Insights. Skicka inte uppmaningar, svar, nycklar eller råa undantagsmeddelanden som innehåller känsliga uppgifter.
 
 ### Hälsokontroller
 
-Implementera hälsomonitorering för AI-tjänster:
+Implementera hälsoövervakning för AI-tjänster:
 
-Installera `fastapi`, `uvicorn`, `httpx` och `azure-identity`. Sätt endpoint-/driftsättningsvariabler ovan och ge anroparen `Cognitive Services OpenAI User`. Denna **readiness probe** använder Azure OpenAI v1 dataservice med Entra ID; den gör ett debiterbart modellanrop. Kör med `uvicorn health:app` efter att ha sparat som `health.py`. Använd en separat lättviktig liveness check, begränsa cachade readiness-resultat, och exponera inte denna rutt offentligt utan åtkomstkontroller.
+Installera `fastapi`, `uvicorn`, `httpx`, och `azure-identity`. Ange slutpunkten/för distributionsvariablerna ovan och bevilja anroparen `Cognitive Services OpenAI User`. Den här **beredskapskontrollen** använder Azure OpenAI v1:s dataplan med Entra ID; den gör ett fakturerbart modellanrop. Kör med `uvicorn health:app` efter att du sparat filen som `health.py`. Använd en separat, lättviktig kontroll av livstecken, hastighetsbegränsa/och cachelagra beredskapsresultat, och exponera inte den här routen offentligt utan åtkomstkontroller.
 
 ```python
 # health.py
@@ -441,37 +456,41 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Förväntat: `GET /health/ai-models` returnerar `200 {"status":"healthy"}` när den konfigurerade chattdriftsättningen är användbar, eller `503` utan att avslöja detaljer från upstream. Listning av driftsättningar är en hanteringsplanoperation och inte en giltig hälsoprob för dataplan.
+Förväntat: `GET /health/ai-models` returnerar `200 {"status":"healthy"}` när den konfigurerade chattdistributionen kan användas, eller `503` utan att avslöja information om uppströmsystemet. Att lista distributioner är en åtgärd på hanteringsplanet och är inte en giltig hälsokontroll på dataplanet.
 
 ## Nästa steg
 
-1. **Granska [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** för tjänsteintegrationsmönster
+1. **Läs igenom [integreringsguiden för Microsoft Foundry](microsoft-foundry-integration.md)** om mönster för tjänsteintegrering
 2. **Slutför [AI Workshop Lab](ai-workshop-lab.md)** för praktisk erfarenhet
-3. **Implementera [Produktionspraxis för AI](../chapter-08-production/production-ai-practices.md)** för företagsdriftsättningar
-4. **Utforska [AI felsökningsguide](../chapter-07-troubleshooting/ai-troubleshooting.md)** för vanliga problem
+3. **Implementera [produktionsrutiner för AI](../chapter-08-production/production-ai-practices.md)** för företagsdistributioner
+4. **Utforska [felsökningsguiden för AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** om vanliga problem
 
 ## Resurser
 
 - [Tillgänglighet för Microsoft Foundry-modeller](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Dokumentation för Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Scaling för Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Kostnadsoptimering av AI-modeller](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Skalning av Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Kostnadsoptimering för AI-modeller](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Kapitelnavigering:**
-- **📚 Kursstart**: [AZD För Nybörjare](../../README.md)
-- **📖 Nuvarande kapitel**: Kapitel 2 - AI-först-utveckling
+**Kapitelöversikt:**
+- **📚 Kursens startsida**: [AZD för nybörjare](../../README.md)
+- **📖 Aktuellt kapitel**: Kapitel 2 – AI-först utveckling
 - **⬅️ Föregående**: [AI-agenter](agents.md)
 - **➡️ Nästa**: [AI Workshop Lab](ai-workshop-lab.md)
 - **🚀 Nästa kapitel**: [Kapitel 3: Konfiguration](../chapter-03-configuration/configuration.md)

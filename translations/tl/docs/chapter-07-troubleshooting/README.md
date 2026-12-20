@@ -1,22 +1,25 @@
 # Kabanata 7: Pag-troubleshoot at Pag-debug
 
-**📚 Kurso**: [AZD Para sa Mga Nagsisimula](../../README.md) | **⏱️ Tagal**: 1-1.5 oras | **⭐ Antas ng Hirap**: Intermediate
+**📚 Kurso**: [AZD para sa mga Baguhan](../../README.md) | **⏱️ Tagal**: 1–1.5 oras | **⭐ Antas ng kahirapan**: Katamtaman
 
 ---
 
 ## Pangkalahatang-ideya
 
-Tinutulungan ka ng kabanatang ito na tuklasin at lutasin ang mga karaniwang isyu kapag gumagamit ng Azure Developer CLI. Mula sa mga kabiguan sa deployment hanggang sa mga problema na tiyak sa AI.
+Tinutulungan ka ng kabanatang ito na tukuyin at lutasin ang mga karaniwang problema kapag gumagamit ng Azure Developer CLI. Mula sa mga pagkabigo sa deployment hanggang sa mga problemang partikular sa AI.
 
-> Mga gabay sa command na sinuri laban sa inilabas na `azd 1.37.2` na sanggunian. Hindi isinagawa ang mga deployment sa cloud. Palitan ang mga halimbawa ng pangalan ng resource at mga ID bago gamitin ang mga command.
+> **Saklaw ng pagsusuri:** Sinuri ang gabay sa mga command ng kabanata batay sa `azd 1.37.2`
+> noong Nobyembre. Ang hiwalay na [pagpapatunay sa sample noong Disyembre](../../examples/VALIDATION.md)
+> ay gumagamit ng `azd 1.40.2` at nagtatala ng mga aktuwal na pagkabigo at limitasyon ng serbisyo.
+> Palitan ang mga halimbawang pangalan at ID ng resource; huwag kailanman mag-publish ng hilaw na pribadong diagnostic data.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtapos ng kabanatang ito, ikaw ay:
-- Matutukoy ang mga karaniwang kabiguan sa AZD deployment
-- Ma-debug ang mga isyu sa authentication at permiso
-- Malulutas ang mga problema sa konektibidad ng AI service
-- Magagamit ang Azure Portal at CLI para sa pag-troubleshoot
+Matapos makumpleto ang kabanatang ito, magagawa mong:
+- Tukuyin ang mga karaniwang pagkabigo sa deployment ng AZD
+- Mag-debug ng mga problema sa pagpapatotoo at pahintulot
+- Lutasin ang mga problema sa koneksyon ng mga serbisyo ng AI
+- Gamitin ang Azure Portal at CLI sa pag-troubleshoot
 
 ---
 
@@ -24,15 +27,15 @@ Sa pagtapos ng kabanatang ito, ikaw ay:
 
 | # | Aralin | Paglalarawan | Oras |
 |---|--------|-------------|------|
-| 1 | [Mga Karaniwang Isyu](common-issues.md) | Madalas na nararanasang problema | 30 min |
-| 2 | [Gabay sa Pag-debug](debugging.md) | Mga hakbang sa pag-debug | 45 min |
-| 3 | [Pag-troubleshoot ng AI](ai-troubleshooting.md) | Mga isyung tiyak sa AI | 30 min |
+| 1 | [Mga Karaniwang Problema](common-issues.md) | Mga problemang madalas maranasan | 30 min |
+| 2 | [Gabay sa Pag-debug](debugging.md) | Mga estratehiya sa pag-debug, sunod-sunod na hakbang | 45 min |
+| 3 | [Pag-troubleshoot ng AI](ai-troubleshooting.md) | Mga problemang partikular sa AI | 30 min |
 
 ---
 
-## 🚨 Mga Mabilisang Ayos
+## 🚨 Mabilisang Pag-aayos
 
-### Mga Isyu sa Authentication
+### Mga Problema sa Pagpapatotoo
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,42 +46,42 @@ az login
 azd auth login --check-status
 ```
 
-### Mga Kabiguan sa Pagprovision
+### Mga Pagkabigo sa Paglalaan
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Mga Konflikto sa Resource
-Suriin muna ang umiiral na resource at mga error sa deployment. Huwag tanggalin ang isang shared o production na kapaligiran para lamang ayusin ang naming conflict. Para sa isang **bagong disposable na kapaligiran**, gumamit ng natatanging pangalan:
+### Mga Salungatan sa Resource
+Suriin muna ang kasalukuyang resource at mga error sa deployment. Huwag magtanggal ng nakabahagi o production na environment para lutasin ang salungatan sa pangalan. Para sa isang **bagong environment na maaaring itapon**, gumamit ng natatanging pangalan:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Naabot ang Quota
+### Lumampas sa Quota
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Ang pagbabago ng `AZURE_LOCATION` ay hindi ililipat ang mga umiiral na resources at maaaring magdulot ng mga location conflict kapag muling na-deploy.
+Ang pagpapalit sa `AZURE_LOCATION` ay hindi naglilipat ng mga kasalukuyang resource at maaaring magdulot ng mga salungatan sa lokasyon kapag muling nag-deploy.
 
 ---
 
-## 📋 Sanggunian sa Mga Error Code
+## 📋 Sanggunian sa mga Error Code
 
-| Error | Dahilan | Solusyon |
-|-------|---------|----------|
-| `AuthenticationError` | Hindi naka-login | `azd auth login` |
+| Error | Sanhi | Solusyon |
+|-------|-------|----------|
+| `AuthenticationError` | Hindi naka-sign in | `azd auth login` |
 | `ResourceNotFound` | Nawawalang resource | Suriin ang mga pangalan ng resource |
-| `QuotaExceeded` | Limitasyon sa subscription | Humiling ng pagtaas ng quota |
-| `InvalidTemplate` | Mali ang syntax ng Bicep | `az bicep build` |
-| `Conflict` | Umiiral na resource | Gumamit ng bagong pangalan o tanggalin |
-| `Forbidden` | Hindi sapat ang permiso | Suriin ang mga RBAC role |
+| `QuotaExceeded` | Mga limitasyon ng subscription | Humiling ng pagtaas ng quota |
+| `InvalidTemplate` | Error sa syntax ng Bicep | `az bicep build` |
+| `Conflict` | Umiiral na ang resource | Gumamit ng bagong pangalan o magtanggal |
+| `Forbidden` | Hindi sapat ang mga pahintulot | Suriin ang mga tungkulin sa RBAC |
 
 ---
 
@@ -93,24 +96,24 @@ azd down
 azd up
 ```
 
-Ang hard reset ay nagtatanggal ng data at maaaring magbago ng mga endpoint. Mag-backup muna at suriin ang mga prompt para sa interactive na pagtanggal. Ang `--force --purge` ay angkop lamang para sa mga disposable na kapaligiran kapag layunin ang hindi na mababawi pang pagtanggal.
+Nagtatanggal ng data ang hard reset at maaaring magbago ang mga endpoint. Gumawa muna ng backup at suriin ang mga prompt para sa interactive na pagtanggal. `--force --purge` angkop lamang ito sa mga environment na maaaring itapon kapag nilalayong magsagawa ng hindi na maibabalik na pagtanggal.
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Pag-navigate
 
 | Direksyon | Kabanata |
-|-----------|----------|
-| **Nuna** | [Kabanata 6: Bago ang Deployment](../chapter-06-pre-deployment/README.md) |
-| **Susunod** | [Kabanata 8: Produksyon](../chapter-08-production/README.md) |
+|-----------|---------|
+| **Nakaraan** | [Kabanata 6: Bago ang Deployment](../chapter-06-pre-deployment/README.md) |
+| **Susunod** | [Kabanata 8: Production](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Mga Kaugnay na Sanggunian
+## 📖 Mga Kaugnay na Mapagkukunan
 
-- [Mga Suriin Bago ang Deployment](../chapter-06-pre-deployment/preflight-checks.md)
-- [Gabay sa Pag-configure](../chapter-03-configuration/configuration.md)
-- [Mga Isyu sa AZD GitHub](https://github.com/Azure/azure-dev/issues)
+- [Mga Pagsusuri Bago ang Deployment](../chapter-06-pre-deployment/preflight-checks.md)
+- [Gabay sa Configuration](../chapter-03-configuration/configuration.md)
+- [Mga Isyu sa GitHub ng AZD](https://github.com/Azure/azure-dev/issues)
 
 ---
 

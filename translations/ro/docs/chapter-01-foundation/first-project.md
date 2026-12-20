@@ -1,54 +1,61 @@
-# Primul Tău Proiect - Tutorial Practic
+# Primul tău proiect - tutorial practic
 
-**Navigare Capitol:**
-- **📚 Acasă Curs**: [AZD Pentru Începători](../../README.md)
-- **📖 Capitolul Curent**: Capitolul 1 - Bază & Start Rapid
-- **⬅️ Anterior**: [Instalare & Configurare](installation.md)
-- **➡️ Următor**: [Adu-ți Propria Aplicație](bring-your-own-app.md)
-- **🚀 Capitolul Următor**: [Capitolul 2: Dezvoltare AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navigarea capitolelor:**
+- **📚 Pagina principală a cursului**: [AZD pentru începători](../../README.md)
+- **📖 Capitolul curent**: Capitolul 1 - Fundamente și pornire rapidă
+- **⬅️ Anterior**: [Instalare și configurare](installation.md)
+- **➡️ Următorul**: [Adu-ți propria aplicație](bring-your-own-app.md)
+- **🚀 Capitolul următor**: [Capitolul 2: Dezvoltare bazată pe AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Introducere
 
-Bine ai venit la primul tău proiect Azure Developer CLI! Vei implementa o aplicație todo cu frontend React, API Node.js și Azure Cosmos DB. Șablonul păstrează numele istoric `todo-nodejs-mongo`; infrastructura curentă folosește Cosmos DB pentru NoSQL, așa că verifică README-ul descărcat și `infra/` în loc să deduci API-ul bazei de date din nume.
+Bun venit la primul tău proiect Azure Developer CLI! Vei implementa o aplicație pentru gestionarea sarcinilor, cu un frontend React, un API Node.js și Azure Cosmos DB. Șablonul păstrează numele istoric `todo-nodejs-mongo`; infrastructura sa actuală folosește Cosmos DB for NoSQL, așadar consultă README-ul descărcat și `infra/` în loc să deduci API-ul bazei de date din nume.
 
-> Revizuit conform `azd 1.37.2` și șablonului public în noiembrie 2026. Exemplele de mai jos folosesc Bash; extragerea JSON necesită și `jq`. Implementările Azure implică costuri și nu au fost executate în această revizuire.
+> Revizuit în raport cu `azd 1.37.2` și șablonul public în noiembrie 2026. Exemplele de mai jos folosesc Bash; extragerea JSON necesită și `jq`. Implementările Azure generează costuri și nu au fost executate în timpul acestei revizuiri.
 
-## Obiective de Învățare
+> **Notificare privind șablonul arhivat (2026-12-10):** Depozitele externe `todo-*` utilizate în această prezentare istorică sunt acum arhivate. Compatibilitatea dependențelor și a
+> mediului de/execuție
+> nu este verificată de testele pentru exemplele actuale ale acestui curs. Pentru o
+> primă implementare întreținută, urmează prezentarea
+> [API-ului Flask local](../../examples/container-app/simple-flask-api/README.md).
+> Nu considera comenzile vechi ale șablonului de mai jos drept calea recomandată în prezent.
 
-Prin finalizarea acestui tutorial, vei:
+## Obiective de învățare
+
+După parcurgerea acestui tutorial, vei putea:
 - Stăpâni fluxul de inițializare a proiectelor azd folosind șabloane
-- Înțelege structura proiectului Azure Developer CLI și fișierele de configurare
-- Executa implementarea completă a aplicației în Azure cu provizionare de infrastructură
-- Implementa strategii de actualizare și reimplementare a aplicației
-- Administra medii multiple pentru dezvoltare și testare
-- Aplica practici de curățare a resurselor și gestionare a costurilor
+- Înțelege structura proiectelor Azure Developer CLI și fișierele de configurare
+- Executa implementarea completă a aplicației în Azure, cu furnizarea infrastructurii
+- Implementa actualizări ale aplicației și strategii de redeploy
+- Gestiona mai multe medii pentru dezvoltare și testare preliminară
+- Aplica practici de curățare a resurselor și de gestionare a costurilor
 
-## Rezultate de Învățare
+## Rezultatele învățării
 
-După finalizare, vei putea:
-- Inițializa și configura proiecte azd din șabloane în mod independent
-- Naviga și modifica structurile proiectelor azd eficient
-- Implementa aplicații full-stack pe Azure folosind comenzi unice
-- Depana probleme comune de implementare și autentificare
-- Administra medii Azure multiple pentru etape diferite de implementare
-- Implementa fluxuri de lucru de implementare continuă pentru actualizări aplicații
+La final, vei putea:
+- Inițializa și configura independent proiecte azd din șabloane
+- Naviga și modifica eficient structurile proiectelor azd
+- Implementa aplicații full-stack în Azure folosind comenzi unice
+- Depana problemele frecvente de implementare și autentificare
+- Gestiona mai multe medii Azure pentru diferite etape de implementare
+- Implementa fluxuri de implementare continuă pentru actualizările aplicației
 
-## Începem
+## Noțiuni introductive
 
-### Lista de Verificare Preliminară
-- ✅ Azure Developer CLI instalat ([Ghid Instalare](installation.md))
-- ✅ Autentificare AZD completată cu `azd auth login`
+### Listă de verificare a cerințelor preliminare
+- ✅ Azure Developer CLI instalat ([Ghid de instalare](installation.md))
+- ✅ Autentificarea AZD finalizată cu `azd auth login`
 - ✅ Git instalat pe sistemul tău
-- ✅ Node.js 22 LTS (sau o versiune suportată necesară de șablonul descărcat)
+- ✅ Node.js 22 LTS (sau o versiune acceptată, impusă de șablonul descărcat)
 - ✅ Visual Studio Code (recomandat)
 
-Înainte să continui, rulează validatorul de configurare din rădăcina depozitului:
+Înainte de a continua, rulează validatorul de configurare din rădăcina depozitului:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Verifică Configurarea Ta
+### Verifică-ți configurarea
 ```bash
 # Check azd installation
 azd version
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Pasul 1: Alege și Inițializează un Șablon
+## Pasul 1: Alege și inițializează un șablon
 
-Să începem cu un șablon popular pentru aplicația todo care include frontend React și backend API Node.js.
+Să începem cu un șablon popular pentru gestionarea sarcinilor, care include un frontend React și un backend API Node.js.
 
 ```bash
 # Browse available templates
@@ -87,13 +94,13 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Ce S-a Întâmplat Tocmai?
-- Codul șablonului a fost descărcat în directorul local
-- A fost creat un fișier `azure.yaml` cu definiții ale serviciului
-- Codul infrastructurii a fost configurat în directorul `infra/`
+### Ce tocmai s-a întâmplat?
+- Codul șablonului a fost descărcat în directorul tău local
+- A fost creat un fișier `azure.yaml` cu definiții ale serviciilor
+- A fost configurat codul infrastructurii în directorul `infra/` directory
 - A fost creată o configurație de mediu
 
-## Pasul 2: Explorează Structura Proiectului
+## Pasul 2: Explorează structura proiectului
 
 Să examinăm ce a creat azd pentru noi:
 
@@ -128,7 +135,7 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Fișiere Cheie de Înțeles
+### Fișiere importante de înțeles
 
 **azure.yaml** - Inima proiectului tău azd:
 ```bash
@@ -142,23 +149,23 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## Pasul 3: Personalizează Proiectul Tău (Opțional)
+## Pasul 3: Personalizează-ți proiectul (Opțional)
 
 Înainte de implementare, poți personaliza aplicația:
 
-### Modifică Frontend-ul
+### Modifică frontendul
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Fă o schimbare simplă:
+Fă o modificare simplă:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Configurează Variabilele de Mediu
+### Configurează variabilele de mediu
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Aceste două valori personalizate demonstrează doar stocare locală. Șablonul standard nu consumă `WEBSITE_TITLE` sau `API_VERSION`, deci nu modifică aplicația. Editarea explicită de mai sus schimbă titlul afișat.
+Aceste două valori personalizate demonstrează doar stocarea locală. Șablonul standard nu le utilizează `WEBSITE_TITLE` și nici `API_VERSION`, așadar nu modifică aplicația. Modificarea explicită a codului de mai sus schimbă titlul afișat.
 
-## Pasul 4: Implementare în Azure
+## Pasul 4: Implementează în Azure
 
-Acum partea interesantă - implementează totul în Azure!
+Acum urmează partea interesantă: implementează totul în Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Ce Se Întâmplă în Timpul Implementării?
+### Ce se întâmplă în timpul implementării?
 
-Fluxul de lucru provizionează infrastructura și împachetează/implementează codul. Ordinea exactă poate fi personalizată prin `workflows.up` în `azure.yaml`; acest șablon specifică provisionarea urmată de implementare. Nu te baza pe o ordine universală pentru toate șabloanele.
+Fluxul de lucru furnizează infrastructura și împachetează/codul pentru implementare. Ordinea exactă poate fi personalizată prin `workflows.up` în `azure.yaml`; acest șablon specifică mai întâi furnizarea, apoi implementarea. Nu presupune că toate șabloanele urmează aceeași ordine a etapelor.
 
-### Rezultatul Așteptat
+### Rezultatul așteptat
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Pasul 5: Testează Aplicația Ta
+## Pasul 5: Testează-ți aplicația
 
-### Accesează Aplicația Ta
-Dă click pe URL-ul furnizat în ieșirea implementării, sau obține-l oricând:
+### Accesează-ți aplicația
+Fă clic pe URL-ul afișat în rezultatul implementării sau obține-l oricând:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Testează Aplicația Todo
-1. **Adaugă un item todo** - Click pe "Add Todo" și introdu o sarcină
-2. **Marchează ca finalizat** - Bifează itemele finalizate
-3. **Șterge iteme** - Elimină todo-uri de care nu mai ai nevoie
+### Testează aplicația Todo
+1. **Adaugă un element în lista de sarcini** - Fă clic pe „Add Todo” și introdu o sarcină
+2. **Marchează ca finalizat** - Bifează elementele finalizate
+3. **Șterge elemente** - Elimină sarcinile de care nu mai ai nevoie
 
-### Monitorizează Aplicația Ta
+### Monitorizează-ți aplicația
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Verifică Implementarea Ta
+### ✅ Verifică implementarea
 
-Înainte să continui, parcurge rapid această listă pentru a confirma că totul funcționează efectiv - nu presupune că „implementarea a reușit” înseamnă „aplicația funcționează”:
+Înainte de a continua, parcurge această listă scurtă pentru a confirma că totul funcționează cu adevărat — nu presupune că „implementarea a reușit” înseamnă „aplicația funcționează”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -248,16 +255,16 @@ curl --fail --show-error "$API_URL/lists"
 ```
 
 **Implementarea este verificată când:**
-- ✅ `azd show` listează un URL endpoint accesibil
+- ✅ `azd show` afișează un URL accesibil al punctului final
 - ✅ URL-ul se deschide în browser fără erori
-- ✅ Funcționalitățile principale funcționează (adaugă/finalizează/șterge un todo)
-- ✅ `azd monitor --logs` arată cererile care sosesc fără erori neașteptate
+- ✅ Funcțiile de bază funcționează (adaugă/finalizează/șterge o sarcină)
+- ✅ `azd monitor --logs` arată că au sosit solicitările, fără erori neașteptate
 
-Dacă vreun punct eșuează, sari la [Capitolul 7: Depanare](../chapter-07-troubleshooting/README.md).
+Dacă o verificare eșuează, mergi la [Capitolul 7: Depanare](../chapter-07-troubleshooting/README.md).
 
-## Pasul 6: Fă Modificări și Reimpune
+## Pasul 6: Fă modificări și implementează din nou
 
-Să facem o schimbare și să vedem cât de ușor este să actualizezi:
+Să facem o modificare și să vedem cât de ușor este să actualizăm:
 
 ### Modifică API-ul
 ```bash
@@ -265,13 +272,13 @@ Să facem o schimbare și să vedem cât de ușor este să actualizezi:
 code src/api/src/routes/lists.ts
 ```
 
-Adaugă un header de răspuns personalizat:
+Adaugă un antet de răspuns personalizat:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Implementă doar schimbările de cod
+### Implementează doar modificările de cod
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Pasul 7: Administrează Medii Multiple
+## Pasul 7: Gestionează mai multe medii
 
-Creează un mediu de testare pentru a încerca modificările înainte de producție:
+Creează un mediu de testare preliminară pentru a testa modificările înainte de producție:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Compararea Mediilor
+### Compararea mediilor
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Pasul 8: Curăță Resursele
+## Pasul 8: Curăță resursele
 
-Când termini de experimentat, curăță resursele pentru a evita costuri continue:
+După ce ai terminat experimentele, curăță resursele pentru a evita costurile continue:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Aplicație Clasică vs. Aplicație AI: Același Flux de Lucru
+## Aplicație clasică versus aplicație cu AI: același flux de lucru
 
-Tocmai ai implementat o aplicație web tradițională. Dar dacă ai vrea să implementezi o aplicație AI, de exemplu un chat bazat pe Microsoft Foundry Models?
+Tocmai ai implementat o aplicație web tradițională. Dar dacă ai vrea să implementezi în schimb o aplicație bazată pe AI — de exemplu, o aplicație de chat susținută de Microsoft Foundry Models?
 
-Vestea bună: **fluxul este identic.**
+Vestea bună: **fluxul de lucru este identic.**
 
-| Pas | Aplicație Todo Clasică | Aplicație Chat AI |
+| Pas | Aplicație Todo clasică | Aplicație de chat cu AI |
 |------|-----------------|-------------|
-| Inițializează (director gol) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Autentifică | `azd auth login` | `azd auth login` |
-| Implementează | `azd up` | `azd up` |
-| Monitorizează | `azd monitor` | `azd monitor` |
-| Curăță | `azd down --force --purge` | `azd down --force --purge` |
+| Inițializare (director gol) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Autentificare | `azd auth login` | `azd auth login` |
+| Implementare | `azd up` | `azd up` |
+| Monitorizare | `azd monitor` | `azd monitor` |
+| Curățare | `azd down --force --purge` | `azd down --force --purge` |
 
-Comenzile lifecycle sunt aceleași, dar prerechizitele sunt diferite. Un șablon AI poate necesita acces la modele, cotă regională, ingestie date și configurare suplimentară. Citește README-ul înainte implementării; `azd up` nu poate furniza permisiuni sau cotă lipsă.
+Comenzile ciclului de viață sunt aceleași, dar cerințele preliminare diferă. Un șablon AI poate necesita acces la modele, cotă regională, ingerarea datelor și configurare suplimentară. Citește README-ul înainte de implementare; `azd up` nu poate furniza permisiunile sau cota care lipsesc.
 
-Acesta este principiul de bază al azd: **un flux de lucru, orice tip de sarcină.** Abilitățile practicate în acest tutorial — inițializare, implementare, monitorizare, reimplementare și curățare — se aplică la fel pentru aplicații și agenți AI.
+Acesta este principiul fundamental al azd: **un singur flux de lucru, orice tip de sarcină.** Competențele exersate în acest tutorial — inițializare, implementare, monitorizare, redeploy și curățare — se aplică în egală măsură aplicațiilor și agenților AI.
 
 ---
 
-## Ce Ai Înțeles
+## Ce ai învățat
 
 Felicitări! Ai reușit să:
 - ✅ Inițializezi un proiect azd dintr-un șablon
-- ✅ Explorezi structura proiectului și fișierele cheie
-- ✅ Implementezi o aplicație full-stack pe Azure
-- ✅ Faci modificări de cod și reimplementezi
-- ✅ Administrezi medii multiple
+- ✅ Explorezi structura proiectului și fișierele importante
+- ✅ Implementezi o aplicație full-stack în Azure
+- ✅ Modifici codul și implementezi din nou
+- ✅ Gestionezi mai multe medii
 - ✅ Cureți resursele
 
-## 🎯 Exerciții de Validare a Abilităților
+## 🎯 Exerciții de validare a competențelor
 
-### Exercițiul 1: Implementează un Alt Șablon (15 minute)
-**Obiectiv**: Demonstrează stăpânirea inițializării azd și fluxului de implementare
+### Exercițiul 1: Implementează un alt șablon (15 minute)
+**Obiectiv**: Demonstrează stăpânirea fluxului de inițializare azd și de implementare
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Criterii de Succes:**
+**Criterii de succes:**
 - [ ] Aplicația se implementează fără erori
-- [ ] Se poate accesa URL-ul aplicației în browser
-- [ ] Aplicația funcționează corect (adaugă/șterge todo-uri)
+- [ ] Poți accesa URL-ul aplicației în browser
+- [ ] Aplicația funcționează corect (adaugă/elimină sarcini)
 - [ ] Toate resursele au fost curățate cu succes
 
-### Exercițiul 2: Personalizează Configurația (20 minute)
-**Obiectiv**: Exersează stocarea valorilor locale de mediu fără a le confunda cu configurația de runtime
+### Exercițiul 2: Personalizează configurația (20 de minute)
+**Obiectiv**: Exersează stocarea locală a valorilor de mediu fără a le confunda cu configurația de execuție
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Criterii de Succes:**
-- [ ] Mediu personalizat creat cu succes
-- [ ] Variabilele de mediu setate și accesibile
+**Criterii de succes:**
+- [ ] Mediul personalizat a fost creat cu succes
+- [ ] Variabilele de mediu sunt configurate și pot fi recuperate
 - [ ] `azd env get-value APP_TITLE` afișează `My Custom Todo App`
-- [ ] Poți explica de ce aceste valori nu schimbă aplicația standard decât dacă codul/infrastructura le folosesc
+- [ ] Poți explica de ce aceste valori nu modifică aplicația standard decât dacă codul/sau infrastructura le utilizează
 
-### Exercițiul 3: Flux de Lucru Multi-Mediu (25 minute)
-**Obiectiv**: Stăpânește administrarea mediilor și strategiile de implementare
+### Exercițiul 3: Flux de lucru cu mai multe medii (25 de minute)
+**Obiectiv**: Stăpânește gestionarea mediilor și strategiile de implementare
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Criterii de Succes:**
-- [ ] Două medii create cu configurații diferite
-- [ ] Ambele medii implementate cu succes
+**Criterii de succes:**
+- [ ] Au fost create două medii cu configurații diferite
+- [ ] Ambele medii au fost implementate cu succes
 - [ ] Poți comuta între medii folosind `azd env select`
 - [ ] Variabilele de mediu diferă între medii
 - [ ] Ambele medii au fost curățate cu succes
 
-## 📊 Progresul Tău
+## 📊 Progresul tău
 
-**Timp Investit**: ~60-90 minute  
-**Abilități Dobândite**:
-- ✅ Inițializarea proiectelor bazate pe șabloane
-- ✅ Provizionarea resurselor Azure
-- ✅ Fluxuri de implementare a aplicațiilor
-- ✅ Administrarea mediilor
-- ✅ Managementul configurației
+**Timp investit**: ~60-90 de minute  
+**Competențe dobândite**:
+- ✅ Inițializarea proiectelor pe bază de șabloane
+- ✅ Furnizarea resurselor Azure
+- ✅ Fluxuri de lucru pentru implementarea aplicațiilor
+- ✅ Gestionarea mediilor
+- ✅ Gestionarea configurației
 - ✅ Curățarea resurselor și gestionarea costurilor
 
-**Următorul Nivel**: Ești gata pentru [Ghidul de Configurare](../chapter-03-configuration/configuration.md) pentru a învăța modele avansate de configurare!
+**Următorul nivel**: Ești pregătit pentru [Ghidul de configurare](../chapter-03-configuration/configuration.md) pentru a învăța modele avansate de configurare!
 
-## Depanarea Problemelor Comune
+## Depanarea problemelor frecvente
 
-### Erori de Autentificare
+### Erori de autentificare
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Eșecuri la Implementare
+### Eșecuri de implementare
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Conflicte de Nume Resursă
+### Conflicte între numele resurselor
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Probleme cu Port / Rețea
+### Porturi și/probleme de rețea
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Pașii Următori
+## Pașii următori
 
 Acum că ai finalizat primul proiect, explorează aceste subiecte avansate:
 
-### 1. Personalizează Infrastructura
-- [Infrastructură ca Cod](../chapter-04-infrastructure/provisioning.md)
-- [Adaugă infrastructură de bază de date](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Personalizează infrastructura
+- [Infrastructură ca cod](../chapter-04-infrastructure/provisioning.md)
+- [Adaugă infrastructura bazei de date](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Configurează CI/CD
-- [Ghid de Implementare](../chapter-04-infrastructure/deployment-guide.md) - Fluxuri complete CI/CD
-- [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Configurare pipeline
+- [Ghid de implementare](../chapter-04-infrastructure/deployment-guide.md) - Fluxuri de lucru CI/CD complete
+- [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Configurarea pipeline-ului
 
-### 3. Practici Optime de Producție
-- [Ghid de Implementare](../chapter-04-infrastructure/deployment-guide.md) - Securitate, performanță și monitorizare
+### 3. Cele mai bune practici pentru producție
+- [Ghid de implementare](../chapter-04-infrastructure/deployment-guide.md) - Securitate, performanță și monitorizare
 
-### 4. Explorează Mai Multe Șabloane
+### 4. Explorează mai multe șabloane
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Resurse Suplimentare
+## Resurse suplimentare
 
-### Materiale de Învățare
+### Materiale de învățare
 - [Documentația Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centrul de Arhitectură Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Centrul de arhitectură Azure](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Cadrul Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Comunitate & Suport
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
+### Comunitate și asistență
+- [Azure Developer CLI pe GitHub](https://github.com/Azure/azure-dev)
 - [Comunitatea Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Șabloane & Exemple
-- [Galeria Oficială de Șabloane](https://azure.github.io/awesome-azd/)
-- [Contribuții Comunitare la Șabloane](https://github.com/Azure/awesome-azd)
-- [Sursa Șablonului Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Șabloane și exemple
+- [Galeria oficială de șabloane](https://azure.github.io/awesome-azd/)
+- [Contribuții ale comunității la șabloane](https://github.com/Azure/awesome-azd)
+- [Sursa șablonului Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Felicitări pentru finalizarea primului proiect azd!** Acum ești pregătit să construiești și să implementezi aplicații uimitoare pe Azure cu încredere.
+**Felicitări pentru finalizarea primului tău proiect azd!** Acum ești pregătit să creezi și să implementezi cu încredere aplicații uimitoare în Azure.
 
 ---
 
-**Navigare Capitol:**
-- **📚 Acasă Curs**: [AZD Pentru Începători](../../README.md)
-- **📖 Capitolul Curent**: Capitolul 1 - Bază & Start Rapid
-- **⬅️ Anterior**: [Instalare & Configurare](installation.md)
-- **➡️ Următor**: [Adu-ți Propria Aplicație](bring-your-own-app.md)
-- **🚀 Capitolul Următor**: [Capitolul 2: Dezvoltare AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navigarea capitolelor:**
+- **📚 Pagina principală a cursului**: [AZD pentru începători](../../README.md)
+- **📖 Capitolul curent**: Capitolul 1 - Fundamente și pornire rapidă
+- **⬅️ Anterior**: [Instalare și configurare](installation.md)
+- **➡️ Următorul**: [Adu-ți propria aplicație](bring-your-own-app.md)
+- **🚀 Capitolul următor**: [Capitolul 2: Dezvoltare bazată pe AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

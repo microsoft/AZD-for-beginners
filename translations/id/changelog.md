@@ -1,78 +1,100 @@
-# Catatan Perubahan - AZD Untuk Pemula
+# Log Perubahan - AZD untuk Pemula
 
 ## Pendahuluan
 
-Catatan perubahan ini mendokumentasikan semua perubahan, pembaruan, dan perbaikan penting pada repositori AZD Untuk Pemula. Kami mengikuti prinsip versioning semantik dan mempertahankan log ini untuk membantu pengguna memahami apa yang telah berubah antar versi.
+Log perubahan ini mendokumentasikan semua perubahan, pembaruan, dan peningkatan penting pada repositori AZD untuk Pemula. Kami mengikuti prinsip pembuatan versi semantik dan memelihara log ini untuk membantu pengguna memahami perubahan di antara versi.
 
 ## Tujuan Pembelajaran
 
-Dengan meninjau catatan perubahan ini, Anda akan:
-- Tetap mendapat informasi tentang fitur baru dan penambahan konten
-- Memahami perbaikan yang dilakukan pada dokumentasi yang ada
-- Melacak perbaikan bug dan koreksi untuk memastikan akurasi
-- Mengikuti evolusi materi pembelajaran seiring waktu
+Dengan meninjau log perubahan ini, Anda akan:
+- Mendapatkan informasi tentang fitur baru dan penambahan konten
+- Memahami peningkatan pada dokumentasi yang sudah ada
+- Melacak perbaikan bug dan koreksi untuk memastikan keakuratan
+- Mengikuti perkembangan materi pembelajaran dari waktu ke waktu
 
 ## Hasil Pembelajaran
 
-Setelah meninjau entri catatan perubahan, Anda akan dapat:
+Setelah meninjau entri log perubahan, Anda akan dapat:
 - Mengidentifikasi konten dan sumber daya baru yang tersedia untuk pembelajaran
-- Memahami bagian mana yang telah diperbarui atau diperbaiki
-- Merencanakan jalur pembelajaran berdasarkan materi terkini
-- Memberikan umpan balik dan saran untuk perbaikan di masa depan
+- Memahami bagian mana yang telah diperbarui atau ditingkatkan
+- Merencanakan jalur belajar berdasarkan materi terbaru
+- Memberikan masukan dan saran untuk peningkatan di masa mendatang
 
 ## Riwayat Versi
 
+### [Unreleased] - 2026-12-10
+
+#### Modernisasi dan verifikasi contoh
+- Mencatat versi azd **1.40.2**, dependensi aplikasi lokal saat ini, serta perbedaan antara rilis inti saat ini dan versi minimum bundel Foundry.
+- Memodernisasi empat aplikasi lokal dan memverifikasi perilaku yang didukung Azure sebagaimana didokumentasikan: CRUD Flask, gateway/permintaan produk dan telemetri berkorelasi, persistensi SQL dengan identitas terkelola yang tepat, serta obrolan tanpa kata sandi dengan riwayat percakapan.
+- Memperbaiki model retail/versi/default SKU dan menambahkan pemeriksa inferensi berbasis Entra sintetis dengan perlindungan untuk respons lengkap, jawaban persis, bentuk embedding, pengalihan, dan kesalahan privat. Sebelas regresi retail berjalan tanpa kredensial Azure dalam CI dokumentasi.
+- Membangun image fitur dev-container Bookworm secara lengkap dan memperbaiki masalah fitur Docker, instalasi paket Node opsional, serta pengemasan Azure CLI.
+- Mengunci versi sepuluh repositori eksternal dan mendokumentasikan hasil seluruh 20 komponen: empat image, dua kompilasi C# API dan lima build modul Java/pemeriksaan pengujian selesai; sembilan unit masih terhambat.
+
+#### Dokumentasi dan jalur belajar
+- Menautkan [catatan validasi sampel](examples/VALIDATION.md) dari titik masuk kursus dan bab, dengan memisahkan tinjauan bab historis dari pemeriksaan sampel yang baru dijalankan.
+- Memperbarui [panduan belajar](resources/study-guide.md) dan panduan ringkas untuk pemula agar menggunakan sampel Flask yang dipelihara, bukan templat todo yang telah diarsipkan.
+- Membedakan aplikasi lokal yang dapat dijalankan, placeholder retail, build sumber eksternal, inferensi model, dan pekerjaan kesiapan produksi.
+- Mendokumentasikan lima rencana deployment eksternal yang terpisah, input sintetis saja, autentikasi tanpa kata sandi, dan kepemilikan pembersihan yang jelas.
+
+#### Batasan dan privasi
+- Penyediaan retail multiwilayah secara penuh masih terhambat oleh kapasitas layanan dan pembatasan penyediaan di sisi layanan. Inferensi embedding inventaris yang berhasil/tidak menyatakan bahwa seluruh aplikasi retail telah tersertifikasi.
+- Pembuatan pasca-penyiapan dev-container default mengalami kegagalan TLS PyPI publik; jalur mirror eksplisit yang memverifikasi sertifikat berhasil. Runtime Docker-in-Docker dengan hak istimewa dan startup Codespaces interaktif tidak diuji.
+- Pemeriksaan build eksternal menggunakan sumber publik yang bersih, dengan transport paket publik alternatif yang diberi label secara eksplisit; tidak ada deployment cloud eksternal, data privat, kunci API tersimpan, atau kata sandi yang digunakan.
+- Catatan publik tidak mencantumkan akun privat/identifier sumber daya, nilai endpoint, dump lingkungan, token, output model, maupun vektor. Referensi yang diarsipkan dan entri log perubahan lama tetap merupakan catatan historis, bukan rekomendasi deployment terkini.
+- Pembersihan retail yang disetujui secara terpisah telah selesai, dengan ketiadaan grup sumber daya diverifikasi secara eksplisit. Grup Foundry khusus untuk chat tetap ada dan dipertahankan; grup sementara asli dan grup fallback yang tidak digunakan sudah tidak ada. Tidak ada pengajuan ulang penghapusan, dan tidak ada penghapusan sumber daya yang tidak terkait maupun penghapusan permanen soft-delete yang dilakukan.
+
 ### [v3.25.0] - 2026-11-09
 
-#### Ekstensi Microsoft Foundry 1.0 sekarang tersedia secara umum
+#### Ekstensi Microsoft Foundry 1.0 kini tersedia secara umum
 
-Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti diumumkan pada [5 November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kursus ini kini mengajarkan alur kerja GA yang dirilis, bukan rilis yang akan datang. Mulailah dengan AZD **1.37.0 atau lebih baru** dan `azd ext install microsoft.foundry`.
+Bundel `microsoft.foundry` 1.0 **telah dirilis dan tersedia secara umum**, sebagaimana diumumkan pada [5 November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kursus ini kini mengajarkan alur kerja GA yang telah dirilis, bukan rilis mendatang. Mulai dengan AZD **1.37.0 atau yang lebih baru** dan `azd ext install microsoft.foundry`.
 
-#### Tersedia di pembaruan kursus ini
-- Panduan bahasa Inggris menggunakan bundel GA sebagai jalur instalasi default dan menjelaskan tujuh ekstensi inti yang versi nya dikelola secara independen.
-- [Panduan agen hosted](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) mencakup contoh API Tanggapan Framework Agen Python hulu, uv terkini, Python 3.13+, pemilihan proyek baru/yang sudah ada, penggunaan ulang model, dan tinjauan `azure.yaml`.
-- Alur kerja lokal-ke-cloud mencakup pengujian Agent Inspector, biaya panggilan model berbasis Azure, pembangunan kode jarak jauh, invokasi yang dideploy, pelacakan awan, pratinjau deployment, log, dan diagnostik.
-- Panduan evaluasi terpisah mencakup pembuatan dan peninjauan dataset/rubrik, konfigurasi evaluasi bernama, pendaftaran aset, dan pemeriksaan hasil. Instruksi evaluasi/optimasi lama tetap menjadi sejarah migrasi, bukan baseline rilis saat ini.
-- Panduan Foundry CI/CD mencakup instalasi ekstensi runner, deployment dengan autentikasi, aset/akses evaluasi, dan gerbang kualitas eksplisit.
-- Panduan pembersihan membedakan proyek Foundry yang baru dibuat dan yang digunakan ulang. Workshop menautkan ke latihan GA terpisah tanpa mengganti tes spesifik contoh.
-- Navigasi kursus, tujuan pembelajaran, prasyarat setup, cheat sheet, FAQ, dan panduan belajar mencerminkan alur kerja GA. Terjemahan yang dihasilkan tidak diedit secara manual.
+#### Tersedia dalam pembaruan kursus ini
+- Panduan bahasa Inggris menggunakan bundel GA sebagai jalur instalasi default dan menjelaskan tujuh ekstensi inti yang diberi versi secara terpisah.
+- Panduan [agent yang di-host](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) membahas sampel upstream Python Agent Framework Responses API, uv saat ini, Python 3.13+, pemilihan proyek baru/dan yang sudah ada, penggunaan ulang model, serta peninjauan `azure.yaml`.
+- Alur kerja lokal ke cloud mencakup pengujian Agent Inspector, biaya pemanggilan model yang didukung Azure, build kode jarak jauh, pemanggilan yang telah di-deploy, pelacakan cloud, pratinjau deployment, log, dan diagnostik.
+- Panduan evaluasi terpisah membahas pembuatan dan peninjauan dataset/rubrik, konfigurasi evaluasi bernama, pendaftaran aset, dan pemeriksaan hasil. Instruksi evaluasi/dan pengoptimalan yang lebih lama tetap menjadi riwayat migrasi, bukan acuan rilis saat ini.
+- CI Foundry/Panduan CD mencakup instalasi ekstensi runner, deployment terautentikasi, aset evaluasi/akses, dan gerbang kualitas yang eksplisit.
+- Panduan pembersihan membedakan proyek Foundry yang baru dibuat dan yang digunakan ulang. Lokakarya ini menautkan ke latihan GA terpisah tanpa mengganti pengujian khusus sampelnya.
+- Navigasi kursus, tujuan pembelajaran, prasyarat penyiapan, lembar contekan, FAQ, dan panduan belajar mencerminkan alur kerja GA. Terjemahan yang dihasilkan tidak diedit secara manual.
 
-#### Ruang lingkup tinjauan
-- Berdasarkan pengumuman GA, panduan Microsoft Learn yang ditautkan, dan konfigurasi contoh hulu. Tidak dilakukan penyediaan Azure langsung, deployment, invokasi model, atau evaluasi secara live.
-- Bundel GA tidak berarti GA untuk setiap fitur opsional, ekstensi independen, atau SDK, juga tidak mengesahkan contoh untuk produksi.
+#### Cakupan tinjauan
+- Berdasarkan pengumuman GA, panduan Microsoft Learn yang ditautkan, dan konfigurasi sampel upstream. Tidak ada penyediaan Azure langsung, deployment, pemanggilan model, atau evaluasi yang dilakukan.
+- Status GA bundel tidak berarti bahwa setiap fitur opsional, ekstensi independen, atau SDK berstatus GA, dan juga tidak menyatakan bahwa contoh-contohnya siap untuk produksi.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Diperbaiki
 - Memperbaiki navigasi kursus bahasa Inggris, jalur halaman yang dipindahkan, anchor yang hilang, dan referensi eksternal usang, termasuk tautan Bab 2 ke panduan AI produksi.
-- Meninjau panduan terkini terhadap AZD 1.37.2 yang diterbitkan, agen 1.0.0-beta.23, dan evaluasi 1.0.0-beta.2. Mendokumentasikan alur `azd ai eval` terpisah dan migrasi konfigurasi optimasi.
-- Memperbaiki bendera CLI yang tidak didukung, batasan autentikasi, panduan lingkungan/rahasia dalam teks biasa, pembaruan infrastruktur, konfigurasi model, dan contoh pemulihan destruktif.
-- Menyegarkan workshop terhadap contoh AI Agents saat ini, termasuk hooks aktual, input konfigurasi, tes evaluasi, titik masuk red-teaming, dan observabilitas.
-- Memperbaiki klaim implementasi contoh dan memperbaiki masalah terkait aplikasi/infrastruktur/konfigurasi. Materi arsitektur retail dibedakan secara eksplisit dari aplikasi kerja lengkap.
-- Memulihkan matriks bahasa CodeQL, memilih Node.js 24 yang didukung untuk dev container, dan membuat validator setup melaporkan perintah versi yang gagal.
+- Meninjau panduan terkini berdasarkan AZD 1.37.2, agents 1.0.0-beta.23, dan evaluations 1.0.0-beta.2 yang telah dipublikasikan. Mendokumentasikan migrasi konfigurasi `azd ai eval` alur kerja dan pengoptimalan yang terpisah.
+- Memperbaiki flag CLI yang tidak didukung, batas autentikasi, panduan rahasia lingkungan/teks biasa, pembaruan infrastruktur, konfigurasi model, dan contoh pemulihan destruktif.
+- Memperbarui lokakarya berdasarkan sampel AI Agents terkini, termasuk hook aktual, input konfigurasi, pengujian evaluasi, titik masuk red-teaming, dan observabilitas.
+- Memperbaiki klaim tentang implementasi contoh dan membenahi masalah terkait pada aplikasi/infrastruktur/konfigurasi. Materi arsitektur retail secara eksplisit dibedakan dari aplikasi lengkap yang berfungsi.
+- Memulihkan matriks bahasa CodeQL, memilih Node.js 24 yang didukung untuk dev container, dan membuat validator penyiapan melaporkan perintah versi yang gagal.
 
-#### Ditambahkan
-- Pengecek tautan/offline anchor bahasa Inggris saja, tes regresi, dan alur dokumentasi yang juga membangun workshop dalam mode ketat. Terjemahan hasil dan gambar terjemahan dikecualikan.
+#### Menambahkan
+- pemeriksa anchor tautan offline khusus bahasa Inggris/, pengujian regresi, dan alur kerja dokumentasi yang juga membangun lokakarya dalam mode ketat. Terjemahan yang dihasilkan dan gambar terjemahan dikecualikan.
 
-#### Ruang lingkup validasi
-- Pemeriksaan sumber, sintaks, konfigurasi, perilaku lokal, dan tautan jaringan tidak memastikan kemampuan deploy Azure live, kuota, RBAC, ketersediaan model regional, penagihan, kepatuhan keamanan, atau kesiapan produksi.
-- Entri lama di bawah ini adalah catatan sejarah, bukan instruksi perintah atau rilis saat ini.
+#### Cakupan validasi
+- Pemeriksaan sumber, sintaksis, konfigurasi, perilaku lokal, dan tautan jaringan tidak membuktikan bahwa Azure dapat di-deploy secara langsung, ketersediaan kuota, RBAC, ketersediaan model regional, penagihan, kepatuhan keamanan, atau kesiapan produksi.
+- Entri lama di bawah ini adalah catatan historis, bukan instruksi perintah atau rilis terkini.
 
 ### [v3.23.0] - 2026-07-13
 
-#### Penyegaran AZD 1.27.1: Pembaruan Versi Terkini
-**Versi ini memvalidasi ulang kursus terhadap `azd` `1.27.1` (Juli 2026, rilis stabil terbaru) dan ekstensi agen AI preview saat ini `azure.ai.agents` `1.0.0-beta.5`, memperbarui semua banner "divalidasi terhadap" setelah rilis 1.26.0, 1.27.0, dan 1.27.1.**
+#### Pembaruan AZD 1.27.1: Pemutakhiran Versi
+**Versi ini memvalidasi ulang kursus berdasarkan `azd` `1.27.1` (rilis stabil terbaru Juli 2026) dan ekstensi agen AI pratinjau saat ini `azure.ai.agents` `1.0.0-beta.5`, memperbarui semua banner "divalidasi berdasarkan" setelah rilis 1.26.0, 1.27.0, dan 1.27.1.**
 
 #### Diubah
-- **✅ Baseline validasi diperbarui** dari `azd 1.25.6` (Juni 2026) ke `azd 1.27.1` (Juli 2026) di root README, semua README bab, pelajaran dev-container Bab 1 (termasuk contoh versi terkunci), pelajaran custom-templates Bab 4, pelajaran multi-agent Bab 5, dan dokumentasi workshop
-- **🤖 Baseline Bab 2 disegarkan** dari `azd 1.23.12` (Maret 2026) ke `azd 1.27.1` di `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, dan `microsoft-foundry-integration.md`; tanggal catatan validasi diperbarui ke 2026-07-13
-- **🧩 Ekstensi agen AI dinaikkan** dari `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` ke rilis `1.0.0-beta.5` saat ini di README Bab 2 dan `agents.md`
-- **🧪 Contoh validasi workshop** (output `azd version`) diperbarui ke `1.27.1`
+- **✅ Acuan validasi diperbarui** dari `azd 1.25.6` (Juni 2026) menjadi `azd 1.27.1` (Juli 2026) di README root, semua README bab, pelajaran dev-container Bab 1 (termasuk contoh versi yang dikunci), pelajaran templat kustom Bab 4, pelajaran multiagen Bab 5, dan dokumentasi lokakarya
+- **🤖 Acuan Bab 2 diperbarui** dari `azd 1.23.12` (Maret 2026) menjadi `azd 1.27.1` di `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, dan `microsoft-foundry-integration.md`; tanggal catatan validasi diperbarui menjadi 2026-07-13
+- **🧩 Versi ekstensi agen AI dinaikkan** dari `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` menjadi versi terkini `1.0.0-beta.5` di README Bab 2 dan `agents.md`
+- **🧪 Contoh validasi lokakarya** (`azd version` output) diperbarui menjadi `1.27.1`
 
-#### Catatan tentang rilis azd terkait (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Dukungan Go untuk Azure Functions di Flex Consumption, filter langganan per-penyewa `azd config sub-filter`, bundel ekstensi yang mandiri (`azd x pack --bundle`), dan `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Model proyek/agen Azure AI Foundry langsung di `azure.yaml` (init tanpa Bicep/Terraform), dukungan deploy container untuk App Service (`host: appservice` + `language: docker`), `-s/--source` langsung untuk perintah `azd extension`, dan `azd tool uninstall`
-- **1.27.1 (2026-07-09):** Bendera `--no-dependencies` untuk `azd extension install`, model deprecated dikecualikan dari katalog/prompt kuota secara default, dan beberapa perbaikan bug
+#### Catatan tentang rilis azd yang relevan (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Dukungan Go untuk Azure Functions di Flex Consumption, `azd config sub-filter` filter langganan per tenant, bundel ekstensi mandiri (`azd x pack --bundle`), dan `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Proyek Azure AI Foundry model/agen secara langsung di `azure.yaml` (tanpa Bicep/inisialisasi tanpa Terraform), dukungan deployment kontainer untuk App Service (`host: appservice` + `language: docker`), perintah langsung `-s/--source` untuk `azd extension` , dan `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` flag untuk `azd extension install`, model yang tidak digunakan lagi dikecualikan dari katalog/permintaan kuota secara default, serta beberapa perbaikan bug
 
 #### File yang Diperbarui
 - `README.md`
@@ -98,46 +120,46 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.22.0] - 2026-06-16
 
-#### Pengisian Kekurangan Pemula #2: Pembuatan Template, Dev Containers, Pulumi, Azure DevOps, Service Principal, dan Lainnya
-**Versi ini menutup kekurangan tingkat menengah yang tersisa yang diungkap oleh analisis cakupan azd: cara membuat dan menerbitkan template Anda sendiri, lingkungan dev-container/Codespaces yang dapat direproduksi, penyedia infrastruktur Pulumi, panduan CI/CD Azure DevOps, autentikasi service principal, panduan pemilihan host (AKS/Spring Apps), penjelasan `azd restore`/`azd package`, penanganan error hook, dan praktik lingkungan tim/dibagi.**
+#### Menutup Kesenjangan bagi Pemula #2: Penulisan Templat, Dev Container, Pulumi, Azure DevOps, Service Principal, dan Lainnya
+**Versi ini menutup kesenjangan tingkat menengah yang tersisa dan ditemukan melalui analisis cakupan azd: cara menulis dan menerbitkan templat sendiri, lingkungan dev-container/Codespaces yang dapat direproduksi, penyedia infrastruktur Pulumi, panduan CI/CD Azure DevOps, autentikasi service principal, panduan pemilihan host (AKS/Spring Apps), `azd restore`/`azd package` penjelasan, penanganan kesalahan hook, dan praktik lingkungan bersama tim/lingkungan bersama.**
 
 #### Ditambahkan
-- **🧱 Pelajaran Bab 4 baru** `docs/chapter-04-infrastructure/custom-templates.md` — membuat template azd Anda sendiri: struktur yang dibutuhkan (`azure.yaml`, `infra/`, `src/`), bidang `metadata.template`, parameterisasi infrastruktur dengan token sumber daya `uniqueString()` dan tag `azd-env-name`, pengujian lokal dengan `azd init --template <local-path>`, penerbitan ke GitHub, dan pengiriman ke galeri Awesome AZD
-- **📦 Pelajaran Bab 1 baru** `docs/chapter-01-foundation/dev-containers.md` — lingkungan azd yang dapat direproduksi dengan Dev Containers dan GitHub Codespaces: sebuah minimal `.devcontainer/devcontainer.json` menggunakan fitur resmi `ghcr.io/azure/azure-dev/azd`, fitur spesifik bahasa, `docker-in-docker` untuk host container, dan `azd auth login --use-device-code` untuk masuk jarak jauh
-- Bagian **🧩 Pulumi dengan azd** di `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, susunan folder Pulumi, stack yang dipetakan ke lingkungan azd, output/tagging yang dibutuhkan, dan alur kerja `azd up` / `azd down` yang identik
-- Panduan **🎯 Pemilihan host** di `docs/chapter-04-infrastructure/provisioning.md` — perbandingan ramah pemula mengenai `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`, dan `springapp`, dengan panduan kapan memilih AKS atau Azure Spring Apps
-- Panduan **🛠️ CI/CD Azure DevOps** di `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, koneksi layanan dengan federasi identitas beban kerja (OIDC), `azure-dev.yml` yang dihasilkan, dan setup grup variabel
-- **🔑 Service Principal (Pola 4)** ditambahkan di `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, `azd auth login` non-interaktif dengan rahasia klien vs. kredensial federasi/OIDC, kapan menggunakan, dan penyimpanan kredensial yang aman
-- Bagian **🪝 Penanganan error hook** di `docs/chapter-04-infrastructure/deployment-guide.md` — kode keluar dan `set -e`, `continueOnError`, pengujian hook secara terisolasi dengan `azd hooks run`, shell OS-spesifik, dan `--debug`
-- Bagian **👥 Lingkungan Tim / Bersama** di `docs/chapter-03-configuration/configuration.md` — apa yang tinggal di `.azure/`, apa yang harus di gitignore, lingkungan per-developer, `azd env list`/`select`, dan penyediaan nilai lingkungan di CI/CD
-- Penjelasan **🧰 `azd restore` dan perluasan `azd package`** di `resources/cheat-sheet.md` — mengembalikan dependensi dan membangun artefak yang bisa di-deploy tanpa melakukan deployment
+- **🧱 Pelajaran Bab 4 baru** `docs/chapter-04-infrastructure/custom-templates.md` — menulis templat azd sendiri: struktur wajib (`azure.yaml`, `infra/`, `src/`), `metadata.template` kolom `uniqueString()` token sumber daya dan `azd-env-name` tag, pengujian lokal dengan `azd init --template <local-path>`, penerbitan ke GitHub, dan pengajuan ke galeri Awesome AZD
+- **📦 Pelajaran Bab 1 baru** `docs/chapter-01-foundation/dev-containers.md` — lingkungan azd yang dapat direproduksi dengan Dev Containers dan GitHub Codespaces: `.devcontainer/devcontainer.json` minimal menggunakan fitur resmi `ghcr.io/azure/azure-dev/azd` , fitur khusus bahasa, `docker-in-docker` untuk host kontainer, dan `azd auth login --use-device-code` untuk masuk jarak jauh
+- **🧩 Pulumi dengan azd** bagian di `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, tata letak folder Pulumi, stack yang dipetakan ke lingkungan azd, output wajib/pemberian tag, dan alur kerja `azd up` / `azd down` yang identik
+- **🎯 Panduan pemilihan host** di `docs/chapter-04-infrastructure/provisioning.md` — perbandingan yang mudah dipahami pemula antara `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`, dan `springapp`, dengan panduan kapan harus memilih AKS atau Azure Spring Apps
+- **🛠️ Panduan CI Azure DevOps/CD** di `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, koneksi layanan dengan federasi identitas beban kerja (OIDC), `azure-dev.yml`yang dihasilkan, dan penyiapan grup variabel
+- **🔑 Service Principal (Pola 4)** ditambahkan ke `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, autentikasi noninteraktif `azd auth login` dengan rahasia klien vs. kredensial federasi/OIDC, kapan digunakan, dan penyimpanan kredensial yang aman
+- **🪝 Penanganan kesalahan hook** subbagian di `docs/chapter-04-infrastructure/deployment-guide.md` — kode keluar dan `set -e`, `continueOnError`, pengujian hook secara terpisah dengan `azd hooks run`, shell khusus OS, dan `--debug`
+- **👥 Tim / lingkungan bersama** bagian di `docs/chapter-03-configuration/configuration.md` — konten yang ada di `.azure/`, hal yang harus dimasukkan ke gitignore, lingkungan per pengembang, `azd env list`/`select`, dan penyediaan nilai lingkungan di CI/CD
+- **🧰 `azd restore` dan penjelasan yang diperluas `azd package`** dalam `resources/cheat-sheet.md` — memulihkan dependensi dan membangun artefak siap deploy tanpa melakukan deployment
 
 #### Diubah
-- Tabel pelajaran **🧭 Bab 4** diperbarui untuk memasukkan pelajaran baru "Membuat Template Sendiri" (Pelajaran 3)
-- Tabel pelajaran **🧭 Bab 1** diperbarui untuk memasukkan pelajaran baru "Dev Containers & Codespaces" (Pelajaran 5); footer navigasi dihubungkan antara `bring-your-own-app.md` dan `dev-containers.md`
+- **🧭 tabel pelajaran Bab 4** diperbarui untuk menyertakan pelajaran baru "Membuat Template Sendiri" (Pelajaran 3)
+- **🧭 tabel pelajaran Bab 1** diperbarui untuk menyertakan pelajaran baru "Dev Containers & Codespaces" (Pelajaran 5); footer navigasi dihubungkan antara `bring-your-own-app.md` dan `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Pengisian Kekurangan Pemula: Pelajaran Multi-Agent Praktis, "Bawa Aplikasi Anda Sendiri," Terraform, dan Panduan CI/CD
-**Versi ini menutup kekurangan terbesar untuk panduan pemula lengkap dengan menambahkan dua pelajaran praktis baru (panduan multi-agent yang dapat di-deploy dan menambahkan azd ke aplikasi yang ada), pengantar hook yang ramah pemula, bagian Terraform-dengan-azd, panduan langkah-demi-langkah pipeline GitHub Actions, penjelasan ekstensi preview baru, dan daftar periksa verifikasi deployment yang eksplisit.**
+#### Pelajaran Praktis untuk Mengisi Kesenjangan Pemula: Pelajaran Multi-Agen Langsung, "Gunakan Aplikasi Anda Sendiri," Terraform, dan/Tutorial CI/CD
+**Versi ini menutup kesenjangan terbesar dalam panduan lengkap bagi pemula dengan menambahkan dua pelajaran langsung yang baru (tutorial multi-agen siap deploy dan menambahkan azd ke aplikasi yang sudah ada), pengenalan hooks yang ramah pemula, bagian Terraform dengan azd, tutorial pipeline GitHub Actions langkah demi langkah, penjelasan tentang ekstensi pratinjau baru, serta daftar periksa verifikasi deployment yang eksplisit.**
 
 #### Ditambahkan
-- **🤝 Pelajaran Bab 5 baru** `docs/chapter-05-multi-agent/multi-agent-basics.md` — panduan dua agen yang sepenuhnya praktis dan dapat di-deploy (orchestrator + spesialis) menggunakan template nyata (`contoso-creative-writer`), mencakup kapan menggunakan multi-agent, alur `azd up`, memahami sumber daya yang dideploy, pelacakan lintas agen, kustomisasi, dan pembersihan
-- **📦 Pelajaran Bab 1 baru** `docs/chapter-01-foundation/bring-your-own-app.md` — cara menambahkan azd ke proyek yang ada dengan `azd init` ("gunakan kode di direktori saat ini"), memahami `azure.yaml` dan `infra/`, `azd infra generate`, deteksi host, dan deployment dengan `azd up`
-- Bagian **🌐 Terraform dengan azd** ditambahkan ke `docs/chapter-04-infrastructure/provisioning.md` — konfigurasi `infra.provider: terraform`, susunan folder `.tf`, output `AZURE_*` dan tagging `azd-env-name` yang dibutuhkan, serta alur kerja `azd up` / `azd down` yang identik (menutup kekurangan di mana dukungan Terraform diklaim tetapi hanya menunjukkan Bicep)
-- **⚙️ Panduan langkah demi langkah GitHub Actions** di `docs/chapter-08-production/production-ai-practices.md` — dari repo GitHub ke deploy otomatis: `azd pipeline config`, kredensial federasi OIDC (tanpa rahasia tersimpan), `azure-dev.yml` yang dihasilkan, dan panduan rahasia-vs-variabel
-- **🪝 Pengantar Pemula "Baru dengan hooks?"** di `docs/chapter-04-infrastructure/deployment-guide.md` — apa itu hook, tabel hook-stage, hook pertama minimal, dan menjalankan hook secara manual dengan `azd hooks run`
-- **✅ Daftar periksa "Verifikasi Deploy Anda"** ditambahkan ke Langkah 5 dari `docs/chapter-01-foundation/first-project.md` — tes asap, pemeriksaan endpoint kesehatan, dan kriteria keberhasilan eksplisit
-- **🧩 Penjelasan untuk ekstensi preview baru** `azure.ai.skills` dan `azure.ai.connections` (apa itu dan kapan menggunakannya) di `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Pelajaran baru Bab 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — tutorial langsung yang sepenuhnya siap deploy dengan dua agen (orkestrator + spesialis) menggunakan template nyata (`contoso-creative-writer`), membahas kapan sebaiknya menggunakan multi-agen, `azd up` alur kerja, memahami sumber daya yang di-deploy, pelacakan lintas agen, kustomisasi, dan pembersihan
+- **📦 Pelajaran baru Bab 1** `docs/chapter-01-foundation/bring-your-own-app.md` — cara menambahkan azd ke proyek yang sudah ada dengan `azd init` ("gunakan kode di direktori saat ini"), memahami `azure.yaml` dan `infra/`, `azd infra generate`, deteksi host, serta melakukan deployment dengan `azd up`
+- **🌐 Bagian Terraform dengan azd** ditambahkan ke `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfigurasi, `.tf` tata letak folder, `AZURE_*` output wajib dan `azd-env-name` pemberian tag, serta `azd up` / `azd down` alur kerja (menutup kesenjangan ketika dukungan Terraform diklaim, tetapi yang ditampilkan hanya Bicep)
+- **⚙️ Tutorial GitHub Actions langkah demi langkah** di `docs/chapter-08-production/production-ai-practices.md` — dari repo GitHub hingga deployment otomatis: `azd pipeline config`, kredensial federasi OIDC (tanpa rahasia tersimpan), yang dihasilkan `azure-dev.yml`, serta panduan rahasia vs variabel
+- **🪝 Pengenalan pemula "Baru mengenal hooks?"** di `docs/chapter-04-infrastructure/deployment-guide.md` — apa itu hook, tabel tahap hook, hook pertama yang sederhana, dan menjalankan hooks secara manual dengan `azd hooks run`
+- **✅ "Daftar periksa "Verifikasi Deployment Anda"** ditambahkan ke Langkah 5 dari `docs/chapter-01-foundation/first-project.md` — uji asap, pemeriksaan endpoint kesehatan, dan kriteria keberhasilan yang eksplisit
+- **🧩 Penjelasan untuk ekstensi pratinjau baru** `azure.ai.skills` dan `azure.ai.connections` (apa itu ekstensi tersebut dan kapan menggunakannya) di `docs/chapter-08-production/production-ai-practices.md`
 
 #### Diubah
-- **🧭 Tabel pelajaran Bab 5** diperbaiki: `multi-agent-basics.md` sekarang adalah Pelajaran 1 (satu-satunya pelajaran penuh langsung praktik), dengan pelabelan jujur bahwa Pelajaran 2 berada di Bab 6 dan skenario Retail adalah cetak biru arsitektur, bukan template satu perintah
-- **🧭 Tabel pelajaran Bab 1** sekarang mencakup pelajaran baru "Bawa Aplikasi Anda Sendiri" (Pelajaran 4)
-- **🔗 Footer navigasi** diperbarui: `first-project.md` sekarang terhubung maju ke `bring-your-own-app.md`
+- **🧭 tabel pelajaran Bab 5** dikoreksi: `multi-agent-basics.md` sekarang menjadi Pelajaran 1 (satu-satunya pelajaran yang sepenuhnya langsung), dengan keterangan yang akurat bahwa Pelajaran 2 ada di Bab 6 dan skenario Retail adalah cetak biru arsitektur, bukan template sekali perintah
+- **🧭 tabel pelajaran Bab 1** kini menyertakan pelajaran baru "Gunakan Aplikasi Anda Sendiri" (Pelajaran 4)
+- **🔗 Footer navigasi** diperbarui: `first-project.md` sekarang menautkan ke depan menuju `bring-your-own-app.md`
 
 #### Diperbaiki
-- **🧱 Menutup celah Terraform "diklaim tetapi hilang"** — kursus sebelumnya merujuk dukungan Terraform tanpa menunjukkannya
-- **🔀 Memperbaiki tautan silang Bab 5 yang menyesatkan** yang menyiratkan implementasi multi-agent penuh padahal hanya ada cetak biru arsitektur
+- **🧱 Menutup kesenjangan Terraform yang "diklaim tetapi tidak ada"** — kursus sebelumnya menyebut dukungan Terraform tanpa menunjukkannya
+- **🔀 Memperbaiki tautan silang Bab 5 yang menyesatkan** yang menyiratkan bahwa implementasi multi-agen lengkap telah tersedia, padahal yang ada hanya cetak biru arsitektur
 
 #### File yang Diperbarui
 - `changelog.md`
@@ -154,28 +176,28 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.20.0] - 2026-06-16
 
-#### Penyegaran AZD 1.25.6, Perintah Lengkap Siklus Hidup Agen & Rebranding Aspire
-**Versi ini memvalidasi ulang kursus terhadap `azd` `1.25.6` (Juni 2026) dan ekstensi `azure.ai.agents` `0.1.40-preview`, memperluas panduan AI dari "membuat kerangka agen" menjadi siklus hidup agen lengkap (tes → evaluasi → optimasi → inspeksi → hapus), menampilkan ekstensi preview baru `azure.ai.skills` dan `azure.ai.connections`, serta mencatat rebranding produk ".NET Aspire" → "Aspire".**
+#### Pembaruan AZD 1.25.6, Perintah Siklus Hidup Agen Lengkap & Rebranding Aspire
+**Versi ini memvalidasi ulang kursus berdasarkan `azd` `1.25.6` (Juni 2026) serta `azure.ai.agents` `0.1.40-preview` ekstensi, memperluas panduan AI dari "membuat kerangka agen" menjadi siklus hidup agen yang lengkap (uji → evaluasi → optimalkan → periksa → hapus), menyoroti ekstensi pratinjau baru `azure.ai.skills` dan `azure.ai.connections` serta mencatat perubahan nama produk dari ".NET Aspire" menjadi "Aspire".**
 
 #### Ditambahkan
-- **🔁 Cakupan lengkap siklus hidup agen** untuk pemula dan insinyur AI di seluruh dokumen:
-  - `docs/chapter-01-foundation/azd-basics.md` — Tabel Siklus Hidup (membuat kerangka → tes → ukur → tingkatkan → inspeksi → bersih-bersih) ditambahkan ke bagian Ekstensi dan Perintah AI
-  - `docs/chapter-08-production/production-ai-practices.md` — Bagian baru "Mengelola Siklus Hidup Agen" mencakup `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, dan `delete --force`
+- **🔁 Cakupan siklus hidup agen lengkap** untuk pemula dan insinyur AI di seluruh dokumen:
+  - `docs/chapter-01-foundation/azd-basics.md` — Tabel siklus hidup (buat kerangka → uji → ukur → tingkatkan → periksa → bersihkan) ditambahkan ke bagian Ekstensi dan Perintah AI
+  - `docs/chapter-08-production/production-ai-practices.md` — Bagian baru "Mengelola Siklus Hidup Agen" yang membahas `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, dan `delete --force`
   - `resources/cheat-sheet.md` — Perintah Agen AI diperluas dengan `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, dan `delete --force`
-- **🧩 Ekstensi preview baru** didokumentasikan: `azure.ai.skills` (kemampuan agen yang dapat digunakan ulang) dan `azure.ai.connections` (koneksi Foundry) ditambahkan ke tabel ekstensi dan lembar contekan
-- **⏱️ Panduan waktu respons** — contoh `azd ai agent invoke` sekarang mencetak total latensi dan waktu-ke-byte-pertama
-- **📌 Banner versi** di README root menunjuk pelajar ke `azd version` dan `azd upgrade`
+- **🧩 Ekstensi pratinjau baru** didokumentasikan: `azure.ai.skills` (keahlian agen yang dapat digunakan kembali) dan `azure.ai.connections` (koneksi Foundry) ditambahkan ke tabel ekstensi dan contekan
+- **⏱️ Panduan waktu respons** — `azd ai agent invoke` contoh kini mencatat bahwa perintah ini mencetak latensi total dan waktu hingga byte pertama
+- **📌 Banner versi** di README root yang mengarahkan pelajar ke `azd version` dan `azd upgrade`
 
 #### Diubah
-- **✅ Baseline validasi diperbarui** dari `azd 1.23.12` (Maret 2026) ke `azd 1.25.6` (Juni 2026) di semua README bab dan dokumen workshop
-- **🤖 Catatan ekstensi Bab 2** diperbarui dari `azure.ai.agents` `0.1.18-preview` ke `0.1.40-preview`
-- **🧪 Contoh validasi workshop** (output `azd version`) diperbarui ke `1.25.6`
-- **🧭 README "Apa yang Baru di azd Hari Ini"** diperbarui untuk menyoroti siklus hidup agen end-to-end, ekstensi AI baru, dan perbaikan kualitas hidup terbaru (`azd init` idempoten, penghapusan token usang `azd auth login`, prompt jalankan pertama `azd tool`)
-- **📖 agents.md Bab 2 (Opsi 4)** sekarang mengarahkan pelajar ke perintah siklus hidup pasca-deploy dibandingkan berhenti di `azd up`
+- **✅ Dasar validasi diperbarui** dari `azd 1.23.12` (Maret 2026) menjadi `azd 1.25.6` (Juni 2026) di semua README bab dan dokumen lokakarya
+- **🤖 Catatan ekstensi Bab 2** diperbarui dari `azure.ai.agents` `0.1.18-preview` menjadi `0.1.40-preview`
+- **🧪 Contoh validasi lokakarya** (`azd version` output) diperbarui menjadi `1.25.6`
+- **🧭 README "Yang Baru di azd Saat Ini"** diperbarui untuk menyoroti siklus hidup agen dari awal hingga akhir, ekstensi AI baru, dan perbaikan kemudahan penggunaan terkini (`azd init` idempotensi, `azd auth login` penghapusan token usang, `azd tool` prompt saat penggunaan pertama)
+- **📖 agents.md Bab 2 (Opsi 4)** kini mengarahkan pelajar ke perintah siklus hidup setelah deployment, alih-alih berhenti di `azd up`
 
 #### Diperbaiki
-- **🏷️ Penamaan produk** — menambahkan catatan rebranding Aspire (".NET Aspire" sekarang cukup "Aspire"); dukungan Aspire di azd tidak berubah
-- **🔎 Validasi rilis langsung** dikonfirmasi terhadap feed rilis Azure Developer CLI: CLI stabil `1.25.6` (2026-06-12) dan `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷️ Penamaan produk** — menambahkan catatan rebranding Aspire (".NET Aspire" kini cukup disebut "Aspire"); dukungan azd untuk Aspire tidak berubah
+- **🔎 Validasi rilis langsung** dikonfirmasi berdasarkan feed rilis Azure Developer CLI: CLI stabil `1.25.6` (2026-06-12) dan `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### File yang Diperbarui
 - `README.md`
@@ -199,23 +221,23 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.19.1] - 2026-03-27
 
-#### Klarifikasi onboarding pemula, validasi setup & pembersihan perintah AZD terakhir
-**Versi ini menindaklanjuti sweep validasi AZD 1.23 dengan pass dokumentasi berfokus pada pemula: mengklarifikasi panduan otentikasi AZD-pertama, menambahkan skrip validasi setup lokal, memverifikasi perintah utama terhadap AZD CLI langsung, dan menghapus referensi perintah sumber Inggris usang terakhir di luar changelog.**
+#### Klarifikasi Orientasi Pemula, Validasi Penyiapan & Pembersihan Akhir Perintah AZD
+**Versi ini menindaklanjuti pemeriksaan validasi AZD 1.23 dengan pembaruan dokumentasi yang berfokus pada pemula: memperjelas panduan autentikasi yang mengutamakan AZD, menambahkan skrip validasi penyiapan lokal, memverifikasi perintah utama berdasarkan AZD CLI langsung, dan menghapus referensi perintah sumber berbahasa Inggris yang sudah usang dan masih tersisa di luar changelog.**
 
 #### Ditambahkan
-- **🧪 Skrip validasi setup pemula** dengan `validate-setup.ps1` dan `validate-setup.sh` agar pelajar dapat memastikan alat yang diperlukan sebelum memulai Bab 1
-- **✅ Langkah validasi setup di awal** di README root dan README Bab 1 agar prasyarat yang hilang tertangkap sebelum `azd up`
+- **🧪 Skrip validasi penyiapan pemula** dengan `validate-setup.ps1` dan `validate-setup.sh` agar pelajar dapat memastikan alat yang diperlukan sebelum memulai Bab 1
+- **✅ Langkah validasi penyiapan di awal** di README root dan README Bab 1 agar prasyarat yang belum terpenuhi diketahui sebelum `azd up`
 
 #### Diubah
-- **🔐 Panduan otentikasi pemula** sekarang secara konsisten memperlakukan `azd auth login` sebagai jalur utama untuk alur AZD, dengan `az login` disebut sebagai opsional kecuali perintah Azure CLI digunakan langsung
-- **📚 Alur onboarding Bab 1** sekarang mengarahkan pelajar untuk memvalidasi setup lokal sebelum instalasi, otentikasi, dan langkah deploy pertama
-- **🛠️ Pesan validator** sekarang dengan jelas memisahkan persyaratan blocking dari peringatan Azure CLI opsional untuk jalur pemula yang hanya AZD
-- **📖 Konfigurasi, pemecahan masalah, dan dokumen contoh** sekarang membedakan antara otentikasi AZD yang diperlukan dan sign-in Azure CLI opsional di mana sebelumnya keduanya disajikan tanpa konteks
+- **🔐 Panduan autentikasi pemula** kini secara konsisten menjadikan `azd auth login` sebagai jalur utama untuk alur kerja AZD, dengan `az login` disebut sebagai pilihan opsional kecuali jika perintah Azure CLI digunakan secara langsung
+- **📚 Alur orientasi Bab 1** kini mengarahkan pelajar untuk memvalidasi penyiapan lokal sebelum langkah instalasi, autentikasi, dan deployment pertama
+- **🛠️ Pesan validator** kini memisahkan dengan jelas persyaratan wajib dari peringatan Azure CLI opsional untuk jalur pemula khusus AZD
+- **📖 Dokumen konfigurasi, pemecahan masalah, dan contoh** kini membedakan autentikasi AZD yang wajib dari proses masuk Azure CLI yang opsional, jika sebelumnya keduanya disajikan tanpa konteks
 
 #### Diperbaiki
-- **📋 Referensi perintah sumber Inggris yang tersisa** diperbarui ke bentuk AZD saat ini, termasuk `azd config show` di lembar contekan dan `azd monitor --overview` di mana panduan overview Portal Azure dimaksudkan
-- **🧭 Klaim pemula di Bab 1** dilunakkan untuk menghindari janji berlebihan perilaku tanpa kesalahan atau rollback dijamin di semua template dan sumber daya Azure
-- **🔎 Validasi CLI langsung** dikonfirmasi dukungan saat ini untuk `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, dan `azd down --force --purge`
+- **📋 Referensi perintah sumber berbahasa Inggris yang tersisa** diperbarui ke bentuk AZD terkini, termasuk `azd config show` di contekan dan `azd monitor --overview` ketika yang dimaksud adalah panduan ikhtisar Azure Portal
+- **🧭 Klaim untuk pemula di Bab 1** diperlunak agar tidak menjanjikan secara berlebihan bahwa semua template dan sumber daya Azure pasti bebas kesalahan atau mendukung rollback
+- **🔎 Validasi CLI langsung** mengonfirmasi dukungan terkini untuk `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, dan `azd down --force --purge`
 
 #### File yang Diperbarui
 - `README.md`
@@ -236,38 +258,38 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.19.0] - 2026-03-26
 
-#### Validasi AZD 1.23.12, Perluasan Lingkungan Workshop & Penyegaran Model AI
-**Versi ini melakukan sweep validasi dokumentasi terhadap `azd` `1.23.12`, memperbarui contoh perintah AZD yang usang, menyegarkan panduan model AI ke default saat ini, dan memperluas instruksi workshop melampaui GitHub Codespaces untuk juga mendukung dev container dan clone lokal.**
+#### Validasi AZD 1.23.12, Perluasan Lingkungan Lokakarya & Pembaruan Model AI
+**Versi ini melakukan pemeriksaan validasi dokumentasi berdasarkan `azd` `1.23.12`, memperbarui contoh perintah AZD yang sudah usang, menyegarkan panduan model AI agar sesuai dengan pengaturan default terkini, dan memperluas instruksi lokakarya agar tidak hanya mendukung GitHub Codespaces, tetapi juga dev container dan kloning lokal.**
 
 #### Ditambahkan
-- **✅ Catatan validasi di seluruh bab inti dan dokumen workshop** agar baseline AZD yang diuji menjadi eksplisit bagi pelajar yang menggunakan build CLI baru atau lama
-- **⏱️ Panduan timeout deploy** untuk deploy aplikasi AI yang berjalan lama menggunakan `azd deploy --timeout 1800`
-- **🔎 Langkah inspeksi ekstensi** dengan `azd extension show azure.ai.agents` dalam dokumen alur kerja AI
-- **🌐 Panduan lingkungan workshop yang lebih luas** mencakup GitHub Codespaces, dev container, dan clone lokal dengan MkDocs
+- **✅ Catatan validasi di seluruh bab inti dan dokumen lokakarya** untuk memperjelas dasar AZD yang telah diuji bagi pelajar yang menggunakan versi CLI lebih baru atau lebih lama
+- **⏱️ Panduan batas waktu deployment** untuk deployment aplikasi AI yang berjalan lama dengan `azd deploy --timeout 1800`
+- **🔎 Langkah pemeriksaan ekstensi** dengan `azd extension show azure.ai.agents` di dokumen alur kerja AI
+- **🌐 Panduan lingkungan lokakarya yang lebih luas** yang mencakup GitHub Codespaces, dev container, dan kloning lokal dengan MkDocs
 
 #### Diubah
-- **📚 README pengantar bab** sekarang secara konsisten mencatat validasi terhadap `azd 1.23.12` di bagian fondasi, konfigurasi, infrastruktur, multi-agen, pra-deploy, pemecahan masalah, dan produksi
-- **🛠️ Referensi perintah AZD** diperbarui ke bentuk saat ini di seluruh dokumen:
+- **📚 README pengantar bab** kini secara konsisten mencatat validasi berdasarkan `azd 1.23.12` di seluruh bagian fondasi, konfigurasi, infrastruktur, multi-agen, pradeployment, pemecahan masalah, dan produksi
+- **🛠️ Referensi perintah AZD** diperbarui ke bentuk terkini di seluruh dokumen:
   - `azd config list` → `azd config show`
-  - `azd env show` → `azd env list` atau `azd env get-value(s)` tergantung konteks
+  - `azd env show` → `azd env list` atau `azd env get-value(s)` bergantung pada konteks
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` dimana overview Application Insights dimaksudkan
-- **🧪 Contoh provision preview** disederhanakan ke penggunaan yang didukung saat ini seperti `azd provision --preview` dan `azd provision --preview -e production`
-- **🧭 Alur workshop** diperbarui agar pelajar dapat menyelesaikan lab di Codespaces, dev container, atau clone lokal bukan hanya asumsi eksekusi di Codespaces
-- **🔐 Panduan otentikasi** sekarang lebih memilih `azd auth login` untuk alur kerja AZD, dengan `az login` sebagai opsional ketika perintah Azure CLI digunakan langsung
+  - `azd monitor` → `azd monitor --overview` ketika yang dimaksud adalah ikhtisar Application Insights
+- **🧪 Contoh penyediaan pratinjau** disederhanakan agar menggunakan sintaks terkini yang didukung, seperti `azd provision --preview` dan `azd provision --preview -e production`
+- **🧭 Alur lokakarya** diperbarui agar pelajar dapat menyelesaikan lab di Codespaces, dev container, atau kloning lokal, alih-alih menganggap eksekusi hanya dilakukan di Codespaces
+- **🔐 Panduan autentikasi** kini mengutamakan `azd auth login` untuk alur kerja AZD, dengan `az login` ditempatkan sebagai opsional jika perintah Azure CLI digunakan secara langsung
 
 #### Diperbaiki
-- **🪟 Perintah instalasi Windows** dinormalisasi ke casing paket `winget` saat ini di panduan instalasi
-- **🐧 Panduan instalasi Linux** diperbaiki untuk menghindari instruksi manajer paket distro-spesifik `azd` yang tidak didukung dan sebagai gantinya menunjuk ke aset rilis yang sesuai
-- **📦 Contoh model AI** diperbarui dari default lama seperti `gpt-35-turbo` dan `text-embedding-ada-002` ke contoh saat ini seperti `gpt-4.1-mini`, `gpt-4.1`, dan `text-embedding-3-large`
-- **📋 Cuplikan deploy dan diagnostik** diperbaiki menggunakan perintah status dan lingkungan saat ini dalam log, skrip, dan langkah pemecahan masalah
-- **⚙️ Panduan GitHub Actions** diperbarui dari `Azure/setup-azd@v1.0.0` ke `Azure/setup-azd@v2`
-- **🤖 Panduan persetujuan MCP/Copilot** diperbarui dari `azd mcp consent` ke `azd copilot consent list`
+- **🪟 Perintah instalasi Windows** diseragamkan mengikuti kapitalisasi paket `winget` terkini dalam panduan instalasi
+- **🐧 Panduan instalasi Linux** dikoreksi agar tidak memberikan instruksi pengelola paket khusus distro yang tidak didukung, dan sebagai gantinya merujuk ke aset rilis bila sesuai `azd` instruksi pengelola paket
+- **📦 Contoh model AI** diperbarui dari default lama seperti `gpt-35-turbo` dan `text-embedding-ada-002` menjadi contoh terkini seperti `gpt-4.1-mini`, `gpt-4.1`, dan `text-embedding-3-large`
+- **📋 Cuplikan deployment dan diagnostik** diperbaiki agar menggunakan perintah lingkungan dan status terkini di log, skrip, dan langkah pemecahan masalah
+- **⚙️ Panduan GitHub Actions** diperbarui dari `Azure/setup-azd@v1.0.0` menjadi `Azure/setup-azd@v2`
+- **🤖 Panduan persetujuan MCP/Copilot** diperbarui dari `azd mcp consent` menjadi `azd copilot consent list`
 
-#### Ditingkatkan
-- **🧠 Panduan bab AI** sekarang lebih baik menjelaskan perilaku preview-sensitif `azd ai`, login tenant-spesifik, penggunaan ekstensi saat ini, dan rekomendasi deploy model terbaru
-- **🧪 Instruksi workshop** sekarang menggunakan contoh versi yang lebih realistis dan bahasa setup lingkungan yang lebih jelas untuk lab praktis
-- **📈 Dokumen produksi dan pemecahan masalah** sekarang lebih selaras dengan contoh monitoring, fallback model, dan tier biaya saat ini
+#### Disempurnakan
+- **🧠 Panduan bab AI** kini menjelaskan dengan lebih baik perilaku `azd ai` yang peka terhadap pratinjau, login khusus tenant, penggunaan ekstensi terkini, dan rekomendasi deployment model yang diperbarui
+- **🧪 Instruksi lokakarya** kini menggunakan contoh versi yang lebih realistis dan bahasa penyiapan lingkungan yang lebih jelas untuk lab praktik
+- **📈 Dokumentasi produksi dan pemecahan masalah** kini lebih selaras dengan contoh pemantauan terkini, model fallback, dan tingkatan biaya
 
 #### File yang Diperbarui
 - `docs/chapter-01-foundation/README.md`
@@ -302,44 +324,44 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.18.0] - 2026-03-16
 
-#### Perintah AI CLI AZD, Validasi Konten & Perluasan Template
-**Versi ini menambahkan cakupan perintah `azd ai`, `azd extension`, dan `azd mcp` di semua bab terkait AI, memperbaiki tautan rusak dan kode usang di agents.md, memperbarui cheat sheet, dan memperbarui bagian Template Contoh dengan deskripsi yang tervalidasi serta template Azure AI AZD baru.**
+#### Perintah AZD AI CLI, Validasi Konten & Ekspansi Template
+**Versi ini menambahkan `azd ai`, `azd extension`, dan `azd mcp` cakupan perintah di semua bab terkait AI, memperbaiki tautan rusak dan kode usang di agents.md, memperbarui lembar contekan, serta merombak bagian Example Templates dengan deskripsi tervalidasi dan template Azure AI AZD baru.**
 
 #### Ditambahkan
-- **🤖 Cakupan AZD AI CLI** di 7 file (sebelumnya hanya di Bab 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Bagian baru "Ekstensi dan Perintah AI" memperkenalkan `azd extension`, `azd ai agent init`, dan `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Opsi 4: `azd ai agent init` dengan tabel perbandingan (template vs pendekatan manifest)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Subbagian "Ekstensi AZD untuk Foundry" dan "Penerapan Agent-Pertama"
-  - `docs/chapter-05-multi-agent/README.md` — Mulai Cepat sekarang menunjukkan jalur penerapan berbasis template dan manifest
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Bagian Deploy sekarang mencakup opsi `azd ai agent init`
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Subbagian "Perintah Ekstensi AZD AI untuk Diagnostik"
-  - `resources/cheat-sheet.md` — Bagian baru "Perintah AI & Ekstensi" dengan `azd extension`, `azd ai agent init`, `azd mcp`, dan `azd infra generate`
-- **📦 Template contoh AZD AI baru** dalam `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — Chat RAG .NET dengan Blazor WebAssembly, Semantic Kernel, dan dukungan chat suara
-  - **azure-search-openai-demo-java** — Chat RAG Java menggunakan Langchain4J dengan opsi penerapan ACA/AKS
-  - **contoso-creative-writer** — Aplikasi penulisan kreatif multi-agent menggunakan Azure AI Agent Service, Bing Grounding, dan Prompty
-  - **serverless-chat-langchainjs** — RAG serverless menggunakan Azure Functions + LangChain.js + Cosmos DB dengan dukungan pengembangan lokal Ollama
-  - **chat-with-your-data-solution-accelerator** — Akselerator RAG perusahaan dengan portal admin, integrasi Teams, dan opsi PostgreSQL/Cosmos DB
-  - **azure-ai-travel-agents** — Aplikasi referensi orkestrasi MCP multi-agent dengan server di .NET, Python, Java, dan TypeScript
-  - **azd-ai-starter** — Template starter Bicep infrastruktur Azure AI minimalis
-  - **🔗 Tautan Galeri AZD AI Keren** — Referensi ke [galeri AI awesome-azd](https://azure.github.io/awesome-azd/?tags=ai) (lebih dari 80 template)
+- **🤖 Cakupan AZD AI CLI** di 7 file (sebelumnya hanya ada di Bab 8):
+  - `docs/chapter-01-foundation/azd-basics.md` — Bagian baru "Extensions and AI Commands" yang memperkenalkan `azd extension`, `azd ai agent init`, dan `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Opsi 4: `azd ai agent init` dengan tabel perbandingan (pendekatan template vs manifest)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Subbagian "AZD Extensions for Foundry" dan "Agent-First Deployment"
+  - `docs/chapter-05-multi-agent/README.md` — Quick Start kini menampilkan jalur deployment berbasis template dan manifest
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Bagian Deploy kini mencakup opsi `azd ai agent init` — Subbagian "AZD AI Extension Commands for Diagnostics"
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Bagian baru "AI & Extensions Commands" dengan
+  - `resources/cheat-sheet.md` — Bagian baru "AI & Extensions Commands" dengan `azd extension`, `azd ai agent init`, `azd mcp`, dan `azd infra generate`
+- **📦 Template contoh AZD AI baru** di `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — Chat RAG .NET dengan Blazor WebAssembly, Semantic Kernel, dan dukungan obrolan suara
+  - **azure-search-openai-demo-java** — Chat RAG Java menggunakan Langchain4J dengan ACA/opsi deployment AKS
+  - **contoso-creative-writer** — Aplikasi penulisan kreatif multiagen menggunakan Azure AI Agent Service, Bing Grounding, dan Prompty
+  - **serverless-chat-langchainjs** — RAG tanpa server menggunakan Azure Functions + LangChain.js + Cosmos DB dengan dukungan pengembangan lokal Ollama
+  - **chat-with-your-data-solution-accelerator** — Akselerator RAG enterprise dengan portal admin, integrasi Teams, dan PostgreSQL/opsi Cosmos DB
+  - **azure-ai-travel-agents** — Aplikasi referensi orkestrasi MCP multiagen dengan server di .NET, Python, Java, dan TypeScript
+  - **azd-ai-starter** — Template awal Bicep infrastruktur Azure AI minimal
+  - **🔗 Tautan galeri Awesome AZD AI** — Referensi ke [galeri awesome-azd AI](https://azure.github.io/awesome-azd/?tags=ai) (80+ template)
 
 #### Diperbaiki
-- **🔗 Navigasi agents.md**: Tautan Sebelumnya/Berikutnya kini sesuai dengan urutan pelajaran README Bab 2 (Integrasi Microsoft Foundry → Agents → Penerapan Model AI)
-- **🔗 Tautan rusak agents.md**: `production-ai-practices.md` dikoreksi menjadi `../chapter-08-production/production-ai-practices.md` (3 kejadian)
-- **📦 Kode usang agents.md**: Mengganti `opencensus` dengan `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 API tidak valid agents.md**: Memindahkan `max_tokens` dari `create_agent()` ke `create_run()` sebagai `max_completion_tokens`
-- **🔢 Penghitungan token agents.md**: Mengganti estimasi kasar `len//4` dengan `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Memperbaiki layanan dari "Cognitive Search + App Service" menjadi "Azure AI Search + Azure Container Apps" (host default berubah Oktober 2024)
-- **contoso-chat**: Memperbarui deskripsi untuk merujuk Azure AI Foundry + Prompty, sesuai judul dan tumpukan teknologi repositori sebenarnya
+- **🔗 Navigasi agents.md**: Tautan Sebelumnya/dan Berikutnya kini sesuai dengan urutan pelajaran README Bab 2 (Integrasi Microsoft Foundry → Agen → Deployment Model AI)
+- **🔗 Tautan agents.md yang rusak**: `production-ai-practices.md` diperbaiki menjadi `../chapter-08-production/production-ai-practices.md` (3 kemunculan)
+- **📦 Kode usang di agents.md**: Diganti `opencensus` dengan `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 API agents.md yang tidak valid**: Dipindahkan `max_tokens` dari `create_agent()` ke `create_run()` sebagai `max_completion_tokens`
+- **🔢 Penghitungan token agents.md**: Mengganti perkiraan kasar `len//4` dengan `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Layanan diperbaiki dari "Cognitive Search + App Service" menjadi "Azure AI Search + Azure Container Apps" (host default diubah pada Okt 2024)
+- **contoso-chat**: Deskripsi diperbarui agar merujuk ke Azure AI Foundry + Prompty, sesuai dengan judul dan tumpukan teknologi repositori yang sebenarnya
 
 #### Dihapus
-- **ai-document-processing**: Menghapus referensi template yang tidak berfungsi (repositori tidak dapat diakses publik sebagai template AZD)
+- **ai-document-processing**: Referensi template yang tidak berfungsi dihapus (repositori tidak dapat diakses publik sebagai template AZD)
 
-#### Ditingkatkan
-- **📝 Latihan agents.md**: Latihan 1 sekarang menampilkan output yang diharapkan dan langkah `azd monitor`; Latihan 2 mencakup kode registrasi `FunctionTool` lengkap; Latihan 3 menggantikan panduan samar dengan perintah `prepdocs.py` yang konkret
-- **📚 Sumber daya agents.md**: Memperbarui tautan dokumentasi ke dokumen layanan Azure AI Agent dan panduan cepat saat ini
-- **📋 Tabel Langkah Berikutnya agents.md**: Menambahkan tautan Lab Workshop AI untuk cakupan bab lengkap
+#### Disempurnakan
+- **📝 Latihan agents.md**: Latihan 1 kini menampilkan keluaran yang diharapkan dan langkah `azd monitor` ; Latihan 2 menyertakan kode pendaftaran lengkap; Latihan 3 mengganti panduan yang samar dengan perintah `FunctionTool` yang konkret `prepdocs.py` perintah
+- **📚 Sumber daya agents.md**: Tautan dokumentasi diperbarui ke dokumen dan panduan mulai cepat Azure AI Agent Service terkini
+- **📋 Tabel Langkah Berikutnya agents.md**: Tautan AI Workshop Lab ditambahkan untuk mencakup seluruh bab
 
 #### File yang Diperbarui
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -354,22 +376,22 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 
 ### [v3.17.0] - 2026-02-05
 
-#### Peningkatan Navigasi Kursus
-**Versi ini meningkatkan navigasi bab README.md dengan format tabel yang lebih baik.**
+#### Penyempurnaan Navigasi Kursus
+**Versi ini menyempurnakan navigasi bab README.md dengan format tabel yang ditingkatkan.**
 
 #### Diubah
-- **Tabel Peta Kursus**: Ditingkatkan dengan tautan pelajaran langsung, perkiraan durasi, dan peringkat kompleksitas
-- **Pembersihan Folder**: Menghapus folder lama yang redundan (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Validasi Tautan**: Semua lebih dari 21 tautan internal dalam tabel Peta Kursus diverifikasi
+- **Tabel Peta Kursus**: Disempurnakan dengan tautan pelajaran langsung, perkiraan durasi, dan peringkat kompleksitas
+- **Pembersihan Folder**: Folder lama yang berlebihan dihapus (deployment/, getting-started/, pre-deployment/, troubleshooting/)
+- **Validasi Tautan**: Semua 21+ tautan internal di tabel Peta Kursus telah diverifikasi
 
 ### [v3.16.0] - 2026-02-05
 
 #### Pembaruan Nama Produk
-**Versi ini memperbarui referensi produk sesuai branding Microsoft saat ini.**
+**Versi ini memperbarui referensi produk agar menggunakan branding Microsoft terkini.**
 
 #### Diubah
-- **Microsoft Foundry → Microsoft Foundry**: Semua referensi diperbarui di file non-terjemahan
-- **Azure AI Agent Service → Foundry Agents**: Nama layanan diperbarui untuk mencerminkan branding terkini
+- **Microsoft Foundry → Microsoft Foundry**: Semua referensi diperbarui di seluruh file nonterjemahan
+- **Azure AI Agent Service → Foundry Agents**: Nama layanan diperbarui agar mencerminkan branding terkini
 
 #### File yang Diperbarui
 - `README.md` - Halaman utama kursus
@@ -377,27 +399,27 @@ Bundel `microsoft.foundry` 1.0 sudah **aktif dan tersedia secara umum**, seperti
 - `course-outline.md` - Struktur kursus
 - `docs/chapter-02-ai-development/agents.md` - Panduan agen AI
 - `examples/README.md` - Dokumentasi contoh
-- `workshop/README.md` - Halaman utama workshop
-- `workshop/docs/index.md` - Indeks workshop
-- `workshop/docs/instructions/*.md` - Semua file instruksi workshop
+- `workshop/README.md` - Halaman utama lokakarya
+- `workshop/docs/index.md` - Indeks lokakarya
+- `workshop/docs/instructions/*.md` - Semua file instruksi lokakarya
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
 #### Restrukturisasi Repositori Besar: Nama Folder Berbasis Bab
-**Versi ini menyusun ulang dokumentasi ke dalam folder khusus bab untuk navigasi yang lebih jelas.**
+**Versi ini merestrukturisasi dokumentasi ke dalam folder khusus tiap bab agar navigasi lebih jelas.**
 
 #### Penggantian Nama Folder
-Folder lama telah digantikan dengan folder bernomor bab:
+Folder lama telah diganti dengan folder bernomor bab:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
 - `docs/pre-deployment/` → `docs/chapter-06-pre-deployment/`
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
-- Menambahkan baru: `docs/chapter-05-multi-agent/`
+- Ditambahkan: `docs/chapter-05-multi-agent/`
 
-#### Migrasi File
+#### Pemindahan File
 | File | Dari | Ke |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
@@ -416,16 +438,16 @@ Folder lama telah digantikan dengan folder bernomor bab:
 | Semua file troubleshooting | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Ditambahkan
-- **📚 File README Bab**: Membuat README.md di setiap folder bab dengan:
+- **📚 File README bab**: README.md dibuat di setiap folder bab, yang berisi:
   - Tujuan pembelajaran dan durasi
-  - Tabel pelajaran dengan deskripsi
+  - Tabel pelajaran beserta deskripsi
   - Perintah mulai cepat
   - Navigasi ke bab lain
 
 #### Diubah
-- **🔗 Memperbarui semua tautan internal**: Lebih dari 78 jalur diperbarui di seluruh file dokumentasi
-- **🗺️ README.md utama**: Memperbarui Peta Kursus dengan struktur bab baru
-- **📝 examples/README.md**: Memperbarui referensi silang ke folder bab
+- **🔗 Semua tautan internal diperbarui**: 78+ jalur diperbarui di seluruh file dokumentasi
+- **🗺️ README.md utama**: Peta Kursus diperbarui dengan struktur bab baru
+- **📝 contoh/README.md**: Referensi silang ke folder bab diperbarui
 
 #### Dihapus
 - Struktur folder lama (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -442,908 +464,908 @@ Folder lama telah digantikan dengan folder bernomor bab:
 ### [v3.13.0] - 2026-02-05
 
 #### Panduan Agen AI Baru
-**Versi ini menambahkan panduan komprehensif untuk menerapkan agen AI dengan Azure Developer CLI.**
+**Versi ini menambahkan panduan komprehensif untuk melakukan deployment agen AI dengan Azure Developer CLI.**
 
 #### Ditambahkan
 - **🤖 docs/microsoft-foundry/agents.md**: Panduan lengkap yang mencakup:
-  - Apa itu agen AI dan bagaimana mereka berbeda dari chatbot
+  - Apa itu agen AI dan perbedaannya dengan chatbot
   - Tiga template agen mulai cepat (Foundry Agents, Prompty, RAG)
-  - Pola arsitektur agen (agen tunggal, RAG, multi-agen)
-  - Konfigurasi dan kustomisasi alat
+  - Pola arsitektur agen (agen tunggal, RAG, multiagen)
+  - Konfigurasi dan penyesuaian alat
   - Pemantauan dan pelacakan metrik
-  - Pertimbangan biaya dan optimasi
+  - Pertimbangan biaya dan pengoptimalan
   - Skenario pemecahan masalah umum
   - Tiga latihan praktik dengan kriteria keberhasilan
 
 #### Struktur Konten
 - **Pendahuluan**: Konsep agen untuk pemula
-- **Mulai Cepat**: Menerapkan agen dengan `azd init --template get-started-with-ai-agents`
+- **Mulai Cepat**: Lakukan deployment agen dengan `azd init --template get-started-with-ai-agents`
 - **Pola Arsitektur**: Diagram visual pola agen
-- **Konfigurasi**: Pengaturan alat dan variabel lingkungan
+- **Konfigurasi**: Penyiapan alat dan variabel lingkungan
 - **Pemantauan**: Integrasi Application Insights
-- **Latihan**: Pembelajaran praktik progresif (20-45 menit tiap latihan)
+- **Latihan**: Pembelajaran praktik bertahap (masing-masing 20–45 menit)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
 #### Pembaruan Lingkungan DevContainer
-**Versi ini memperbarui konfigurasi container pengembangan dengan alat modern dan pengaturan bawaan yang lebih baik untuk pengalaman belajar AZD.**
+**Versi ini memperbarui konfigurasi kontainer pengembangan dengan alat modern dan pengaturan default yang lebih baik untuk pengalaman belajar AZD.**
 
 #### Diubah
-- **🐳 Gambar Dasar**: Diperbarui dari `python:3.12-bullseye` ke `python:3.12-bookworm` (Debian stabil terbaru)
-- **📛 Nama Container**: Diganti dari "Python 3" menjadi "AZD untuk Pemula" untuk kejelasan
+- **🐳 Image Dasar**: Diperbarui dari `python:3.12-bullseye` menjadi `python:3.12-bookworm` (Debian stable terbaru)
+- **📛 Nama Kontainer**: Diubah dari "Python 3" menjadi "AZD for Beginners" agar lebih jelas
 
 #### Ditambahkan
 - **🔧 Fitur Dev Container Baru**:
   - `azure-cli` dengan dukungan Bicep diaktifkan
   - `node:20` (versi LTS untuk template AZD)
-  - `github-cli` untuk manajemen template
-  - `docker-in-docker` untuk penerapan aplikasi container
+  - `github-cli` untuk pengelolaan template
+  - `docker-in-docker` untuk deployment aplikasi kontainer
 
-- **🔌 Penerusan Port**: Port yang sudah dikonfigurasi untuk pengembangan umum:
-  - 8000 (pratinjau MkDocs)
-  - 3000 (aplikasi web)
+- **🔌 Penerusan Port**: Port yang telah dikonfigurasi untuk pengembangan umum:
+  - 8000 (Pratinjau MkDocs)
+  - 3000 (Aplikasi web)
   - 5000 (Python Flask)
   - 8080 (API)
 
 - **🧩 Ekstensi VS Code Baru**:
-  - `ms-python.vscode-pylance` - Peningkatan IntelliSense Python
+  - `ms-python.vscode-pylance` - IntelliSense Python yang disempurnakan
   - `ms-azuretools.vscode-azurefunctions` - Dukungan Azure Functions
   - `ms-azuretools.vscode-docker` - Dukungan Docker
   - `ms-azuretools.vscode-bicep` - Dukungan bahasa Bicep
   - `ms-azure-devtools.azure-resource-groups` - Manajemen sumber daya Azure
   - `yzhang.markdown-all-in-one` - Pengeditan Markdown
-  - `DavidAnson.vscode-markdownlint` - Pengecekan Markdown
+  - `DavidAnson.vscode-markdownlint` - Pemeriksaan lint Markdown
   - `bierner.markdown-mermaid` - Dukungan diagram Mermaid
   - `redhat.vscode-yaml` - Dukungan YAML (untuk azure.yaml)
   - `eamodio.gitlens` - Visualisasi Git
   - `mhutchie.git-graph` - Riwayat Git
 
-- **⚙️ Pengaturan VS Code**: Menambahkan pengaturan bawaan untuk interpreter Python, format saat simpan, dan pemangkasan spasi kosong
+- **⚙️ Pengaturan VS Code**: Menambahkan pengaturan default untuk interpreter Python, pemformatan saat disimpan, dan penghapusan spasi kosong
 
 - **📦 Memperbarui requirements-dev.txt**:
-  - Menambahkan plugin minimifikasi MkDocs
+  - Menambahkan plugin minify MkDocs
   - Menambahkan pre-commit untuk kualitas kode
-  - Menambahkan paket SDK Azure (azure-identity, azure-mgmt-resource)
+  - Menambahkan paket Azure SDK (azure-identity, azure-mgmt-resource)
 
 #### Diperbaiki
-- **Perintah Setelah Buat**: Sekarang memeriksa instalasi AZD dan Azure CLI saat memulai container
+- **Perintah Pasca-Pembuatan**: Kini memverifikasi instalasi AZD dan Azure CLI saat kontainer dimulai
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Perombakan README Ramah Pemula
-**Versi ini sangat meningkatkan README.md agar lebih mudah diakses oleh pemula dan menambahkan sumber daya penting untuk pengembang AI.**
+#### Penyempurnaan README agar Ramah bagi Pemula
+**Versi ini secara signifikan menyempurnakan README.md agar lebih mudah diakses oleh pemula dan menambahkan sumber daya penting bagi pengembang AI.**
 
 #### Ditambahkan
-- **🆚 Perbandingan Azure CLI vs AZD**: Penjelasan jelas kapan menggunakan masing-masing alat dengan contoh praktis
-- **🌟 Tautan AZD Keren**: Tautan langsung ke galeri template komunitas dan sumber daya kontribusi:
-  - [Galeri AZD Keren](https://azure.github.io/awesome-azd/) - lebih dari 200 template siap pakai
-  - [Kirim Template](https://github.com/Azure/awesome-azd/issues) - Kontribusi komunitas
-- **🎯 Panduan Mulai Cepat**: Bagian memulai sederhana dengan 3 langkah (Instal → Login → Deploy)
-- **📊 Tabel Navigasi Berdasarkan Pengalaman**: Panduan jelas tentang tempat memulai berdasarkan pengalaman pengembang
+- **🆚 Perbandingan Azure CLI dan AZD**: Penjelasan yang jelas tentang kapan harus menggunakan setiap alat, disertai contoh praktis
+- **🌟 Tautan AZD Pilihan**: Tautan langsung ke galeri templat komunitas dan sumber daya kontribusi:
+  - [Galeri AZD Pilihan](https://azure.github.io/awesome-azd/) - 200+ templat siap diterapkan
+  - [Kirim Templat](https://github.com/Azure/awesome-azd/issues) - Kontribusi komunitas
+- **🎯 Panduan Mulai Cepat**: Bagian memulai yang disederhanakan menjadi 3 langkah (Instal → Masuk → Terapkan)
+- **📊 Tabel Navigasi Berdasarkan Pengalaman**: Panduan jelas tentang titik awal berdasarkan pengalaman pengembang
 
 #### Diubah
-- **Struktur README**: Disusun ulang untuk pengungkapan progresif - informasi utama di awal
-- **Bagian Pendahuluan**: Ditulis ulang untuk menjelaskan "Keajaiban `azd up`" bagi pemula lengkap
-- **Menghapus Konten Duplikat**: Menghilangkan bagian pemecahan masalah yang berulang
-- **Perintah Pemecahan Masalah**: Memperbaiki referensi `azd logs` agar menggunakan `azd monitor --logs` yang valid
+- **Struktur README**: Disusun ulang agar informasi disajikan secara bertahap — informasi penting di awal
+- **Bagian Pendahuluan**: Ditulis ulang untuk menjelaskan "Keajaiban `azd up`" bagi pemula sepenuhnya
+- **Konten Duplikat Dihapus**: Menghapus bagian pemecahan masalah yang duplikat
+- **Perintah Pemecahan Masalah**: Diperbaiki `azd logs` rujukan agar menggunakan `azd monitor --logs`
 
 #### Diperbaiki
 - **🔐 Perintah Autentikasi**: Menambahkan `azd auth login` dan `azd auth logout` ke cheat-sheet.md
-- **Referensi Perintah Tidak Valid**: Menghapus sisa `azd logs` dari bagian pemecahan masalah README
+- **Rujukan Perintah Tidak Valid**: Menghapus sisa `azd logs` dari bagian pemecahan masalah README
 
 #### Catatan
-- **Lingkup**: Perubahan diterapkan pada README.md utama dan resources/cheat-sheet.md
-- **Audiens Target**: Perbaikan khusus ditujukan bagi pengembang yang baru menggunakan AZD
+- **Cakupan**: Perubahan diterapkan pada README.md utama dan/cheat-sheet.md
+- **Audiens Sasaran**: Penyempurnaan ini secara khusus ditujukan bagi pengembang yang baru mengenal AZD
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
 #### Pembaruan Akurasi Perintah Azure Developer CLI
-**Versi ini memperbaiki perintah AZD yang tidak ada di seluruh dokumentasi, memastikan semua contoh kode menggunakan sintaks Azure Developer CLI yang valid.**
+**Versi ini memperbaiki perintah AZD yang tidak ada di seluruh dokumentasi, sehingga semua contoh kode menggunakan sintaks Azure Developer CLI yang valid.**
 
 #### Diperbaiki
-- **🔧 Perintah AZD Tidak Ada Dihapus**: Audit dan perbaikan komprehensif terhadap perintah yang tidak valid:
+- **🔧 Perintah AZD yang Tidak Ada Dihapus**: Audit menyeluruh dan koreksi perintah yang tidak valid:
   - `azd logs` (tidak ada) → diganti dengan `azd monitor --logs` atau alternatif Azure CLI
-  - Subperintah `azd service` (tidak ada) → diganti dengan `azd show` dan Azure CLI
+  - `azd service` subperintah (tidak ada) → diganti dengan `azd show` dan Azure CLI
   - `azd infra import/export/validate` (tidak ada) → dihapus atau diganti dengan alternatif yang valid
-  - Flag `azd deploy --rollback/--incremental/--parallel/--detect-changes` (tidak ada) → dihapus
-  - Flag `azd provision --what-if/--rollback` (tidak ada) → diperbarui untuk menggunakan `--preview`
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` flag (tidak ada) → dihapus
+  - `azd provision --what-if/--rollback` flag (tidak ada) → diperbarui agar menggunakan `--preview`
   - `azd config validate` (tidak ada) → diganti dengan `azd config list`
   - `azd info`, `azd history`, `azd metrics` (tidak ada) → dihapus
 
-- **📚 Berkas Diperbarui dengan Koreksi Perintah**:
+- **📚 File yang Diperbarui dengan Koreksi Perintah**:
   - `resources/cheat-sheet.md`: Perombakan besar pada referensi perintah
-  - `docs/deployment/deployment-guide.md`: Memperbaiki strategi rollback dan deployment
-  - `docs/troubleshooting/debugging.md`: Memperbaiki bagian analisis log
-  - `docs/troubleshooting/common-issues.md`: Memperbarui perintah pemecahan masalah
-  - `docs/troubleshooting/ai-troubleshooting.md`: Memperbaiki bagian debugging AZD
-  - `docs/getting-started/azd-basics.md`: Memperbaiki perintah monitoring
-  - `docs/getting-started/first-project.md`: Memperbarui contoh monitoring dan debugging
-  - `docs/getting-started/installation.md`: Memperbaiki contoh bantuan dan versi
-  - `docs/pre-deployment/application-insights.md`: Memperbaiki perintah melihat log
-  - `docs/pre-deployment/coordination-patterns.md`: Memperbaiki perintah debugging agen
+  - `docs/deployment/deployment-guide.md`: Strategi rollback dan deployment diperbaiki
+  - `docs/troubleshooting/debugging.md`: Bagian analisis log dikoreksi
+  - `docs/troubleshooting/common-issues.md`: Perintah pemecahan masalah diperbarui
+  - `docs/troubleshooting/ai-troubleshooting.md`: Bagian debugging AZD diperbaiki
+  - `docs/getting-started/azd-basics.md`: Perintah pemantauan dikoreksi
+  - `docs/getting-started/first-project.md`: Contoh pemantauan dan debugging diperbarui
+  - `docs/getting-started/installation.md`: Contoh bantuan dan versi diperbaiki
+  - `docs/pre-deployment/application-insights.md`: Perintah untuk melihat log dikoreksi
+  - `docs/pre-deployment/coordination-patterns.md`: Perintah debugging agen diperbaiki
 
 - **📝 Referensi Versi Diperbarui**: 
-  - `docs/getting-started/installation.md`: Mengubah versi `1.5.0` yang dikodekan secara keras menjadi `1.x.x` generik dengan tautan ke rilis
+  - `docs/getting-started/installation.md`: Mengubah versi `1.5.0` yang ditetapkan secara langsung menjadi versi umum `1.x.x` dengan tautan ke rilis
 
 #### Diubah
-- **Strategi Rollback**: Memperbarui dokumentasi untuk menggunakan rollback berbasis Git (AZD tidak memiliki rollback bawaan)
-- **Melihat Log**: Mengganti referensi `azd logs` dengan `azd monitor --logs`, `azd monitor --live`, dan perintah Azure CLI
-- **Bagian Performa**: Menghapus flag deployment paralel/incremental yang tidak ada, menyediakan alternatif yang valid
+- **Strategi Rollback**: Dokumentasi diperbarui agar menggunakan rollback berbasis Git (AZD tidak memiliki fitur rollback bawaan)
+- **Melihat Log**: Mengganti referensi `azd logs` dengan `azd monitor --logs`, `azd monitor --live`, serta perintah Azure CLI
+- **Bagian Performa**: Menghapus flag paralel/dan deployment inkremental yang tidak ada, serta memberikan alternatif yang valid
 
 #### Detail Teknis
-- **Perintah AZD Valid**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
-- **Flag azd monitor Valid**: `--live`, `--logs`, `--overview`
-- **Fitur Dihapus**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
+- **Perintah AZD yang Valid**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Flag azd monitor yang Valid**: `--live`, `--logs`, `--overview`
+- **Fitur yang Dihapus**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
 #### Catatan
-- **Verifikasi**: Perintah divalidasi menggunakan Azure Developer CLI v1.23.x
+- **Verifikasi**: Perintah divalidasi terhadap Azure Developer CLI v1.23.x
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Penyelesaian Workshop dan Pembaruan Kualitas Dokumentasi
-**Versi ini menyelesaikan modul workshop interaktif, memperbaiki semua tautan dokumentasi yang rusak, dan meningkatkan kualitas konten secara keseluruhan untuk pengembang AI yang menggunakan Microsoft AZD.**
+#### Pembaruan Penyelesaian Lokakarya dan Kualitas Dokumentasi
+**Versi ini menuntaskan modul lokakarya interaktif, memperbaiki semua tautan dokumentasi yang rusak, dan meningkatkan kualitas konten secara keseluruhan bagi pengembang AI yang menggunakan Microsoft AZD.**
 
 #### Ditambahkan
-- **📝 CONTRIBUTING.md**: Dokumen panduan kontribusi baru dengan:
-  - Instruksi jelas untuk melaporkan masalah dan mengusulkan perubahan
+- **📝 CONTRIBUTING.md**: Dokumen panduan kontribusi baru yang berisi:
+  - Petunjuk yang jelas untuk melaporkan masalah dan mengusulkan perubahan
   - Standar dokumentasi untuk konten baru
   - Panduan contoh kode dan konvensi pesan commit
   - Informasi keterlibatan komunitas
 
 #### Diselesaikan
-- **🎯 Modul Workshop 7 (Penutup)**: Modul penutup lengkap dengan:
-  - Ringkasan komprehensif pencapaian workshop
-  - Bagian konsep kunci yang dikuasai meliputi AZD, template, dan Microsoft Foundry
-  - Rekomendasi kelanjutan perjalanan pembelajaran
-  - Latihan tantangan workshop dengan tingkat kesulitan
-  - Tautan umpan balik dan dukungan komunitas
+- **🎯 Modul Lokakarya 7 (Penutup)**: Modul penutup yang telah diselesaikan sepenuhnya, mencakup:
+  - Ringkasan menyeluruh pencapaian lokakarya
+  - Bagian konsep utama yang telah dikuasai, mencakup AZD, templat, dan Microsoft Foundry
+  - Rekomendasi untuk melanjutkan perjalanan belajar
+  - Latihan tantangan lokakarya beserta tingkat kesulitannya
+  - Tautan masukan dan dukungan komunitas
 
-- **📚 Modul Workshop 3 (Dekonstruksi)**: Memperbarui tujuan pembelajaran dengan:
-  - Panduan aktivasi GitHub Copilot dengan server MCP
-  - Pemahaman struktur folder template AZD
-  - Pola organisasi infrastruktur sebagai kode (Bicep)
-  - Instruksi laboratorium praktis
+- **📚 Modul Lokakarya 3 (Menguraikan)**: Tujuan pembelajaran diperbarui, mencakup:
+  - Panduan mengaktifkan GitHub Copilot dengan server MCP
+  - Pemahaman tentang struktur folder templat AZD
+  - Infrastruktur sebagai kode (Bicep) pola organisasi
+  - Petunjuk lab praktik
 
-- **🔧 Modul Workshop 6 (Pembongkaran)**: Diselesaikan dengan:
-  - Tujuan pembersihan sumber daya dan manajemen biaya
-  - Penggunaan `azd down` untuk penghapusan infrastruktur yang aman
-  - Panduan pemulihan layanan kognitif yang terhapus secara lunak
-  - Prompt eksplorasi bonus untuk GitHub Copilot dan Azure Portal
+- **🔧 Modul Lokakarya 6 (Pembongkaran)**: Diselesaikan dengan:
+  - Tujuan pembersihan sumber daya dan pengelolaan biaya
+  - `azd down` penggunaan untuk menonaktifkan penyediaan infrastruktur dengan aman
+  - Panduan pemulihan layanan kognitif yang dihapus sementara
+  - Usulan eksplorasi bonus untuk GitHub Copilot dan Azure Portal
 
 #### Diperbaiki
-- **🔗 Perbaikan Tautan Rusak**: Memperbaiki lebih dari 15 tautan internal dokumentasi yang rusak:
+- **🔗 Perbaikan Tautan Rusak**: Menyelesaikan lebih dari 15 tautan dokumentasi internal yang rusak:
   - `docs/ai-foundry/ai-model-deployment.md`: Memperbaiki jalur ke microsoft-foundry-integration.md
   - `docs/troubleshooting/ai-troubleshooting.md`: Memperbaiki jalur ai-model-deployment.md dan production-ai-practices.md
   - `docs/getting-started/first-project.md`: Mengganti cicd-integration.md yang tidak ada dengan deployment-guide.md
-  - `examples/retail-scenario.md`: Memperbaiki jalur FAQ dan panduan pemecahan masalah
-  - `examples/container-app/microservices/README.md`: Memperbaiki jalur halaman utama kursus dan panduan deployment
+  - `examples/retail-scenario.md`: Memperbaiki jalur panduan FAQ dan pemecahan masalah
+  - `examples/container-app/microservices/README.md`: Memperbaiki jalur beranda kursus dan panduan deployment
   - `resources/faq.md` dan `resources/glossary.md`: Memperbarui referensi bab AI
-  - `course-outline.md`: Memperbaiki referensi panduan instruktur dan lab workshop AI
+  - `course-outline.md`: Memperbaiki referensi panduan instruktur dan lab lokakarya AI
 
-- **📅 Banner Status Workshop**: Memperbarui dari "Dalam Pengerjaan" menjadi status workshop aktif dengan tanggal Februari 2026
+- **📅 Banner Status Lokakarya**: Diperbarui dari "Sedang Dibangun" menjadi status lokakarya aktif dengan tanggal Februari 2026
 
-- **🔗 Navigasi Workshop**: Memperbaiki tautan navigasi yang rusak di README.md workshop yang mengarah ke folder lab-1-azd-basics yang tidak ada
+- **🔗 Navigasi Lokakarya**: Memperbaiki tautan navigasi yang rusak di README.md lokakarya yang mengarah ke folder lab-1-azd-basics yang tidak ada
 
 #### Diubah
-- **Presentasi Workshop**: Menghapus peringatan "dalam pengerjaan", workshop sekarang selesai dan siap digunakan
-- **Konsistensi Navigasi**: Memastikan semua modul workshop memiliki navigasi antar modul yang tepat
-- **Referensi Jalur Pembelajaran**: Memperbarui referensi silang bab untuk menggunakan jalur microsoft-foundry yang benar
+- **Presentasi Lokakarya**: Menghapus peringatan "sedang dibangun"; lokakarya kini telah selesai dan siap digunakan
+- **Konsistensi Navigasi**: Memastikan semua modul lokakarya memiliki navigasi antarmodul yang sesuai
+- **Referensi Jalur Pembelajaran**: Memperbarui referensi silang bab agar menggunakan jalur microsoft-foundry yang benar
 
-#### Diverifikasi
-- ✅ Semua berkas markdown Bahasa Inggris memiliki tautan internal yang valid
-- ✅ Modul workshop 0-7 lengkap dengan tujuan pembelajaran
-- ✅ Navigasi antar bab dan modul berfungsi dengan baik
+#### Divalidasi
+- ✅ Semua file Markdown berbahasa Inggris memiliki tautan internal yang valid
+- ✅ Modul lokakarya 0–7 telah lengkap dengan tujuan pembelajaran
+- ✅ Navigasi antar bab dan modul berfungsi dengan benar
 - ✅ Konten sesuai untuk pengembang AI yang menggunakan Microsoft AZD
-- ✅ Bahasa dan struktur ramah pemula terjaga sepanjang dokumen
-- ✅ CONTRIBUTING.md memberikan panduan jelas untuk kontributor komunitas
+- ✅ Bahasa dan struktur yang ramah bagi pemula dipertahankan di seluruh materi
+- ✅ CONTRIBUTING.md memberikan panduan yang jelas bagi kontributor komunitas
 
 #### Implementasi Teknis
 - **Validasi Tautan**: Skrip PowerShell otomatis memverifikasi semua tautan internal .md
-- **Audit Konten**: Peninjauan manual untuk kelengkapan workshop dan kesesuaian pemula
-- **Sistem Navigasi**: Menerapkan pola navigasi bab dan modul yang konsisten
+- **Audit Konten**: Tinjauan manual atas kelengkapan lokakarya dan kesesuaiannya bagi pemula
+- **Sistem Navigasi**: Pola navigasi bab dan modul yang konsisten diterapkan
 
 #### Catatan
-- **Lingkup**: Perubahan diterapkan hanya pada dokumentasi Bahasa Inggris
-- **Terjemahan**: Folder terjemahan tidak diperbarui pada versi ini (terjemahan otomatis akan disinkronisasi nanti)
-- **Durasi Workshop**: Workshop lengkap kini menyediakan 3-4 jam pembelajaran praktik
+- **Cakupan**: Perubahan hanya diterapkan pada dokumentasi berbahasa Inggris
+- **Terjemahan**: Folder terjemahan tidak diperbarui dalam versi ini (terjemahan otomatis akan disinkronkan nanti)
+- **Durasi Lokakarya**: Lokakarya lengkap kini menyediakan 3–4 jam pembelajaran praktik
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
 #### Dokumentasi Lanjutan: Pemantauan, Keamanan, dan Pola Multi-Agen
-**Versi ini menambahkan pelajaran lengkap tingkat A tentang integrasi Application Insights, pola autentikasi, dan koordinasi multi-agen untuk deployment produksi.**
+**Versi ini menambahkan pelajaran komprehensif berperingkat A tentang integrasi Application Insights, pola autentikasi, dan koordinasi multi-agen untuk deployment produksi.**
 
 #### Ditambahkan
 - **📊 Pelajaran Integrasi Application Insights**: di `docs/pre-deployment/application-insights.md`:
-  - Deployment fokus AZD dengan provisioning otomatis
-  - Template Bicep lengkap untuk Application Insights + Log Analytics
-  - Aplikasi Python berfungsi dengan telemetri kustom (1.200+ baris)
-  - Pola pemantauan AI/LLM (pelacakan token/biaya Microsoft Foundry Models)
-  - 6 diagram Mermaid (arsitektur, distributed tracing, alur telemetri)
-  - 3 latihan praktik (alert, dashboard, monitoring AI)
-  - Contoh kueri Kusto dan strategi optimisasi biaya
+  - Deployment yang berfokus pada AZD dengan penyediaan otomatis
+  - Templat Bicep lengkap untuk Application Insights + Log Analytics
+  - Aplikasi Python yang berfungsi dengan telemetri khusus (Lebih dari 1.200 baris)
+  - AI/pola pemantauan LLM (token model Microsoft Foundry/pelacakan biaya)
+  - 6 diagram Mermaid (arsitektur, pelacakan terdistribusi, alur telemetri)
+  - 3 latihan praktik (peringatan, dasbor, pemantauan AI)
+  - Contoh kueri Kusto dan strategi pengoptimalan biaya
   - Streaming metrik langsung dan debugging waktu nyata
-  - Waktu pembelajaran 40-50 menit dengan pola siap produksi
+  - Waktu belajar 40–50 menit dengan pola siap produksi
 
 - **🔐 Pelajaran Pola Autentikasi & Keamanan**: di `docs/getting-started/authsecurity.md`:
-  - 3 pola autentikasi (connection strings, Key Vault, managed identity)
-  - Template infrastruktur Bicep lengkap untuk deployment aman
+  - 3 pola autentikasi (string koneksi, Key Vault, identitas terkelola)
+  - Templat infrastruktur Bicep lengkap untuk deployment yang aman
   - Kode aplikasi Node.js dengan integrasi Azure SDK
-  - 3 latihan lengkap (aktifkan managed identity, user-assigned identity, rotasi Key Vault)
-  - Praktik keamanan terbaik dan konfigurasi RBAC
+  - 3 latihan lengkap (mengaktifkan identitas terkelola, identitas yang ditetapkan pengguna, rotasi Key Vault)
+  - Praktik terbaik keamanan dan konfigurasi RBAC
   - Panduan pemecahan masalah dan analisis biaya
-  - Pola autentikasi tanpa kata sandi siap produksi
+  - Pola autentikasi tanpa kata sandi yang siap produksi
 
 - **🤖 Pelajaran Pola Koordinasi Multi-Agen**: di `docs/pre-deployment/coordination-patterns.md`:
-  - 5 pola koordinasi (sekuensial, paralel, hierarkis, berbasis event, konsensus)
-  - Implementasi lengkap layanan orchestrator (Python/Flask, 1.500+ baris)
-  - 3 implementasi agen khusus (Research, Writer, Editor)
-  - Integrasi Service Bus untuk antrian pesan
-  - Manajemen status Cosmos DB untuk sistem terdistribusi
-  - 6 diagram Mermaid menunjukkan interaksi agen
-  - 3 latihan lanjutan (penanganan timeout, logika retry, circuit breaker)
-  - Rincian biaya ($240-565/bulan) dengan strategi optimasi
-  - Integrasi Application Insights untuk monitoring
+  - 5 pola koordinasi (sekuensial, paralel, hierarkis, berbasis peristiwa, konsensus)
+  - Implementasi layanan orkestrator lengkap (Python/Flask, lebih dari 1.500 baris)
+  - 3 implementasi agen khusus (Peneliti, Penulis, Editor)
+  - Integrasi Service Bus untuk antrean pesan
+  - Pengelolaan status Cosmos DB untuk sistem terdistribusi
+  - 6 diagram Mermaid yang menunjukkan interaksi agen
+  - 3 latihan tingkat lanjut (penanganan waktu habis, logika percobaan ulang, pemutus sirkuit)
+  - Rincian biaya ($240-565/bulan) beserta strategi pengoptimalan
+  - Integrasi Application Insights untuk pemantauan
 
-#### Ditingkatkan
-- **Bab Pra-Deployment**: Sekarang mencakup pola monitoring dan koordinasi yang komprehensif
-- **Bab Memulai**: Ditingkatkan dengan pola autentikasi profesional
-- **Kesiapan Produksi**: Cakupan lengkap dari keamanan hingga observabilitas
-- **Garis Besar Kursus**: Memperbarui referensi pelajaran baru di Bab 3 dan 6
+#### Disempurnakan
+- **Bab Pra-Deployment**: Kini mencakup pola pemantauan dan koordinasi yang komprehensif
+- **Bab Persiapan**: Disempurnakan dengan pola autentikasi profesional
+- **Kesiapan Produksi**: Cakupan lengkap, dari keamanan hingga observabilitas
+- **Garis Besar Kursus**: Diperbarui untuk merujuk ke pelajaran baru di Bab 3 dan 6
 
 #### Diubah
-- **Progresi Pembelajaran**: Integrasi pola keamanan dan monitoring yang lebih baik sepanjang kursus
-- **Kualitas Dokumentasi**: Standar tingkat A yang konsisten (95-97%) di seluruh pelajaran baru
-- **Pola Produksi**: Cakupan menyeluruh end-to-end untuk deployment perusahaan
+- **Progresi Pembelajaran**: Integrasi keamanan dan pemantauan yang lebih baik di seluruh kursus
+- **Kualitas Dokumentasi**: Standar peringkat A yang konsisten (95-97%) di seluruh pelajaran baru
+- **Pola Produksi**: Cakupan menyeluruh dari awal hingga akhir untuk deployment perusahaan
 
-#### Diperbaiki
-- **Pengalaman Pengembang**: Jalur jelas dari pengembangan ke monitoring produksi
-- **Standar Keamanan**: Pola profesional untuk autentikasi dan manajemen rahasia
+#### Ditingkatkan
+- **Pengalaman Pengembang**: Jalur yang jelas dari pengembangan hingga pemantauan produksi
+- **Standar Keamanan**: Pola profesional untuk pengelolaan autentikasi dan rahasia
 - **Observabilitas**: Integrasi Application Insights lengkap dengan AZD
-- **Beban Kerja AI**: Monitoring khusus untuk Microsoft Foundry Models dan sistem multi-agen
+- **Beban Kerja AI**: Pemantauan khusus untuk model Microsoft Foundry dan sistem multi-agen
 
-#### Diverifikasi
-- ✅ Semua pelajaran menyertakan kode berjalan lengkap (bukan potongan kode)
-- ✅ Diagram Mermaid untuk pembelajaran visual (19 total di 3 pelajaran)
-- ✅ Latihan praktik dengan langkah verifikasi (9 total)
-- ✅ Template Bicep siap produksi dapat dideploy melalui `azd up`
-- ✅ Analisis biaya dan strategi optimasi
+#### Divalidasi
+- ✅ Semua pelajaran menyertakan kode lengkap yang berfungsi (bukan cuplikan)
+- ✅ Diagram Mermaid untuk pembelajaran visual (total 19 di 3 pelajaran)
+- ✅ Latihan praktik dengan langkah verifikasi (total 9)
+- ✅ Templat Bicep siap produksi yang dapat diterapkan melalui `azd up`
+- ✅ Analisis biaya dan strategi pengoptimalan
 - ✅ Panduan pemecahan masalah dan praktik terbaik
-- ✅ Titik pemeriksaan pengetahuan dengan perintah verifikasi
+- ✅ Pemeriksaan pemahaman dengan perintah verifikasi
 
 #### Hasil Penilaian Dokumentasi
-- **docs/pre-deployment/application-insights.md**: - Panduan pemantauan lengkap
-- **docs/getting-started/authsecurity.md**: - Pola keamanan profesional
-- **docs/pre-deployment/coordination-patterns.md**: - Arsitektur multi-agen tingkat lanjut
-- **Konten Baru Keseluruhan**: - Standar kualitas tinggi yang konsisten
+- **docs/pra-deployment/application-insights.md**: - Panduan pemantauan komprehensif
+- **docs/persiapan/authsecurity.md**: - Pola keamanan profesional
+- **docs/pra-deployment/coordination-patterns.md**: - Arsitektur multi-agen tingkat lanjut
+- **Konten Baru Secara Keseluruhan**: - Standar kualitas tinggi yang konsisten
 
 #### Implementasi Teknis
-- **Application Insights**: Log Analytics + telemetri kustom + distributed tracing
-- **Autentikasi**: Managed Identity + Key Vault + pola RBAC
+- **Application Insights**: Log Analytics + telemetri kustom + pelacakan terdistribusi
+- **Autentikasi**: Identitas Terkelola + Key Vault + pola RBAC
 - **Multi-Agen**: Service Bus + Cosmos DB + Container Apps + orkestrasi
-- **Monitoring**: Metrik langsung + kueri Kusto + alert + dashboard
+- **Pemantauan**: Metrik langsung + kueri Kusto + pemberitahuan + dasbor
 - **Manajemen Biaya**: Strategi sampling, kebijakan retensi, kontrol anggaran
 
 ### [v3.7.0] - 2025-11-19
 
-#### Peningkatan Kualitas Dokumentasi dan Contoh Microsoft Foundry Models Baru
-**Versi ini meningkatkan kualitas dokumentasi di seluruh repositori dan menambahkan contoh deployment lengkap Microsoft Foundry Models dengan antarmuka chat gpt-4.1.**
+#### Peningkatan Kualitas Dokumentasi dan Contoh Model Microsoft Foundry Baru
+**Versi ini meningkatkan kualitas dokumentasi di seluruh repositori dan menambahkan contoh deployment Microsoft Foundry Models lengkap dengan antarmuka chat gpt-4.1.**
 
 #### Ditambahkan
-- **🤖 Contoh Chat Microsoft Foundry Models**: Deployment lengkap gpt-4.1 dengan implementasi yang berfungsi di `examples/azure-openai-chat/`:
-  - Infrastruktur Microsoft Foundry Models lengkap (deployment model gpt-4.1)
+- **🤖 Contoh Chat Microsoft Foundry Models**: Deployment gpt-4.1 lengkap dengan implementasi yang berfungsi di `examples/azure-openai-chat/`:
+  - Infrastruktur Microsoft Foundry Models lengkap (Deployment model gpt-4.1)
   - Antarmuka chat baris perintah Python dengan riwayat percakapan
-  - Integrasi Key Vault untuk penyimpanan aman kunci API
+  - Integrasi Key Vault untuk penyimpanan kunci API yang aman
   - Pelacakan penggunaan token dan estimasi biaya
   - Pembatasan laju dan penanganan kesalahan
-  - README komprehensif dengan panduan deployment 35-45 menit
-  - 11 berkas siap produksi (template Bicep, aplikasi Python, konfigurasi)
+  - README komprehensif dengan panduan deployment selama 35–45 menit
+  - 11 file siap produksi (Templat Bicep, aplikasi Python, konfigurasi)
 - **📚 Latihan Dokumentasi**: Menambahkan latihan praktik ke panduan konfigurasi:
   - Latihan 1: Konfigurasi multi-lingkungan (15 menit)
-  - Latihan 2: Praktik manajemen rahasia (10 menit)
+  - Latihan 2: Praktik pengelolaan rahasia (10 menit)
   - Kriteria keberhasilan dan langkah verifikasi yang jelas
 - **✅ Verifikasi Deployment**: Menambahkan bagian verifikasi ke panduan deployment:
   - Prosedur pemeriksaan kesehatan
   - Daftar periksa kriteria keberhasilan
-  - Output yang diharapkan untuk semua perintah deployment
+  - Keluaran yang diharapkan untuk semua perintah deployment
   - Referensi cepat pemecahan masalah
 
-#### Ditingkatkan
-- **examples/README.md**: Diperbarui ke kualitas tingkat A (93%):
-  - Menambahkan azure-openai-chat ke semua bagian relevan
+#### Disempurnakan
+- **contoh/README.md**: Diperbarui agar mencapai kualitas A (93%):
+  - Menambahkan azure-openai-chat ke semua bagian yang relevan
   - Memperbarui jumlah contoh lokal dari 3 menjadi 4
-  - Ditambahkan ke tabel Contoh Aplikasi AI
-  - Diintegrasikan ke Quick Start untuk Pengguna Menengah
-  - Ditambahkan ke bagian Template Microsoft Foundry
-  - Memperbarui Matriks Perbandingan dan bagian pencarian teknologi
-- **Kualitas Dokumentasi**: Ditingkatkan dari B+ (87%) → A- (92%) di seluruh folder docs:
-  - Menambahkan output yang diharapkan pada contoh perintah penting
+  - Menambahkan ke tabel Contoh Aplikasi AI
+  - Mengintegrasikan ke Mulai Cepat untuk Pengguna Tingkat Menengah
+  - Menambahkan ke bagian Templat Microsoft Foundry
+  - Memperbarui Matriks Perbandingan dan bagian penemuan teknologi
+- **Kualitas Dokumentasi**: Kualitas ditingkatkan dari B+ (87%) → A- (92%) di seluruh folder docs:
+  - Menambahkan keluaran yang diharapkan pada contoh perintah penting
   - Menyertakan langkah verifikasi untuk perubahan konfigurasi
-  - Meningkatkan pembelajaran langsung dengan latihan praktis
+  - Meningkatkan pembelajaran praktik dengan latihan langsung
 
 #### Diubah
-- **Progres Pembelajaran**: Integrasi contoh AI yang lebih baik untuk pembelajar menengah
-- **Struktur Dokumentasi**: Latihan yang lebih dapat ditindaklanjuti dengan hasil yang jelas
-- **Proses Verifikasi**: Kriteria keberhasilan eksplisit ditambahkan ke alur kerja utama
+- **Progres Pembelajaran**: Integrasi contoh AI yang lebih baik bagi pembelajar tingkat menengah
+- **Struktur Dokumentasi**: Latihan yang lebih aplikatif dengan hasil yang jelas
+- **Proses Verifikasi**: Menambahkan kriteria keberhasilan yang eksplisit pada alur kerja utama
 
 #### Ditingkatkan
-- **Pengalaman Pengembang**: Deployment Microsoft Foundry Models sekarang memakan waktu 35-45 menit (vs 60-90 untuk alternatif kompleks)
-- **Transparansi Biaya**: Perkiraan biaya yang jelas ($50-200/bulan) untuk contoh Microsoft Foundry Models
-- **Jalur Pembelajaran**: Pengembang AI memiliki titik masuk yang jelas dengan azure-openai-chat
-- **Standar Dokumentasi**: Output yang diharapkan dan langkah verifikasi konsisten
+- **Pengalaman Pengembang**: Deployment Microsoft Foundry Models kini memerlukan waktu 35–45 menit (dibandingkan 60–90 menit untuk alternatif yang kompleks)
+- **Transparansi Biaya**: Estimasi biaya yang jelas ($50-200/bulan) untuk contoh Microsoft Foundry Models
+- **Jalur Pembelajaran**: Pengembang AI kini memiliki titik awal yang jelas dengan azure-openai-chat
+- **Standar Dokumentasi**: Keluaran yang diharapkan dan langkah verifikasi yang konsisten
 
 #### Divalidasi
-- ✅ Contoh Microsoft Foundry Models berfungsi penuh dengan `azd up`
-- ✅ Semua 11 file implementasi sintaksis benar
-- ✅ Instruksi README sesuai dengan pengalaman deployment aktual
+- ✅ Contoh Microsoft Foundry Models berfungsi sepenuhnya dengan `azd up`
+- ✅ Semua 11 file implementasi memiliki sintaks yang benar
+- ✅ Petunjuk README sesuai dengan pengalaman deployment sebenarnya
 - ✅ Tautan dokumentasi diperbarui di lebih dari 8 lokasi
-- ✅ Indeks contoh mencerminkan 4 contoh lokal secara akurat
+- ✅ Indeks contoh secara akurat mencantumkan 4 contoh lokal
 - ✅ Tidak ada tautan eksternal duplikat di tabel
-- ✅ Semua referensi navigasi benar
+- ✅ Semua referensi navigasi sudah benar
 
 #### Implementasi Teknis
-- **Arsitektur Microsoft Foundry Models**: pola gpt-4.1 + Key Vault + Container Apps
-- **Keamanan**: Siap Managed Identity, rahasia dalam Key Vault
+- **Arsitektur Microsoft Foundry Models**: Pola gpt-4.1 + Key Vault + Container Apps
+- **Keamanan**: Siap menggunakan Identitas Terkelola, rahasia tersimpan di Key Vault
 - **Pemantauan**: Integrasi Application Insights
-- **Manajemen Biaya**: Pelacakan token dan optimasi penggunaan
-- **Deployment**: Satu perintah `azd up` untuk setup lengkap
+- **Manajemen Biaya**: Pelacakan token dan optimalisasi penggunaan
+- **Deployment**: Satu `azd up` perintah untuk penyiapan lengkap
 
 ### [v3.6.0] - 2025-11-19
 
-#### Pembaruan Utama: Contoh Deployment Container App
-**Versi ini memperkenalkan contoh penerapan aplikasi container lengkap yang siap produksi menggunakan Azure Developer CLI (AZD), dengan dokumentasi penuh dan integrasi ke jalur pembelajaran.**
+#### Pembaruan Besar: Contoh Deployment Container App
+**Versi ini memperkenalkan contoh deployment aplikasi kontainer yang komprehensif dan siap produksi menggunakan Azure Developer CLI (AZD)dengan dokumentasi lengkap dan integrasi ke jalur pembelajaran.**
 
 #### Ditambahkan
 - **🚀 Contoh Container App**: Contoh lokal baru di `examples/container-app/`:
-  - [Master Guide](examples/container-app/README.md): Gambaran lengkap deployment containerized, quick start, produksi, dan pola lanjutan
-  - [Simple Flask API](../../examples/container-app/simple-flask-api): REST API ramah pemula dengan scale-to-zero, health probes, monitoring, dan troubleshooting
-  - [Microservices Architecture](../../examples/container-app/microservices): Deployment multi-layanan siap produksi (API Gateway, Product, Order, User, Notification), messaging async, Service Bus, Cosmos DB, Azure SQL, distributed tracing, blue-green/canary deployment
-- **Praktik Terbaik**: Keamanan, pemantauan, optimasi biaya, dan panduan CI/CD untuk beban kerja containerized
-- **Contoh Kode**: Lengkap `azure.yaml`, template Bicep, dan implementasi layanan multi-bahasa (Python, Node.js, C#, Go)
-- **Pengujian & Troubleshooting**: Skenario tes end-to-end, perintah monitoring, panduan troubleshooting
+  - [Panduan Utama](examples/container-app/README.md): Ikhtisar lengkap deployment berbasis kontainer, mulai cepat, pola produksi, dan pola lanjutan
+  - [API Flask Sederhana](../../examples/container-app/simple-flask-api): REST API yang ramah bagi pemula, dengan penskalaan hingga nol, probe kesehatan, pemantauan, dan pemecahan masalah
+  - [Arsitektur Microservices](../../examples/container-app/microservices): Deployment multi-layanan siap produksi (API Gateway, Product, Order, User, Notification), pengiriman pesan asinkron, Service Bus, Cosmos DB, Azure SQL, pelacakan terdistribusi, deployment blue-green/canary
+- **Praktik Terbaik**: Keamanan, pemantauan, optimalisasi biaya, dan CI/Panduan CD untuk beban kerja berbasis kontainer
+- **Contoh Kode**: Lengkap `azure.yaml`, templat Bicep, dan implementasi layanan multibahasa (Python, Node.js, C#, Go)
+- **Pengujian & Pemecahan Masalah**: Skenario pengujian menyeluruh, perintah pemantauan, panduan pemecahan masalah
 
 #### Diubah
-- **README.md**: Diperbarui untuk menampilkan dan menautkan contoh container app baru di bawah "Local Examples - Container Applications"
-- **examples/README.md**: Diperbarui untuk menyoroti contoh container app, menambahkan entri matriks perbandingan, dan memperbarui referensi teknologi/arsitektur
-- **Course Outline & Study Guide**: Diperbarui untuk merujuk contoh container app baru dan pola deployment di bab terkait
+- **README.md**: Diperbarui untuk menampilkan dan menautkan contoh container app baru di bagian "Contoh Lokal - Aplikasi Kontainer"
+- **contoh/README.md**: Diperbarui untuk menyoroti contoh container app, menambahkan entri matriks perbandingan, dan memperbarui referensi/arsitektur teknologi
+- **Garis Besar Kursus & Panduan Belajar**: Diperbarui untuk merujuk contoh container app dan pola deployment baru di bab-bab yang relevan
 
 #### Divalidasi
 - ✅ Semua contoh baru dapat di-deploy dengan `azd up` dan mengikuti praktik terbaik
-- ✅ Tautan silang dokumentasi dan navigasi diperbarui
-- ✅ Contoh mencakup skenario dari pemula hingga lanjutan, termasuk microservices produksi
+- ✅ Tautan silang dan navigasi dokumentasi diperbarui
+- ✅ Contoh mencakup skenario pemula hingga lanjutan, termasuk microservices produksi
 
 #### Catatan
-- **Ruang Lingkup**: Dokumentasi dan contoh hanya dalam bahasa Inggris
-- **Langkah Selanjutnya**: Perluasan dengan pola container lanjutan tambahan dan otomasi CI/CD di rilis mendatang
+- **Cakupan**: Hanya dokumentasi dan contoh berbahasa Inggris
+- **Langkah Berikutnya**: Perluas dengan pola kontainer lanjutan tambahan dan otomatisasi/CI/CD dalam rilis mendatang
 
 ### [v3.5.0] - 2025-11-19
 
 #### Rebranding Produk: Microsoft Foundry
-**Versi ini menerapkan perubahan nama produk secara menyeluruh dari "Microsoft Foundry" menjadi "Microsoft Foundry" di semua dokumentasi bahasa Inggris, mencerminkan rebranding resmi Microsoft.**
+**Versi ini menerapkan perubahan nama produk secara menyeluruh dari "Microsoft Foundry" menjadi "Microsoft Foundry" di seluruh dokumentasi berbahasa Inggris, sesuai dengan rebranding resmi Microsoft.**
 
 #### Diubah
-- **🔄 Pembaruan Nama Produk**: Rebranding lengkap dari "Microsoft Foundry" ke "Microsoft Foundry"
-  - Memperbarui semua referensi di seluruh dokumentasi bahasa Inggris dalam folder `docs/`
+- **🔄 Pembaruan Nama Produk**: Rebranding menyeluruh dari "Microsoft Foundry" menjadi "Microsoft Foundry"
+  - Memperbarui semua referensi di seluruh dokumentasi berbahasa Inggris dalam `docs/` folder
   - Mengganti nama folder: `docs/ai-foundry/` → `docs/microsoft-foundry/`
   - Mengganti nama file: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
   - Total: 23 referensi konten diperbarui di 7 file dokumentasi
 
 - **📁 Perubahan Struktur Folder**:
-  - `docs/ai-foundry/` diganti menjadi `docs/microsoft-foundry/`
-  - Semua referensi silang diperbarui untuk mencerminkan struktur folder baru
+  - `docs/ai-foundry/` diubah namanya menjadi `docs/microsoft-foundry/`
+  - Semua referensi silang diperbarui untuk mencerminkan struktur folder yang baru
   - Tautan navigasi divalidasi di seluruh dokumentasi
 
 - **📄 Penggantian Nama File**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Semua tautan internal diperbarui untuk merujuk nama file baru
+  - Semua tautan internal diperbarui agar merujuk ke nama file yang baru
 
 #### File yang Diperbarui
 - **Dokumentasi Bab** (7 file):
   - `docs/microsoft-foundry/ai-model-deployment.md` - 3 pembaruan tautan navigasi
   - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 referensi nama produk diperbarui
   - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Sudah menggunakan Microsoft Foundry (dari pembaruan sebelumnya)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 referensi diperbarui (gambaran, umpan balik komunitas, dokumentasi)
-  - `docs/getting-started/azd-basics.md` - 4 tautan silang diperbarui
+  - `docs/microsoft-foundry/production-ai-practices.md` - 3 referensi diperbarui (ikhtisar, masukan komunitas, dokumentasi)
+  - `docs/getting-started/azd-basics.md` - 4 tautan referensi silang diperbarui
   - `docs/getting-started/first-project.md` - 2 tautan navigasi bab diperbarui
-  - `docs/getting-started/installation.md` - 2 tautan bab berikutnya diperbarui
+  - `docs/getting-started/installation.md` - 2 tautan ke bab berikutnya diperbarui
   - `docs/troubleshooting/ai-troubleshooting.md` - 3 referensi diperbarui (navigasi, komunitas Discord)
   - `docs/troubleshooting/common-issues.md` - 1 tautan navigasi diperbarui
   - `docs/troubleshooting/debugging.md` - 1 tautan navigasi diperbarui
 
 - **File Struktur Kursus** (2 file):
-  - `README.md` - 17 referensi diperbarui (gambaran kursus, judul bab, bagian template, wawasan komunitas)
-  - `course-outline.md` - 14 referensi diperbarui (gambaran, tujuan pembelajaran, sumber daya bab)
+  - `README.md` - 17 referensi diperbarui (ikhtisar kursus, judul bab, bagian templat, wawasan komunitas)
+  - `course-outline.md` - 14 referensi diperbarui (ikhtisar, tujuan pembelajaran, sumber daya bab)
 
 #### Divalidasi
-- ✅ Tidak ada referensi path folder "ai-foundry" yang tersisa di dokumen bahasa Inggris
-- ✅ Tidak ada referensi nama produk "Microsoft Foundry" yang tersisa di dokumen bahasa Inggris
-- ✅ Semua tautan navigasi berfungsi dengan struktur folder baru
-- ✅ Penggantian nama file dan folder berhasil dilakukan
-- ✅ Referensi silang antar bab divalidasi
+- ✅ Tidak ada lagi referensi jalur folder "ai-foundry" di dokumentasi berbahasa Inggris
+- ✅ Tidak ada lagi referensi nama produk "Microsoft Foundry" di dokumentasi berbahasa Inggris
+- ✅ Semua tautan navigasi berfungsi dengan struktur folder yang baru
+- ✅ Penggantian nama file dan folder berhasil diselesaikan
+- ✅ Referensi silang antarbab telah divalidasi
 
 #### Catatan
-- **Ruang Lingkup**: Perubahan diterapkan hanya pada dokumentasi bahasa Inggris di folder `docs/`
-- **Terjemahan**: Folder terjemahan (`translations/`) tidak diperbarui pada versi ini
-- **Workshop**: Materi workshop (`workshop/`) tidak diperbarui pada versi ini
-- **Contoh**: File contoh mungkin masih merujuk nama lama (akan diperbaiki pada pembaruan berikutnya)
-- **Tautan Eksternal**: URL eksternal dan referensi repository GitHub tetap tidak berubah
+- **Cakupan**: Perubahan diterapkan hanya pada dokumentasi berbahasa Inggris di `docs/` folder
+- **Terjemahan**: Folder terjemahan (`translations/`) tidak diperbarui dalam versi ini
+- **Lokakarya**: Materi lokakarya (`workshop/`) tidak diperbarui dalam versi ini
+- **Contoh**: File contoh mungkin masih merujuk pada penamaan lama (akan ditangani dalam pembaruan mendatang)
+- **Tautan Eksternal**: URL eksternal dan referensi repositori GitHub tidak berubah
 
 #### Panduan Migrasi untuk Kontributor
-Jika Anda memiliki cabang lokal atau dokumentasi yang merujuk struktur lama:
+Jika Anda memiliki cabang lokal atau dokumentasi yang merujuk pada struktur lama:
 1. Perbarui referensi folder: `docs/ai-foundry/` → `docs/microsoft-foundry/`
 2. Perbarui referensi file: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
 3. Ganti nama produk: "Microsoft Foundry" → "Microsoft Foundry"
-4. Validasi semua tautan internal dokumentasi masih berfungsi
+4. Validasi bahwa semua tautan dokumentasi internal tetap berfungsi
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Peningkatan Pratinjau dan Validasi Infrastruktur
-**Versi ini memperkenalkan dukungan komprehensif untuk fitur pratinjau Azure Developer CLI baru dan meningkatkan pengalaman pengguna workshop.**
+#### Peningkatan Pratinjau Infrastruktur dan Validasi
+**Versi ini memperkenalkan dukungan komprehensif untuk fitur pratinjau Azure Developer CLI yang baru dan meningkatkan pengalaman pengguna lokakarya.**
 
 #### Ditambahkan
-- **🧪 Dokumentasi fitur azd provision --preview**: Liputan lengkap kemampuan pratinjau infrastruktur baru
-  - Referensi perintah dan contoh penggunaan dalam cheat sheet
-  - Integrasi rinci dalam panduan penyediaan dengan studi kasus dan manfaat
-  - Integrasi pemeriksaan pra-penerbangan untuk validasi deployment lebih aman
-  - Pembaruan panduan memulai dengan praktik deployment utama keselamatan
-- **🚧 Banner Status Workshop**: Banner HTML profesional yang menunjukkan status pengembangan workshop
-  - Desain gradasi dengan indikator konstruksi untuk komunikasi pengguna yang jelas
-  - Tanda waktu pembaruan terakhir untuk transparansi
-  - Desain responsif mobile untuk semua jenis perangkat
+- **🧪 Dokumentasi Fitur azd provision --preview**: Cakupan komprehensif kemampuan pratinjau infrastruktur yang baru
+  - Referensi perintah dan contoh penggunaan dalam lembar contekan
+  - Integrasi terperinci dalam panduan penyediaan beserta kasus penggunaan dan manfaatnya
+  - Integrasi pemeriksaan pra-penerbangan untuk validasi deployment yang lebih aman
+  - Pembaruan panduan memulai dengan praktik deployment yang mengutamakan keselamatan
+- **🚧 Spanduk Status Lokakarya**: Spanduk HTML profesional yang menunjukkan status pengembangan lokakarya
+  - Desain gradasi dengan indikator konstruksi untuk komunikasi yang jelas kepada pengguna
+  - Stempel waktu pembaruan terakhir demi transparansi
+  - Desain responsif seluler untuk semua jenis perangkat
 
-#### Ditingkatkan
-- **Keamanan Infrastruktur**: Fitur pratinjau terintegrasi di seluruh dokumentasi deployment
-- **Validasi Pra-Deployment**: Skrip otomatis kini mencakup pengujian pratinjau infrastruktur
-- **Alur Kerja Pengembang**: Urutan perintah diperbarui untuk menyertakan pratinjau sebagai praktik terbaik
-- **Pengalaman Workshop**: Harapan jelas ditetapkan kepada pengguna mengenai status pengembangan konten
+#### Disempurnakan
+- **Keamanan Infrastruktur**: Fungsionalitas pratinjau diintegrasikan di seluruh dokumentasi deployment
+- **Validasi Sebelum Deployment**: Skrip otomatis kini menyertakan pengujian pratinjau infrastruktur
+- **Alur Kerja Pengembang**: Urutan perintah diperbarui agar menyertakan pratinjau sebagai praktik terbaik
+- **Pengalaman Lokakarya**: Pengguna mendapatkan ekspektasi yang jelas mengenai status pengembangan konten
 
 #### Diubah
-- **Praktik Terbaik Deployment**: Alur kerja pratinjau-pertama sekarang direkomendasikan
-- **Alur Dokumentasi**: Validasi infrastruktur dipindah ke tahap awal proses pembelajaran
-- **Penyajian Workshop**: Komunikasi status profesional dengan garis waktu pengembangan yang jelas
+- **Praktik Terbaik Deployment**: Alur kerja yang mengutamakan pratinjau kini direkomendasikan
+- **Alur Dokumentasi**: Validasi infrastruktur dipindahkan ke tahap lebih awal dalam proses pembelajaran
+- **Penyajian Lokakarya**: Komunikasi status profesional dengan linimasa pengembangan yang jelas
 
 #### Ditingkatkan
-- **Pendekatan Keselamatan**: Perubahan infrastruktur kini dapat divalidasi sebelum deployment
+- **Pendekatan yang Mengutamakan Keselamatan**: Perubahan infrastruktur kini dapat divalidasi sebelum deployment
 - **Kolaborasi Tim**: Hasil pratinjau dapat dibagikan untuk ditinjau dan disetujui
-- **Kesadaran Biaya**: Pemahaman lebih baik tentang biaya sumber daya sebelum penyediaan
-- **Mitigasi Risiko**: Mengurangi kegagalan deployment melalui validasi terlebih dahulu
+- **Kesadaran Biaya**: Pemahaman biaya sumber daya yang lebih baik sebelum penyediaan
+- **Mitigasi Risiko**: Kegagalan deployment berkurang berkat validasi sebelumnya
 
 #### Implementasi Teknis
-- **Integrasi Multi-dokumen**: Fitur pratinjau didokumentasikan di 4 file utama
-- **Pola Perintah**: Sintaks dan contoh konsisten di seluruh dokumentasi
+- **Integrasi Multi-Dokumen**: Fitur pratinjau didokumentasikan di 4 file utama
+- **Pola Perintah**: Sintaks dan contoh yang konsisten di seluruh dokumentasi
 - **Integrasi Praktik Terbaik**: Pratinjau disertakan dalam alur kerja dan skrip validasi
-- **Indikator Visual**: Penandaan fitur BARU yang jelas untuk menemukan fitur
+- **Indikator Visual**: Penanda fitur BARU yang jelas agar mudah ditemukan
 
-#### Infrastruktur Workshop
-- **Komunikasi Status**: Banner HTML profesional dengan gaya gradasi
+#### Infrastruktur Lokakarya
+- **Komunikasi Status**: Spanduk HTML profesional dengan gaya gradasi
 - **Pengalaman Pengguna**: Status pengembangan yang jelas mencegah kebingungan
-- **Penyajian Profesional**: Menjaga kredibilitas repositori sambil mengatur ekspektasi
-- **Transparansi Garis Waktu**: Tanda waktu pembaruan terakhir Oktober 2025 untuk akuntabilitas
+- **Penyajian Profesional**: Menjaga kredibilitas repositori sekaligus menetapkan ekspektasi
+- **Transparansi Linimasa**: Stempel waktu pembaruan terakhir Oktober 2025 sebagai bentuk akuntabilitas
 
 ### [v3.3.0] - 2025-09-24
 
-#### Materi Workshop Diperluas dan Pengalaman Pembelajaran Interaktif
-**Versi ini memperkenalkan materi workshop komprehensif dengan panduan interaktif berbasis browser dan jalur pembelajaran terstruktur.**
+#### Materi Lokakarya yang Disempurnakan dan Pengalaman Pembelajaran Interaktif
+**Versi ini memperkenalkan materi lokakarya komprehensif dengan panduan interaktif berbasis browser dan jalur pembelajaran terstruktur.**
 
 #### Ditambahkan
-- **🎥 Panduan Workshop Interaktif**: Pengalaman workshop berbasis browser dengan kemampuan pratinjau MkDocs
-- **📝 Instruksi Workshop Terstruktur**: Jalur pembelajaran terarah 7 langkah dari penemuan hingga kustomisasi
-  - 0-Pengenalan: Gambaran workshop dan setup
-  - 1-Pilih-Template-AI: Proses penemuan dan pemilihan template
-  - 2-Verifikasi-Template-AI: Prosedur deployment dan validasi
-  - 3-Bongkar-Template-AI: Memahami arsitektur template
-  - 4-Konfigurasi-Template-AI: Konfigurasi dan kustomisasi
-  - 5-Kustomisasi-Template-AI: Modifikasi dan iterasi lanjutan
-  - 6-Pembersihan-Infrastruktur: Pembersihan dan manajemen sumber daya
+- **🎥 Panduan Lokakarya Interaktif**: Pengalaman lokakarya berbasis browser dengan kemampuan pratinjau MkDocs
+- **📝 Petunjuk Lokakarya Terstruktur**: Jalur pembelajaran terpandu 7 langkah, dari penemuan hingga kustomisasi
+  - 0-Pengenalan: Ikhtisar dan penyiapan lokakarya
+  - 1-Pilih-Templat-AI: Proses penemuan dan pemilihan templat
+  - 2-Validasi-Templat-AI: Prosedur deployment dan validasi
+  - 3-Uraikan-Templat-AI: Memahami arsitektur templat
+  - 4-Konfigurasi-Templat-AI: Konfigurasi dan kustomisasi
+  - 5-Kustomisasi-Templat-AI: Modifikasi dan iterasi lanjutan
+  - 6-Hapus-Infrastruktur: Pembersihan dan pengelolaan sumber daya
   - 7-Penutup: Ringkasan dan langkah selanjutnya
-- **🛠️ Peralatan Workshop**: Konfigurasi MkDocs dengan tema Material untuk pengalaman belajar yang lebih baik
-- **🎯 Jalur Pembelajaran Hands-On**: Metodologi 3 langkah (Penemuan → Deployment → Kustomisasi)
-- **📱 Integrasi GitHub Codespaces**: Setup lingkungan pengembangan yang mulus
+- **🛠️ Perangkat Lokakarya**: Konfigurasi MkDocs dengan tema Material untuk meningkatkan pengalaman belajar
+- **🎯 Jalur Pembelajaran Praktik**: Metodologi 3 langkah (Penemuan → Deployment → Kustomisasi)
+- **📱 Integrasi GitHub Codespaces**: Penyiapan lingkungan pengembangan yang lancar
+
+#### Disempurnakan
+- **Lab Lokakarya AI**: Diperluas dengan pengalaman belajar terstruktur yang komprehensif selama 2–3 jam
+- **Dokumentasi Lokakarya**: Penyajian profesional dengan navigasi dan alat bantu visual
+- **Progres Pembelajaran**: Panduan langkah demi langkah yang jelas, mulai dari pemilihan templat hingga deployment produksi
+- **Pengalaman Pengembang**: Perangkat terintegrasi untuk alur kerja pengembangan yang lebih efisien
 
 #### Ditingkatkan
-- **Lab Workshop AI**: Diperluas dengan pengalaman pembelajaran terstruktur selama 2-3 jam
-- **Dokumentasi Workshop**: Penyajian profesional dengan navigasi dan bantuan visual
-- **Progres Pembelajaran**: Panduan langkah demi langkah yang jelas dari pemilihan template hingga deployment produksi
-- **Pengalaman Pengembang**: Alat terintegrasi untuk alur kerja pengembangan yang efisien
+- **Aksesibilitas**: Antarmuka berbasis browser dengan pencarian, fungsi salin, dan pengalih tema
+- **Pembelajaran Mandiri**: Struktur lokakarya fleksibel yang mengakomodasi kecepatan belajar berbeda
+- **Penerapan Praktis**: Skenario deployment templat AI di dunia nyata
+- **Integrasi Komunitas**: Integrasi Discord untuk dukungan dan kolaborasi lokakarya
 
-#### Ditingkatkan
-- **Aksesibilitas**: Antarmuka berbasis browser dengan pencarian, fungsi salin, dan toggle tema
-- **Pembelajaran Mandiri**: Struktur workshop fleksibel yang mengakomodasi kecepatan belajar berbeda
-- **Aplikasi Praktis**: Skenario deployment template AI dunia nyata
-- **Integrasi Komunitas**: Integrasi Discord untuk dukungan dan kolaborasi workshop
-
-#### Fitur Workshop
-- **Pencarian Bawaan**: Penemuan cepat kata kunci dan pelajaran
-- **Salin Blok Kode**: Fungsi gulir dan salin untuk semua contoh kode
-- **Toggle Tema**: Dukungan mode gelap/terang untuk preferensi berbeda
-- **Aset Visual**: Screenshot dan diagram untuk pemahaman lebih baik
-- **Integrasi Bantuan**: Akses langsung ke Discord untuk dukungan komunitas
+#### Fitur Lokakarya
+- **Pencarian Bawaan**: Penemuan kata kunci dan pelajaran secara cepat
+- **Salin Blok Kode**: Fungsi salin saat diarahkan untuk semua contoh kode
+- **Alihkan Tema**: Gelap/dukungan mode terang untuk preferensi berbeda
+- **Aset Visual**: Tangkapan layar dan diagram untuk meningkatkan pemahaman
+- **Integrasi Bantuan**: Akses Discord langsung untuk dukungan komunitas
 
 ### [v3.2.0] - 2025-09-17
 
-#### Restrukturisasi Navigasi Besar dan Sistem Pembelajaran Berbasis Bab
-**Versi ini memperkenalkan struktur pembelajaran berbasis bab yang komprehensif dengan navigasi yang ditingkatkan di seluruh repositori.**
+#### Perombakan Besar Navigasi dan Sistem Pembelajaran Berbasis Bab
+**Versi ini memperkenalkan struktur pembelajaran berbasis bab yang menyeluruh dengan navigasi yang ditingkatkan di seluruh repositori.**
 
 #### Ditambahkan
-- **📚 Sistem Pembelajaran Berbasis Bab**: Menstrukturkan ulang seluruh kursus menjadi 8 bab pembelajaran progresif
-  - Bab 1: Dasar & Mulai Cepat (⭐ - 30-45 menit)
-  - Bab 2: Pengembangan AI-Pertama (⭐⭐ - 1-2 jam)
-  - Bab 3: Konfigurasi & Autentikasi (⭐⭐ - 45-60 menit)
-  - Bab 4: Infrastruktur sebagai Kode & Deployment (⭐⭐⭐ - 1-1.5 jam)
-  - Bab 5: Solusi AI Multi-Agen (⭐⭐⭐⭐ - 2-3 jam)
+- **📚 Sistem Pembelajaran Berbasis Bab**: Menyusun ulang seluruh kursus menjadi 8 bab pembelajaran progresif
+  - Bab 1: Dasar-Dasar & Mulai Cepat (⭐ - 30–45 menit)
+  - Bab 2: Pengembangan yang Mengutamakan AI (⭐⭐ - 1–2 jam)
+  - Bab 3: Konfigurasi & Autentikasi (⭐⭐ - 45–60 menit)
+  - Bab 4: Infrastruktur sebagai Kode & Deployment (⭐⭐⭐ - 1–1,5 jam)
+  - Bab 5: Solusi AI Multi-Agen (⭐⭐⭐⭐ - 2–3 jam)
   - Bab 6: Validasi & Perencanaan Pra-Deployment (⭐⭐ - 1 jam)
-  - Bab 7: Pemecahan Masalah & Debugging (⭐⭐ - 1-1.5 jam)
-  - Bab 8: Pola Produksi & Enterprise (⭐⭐⭐⭐ - 2-3 jam)
-- **📚 Sistem Navigasi Komprehensif**: Header dan footer navigasi yang konsisten di seluruh dokumentasi
+  - Bab 7: Pemecahan Masalah & Debugging (⭐⭐ - 1–1,5 jam)
+  - Bab 8: Pola Produksi & Perusahaan (⭐⭐⭐⭐ - 2–3 jam)
+- **📚 Sistem Navigasi Menyeluruh**: Header dan footer navigasi yang konsisten di seluruh dokumentasi
 - **🎯 Pelacakan Progres**: Daftar periksa penyelesaian kursus dan sistem verifikasi pembelajaran
-- **🗺️ Panduan Jalur Pembelajaran**: Titik masuk yang jelas untuk tingkat pengalaman dan tujuan berbeda
-- **🔗 Navigasi Referensi Silang**: Bab terkait dan prasyarat terhubung dengan jelas
+- **🗺Panduan Jalur Pembelajaran**: Titik awal yang jelas untuk berbagai tingkat pengalaman dan sasaran
+- **🔗 Navigasi Referensi Silang**: Bab terkait dan prasyarat ditautkan dengan jelas
 
-#### Ditingkatkan
-- **Struktur README**: Diubah menjadi platform pembelajaran terstruktur dengan organisasi berbasis bab
-- **Navigasi Dokumentasi**: Setiap halaman kini menyertakan konteks bab dan panduan progresi
-- **Organisasi Template**: Contoh dan template dipetakan ke bab pembelajaran yang sesuai
-- **Integrasi Sumber Daya**: Cheat sheet, FAQ, dan panduan belajar terhubung ke bab terkait
-- **Integrasi Workshop**: Lab praktis dipetakan ke beberapa tujuan pembelajaran bab
+#### Disempurnakan
+- **Struktur README**: Diubah menjadi platform pembelajaran terstruktur dengan pengaturan berbasis bab
+- **Navigasi Dokumentasi**: Setiap halaman kini menyertakan konteks bab dan panduan progres
+- **Pengaturan Template**: Contoh dan template dipetakan ke bab pembelajaran yang sesuai
+- **Integrasi Sumber Daya**: Lembar contekan, FAQ, dan panduan belajar dihubungkan ke bab yang relevan
+- **Integrasi Lokakarya**: Lab praktik dipetakan ke berbagai tujuan pembelajaran bab
 
 #### Diubah
-- **Progres Pembelajaran**: Berpindah dari dokumentasi linear ke pembelajaran berbasis bab yang fleksibel
-- **Penempatan Konfigurasi**: Memposisikan kembali panduan konfigurasi sebagai Bab 3 untuk alur pembelajaran yang lebih baik
-- **Integrasi Konten AI**: Integrasi konten khusus AI yang lebih baik di seluruh perjalanan pembelajaran
-- **Konten Produksi**: Pola lanjutan dikonsolidasikan di Bab 8 untuk pelajar tingkat perusahaan
+- **Progres Pembelajaran**: Beralih dari dokumentasi linear ke pembelajaran fleksibel berbasis bab
+- **Penempatan Konfigurasi**: Memindahkan panduan konfigurasi ke Bab 3 untuk alur pembelajaran yang lebih baik
+- **Integrasi Konten AI**: Integrasi konten khusus AI yang lebih baik di sepanjang perjalanan pembelajaran
+- **Konten Produksi**: Pola lanjutan dikonsolidasikan di Bab 8 untuk peserta tingkat perusahaan
 
 #### Ditingkatkan
-- **Pengalaman Pengguna**: Navigasi breadcrumb yang jelas dan indikator progres bab
+- **Pengalaman Pengguna**: Jejak navigasi yang jelas dan indikator progres bab
 - **Aksesibilitas**: Pola navigasi konsisten untuk memudahkan penelusuran kursus
-- **Presentasi Profesional**: Struktur kursus ala universitas yang sesuai untuk pelatihan akademik dan korporat
-- **Efisiensi Pembelajaran**: Waktu berkurang untuk menemukan konten relevan melalui organisasi yang lebih baik
+- **Penyajian Profesional**: Struktur kursus bergaya universitas yang sesuai untuk pelatihan akademis dan perusahaan
+- **Efisiensi Pembelajaran**: Waktu untuk menemukan konten yang relevan berkurang berkat pengaturan yang lebih baik
 
 #### Implementasi Teknis
-- **Header Navigasi**: Navigasi bab distandarisasi di lebih dari 40 file dokumentasi
-- **Navigasi Footer**: Panduan progres yang konsisten dan indikator penyelesaian bab
-- **Tautan Silang**: Sistem tautan internal komprehensif yang menghubungkan konsep terkait
-- **Pemetaan Bab**: Template dan contoh dikaitkan secara jelas dengan tujuan pembelajaran
+- **Header Navigasi**: Navigasi bab distandardisasi di lebih dari 40 file dokumentasi
+- **Navigasi Footer**: Panduan progres dan indikator penyelesaian bab yang konsisten
+- **Penautan Silang**: Sistem tautan internal menyeluruh yang menghubungkan konsep terkait
+- **Pemetaan Bab**: Template dan contoh dikaitkan dengan jelas ke tujuan pembelajaran
 
-#### Peningkatan Panduan Studi
-- **📚 Tujuan Pembelajaran Komprehensif**: Panduan studi direstrukturisasi agar sesuai dengan sistem 8 bab
-- **🎯 Penilaian Berbasis Bab**: Setiap bab mencakup tujuan pembelajaran spesifik dan latihan praktis
-- **📋 Pelacakan Progres**: Jadwal pembelajaran mingguan dengan hasil terukur dan daftar periksa penyelesaian
+#### Penyempurnaan Panduan Belajar
+- **📚 Tujuan Pembelajaran Menyeluruh**: Menyusun ulang panduan belajar agar selaras dengan sistem 8 bab
+- **🎯 Penilaian Berbasis Bab**: Setiap bab mencakup tujuan pembelajaran khusus dan latihan praktis
+- **📋 Pelacakan Progres**: Jadwal belajar mingguan dengan hasil terukur dan daftar periksa penyelesaian
 - **❓ Pertanyaan Penilaian**: Pertanyaan validasi pengetahuan untuk setiap bab dengan hasil profesional
-- **🛠️ Latihan Praktis**: Aktivitas langsung dengan skenario penerapan nyata dan pemecahan masalah
-- **📊 Progres Keterampilan**: Kemajuan jelas dari konsep dasar ke pola perusahaan dengan fokus pengembangan karier
+- **🛠Latihan Praktis**: Kegiatan praktik dengan skenario deployment nyata dan pemecahan masalah
+- **📊 Progres Keterampilan**: Kemajuan yang jelas dari konsep dasar ke pola perusahaan dengan fokus pada pengembangan karier
 - **🎓 Kerangka Sertifikasi**: Hasil pengembangan profesional dan sistem pengakuan komunitas
-- **⏱️ Manajemen Garis Waktu**: Rencana pembelajaran terstruktur 10 minggu dengan validasi tonggak pencapaian
+- **⏱Pengelolaan Linimasa**: Rencana pembelajaran terstruktur selama 10 minggu dengan validasi pencapaian
 
 ### [v3.1.0] - 2025-09-17
 
-#### Solusi AI Multi-Agen yang Ditingkatkan
-**Versi ini meningkatkan solusi multi-agen ritel dengan penamaan agen yang lebih baik dan dokumentasi yang diperbaharui.**
+#### Solusi AI Multi-Agen yang Disempurnakan
+**Versi ini menyempurnakan solusi ritel multi-agen dengan penamaan agen yang lebih baik dan dokumentasi yang ditingkatkan.**
 
-#### Perubahan
-- **Terminologi Multi-Agen**: Mengganti "agen Cora" dengan "agen Pelanggan" di seluruh solusi multi-agen ritel untuk pemahaman yang lebih jelas
-- **Arsitektur Agen**: Memperbarui semua dokumentasi, template ARM, dan contoh kode untuk menggunakan penamaan "agen Pelanggan" yang konsisten
-- **Contoh Konfigurasi**: Memodernisasi pola konfigurasi agen dengan konvensi penamaan terbaru
-- **Konsistensi Dokumentasi**: Memastikan semua referensi menggunakan nama agen profesional dan deskriptif
+#### Diubah
+- **Terminologi Multi-Agen**: Mengganti "agen Cora" dengan "agen Customer" di seluruh solusi ritel multi-agen agar lebih mudah dipahami
+- **Arsitektur Agen**: Memperbarui semua dokumentasi, template ARM, dan contoh kode agar menggunakan penamaan "agen Customer" yang konsisten
+- **Contoh Konfigurasi**: Memodernisasi pola konfigurasi agen dengan konvensi penamaan yang diperbarui
+- **Konsistensi Dokumentasi**: Memastikan semua referensi menggunakan nama agen yang profesional dan deskriptif
+
+#### Disempurnakan
+- **Paket Template ARM**: Memperbarui retail-multiagent-arm-template dengan referensi agen Customer
+- **Diagram Arsitektur**: Memperbarui diagram Mermaid dengan penamaan agen yang diperbarui
+- **Contoh Kode**: Kelas Python dan contoh implementasi kini menggunakan penamaan CustomerAgent
+- **Variabel Lingkungan**: Memperbarui semua skrip deployment agar menggunakan CUSTOMER_AGENT_NAME konvensi
 
 #### Ditingkatkan
-- **Paket Template ARM**: Memperbarui retail-multiagent-arm-template dengan referensi agen Pelanggan
-- **Diagram Arsitektur**: Menyegarkan diagram Mermaid dengan penamaan agen terbaru
-- **Contoh Kode**: Kelas Python dan contoh implementasi sekarang menggunakan penamaan CustomerAgent
-- **Variabel Lingkungan**: Memperbarui semua skrip penerapan untuk menggunakan konvensi CUSTOMER_AGENT_NAME
-
-#### Diperbaiki
-- **Pengalaman Pengembang**: Peran dan tanggung jawab agen yang lebih jelas dalam dokumentasi
-- **Kesiapan Produksi**: Penyelarasan yang lebih baik dengan konvensi penamaan perusahaan
-- **Materi Pembelajaran**: Penamaan agen yang lebih intuitif untuk tujuan pendidikan
-- **Kegunaan Template**: Mempermudah pemahaman fungsi agen dan pola penerapan
+- **Pengalaman Developer**: Peran dan tanggung jawab agen dijelaskan dengan lebih baik dalam dokumentasi
+- **Kesiapan Produksi**: Keselarasan yang lebih baik dengan konvensi penamaan perusahaan
+- **Materi Pembelajaran**: Penamaan agen yang lebih intuitif untuk keperluan pembelajaran
+- **Kemudahan Penggunaan Template**: Pemahaman yang lebih mudah tentang fungsi agen dan pola deployment
 
 #### Detail Teknis
 - Memperbarui diagram arsitektur Mermaid dengan referensi CustomerAgent
 - Mengganti nama kelas CoraAgent dengan CustomerAgent dalam contoh Python
-- Memodifikasi konfigurasi JSON template ARM untuk menggunakan tipe agen "customer"
-- Memperbarui variabel lingkungan dari CORA_AGENT_* ke pola CUSTOMER_AGENT_*
-- Menyegarkan semua perintah penerapan dan konfigurasi container
+- Mengubah konfigurasi JSON template ARM agar menggunakan jenis agen "customer"
+- Memperbarui variabel lingkungan dari CORA_AGENT_* menjadi CUSTOMER_AGENT_* pola
+- Memperbarui semua perintah deployment dan konfigurasi kontainer
 
 ### [v3.0.0] - 2025-09-12
 
-#### Perubahan Besar - Fokus Pengembang AI dan Integrasi Microsoft Foundry
-**Versi ini mengubah repositori menjadi sumber pembelajaran komprehensif berfokus AI dengan integrasi Microsoft Foundry.**
+#### Perubahan Besar - Fokus Developer AI dan Integrasi Microsoft Foundry
+**Versi ini mengubah repositori menjadi sumber pembelajaran komprehensif yang berfokus pada AI dengan integrasi Microsoft Foundry.**
 
 #### Ditambahkan
-- **🤖 Jalur Pembelajaran AI-Pertama**: Restrukturisasi lengkap memprioritaskan pengembang dan insinyur AI
-- **Panduan Integrasi Microsoft Foundry**: Dokumentasi lengkap untuk menghubungkan AZD dengan layanan Microsoft Foundry
-- **Pola Penerapan Model AI**: Panduan rinci mencakup pemilihan model, konfigurasi, dan strategi penerapan produksi
-- **Lab Workshop AI**: Workshop langsung 2-3 jam untuk mengonversi aplikasi AI menjadi solusi yang dapat diterapkan dengan AZD
-- **Praktik Terbaik AI Produksi**: Pola siap perusahaan untuk penskalaan, pemantauan, dan pengamanan beban kerja AI
-- **Panduan Pemecahan Masalah Khusus AI**: Pemecahan masalah komprehensif untuk Microsoft Foundry Models, Cognitive Services, dan isu penerapan AI
-- **Galeri Template AI**: Koleksi unggulan template Microsoft Foundry dengan peringkat kompleksitas
-- **Materi Workshop**: Struktur workshop lengkap dengan lab praktis dan materi referensi
+- **🤖 Jalur Pembelajaran yang Mengutamakan AI**: Perombakan menyeluruh yang memprioritaskan developer dan engineer AI
+- **Panduan Integrasi Microsoft Foundry**: Dokumentasi menyeluruh untuk menghubungkan AZD dengan layanan Microsoft Foundry
+- **Pola Deployment Model AI**: Panduan terperinci tentang pemilihan model, konfigurasi, dan strategi deployment produksi
+- **Lab Lokakarya AI**: Lokakarya praktik selama 2–3 jam untuk mengubah aplikasi AI menjadi solusi yang dapat di-deploy dengan AZD
+- **Praktik Terbaik AI Produksi**: Pola siap perusahaan untuk menskalakan, memantau, dan mengamankan beban kerja AI
+- **Panduan Pemecahan Masalah Khusus AI**: Panduan pemecahan masalah menyeluruh untuk Microsoft Foundry Models, Cognitive Services, dan masalah deployment AI
+- **Galeri Template AI**: Koleksi unggulan template Microsoft Foundry beserta tingkat kompleksitasnya
+- **Materi Lokakarya**: Struktur lokakarya lengkap dengan lab praktik dan materi referensi
 
-#### Ditingkatkan
-- **Struktur README**: Fokus pengembang AI dengan data minat komunitas 45% dari Discord Microsoft Foundry
-- **Jalur Pembelajaran**: Perjalanan pengembang AI khusus bersamaan dengan jalur tradisional untuk siswa dan insinyur DevOps
+#### Disempurnakan
+- **Struktur README**: Berfokus pada developer AI dengan data minat komunitas sebesar 45% dari Discord Microsoft Foundry
+- **Jalur Pembelajaran**: Perjalanan khusus developer AI di samping jalur tradisional untuk pelajar dan engineer DevOps
 - **Rekomendasi Template**: Template AI unggulan termasuk azure-search-openai-demo, contoso-chat, dan openai-chat-app-quickstart
-- **Integrasi Komunitas**: Dukungan komunitas Discord diperkuat dengan saluran dan diskusi khusus AI
+- **Integrasi Komunitas**: Dukungan komunitas Discord yang ditingkatkan dengan kanal dan diskusi khusus AI
 
 #### Fokus Keamanan & Produksi
-- **Polanya Managed Identity**: Konfigurasi autentikasi dan keamanan khusus AI
-- **Optimasi Biaya**: Pelacakan penggunaan token dan kontrol anggaran untuk beban kerja AI
-- **Penerapan Multi-Region**: Strategi penerapan aplikasi AI secara global
-- **Pemantauan Kinerja**: Metrik khusus AI dan integrasi Application Insights
+- **Pola Managed Identity**: Konfigurasi autentikasi dan keamanan khusus AI
+- **Optimalisasi Biaya**: Pelacakan penggunaan token dan kontrol anggaran untuk beban kerja AI
+- **Deployment Multiwilayah**: Strategi deployment aplikasi AI global
+- **Pemantauan Performa**: Metrik khusus AI dan integrasi Application Insights
 
 #### Kualitas Dokumentasi
-- **Struktur Kursus Linear**: Progres logis dari pola penerapan AI pemula hingga lanjutan
-- **URL Terverifikasi**: Semua tautan repositori eksternal diverifikasi dan dapat diakses
-- **Referensi Lengkap**: Semua tautan dokumentasi internal tervalidasi dan berfungsi
-- **Siap Produksi**: Pola penerapan perusahaan dengan contoh dunia nyata
+- **Struktur Kursus Linear**: Progres logis dari pola deployment AI pemula hingga lanjutan
+- **URL Tervalidasi**: Semua tautan repositori eksternal telah diverifikasi dan dapat diakses
+- **Referensi Lengkap**: Semua tautan dokumentasi internal telah divalidasi dan berfungsi
+- **Siap Produksi**: Pola deployment perusahaan dengan contoh dunia nyata
 
 ### [v2.0.0] - 2025-09-09
 
-#### Perubahan Besar - Restrukturisasi Repositori dan Peningkatan Profesional
-**Versi ini merupakan perombakan besar struktur repositori dan penyajian konten.**
+#### Perubahan Besar - Perombakan Repositori dan Penyempurnaan Profesional
+**Versi ini merupakan perombakan signifikan terhadap struktur repositori dan penyajian konten.**
 
 #### Ditambahkan
-- **Kerangka Pembelajaran Terstruktur**: Semua halaman dokumentasi kini mencakup bagian Pengantar, Tujuan Pembelajaran, dan Hasil Pembelajaran
-- **Sistem Navigasi**: Menambahkan tautan Pelajaran Sebelumnya/Berikutnya di semua dokumentasi untuk progres pembelajaran terpandu
-- **Panduan Studi**: study-guide.md komprehensif dengan tujuan belajar, latihan praktik, dan materi penilaian
-- **Presentasi Profesional**: Menghapus semua ikon emoji untuk aksesibilitas dan tampilan profesional yang lebih baik
-- **Struktur Konten yang Ditingkatkan**: Organisasi dan alur materi pembelajaran diperbaiki
+- **Kerangka Pembelajaran Terstruktur**: Semua halaman dokumentasi kini menyertakan bagian Pendahuluan, Sasaran Pembelajaran, dan Hasil Pembelajaran
+- **Sistem Navigasi**: Menambahkan tautan Pelajaran Sebelumnya/dan Pelajaran Berikutnya di seluruh dokumentasi untuk memandu progres pembelajaran
+- **Panduan Belajar**: study-guide.md yang menyeluruh dengan tujuan pembelajaran, latihan praktik, dan materi penilaian
+- **Penyajian Profesional**: Menghapus semua ikon emoji untuk meningkatkan aksesibilitas dan tampilan profesional
+- **Struktur Konten yang Disempurnakan**: Pengaturan dan alur materi pembelajaran yang ditingkatkan
 
 #### Diubah
-- **Format Dokumentasi**: Mendistandarisasi semua dokumentasi dengan struktur berfokus pembelajaran yang konsisten
-- **Alur Navigasi**: Menerapkan progres logis di semua materi pembelajaran
-- **Penyajian Konten**: Menghapus elemen dekoratif demi format yang jelas dan profesional
+- **Format Dokumentasi**: Menstandarkan semua dokumentasi dengan struktur konsisten yang berfokus pada pembelajaran
+- **Alur Navigasi**: Menerapkan progres logis di seluruh materi pembelajaran
+- **Penyajian Konten**: Menghapus elemen dekoratif dan menggantinya dengan format yang jelas dan profesional
 - **Struktur Tautan**: Memperbarui semua tautan internal untuk mendukung sistem navigasi baru
 
 #### Ditingkatkan
-- **Aksesibilitas**: Menghilangkan ketergantungan emoji untuk kompatibilitas pembaca layar yang lebih baik
-- **Tampilan Profesional**: Penyajian bersih ala akademik yang sesuai untuk pembelajaran perusahaan
-- **Pengalaman Pembelajaran**: Pendekatan terstruktur dengan tujuan dan hasil jelas untuk setiap pelajaran
-- **Organisasi Konten**: Alur logis yang lebih baik dan keterkaitan antara topik terkait
+- **Aksesibilitas**: Menghapus ketergantungan pada emoji agar lebih kompatibel dengan pembaca layar
+- **Tampilan Profesional**: Penyajian bersih bergaya akademis yang sesuai untuk pembelajaran perusahaan
+- **Pengalaman Pembelajaran**: Pendekatan terstruktur dengan sasaran dan hasil yang jelas untuk setiap pelajaran
+- **Pengaturan Konten**: Alur logis yang lebih baik dan keterkaitan antartopik terkait
 
 ### [v1.0.0] - 2025-09-09
 
-#### Rilis Awal - Repositori Pembelajaran AZD Komprehensif
+#### Rilis Awal - Repositori Pembelajaran AZD Menyeluruh
 
 #### Ditambahkan
 - **Struktur Dokumentasi Inti**
-  - Seri panduan memulai lengkap
-  - Dokumentasi lengkap penerapan dan penyediaan
+  - Seri panduan lengkap untuk memulai
+  - Dokumentasi deployment dan penyediaan sumber daya yang menyeluruh
   - Sumber daya pemecahan masalah dan panduan debugging terperinci
-  - Alat dan prosedur validasi pra-penerapan
+  - Alat dan prosedur validasi pra-deployment
 
 - **Modul Memulai**
-  - Dasar-dasar AZD: Konsep dan terminologi inti
-  - Panduan Instalasi: Instruksi pemasangan spesifik platform
-  - Panduan Konfigurasi: Pengaturan lingkungan dan autentikasi
-  - Tutorial Proyek Pertama: Pembelajaran praktis langkah demi langkah
+  - Dasar-Dasar AZD: Konsep dan terminologi inti
+  - Panduan Instalasi: Petunjuk penyiapan khusus platform
+  - Panduan Konfigurasi: Penyiapan lingkungan dan autentikasi
+  - Tutorial Proyek Pertama: Pembelajaran praktik langkah demi langkah
 
-- **Modul Penerapan dan Penyediaan**
-  - Panduan Penerapan: Dokumentasi alur kerja lengkap
-  - Panduan Penyediaan: Infrastruktur sebagai Kode dengan Bicep
-  - Praktik terbaik untuk penerapan produksi
+- **Modul Deployment dan Penyediaan Sumber Daya**
+  - Panduan Deployment: Dokumentasi alur kerja lengkap
+  - Panduan Penyediaan Sumber Daya: Infrastruktur sebagai Kode dengan Bicep
+  - Praktik terbaik untuk deployment produksi
   - Pola arsitektur multi-layanan
 
-- **Modul Validasi Pra-Penerapan**
+- **Modul Validasi Pra-Deployment**
   - Perencanaan Kapasitas: Validasi ketersediaan sumber daya Azure
-  - Pemilihan SKU: Panduan tingkat layanan komprehensif
+  - Pemilihan SKU: Panduan tingkat layanan yang menyeluruh
   - Pemeriksaan Pra-Penerbangan: Skrip validasi otomatis (PowerShell dan Bash)
-  - Estimasi biaya dan alat perencanaan anggaran
+  - Alat estimasi biaya dan perencanaan anggaran
 
 - **Modul Pemecahan Masalah**
-  - Masalah Umum: Masalah dan solusi yang sering ditemui
+  - Masalah Umum: Masalah yang sering ditemui dan solusinya
   - Panduan Debugging: Metodologi pemecahan masalah sistematis
-  - Teknik diagnostik dan alat lanjutan
-  - Pemantauan dan optimasi kinerja
+  - Teknik dan alat diagnostik tingkat lanjut
+  - Pemantauan dan optimalisasi performa
 
 - **Sumber Daya dan Referensi**
-  - Cheat Sheet Perintah: Referensi cepat untuk perintah penting
-  - Glosarium: Terminologi dan definisi akronim komprehensif
-  - FAQ: Jawaban rinci untuk pertanyaan umum
-  - Tautan sumber eksternal dan koneksi komunitas
+  - Lembar Contekan Perintah: Referensi cepat untuk perintah penting
+  - Glosarium: Definisi terminologi dan akronim yang menyeluruh
+  - FAQ: Jawaban terperinci untuk pertanyaan umum
+  - Tautan sumber daya eksternal dan koneksi komunitas
 
 - **Contoh dan Template**
   - Contoh Aplikasi Web Sederhana
-  - Template penerapan Situs Web Statis
-  - Konfigurasi Aplikasi Container
-  - Pola integrasi Basis Data
-  - Contoh arsitektur Microservices
-  - Implementasi fungsi tanpa server
+  - Template deployment Situs Web Statis
+  - Konfigurasi Aplikasi Kontainer
+  - Pola integrasi basis data
+  - Contoh arsitektur microservices
+  - Implementasi fungsi serverless
 
 #### Fitur
 - **Dukungan Multi-Platform**: Panduan instalasi dan konfigurasi untuk Windows, macOS, dan Linux
-- **Berbagai Level Keterampilan**: Konten dirancang untuk siswa hingga pengembang profesional
-- **Fokus Praktis**: Contoh langsung dan skenario dunia nyata
-- **Cakupan Komprehensif**: Dari konsep dasar hingga pola perusahaan tingkat lanjut
-- **Pendekatan Keamanan-First**: Praktik terbaik keamanan terintegrasi sepanjang materi
-- **Optimasi Biaya**: Panduan penerapan hemat biaya dan pengelolaan sumber daya
+- **Berbagai Tingkat Keahlian**: Konten yang dirancang untuk pelajar hingga developer profesional
+- **Fokus Praktis**: Contoh praktik dan skenario dunia nyata
+- **Cakupan Menyeluruh**: Dari konsep dasar hingga pola perusahaan tingkat lanjut
+- **Pendekatan yang Mengutamakan Keamanan**: Praktik terbaik keamanan yang diterapkan di seluruh materi
+- **Optimalisasi Biaya**: Panduan untuk deployment hemat biaya dan pengelolaan sumber daya
 
 #### Kualitas Dokumentasi
-- **Contoh Kode Terperinci**: Sampel kode praktis dan teruji
-- **Instruksi Langkah-demi-Langkah**: Panduan jelas dan bisa diikuti
-- **Penanganan Kesalahan Komprehensif**: Pemecahan masalah untuk isu umum
-- **Integrasi Praktik Terbaik**: Standar industri dan rekomendasi
-- **Kompatibilitas Versi**: Terupdate dengan layanan Azure dan fitur azd terbaru
+- **Contoh Kode Terperinci**: Contoh kode praktis yang telah diuji
+- **Petunjuk Langkah demi Langkah**: Panduan yang jelas dan dapat ditindaklanjuti
+- **Penanganan Kesalahan Menyeluruh**: Pemecahan masalah umum
+- **Integrasi Praktik Terbaik**: Standar dan rekomendasi industri
+- **Kompatibilitas Versi**: Selalu diperbarui dengan layanan Azure dan fitur azd terbaru
 
-## Peningkatan yang Direncanakan di Masa Depan
+## Penyempurnaan Mendatang yang Direncanakan
 
 ### Versi 3.1.0 (Direncanakan)
-#### Perluasan Platform AI
+#### Ekspansi Platform AI
 - **Dukungan Multi-Model**: Pola integrasi untuk Hugging Face, Azure Machine Learning, dan model kustom
-- **Kerangka Kerja Agen AI**: Template untuk penerapan LangChain, Semantic Kernel, dan AutoGen
+- **Kerangka Kerja Agen AI**: Template untuk deployment LangChain, Semantic Kernel, dan AutoGen
 - **Pola RAG Lanjutan**: Opsi basis data vektor selain Azure AI Search (Pinecone, Weaviate, dll.)
-- **Observabilitas AI**: Pemantauan diperkuat untuk kinerja model, penggunaan token, dan kualitas respons
+- **Observabilitas AI**: Pemantauan yang ditingkatkan untuk performa model, penggunaan token, dan kualitas respons
 
-#### Pengalaman Pengembang
-- **Ekstensi VS Code**: Pengalaman pengembangan terpadu AZD + Microsoft Foundry
-- **Integrasi GitHub Copilot**: Pembuatan template AZD dibantu AI
-- **Tutorial Interaktif**: Latihan pengkodean langsung dengan validasi otomatis untuk skenario AI
-- **Konten Video**: Tutorial video pendukung untuk pembelajar visual dengan fokus pada penerapan AI
+#### Pengalaman Developer
+- **Ekstensi VS Code**: Pengalaman pengembangan AZD + Microsoft Foundry terintegrasi
+- **Integrasi GitHub Copilot**: Pembuatan template AZD dengan bantuan AI
+- **Tutorial Interaktif**: Latihan pengodean praktik dengan validasi otomatis untuk skenario AI
+- **Konten Video**: Tutorial video pelengkap bagi pembelajar visual yang berfokus pada deployment AI
 
 ### Versi 4.0.0 (Direncanakan)
 #### Pola AI Perusahaan
 - **Kerangka Tata Kelola**: Tata kelola model AI, kepatuhan, dan jejak audit
-- **AI Multi-Penyewa**: Pola penyajian beberapa pelanggan dengan layanan AI terisolasi
-- **Penerapan AI Edge**: Integrasi dengan Azure IoT Edge dan instance container
-- **AI Hybrid Cloud**: Pola penerapan multi-cloud dan hybrid untuk beban kerja AI
+- **AI Multi-Tenant**: Pola untuk melayani banyak pelanggan dengan layanan AI yang terisolasi
+- **Deployment AI Edge**: Integrasi dengan Azure IoT Edge dan instans kontainer
+- **AI Cloud Hibrida**: Pola deployment multi-cloud dan hibrida untuk beban kerja AI
 
 #### Fitur Lanjutan
-- **Otomasi Pipeline AI**: Integrasi MLOps dengan pipeline Azure Machine Learning
-- **Keamanan Lanjutan**: Pola zero-trust, private endpoint, dan perlindungan ancaman canggih
-- **Optimasi Kinerja**: Penalaan dan strategi penskalaan lanjutan untuk aplikasi AI berthroughput tinggi
-- **Distribusi Global**: Pola pengiriman konten dan cache edge untuk aplikasi AI
+- **Otomatisasi Pipeline AI**: Integrasi MLOps dengan pipeline Azure Machine Learning
+- **Keamanan Tingkat Lanjut**: Pola zero-trust, endpoint privat, dan perlindungan ancaman tingkat lanjut
+- **Optimalisasi Performa**: Strategi penyetelan dan penskalaan tingkat lanjut untuk aplikasi AI berthroughput tinggi
+- **Distribusi Global**: Pola pengiriman konten dan caching edge untuk aplikasi AI
 
 ### Versi 3.0.0 (Direncanakan) - Digantikan oleh Rilis Saat Ini
 #### Penambahan yang Diusulkan - Kini Diimplementasikan di v3.0.0
-- ✅ **Konten Berfokus AI**: Integrasi Microsoft Foundry komprehensif (Selesai)
-- ✅ **Tutorial Interaktif**: Lab workshop AI langsung (Selesai)
-- ✅ **Modul Keamanan Lanjutan**: Pola keamanan khusus AI (Selesai)
-- ✅ **Optimasi Kinerja**: Strategi penalaan beban kerja AI (Selesai)
+- ✅ **Konten Berfokus AI**: Integrasi Microsoft Foundry yang menyeluruh (Selesai)
+- ✅ **Tutorial Interaktif**: Lab lokakarya AI praktik (Selesai)
+- ✅ **Modul Keamanan Tingkat Lanjut**: Pola keamanan khusus AI (Selesai)
+- ✅ **Optimasi Performa**: Strategi penyetelan beban kerja AI (Selesai)
 
-### Versi 2.1.0 (Direncanakan) - Sebagian Diimplementasikan di v3.0.0
-#### Peningkatan Minor - Beberapa Selesai di Rilis Saat Ini
-- ✅ **Contoh Tambahan**: Skenario penerapan berfokus AI (Selesai)
-- ✅ **FAQ Diperluas**: Pertanyaan dan pemecahan masalah khusus AI (Selesai)
-- **Integrasi Alat**: Panduan integrasi IDE dan editor diperkuat
-- ✅ **Perluasan Pemantauan**: Pola pemantauan dan peringatan khusus AI (Selesai)
+### Versi 2.1.0 (Direncanakan) - Diimplementasikan sebagian di v3.0.0
+#### Penyempurnaan Minor - Beberapa Selesai pada Rilis Saat Ini
+- ✅ **Contoh Tambahan**: Skenario penerapan yang berfokus pada AI (Selesai)
+- ✅ **FAQ yang Diperluas**: Pertanyaan dan pemecahan masalah khusus AI (Selesai)
+- **Integrasi Alat**: Panduan integrasi IDE dan editor yang disempurnakan
+- ✅ **Perluasan Pemantauan**: Pola pemantauan dan pemberitahuan khusus AI (Selesai)
 
 #### Masih Direncanakan untuk Rilis Mendatang
-- **Dokumentasi Ramah Mobile**: Desain responsif untuk pembelajaran mobile
+- **Dokumentasi Ramah Seluler**: Desain responsif untuk pembelajaran melalui perangkat seluler
 - **Akses Offline**: Paket dokumentasi yang dapat diunduh
-- **Integrasi IDE Ditingkatkan**: Ekstensi VS Code untuk alur kerja AZD + AI
-- **Dasbor Komunitas**: Metrik komunitas waktu nyata dan pelacakan kontribusi
+- **Integrasi IDE yang Disempurnakan**: Ekstensi VS Code untuk alur kerja AZD + AI
+- **Dasbor Komunitas**: Metrik komunitas dan pelacakan kontribusi secara real-time
 
-## Kontribusi ke Changelog
+## Berkontribusi pada Catatan Perubahan
 
 ### Melaporkan Perubahan
-Saat berkontribusi ke repositori ini, pastikan entri changelog mencakup:
+Saat berkontribusi pada repositori ini, pastikan entri catatan perubahan mencakup:
 
-1. **Nomor Versi**: Mengikuti penomoran semantik (major.minor.patch)
+1. **Nomor Versi**: Mengikuti pembuatan versi semantik (major.minor.patch)
 2. **Tanggal**: Tanggal rilis atau pembaruan dalam format YYYY-MM-DD
-3. **Kategori**: Ditambahkan, Diubah, Didepresiasi, Dihapus, Diperbaiki, Keamanan
-4. **Deskripsi Jelas**: Deskripsi singkat tentang apa yang berubah
-5. **Penilaian Dampak**: Bagaimana perubahan memengaruhi pengguna yang ada
+3. **Kategori**: Ditambahkan, Diubah, Tidak Berlaku Lagi, Dihapus, Diperbaiki, Keamanan
+4. **Deskripsi yang Jelas**: Deskripsi ringkas tentang perubahan yang dilakukan
+5. **Penilaian Dampak**: Dampak perubahan terhadap pengguna yang sudah ada
 
 ### Kategori Perubahan
 
 #### Ditambahkan
-- Fitur baru, bagian dokumentasi, atau kapabilitas
-- Contoh baru, template, atau sumber belajar
-- Alat tambahan, skrip, atau utilitas
+- Fitur, bagian dokumentasi, atau kemampuan baru
+- Contoh, templat, atau sumber belajar baru
+- Alat, skrip, atau utilitas tambahan
 
 #### Diubah
-- Modifikasi pada fungsi atau dokumentasi yang ada
+- Modifikasi pada fungsionalitas atau dokumentasi yang sudah ada
 - Pembaruan untuk meningkatkan kejelasan atau akurasi
-- Restrukturisasi konten atau organisasi
+- Penyusunan ulang konten atau organisasi
 
-#### Didepresiasi
-- Fitur atau pendekatan yang sedang dihentikan
+#### Tidak Berlaku Lagi
+- Fitur atau pendekatan yang mulai dihentikan
 - Bagian dokumentasi yang dijadwalkan untuk dihapus
 - Metode yang memiliki alternatif lebih baik
 
 #### Dihapus
 - Fitur, dokumentasi, atau contoh yang tidak lagi relevan
-- Informasi usang atau pendekatan yang dihentikan
-- Konten yang redundan atau dikonsolidasikan
+- Informasi usang atau pendekatan yang tidak berlaku lagi
+- Konten yang berulang atau telah digabungkan
 
 #### Diperbaiki
-- Koreksi kesalahan dalam dokumentasi atau kode
-- Penyelesaian masalah yang dilaporkan
-- Peningkatan akurasi atau fungsi
+- Koreksi atas kesalahan dalam dokumentasi atau kode
+- Penyelesaian masalah atau kendala yang dilaporkan
+- Peningkatan akurasi atau fungsionalitas
 
 #### Keamanan
-- Peningkatan atau perbaikan terkait keamanan
+- Penyempurnaan atau perbaikan terkait keamanan
 - Pembaruan praktik terbaik keamanan
 - Penyelesaian kerentanan keamanan
 
-### Panduan Penomoran Semantik
+### Panduan Pembuatan Versi Semantik
 
 #### Versi Mayor (X.0.0)
-- Perubahan besar yang memerlukan tindakan pengguna
-- Restrukturisasi signifikan konten atau organisasi
+- Perubahan yang merusak kompatibilitas dan memerlukan tindakan pengguna
+- Penyusunan ulang konten atau organisasi secara signifikan
 - Perubahan yang mengubah pendekatan atau metodologi mendasar
 
 #### Versi Minor (X.Y.0)
-- Fitur baru atau penambahan konten
-- Peningkatan yang mempertahankan kompatibilitas mundur
-- Contoh tambahan, alat, atau sumber daya
+- Fitur atau konten baru yang ditambahkan
+- Penyempurnaan yang tetap kompatibel dengan versi sebelumnya
+- Contoh, alat, atau sumber daya tambahan
 
 #### Versi Patch (X.Y.Z)
 - Perbaikan bug dan koreksi
-- Peningkatan kecil pada konten yang ada
-- Klarifikasi dan peningkatan kecil
+- Penyempurnaan kecil pada konten yang sudah ada
+- Klarifikasi dan penyempurnaan kecil
 
-## Umpan Balik dan Saran Komunitas
+## Masukan dan Saran Komunitas
 
-Kami secara aktif mendorong umpan balik komunitas untuk meningkatkan sumber belajar ini:
+Kami sangat mendorong masukan dari komunitas untuk menyempurnakan sumber belajar ini:
 
-### Cara Memberi Umpan Balik
-- **GitHub Issues**: Laporkan masalah atau sarankan perbaikan (isu khusus AI disambut)
-- **Discord Discussions**: Bagikan ide dan terlibat dengan komunitas Microsoft Foundry
-- **Pull Requests**: Berkontribusi langsung pada perbaikan konten, terutama template dan panduan AI
-- **Microsoft Foundry Discord**: Ikuti saluran #Azure untuk diskusi AZD + AI
-- **Forum Komunitas**: Ikut serta dalam diskusi pengembang Azure yang lebih luas
+### Cara Memberikan Masukan
+- **Issue GitHub**: Laporkan masalah atau sarankan penyempurnaan (Masalah khusus AI juga dipersilakan)
+- **Diskusi Discord**: Bagikan ide dan berinteraksi dengan komunitas Microsoft Foundry
+- **Pull Request**: Berkontribusi langsung untuk menyempurnakan konten, khususnya templat dan panduan AI
+- **Discord Microsoft Foundry**: Ikut serta di #kanal Azure untuk diskusi AZD + AI
+- **Forum Komunitas**: Ikut serta dalam diskusi yang lebih luas untuk pengembang Azure
 
-### Kategori Umpan Balik
-- **Akurasi Konten AI**: Koreksi pada integrasi dan informasi penyebaran layanan AI
-- **Pengalaman Belajar**: Saran untuk alur belajar pengembang AI yang lebih baik
-- **Konten AI yang Hilang**: Permintaan template, pola, atau contoh AI tambahan
-- **Aksesibilitas**: Peningkatan untuk kebutuhan belajar yang beragam
+### Kategori Masukan
+- **Akurasi Konten AI**: Koreksi informasi integrasi dan penerapan layanan AI
+- **Pengalaman Belajar**: Saran untuk meningkatkan alur pembelajaran bagi pengembang AI
+- **Konten AI yang Belum Tersedia**: Permintaan templat, pola, atau contoh AI tambahan
+- **Aksesibilitas**: Penyempurnaan untuk memenuhi beragam kebutuhan belajar
 - **Integrasi Alat AI**: Saran untuk integrasi alur kerja pengembangan AI yang lebih baik
-- **Pola AI Produksi**: Permintaan pola penyebaran AI perusahaan
+- **Pola AI Produksi**: Permintaan pola penerapan AI perusahaan
 
-### Komitmen Tanggapan
-- **Tanggapan Masalah**: Dalam 48 jam untuk masalah yang dilaporkan
-- **Permintaan Fitur**: Evaluasi dalam waktu satu minggu
-- **Kontribusi Komunitas**: Tinjauan dalam waktu satu minggu
-- **Masalah Keamanan**: Prioritas segera dengan tanggapan dipercepat
+### Komitmen Respons
+- **Respons terhadap Issue**: Dalam 48 jam untuk masalah yang dilaporkan
+- **Permintaan Fitur**: Dievaluasi dalam satu minggu
+- **Kontribusi Komunitas**: Ditinjau dalam satu minggu
+- **Masalah Keamanan**: Prioritas segera dengan respons yang dipercepat
 
 ## Jadwal Pemeliharaan
 
-### Pembaruan Rutin
+### Pembaruan Berkala
 - **Tinjauan Bulanan**: Akurasi konten dan validasi tautan
-- **Pembaruan Triwulanan**: Penambahan dan perbaikan konten besar
-- **Tinjauan Setengah Tahunan**: Restrukturisasi dan peningkatan menyeluruh
-- **Rilis Tahunan**: Pembaruan versi besar dengan peningkatan signifikan
+- **Pembaruan Triwulanan**: Penambahan dan penyempurnaan konten utama
+- **Tinjauan Semesteran**: Penyusunan ulang dan penyempurnaan menyeluruh
+- **Rilis Tahunan**: Pembaruan versi mayor dengan penyempurnaan signifikan
 
-### Pemantauan dan Penjaminan Kualitas
+### Pemantauan dan Jaminan Kualitas
 - **Pengujian Otomatis**: Validasi rutin contoh kode dan tautan
-- **Integrasi Umpan Balik Komunitas**: Penggabungan rutin saran pengguna
-- **Pembaruan Teknologi**: Penyelarasan dengan layanan Azure terbaru dan rilis azd
-- **Audit Aksesibilitas**: Peninjauan rutin prinsip desain inklusif
+- **Integrasi Masukan Komunitas**: Penerapan saran pengguna secara berkala
+- **Pembaruan Teknologi**: Penyesuaian dengan layanan Azure dan rilis azd terbaru
+- **Audit Aksesibilitas**: Tinjauan berkala terhadap prinsip desain inklusif
 
 ## Kebijakan Dukungan Versi
 
 ### Dukungan Versi Saat Ini
 - **Versi Mayor Terbaru**: Dukungan penuh dengan pembaruan rutin
 - **Versi Mayor Sebelumnya**: Pembaruan keamanan dan perbaikan kritis selama 12 bulan
-- **Versi Lama**: Dukungan komunitas saja, tanpa pembaruan resmi
+- **Versi Lama**: Hanya dukungan komunitas, tanpa pembaruan resmi
 
 ### Panduan Migrasi
 Saat versi mayor dirilis, kami menyediakan:
-- **Panduan Migrasi**: Instruksi transisi langkah demi langkah
-- **Catatan Kompatibilitas**: Detail tentang perubahan besar yang memutuskan kompatibilitas
+- **Panduan Migrasi**: Petunjuk transisi langkah demi langkah
+- **Catatan Kompatibilitas**: Detail tentang perubahan yang merusak kompatibilitas
 - **Dukungan Alat**: Skrip atau utilitas untuk membantu migrasi
 - **Dukungan Komunitas**: Forum khusus untuk pertanyaan migrasi
 
 ---
 
 **Navigasi**
-- **Pelajaran Sebelumnya**: [Panduan Studi](resources/study-guide.md)
+- **Pelajaran Sebelumnya**: [Panduan Belajar](resources/study-guide.md)
 - **Pelajaran Berikutnya**: Kembali ke [README Utama](README.md)
 
-**Tetap Terupdate**: Pantau repositori ini untuk notifikasi tentang rilisan baru dan pembaruan penting pada materi pembelajaran.
+**Tetap Terinformasi**: Pantau repositori ini untuk mendapatkan pemberitahuan tentang rilis baru dan pembaruan penting pada materi pembelajaran.
 
 ---
 

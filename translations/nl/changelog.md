@@ -1,80 +1,102 @@
-# Wijzigingslogboek - AZD Voor Beginners
+# Wijzigingslogboek - AZD voor beginners
 
 ## Inleiding
 
-Dit wijzigingslogboek documenteert alle opmerkelijke wijzigingen, updates en verbeteringen in de AZD Voor Beginners-repository. We volgen principes van semantische versiebeheer en onderhouden dit logboek om gebruikers te helpen begrijpen wat er tussen versies is veranderd.
+Dit wijzigingslogboek documenteert alle noemenswaardige wijzigingen, updates en verbeteringen aan de repository AZD voor beginners. We volgen de principes van semantische versiebeheer en houden dit logboek bij om gebruikers inzicht te geven in wat er tussen versies is veranderd.
 
 ## Leerdoelen
 
-Door dit wijzigingslogboek te bekijken, zul je:
-- Op de hoogte blijven van nieuwe functies en toevoegingen aan de inhoud
-- Verbeteringen begrijpen die aan bestaande documentatie zijn aangebracht
-- Bugfixes en correcties bijhouden om nauwkeurigheid te waarborgen
-- De evolutie van het lesmateriaal in de loop van de tijd volgen
+Na het doornemen van dit wijzigingslogboek kun je:
+- op de hoogte blijven van nieuwe functies en toegevoegde inhoud
+- begrijpen welke verbeteringen zijn aangebracht in bestaande documentatie
+- bugfixes en correcties volgen om de nauwkeurigheid te waarborgen
+- de ontwikkeling van het lesmateriaal in de loop der tijd volgen
 
-## Leeruitkomsten
+## Leerresultaten
 
-Na het bekijken van de changelog-items zul je in staat zijn om:
-- Nieuwe inhoud en beschikbare bronnen voor leren te identificeren
-- Te begrijpen welke secties zijn bijgewerkt of verbeterd
-- Je leerpad te plannen op basis van het meest actuele materiaal
-- Feedback en suggesties te leveren voor toekomstige verbeteringen
+Na het doornemen van de vermeldingen in het wijzigingslogboek kun je:
+- nieuwe inhoud en leermiddelen herkennen
+- begrijpen welke secties zijn bijgewerkt of verbeterd
+- je leertraject plannen op basis van het meest actuele materiaal
+- feedback en suggesties voor toekomstige verbeteringen bijdragen
 
 ## Versiegeschiedenis
 
+### [Unreleased] - 2026-12-10
+
+#### Voorbeeld: modernisering en verificatie
+- De azd-versie vastgelegd **1.40.2**, de huidige lokale applicatieafhankelijkheden en het verschil tussen de huidige core-release en de minimale versie van de Foundry-bundel.
+- De vier lokale applicaties gemoderniseerd en hun gedocumenteerde Azure-ondersteunde werking geverifieerd: Flask CRUD, gateway/productaanvragen en gecorreleerde telemetrie, SQL-persistentie met de juiste beheerde identiteit en wachtwoordloze chat met gespreksgeschiedenis.
+- De versie van het retailmodel gecorrigeerd/SKU-standaardwaarden/en een synthetische, op Entra gebaseerde inferentiechecker toegevoegd met waarborgen voor voltooide reacties, exacte antwoorden, de vorm van embeddings, omleidingen en privéfouten. Elf retailregressies worden zonder Azure-referenties uitgevoerd in de documentatie-CI.
+- De volledige Bookworm-dev-containerfeaturesimage gebouwd en problemen met Docker-features, de optionele installatie van Node-pakketten en de verpakking van Azure CLI gecorrigeerd.
+- Tien externe repositories vastgezet en alle 20 componentresultaten gedocumenteerd: vier images, twee C# API-compilaties en vijf Java-modulebuild/testcontroles voltooid; negen onderdelen blijven geblokkeerd.
+
+#### Documentatie en leertraject
+- Gekoppeld aan het [validatieverslag van het voorbeeld](examples/VALIDATION.md) vanuit de cursus- en hoofdstukingangen, waarbij historische hoofdstukbeoordelingen gescheiden blijven van nieuw uitgevoerde voorbeeldcontroles.
+- De [studiegids](resources/study-guide.md) en de snelle starters voor beginners bijgewerkt zodat ze het onderhouden Flask-voorbeeld gebruiken in plaats van gearchiveerde todo-sjablonen.
+- Uitvoerbare lokale applicaties, retailplaatsaanduidingen, externe bronbuilds, modelinferentie en werk rond productiegereedheid van elkaar onderscheiden.
+- Vijf afzonderlijke externe implementatieplannen, uitsluitend synthetische invoer, wachtwoordloze verificatie en expliciet eigenaarschap van opschoning gedocumenteerd.
+
+#### Beperkingen en privacy
+- Volledige retailinrichting in meerdere regio's blijft geblokkeerd door servicecapaciteit en een beperking aan de servicezijde voor inrichting. Succesvolle inventarisatie van/embeddinginferentie bewijst niet dat de volledige retailapplicatie werkt.
+- Bij het standaard uitvoeren van de stap voor het aanmaken van de dev-container traden openbare TLS-fouten van PyPI op; het expliciete pad via een spiegelserver met gecontroleerde certificaten slaagde. De runtime van geprivilegieerde Docker-in-Docker en het interactief starten van Codespaces zijn niet getest.
+- Externe buildcontroles gebruikten schone openbare broncode, waarbij alternatieve openbare pakkettransportmethoden expliciet zijn aangeduid; er zijn geen externe cloudimplementaties, privégegevens, opgeslagen API-sleutels of wachtwoorden gebruikt.
+- Openbare gegevens laten privéaccount- en/resource-identificaties, eindpuntwaarden, omgevingsdumps, tokens, modeluitvoer en vectoren weg. Gearchiveerde verwijzingen en oudere vermeldingen in het wijzigingslogboek zijn historisch en geen actuele implementatieaanbevelingen.
+- Afzonderlijk goedgekeurde retailopschoning is voltooid en de afwezigheid van de resourcegroep is expliciet geverifieerd. De toegewezen Foundry-groep voor chat is behouden en nog aanwezig; de oorspronkelijke tijdelijke groepen en de ongebruikte terugvalgroep zijn afwezig. Er is geen verwijdering opnieuw ingediend en er zijn geen niet-gerelateerde resources verwijderd of soft-deletegegevens gewist.
+
 ### [v3.25.0] - 2026-11-09
 
-#### Microsoft Foundry-extensie 1.0 is nu algemeen beschikbaar
+#### De Microsoft Foundry-extensie 1.0 is nu algemeen beschikbaar
 
-De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aangekondigd op [5 november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). De cursus leert nu de vrijgegeven GA-workflow, niet een aanstaande release. Begin met AZD **1.37.0 of later** en `azd ext install microsoft.foundry`.
+De `microsoft.foundry` 1.0-bundel is **uitgebracht en algemeen beschikbaar**, zoals aangekondigd op [5 november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). De cursus behandelt nu de uitgebrachte GA-workflow, niet een toekomstige release. Ga aan de slag met AZD **1.37.0 of hoger** en `azd ext install microsoft.foundry`.
 
 #### Beschikbaar in deze cursusupdate
-- De Engelstalige handleiding gebruikt de GA-bundel als standaardinstallatiepad en legt de zeven onafhankelijk versioneerde kernextensies uit.
-- Een [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) behandelt de upstream Python Agent Framework Responses API-sample, huidige uv, Python 3.13+, nieuwe/bestaande projectselectie, hergebruik van modellen en beoordeling van `azure.yaml`.
-- De lokale-naar-cloud workflow behandelt Agent Inspector testen, Azure-ondersteunde model-aanroepposten, externe code builds, geïmplementeerde aanroepen, cloud tracing, implementatievoorbeeld, logs en diagnostiek.
-- Aparte evaluatiehandleiding behandelt het genereren en beoordelen van datasets/rubrieken, het configureren van een benoemde evaluatie, het registreren van assets en het inspecteren van resultaten. Oudere evaluatie-/optimalisatie-instructies blijven migratiegeschiedenis, niet de huidige releasestandaard.
-- Foundry CI/CD-handleiding omvat installeren van runner-extensies, geauthenticeerde implementatie, evaluatie-assets/toegang en een expliciete kwaliteitsgate.
-- Opruimingshandleiding onderscheidt nieuw gemaakte en hergebruikte Foundry-projecten. De workshop linkt naar de aparte GA-oefening zonder de voorbeeldenpecifieke tests te vervangen.
-- Cursusnavigatie, leerdoelen, setup-vereisten, spiekbriefje, FAQ en studiegids weerspiegelen de GA-workflow. Gegeneerde vertalingen worden niet handmatig bewerkt.
+- De Engelstalige richtlijnen gebruiken de GA-bundel als standaardinstallatiepad en leggen de zeven onafhankelijk geversioneerde core-extensies uit.
+- Een [doorloop van een gehoste agent](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) behandelt het upstream-voorbeeld van de Python Agent Framework Responses API, de huidige versie van uv, Python 3.13+, een nieuwe/of bestaande projectselectie, hergebruik van modellen en beoordeling van `azure.yaml`.
+- De workflow van lokaal naar cloud omvat testen met Agent Inspector, kosten van modelaanroepen via Azure, builds van externe code, aanroepen van de implementatie, cloudtracering, implementatievoorbeelden, logboeken en diagnostiek.
+- Afzonderlijke richtlijnen voor evaluatie behandelen het genereren en beoordelen van datasets/rubrieken, het configureren van een benoemde evaluatie, het registreren van assets en het bekijken van resultaten. Oudere instructies voor evaluatie/en optimalisatie blijven migratiegeschiedenis en vormen niet de huidige releasebasislijn.
+- Foundry-CI/CD-richtlijnen behandelen de installatie van extensies op runners, geverifieerde implementatie, toegang tot evaluatie-assets/en een expliciete kwaliteitsdrempel.
+- De richtlijnen voor opschoning maken onderscheid tussen nieuw aangemaakte en hergebruikte Foundry-projecten. De workshop verwijst naar de afzonderlijke GA-oefening zonder de specifieke tests van het voorbeeld te vervangen.
+- De cursusnavigatie, leerdoelen, installatievereisten, spiekbrief, FAQ en studiegids zijn afgestemd op de GA-workflow. Gegenereerde vertalingen worden niet handmatig bewerkt.
 
-#### Beoordelingsomvang
-- Gebaseerd op de GA-aankondiging, gekoppelde Microsoft Learn-handleiding en de upstream sample configuratie. Geen live Azure-provisioning, implementatie, modelaanroep of evaluatie uitgevoerd.
-- Bundel GA impliceert niet GA voor elke optionele functie, onafhankelijke extensie of SDK, en certificeert de voorbeelden niet voor productiegebruik.
+#### Omvang van de beoordeling
+- Gebaseerd op de GA-aankondiging, gekoppelde Microsoft Learn-richtlijnen en de upstream-voorbeeldconfiguratie. Er zijn geen live Azure-resources ingericht, implementaties uitgevoerd, modellen aangeroepen of evaluaties uitgevoerd.
+- GA van de bundel betekent niet dat elke optionele functie, afzonderlijke extensie of SDK GA is, en vormt geen certificering dat de voorbeelden geschikt zijn voor productie.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Opgelost
-- Gerepareerde Engelstalige cursusnavigatie, verplaatste-pagina paden, ontbrekende ankers en verouderde externe verwijzingen, inclusief de hoofdstuk 2 link naar de productie AI-gids.
-- Huidige handleiding beoordeeld tegen gepubliceerde AZD 1.37.2, agents 1.0.0-beta.23 en evaluaties 1.0.0-beta.2. Documentatie van de aparte `azd ai eval` workflow en optimalisatie migratieconfiguratie.
-- Onjuiste CLI-vlaggen, authenticatiegrenzen, plain-text omgeving/geheime handleiding, infrastructuurupdates, modelconfiguratie en destructieve herstelvoorbeelden gecorrigeerd.
-- Workshop vernieuwd met de huidige AI Agents-sample, inclusief daadwerkelijke hooks, configuratie-invoer, evaluatietests, red-teaming ingangspunten en observability.
-- Verkeerde implementatieclaims gecorrigeerd en gerelateerde applicatie/infrastructuur/configuratieproblemen opgelost. Winkelarchitectuurmateriaal expliciet onderscheiden van een complete werkende applicatie.
-- CodeQL-taalmatrix hersteld, geselecteerde ondersteunde Node.js 24 voor dev-container en setup-validators laten mislukte versieopdrachten rapporteren.
+- De Engelse cursusnavigatie, paden naar verplaatste pagina's, ontbrekende ankers en verouderde externe verwijzingen hersteld, waaronder de link in hoofdstuk 2 naar de productiegids voor AI.
+- De actuele richtlijnen vergeleken met de gepubliceerde AZD 1.37.2, agents 1.0.0-beta.23 en evaluations 1.0.0-beta.2. De afzonderlijke `azd ai eval` workflow- en migratie van optimalisatieconfiguratie gedocumenteerd.
+- Niet-ondersteunde CLI-vlaggen, verificatiegrenzen, richtlijnen voor geheimen in platte tekst in omgevings/variabelen, infrastructuurupdates, modelconfiguratie en destructieve herstelvoorbeelden gecorrigeerd.
+- De workshop bijgewerkt op basis van het actuele AI Agents-voorbeeld, met onder meer daadwerkelijke hooks, configuratie-invoer, evaluatietests, toegangspunten voor red teaming en waarneembaarheid.
+- Beweringen over voorbeeldimplementaties gecorrigeerd en bijbehorende applicatie- en/infrastructuur/configuratieproblemen hersteld. Materiaal over de retailarchitectuur wordt expliciet onderscheiden van een volledig werkende applicatie.
+- De CodeQL-taalmatrix hersteld, de ondersteunde Node.js 24 geselecteerd voor de dev-container en setupvalidators aangepast zodat mislukte versieopdrachten worden gemeld.
 
 #### Toegevoegd
-- Engelstalige offline link/anker checker, regressietests en een documentatieworkflow die ook de workshop in strikte modus bouwt. Gegeneerde vertalingen en vertaalde afbeeldingen zijn uitgesloten.
+- Een alleen-Engelstalige, offline link/ankerchecker, regressietests en een documentatieworkflow die de workshop ook in strikte modus bouwt. Gegenereerde vertalingen en vertaalde afbeeldingen zijn uitgesloten.
 
-#### Validatiescope
-- Bron, syntax, configuratie, lokaal gedrag en netwerklinkcontroles bewijzen niet live Azure inzetbaarheid, quotum, RBAC, regionale modelbeschikbaarheid, facturatie, beveiligingsconformiteit of productierijpheid.
-- Oudere items hieronder zijn historische gegevens, geen actuele opdrachten of release-instructies.
+#### Validatieomvang
+- Controles van de broncode, syntaxis, configuratie, lokaal gedrag en netwerkkoppelingen bewijzen niet dat Azure live kan worden geïmplementeerd, noch dat quota, RBAC, regionale modelbeschikbaarheid, facturering, beveiligingsnaleving of productiegereedheid zijn gewaarborgd.
+- Oudere vermeldingen hieronder zijn historische gegevens en geen actuele instructies voor opdrachten of releases.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 Vernieuwing: Versie-actueelheidsupdate
-**Deze versie valideert de cursus opnieuw tegen `azd` `1.27.1` (juli 2026, laatste stabiele release) en de huidige preview AI agent-extensie `azure.ai.agents` `1.0.0-beta.5`, waarbij iedere "gevalideerd tegen" banner is bijgewerkt na de 1.26.0, 1.27.0 en 1.27.1 releases.**
+#### AZD 1.27.1-update: versieactualisering
+**Deze versie valideert de cursus opnieuw aan de hand van `azd` `1.27.1` (de nieuwste stabiele release van juli 2026) en de huidige preview van de AI-agentextensie `azure.ai.agents` `1.0.0-beta.5`, zodat elke banner met de tekst "gevalideerd aan de hand van" weer actueel is na de releases 1.26.0, 1.27.0 en 1.27.1.**
 
 #### Gewijzigd
-- **✅ Validatiebasislijn bijgewerkt** van `azd 1.25.6` (juni 2026) naar `azd 1.27.1` (juli 2026) door de root README, alle hoofdstuk READMEs, de hoofdstuk 1 dev-container les (inclusief gepinde versies voorbeelden), hoofdstuk 4 custom-templates les, hoofdstuk 5 multi-agent les en workshopdocs
-- **🤖 Hoofdstuk 2 basislijn vernieuwd** van `azd 1.23.12` (maart 2026) naar `azd 1.27.1` over `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` en `microsoft-foundry-integration.md`; data van validatienotities bijgewerkt naar 2026-07-13
-- **🧩 AI agent-extensie verhoogd** van `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` naar de huidige `1.0.0-beta.5` release in de hoofdstuk 2 README en `agents.md`
-- **🧪 Workshopvalidatievoorbeeld** (`azd version` output) bijgewerkt naar `1.27.1`
+- **✅ Validatiebasislijn bijgewerkt** van `azd 1.25.6` (juni 2026) naar `azd 1.27.1` (juli 2026) in de hoofd-README, alle hoofdstuk-README's, de les over de dev-container in hoofdstuk 1 (inclusief voorbeelden met vastgezette versies), de les over aangepaste sjablonen in hoofdstuk 4, de les over multi-agent in hoofdstuk 5 en de workshopdocumentatie
+- **🤖 Basislijn van hoofdstuk 2 bijgewerkt** van `azd 1.23.12` (maart 2026) naar `azd 1.27.1` in `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, en `microsoft-foundry-integration.md`datums van validatienotities bijgewerkt naar 2026-07-13
+- **🧩 AI-agentextensie bijgewerkt** van `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` naar de huidige `1.0.0-beta.5` release in de README van hoofdstuk 2 en `agents.md`
+- **🧪 Validatievoorbeeld van de workshop** (`azd version` uitvoer) bijgewerkt naar `1.27.1`
 
-#### Notities over relevante azd-releases (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Go-ondersteuning voor Azure Functions op Flex Consumption, `azd config sub-filter` per-tenant abonnementfilters, zelfstandige extensiebundels (`azd x pack --bundle`) en `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modelleer Azure AI Foundry projecten/agents direct in `azure.yaml` (Bicep-loze/Terraform-loze init), container-implementatieondersteuning voor App Service (`host: appservice` + `language: docker`), directe `-s/--source` voor `azd extension` opdrachten, en `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` vlag voor `azd extension install`, verouderde modellen standaard uitgesloten van catalogus/quotum prompts, en verschillende bugfixes
+#### Opmerkingen over relevante azd-releases (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Ondersteuning voor Go in Azure Functions op Flex Consumption, `azd config sub-filter` filters voor abonnementen per tenant, zelfstandige extensiebundels (`azd x pack --bundle`), en `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Azure AI Foundry-projecten modelleren/agents rechtstreeks in `azure.yaml` (zonder Bicep/zonder Terraform initialiseren), ondersteuning voor containerimplementatie in App Service (`host: appservice` + `language: docker`), rechtstreeks `-s/--source` voor `azd extension` opdrachten, en `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` vlag voor `azd extension install`, verouderde modellen standaard uitgesloten van de catalogus/quota-prompts, en diverse bugfixes
 
-#### Bijgewerkte Bestanden
+#### Bijgewerkte bestanden
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -98,48 +120,48 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.22.0] - 2026-06-16
 
-#### Beginner Gap-Fill #2: Template Maken, Dev Containers, Pulumi, Azure DevOps, Service Principals en Meer
-**Deze versie sluit de resterende intermediate gaps die door de azd-coverage analyse zijn gesignaleerd: hoe je je eigen template maakt en publiceert, reproduceerbare dev-container/Codespaces omgevingen, de Pulumi infrastructuurprovider, een Azure DevOps CI/CD walkthrough, service-principal authenticatie, host-selectierichtlijnen (AKS/Spring Apps), `azd restore`/`azd package` uitleg, hook-foutafhandeling en team-/gedeelde-omgeving praktijken.**
+#### Aanvulling voor beginners #2: Sjablonen maken, dev-containers, Pulumi, Azure DevOps, service-principals en meer
+**Deze versie vult de resterende hiaten op gemiddeld niveau aan die naar voren kwamen in de azd-coverage-analyse: hoe je je eigen sjabloon maakt en publiceert, reproduceerbare dev-container- en/Codespaces-omgevingen, de Pulumi-infrastructuurprovider, een Azure DevOps CI/CD-doorloop, verificatie met een service-principal, richtlijnen voor hostselectie (AKS/Spring Apps), `azd restore`/`azd package` uitleg, foutafhandeling voor hooks en werkwijzen voor gedeelde omgevingen binnen teams/gedeelde omgevingen.**
 
 #### Toegevoegd
-- **🧱 Nieuwe hoofdstuk 4 les** `docs/chapter-04-infrastructure/custom-templates.md` — het schrijven van je eigen azd-template: vereiste structuur (`azure.yaml`, `infra/`, `src/`), het `metadata.template` veld, parameteriseren van infrastructuur met de `uniqueString()` resource token en `azd-env-name` tag, lokaal testen met `azd init --template <local-path>`, publiceren naar GitHub en inzenden naar de Awesome AZD-galerij
-- **📦 Nieuwe hoofdstuk 1 les** `docs/chapter-01-foundation/dev-containers.md` — reproduceerbare azd-omgevingen met Dev Containers en GitHub Codespaces: een minimalistische `.devcontainer/devcontainer.json` gebruikmakend van de officiële `ghcr.io/azure/azure-dev/azd` functie, taalspecifieke features, `docker-in-docker` voor container hosts en `azd auth login --use-device-code` voor remote aanmelding
-- **🧩 Pulumi met azd** sectie in `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi folderstructuur, stacks gekoppeld aan azd-omgevingen, vereiste outputs/tagging en de identieke `azd up` / `azd down` workflow
-- **🎯 Host-selectierichtlijnen** in `docs/chapter-04-infrastructure/provisioning.md` — een beginner-vriendelijke vergelijking van `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` en `springapp`, met richtlijnen wanneer je AKS of Azure Spring Apps kiest
-- **🛠️ Azure DevOps CI/CD walkthrough** in `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, serviceverbinding met workload identity federation (OIDC), de gegenereerde `azure-dev.yml` en variabele groep setup
-- **🔑 Service Principals (Patroon 4)** toegevoegd aan `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, niet-interactieve `azd auth login` met client secret vs. federated/OIDC-credentials, wanneer te gebruiken en veilige credential opslag
-- **🪝 Hook-foutafhandeling** subsectie in `docs/chapter-04-infrastructure/deployment-guide.md` — exit codes en `set -e`, `continueOnError`, hooks afzonderlijk testen met `azd hooks run`, OS-specifieke shells en `--debug`
-- **👥 Team / gedeelde omgevingen** sectie in `docs/chapter-03-configuration/configuration.md` — wat leeft in `.azure/`, wat te negeren in git, per-developer omgevingen, `azd env list`/`select` en het aanleveren van omgevingwaarden in CI/CD
-- **🧰 `azd restore` en uitgebreide `azd package`** uitleg in `resources/cheat-sheet.md` — het herstellen van afhankelijkheden en bouwen van een inzetbare artefact zonder implementatie
+- **🧱 Nieuwe les in hoofdstuk 4** `docs/chapter-04-infrastructure/custom-templates.md` — je eigen azd-sjabloon maken: vereiste structuur (`azure.yaml`, `infra/`, `src/`), de `metadata.template` field, infrastructuur parametriseren met het `uniqueString()` resourcetoken en de `azd-env-name` tag, lokaal testen met `azd init --template <local-path>`, publiceren naar GitHub en indienen bij de Awesome AZD-galerie
+- **📦 Nieuwe les in hoofdstuk 1** `docs/chapter-01-foundation/dev-containers.md` — reproduceerbare azd-omgevingen met Dev Containers en GitHub Codespaces: een minimale `.devcontainer/devcontainer.json` met de officiële `ghcr.io/azure/azure-dev/azd` feature, taalspecifieke features, `docker-in-docker` voor containerhosts en `azd auth login --use-device-code` voor aanmelden op afstand
+- **🧩 Pulumi met azd** sectie in `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, mappenstructuur van Pulumi, stacks gekoppeld aan azd-omgevingen, vereiste outputs/tagging en dezelfde `azd up` / `azd down` workflow
+- **🎯 Richtlijnen voor hostselectie** in `docs/chapter-04-infrastructure/provisioning.md` — een beginnersvriendelijke vergelijking van `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`en `springapp`, met richtlijnen voor wanneer je AKS of Azure Spring Apps kiest
+- **🛠️ Doorloop van Azure DevOps CI/CD** in `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, serviceverbinding met federatie van workloadidentiteit (OIDC), de gegenereerde `azure-dev.yml`en configuratie van variabele groepen
+- **🔑 Service-principals (patroon 4)** toegevoegd aan `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, niet-interactieve `azd auth login` met een clientgeheim versus gefedereerde/OIDC-referenties, wanneer je die gebruikt en hoe je referenties veilig opslaat
+- **🪝 Foutafhandeling voor hooks** subsectie in `docs/chapter-04-infrastructure/deployment-guide.md` — exitcodes en `set -e`, `continueOnError`, hooks afzonderlijk testen met `azd hooks run`, OS-specifieke shells en `--debug`
+- **👥 Team / gedeelde omgevingen** sectie in `docs/chapter-03-configuration/configuration.md` — wat er in `.azure/`staat, wat je aan gitignore toevoegt, omgevingen per ontwikkelaar, `azd env list`/`select`en omgevingswaarden beschikbaar maken in CI/CD
+- **🧰 `azd restore` en uitgebreidere `azd package`** toelichtingen in `resources/cheat-sheet.md` — waarmee afhankelijkheden worden hersteld en een implementeerbaar artefact wordt gebouwd zonder dit te implementeren
 
 #### Gewijzigd
-- **🧭 Hoofdstuk 4 lestabel** bijgewerkt om de nieuwe les "Je Eigen Template Maken" (Les 3) op te nemen
-- **🧭 Hoofdstuk 1 lestabel** bijgewerkt om de nieuwe les "Dev Containers & Codespaces" (Les 5) op te nemen; navigatievoetteksten gekoppeld tussen `bring-your-own-app.md` en `dev-containers.md`
+- **🧭 de lessentabel van hoofdstuk 4** bijgewerkt met de nieuwe les "Je eigen template maken" (les 3)
+- **🧭 de lessentabel van hoofdstuk 1** bijgewerkt met de nieuwe les "Dev Containers en Codespaces" (les 5); navigatievoetteksten zijn nu gekoppeld tussen `bring-your-own-app.md` en `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Beginner Gap-Fill: Hands-On Multi-Agent Les, "Bring Your Own App," Terraform en CI/CD Walkthrough
-**Deze versie sluit de grootste hiaten voor een complete beginnersgids door twee nieuwe hands-on lessen toe te voegen (een inzetbare multi-agent walkthrough en het toevoegen van azd aan een bestaand app), een beginnersvriendelijke hooks introductie, een Terraform-met-azd sectie, een stapsgewijze GitHub Actions-pijplijn walkthrough, een uitleg voor de nieuwe previewextensies, en een expliciete implementatieverificatie checklist.**
+#### Beginners vullen hiaten op: praktische les over multi-agent, "Neem je eigen app mee", Terraform en een CI/CD-stapsgewijze uitleg
+**Deze versie vult de grootste hiaten in een complete beginnersgids op door twee nieuwe praktijklessen toe te voegen (een implementeerbare uitleg over meerdere agents en azd toevoegen aan een bestaande app), een beginnersvriendelijke introductie tot hooks, een sectie over Terraform met azd, een stapsgewijze uitleg van een GitHub Actions-pipeline, uitleg over de nieuwe preview-extensies en een expliciete checklist om de implementatie te verifiëren.**
 
 #### Toegevoegd
-- **🤝 Nieuwe hoofdstuk 5 les** `docs/chapter-05-multi-agent/multi-agent-basics.md` — een volledig hands-on, inzetbare walkthrough met twee agents (orchestrator + specialisten) met een echte template (`contoso-creative-writer`), die behandelt wanneer multi-agent te gebruiken, de `azd up` workflow, begrip van ingezette resources, cross-agent tracing, aanpassing en opruiming
-- **📦 Nieuwe hoofdstuk 1 les** `docs/chapter-01-foundation/bring-your-own-app.md` — hoe azd toe te voegen aan een bestaand project met `azd init` ("gebruik code in de huidige directory"), begrip van `azure.yaml` en `infra/`, `azd infra generate`, hostdetectie en implementatie met `azd up`
-- **🌐 Terraform met azd** sectie toegevoegd aan `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` configuratie, `.tf` folderstructuur, benodigde `AZURE_*` outputs en `azd-env-name` tagging, en de identieke `azd up` / `azd down` workflow (sluit de kloof waar Terraform-ondersteuning werd belooft maar alleen Bicep werd getoond)
-- **⚙️ Stap-voor-stap GitHub Actions walkthrough** in `docs/chapter-08-production/production-ai-practices.md` — van GitHub repo tot geautomatiseerde deploys: `azd pipeline config`, OIDC federatieve referenties (geen opgeslagen geheimen), de gegenereerde `azure-dev.yml`, en richtlijnen voor geheimen vs variabelen
-- **🪝 Beginners "Nieuw met hooks?" introductie** in `docs/chapter-04-infrastructure/deployment-guide.md` — wat een hook is, een hook-fasentabel, een minimale eerste hook, en hooks handmatig draaien met `azd hooks run`
-- **✅ "Verifieer je deployment" checklist** toegevoegd aan Stap 5 van `docs/chapter-01-foundation/first-project.md` — rooktest, health-endpoint check, en expliciete succescriteria
-- **🧩 Uitleg nieuwe preview-extensies** `azure.ai.skills` en `azure.ai.connections` (wat ze zijn en wanneer ze te gebruiken) in `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Nieuwe les in hoofdstuk 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — een volledig praktische, implementeerbare uitleg over twee agents (orchestrator + specialisten) met een echte template (`contoso-creative-writer`), waarin wordt besproken wanneer je multi-agent gebruikt, de `azd up` workflow, inzicht in de geïmplementeerde resources, tracing tussen agents, aanpassingen en opschonen
+- **📦 Nieuwe les in hoofdstuk 1** `docs/chapter-01-foundation/bring-your-own-app.md` — hoe je azd toevoegt aan een bestaand project met `azd init` ("code in de huidige map gebruiken"), inzicht in `azure.yaml` en `infra/`, `azd infra generate`, detectie van de host en implementatie met `azd up`
+- **🌐 Terraform met azd** sectie toegevoegd aan `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` configuratie, `.tf` mapstructuur, vereiste `AZURE_*` outputs en `azd-env-name` tagging, en dezelfde `azd up` / `azd down` workflow (vult het hiaat op waarbij Terraform-ondersteuning werd genoemd, maar alleen Bicep werd getoond)
+- **⚙Stapsgewijze uitleg van GitHub Actions** in `docs/chapter-08-production/production-ai-practices.md` — van GitHub-repository tot geautomatiseerde implementaties: `azd pipeline config`, gefedereerde OIDC-referenties (geen opgeslagen geheimen), de gegenereerde `azure-dev.yml`, en uitleg over geheimen versus variabelen
+- **🪝 Beginnersintroductie "Nieuw met hooks?"** in `docs/chapter-04-infrastructure/deployment-guide.md` — wat een hook is, een tabel met hookfasen, een minimale eerste hook en hooks handmatig uitvoeren met `azd hooks run`
+- **✅ "Checklist "Je implementatie verifiëren"** toegevoegd aan stap 5 van `docs/chapter-01-foundation/first-project.md` — rooktest, controle van het health-endpoint en expliciete succescriteria
+- **🧩 Uitleg over nieuwe preview-extensies** `azure.ai.skills` en `azure.ai.connections` (wat ze zijn en wanneer je ze kunt gebruiken) in `docs/chapter-08-production/production-ai-practices.md`
 
 #### Gewijzigd
-- **🧭 Hoofdstuk 5 lessen tabel** gecorrigeerd: `multi-agent-basics.md` is nu Les 1 (de enige volledig hands-on les), met eerlijke aanduiding dat Les 2 in Hoofdstuk 6 staat en het Retail scenario een architectuur blauwdruk is, geen één-commando template
-- **🧭 Hoofdstuk 1 lessen tabel** bevat nu de nieuwe "Breng je eigen app mee" les (Les 4)
-- **🔗 Navigatie voetnoten** bijgewerkt: `first-project.md` linkt nu door naar `bring-your-own-app.md`
+- **🧭 de lessentabel van hoofdstuk 5** gecorrigeerd: `multi-agent-basics.md` is nu les 1 (de enige volledig praktische les), met een eerlijke aanduiding dat les 2 in hoofdstuk 6 staat en dat het Retail-scenario een architectuurblauwdruk is, geen template met één opdracht
+- **🧭 de lessentabel van hoofdstuk 1** bevat nu ook de nieuwe les "Neem je eigen app mee" (les 4)
+- **🔗 Navigatievoetteksten** bijgewerkt: `first-project.md` verwijst nu door naar `bring-your-own-app.md`
 
-#### Gefixed
-- **🧱 Gesloten de "geclaimde maar ontbrekende" Terraform kloof** — de cursus verwees eerder naar Terraform ondersteuning zonder het te tonen
-- **🔀 Correctie misleidende Hoofdstuk 5 kruislinks** die impliceerden dat een volledige multi-agent implementatie bestond terwijl het enkel een architectuur blauwdruk was
+#### Opgelost
+- **🧱 Het hiaat rond de genoemde maar ontbrekende Terraform-informatie opgevuld** — de cursus verwees eerder naar Terraform-ondersteuning zonder dit toe te lichten
+- **🔀 Misleidende kruisverwijzingen in hoofdstuk 5 gecorrigeerd** die ten onrechte suggereerden dat er een volledige multi-agentimplementatie was, terwijl er alleen een architectuurblauwdruk bestond
 
-#### Bestanden bijgewerkt
+#### Bijgewerkte bestanden
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/bring-your-own-app.md` *(nieuw)*
@@ -154,30 +176,30 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 Refresh, Volledige agent levenscyclus commando's & Aspire Rebranding
-**Deze versie herverifieert de cursus tegen `azd` `1.25.6` (juni 2026) en de `azure.ai.agents` `0.1.40-preview` extensie, breidt AI-richtlijnen uit van "scaffold een agent" naar de complete agentlevenscyclus (testen → evalueren → optimaliseren → inspecteren → verwijderen), toont de nieuwe `azure.ai.skills` en `azure.ai.connections` preview-extensies, en noemt de ".NET Aspire" → "Aspire" product rebranding.**
+#### AZD 1.25.6 vernieuwd, volledige opdrachten voor de agentlevenscyclus en Aspire-rebranding
+**Deze versie valideert de cursus opnieuw aan de hand van `azd` `1.25.6` (juni 2026) en de `azure.ai.agents` `0.1.40-preview` extensie, en breidt de AI-begeleiding uit van "een agent genereren" naar de volledige levenscyclus van een agent (testen → evalueren → optimaliseren → inspecteren → verwijderen), licht de nieuwe `azure.ai.skills` en `azure.ai.connections` preview-extensies uit en vermeldt de productrebranding van ".NET Aspire" naar "Aspire".**
 
 #### Toegevoegd
-- **🔁 Volledige agent levenscyclus dekking** voor beginners en AI-ingenieurs door de documentatie:
-  - `docs/chapter-01-foundation/azd-basics.md` — Levenscyclus tabel (scaffold → test → meten → verbeteren → inspecteren → opruimen) toegevoegd aan de Sectie Extensies en AI-commando's
-  - `docs/chapter-08-production/production-ai-practices.md` — Nieuwe sectie "Managing the Agent Lifecycle" met `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, en `delete --force`
-  - `resources/cheat-sheet.md` — Uitgebreide AI Agent Commando's met `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, en `delete --force`
-- **🧩 Nieuwe preview-extensies** gedocumenteerd: `azure.ai.skills` (herbruikbare agentvaardigheden) en `azure.ai.connections` (Foundry verbindingen) toegevoegd aan de extensietabel en cheatsheet
-- **⏱️ Reactietijd richtlijnen** — `azd ai agent invoke` voorbeelden vermelden nu dat het totale latency en time-to-first-byte print
-- **📌 Versie-banner** in de root README die lerenden wijst op `azd version` en `azd upgrade`
+- **🔁 Volledige aandacht voor de levenscyclus van agents** voor beginners en AI-engineers in de documentatie:
+  - `docs/chapter-01-foundation/azd-basics.md` — tabel met de levenscyclus (genereren → testen → meten → verbeteren → inspecteren → opruimen) toegevoegd aan de sectie Extensies en AI-opdrachten
+  - `docs/chapter-08-production/production-ai-practices.md` — Nieuwe sectie "De levenscyclus van agents beheren" met uitleg over `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, en `delete --force`
+  - `resources/cheat-sheet.md` — AI-agentopdrachten uitgebreid met `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, en `delete --force`
+- **🧩 Nieuwe preview-extensies** gedocumenteerd: `azure.ai.skills` (herbruikbare agentskills) en `azure.ai.connections` (Foundry-verbindingen) toegevoegd aan de extensietabel en spiekbrief
+- **⏱Richtlijnen voor responstijden** — `azd ai agent invoke` voorbeelden vermelden nu dat de totale latentie en de tijd tot de eerste byte worden weergegeven
+- **📌 Versiebanner** in de hoofd-README die cursisten verwijst naar `azd version` en `azd upgrade`
 
 #### Gewijzigd
-- **✅ Validatie basislijn bijgewerkt** van `azd 1.23.12` (maart 2026) naar `azd 1.25.6` (juni 2026) over alle hoofdstuk READMEs en workshop docs
-- **🤖 Hoofdstuk 2 extensie notitie** bijgewerkt van `azure.ai.agents` `0.1.18-preview` naar `0.1.40-preview`
-- **🧪 Workshop validatie voorbeeld** (`azd version` output) bijgewerkt naar `1.25.6`
-- **🧭 README "Wat is nieuw in azd Vandaag"** ververst om de end-to-end agent levenscyclus, nieuwe AI-extensies, en recente kwaliteitsverbeteringen te benadrukken (`azd init` idempotentie, `azd auth login` stale-token clearing, `azd tool` first-run prompt)
-- **📖 Hoofdstuk 2 agents.md (Optie 4)** wijst lerenden nu naar post-deploy levenscycluscommando's in plaats van te stoppen bij `azd up`
+- **✅ Validatiebasis bijgewerkt** van `azd 1.23.12` (maart 2026) naar `azd 1.25.6` (juni 2026) in alle README's van hoofdstukken en de workshopdocumentatie
+- **🤖 Opmerking over extensies in hoofdstuk 2** bijgewerkt van `azure.ai.agents` `0.1.18-preview` naar `0.1.40-preview`
+- **🧪 Uitvoer van het validatievoorbeeld van de workshop** (`azd version` uitvoer) bijgewerkt om `1.25.6`
+- **🧭 README "Wat is er nieuw in azd?""** bijgewerkt met aandacht voor de volledige levenscyclus van agents, nieuwe AI-extensies en recente gebruiksvriendelijkheidsverbeteringen (`azd init` idempotentie, `azd auth login` verwijderen van verouderde tokens, `azd tool` prompt bij de eerste uitvoering)
+- **📖 agents.md van hoofdstuk 2 (optie 4)** verwijst cursisten nu naar de opdrachten voor de levenscyclus na implementatie, in plaats van te stoppen bij `azd up`
 
-#### Gefixed
-- **🏷️ Productnaamgeving** — een Aspire rebranding nota toegevoegd (".NET Aspire" is nu simpelweg "Aspire"); azd's Aspire ondersteuning blijft ongewijzigd
-- **🔎 Live release validatie** bevestigd tegen de Azure Developer CLI release feed: stabiele CLI `1.25.6` (2026-06-12) en `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+#### Opgelost
+- **🏷Productnaamgeving** — opmerking over de Aspire-rebranding toegevoegd (".NET Aspire" heet nu gewoon "Aspire"); de ondersteuning van Aspire door azd is ongewijzigd
+- **🔎 Validatie van actuele releases** bevestigd aan de hand van de releasefeed van Azure Developer CLI: stabiele CLI `1.25.6` (2026-06-12) en `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
-#### Bestanden bijgewerkt
+#### Bijgewerkte bestanden
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -199,25 +221,25 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.19.1] - 2026-03-27
 
-#### Beginners Onboarding Verduidelijking, Setup Validatie & Laatste AZD Commando Opruiming
-**Deze versie volgt de AZD 1.23 validatie sweep op met een beginner-gefocuste documentatie doorloop: het verduidelijkt AZD-eerst authenticatierichtlijnen, voegt lokale setup validatiescripts toe, verifieert sleutelcommando’s tegen de live AZD CLI, en verwijdert de laatste verouderde Engelstalige bron commando-verwijzingen buiten de changelog.**
+#### Verduidelijking voor beginners, validatie van de installatie en laatste opschoning van AZD-opdrachten
+**Deze versie bouwt voort op de AZD 1.23-validatieronde met een documentatieronde gericht op beginners: de authenticatierichtlijnen met AZD als uitgangspunt zijn verduidelijkt, scripts voor lokale installatievalidatie zijn toegevoegd, belangrijke opdrachten zijn gecontroleerd aan de hand van de actuele AZD CLI en de laatste verouderde verwijzingen naar opdrachten uit de Engelse bron buiten het wijzigingslog zijn verwijderd.**
 
 #### Toegevoegd
-- **🧪 Beginners setup validatie scripts** met `validate-setup.ps1` en `validate-setup.sh` zodat lerenden vereiste tools kunnen bevestigen voor ze aan Hoofdstuk 1 beginnen
-- **✅ Op voorhand setup validatie stappen** in de root README en Hoofdstuk 1 README zodat ontbrekende vereisten opgemerkt worden vóór `azd up`
+- **🧪 Scripts voor validatie van de installatie voor beginners** met `validate-setup.ps1` en `validate-setup.sh` zodat cursisten kunnen controleren of de benodigde tools aanwezig zijn voordat ze aan hoofdstuk 1 beginnen
+- **✅ Validatiestappen voor de installatie vooraf** in de hoofd-README en de README van hoofdstuk 1, zodat ontbrekende vereisten worden ontdekt voordat `azd up`
 
 #### Gewijzigd
-- **🔐 Beginners authenticatie richtlijnen** behandelen nu consistent `azd auth login` als het primaire pad voor AZD workflows, met `az login` genoemd als optioneel tenzij Azure CLI-commando's direct worden gebruikt
-- **📚 Hoofdstuk 1 onboarding flow** wijst lerenden nu naar validatie van hun lokale setup vóór installatie, authenticatie en eerste deployment stappen
-- **🛠️ Validator berichten** scheiden nu duidelijk blokkerende vereisten van optionele Azure CLI waarschuwingen voor het enkel AZD beginnerpad
-- **📖 Configuratie, troubleshooting en voorbeeld documenten** maken nu onderscheid tussen vereiste AZD authenticatie en optionele Azure CLI aanmelding waar beide voorheen zonder context werden gepresenteerd
+- **🔐 Authenticatierichtlijnen voor beginners** gaan nu consequent uit van `azd auth login` als de primaire methode voor AZD-workflows, waarbij `az login` als optioneel wordt vermeld, tenzij Azure CLI-opdrachten rechtstreeks worden gebruikt
+- **📚 Introductiestroom van hoofdstuk 1** verwijst cursisten nu naar het controleren van hun lokale installatie voordat ze met installatie-, authenticatie- en eerste implementatiestappen beginnen
+- **🛠Berichten van de validator** maken nu duidelijk onderscheid tussen verplichte vereisten en optionele waarschuwingen over Azure CLI voor het beginnerspad dat alleen AZD gebruikt
+- **📖 Documentatie over configuratie, probleemoplossing en voorbeelden** maakt nu onderscheid tussen vereiste AZD-authenticatie en optionele aanmelding bij Azure CLI, waar beide eerder zonder context werden vermeld
 
-#### Gefixed
-- **📋 Overgebleven Engelstalige bron commando verwijzingen** bijgewerkt naar huidige AZD vormen, inclusief `azd config show` in de cheatsheet en `azd monitor --overview` waar Azure Portal overzicht richtlijnen bedoeld waren
-- **🧭 Beginners claims in Hoofdstuk 1** verzacht om overbeloften van gegarandeerde foutloze of rollback gedrag over alle templates en Azure resources te vermijden
-- **🔎 Live CLI validatie** bevestigde huidige ondersteuning voor `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, en `azd down --force --purge`
+#### Opgelost
+- **📋 Resterende verwijzingen naar opdrachten uit de Engelse bron** bijgewerkt naar de actuele AZD-vormen, waaronder `azd config show` in de spiekbrief en `azd monitor --overview` waar uitleg over het overzicht in Azure Portal was bedoeld
+- **🧭 Beweringen voor beginners in hoofdstuk 1** afgezwakt om geen gegarandeerd foutloos gedrag of terugdraaien voor alle templates en Azure-resources te beloven
+- **🔎 Validatie met de actuele CLI** bevestigde de huidige ondersteuning voor `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, en `azd down --force --purge`
 
-#### Bestanden bijgewerkt
+#### Bijgewerkte bestanden
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -236,40 +258,40 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 Validatie, Workshop Omgevingsuitbreiding & AI Model Vernieuwing
-**Deze versie voert een documentatievalidatie sweep uit tegen `azd` `1.23.12`, werkt verouderde AZD commando voorbeelden bij, vernieuwt AI model richtlijnen naar huidige standaarden, en verbreedt de workshop instructies buiten GitHub Codespaces om ook ondersteuning te bieden voor dev containers en lokale klonen.**
+#### AZD 1.23.12-validatie, uitgebreidere workshopomgevingen en vernieuwing van AI-modellen
+**Deze versie voert een validatieronde van de documentatie uit aan de hand van `azd` `1.23.12`, werkt verouderde voorbeelden van AZD-opdrachten bij, vernieuwt de richtlijnen voor AI-modellen op basis van de actuele standaardinstellingen en breidt de workshopinstructies uit: naast GitHub Codespaces ondersteunen ze nu ook dev containers en lokale clones.**
 
 #### Toegevoegd
-- **✅ Validatienotities over kernhoofdstukken en workshopdocumenten** om de geteste AZD basislijn expliciet te maken voor lerenden met nieuwere of oudere CLI builds
-- **⏱️ Deploy timeout richtlijnen** voor langlopende AI app deployments met `azd deploy --timeout 1800`
-- **🔎 Extensie inspectiestappen** met `azd extension show azure.ai.agents` in AI workflow documenten
-- **🌐 Brede workshop omgevingsrichtlijnen** die GitHub Codespaces, dev containers en lokale klonen met MkDocs dekken
+- **✅ Validatieopmerkingen in de kernhoofdstukken en workshopdocumentatie** om de geteste AZD-basisversie duidelijk te maken voor cursisten met nieuwere of oudere CLI-builds
+- **⏱Richtlijnen voor implementatietime-outs** voor langlopende implementaties van AI-apps met `azd deploy --timeout 1800`
+- **🔎 Stappen voor inspectie van extensies** met `azd extension show azure.ai.agents` in documentatie over AI-workflows
+- **🌐 Uitgebreidere richtlijnen voor workshopomgevingen** voor GitHub Codespaces, dev containers en lokale clones met MkDocs
 
 #### Gewijzigd
-- **📚 Hoofdstuk intro READMEs** vermelden nu consequent validatie tegen `azd 1.23.12` over fundament, configuratie, infrastructuur, multi-agent, pre-deployment, troubleshooting en productie secties
-- **🛠️ AZD commando referenties** bijgewerkt naar huidige vormen door de docs:
+- **📚 README's met introducties van hoofdstukken** vermelden nu consequent dat is gevalideerd met `azd 1.23.12` in de secties over de basis, configuratie, infrastructuur, multi-agent, voorbereiding op implementatie, probleemoplossing en productie
+- **🛠Verwijzingen naar AZD-opdrachten** in de documentatie bijgewerkt naar de actuele vormen:
   - `azd config list` → `azd config show`
-  - `azd env show` → `azd env list` of `azd env get-value(s)` afhankelijk van context
+  - `azd env show` → `azd env list` of `azd env get-value(s)` afhankelijk van de context
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` waar Application Insights overzicht bedoeld is
-- **🧪 Voorbeeld preview provisioning** vereenvoudigd naar huidige ondersteunde gebruik zoals `azd provision --preview` en `azd provision --preview -e production`
-- **🧭 Workshop flow** bijgewerkt zodat lerenden labs kunnen voltooien in Codespaces, dev container of lokaal kloon in plaats van alleen in Codespaces
-- **🔐 Authenticatierichtlijnen** geven nu de voorkeur aan `azd auth login` voor AZD workflows, met `az login` als optioneel wanneer Azure CLI commando's direct gebruikt worden
+  - `azd monitor` → `azd monitor --overview` waar een overzicht van Application Insights bedoeld is
+- **🧪 Voorbeelden voor preview-inrichting** vereenvoudigd naar actueel ondersteund gebruik, zoals `azd provision --preview` en `azd provision --preview -e production`
+- **🧭 Workshopverloop** bijgewerkt zodat cursisten de labs kunnen uitvoeren in Codespaces, een dev container of een lokale clone, in plaats van ervan uit te gaan dat alleen Codespaces wordt gebruikt
+- **🔐 Authenticatierichtlijnen** geven nu de voorkeur aan `azd auth login` voor AZD-workflows, waarbij `az login` als optioneel wordt aangemerkt wanneer Azure CLI-opdrachten rechtstreeks worden gebruikt
 
-#### Gefixed
-- **🪟 Windows install commando's** genormaliseerd naar huidige `winget` package hoofdlettergebruik in installatiehandleiding
-- **🐧 Linux install richtlijnen** gecorrigeerd om niet-ondersteunde distro-specifieke `azd` package manager instructies te vermijden en in plaats daarvan naar release assets te verwijzen waar van toepassing
-- **📦 AI model voorbeelden** vernieuwd van oudere standaarden zoals `gpt-35-turbo` en `text-embedding-ada-002` naar actuele voorbeelden zoals `gpt-4.1-mini`, `gpt-4.1`, en `text-embedding-3-large`
-- **📋 Deploy en diagnostiek snippets** gecorrigeerd om huidige omgevings- en statuscommando's te gebruiken in logs, scripts en troubleshooting stappen
-- **⚙️ GitHub Actions richtlijnen** bijgewerkt van `Azure/setup-azd@v1.0.0` naar `Azure/setup-azd@v2`
-- **🤖 MCP/Copilot toestemmingsrichtlijnen** bijgewerkt van `azd mcp consent` naar `azd copilot consent list`
+#### Opgelost
+- **🪟 Installatieopdrachten voor Windows** genormaliseerd naar de actuele `winget` notatie van pakketnamen in de installatiehandleiding
+- **🐧 Installatierichtlijnen voor Linux** gecorrigeerd zodat niet-ondersteunde distributiespecifieke `azd` instructies voor pakketbeheerders worden vermeden en waar passend naar releasebestanden wordt verwezen
+- **📦 voorbeelden van AI-modellen** vernieuwd van oudere standaardwaarden zoals `gpt-35-turbo` en `text-embedding-ada-002` naar actuele voorbeelden zoals `gpt-4.1-mini`, `gpt-4.1`, en `text-embedding-3-large`
+- **📋 snippets voor implementatie en diagnostiek** gecorrigeerd zodat ze actuele omgevings- en statusopdrachten gebruiken in logboeken, scripts en probleemoplossingsstappen
+- **⚙GitHub Actions-richtlijnen** bijgewerkt van `Azure/setup-azd@v1.0.0` naar `Azure/setup-azd@v2`
+- **🤖 MCP/Copilot-toestemmingsrichtlijnen** bijgewerkt van `azd mcp consent` naar `azd copilot consent list`
 
 #### Verbeterd
-- **🧠 AI hoofdstuk richtlijnen** leggen nu beter uit preview-gevoelig `azd ai` gedrag, tenant-specifieke login, huidig extensie gebruik, en bijgewerkte model deployment aanbevelingen
-- **🧪 Workshop instructies** gebruiken nu meer realistische versievoorbeelden en duidelijker omgevingsopzet taal voor hands-on labs
-- **📈 Productie- en troubleshooting documenten** sluiten nu beter aan bij huidige monitoring, fallback model en kostenniveaus voorbeelden
+- **🧠 richtlijnen voor het AI-hoofdstuk** leggen nu beter previewgevoelig `azd ai` gedrag, tenantgebonden aanmelding, actueel gebruik van extensies en bijgewerkte aanbevelingen voor modelimplementatie uit
+- **🧪 Workshopinstructies** gebruiken nu realistischere versievoorbeelden en duidelijkere taal voor omgevingsinstellingen in praktische labs
+- **📈 Productie- en probleemoplossingsdocumentatie** sluiten nu beter aan op actuele voorbeelden voor monitoring, terugvalmodellen en kostenniveaus
 
-#### Bestanden bijgewerkt
+#### Bijgewerkte bestanden
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-01-foundation/installation.md`
@@ -302,44 +324,44 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI Commando's, Content Validatie & Template Uitbreiding
-**Deze versie voegt `azd ai`, `azd extension` en `azd mcp` command coverage toe in alle AI-gerelateerde hoofdstukken, repareert gebroken links en verouderde code in agents.md, werkt het cheat sheet bij en vernieuwt de sectie Voorbeeldsjablonen met gevalideerde omschrijvingen en nieuwe Azure AI AZD-sjablonen.**
+#### AZD AI CLI-opdrachten, inhoudsvalidatie en uitbreiding van sjablonen
+**Deze versie voegt `azd ai`, `azd extension`, en `azd mcp` opdrachtdekking toe in alle AI-gerelateerde hoofdstukken, repareert verbroken koppelingen en verouderde code in agents.md, werkt het spiekbriefje bij en vernieuwt de sectie Example Templates met gevalideerde beschrijvingen en nieuwe Azure AI AZD-sjablonen.**
 
 #### Toegevoegd
-- **🤖 AZD AI CLI coverage** over 7 bestanden (voorheen alleen in Hoofdstuk 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Nieuwe sectie "Extensions and AI Commands" met introductie van `azd extension`, `azd ai agent init` en `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Optie 4: `azd ai agent init` met vergelijkingstabel (sjabloon versus manifestbenadering)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — "AZD Extensions for Foundry" en "Agent-First Deployment" subsectoren
-  - `docs/chapter-05-multi-agent/README.md` — Quick Start toont nu beide sjabloon- en manifestgebaseerde deployments
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Deploy-sectie bevat nu de `azd ai agent init` optie
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — "AZD AI Extension Commands for Diagnostics" subsector
-  - `resources/cheat-sheet.md` — Nieuwe sectie "AI & Extensions Commands" met `azd extension`, `azd ai agent init`, `azd mcp` en `azd infra generate`
-- **📦 Nieuwe AZD AI voorbeeldsjablonen** in `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — .NET RAG-chat met Blazor WebAssembly, Semantic Kernel en spraakchatondersteuning
-  - **azure-search-openai-demo-java** — Java RAG-chat met Langchain4J en ACA/AKS deploymentopties
-  - **contoso-creative-writer** — Multi-agent creatieve schrijftoepassing met Azure AI Agent Service, Bing Grounding en Prompty
-  - **serverless-chat-langchainjs** — Serverless RAG met Azure Functions + LangChain.js + Cosmos DB met Ollama lokale ontwikkelondersteuning
-  - **chat-with-your-data-solution-accelerator** — Enterprise RAG accelerator met admin portal, Teams-integratie en PostgreSQL/Cosmos DB-opties
-  - **azure-ai-travel-agents** — Multi-agent MCP orkestratie referentie-app met servers in .NET, Python, Java en TypeScript
-  - **azd-ai-starter** — Minimale Azure AI infrastructuur Bicep starter sjabloon
-  - **🔗 Awesome AZD AI Gallery link** — Verwijzing naar de [awesome-azd AI gallery](https://azure.github.io/awesome-azd/?tags=ai) (80+ sjablonen)
+- **🤖 AZD AI CLI-dekking** in 7 bestanden (voorheen alleen in hoofdstuk 8):
+  - `docs/chapter-01-foundation/azd-basics.md` — Nieuwe sectie "Extensies en AI-opdrachten" met uitleg over `azd extension`, `azd ai agent init`, en `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Optie 4: `azd ai agent init` met vergelijkingstabel (sjabloon- versus manifestbenadering)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Subsecties "AZD-extensies voor Foundry" en "Implementatie op basis van agents"
+  - `docs/chapter-05-multi-agent/README.md` — Quick Start toont nu implementatieroutes op basis van zowel sjablonen als manifesten
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — De sectie Deploy bevat nu ook de `azd ai agent init` optie
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Subsectie "AZD AI-extensieopdrachten voor diagnostiek"
+  - `resources/cheat-sheet.md` — Nieuwe sectie "AI- en extensieopdrachten" met `azd extension`, `azd ai agent init`, `azd mcp`, en `azd infra generate`
+- **📦 Nieuwe AZD AI-voorbeeldsjablonen** in `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — .NET RAG-chat met Blazor WebAssembly, Semantic Kernel en ondersteuning voor spraakchat
+  - **azure-search-openai-demo-java** — Java RAG-chat met Langchain4J en ACA/implementatieopties voor AKS
+  - **contoso-creative-writer** — Creatieve schrijfapp met meerdere agents, Azure AI Agent Service, Bing Grounding en Prompty
+  - **serverless-chat-langchainjs** — Serverless RAG met Azure Functions + LangChain.js + Cosmos DB en ondersteuning voor lokale ontwikkeling met Ollama
+  - **chat-with-your-data-solution-accelerator** — Enterprise RAG-versneller met beheerportal, Teams-integratie en PostgreSQL/opties voor Cosmos DB
+  - **azure-ai-travel-agents** — Referentie-app voor orkestratie van MCP met meerdere agents en servers in .NET, Python, Java en TypeScript
+  - **azd-ai-starter** — Minimale Bicep-startsjabloon voor Azure AI-infrastructuur
+  - **🔗 Koppeling naar de Awesome AZD AI Gallery** — Verwijzing naar de [awesome-azd AI-galerij](https://azure.github.io/awesome-azd/?tags=ai) (meer dan 80 sjablonen)
 
 #### Opgelost
-- **🔗 agents.md navigatie**: Vorige/Volgende links komen nu overeen met Hoofdstuk 2 README lesvolgorde (Microsoft Foundry Integration → Agents → AI Model Deployment)
-- **🔗 agents.md gebroken links**: `production-ai-practices.md` gecorrigeerd naar `../chapter-08-production/production-ai-practices.md` (3 keer)
-- **📦 agents.md verouderde code**: Vervangen `opencensus` door `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 agents.md ongeldige API**: Verplaatst `max_tokens` van `create_agent()` naar `create_run()` als `max_completion_tokens`
-- **🔢 agents.md token tellen**: Vervangen grove `len//4` schatting door `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Diensten gecorrigeerd van "Cognitive Search + App Service" naar "Azure AI Search + Azure Container Apps" (standaard host gewijzigd in okt 2024)
-- **contoso-chat**: Beschrijving bijgewerkt met verwijzing naar Azure AI Foundry + Prompty, passend bij de werkelijke titel en tech stack van de repo
+- **🔗 navigatie in agents.md**: Vorige/De koppelingen Volgende komen nu overeen met de lesvolgorde in de README van hoofdstuk 2 (Microsoft Foundry-integratie → Agents → AI-modelimplementatie)
+- **🔗 verbroken koppelingen in agents.md**: `production-ai-practices.md` gecorrigeerd naar `../chapter-08-production/production-ai-practices.md` (3 gevallen)
+- **📦 verouderde code in agents.md**: Vervangen `opencensus` door `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 ongeldige API in agents.md**: Verplaatst `max_tokens` van `create_agent()` naar `create_run()` als `max_completion_tokens`
+- **🔢 tokens tellen in agents.md**: Vervangen van de ruwe `len//4` schatting door `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Services gecorrigeerd van "Cognitive Search + App Service" naar "Azure AI Search + Azure Container Apps" (standaardhost gewijzigd in oktober 2024)
+- **contoso-chat**: Beschrijving bijgewerkt met verwijzing naar Azure AI Foundry + Prompty, overeenkomstig de daadwerkelijke titel en technologische stack van de repository
 
 #### Verwijderd
-- **ai-document-processing**: Niet-functionele sjabloonverwijzing verwijderd (repo niet publiek toegankelijk als AZD-sjabloon)
+- **ai-document-processing**: Niet-functionele sjabloonverwijzing verwijderd (repository is niet openbaar toegankelijk als AZD-sjabloon)
 
 #### Verbeterd
-- **📝 agents.md oefeningen**: Oefening 1 toont nu verwachte output en `azd monitor` stap; Oefening 2 bevat volledige `FunctionTool` registratiecode; Oefening 3 vervangt vage aanwijzingen door concrete `prepdocs.py` opdrachten
-- **📚 agents.md bronnen**: Documentatielinks bijgewerkt naar actuele Azure AI Agent Service docs en quickstart
-- **📋 agents.md Volgende Stappen tabel**: Toegevoegd AI Workshop Lab link voor volledige hoofdstukdekking
+- **📝 oefeningen in agents.md**: Oefening 1 toont nu de verwachte uitvoer en een `azd monitor` stap; Oefening 2 bevat de volledige `FunctionTool` registratiecode; Oefening 3 vervangt vage richtlijnen door concrete `prepdocs.py` opdrachten
+- **📚 bronnen in agents.md**: Documentatiekoppelingen bijgewerkt naar actuele documentatie en Quick Start voor Azure AI Agent Service
+- **📋 tabel Volgende stappen in agents.md**: Koppeling naar AI Workshop Lab toegevoegd voor volledige dekking van het hoofdstuk
 
 #### Bijgewerkte bestanden
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -354,42 +376,42 @@ De `microsoft.foundry` 1.0 bundel is **live en algemeen beschikbaar**, zoals aan
 
 ### [v3.17.0] - 2026-02-05
 
-#### Verbetering Navigatie Cursus
-**Deze versie verbetert README.md hoofdstuknavigatie met een verbeterde tabelindeling.**
+#### Verbeterde cursusnavigatie
+**Deze versie verbetert de navigatie tussen hoofdstukken in README.md met een uitgebreidere tabelindeling.**
 
 #### Gewijzigd
-- **Cursuskaart Tabel**: Versterkt met directe leslinks, duurinschattingen en complexiteitsbeoordelingen
-- **Map Opruiming**: Overbodige oude mappen verwijderd (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Link Validatie**: Alle 21+ interne links in de Cursuskaart tabel gecontroleerd
+- **Cursusoverzichtstabel**: Uitgebreid met directe leskoppelingen, geschatte duur en complexiteitsbeoordelingen
+- **Mappen opgeschoond**: Overbodige oude mappen verwijderd (implementatie/, aan de slag/, vóór implementatie/, probleemoplossing/)
+- **Koppelingen gevalideerd**: Alle meer dan 21 interne koppelingen in de tabel Cursusoverzicht zijn gecontroleerd
 
 ### [v3.16.0] - 2026-02-05
 
-#### Productnaam Updates
-**Deze versie werkt productreferenties bij naar de huidige Microsoft branding.**
+#### Productnamen bijgewerkt
+**Deze versie werkt productverwijzingen bij naar de actuele Microsoft-merkbenamingen.**
 
 #### Gewijzigd
-- **Microsoft Foundry → Microsoft Foundry**: Alle verwijzingen bijgewerkt door niet-vertalingsbestanden heen
-- **Azure AI Agent Service → Foundry Agents**: Servicenaam bijgewerkt om huidige branding weer te geven
+- **Microsoft Foundry → Microsoft Foundry**: Alle verwijzingen bijgewerkt in bestanden die geen vertalingen zijn
+- **Azure AI Agent Service → Foundry Agents**: Servicenaam bijgewerkt volgens de huidige merkbenaming
 
 #### Bijgewerkte bestanden
-- `README.md` - Hoofdpagina cursus
+- `README.md` - Hoofdpagina van de cursus
 - `changelog.md` - Versiegeschiedenis
 - `course-outline.md` - Cursusstructuur
-- `docs/chapter-02-ai-development/agents.md` - AI agenten gids
-- `examples/README.md` - Voorbeelddocumentatie
-- `workshop/README.md` - Workshop startpagina
-- `workshop/docs/index.md` - Workshop index
-- `workshop/docs/instructions/*.md` - Alle workshop instructiebestanden
+- `docs/chapter-02-ai-development/agents.md` - Handleiding voor AI-agents
+- `examples/README.md` - Documentatie bij voorbeelden
+- `workshop/README.md` - Startpagina van de workshop
+- `workshop/docs/index.md` - Workshopindex
+- `workshop/docs/instructions/*.md` - Alle workshopinstructiebestanden
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Grote herstructurering repository: Hoofdstuk-gebaseerde mappen
-**Deze versie herstructureert de documentatie in toegewijde hoofdstukmappen voor duidelijkere navigatie.**
+#### Grote herstructurering van de repository: mapnamen op basis van hoofdstukken
+**Deze versie herstructureert de documentatie in speciale hoofdstukmappen voor duidelijkere navigatie.**
 
-#### Namen van mappen gewijzigd
-Oude mappen zijn vervangen door hoofdstukgenummerde mappen:
+#### Mappen hernoemd
+Oude mappen zijn vervangen door mappen met hoofdstuknummers:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
@@ -397,7 +419,7 @@ Oude mappen zijn vervangen door hoofdstukgenummerde mappen:
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
 - Nieuw toegevoegd: `docs/chapter-05-multi-agent/`
 
-#### Bestandsmigraties
+#### Bestanden verplaatst
 | Bestand | Van | Naar |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
@@ -412,20 +434,20 @@ Oude mappen zijn vervangen door hoofdstukgenummerde mappen:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Alle pre-deployment bestanden | pre-deployment/ | chapter-06-pre-deployment/ |
-| Alle troubleshooting-bestanden | troubleshooting/ | chapter-07-troubleshooting/ |
+| Alle bestanden vóór implementatie | pre-deployment/ | chapter-06-pre-deployment/ |
+| Alle bestanden voor probleemoplossing | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Toegevoegd
-- **📚 Hoofdstuk README-bestanden**: README.md aangemaakt in iedere hoofdstukmap met:
+- **📚 README-bestanden voor hoofdstukken**: README.md aangemaakt in elke hoofdstukmap met:
   - Leerdoelen en duur
-  - Lessentabel met omschrijvingen
-  - Quick start commando's
+  - Lessentabel met beschrijvingen
+  - Quick Start-opdrachten
   - Navigatie naar andere hoofdstukken
 
 #### Gewijzigd
-- **🔗 Alle interne links bijgewerkt**: 78+ paden bijgewerkt in alle documentatiebestanden
-- **🗺️ Hoofd README.md**: Cursuskaart bijgewerkt met nieuwe hoofdstukstructuur
-- **📝 examples/README.md**: Cross-referenties naar hoofdstukmappen bijgewerkt
+- **🔗 Alle interne koppelingen bijgewerkt**: Meer dan 78 paden bijgewerkt in alle documentatiebestanden
+- **🗺Hoofd-README.md**: Cursusoverzicht bijgewerkt met de nieuwe hoofdstukstructuur
+- **📝 voorbeelden/README.md**: Kruisverwijzingen naar hoofdstukmappen bijgewerkt
 
 #### Verwijderd
 - Oude mappenstructuur (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,822 +456,822 @@ Oude mappen zijn vervangen door hoofdstukgenummerde mappen:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Herstructurering repository: Hoofdstuknavigatie
-**Deze versie voegde hoofdstuknavigatie README-bestanden toe (vervangen door v3.15.0).**
+#### Herstructurering van de repository: navigatie per hoofdstuk
+**Deze versie voegde README-bestanden voor hoofdstuknavigatie toe (vervangen door v3.15.0).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### Nieuwe AI Agents Gids
-**Deze versie voegt een uitgebreide gids toe voor het implementeren van AI-agenten met Azure Developer CLI.**
+#### Nieuwe handleiding voor AI-agents
+**Deze versie voegt een uitgebreide handleiding toe voor het implementeren van AI-agents met Azure Developer CLI.**
 
 #### Toegevoegd
-- **🤖 docs/microsoft-foundry/agents.md**: Volledige gids met:
-  - Wat AI-agenten zijn en hoe ze verschillen van chatbots
-  - Drie quick-start agent-sjablonen (Foundry Agents, Prompty, RAG)
-  - Agent architectuurpatronen (enkele agent, RAG, multi-agent)
-  - Tool configuratie en aanpassing
-  - Monitoring en metriek tracking
+- **🤖 docs/microsoft-foundry/agents.md**: Uitgebreide handleiding over:
+  - Wat AI-agents zijn en hoe ze verschillen van chatbots
+  - Drie agentsjablonen voor een snelle start (Foundry Agents, Prompty, RAG)
+  - Patronen voor agentarchitectuur (één agent, RAG, meerdere agents)
+  - Configuratie en aanpassing van tools
+  - Monitoring en metriekregistratie
   - Kostenoverwegingen en optimalisatie
-  - Veelvoorkomende probleemoplossingsscenario's
-  - Drie hands-on oefeningen met succescriteria
+  - Veelvoorkomende scenario's voor probleemoplossing
+  - Drie praktische oefeningen met succescriteria
 
 #### Inhoudsstructuur
-- **Introductie**: Agent concepten voor beginners
-- **Quick Start**: Agenten implementeren met `azd init --template get-started-with-ai-agents`
+- **Inleiding**: Agentconcepten voor beginners
+- **Quick Start**: Agents implementeren met `azd init --template get-started-with-ai-agents`
 - **Architectuurpatronen**: Visuele diagrammen van agentpatronen
-- **Configuratie**: Tool setup en omgevingsvariabelen
-- **Monitoring**: Application Insights integratie
-- **Oefeningen**: Progressief hands-on leren (20-45 minuten elk)
+- **Configuratie**: Tools instellen en omgevingsvariabelen configureren
+- **Monitoring**: Integratie met Application Insights
+- **Oefeningen**: Praktisch leren in stappen (elk 20–45 minuten)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### Update DevContainer Omgeving
-**Deze versie werkt de ontwikkelcontainerconfiguratie bij met moderne tools en betere standaardinstellingen voor de AZD-leerervaring.**
+#### DevContainer-omgeving bijgewerkt
+**Deze versie werkt de configuratie van de ontwikkelcontainer bij met moderne tools en betere standaardinstellingen voor de AZD-leerervaring.**
 
 #### Gewijzigd
-- **🐳 Basisimage**: Bijgewerkt van `python:3.12-bullseye` naar `python:3.12-bookworm` (laatste Debian stable)
-- **📛 Containernaam**: Hernoemd van "Python 3" naar "AZD for Beginners" voor duidelijkheid
+- **🐳 Basisimage**: Bijgewerkt van `python:3.12-bullseye` naar `python:3.12-bookworm` (de nieuwste stabiele Debian-versie)
+- **📛 Containernaam**: Hernoemd van "Python 3" naar "AZD voor beginners" voor meer duidelijkheid
 
 #### Toegevoegd
-- **🔧 Nieuwe Dev Container Functies**:
-  - `azure-cli` met Bicep-ondersteuning ingeschakeld
+- **🔧 Nieuwe Dev Container-functies**:
+  - `azure-cli` met ingeschakelde ondersteuning voor Bicep
   - `node:20` (LTS-versie voor AZD-sjablonen)
   - `github-cli` voor sjabloonbeheer
-  - `docker-in-docker` voor container app deployments
+  - `docker-in-docker` voor implementaties van container-apps
 
-- **🔌 Poort Forwarding**: Vooraf geconfigureerde poorten voor veelgebruikte ontwikkeldoeleinden:
-  - 8000 (MkDocs preview)
-  - 3000 (Web apps)
+- **🔌 Poorten doorsturen**: Vooraf ingestelde poorten voor veelgebruikte ontwikkeltaken:
+  - 8000 (MkDocs-voorbeeldweergave)
+  - 3000 (Webapps)
   - 5000 (Python Flask)
-  - 8080 (APIs)
+  - 8080 (API's)
 
-- **🧩 Nieuwe VS Code Extensies**:
-  - `ms-python.vscode-pylance` - Verbeterde Python IntelliSense
-  - `ms-azuretools.vscode-azurefunctions` - Azure Functions ondersteuning
-  - `ms-azuretools.vscode-docker` - Docker-ondersteuning
-  - `ms-azuretools.vscode-bicep` - Bicep-taalondersteuning
-  - `ms-azure-devtools.azure-resource-groups` - Azure resource management
+- **🧩 Nieuwe VS Code-extensies**:
+  - `ms-python.vscode-pylance` - Uitgebreide Python IntelliSense
+  - `ms-azuretools.vscode-azurefunctions` - Ondersteuning voor Azure Functions
+  - `ms-azuretools.vscode-docker` - Ondersteuning voor Docker
+  - `ms-azuretools.vscode-bicep` - Ondersteuning voor de Bicep-taal
+  - `ms-azure-devtools.azure-resource-groups` - Beheer van Azure-resources
   - `yzhang.markdown-all-in-one` - Markdown bewerken
-  - `DavidAnson.vscode-markdownlint` - Markdown linting
-  - `bierner.markdown-mermaid` - Mermaid diagram ondersteuning
-  - `redhat.vscode-yaml` - YAML-ondersteuning (voor azure.yaml)
+  - `DavidAnson.vscode-markdownlint` - Markdown-linting
+  - `bierner.markdown-mermaid` - Ondersteuning voor Mermaid-diagrammen
+  - `redhat.vscode-yaml` - Ondersteuning voor YAML (voor azure.yaml)
   - `eamodio.gitlens` - Git-visualisatie
-  - `mhutchie.git-graph` - Git-historie
+  - `mhutchie.git-graph` - Git-geschiedenis
 
-- **⚙️ VS Code Instellingen**: Toegevoegd standaardinstellingen voor Python interpreter, format on save en witruimte trimmen
+- **⚙️ VS Code-instellingen**: Standaardinstellingen toegevoegd voor de Python-interpreter, formatteren bij opslaan en het verwijderen van witruimte
 
-- **📦 Bijgewerkte requirements-dev.txt**:
-  - MkDocs minify plugin toegevoegd
+- **📦 requirements-dev.txt bijgewerkt**:
+  - MkDocs-minify-plug-in toegevoegd
   - pre-commit toegevoegd voor codekwaliteit
-  - Azure SDK pakketten toegevoegd (azure-identity, azure-mgmt-resource)
+  - Azure SDK-pakketten toegevoegd (azure-identity, azure-mgmt-resource)
 
 #### Opgelost
-- **Post-Create Commando**: Controleert nu AZD en Azure CLI installatie bij containerstart
+- **Opdracht na het aanmaken**: Controleert nu bij het starten van de container of AZD en Azure CLI zijn geïnstalleerd
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Beginnersvriendelijke README Hernieuwing
-**Deze versie verbetert de README.md aanzienlijk voor beginners en voegt essentiële bronnen toe voor AI-ontwikkelaars.**
+#### README grondig herzien voor beginners
+**Deze versie maakt README.md aanzienlijk toegankelijker voor beginners en voegt essentiële bronnen voor AI-ontwikkelaars toe.**
 
 #### Toegevoegd
-- **🆚 Azure CLI versus AZD Vergelijking**: Duidelijke uitleg wanneer je welk hulpmiddel gebruikt met praktische voorbeelden
-- **🌟 Awesome AZD Links**: Directe links naar community sjabloongalerij en bijdragebronnen:
-  - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) - 200+ direct inzetbare sjablonen
-  - [Dien een Sjabloon in](https://github.com/Azure/awesome-azd/issues) - Communitybijdrage
-- **🎯 Quick Start Gids**: Vereenvoudigde 3-staps startsectie (Installeren → Inloggen → Implementeren)
-- **📊 Ervaringsgebaseerde Navigatietabel**: Duidelijke richtlijn waar te beginnen op basis van ontwikkelaarservaring
+- **🆚 Vergelijking tussen Azure CLI en AZD**: Duidelijke uitleg over wanneer je elk hulpmiddel gebruikt, met praktische voorbeelden
+- **🌟 Handige AZD-links**: Directe links naar de communitysjabloongalerie en bronnen voor bijdragen:
+  - [Galerie met handige AZD-sjablonen](https://azure.github.io/awesome-azd/) - Meer dan 200 sjablonen die direct kunnen worden geïmplementeerd
+  - [Een sjabloon indienen](https://github.com/Azure/awesome-azd/issues) - Bijdragen van de community
+- **🎯 Snelstartgids**: Vereenvoudigd gedeelte met drie stappen om aan de slag te gaan (Installeren → Aanmelden → Implementeren)
+- **📊 Navigatietabel op basis van ervaring**: Duidelijke aanwijzingen waar je kunt beginnen, afhankelijk van je ervaring als ontwikkelaar
 
 #### Gewijzigd
-- **README-structuur**: Georganiseerd voor progressieve onthulling - belangrijkste informatie eerst
-- **Introductiesectie**: Herschreven om "De Magie van `azd up`" uit te leggen voor absolute beginners
-- **Dubbele inhoud verwijderd**: Dubbele probleemoplossingssectie verwijderd
-- **Probleemoplossingsopdrachten**: Gecorrigeerde `azd logs` verwijzing naar geldige `azd monitor --logs`
+- **Structuur van de README**: Opnieuw ingedeeld voor geleidelijke verdieping: eerst de belangrijkste informatie
+- **Inleiding**: Herschreven om voor complete beginners uit te leggen wat de "magie van `azd up`" inhoudt
+- **Dubbele inhoud verwijderd**: Dubbel gedeelte over probleemoplossing verwijderd
+- **Opdrachten voor probleemoplossing**: Opgelost `azd logs` verwijzing zodat deze een geldige `azd monitor --logs`
 
-#### Gecorrigeerd
-- **🔐 Authenticatieopdrachten**: Toegevoegd `azd auth login` en `azd auth logout` aan cheat-sheet.md
-- **Ongeldige opdrachtverwijzingen**: Verwijderd resterende `azd logs` uit README probleemoplossingssectie
+#### Opgelost
+- **🔐 Authenticatieopdrachten**: toegevoegd `azd auth login` en `azd auth logout` aan cheat-sheet.md
+- **Ongeldige verwijzingen naar opdrachten**: resterende verwijzingen naar `azd logs` verwijderd uit het gedeelte over probleemoplossing in de README
 
-#### Notities
-- **Scope**: Wijzigingen toegepast op hoofd README.md en resources/cheat-sheet.md
-- **Doelgroep**: Verbeteringen specifiek gericht op ontwikkelaars nieuw met AZD
+#### Opmerkingen
+- **Reikwijdte**: Wijzigingen toegepast op de hoofd-README.md en/cheat-sheet.md
+- **Doelgroep**: Verbeteringen zijn specifiek gericht op ontwikkelaars die nieuw zijn met AZD
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Update van nauwkeurigheid van Azure Developer CLI-opdrachten
-**Deze versie corrigeert niet-bestaande AZD-opdrachten in de gehele documentatie, zodat alle codevoorbeelden geldige Azure Developer CLI-syntaxis gebruiken.**
+#### Update van de juistheid van Azure Developer CLI-opdrachten
+**Deze versie corrigeert niet-bestaande AZD-opdrachten in de documentatie, zodat alle codevoorbeelden de geldige syntaxis van Azure Developer CLI gebruiken.**
 
-#### Gecorrigeerd
-- **🔧 Niet-bestaande AZD-opdrachten verwijderd**: Uitgebreide audit en correctie van ongeldige opdrachten:
-  - `azd logs` (bestaat niet) → vervangen door `azd monitor --logs` of Azure CLI-alternatieven
+#### Opgelost
+- **🔧 Niet-bestaande AZD-opdrachten verwijderd**: Uitgebreide controle en correctie van ongeldige opdrachten:
+  - `azd logs` (bestaat niet) → vervangen door `azd monitor --logs` of alternatieven uit Azure CLI
   - `azd service` subopdrachten (bestaan niet) → vervangen door `azd show` en Azure CLI
   - `azd infra import/export/validate` (bestaan niet) → verwijderd of vervangen door geldige alternatieven
   - `azd deploy --rollback/--incremental/--parallel/--detect-changes` vlaggen (bestaan niet) → verwijderd
-  - `azd provision --what-if/--rollback` vlaggen (bestaan niet) → bijgewerkt om `--preview` te gebruiken
-  - `azd config validate` (bestaat niet) → vervangen door `azd config list`
+  - `azd provision --what-if/--rollback` vlaggen (bestaan niet) → bijgewerkt zodat `--preview`
+  - `azd config validate` (niet-bestaand) → vervangen door `azd config list`
   - `azd info`, `azd history`, `azd metrics` (bestaan niet) → verwijderd
 
-- **📚 Bestanden bijgewerkt met correcties van opdrachten**:
-  - `resources/cheat-sheet.md`: Grote revisie van opdrachtreferentie
-  - `docs/deployment/deployment-guide.md`: Gerepareerde rollback- en implementatiestrategieën
-  - `docs/troubleshooting/debugging.md`: Gecorrigeerde loganalyse-secties
-  - `docs/troubleshooting/common-issues.md`: Bijgewerkte probleemoplossingsopdrachten
-  - `docs/troubleshooting/ai-troubleshooting.md`: Gecorrigeerde AZD-debugsectie
-  - `docs/getting-started/azd-basics.md`: Gecorrigeerde monitoringsopdrachten
-  - `docs/getting-started/first-project.md`: Bijgewerkte monitoring- en debugvoorbeelden
-  - `docs/getting-started/installation.md`: Gecorrigeerde help- en versievoorbeelden
-  - `docs/pre-deployment/application-insights.md`: Gecorrigeerde logweergaveopdrachten
-  - `docs/pre-deployment/coordination-patterns.md`: Gecorrigeerde agent-debugopdrachten
+- **📚 Bestanden bijgewerkt met correcties voor opdrachten**:
+  - `resources/cheat-sheet.md`: opdrachtverwijzingen grondig herzien
+  - `docs/deployment/deployment-guide.md`: terugdraaien en implementatiestrategieën gecorrigeerd
+  - `docs/troubleshooting/debugging.md`: secties over logboekanalyse gecorrigeerd
+  - `docs/troubleshooting/common-issues.md`: opdrachten voor probleemoplossing bijgewerkt
+  - `docs/troubleshooting/ai-troubleshooting.md`: sectie over AZD-foutopsporing gecorrigeerd
+  - `docs/getting-started/azd-basics.md`: bewakingsopdrachten gecorrigeerd
+  - `docs/getting-started/first-project.md`: voorbeelden voor bewaking en foutopsporing bijgewerkt
+  - `docs/getting-started/installation.md`: voorbeelden voor help en versies gecorrigeerd
+  - `docs/pre-deployment/application-insights.md`: opdrachten voor het bekijken van logboeken gecorrigeerd
+  - `docs/pre-deployment/coordination-patterns.md`: opdrachten voor agentfoutopsporing gecorrigeerd
 
 - **📝 Versieverwijzing bijgewerkt**: 
-  - `docs/getting-started/installation.md`: Vaste hardcoded `1.5.0` versie gewijzigd naar generieke `1.x.x` met link naar releases
+  - `docs/getting-started/installation.md`: hardgecodeerde `1.5.0` versie gewijzigd in een generieke `1.x.x` met een link naar releases
 
 #### Gewijzigd
-- **Rollback-strategieën**: Documentatie bijgewerkt om op Git-gebaseerde rollback te gebruiken (AZD heeft geen native rollback)
-- **Logweergave**: Vervangen `azd logs` verwijzingen door `azd monitor --logs`, `azd monitor --live` en Azure CLI-opdrachten
-- **Prestatiegedeelte**: Verwijderd niet-bestaande parallelle/incrementiële implementatievlaggen, geldige alternatieven gegeven
+- **Terugdraa strategieën**: Documentatie bijgewerkt zodat terugdraaien op Git is gebaseerd (AZD biedt geen ingebouwde functie voor terugdraaien)
+- **Logboeken bekijken**: Verwijzingen naar `azd logs` vervangen door `azd monitor --logs`, `azd monitor --live`, en opdrachten voor Azure CLI
+- **Prestatiegedeelte**: Niet-bestaande parallelle/en incrementele implementatievlaggen verwijderd; geldige alternatieven toegevoegd
 
 #### Technische details
 - **Geldige AZD-opdrachten**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
 - **Geldige azd monitor-vlaggen**: `--live`, `--logs`, `--overview`
 - **Verwijderde functies**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
-#### Notities
-- **Verificatie**: Opdrachten gevalideerd tegen Azure Developer CLI v1.23.x
+#### Opmerkingen
+- **Verificatie**: Opdrachten gevalideerd aan de hand van Azure Developer CLI v1.23.x
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Workshopafsluiting en verbeteringen documentatiekwaliteit
-**Deze versie voltooit de interactieve workshopmodules, repareert alle kapotte documentatielinks en verbetert de algehele inhoudskwaliteit voor AI-ontwikkelaars die Microsoft AZD gebruiken.**
+#### Update van workshopvoltooiing en documentatiekwaliteit
+**Deze versie voltooit de interactieve workshopmodules, herstelt alle defecte documentatiekoppelingen en verbetert de algehele inhoudskwaliteit voor AI-ontwikkelaars die Microsoft AZD gebruiken.**
 
 #### Toegevoegd
-- **📝 CONTRIBUTING.md**: Nieuw document met richtlijnen voor bijdragen inclusief:
+- **📝 CONTRIBUTING.md**: Nieuw document met richtlijnen voor bijdragen, met:
   - Duidelijke instructies voor het melden van problemen en voorstellen van wijzigingen
   - Documentatiestandaarden voor nieuwe inhoud
   - Richtlijnen voor codevoorbeelden en conventies voor commitberichten
-  - Informatie over communitybetrokkenheid
+  - Informatie over betrokkenheid bij de community
 
 #### Voltooid
-- **🎯 Workshop Module 7 (Afsluiting)**: Volledig afgerond afsluitingsmodule met:
-  - Uitgebreide samenvatting van workshopprestaties
-  - Sleutelconcepten beheerd sectie over AZD, sjablonen en Microsoft Foundry
-  - Aanbevelingen voor voortzetting van het leertraject
-  - Workshopuitdagingsoefeningen met moeilijkheidsgraden
-  - Community feedback en ondersteuningslinks
+- **🎯 Workshopmodule 7 (Afsluiting)**: Volledig afgeronde afsluitingsmodule met:
+  - Uitgebreid overzicht van de workshopresultaten
+  - Gedeelte over beheerste kernbegrippen rond AZD, sjablonen en Microsoft Foundry
+  - Aanbevelingen voor het vervolg van het leertraject
+  - Uitdagingsoefeningen voor de workshop, voorzien van moeilijkheidsgraden
+  - Links voor feedback en ondersteuning vanuit de community
 
-- **📚 Workshop Module 3 (Ontmantelen)**: Bijgewerkte leerdoelen met:
-  - GitHub Copilot met MCP-server activatie-instructies
-  - Inzicht in AZD-sjabloonmappenstructuur
-  - Organisatiepatronen voor infrastructuur-als-code (Bicep)
-  - Hands-on labinstructies
+- **📚 Workshopmodule 3 (Ontleden)**: Leerdoelen bijgewerkt met:
+  - Richtlijnen voor het activeren van GitHub Copilot met MCP-servers
+  - Inzicht in de mappenstructuur van AZD-sjablonen
+  - Infrastructuur als code (Bicep) organisatiepatronen
+  - Instructies voor praktische labs
 
-- **🔧 Workshop Module 6 (Afbouw)**: Afgerond met:
-  - Doelen voor opruimen van resources en kostenbeheer
-  - Gebruik van `azd down` voor veilige ontmanteling van infrastructuur
-  - Herstelrichtlijnen voor zacht-verwijderde cognitive services
-  - Bonus verkenningsopdrachten voor GitHub Copilot en Azure Portal
+- **🔧 Workshopmodule 6 (Afbreken)**: Voltooid met:
+  - Doelstellingen voor het opschonen van resources en kostenbeheer
+  - `azd down` gebruik voor het veilig buiten gebruik stellen van infrastructuur
+  - Richtlijnen voor het herstellen van soft-verwijderde Cognitive Services
+  - Extra verkenningsopdrachten voor GitHub Copilot en Azure Portal
 
-#### Gecorrigeerd
-- **🔗 Reparatie kapotte links**: Opgeloste meer dan 15 kapotte interne documentatielinks:
-  - `docs/ai-foundry/ai-model-deployment.md`: Paden naar microsoft-foundry-integration.md gerepareerd
-  - `docs/troubleshooting/ai-troubleshooting.md`: Paden naar ai-model-deployment.md en production-ai-practices.md gecorrigeerd
-  - `docs/getting-started/first-project.md`: Niet-bestaande cicd-integration.md vervangen door deployment-guide.md
-  - `examples/retail-scenario.md`: FAQ en probleemoplossingsgids-paden gerepareerd
-  - `examples/container-app/microservices/README.md`: Paden voor cursusstart en implementatiehandleiding gecorrigeerd
-  - `resources/faq.md` en `resources/glossary.md`: AI-hoofdstukverwijzingen bijgewerkt
-  - `course-outline.md`: Instructeursgids en AI-workshop labverwijzingen gerepareerd
+#### Opgelost
+- **🔗 Defecte koppelingen hersteld**: Meer dan 15 defecte interne documentatiekoppelingen hersteld:
+  - `docs/ai-foundry/ai-model-deployment.md`: paden naar microsoft-foundry-integration.md hersteld
+  - `docs/troubleshooting/ai-troubleshooting.md`: paden naar ai-model-deployment.md en production-ai-practices.md gecorrigeerd
+  - `docs/getting-started/first-project.md`: niet-bestaande cicd-integration.md vervangen door deployment-guide.md
+  - `examples/retail-scenario.md`: paden naar de FAQ en de gids voor probleemoplossing hersteld
+  - `examples/container-app/microservices/README.md`: paden naar de cursusstartpagina en implementatiegids gecorrigeerd
+  - `resources/faq.md` en `resources/glossary.md`: verwijzingen naar AI-hoofdstukken bijgewerkt
+  - `course-outline.md`: verwijzingen naar de handleiding voor docenten en het AI-workshoplab hersteld
 
-- **📅 Workshopstatusbalk**: Bijgewerkt van "In aanbouw" naar actieve workshopstatus met datum februari 2026
+- **📅 Statusbanner van de workshop**: Gewijzigd van "In aanbouw" naar de actieve workshopstatus met datum februari 2026
 
-- **🔗 Workshopnavigatie**: Gerepareerde kapotte navigatielinks in workshop README.md die wezen naar niet-bestaande map lab-1-azd-basics
+- **🔗 Worksh navigatie**: Defecte navigatiekoppelingen in de workshop-README.md hersteld; deze verwezen naar de niet-bestaande map lab-1-azd-basics
 
 #### Gewijzigd
-- **Workshoppresentatie**: "In aanbouw"-waarschuwing verwijderd, workshop is nu compleet en klaar voor gebruik
-- **Navigatieconsistentie**: Gezorgd dat alle workshopmodules correcte tussen-module navigatie hebben
-- **Leerpadverwijzingen**: Hoofdstukkruisverwijzingen bijgewerkt naar correcte microsoft-foundry-paden
+- **Workshop presentatie**: De waarschuwing "in aanbouw" verwijderd; de workshop is nu voltooid en klaar voor gebruik
+- **Consistente navigatie**: Gezorgd voor correcte navigatie tussen alle workshopmodules
+- **Verwijzingen naar het leertraject**: Verwijzingen tussen hoofdstukken bijgewerkt met de juiste microsoft-foundry-paden
 
 #### Gevalideerd
-- ✅ Alle Engelse markdownbestandlinks zijn valide intern
-- ✅ Workshopmodules 0-7 zijn compleet met leerdoelen
+- ✅ Alle Engelstalige Markdown-bestanden bevatten geldige interne koppelingen
+- ✅ Workshopmodules 0–7 zijn voltooid en bevatten leerdoelen
 - ✅ Navigatie tussen hoofdstukken en modules werkt correct
-- ✅ Inhoud is geschikt voor AI-ontwikkelaars die Microsoft AZD gebruiken
-- ✅ Beginner-vriendelijke taal en structuur behouden door de hele workshop
-- ✅ CONTRIBUTING.md geeft duidelijke richtlijnen voor communitybijdragers
+- ✅ De inhoud is geschikt voor AI-ontwikkelaars die Microsoft AZD gebruiken
+- ✅ De gebruiksvriendelijke taal en structuur voor beginners zijn overal behouden
+- ✅ CONTRIBUTING.md biedt duidelijke richtlijnen voor bijdragers aan de community
 
 #### Technische implementatie
-- **Linkvalidatie**: Geautomatiseerd PowerShell-script heeft alle .md interne links gecontroleerd
-- **Inhoudsaudit**: Handmatige beoordeling van workshopvoltooiing en beginnergeschiktheid
+- **Koppelingsvalidatie**: Een geautomatiseerd PowerShell-script heeft alle interne koppelingen naar .md-bestanden gecontroleerd
+- **Inhoudscontrole**: Handmatige controle van de volledigheid van de workshop en de geschiktheid voor beginners
 - **Navigatiesysteem**: Consistente navigatiepatronen voor hoofdstukken en modules toegepast
 
-#### Notities
-- **Scope**: Wijzigingen alleen toegepast op Engelse documentatie
-- **Vertalingen**: Vertaalmappen niet bijgewerkt in deze versie (geautomatiseerde vertaling wordt later gesynchroniseerd)
-- **Workshopduur**: Voltooide workshop biedt nu 3-4 uur hands-on leren
+#### Opmerkingen
+- **Reikwijdte**: Wijzigingen uitsluitend toegepast op Engelstalige documentatie
+- **Vertalingen**: Vertaalmappen zijn in deze versie niet bijgewerkt (geautomatiseerde vertaling wordt later gesynchroniseerd)
+- **Duur van de workshop**: De volledige workshop biedt nu 3–4 uur aan praktische leeractiviteiten
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Geavanceerde documentatie: Monitoring, beveiliging en multi-agent patronen
-**Deze versie voegt uitgebreide lesstof van A-niveau toe over Application Insights-integratie, authenticatiepatronen en multi-agent coördinatie voor productie-implementaties.**
+#### Geavanceerde documentatie: bewaking, beveiliging en patronen voor meerdere agents
+**Deze versie voegt uitgebreide lessen van A-niveau toe over de integratie van Application Insights, authenticatiepatronen en coördinatie van meerdere agents voor productie-implementaties.**
 
 #### Toegevoegd
-- **📊 Les Application Insights-integratie**: in `docs/pre-deployment/application-insights.md`:
-  - AZD-gerichte implementatie met automatische provisioning
-  - Complete Bicep-sjablonen voor Application Insights + Log Analytics
-  - Werkende Python-toepassingen met aangepaste telemetrie (meer dan 1.200 regels)
-  - AI/LLM monitoringpatronen (Microsoft Foundry Models token-/kostentracking)
-  - 6 Mermaid-diagrammen (architectuur, gedistribueerde tracing, telemetriestroom)
-  - 3 hands-on oefeningen (alerts, dashboards, AI-monitoring)
-  - Kusto queryvoorbeelden en kostenoptimalisatiestrategieën
-  - Live metric streaming en real-time debugging
-  - 40-50 minuten leertijd met productieklare patronen
+- **📊 Les over Application Insights-integratie**: in `docs/pre-deployment/application-insights.md`:
+  - AZD-gerichte implementatie met automatische inrichting
+  - Volledige Bicep-sjablonen voor Application Insights en Log Analytics
+  - Werkende Python-applicaties met aangepaste telemetrie (Meer dan 1.200 regels)
+  - AI-/patronen voor LLM-bewaking (Kostenregistratie voor tokens van Microsoft Foundry Models/kostenregistratie)
+  - 6 Mermaid-diagrammen (architectuur, gedistribueerde tracering, telemetriestroom)
+  - 3 praktische oefeningen (waarschuwingen, dashboards, AI-bewaking)
+  - Voorbeelden van Kusto-query's en strategieën voor kostenoptimalisatie
+  - Live streaming van metrische gegevens en foutopsporing in realtime
+  - Leertijd van 40–50 minuten met productieklare patronen
 
-- **🔐 Les authenticatie- & beveiligingspatronen**: in `docs/getting-started/authsecurity.md`:
-  - 3 authenticatiepatronen (connection strings, Key Vault, managed identity)
-  - Complete Bicep infrastructuursjablonen voor veilige implementaties
-  - Node.js applicatiecode met Azure SDK-integratie
-  - 3 volledige oefeningen (managed identity inschakelen, user-assigned identity, Key Vault-rotatie)
-  - Beveiligingsbest practices en RBAC-configuraties
-  - Probleemoplossingsgids en kostenanalyse
-  - Productieklaar wachtwoordloos authenticatiepatronen
+- **🔐 Les over authenticatie- en beveiligingspatronen**: in `docs/getting-started/authsecurity.md`:
+  - 3 authenticatiepatronen (verbindingsreeksen, Key Vault, beheerde identiteit)
+  - Volledige Bicep-infrastructuursjablonen voor veilige implementaties
+  - Node.js-toepassingscode met Azure SDK-integratie
+  - 3 volledige oefeningen (beheerde identiteit inschakelen, door gebruiker toegewezen identiteit, Key Vault-rotatie)
+  - Aanbevolen beveiligingsprocedures en RBAC-configuraties
+  - Gids voor probleemoplossing en kostenanalyse
+  - Productieklare wachtwoordloze authenticatiepatronen
 
-- **🤖 Les multi-agent coördinatiepatronen**: in `docs/pre-deployment/coordination-patterns.md`:
-  - 5 coördinatiepatronen (sequentieel, parallel, hiërarchisch, event-driven, consensus)
-  - Complete orchestrator service-implementatie (Python/Flask, meer dan 1.500 regels)
-  - 3 gespecialiseerde agentimplementaties (Research, Writer, Editor)
-  - Service Bus-integratie voor message queuing
-  - Cosmos DB statusbeheer voor gedistribueerde systemen
-  - 6 Mermaid-diagrammen die agent-interacties tonen
-  - 3 geavanceerde oefeningen (timeout-afhandeling, retry-logica, circuit breaker)
+- **🤖 Les over coördinatiepatronen voor meerdere agents**: in `docs/pre-deployment/coordination-patterns.md`:
+  - 5 coördinatiepatronen (sequentieel, parallel, hiërarchisch, gebeurtenisgestuurd, consensus)
+  - Volledige implementatie van een orkestratieservice (Python/Flask, meer dan 1.500 regels)
+  - 3 gespecialiseerde agentimplementaties (Onderzoeker, schrijver, redacteur)
+  - Service Bus-integratie voor berichtenwachtrijen
+  - Cosmos DB-statusbeheer voor gedistribueerde systemen
+  - 6 Mermaid-diagrammen die de interacties tussen agents tonen
+  - 3 geavanceerde oefeningen (afhandeling van time-outs, nieuwe pogingen, circuit breaker)
   - Kostenoverzicht ($240-565/maand) met optimalisatiestrategieën
-  - Application Insights-integratie voor monitoring
+  - Application Insights-integratie voor bewaking
 
-#### Verbeterd
-- **Pre-deployment hoofdstuk**: Nu uitgebreide monitoring- en coördinatiepatronen inbegrepen
-- **Getting Started hoofdstuk**: Uitgebreid met professionele authenticatiepatronen
-- **Productieklaarheid**: Volledige dekking van beveiliging tot observeerbaarheid
-- **Cursusoverzicht**: Bijgewerkt met verwijzingen naar nieuwe lessen in Hoofdstukken 3 en 6
+#### Uitgebreid
+- **Hoofdstuk over implementatievoorbereiding**: Bevat nu uitgebreide patronen voor bewaking en coördinatie
+- **Hoofdstuk Aan de slag**: Uitgebreid met professionele authenticatiepatronen
+- **Productiegereedheid**: Volledige dekking, van beveiliging tot waarneembaarheid
+- **Cursusoverzicht**: Bijgewerkt met verwijzingen naar nieuwe lessen in hoofdstuk 3 en 6
 
 #### Gewijzigd
-- **Leerprogressie**: Betere integratie van beveiliging en monitoring doorheen cursus
-- **Documentatiekwaliteit**: Consistente A-niveau standaarden (95-97%) in nieuwe lessen
-- **Productiepatronen**: Volledige end-to-end dekking voor enterprise-implementaties
+- **Leerprogressie**: Betere integratie van beveiliging en bewaking in de hele cursus
+- **Documentatiekwaliteit**: Consistente standaarden van A-niveau (95-97%) in nieuwe lessen
+- **Productiepatronen**: Volledige end-to-enddekking voor bedrijfsimplementaties
 
 #### Verbeterd
-- **Ontwikkelaarservaring**: Duidelijk pad van ontwikkeling tot productiemonitoring
-- **Beveiligingsstandaarden**: Professionele patronen voor authenticatie en geheimbeheer
-- **Observeerbaarheid**: Volledige Application Insights-integratie met AZD
-- **AI-workloads**: Gespecialiseerde monitoring voor Microsoft Foundry Models en multi-agent systemen
+- **Ontwikkelaarservaring**: Duidelijk traject van ontwikkeling naar productiebewaking
+- **Beveiligingsstandaarden**: Professionele patronen voor authenticatie en geheimenbeheer
+- **Waarneembaarheid**: Volledige Application Insights-integratie met AZD
+- **AI-workloads**: Gespecialiseerde bewaking voor Microsoft Foundry Models en systemen met meerdere agents
 
 #### Gevalideerd
-- ✅ Alle lessen bevatten volledige werkende code (geen fragmenten)
-- ✅ Mermaid-diagrammen voor visueel leren (19 totaal in 3 lessen)
-- ✅ Hands-on oefeningen met verificatiestappen (9 totaal)
-- ✅ Productieklare Bicep-sjablonen inzetbaar via `azd up`
+- ✅ Alle lessen bevatten volledig werkende code (geen codefragmenten)
+- ✅ Mermaid-diagrammen voor visueel leren (19 in totaal, verspreid over 3 lessen)
+- ✅ Praktische oefeningen met verificatiestappen (9 in totaal)
+- ✅ Productieklare Bicep-sjablonen die kunnen worden geïmplementeerd via `azd up`
 - ✅ Kostenanalyse en optimalisatiestrategieën
-- ✅ Probleemoplossingsgidsen en best practices
-- ✅ Kennis-controlepunten met verificatieopdrachten
+- ✅ Gidsen voor probleemoplossing en aanbevolen procedures
+- ✅ Kenniscontroles met verificatieopdrachten
 
-#### Resultaten documentatiebeoordeling
-- **docs/pre-deployment/application-insights.md**: - Uitgebreide monitoringgids
+#### Resultaten van de documentatiebeoordeling
+- **docs/pre-deployment/application-insights.md**: - Uitgebreide gids voor bewaking
 - **docs/getting-started/authsecurity.md**: - Professionele beveiligingspatronen
-- **docs/pre-deployment/coordination-patterns.md**: - Geavanceerde multi-agent architecturen
-- **Nieuwe algemene inhoud**: - Consistente hoge kwaliteitsstandaarden
+- **docs/pre-deployment/coordination-patterns.md**: - Geavanceerde architecturen met meerdere agents
+- **Algemene nieuwe inhoud**: - Consistent hoge kwaliteitsnormen
 
 #### Technische implementatie
-- **Application Insights**: Log Analytics + aangepaste telemetrie + gedistribueerde tracing
+- **Application Insights**: Log Analytics + aangepaste telemetrie + gedistribueerde tracering
 - **Authenticatie**: Managed Identity + Key Vault + RBAC-patronen
-- **Multi-Agent**: Service Bus + Cosmos DB + Container Apps + orkestratie
-- **Monitoring**: Live metrics + Kusto-queries + alerts + dashboards
-- **Kostenbeheer**: Samplingstrategieën, bewaarbeleid, budgetcontroles
+- **Multi-agent**: Service Bus + Cosmos DB + Container Apps + orkestratie
+- **Bewaking**: Live statistieken + Kusto-query's + waarschuwingen + dashboards
+- **Kostenbeheer**: Samplingstrategieën, bewaarbeleid, budgetbeheer
 
 ### [v3.7.0] - 2025-11-19
 
-#### Verbeteringen documentatiekwaliteit en nieuw Microsoft Foundry Models-voorbeeld
-**Deze versie verbetert de documentatiekwaliteit door het hele repo en voegt een compleet Microsoft Foundry Models-implementatievoorbeeld toe met gpt-4.1 chatinterface.**
+#### Verbeteringen in de documentatiekwaliteit en een nieuw voorbeeld van Microsoft Foundry-modellen
+**Deze versie verbetert de documentatiekwaliteit in de hele repository en voegt een compleet implementatievoorbeeld van Microsoft Foundry-modellen toe met een gpt-4.1-chatinterface.**
 
 #### Toegevoegd
-- **🤖 Microsoft Foundry Models chatvoorbeeld**: Complete gpt-4.1 implementatie met werkende implementatie in `examples/azure-openai-chat/`:
-  - Complete Microsoft Foundry Models infrastructuur (gpt-4.1 modelimplementatie)
-  - Python command-line chatinterface met gesprekshistorie
-  - Key Vault-integratie voor veilige API-sleutelopslag
-  - Tokengebruik tracking en kostenraming
-  - Rate limiting en foutafhandeling
-  - Uitgebreide README met 35-45 minuten implementatiehandleiding
+- **🤖 Microsoft Foundry-modellen-chatvoorbeeld**: Volledige implementatie van gpt-4.1 met werkende implementatie in `examples/azure-openai-chat/`:
+  - Volledige infrastructuur voor Microsoft Foundry-modellen (implementatie van het gpt-4.1-model)
+  - Python-chatinterface voor de opdrachtregel met gespreksgeschiedenis
+  - Key Vault-integratie voor veilige opslag van API-sleutels
+  - Bijhouden van tokengebruik en kostenraming
+  - Snelheidsbeperking en foutafhandeling
+  - Uitgebreide README met implementatiehandleiding van 35-45 minuten
   - 11 productieklare bestanden (Bicep-sjablonen, Python-app, configuratie)
-- **📚 Documentatieoefeningen**: Toegevoegde praktijkoefeningen aan configuratiehandleiding:
-  - Oefening 1: Configuratie multi-omgeving (15 minuten)
-  - Oefening 2: Geheimbeheer praktijk (10 minuten)
+- **📚 Documentatieoefeningen**: Praktische oefeningen toegevoegd aan de configuratiehandleiding:
+  - Oefening 1: Configuratie voor meerdere omgevingen (15 minuten)
+  - Oefening 2: Oefenen met geheimenbeheer (10 minuten)
   - Duidelijke succescriteria en verificatiestappen
-- **✅ Implementatieverificatie**: Toegevoegde verificatiesectie aan implementatiehandleiding:
-  - Gezondheidscontroleprocedures
-  - Checklist succescriteria
-  - Verwachte outputs voor alle implementatieopdrachten
-  - Snelle referentie probleemoplossing
+- **✅ Implementatieverificatie**: Verificatiesectie toegevoegd aan de implementatiehandleiding:
+  - Procedures voor statuscontroles
+  - Checklist met succescriteria
+  - Verwachte uitvoer voor alle implementatieopdrachten
+  - Beknopt naslagwerk voor probleemoplossing
 
 #### Verbeterd
-- **examples/README.md**: Bijgewerkt naar A-niveau kwaliteit (93%):
-  - Toegevoegd azure-openai-chat aan alle relevante secties
-  - Lokale voorbeeldaantal bijgewerkt van 3 naar 4
-  - Toegevoegd aan tabel AI-toepassingvoorbeeld
-  - Geïntegreerd in Quick Start voor tussenliggende gebruikers
-  - Toegevoegd aan sectie Microsoft Foundry Sjablonen
-  - Bijgewerkt vergelijkingsmatrix en technologiezoeksecties
-- **Documentatiekwaliteit**: Verbeterd van B+ (87%) → A- (92%) door hele docs map:
-  - Verwachte output toegevoegd aan kritieke commandovoorbeelden
-  - Verificatiestappen voor configuratiewijzigingen opgenomen
-  - Verbeterde praktijkgerichte oefeningen voor hands-on leren
+- **voorbeelden/README.md**: Bijgewerkt naar kwaliteitsniveau A (93%):
+  - azure-openai-chat toegevoegd aan alle relevante secties
+  - Het aantal lokale voorbeelden bijgewerkt van 3 naar 4
+  - Toegevoegd aan de tabel met AI-toepassingsvoorbeelden
+  - Opgenomen in Snel aan de slag voor gebruikers met gemiddelde ervaring
+  - Toegevoegd aan de sectie Microsoft Foundry-sjablonen
+  - De vergelijkingsmatrix en secties over technologiekeuzes bijgewerkt
+- **Documentatiekwaliteit**: Verbeterd van B+ (87%) → A- (92%) in de map docs:
+  - Verwachte uitvoer toegevoegd aan voorbeelden van belangrijke opdrachten
+  - Verificatiestappen opgenomen voor configuratiewijzigingen
+  - Praktische oefeningen toegevoegd voor beter leren door ervaring
 
 #### Gewijzigd
-- **Leerprogressie**: Betere integratie van AI-voorbeelden voor gevorderde beginners
-- **Documentatiestructuur**: Meer actiegerichte oefeningen met duidelijke resultaten
-- **Verificatieproces**: Expliciete succescriteria toegevoegd aan belangrijke workflows
+- **Leertraject**: Betere integratie van AI-voorbeelden voor gebruikers met gemiddelde ervaring
+- **Documentatiestructuur**: Praktischere oefeningen met duidelijke resultaten
+- **Verificatieproces**: Expliciete succescriteria toegevoegd aan belangrijke werkprocessen
 
 #### Verbeterd
-- **Ontwikkelaarservaring**: Implementatie van Microsoft Foundry-modellen duurt nu 35-45 minuten (vs 60-90 voor complexe alternatieven)
-- **Kostentransparantie**: Duidelijke kostenramingen ($50-200/maand) voor Microsoft Foundry-modelvoorbeeld
-- **Leerpad**: AI-ontwikkelaars hebben een duidelijk startpunt met azure-openai-chat
-- **Documentatiestandaarden**: Consistente verwachte output en verificatiestappen
+- **Ontwikkelaarservaring**: De implementatie van Microsoft Foundry-modellen duurt nu 35-45 minuten (tegenover 60-90 minuten voor complexe alternatieven)
+- **Kosteninzicht**: Duidelijke kostenramingen ($50-200/maand) voor het voorbeeld van Microsoft Foundry-modellen
+- **Leertraject**: AI-ontwikkelaars hebben met azure-openai-chat een duidelijk startpunt
+- **Documentatiestandaarden**: Consistente verwachte uitvoer en verificatiestappen
 
 #### Gevalideerd
-- ✅ Microsoft Foundry-modelvoorbeeld volledig functioneel met `azd up`
-- ✅ Alle 11 implementatiebestanden syntactisch correct
-- ✅ README-instructies komen overeen met daadwerkelijke implementatie-ervaring
-- ✅ Documentatielinks bijgewerkt op 8+ locaties
-- ✅ Voorbeeldindex toont correct 4 lokale voorbeelden
-- ✅ Geen dubbele externe links in tabellen
-- ✅ Alle navigatiereferenties correct
+- ✅ Het Microsoft Foundry-modellenvoorbeeld werkt volledig met `azd up`
+- ✅ Alle 11 implementatiebestanden zijn syntactisch correct
+- ✅ De README-instructies komen overeen met de daadwerkelijke implementatie-ervaring
+- ✅ Documentatiekoppelingen bijgewerkt op meer dan 8 locaties
+- ✅ De index met voorbeelden geeft de 4 lokale voorbeelden correct weer
+- ✅ Geen dubbele externe koppelingen in tabellen
+- ✅ Alle navigatieverwijzingen zijn correct
 
-#### Technische Implementatie
-- **Microsoft Foundry Models Architectuur**: gpt-4.1 + Key Vault + Container Apps patroon
-- **Beveiliging**: Managed Identity gereed, geheimen in Key Vault
-- **Monitoring**: Integratie met Application Insights
-- **Kostenbeheer**: Token tracking en gebruiksoptimalisatie
-- **Implementatie**: Één enkele `azd up`-opdracht voor complete setup
+#### Technische implementatie
+- **Architectuur van Microsoft Foundry-modellen**: Patroon met gpt-4.1 + Key Vault + Container Apps
+- **Beveiliging**: Klaar voor Managed Identity; geheimen in Key Vault
+- **Bewaking**: Integratie met Application Insights
+- **Kostenbeheer**: Tokens bijhouden en gebruik optimaliseren
+- **Implementatie**: Eén `azd up` opdracht voor de volledige installatie
 
 ### [v3.6.0] - 2025-11-19
 
-#### Grote update: Voorbeelden Container App-implementaties
-**Deze versie introduceert uitgebreide, productieklare voorbeelden van containerapp-implementaties met Azure Developer CLI (AZD), inclusief volledige documentatie en integratie in het leerpad.**
+#### Grote update: voorbeelden voor implementatie van Container Apps
+**Deze versie introduceert uitgebreide, productieklare voorbeelden voor de implementatie van containertoepassingen met Azure Developer CLI (AZD), met volledige documentatie en integratie in het leertraject.**
 
 #### Toegevoegd
-- **🚀 Voorbeelden Container Apps**: Nieuwe lokale voorbeelden in `examples/container-app/`:
-  - [Master Guide](examples/container-app/README.md): Compleet overzicht van containerimplementaties, quickstart, productie en gevorderde patronen
-  - [Simple Flask API](../../examples/container-app/simple-flask-api): Beginnersvriendelijke REST API met scale-to-zero, health probes, monitoring en probleemoplossing
-  - [Microservices Architectuur](../../examples/container-app/microservices): Productieklaar multi-serviceimplementatie (API Gateway, Product, Order, User, Notification), async messaging, Service Bus, Cosmos DB, Azure SQL, distributed tracing, blue-green/canary deployment
-- **Best Practices**: Beveiliging, monitoring, kostenoptimalisatie en CI/CD-richtlijnen voor container workloads
-- **Codevoorbeelden**: Complete `azure.yaml`, Bicep-templates en multi-taal service-implementaties (Python, Node.js, C#, Go)
-- **Testen & Probleemoplossing**: End-to-end testscenario’s, monitoringopdrachten, probleemoplossingsrichtlijnen
+- **🚀 Voorbeelden van Container Apps**: Nieuwe lokale voorbeelden in `examples/container-app/`:
+  - [Hoofdgids](examples/container-app/README.md): Compleet overzicht van containerimplementaties, snelstart, productie- en geavanceerde patronen
+  - [Eenvoudige Flask-API](../../examples/container-app/simple-flask-api): Beginnersvriendelijke REST API met schalen naar nul, statuscontroles, bewaking en probleemoplossing
+  - [Microservicesarchitectuur](../../examples/container-app/microservices): Productiegerichte implementatie met meerdere services (API-gateway, Product, Order, User, Notification), asynchrone berichtenuitwisseling, Service Bus, Cosmos DB, Azure SQL, gedistribueerde tracering, blue-green/canary-implementatie
+- **Aanbevolen procedures**: Beveiliging, bewaking, kostenoptimalisatie en CI/CD-richtlijnen voor gecontaineriseerde workloads
+- **Codevoorbeelden**: Compleet `azure.yaml`, Bicep-sjablonen en service-implementaties in meerdere talen (Python, Node.js, C#, Go)
+- **Testen en probleemoplossing**: End-to-end-testscenario's, bewakingsopdrachten, richtlijnen voor probleemoplossing
 
 #### Gewijzigd
-- **README.md**: Bijgewerkt met nieuwe container app-voorbeelden onder "Local Examples - Container Applications"
-- **examples/README.md**: Bijgewerkt om container app-voorbeelden te benadrukken, vergelijkingsmatrix toe te voegen en technologie/architectuurreferenties bij te werken
-- **Course Outline & Study Guide**: Verwijzingen naar nieuwe container app-voorbeelden en implementatiepatronen in relevante hoofdstukken aangepast
+- **README.md**: Bijgewerkt met nieuwe voorbeelden van Container Apps onder "Lokale voorbeelden - containertoepassingen" en koppelingen daarnaartoe
+- **voorbeelden/README.md**: Bijgewerkt om voorbeelden van Container Apps uit te lichten, items aan de vergelijkingsmatrix toe te voegen en technologie/en architectuurverwijzingen bij te werken
+- **Cursusoverzicht en studiegids**: Bijgewerkt met verwijzingen naar nieuwe voorbeelden van Container Apps en implementatiepatronen in relevante hoofdstukken
 
 #### Gevalideerd
-- ✅ Alle nieuwe voorbeelden inzetbaar met `azd up` en volgen best practices
-- ✅ Documentatie-kruislinks en navigatie bijgewerkt
-- ✅ Voorbeelden bestrijken beginnend tot gevorderd, inclusief productie-microservices
+- ✅ Alle nieuwe voorbeelden kunnen worden geïmplementeerd met `azd up` en volgen aanbevolen procedures
+- ✅ Kruisverwijzingen en navigatie in de documentatie bijgewerkt
+- ✅ De voorbeelden omvatten scenario's van beginners- tot gevorderd niveau, waaronder productiemicroservices
 
-#### Notities
-- **Bereik**: Alleen Engelse documentatie en voorbeelden
-- **Volgende stappen**: Uitbreiden met geavanceerde containerpatronen en CI/CD-automatisering in latere releases
+#### Opmerkingen
+- **Omvang**: Alleen Engelstalige documentatie en voorbeelden
+- **Volgende stappen**: In toekomstige versies uitbreiden met aanvullende geavanceerde containerpatronen en CI/CD-automatisering
 
 ### [v3.5.0] - 2025-11-19
 
-#### Product Rebranding: Microsoft Foundry
-**Deze versie voert een alomvattende productnaamswijziging door van "Microsoft Foundry" naar "Microsoft Foundry" in alle Engelse documentatie, als weerspiegeling van Microsofts officiële rebranding.**
+#### Producthernoeming: Microsoft Foundry
+**Deze versie voert in alle Engelstalige documentatie een uitgebreide naamswijziging door van "Microsoft Foundry" naar "Microsoft Foundry", overeenkomstig de officiële hernoeming door Microsoft.**
 
 #### Gewijzigd
-- **🔄 Productnaam update**: Volledige rebranding van "Microsoft Foundry" naar "Microsoft Foundry"
-  - Alle verwijzingen bijgewerkt in Engelse documentatie in `docs/` map
-  - Mapnaam gewijzigd: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Bestandsnaam gewijzigd: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Totaal: 23 inhoudelijke verwijzingen bijgewerkt in 7 documentatiebestanden
+- **🔄 Productnaam bijgewerkt**: Volledige hernoeming van "Microsoft Foundry" naar "Microsoft Foundry"
+  - Alle verwijzingen in de Engelstalige documentatie bijgewerkt in de `docs/` map
+  - Map hernoemd: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Bestand hernoemd: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - In totaal zijn 23 inhoudsverwijzingen bijgewerkt in 7 documentatiebestanden
 
-- **📁 Wijzigingen in mappenstructuur**:
+- **📁 Wijzigingen in mapstructuur**:
   - `docs/ai-foundry/` hernoemd naar `docs/microsoft-foundry/`
-  - Alle kruisverwijzingen aangepast aan nieuwe mappenstructuur
-  - Navigatielinks gevalideerd door de gehele documentatie
+  - Alle kruisverwijzingen bijgewerkt om de nieuwe mapstructuur weer te geven
+  - Navigatiekoppelingen in alle documentatie gevalideerd
 
-- **📄 Bestandnaamwijzigingen**:
+- **📄 Bestandsnamen gewijzigd**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Alle interne links aangepast naar nieuwe bestandsnaam
+  - Alle interne koppelingen bijgewerkt met verwijzingen naar de nieuwe bestandsnaam
 
 #### Bijgewerkte bestanden
 - **Hoofdstukdocumentatie** (7 bestanden):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigatielink-updates
+  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigatiekoppelingen bijgewerkt
   - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 productnaamverwijzingen bijgewerkt
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Gebruik maakt al van Microsoft Foundry (uit eerdere updates)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 verwijzingen bijgewerkt (overzicht, community feedback, documentatie)
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Gebruikte Microsoft Foundry al (in eerdere updates)
+  - `docs/microsoft-foundry/production-ai-practices.md` - 3 verwijzingen bijgewerkt (overzicht, feedback van de community, documentatie)
   - `docs/getting-started/azd-basics.md` - 4 kruisverwijzingen bijgewerkt
-  - `docs/getting-started/first-project.md` - 2 hoofdstuknavigatielinks bijgewerkt
-  - `docs/getting-started/installation.md` - 2 links naar volgend hoofdstuk bijgewerkt
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 verwijzingen bijgewerkt (navigatie, Discord community)
-  - `docs/troubleshooting/common-issues.md` - 1 navigatielink bijgewerkt
-  - `docs/troubleshooting/debugging.md` - 1 navigatielink bijgewerkt
+  - `docs/getting-started/first-project.md` - 2 hoofdstuknavigatiekoppelingen bijgewerkt
+  - `docs/getting-started/installation.md` - 2 koppelingen naar volgende hoofdstukken bijgewerkt
+  - `docs/troubleshooting/ai-troubleshooting.md` - 3 verwijzingen bijgewerkt (navigatie, Discord-community)
+  - `docs/troubleshooting/common-issues.md` - 1 navigatiekoppeling bijgewerkt
+  - `docs/troubleshooting/debugging.md` - 1 navigatiekoppeling bijgewerkt
 
-- **Structuurbestanden van cursussen** (2 bestanden):
-  - `README.md` - 17 verwijzingen bijgewerkt (cursusoverzicht, hoofdstuktitels, templates sectie, community-inzichten)
-  - `course-outline.md` - 14 verwijzingen bijgewerkt (overzicht, leerdoelen, hoofdstukhulpbronnen)
+- **Bestanden met cursusstructuur** (2 bestanden):
+  - `README.md` - 17 verwijzingen bijgewerkt (cursusoverzicht, hoofdstuktitels, sectie met sjablonen, inzichten van de community)
+  - `course-outline.md` - 14 verwijzingen bijgewerkt (overzicht, leerdoelen, cursusbronnen)
 
 #### Gevalideerd
-- ✅ Geen resterende verwijzingen naar "ai-foundry" map in Engelse docs
-- ✅ Geen resterende productnaamverwijzingen naar "Microsoft Foundry" in Engelse docs
-- ✅ Alle navigatielinks werken met nieuwe mappenstructuur
-- ✅ Bestands- en mappennamen succesvol gewijzigd
+- ✅ Geen verwijzingen naar het mappad "ai-foundry" meer in Engelstalige documentatie
+- ✅ Geen verwijzingen naar de productnaam "Microsoft Foundry" meer in Engelstalige documentatie
+- ✅ Alle navigatiekoppelingen werken met de nieuwe mapstructuur
+- ✅ Bestanden en mappen zijn succesvol hernoemd
 - ✅ Kruisverwijzingen tussen hoofdstukken gevalideerd
 
-#### Notities
-- **Bereik**: Wijzigingen alleen doorgevoerd in Engelse documentatie binnen `docs/` map
-- **Vertalingen**: Vertaalmappen (`translations/`) niet bijgewerkt in deze versie
-- **Workshop**: Workshopmateriaal (`workshop/`) niet bijgewerkt in deze versie
-- **Voorbeelden**: Voorbeeldbestanden kunnen nog steeds legacy namen bevatten (wordt behandeld in toekomstige updates)
-- **Externe Links**: Externe URL's en GitHub-repositoryverwijzingen blijven ongewijzigd
+#### Opmerkingen
+- **Omvang**: Wijzigingen zijn alleen toegepast op Engelstalige documentatie in de `docs/` map
+- **Vertalingen**: Vertaalmappen (`translations/`) zijn in deze versie niet bijgewerkt
+- **Workshop**: Workshopmateriaal (`workshop/`) is in deze versie niet bijgewerkt
+- **Voorbeelden**: In voorbeeldbestanden kunnen nog oude naamgevingsconventies voorkomen (wordt in een toekomstige update aangepakt)
+- **Externe koppelingen**: Externe URL's en verwijzingen naar de GitHub-repository blijven ongewijzigd
 
 #### Migratiehandleiding voor bijdragers
 Als je lokale branches of documentatie hebt die naar de oude structuur verwijzen:
-1. Pas mapverwijzingen aan: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Pas bestandsverwijzingen aan: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Vervang productnaam: "Microsoft Foundry" → "Microsoft Foundry"
-4. Controleer of alle interne documentatielinks nog werken
+1. Werk mapverwijzingen bij: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Werk bestandsverwijzingen bij: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Vervang de productnaam: "Microsoft Foundry" → "Microsoft Foundry"
+4. Controleer of alle interne documentatiekoppelingen nog werken
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Vooruitblik en verbeteringen in validatie van infrastructuur
-**Deze versie introduceert uitgebreide ondersteuning voor de nieuwe preview-functie van Azure Developer CLI en verbetert de gebruikerservaring van de workshop.**
+#### Verbeteringen voor infrastructuurpreview en validatie
+**Deze versie biedt uitgebreide ondersteuning voor de nieuwe previewfunctie van Azure Developer CLI en verbetert de gebruikerservaring van de workshop.**
 
 #### Toegevoegd
-- **🧪 azd provision --preview Functiedocumentatie**: Uitgebreide dekking van nieuwe infrastructuur preview-mogelijkheid
-  - Commandoreferentie en gebruiksvoorbeelden in cheatsheet
-  - Gedetailleerde integratie in provisioning-gids met use cases en voordelen
-  - Pre-flight check integratie voor veiligere uitvoering
-  - Updates in startsnelheidsgids met praktijkvoorbeelden van veiligheid voorop
-- **🚧 Workshop Status Banner**: Professionele HTML-banner die ontwikkelingstatus van workshop weergeeft
-  - Gradient-ontwerp met constructie-indicatoren voor duidelijke gebruikerscommunicatie
-  - Laatste update-tijdstempel voor transparantie
-  - Mobielvriendelijk ontwerp voor alle apparaattypes
+- **🧪 Documentatie voor de functie azd provision --preview**: Uitgebreide toelichting op de nieuwe functie voor infrastructuurpreview
+  - Opdrachtreferentie en gebruiksvoorbeelden op het spiekbriefje
+  - Gedetailleerde integratie in de handleiding voor provisioning, met gebruiksscenario's en voordelen
+  - Integratie van controles vooraf voor veiligere validatie van implementaties
+  - Updates van de handleiding om aan de slag te gaan, met veiligheidsgerichte implementatieprocedures
+- **🚧 Workshopstatusbanner**: Professionele HTML-banner die de ontwikkelstatus van de workshop aangeeft
+  - Verloopontwerp met bouwindicatoren voor duidelijke communicatie met gebruikers
+  - Tijdstempel van de laatste update voor transparantie
+  - Mobielvriendelijk ontwerp voor alle apparaattypen
 
 #### Verbeterd
-- **Infrastructuurveiligheid**: Preview-functionaliteit geïntegreerd in hele implementatiedocumentatie
-- **Validatie voor implementatie**: Geautomatiseerde scripts bevatten nu infrastructuur preview-tests
-- **Ontwikkelaarworkflow**: Bijgewerkte commandoreeksen om preview op te nemen als best practice
-- **Workshopervaring**: Duidelijke verwachtingen voor gebruikers over contentontwikkelingsstatus
+- **Infrastructuurveiligheid**: Previewfunctionaliteit geïntegreerd in de volledige implementatiedocumentatie
+- **Validatie vóór implementatie**: Geautomatiseerde scripts bevatten nu infrastructuurpreviewtests
+- **Ontwikkelaarswerkstroom**: Opdrachtreeksen bijgewerkt met preview als aanbevolen werkwijze
+- **Workshopervaring**: Gebruikers krijgen duidelijke verwachtingen over de ontwikkelstatus van de inhoud
 
 #### Gewijzigd
-- **Beste implementatiepraktijken**: Vooruitblik-eerst workflow wordt nu aanbevolen aanpak
-- **Documentatiestroom**: Validatie van infrastructuur nu eerder in leerproces
-- **Workshoppresentatie**: Professionele statuscommunicatie met heldere ontwikkelingsplanning
+- **Aanbevolen procedures voor implementatie**: Een previewgerichte werkstroom is nu de aanbevolen aanpak
+- **Documentatiestroom**: Infrastructuurvalidatie is naar een eerder stadium van het leerproces verplaatst
+- **Presentatie van de workshop**: Professionele communicatie over de status met een duidelijke ontwikkeltijdlijn
 
 #### Verbeterd
-- **Veiligheidsgerichte benadering**: Infrastructuurwijzigingen kunnen nu worden gevalideerd vóór implementatie
-- **Team samenwerking**: Preview-resultaten kunnen gedeeld worden voor beoordeling en goedkeuring
-- **Kostenbewustzijn**: Betere inschatting van resourcekosten vóór provisioning
-- **Risicobeperking**: Minder falende implementaties door voorafgaande validatie
+- **Veiligheid voorop**: Infrastructuurwijzigingen kunnen nu vóór de implementatie worden gevalideerd
+- **Teamwerk**: Previewresultaten kunnen worden gedeeld voor beoordeling en goedkeuring
+- **Kostenbewustzijn**: Beter inzicht in resourcekosten vóór het inrichten van resources
+- **Risicobeperking**: Minder mislukte implementaties dankzij voorafgaande validatie
 
-#### Technische Implementatie
-- **Multi-document integratie**: Preview-functie gedocumenteerd in 4 kernbestanden
-- **Commandopatronen**: Consistente syntaxis en voorbeelden door documentatie heen
-- **Integratie van best practices**: Preview opgenomen in validatieworkflows en scripts
-- **Visuele indicatoren**: Duidelijke NIEUWE functie-markeringen ter bevordering van vindbaarheid
+#### Technische implementatie
+- **Integratie in meerdere documenten**: De previewfunctie is gedocumenteerd in 4 belangrijke bestanden
+- **Opdrachtpatronen**: Consistente syntaxis en voorbeelden in de hele documentatie
+- **Integratie van aanbevolen procedures**: Preview opgenomen in validatiewerkstromen en scripts
+- **Visuele indicatoren**: Duidelijke markeringen voor NIEUWE functies, zodat ze gemakkelijk te vinden zijn
 
 #### Workshopinfrastructuur
-- **Statuscommunicatie**: Professionele HTML-banner met gradient-styling
-- **Gebruikerservaring**: Duidelijke ontwikkelingsstatus voorkomt verwarring
-- **Professionele presentatie**: Behoudt geloofwaardigheid van repository en stelt verwachtingen
-- **Transparantie tijdlijn**: Laatste update in oktober 2025 voor verantwoording
+- **Statuscommunicatie**: Professionele HTML-banner met verloopstijl
+- **Gebruikerservaring**: Duidelijke ontwikkelstatus voorkomt verwarring
+- **Professionele presentatie**: Behoudt de geloofwaardigheid van de repository en schept tegelijkertijd duidelijke verwachtingen
+- **Transparantie over de tijdlijn**: Tijdstempel "laatst bijgewerkt" van oktober 2025 voor verantwoording
 
 ### [v3.3.0] - 2025-09-24
 
 #### Verbeterd workshopmateriaal en interactieve leerervaring
-**Deze versie introduceert uitgebreid workshopmateriaal met browsergebaseerde interactieve gidsen en gestructureerde leerpaden.**
+**Deze versie introduceert uitgebreid workshopmateriaal met interactieve browserhandleidingen en gestructureerde leertrajecten.**
 
 #### Toegevoegd
-- **🎥 Interactieve workshopgids**: Browsergebaseerde workshopervaring met MkDocs preview mogelijkheid
-- **📝 Gestructureerde workshopinstructies**: 7-staps geleide leerroute van ontdekking tot maatwerk
-  - 0-Introductie: Workshopoverzicht en setup
-  - 1-Select-AI-Template: Template-ontdekking en selectieproces
+- **🎥 Interactieve workshophandleiding**: Browsergebaseerde workshopervaring met MkDocs-previewmogelijkheid
+- **📝 Gestructureerde workshopinstructies**: Begeleid leertraject in 7 stappen, van verkenning tot aanpassing
+  - 0-Introduction: Overzicht en configuratie van de workshop
+  - 1-Select-AI-Template: Sjabloon verkennen en selecteren
   - 2-Validate-AI-Template: Implementatie- en validatieprocedures
-  - 3-Deconstruct-AI-Template: Begrip van template-architectuur
+  - 3-Deconstruct-AI-Template: De architectuur van sjablonen begrijpen
   - 4-Configure-AI-Template: Configuratie en aanpassing
   - 5-Customize-AI-Template: Geavanceerde wijzigingen en iteraties
-  - 6-Teardown-Infrastructure: Opruimen en resourcebeheer
-  - 7-Afsluiting: Samenvatting en volgende stappen
-- **🛠️ Workshop tooling**: MkDocs-configuratie met Material-thema voor verbeterde leerervaring
-- **🎯 Hands-on leerpad**: 3-staps methodologie (Ontdekking → Implementatie → Maatwerk)
-- **📱 GitHub Codespaces Integratie**: Naadloze setup van ontwikkelomgeving
+  - 6-Teardown-Infrastructure: Opruimen en resources beheren
+  - 7-Wrap-up: Samenvatting en volgende stappen
+- **🛠️ Workshophulpmiddelen**: MkDocs-configuratie met het Material-thema voor een verbeterde leerervaring
+- **🎯 Praktisch leertraject**: Methodologie in 3 stappen (Verkennen → Implementeren → Aanpassen)
+- **📱 Integratie met GitHub Codespaces**: Naadloze inrichting van de ontwikkelomgeving
 
 #### Verbeterd
-- **AI workshoplab**: Uitgebreid met uitgebreide 2-3 uur durende gestructureerde leerervaring
+- **AI-workshoplab**: Uitgebreid met een gestructureerde leerervaring van 2-3 uur
 - **Workshopdocumentatie**: Professionele presentatie met navigatie en visuele hulpmiddelen
-- **Leerprogressie**: Duidelijke stapsgewijze begeleiding van template-selectie tot productie-implementatie
-- **Ontwikkelaarservaring**: Geïntegreerde tooling voor gestroomlijnde ontwikkelworkflows
+- **Leerprogressie**: Duidelijke stapsgewijze begeleiding, van sjabloonselectie tot productie-implementatie
+- **Ontwikkelaarservaring**: Geïntegreerde hulpmiddelen voor gestroomlijnde ontwikkelwerkstromen
 
 #### Verbeterd
-- **Toegankelijkheid**: Browserinterface met zoek-, kopieerfunctionaliteit en themawisselaar
-- **Zelfgestuurd leren**: Flexibele workshopstructuur die aangepast kan worden aan verschillende leertempo’s
-- **Praktische toepassing**: Realistische AI-template-implementatiescenario’s
-- **Community integratie**: Discord-integratie voor workshopondersteuning en samenwerking
+- **Toegankelijkheid**: Browserinterface met zoeken, kopieerfunctionaliteit en themaschakelaar
+- **Leren in eigen tempo**: Flexibele workshopstructuur die rekening houdt met verschillende leertempo's
+- **Praktische toepassing**: Realistische scenario's voor de implementatie van AI-sjablonen
+- **Integratie met de community**: Discord-integratie voor workshopondersteuning en samenwerking
 
 #### Workshopfuncties
-- **Ingebouwde zoekfunctie**: Snelle zoekopdracht op trefwoord en les
-- **Codeblokken kopiëren**: Hover-to-copy functionaliteit voor alle codevoorbeelden
-- **Themawisselaar**: Ondersteuning voor donker/licht-modus voor verschillende voorkeuren
-- **Visuele middelen**: Schermafbeeldingen en diagrammen voor beter begrip
-- **Help-integratie**: Directe Discord-toegang voor communityondersteuning
+- **Ingebouwde zoekfunctie**: Snel trefwoorden en lessen vinden
+- **Codeblokken kopiëren**: Kopiëren bij aanwijzen voor alle codevoorbeelden
+- **Thema wisselen**: Donkere/ondersteuning voor de lichte modus voor verschillende voorkeuren
+- **Visuele middelen**: Schermafbeeldingen en diagrammen voor meer inzicht
+- **Helpintegratie**: Directe toegang tot Discord voor ondersteuning vanuit de community
 
 ### [v3.2.0] - 2025-09-17
 
-#### Grote herstructurering navigatie en hoofdstukgericht leersysteem
-**Deze versie introduceert een alomvattend hoofdstukgericht leerstructuur met verbeterde navigatie door de gehele repository.**
+#### Grote herstructurering van de navigatie en hoofdstukgebaseerd leersysteem
+**Deze versie introduceert een uitgebreide hoofdstukgebaseerde leerstructuur met verbeterde navigatie door de hele repository.**
 
 #### Toegevoegd
-- **📚 Hoofdstukgericht leersysteem**: Hele cursus heringericht in 8 progressieve leerhoofdstukken
-  - Hoofdstuk 1: Basis & Snelstart (⭐ - 30-45 min)
-  - Hoofdstuk 2: AI-First Ontwikkeling (⭐⭐ - 1-2 uur)
-  - Hoofdstuk 3: Configuratie & Authenticatie (⭐⭐ - 45-60 min)
-  - Hoofdstuk 4: Infrastructure as Code & Implementatie (⭐⭐⭐ - 1-1.5 uur)
-  - Hoofdstuk 5: Multi-Agent AI-oplossingen (⭐⭐⭐⭐ - 2-3 uur)
-  - Hoofdstuk 6: Validatie & Planning vóór implementatie (⭐⭐ - 1 uur)
-  - Hoofdstuk 7: Probleemoplossing & Debugging (⭐⭐ - 1-1.5 uur)
-  - Hoofdstuk 8: Productie & Enterprise-patronen (⭐⭐⭐⭐ - 2-3 uur)
-- **📚 Uitgebreid navigatiesysteem**: Consistente navigatiekoppen en voetteksten in alle documentatie
-- **🎯 Voortgangsbewaking**: Checklist cursusvoltooiing en leerverificatiesysteem
-- **🗺️ Leerpadbegeleiding**: Duidelijke instappunten voor verschillende ervaringsniveaus en doelen
-- **🔗 Kruisverwijzingsnavigatie**: Gerelateerde hoofdstukken en vereisten duidelijk gekoppeld
+- **📚 Hoofdstukgebaseerd leersysteem**: De volledige cursus opnieuw ingedeeld in 8 opeenvolgende leerhoofdstukken
+  - Hoofdstuk 1: Basis en snel aan de slag (⭐ - 30-45 min)
+  - Hoofdstuk 2: AI-first-ontwikkeling (⭐⭐ - 1-2 uur)
+  - Hoofdstuk 3: Configuratie en authenticatie (⭐⭐ - 45-60 min)
+  - Hoofdstuk 4: Infrastructuur als code en implementatie (⭐⭐⭐ - 1-1,5 uur)
+  - Hoofdstuk 5: AI-oplossingen met meerdere agents (⭐⭐⭐⭐ - 2-3 uur)
+  - Hoofdstuk 6: Validatie en planning vóór implementatie (⭐⭐ - 1 uur)
+  - Hoofdstuk 7: Problemen oplossen en debuggen (⭐⭐ - 1-1,5 uur)
+  - Hoofdstuk 8: Productie- en enterprisepatronen (⭐⭐⭐⭐ - 2-3 uur)
+- **📚 Uitgebreid navigatiesysteem**: Consistente navigatiekoppen en -voetteksten in alle documentatie
+- **🎯 Voortgang bijhouden**: Checklist voor het voltooien van de cursus en systeem om het geleerde te verifiëren
+- **🗺️ Begeleiding bij het leertraject**: Duidelijke startpunten voor verschillende ervaringsniveaus en doelen
+- **🔗 Navigatie met kruisverwijzingen**: Gerelateerde hoofdstukken en vereiste voorkennis duidelijk aan elkaar gekoppeld
 
 #### Verbeterd
-- **README-structuur**: Omgevormd tot gestructureerd leerplatform met hoofdstukindeling
-- **Documentatienavigatie**: Elke pagina bevat nu hoofdstukcontext en voortgangsbegeleiding
-- **Template-organisatie**: Voorbeelden en templates toegewezen aan passende leerhoofdstukken
-- **Bron-integratie**: Cheatsheets, FAQ's en studiegidsen gekoppeld aan relevante hoofdstukken
-- **Workshopintegratie**: Hands-on labs gekoppeld aan meerdere leerdoelen van hoofdstukken
+- **README-structuur**: Omgevormd tot een gestructureerd leerplatform met een hoofdstukgebaseerde indeling
+- **Navigatie door documentatie**: Elke pagina bevat nu context over het hoofdstuk en begeleiding bij de voortgang
+- **Indeling van sjablonen**: Voorbeelden en sjablonen gekoppeld aan de juiste leerhoofdstukken
+- **Integratie van leermiddelen**: Spiekbriefjes, veelgestelde vragen en studiegidsen gekoppeld aan relevante hoofdstukken
+- **Workshopintegratie**: Praktijklabs gekoppeld aan leerdoelen uit meerdere hoofdstukken
 
 #### Gewijzigd
-- **Leerprogressie**: Overgegaan van lineaire documentatie naar flexibel hoofdstuk-gebaseerd leren
-- **Configuratieplaatsing**: Configuratiehandleiding herplaatst als Hoofdstuk 3 voor betere leerflow
-- **AI-inhoud Integratie**: Betere integratie van AI-specifieke inhoud doorheen de leerreis
-- **Productie-inhoud**: Geavanceerde patronen samengevoegd in Hoofdstuk 8 voor ondernemingsleerlingen
+- **Leerprogressie**: Overgestapt van lineaire documentatie naar flexibel, hoofdstukgebaseerd leren
+- **Plaatsing van configuratie-informatie**: Configuratiehandleiding verplaatst naar hoofdstuk 3 voor een beter leerverloop
+- **Integratie van AI-inhoud**: AI-specifieke inhoud beter geïntegreerd in het hele leertraject
+- **Productie-inhoud**: Geavanceerde patronen gebundeld in hoofdstuk 8 voor cursisten op enterpriseniveau
 
 #### Verbeterd
-- **Gebruikerservaring**: Duidelijke navigatiepaneerbroodkruimels en hoofdstukvooruitgangsindicatoren
-- **Toegankelijkheid**: Consistente navigatiepatronen voor eenvoudiger doorlopen van cursussen
-- **Professionele Presentatie**: Universiteitsstijl cursusstructuur geschikt voor academische en zakelijke training
-- **Leer-efficiëntie**: Verminderde tijd om relevante inhoud te vinden door verbeterde organisatie
+- **Gebruikerservaring**: Duidelijke navigatiepaden en indicatoren voor de voortgang door hoofdstukken
+- **Toegankelijkheid**: Consistente navigatiepatronen om de cursus gemakkelijker te doorlopen
+- **Professionele presentatie**: Cursusstructuur in universiteitsstijl, geschikt voor academische en zakelijke opleidingen
+- **Leerefficiëntie**: Minder tijd nodig om relevante inhoud te vinden dankzij een verbeterde indeling
 
-#### Technische Implementatie
-- **Navigatieheaders**: Gestandaardiseerde hoofdstuknavigatie in meer dan 40 documentatiebestanden
-- **Voettekstnavigatie**: Consistente voortgangsbegeleiding en hoofdstukvoltooiingsindicatoren
-- **Kruisverwijzingen**: Uitgebreid intern linkingssysteem dat gerelateerde concepten verbindt
-- **Hoofdstukkaarten**: Sjablonen en voorbeelden duidelijk gekoppeld aan leerdoelen
+#### Technische implementatie
+- **Navigatiekoppen**: Gestandaardiseerde hoofdstuknavigatie in meer dan 40 documentatiebestanden
+- **Navigatie in de voettekst**: Consistente begeleiding bij de voortgang en indicatoren voor het voltooien van hoofdstukken
+- **Koppelingen tussen pagina's**: Uitgebreid intern koppelsysteem dat verwante concepten met elkaar verbindt
+- **Hoofdstukkoppeling**: Sjablonen en voorbeelden duidelijk gekoppeld aan leerdoelen
 
-#### Studiehandleiding Verbeteringen
-- **📚 Uitgebreide Leerdoelen**: Studiehandleiding herzien om aan te sluiten bij 8-hoofdstukkensysteem
-- **🎯 Hoofdstuk-gebaseerde Beoordeling**: Elk hoofdstuk bevat specifieke leerdoelen en praktische oefeningen
-- **📋 Voortgang Volgen**: Wekelijks leerschema met meetbare resultaten en voltooiingschecklists
-- **❓ Beoordelingsvragen**: Kennisbevestigingsvragen voor elk hoofdstuk met professionele uitkomsten
-- **🛠️ Praktische Oefeningen**: Praktijkactiviteiten met echte implementatiescenario's en foutoplossing
-- **📊 Vaardigheidsontwikkeling**: Duidelijke vooruitgang van basisconcepten naar enterprise-patronen met focus op loopbaanontwikkeling
-- **🎓 Certificeringsstructuur**: Professionele ontwikkelingsresultaten en gemeenschapsherkenningssysteem
-- **⏱️ Tijdsbeheer**: Gestructureerd 10-weken leerplan met mijlpaalvalidatie
+#### Verbetering van de studiegids
+- **📚 Uitgebreide leerdoelen**: Studiegids opnieuw ingedeeld volgens het systeem met 8 hoofdstukken
+- **🎯 Hoofdstukgebaseerde beoordeling**: Elk hoofdstuk bevat specifieke leerdoelen en praktische oefeningen
+- **📋 Voortgang bijhouden**: Wekelijks leerschema met meetbare resultaten en checklists voor voltooiing
+- **❓ Beoordelingsvragen**: Vragen om kennis van elk hoofdstuk te toetsen, met professionele resultaten
+- **🛠️ Praktische oefeningen**: Praktijkactiviteiten met realistische implementatiescenario's en probleemoplossing
+- **📊 Vaardigheidsontwikkeling**: Duidelijke ontwikkeling van basisconcepten naar enterprisepatronen, met aandacht voor loopbaanontwikkeling
+- **🎓 Certificeringskader**: Resultaten voor professionele ontwikkeling en een systeem voor erkenning vanuit de community
+- **⏱️ Tijdsplanning**: Gestructureerd leerplan van 10 weken met mijlpaalvalidatie
 
-### [v3.1.0] - 17-09-2025
+### [v3.1.0] - 2025-09-17
 
-#### Verbeterde Multi-Agent AI Oplossingen
-**Deze versie verbetert de multi-agent retailoplossing met betere agentbenamingen en uitgebreide documentatie.**
+#### Verbeterde AI-oplossingen met meerdere agents
+**Deze versie verbetert de retailoplossing met meerdere agents door agents duidelijker te benoemen en de documentatie te verbeteren.**
 
 #### Gewijzigd
-- **Multi-Agent Terminologie**: "Cora agent" vervangen door "Customer agent" doorheen de retail multi-agent oplossing voor duidelijker begrip
-- **Agent Architectuur**: Alle documentatie, ARM-sjablonen en codevoorbeelden bijgewerkt naar consistente "Customer agent" naamgeving
-- **Configuratievoorbeelden**: Gemoderniseerde agentconfiguratiepatronen met bijgewerkte naamgevingsconventies
-- **Documentatieconsistentie**: Alle verwijzingen gebruiken professionele, beschrijvende agentnamen
-
-#### Uitgebreid
-- **ARM-sjabloonpakket**: Bijgewerkt retail-multiagent-arm-template met Customer agent verwijzingen
-- **Architectuurdiagrammen**: Vernieuwde Mermaid-diagrammen met bijgewerkte agentnaamgeving
-- **Codevoorbeelden**: Python-klassen en implementatievoorbeelden nu met CustomerAgent naamgeving
-- **Omgevingsvariabelen**: Alle deployment-scripts bijgewerkt met CUSTOMER_AGENT_NAME conventies
+- **Terminologie voor agents**: "Cora agent" overal in de retailoplossing met meerdere agents vervangen door "Customer agent" voor meer duidelijkheid
+- **Agentarchitectuur**: Alle documentatie, ARM-sjablonen en codevoorbeelden bijgewerkt met de consistente naam "Customer agent"
+- **Configuratievoorbeelden**: Configuratiepatronen voor agents gemoderniseerd met bijgewerkte naamgevingsconventies
+- **Consistentie van documentatie**: Gezorgd dat overal professionele, beschrijvende agentnamen worden gebruikt
 
 #### Verbeterd
-- **Ontwikkelaarservaring**: Duidelijkere agentrollen en verantwoordelijkheden in documentatie
-- **Productieklaar**: Betere afstemming met ondernemingsnaamgevingsconventies
-- **Leermaterialen**: Intuïtieve agentbenamingen voor educatieve doeleinden
-- **Sjabloon Bruikbaarheid**: Vereenvoudigd begrip van agentfuncties en deploymentpatronen
+- **ARM-sjabloonpakket**: retail-multiagent-arm-template bijgewerkt met verwijzingen naar Customer agent
+- **Architectuurdiagrammen**: Mermaid-diagrammen bijgewerkt met de nieuwe agentnamen
+- **Codevoorbeelden**: Python-klassen en implementatievoorbeelden gebruiken nu de naam CustomerAgent
+- **Omgevingsvariabelen**: Alle implementatiescripts bijgewerkt om CUSTOMER_AGENT_NAME conventies te gebruiken
 
-#### Technische Details
-- Bijgewerkte Mermaid architectuurdiagrammen met CustomerAgent verwijzingen
-- CoraAgent klassennamen vervangen door CustomerAgent in Python voorbeelden
-- ARM-sjabloon JSON-configuraties aangepast om "customer" agenttype te gebruiken
+#### Verbeterd
+- **Ontwikkelaarservaring**: Duidelijkere rollen en verantwoordelijkheden van agents in de documentatie
+- **Gereedheid voor productie**: Betere aansluiting op naamgevingsconventies voor ondernemingen
+- **Leermateriaal**: Intuïtievere namen voor agents voor educatieve doeleinden
+- **Gebruiksgemak van sjablonen**: Eenvoudiger inzicht in agentfuncties en implementatiepatronen
+
+#### Technische details
+- Mermaid-architectuurdiagrammen bijgewerkt met verwijzingen naar CustomerAgent
+- Klassennamen CoraAgent in Python-voorbeelden vervangen door CustomerAgent
+- JSON-configuraties van ARM-sjablonen aangepast zodat het agenttype "customer" wordt gebruikt
 - Omgevingsvariabelen bijgewerkt van CORA_AGENT_* naar CUSTOMER_AGENT_* patronen
-- Alle deploymentcommando's en containerconfiguraties vernieuwd
+- Alle implementatieopdrachten en containerconfiguraties bijgewerkt
 
-### [v3.0.0] - 12-09-2025
+### [v3.0.0] - 2025-09-12
 
-#### Grote Wijzigingen - AI Developer Focus en Microsoft Foundry Integratie
-**Deze versie verandert de repository in een uitgebreide AI-gefocuste leerbron met Microsoft Foundry integratie.**
+#### Belangrijke wijzigingen - focus op AI-ontwikkelaars en integratie met Microsoft Foundry
+**Deze versie maakt van de repository een uitgebreide, op AI gerichte leerbron met integratie van Microsoft Foundry.**
 
 #### Toegevoegd
-- **🤖 AI-Eerste Leerpad**: Complete herstructurering gericht op AI-ontwikkelaars en engineers
-- **Microsoft Foundry Integratiehandleiding**: Uitgebreide documentatie voor het koppelen van AZD met Microsoft Foundry diensten
-- **AI Model Deployment Patronen**: Gedetailleerde handleiding over modelselectie, configuratie en productiedeploymentsstrategieën
-- **AI Workshop Lab**: 2-3 uur durende hands-on workshop voor het omzetten van AI-toepassingen naar AZD-deployable oplossingen
-- **Productie AI Best Practices**: Enterprise-klare patronen voor schaalvergroting, monitoring en beveiliging van AI workloads
-- **AI-Specifieke Foutoplossing**: Uitgebreide troubleshooting voor Microsoft Foundry Models, Cognitive Services en AI deployment issues
-- **AI Sjabloongalerij**: Uitgelichte collectie Microsoft Foundry sjablonen met complexiteitsbeoordelingen
-- **Workshop Materialen**: Complete workshopstructuur met hands-on labs en referentiemateriaal
+- **🤖 AI-first-leertraject**: Volledig heringericht met prioriteit voor AI-ontwikkelaars en -ingenieurs
+- **Handleiding voor integratie met Microsoft Foundry**: Uitgebreide documentatie voor het verbinden van AZD met Microsoft Foundry-services
+- **Patronen voor AI-modelimplementatie**: Gedetailleerde handleiding voor modelselectie, configuratie en strategieën voor implementatie in productie
+- **AI-workshoplab**: Praktische workshop van 2-3 uur over het omzetten van AI-toepassingen naar oplossingen die met AZD kunnen worden geïmplementeerd
+- **Best practices voor AI in productie**: Enterpriseklare patronen voor het schalen, bewaken en beveiligen van AI-workloads
+- **Probleemoplossingsgids voor AI**: Uitgebreide probleemoplossing voor Microsoft Foundry Models, Cognitive Services en problemen met AI-implementaties
+- **Galerie met AI-sjablonen**: Uitgelichte verzameling Microsoft Foundry-sjablonen met complexiteitsbeoordelingen
+- **Workshopmateriaal**: Volledige workshopstructuur met praktijklabs en naslagmateriaal
 
 #### Verbeterd
-- **README Structuur**: AI-ontwikkelaar gefocust met 45% community-interessegegevens van Microsoft Foundry Discord
-- **Leertrajecten**: Toegewijde AI-ontwikkelaarstraject naast traditionele routes voor studenten en DevOps engineers
-- **Sjabloonaanbevelingen**: Uitgelichte AI-sjablonen waaronder azure-search-openai-demo, contoso-chat en openai-chat-app-quickstart
-- **Community Integratie**: Verbeterde Discord-gemeenschapsondersteuning met AI-specifieke kanalen en discussies
+- **README-structuur**: Gericht op AI-ontwikkelaars, met gegevens over 45% community-interesse vanuit Microsoft Foundry Discord
+- **Leertrajecten**: Speciaal traject voor AI-ontwikkelaars, naast de traditionele trajecten voor studenten en DevOps-ingenieurs
+- **Aanbevolen sjablonen**: Uitgelichte AI-sjablonen, waaronder azure-search-openai-demo, contoso-chat en openai-chat-app-quickstart
+- **Integratie met de community**: Verbeterde ondersteuning van de Discord-community met AI-specifieke kanalen en discussies
 
-#### Beveiliging & Productiefocus
-- **Beheerde Identiteits Patronen**: AI-specifieke authenticatie- en beveiligingsconfiguraties
-- **Kostenoptimalisatie**: Tokengebruiktracking en budgetbeheersing voor AI workloads
-- **Multi-Region Deployments**: Strategieën voor wereldwijde AI toepassingsimplementatie
-- **Prestatiemonitoring**: AI-specifieke metrics en Application Insights integratie
+#### Focus op beveiliging en productie
+- **Patronen voor beheerde identiteiten**: AI-specifieke authenticatie- en beveiligingsconfiguraties
+- **Kostenoptimalisatie**: Bijhouden van tokengebruik en budgetbeheer voor AI-workloads
+- **Implementatie in meerdere regio's**: Strategieën voor de wereldwijde implementatie van AI-toepassingen
+- **Prestatiebewaking**: AI-specifieke meetgegevens en integratie met Application Insights
 
 #### Documentatiekwaliteit
-- **Lineaire Cursusstructuur**: Logische voortgang van beginner tot geavanceerde AI deployment patronen
-- **Geverifieerde URL's**: Alle externe repositorylinks gecontroleerd en toegankelijk
-- **Volledige Referentie**: Alle interne documentatielinks gevalideerd en functioneel
-- **Productieklaar**: Enterprise deployment patronen met praktijkvoorbeelden
+- **Lineaire cursusstructuur**: Logische opbouw van beginnersniveau tot geavanceerde AI-implementatiepatronen
+- **Gevalideerde URL's**: Alle externe repositorykoppelingen gecontroleerd en toegankelijk
+- **Volledige naslaginformatie**: Alle interne documentatiekoppelingen gecontroleerd en werkend
+- **Gereed voor productie**: Patronen voor implementatie in ondernemingen met praktijkvoorbeelden
 
-### [v2.0.0] - 09-09-2025
+### [v2.0.0] - 2025-09-09
 
-#### Grote Wijzigingen - Repositoryherstructurering en Professionele Verbetering
-**Deze versie vertegenwoordigt een significante herziening van de repositorystructuur en presentatie van inhoud.**
+#### Belangrijke wijzigingen - herstructurering van de repository en professionele verbetering
+**Deze versie omvat een aanzienlijke vernieuwing van de structuur en presentatie van de inhoud van de repository.**
 
 #### Toegevoegd
-- **Gestructureerd Leerraamwerk**: Alle documentatiepagina's bevatten nu Introductie, Leerdoelen en Leerresultaten secties
-- **Navigatiesysteem**: Toegevoegde Vorige/Volgende leslinks door alle documentatie voor begeleide leerprogressie
-- **Studiehandleiding**: Uitgebreide studiehandleiding.md met leerdoelen, oefenopdrachten en beoordelingsmateriaal
-- **Professionele Presentatie**: Alle emoji-iconen verwijderd voor betere toegankelijkheid en professionele uitstraling
-- **Verbeterde Inhoudsstructuur**: Betere organisatie en flow van leermaterialen
+- **Gestructureerd leerkader**: Alle documentatiepagina's bevatten nu secties voor Inleiding, Leerdoelen en Leerresultaten
+- **Navigatiesysteem**: Toegevoegd: koppelingen naar de vorige/en volgende les in alle documentatie voor begeleide leerprogressie
+- **Studiegids**: Uitgebreide study-guide.md met leerdoelen, oefenopdrachten en beoordelingsmateriaal
+- **Professionele presentatie**: Alle emoji-pictogrammen verwijderd voor betere toegankelijkheid en een professionelere uitstraling
+- **Verbeterde inhoudsstructuur**: De indeling en opbouw van het leermateriaal verbeterd
 
 #### Gewijzigd
-- **Documentatieformaat**: Alle documentatie gestandaardiseerd met consistente leergerichte structuur
-- **Navigatiestroom**: Logische voortgang door alle leermaterialen geïmplementeerd
-- **Inhoudspresentatie**: Decoratieve elementen verwijderd ten gunste van heldere, professionele opmaak
-- **Linkstructuur**: Alle interne links bijgewerkt ter ondersteuning van het nieuwe navigatiesysteem
+- **Documentatieformaat**: Alle documentatie gestandaardiseerd met een consistente, op leren gerichte structuur
+- **Navigatieverloop**: Logische voortgang door al het leermateriaal geïmplementeerd
+- **Presentatie van inhoud**: Decoratieve elementen verwijderd ten gunste van een heldere, professionele opmaak
+- **Linkstructuur**: Alle interne koppelingen bijgewerkt ter ondersteuning van het nieuwe navigatiesysteem
 
 #### Verbeterd
-- **Toegankelijkheid**: Emoji-afhankelijkheden verwijderd voor betere schermlezercompatibiliteit
-- **Professionele Uitstraling**: Schone, academische stijl presentatie geschikt voor ondernemingsleren
-- **Leerervaring**: Gestructureerde aanpak met duidelijke doelen en uitkomsten per les
-- **Inhoudsorganisatie**: Betere logische flow en verbinding tussen gerelateerde onderwerpen
+- **Toegankelijkheid**: Afhankelijkheden van emoji's verwijderd voor betere compatibiliteit met schermlezers
+- **Professionele uitstraling**: Strakke presentatie in academische stijl, geschikt voor leren binnen ondernemingen
+- **Leerervaring**: Gestructureerde aanpak met duidelijke doelstellingen en resultaten voor elke les
+- **Indeling van inhoud**: Betere logische opbouw en samenhang tussen verwante onderwerpen
 
-### [v1.0.0] - 09-09-2025
+### [v1.0.0] - 2025-09-09
 
-#### Initiële Release - Uitgebreide AZD Leerrepository
+#### Eerste uitgave - uitgebreide AZD-leerrepository
 
 #### Toegevoegd
-- **Kern Documentatiestructuur**
-  - Complete serie kennismakinghandleidingen
-  - Uitgebreide deployment- en provisioneringsdocumentatie
-  - Gedetailleerde troubleshooting bronnen en debughandleidingen
-  - Validatietools en procedures voorafgaand aan deployment
+- **Kernstructuur van de documentatie**
+  - Volledige reeks handleidingen om aan de slag te gaan
+  - Uitgebreide documentatie voor implementatie en inrichting
+  - Gedetailleerde bronnen voor probleemoplossing en handleidingen voor foutopsporing
+  - Hulpmiddelen en procedures voor validatie vóór implementatie
 
-- **Kennismakingsmodule**
-  - AZD Basisprincipes: Kernconcepten en terminologie
-  - Installatiehandleiding: Platform-specifieke installatie-instructies
-  - Configuratiehandleiding: Omgeving opzetten en authenticatie
-  - Eerste project tutorial: Stapsgewijs hands-on leren
+- **Module Aan de slag**
+  - AZD-basisbeginselen: kernconcepten en terminologie
+  - Installatiehandleiding: installatie-instructies per platform
+  - Configuratiehandleiding: omgevingsinstelling en authenticatie
+  - Zelfstudie voor je eerste project: stapsgewijs praktisch leren
 
-- **Deployment en Provisioneringsmodule**
-  - Deploymenthandleiding: Complete workflowdocumentatie
-  - Provisioninghandleiding: Infrastructure as Code met Bicep
-  - Best practices voor productie-implementaties
-  - Multi-service architectuurpatronen
+- **Module Implementatie en inrichting**
+  - Implementatiehandleiding: volledige documentatie van de workflow
+  - Inrichtingshandleiding: infrastructuur als code met Bicep
+  - Best practices voor implementaties in productie
+  - Architectuurpatronen voor meerdere services
 
-- **Validatiemodule voorafgaand aan deployment**
-  - Capaciteitsplanning: Validatie van Azure-middelenbeschikbaarheid
-  - SKU-selectie: Uitgebreide service-tier richtlijnen
-  - Pre-flight checks: Geautomatiseerde validatiescripts (PowerShell en Bash)
-  - Kostenraming en budgetplanhulpmiddelen
+- **Module Validatie vóór implementatie**
+  - Capaciteitsplanning: beschikbaarheid van Azure-resources valideren
+  - SKU-selectie: uitgebreide richtlijnen voor servicelagen
+  - Controles vooraf: geautomatiseerde validatiescripts (PowerShell en Bash)
+  - Hulpmiddelen voor kostenramingen en budgetplanning
 
-- **Troubleshootingmodule**
-  - Veelvoorkomende problemen: Frequent voorkomende problemen en oplossingen
-  - Debughandleiding: Systematische foutoplossingsmethoden
-  - Geavanceerde diagnostische technieken en hulpmiddelen
-  - Prestatiemonitoring en optimalisatie
+- **Module Probleemoplossing**
+  - Veelvoorkomende problemen: vaak voorkomende problemen en oplossingen
+  - Handleiding voor foutopsporing: systematische methoden voor probleemoplossing
+  - Geavanceerde diagnosetechnieken en -hulpmiddelen
+  - Prestatiebewaking en -optimalisatie
 
-- **Bronnen en Referenties**
-  - Command Cheat Sheet: Snelle referentie voor essentiële commando's
-  - Verklarende woordenlijst: Uitgebreide terminologie- en acroniemverklaringen
-  - FAQ: Gedetailleerde antwoorden op veelgestelde vragen
-  - Externe bronlinks en communityverbindingen
+- **Bronnen en naslaginformatie**
+  - Spiekbrief met opdrachten: snel naslagwerk voor essentiële opdrachten
+  - Verklarende woordenlijst: uitgebreide definities van terminologie en afkortingen
+  - Veelgestelde vragen: gedetailleerde antwoorden op veelgestelde vragen
+  - Koppelingen naar externe bronnen en contacten binnen de community
 
-- **Voorbeelden en Sjablonen**
-  - Simpel webapplicatievoorbeeld
-  - Sjabloon voor statische website deployment
-  - Containerapplicatieconfiguratie
-  - Database-integratiepatronen
-  - Microservices-architectuurvoorbeelden
-  - Serverless functie-implementaties
+- **Voorbeelden en sjablonen**
+  - Voorbeeld van een eenvoudige webtoepassing
+  - Implementatiesjabloon voor een statische website
+  - Configuratie van een containertoepassing
+  - Patronen voor database-integratie
+  - Architectuurvoorbeelden voor microservices
+  - Implementaties van serverloze functies
 
-#### Kenmerken
-- **Multi-platform Ondersteuning**: Installatie- en configuratiehandleidingen voor Windows, macOS en Linux
-- **Verschillende Vaardigheidsniveaus**: Inhoud ontworpen voor studenten tot professionele ontwikkelaars
-- **Praktische Focus**: Hands-on voorbeelden en realistische scenario's
-- **Uitgebreide Dekking**: Van basale concepten tot geavanceerde enterprise-patronen
-- **Beveiligingsgerichte Aanpak**: Best practices voor beveiliging geïntegreerd doorheen
-- **Kostenoptimalisatie**: Richtlijnen voor kosteneffectieve deployments en middelenbeheer
+#### Functies
+- **Ondersteuning voor meerdere platforms**: Installatie- en configuratiehandleidingen voor Windows, macOS en Linux
+- **Meerdere vaardigheidsniveaus**: Inhoud voor iedereen, van studenten tot professionele ontwikkelaars
+- **Praktische focus**: Praktijkvoorbeelden en realistische scenario's
+- **Uitgebreide dekking**: Van basisconcepten tot geavanceerde enterprisepatronen
+- **Beveiliging voorop**: Best practices voor beveiliging door de hele inhoud heen geïntegreerd
+- **Kostenoptimalisatie**: Richtlijnen voor kosteneffectieve implementaties en resourcebeheer
 
 #### Documentatiekwaliteit
-- **Gedetailleerde Codevoorbeelden**: Praktische, geteste codevoorbeelden
-- **Stapsgewijze Instructies**: Duidelijke, uitvoerbare richtlijnen
-- **Omvattende Foutafhandeling**: Troubleshooting bij veelvoorkomende problemen
-- **Integratie van Best Practices**: Industriestandaarden en aanbevelingen
-- **Versiecompatibiliteit**: Up-to-date met nieuwste Azure-diensten en azd-functies
+- **Gedetailleerde codevoorbeelden**: Praktische, geteste codevoorbeelden
+- **Stapsgewijze instructies**: Duidelijke, direct toepasbare richtlijnen
+- **Uitgebreide foutafhandeling**: Probleemoplossing voor veelvoorkomende problemen
+- **Integratie van best practices**: Industriestandaarden en aanbevelingen
+- **Versiecompatibiliteit**: Bijgewerkt met de nieuwste Azure-services en azd-functies
 
-## Geplande Toekomstige Verbeteringen
+## Geplande toekomstige verbeteringen
 
 ### Versie 3.1.0 (Gepland)
-#### AI Platform Uitbreiding
-- **Multi-Model Ondersteuning**: Integratiepatronen voor Hugging Face, Azure Machine Learning en aangepaste modellen
-- **AI Agent Frameworks**: Sjablonen voor LangChain, Semantic Kernel en AutoGen deployments
-- **Geavanceerde RAG Patronen**: Vector database opties buiten Azure AI Search (Pinecone, Weaviate, etc.)
-- **AI Observability**: Verbeterde monitoring voor modelprestaties, tokengebruik en responskwaliteit
+#### Uitbreiding van het AI-platform
+- **Ondersteuning voor meerdere modellen**: Integratiepatronen voor Hugging Face, Azure Machine Learning en aangepaste modellen
+- **AI-agentframeworks**: Sjablonen voor implementaties met LangChain, Semantic Kernel en AutoGen
+- **Geavanceerde RAG-patronen**: Opties voor vectordatabases naast Azure AI Search (Pinecone, Weaviate, enz.)
+- **AI-observeerbaarheid**: Verbeterde bewaking van modelprestaties, tokengebruik en kwaliteit van antwoorden
 
 #### Ontwikkelaarservaring
-- **VS Code Extensie**: Geïntegreerde AZD + Microsoft Foundry ontwikkelaarservaring
-- **GitHub Copilot Integratie**: AI-ondersteunde AZD sjabloon generatie
-- **Interactieve Tutorials**: Hands-on codeeroefeningen met geautomatiseerde validatie voor AI-scenario's
-- **Videocontent**: Aanvullende videotutorials voor visuele leerlingen met focus op AI deployments
+- **VS Code-extensie**: Geïntegreerde ontwikkelervaring voor AZD en Microsoft Foundry
+- **Integratie met GitHub Copilot**: AI-ondersteunde generatie van AZD-sjablonen
+- **Interactieve zelfstudies**: Praktische codeeroefeningen met automatische validatie voor AI-scenario's
+- **Videomateriaal**: Aanvullende videotutorials voor visueel ingestelde cursisten, gericht op AI-implementaties
 
 ### Versie 4.0.0 (Gepland)
-#### Enterprise AI Patronen
-- **Governance Raamwerk**: AI model governance, compliance en audit-trails
-- **Multi-Tenant AI**: Patronen voor het bedienen van meerdere klanten met geïsoleerde AI-diensten
-- **Edge AI Deployment**: Integratie met Azure IoT Edge en containerinstanties
-- **Hybride Cloud AI**: Multi-cloud en hybride deploymentpatronen voor AI workloads
+#### Enterprise-AI-patronen
+- **Governancekader**: Governance, naleving en audittrails voor AI-modellen
+- **AI voor meerdere tenants**: Patronen voor het aanbieden van geïsoleerde AI-services aan meerdere klanten
+- **Implementatie van edge-AI**: Integratie met Azure IoT Edge en containerinstanties
+- **AI in hybride clouds**: Patronen voor multicloud- en hybride implementaties van AI-workloads
 
-#### Geavanceerde Functies
-- **AI Pipeline Automatisering**: MLOps-integratie met Azure Machine Learning pipelines
-- **Geavanceerde Beveiliging**: Zero-trust patronen, private endpoints en geavanceerde dreigingsbescherming
-- **Prestatie-optimalisatie**: Geavanceerde afstemming en schaalstrategieën voor AI-toepassingen met hoge doorvoer
-- **Wereldwijde Distributie**: Contentleverings- en edge cachingpatronen voor AI-toepassingen
+#### Geavanceerde functies
+- **Automatisering van AI-pipelines**: MLOps-integratie met Azure Machine Learning-pipelines
+- **Geavanceerde beveiliging**: Zero-trustpatronen, privé-eindpunten en geavanceerde bedreigingsbeveiliging
+- **Prestatieoptimalisatie**: Geavanceerde afstemmings- en schaalstrategieën voor AI-toepassingen met hoge doorvoer
+- **Wereldwijde distributie**: Patronen voor contentlevering en edge-caching voor AI-toepassingen
 
-### Versie 3.0.0 (Gepland) - Overschaduwd door Huidige Release
-#### Voorgestelde Toevoegingen - Nu Geïmplementeerd in v3.0.0
-- ✅ **AI-Gefocuste Inhoud**: Uitgebreide Microsoft Foundry integratie (Voltooid)
-- ✅ **Interactieve Tutorials**: Hands-on AI workshop lab (Voltooid)
-- ✅ **Geavanceerde Beveiligingsmodule**: AI-specifieke beveiligingspatronen (Voltooid)
-- ✅ **Prestatie-optimalisatie**: AI workload afstemmingsstrategieën (Voltooid)
+### Versie 3.0.0 (Gepland) - Vervangen door huidige release
+#### Voorgestelde toevoegingen - nu geïmplementeerd in v3.0.0
+- ✅ **Op AI gerichte inhoud**: Uitgebreide integratie met Microsoft Foundry (Voltooid)
+- ✅ **Interactieve zelfstudies**: Praktisch AI-workshoplab (Voltooid)
+- ✅ **Geavanceerde beveiligingsmodule**: AI-specifieke beveiligingspatronen (Voltooid)
+- ✅ **Prestatieoptimalisatie**: Strategieën voor het afstemmen van AI-workloads (Voltooid)
 
-### Versie 2.1.0 (Gepland) - Gedeeltelijk Geïmplementeerd in v3.0.0
-#### Kleine Verbeteringen - Sommige Voltooid in Huidige Release
-- ✅ **Aanvullende Voorbeelden**: AI-gerichte deployment scenario's (Voltooid)
-- ✅ **Uitgebreide FAQ**: AI-specifieke vragen en foutoplossing (Voltooid)
-- **Toolintegratie**: Verbeterde IDE en editor integratiehandleidingen
-- ✅ **Monitoringuitbreiding**: AI-specifieke monitoring- en waarschuwingspatronen (Voltooid)
+### Versie 2.1.0 (Gepland) - Gedeeltelijk geïmplementeerd in v3.0.0
+#### Kleine verbeteringen - enkele voltooid in de huidige release
+- ✅ **Aanvullende voorbeelden**: AI-gerichte implementatiescenario's (Voltooid)
+- ✅ **Uitgebreide FAQ**: AI-specifieke vragen en probleemoplossing (Voltooid)
+- **Integratie van tools**: Uitgebreide handleidingen voor IDE- en editorintegratie
+- ✅ **Uitbreiding van monitoring**: AI-specifieke patronen voor monitoring en waarschuwingen (Voltooid)
 
-#### Nog Gepland voor Toekomstige Release
-- **Mobielvriendelijke Documentatie**: Responsief ontwerp voor mobiel leren
-- **Offline Toegang**: Downloadbare documentatiepakketten
-- **Verbeterde IDE Integratie**: VS Code extensie voor AZD + AI workflows
-- **Community Dashboard**: Real-time communitystatistieken en bijdrage-tracking
+#### Nog gepland voor een toekomstige release
+- **Mobielvriendelijke documentatie**: Responsief ontwerp voor leren op mobiele apparaten
+- **Offline toegang**: Downloadbare documentatiepakketten
+- **Uitgebreide IDE-integratie**: VS Code-extensie voor AZD + AI-workflows
+- **Communitydashboard**: Realtime communitystatistieken en het bijhouden van bijdragen
 
-## Bijdragen aan de Wijzigingslog
+## Bijdragen aan het wijzigingslogboek
 
-### Wijzigingen Rapporterën
-Bij bijdragen aan deze repository, zorg ervoor dat changelog-items bevatten:
+### Wijzigingen melden
+Zorg er bij bijdragen aan deze repository voor dat vermeldingen in het wijzigingslogboek het volgende bevatten:
 
-1. **Versienummer**: Volgend semantische versiebeheer (major.minor.patch)
-2. **Datum**: Release- of update datum in JJJJ-MM-DD formaat
-3. **Categorie**: Toegevoegd, Gewijzigd, Verouderd, Verwijderd, Gefixt, Beveiliging
-4. **Duidelijke Beschrijving**: Bondige omschrijving van wat er is veranderd
-5. **Impactbeoordeling**: Hoe veranderingen bestaande gebruikers beïnvloeden
+1. **Versienummer**: Volgens semantisch versiebeheer (major.minor.patch)
+2. **Datum**: Release- of updatedatum in de notatie JJJJ-MM-DD
+3. **Categorie**: Toegevoegd, Gewijzigd, Verouderd, Verwijderd, Opgelost, Beveiliging
+4. **Duidelijke beschrijving**: Beknopte beschrijving van wat er is gewijzigd
+5. **Impactbeoordeling**: Hoe wijzigingen bestaande gebruikers beïnvloeden
 
-### Wijzigingscategorieën
+### Categorieën van wijzigingen
 
 #### Toegevoegd
 - Nieuwe functies, documentatiesecties of mogelijkheden
 - Nieuwe voorbeelden, sjablonen of leermiddelen
-- Extra tools, scripts of hulpprogramma's
+- Aanvullende tools, scripts of hulpprogramma's
 
 #### Gewijzigd
-- Wijzigingen aan bestaande functionaliteit of documentatie
-- Updates ter verbetering van duidelijkheid of nauwkeurigheid
-- Herstructurering van inhoud of organisatie
+- Wijzigingen in bestaande functionaliteit of documentatie
+- Updates om de duidelijkheid of nauwkeurigheid te verbeteren
+- Herstructurering van inhoud of indeling
 
 #### Verouderd
-- Functies of benaderingen die worden uitgefaseerd
-- Documentatiesecties die gepland zijn voor verwijdering
+- Functies of benaderingen die geleidelijk worden uitgefaseerd
+- Documentatiesecties die op het punt staan te worden verwijderd
 - Methoden waarvoor betere alternatieven bestaan
 
 #### Verwijderd
@@ -1257,93 +1279,93 @@ Bij bijdragen aan deze repository, zorg ervoor dat changelog-items bevatten:
 - Verouderde informatie of verouderde benaderingen
 - Overbodige of samengevoegde inhoud
 
-#### Gefixt
+#### Opgelost
 - Correcties van fouten in documentatie of code
-- Oplossingen van gemelde problemen of fouten
-- Verbeteringen in nauwkeurigheid of functionaliteit
+- Oplossing van gemelde problemen of kwesties
+- Verbeteringen van nauwkeurigheid of functionaliteit
 
 #### Beveiliging
-- Beveiligingsgerelateerde verbeteringen of reparaties
-- Updates van beste beveiligingspraktijken
-- Oplossing van beveiligingslekken
+- Beveiligingsgerelateerde verbeteringen of oplossingen
+- Updates van aanbevolen beveiligingsprocedures
+- Oplossing van beveiligingsproblemen
 
-### Richtlijnen voor Semantische Versiebeheer
+### Richtlijnen voor semantisch versiebeheer
 
-#### Grote Versie (X.0.0)
-- Brekende veranderingen die gebruikersactie vereisen
-- Significante herstructurering van inhoud of organisatie
+#### Hoofdversie (X.0.0)
+- Wijzigingen die niet achterwaarts compatibel zijn en actie van de gebruiker vereisen
+- Aanzienlijke herstructurering van inhoud of indeling
 - Wijzigingen die de fundamentele aanpak of methodologie veranderen
 
-#### Minor Versie (X.Y.0)
-- Nieuwe functies of inhoud toevoegingen
+#### Subversie (X.Y.0)
+- Nieuwe functies of inhoudelijke toevoegingen
 - Verbeteringen die achterwaartse compatibiliteit behouden
-- Extra voorbeelden, tools of bronnen
+- Aanvullende voorbeelden, tools of bronnen
 
-#### Patch Versie (X.Y.Z)
-- Bugfixes en correcties
+#### Patchversie (X.Y.Z)
+- Foutoplossingen en correcties
 - Kleine verbeteringen aan bestaande inhoud
 - Verduidelijkingen en kleine verbeteringen
 
-## Feedback en Suggesties vanuit de Community
+## Feedback en suggesties van de community
 
-We moedigen actief feedback vanuit de community aan om deze leerbron te verbeteren:
+We moedigen feedback van de community actief aan om dit leermateriaal te verbeteren:
 
-### Hoe Feedback te Geven
-- **GitHub Issues**: Meld problemen of stel verbeteringen voor (AI-specifieke kwesties welkom)
-- **Discord Discussies**: Deel ideeën en ga in gesprek met de Microsoft Foundry community
-- **Pull Requests**: Draag directe verbeteringen aan inhoud bij, vooral AI-templates en handleidingen
-- **Microsoft Foundry Discord**: Doe mee in het #Azure-kanaal voor AZD + AI-discussies
-- **Community Forums**: Neem deel aan bredere Azure ontwikkelaarsdiscussies
+### Feedback geven
+- **GitHub-problemen**: Meld problemen of stel verbeteringen voor (AI-specifieke problemen zijn welkom)
+- **Discord-discussies**: Deel ideeën en ga in gesprek met de Microsoft Foundry-community
+- **Pull-aanvragen**: Draag rechtstreeks bij aan verbeteringen van de inhoud, met name AI-sjablonen en handleidingen
+- **Microsoft Foundry Discord**: Neem deel aan het #Azure-kanaal voor discussies over AZD + AI
+- **Communityforums**: Neem deel aan bredere discussies voor Azure-ontwikkelaars
 
 ### Feedbackcategorieën
-- **AI-inhoudsnauwkeurigheid**: Correcties over AI-service-integratie en implementatie-informatie
-- **Leerervaring**: Suggesties voor een verbeterde AI-ontwikkelaarsleerflow
-- **Ontbrekende AI-inhoud**: Verzoeken voor extra AI-templates, patronen of voorbeelden
-- **Toegankelijkheid**: Verbeteringen voor diverse leerbehoeften
-- **AI Tool Integratie**: Suggesties voor betere integratie van AI-ontwikkelwerkstromen
-- **Productie AI-patronen**: Verzoeken voor zakelijke AI-implementatiepatronen
+- **Nauwkeurigheid van AI-inhoud**: Correcties van informatie over AI-service-integratie en -implementatie
+- **Leerervaring**: Suggesties voor een verbeterde leerroute voor AI-ontwikkelaars
+- **Ontbrekende AI-inhoud**: Verzoeken om aanvullende AI-sjablonen, -patronen of -voorbeelden
+- **Toegankelijkheid**: Verbeteringen voor uiteenlopende leerbehoeften
+- **Integratie van AI-tools**: Suggesties voor een betere integratie in AI-ontwikkelworkflows
+- **AI-patronen voor productieomgevingen**: Verzoeken om patronen voor AI-implementatie in ondernemingen
 
-### Reactieverbintenis
-- **Issue Respons**: Binnen 48 uur voor gemelde problemen
-- **Feature Requests**: Evaluatie binnen één week
-- **Community Bijdragen**: Review binnen één week
-- **Beveiligingskwesties**: Onmiddellijke prioriteit met versnelde respons
+### Reactietoezegging
+- **Reactie op problemen**: Binnen 48 uur voor gemelde problemen
+- **Functieverzoeken**: Beoordeling binnen één week
+- **Bijdragen van de community**: Beoordeling binnen één week
+- **Beveiligingsproblemen**: Onmiddellijke prioriteit met versnelde afhandeling
 
 ## Onderhoudsschema
 
-### Reguliere Updates
-- **Maandelijkse Reviews**: Nauwkeurigheid van inhoud en linkvalidatie
-- **Kwartaalupdates**: Grote inhoud toevoegingen en verbeteringen
-- **Halfjaarlijkse Reviews**: Uitgebreide herstructurering en verbetering
-- **Jaarlijkse Releases**: Grote versiewijzigingen met aanzienlijke verbeteringen
+### Regelmatige updates
+- **Maandelijkse beoordelingen**: Nauwkeurigheid van inhoud en validatie van koppelingen
+- **Driemaandelijkse updates**: Belangrijke toevoegingen en verbeteringen van de inhoud
+- **Halfjaarlijkse beoordelingen**: Uitgebreide herstructurering en verbetering
+- **Jaarlijkse releases**: Updates van hoofdversies met aanzienlijke verbeteringen
 
-### Monitoring en Kwaliteitsborging
-- **Geautomatiseerd Testen**: Regelmatige validatie van codevoorbeelden en links
-- **Integratie van Community Feedback**: Regelmatige opname van gebruikerssuggesties
-- **Technologie-updates**: Afstemming met de nieuwste Azure-diensten en azd-releases
-- **Toegankelijkheidsaudits**: Regelmatige beoordeling van inclusieve ontwerpprincipes
+### Monitoring en kwaliteitsborging
+- **Geautomatiseerde tests**: Regelmatige validatie van codevoorbeelden en koppelingen
+- **Feedback van de community integreren**: Suggesties van gebruikers regelmatig verwerken
+- **Technologie-updates**: Afstemming op de nieuwste Azure-services en azd-releases
+- **Toegankelijkheidsaudits**: Regelmatige beoordeling aan de hand van principes voor inclusief ontwerp
 
-## Versieondersteuningsbeleid
+## Beleid voor versieondersteuning
 
-### Ondersteuning van de huidige versie
-- **Laatste grote versie**: Volledige ondersteuning met regelmatige updates
-- **Vorige grote versie**: Beveiligingsupdates en kritieke fixes gedurende 12 maanden
-- **Verouderde versies**: Alleen community-ondersteuning, geen officiële updates
+### Ondersteuning voor de huidige versie
+- **Nieuwste hoofdversie**: Volledige ondersteuning met regelmatige updates
+- **Vorige hoofdversie**: Beveiligingsupdates en kritieke oplossingen gedurende 12 maanden
+- **Verouderde versies**: Alleen communityondersteuning, geen officiële updates
 
 ### Migratiehandleiding
-Bij het uitbrengen van grote versies bieden we:
-- **Migratiehandleidingen**: Stapsgewijze overgangsinstructies
-- **Compatibiliteitsnotities**: Details over brekende wijzigingen
-- **Toolondersteuning**: Scripts of hulpprogramma's om bij migratie te helpen
-- **Community-ondersteuning**: Speciale forums voor migratievragen
+Bij de release van hoofdversies bieden we:
+- **Migratiehandleidingen**: Stapsgewijze instructies voor de overgang
+- **Compatibiliteitsnotities**: Details over wijzigingen die niet achterwaarts compatibel zijn
+- **Toolondersteuning**: Scripts of hulpprogramma's ter ondersteuning van de migratie
+- **Communityondersteuning**: Speciale forums voor migratievragen
 
 ---
 
 **Navigatie**
 - **Vorige les**: [Studiegids](resources/study-guide.md)
-- **Volgende les**: Terug naar [Hoofd README](README.md)
+- **Volgende les**: Ga terug naar [Hoofd-README](README.md)
 
-**Blijf op de hoogte**: Volg deze repository voor meldingen over nieuwe releases en belangrijke updates van het lesmateriaal.
+**Blijf op de hoogte**: Volg deze repository om meldingen te ontvangen over nieuwe releases en belangrijke updates van het leermateriaal.
 
 ---
 

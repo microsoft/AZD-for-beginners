@@ -1,21 +1,23 @@
-# Bölüm 3: Yapılandırma & Kimlik Doğrulama
+# Bölüm 3: Yapılandırma ve Kimlik Doğrulama
 
-**📚 Kurs**: [AZD Yeni Başlayanlar için](../../README.md) | **⏱️ Süre**: Entegrasyon pratiği dahil 90-150 dakika | **⭐ Zorluk Seviyesi**: Orta
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱Süre**: Entegrasyon alıştırmaları dâhil 90-150 dakika | **⭐ Karmaşıklık**: Orta düzey
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm, Azure Developer CLI dağıtımları için ortam yapılandırması, kimlik doğrulama kalıpları ve güvenlik en iyi uygulamalarını kapsar.
+Bu bölümde Azure Developer CLI dağıtımları için ortam yapılandırması, kimlik doğrulama yöntemleri ve güvenlik en iyi uygulamaları ele alınmaktadır.
 
-> Komut ve yapılandırma inceleme hedefi: `azd 1.37.2` (Kasım 2026). İnceleme sırasında canlı Azure sağlama çalıştırılmadı.
+> **İnceleme kapsamı:** Bölümdeki komutlar şu kaynakla karşılaştırılarak gözden geçirildi `azd 1.37.2` Kasım ayında.
+> Ayrı [Aralık örnek doğrulaması](../../examples/VALIDATION.md) şunları kullanır
+> `azd 1.40.2` ve her ders parçasını değil, seçilmiş canlı Azure denetimlerini içerir.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak:
-- AZD yapılandırma hiyerarşisini öğreneceksiniz
-- Birden çok ortamı yöneteceksiniz (dev, staging, prod)
-- Yönetilen kimliklerle güvenli kimlik doğrulamayı uygulayacaksınız
+Bu bölümü tamamladığınızda:
+- AZD yapılandırma hiyerarşisinde ustalaşacaksınız
+- Birden fazla ortamı yöneteceksiniz (dev, staging, prod)
+- Yönetilen kimliklerle güvenli kimlik doğrulama uygulayacaksınız
 - Ortama özgü ayarları yapılandıracaksınız
 
 ---
@@ -25,13 +27,13 @@ Bu bölümü tamamlayarak:
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
 | 1 | [Yapılandırma Kılavuzu](configuration.md) | Ortam kurulumu ve yönetimi | 30 dk |
-| 2 | [Kimlik Doğrulama & Güvenlik](authsecurity.md) | Yönetilen kimlik ve RBAC kalıpları | 30 dk |
+| 2 | [Kimlik Doğrulama ve Güvenlik](authsecurity.md) | Yönetilen kimlik ve RBAC yöntemleri | 30 dk |
 
 ---
 
 ## 🚀 Hızlı Başlangıç
 
-Kurs deposu değil, **önceden başlatılmış bir azd uygulamasının kökünden** çalıştırın. Eğer zaten varsa kullanılmamış ortam adlarını tercih edin.
+Zaten başlatılmış bir **azd uygulamasının**, kök dizininden çalıştırın; kurs deposundan değil. Bu adlar zaten kullanılıyorsa kullanılmayan ortam adlarını seçin.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` örnektir: yalnızca şablonunuz açıkça kullanıyorsa altyapıyı etkiler. Normal `azd env set` değerleri yerel olarak düz metin halinde kaydedilir; bunlar güvenli gizli depolama değildir.
+`SKU_NAME` temsili niteliktedir: yalnızca şablonunuz açıkça kullanıyorsa altyapıyı etkiler. Normal `azd env set` değerler yerel olarak düz metin biçiminde kaydedilir; güvenli bir gizli bilgi deposu değildir.
 
 ---
 
 ## 🔧 Yapılandırma Hiyerarşisi
 
-Üç farklı yapılandırma yüzeyini ayrı tutun: genel tercihler (`azd config`), proje yapısı (`azure.yaml`) ve ortam bazlı değerler (`azd env`). Bayraklar yalnızca destekledikleri ayarları geçersiz kılar; `azure.yaml` veya Bicep üzerinde keyfi ortam değişkenlerinin evrensel bir üst üste binmesi yoktur.
+Üç farklı yapılandırma alanını birbirinden ayrı tutun: genel tercihler (`azd config`), proje yapısı (`azure.yaml`)ve ortama özgü değerler (`azd env`). Bayraklar yalnızca gerçekten destekledikleri ayarları geçersiz kılar; rastgele ortam değişkenlerini `azure.yaml` ya da Bicep'e uygulayan evrensel bir katman yoktur.
 
 ---
 
@@ -82,18 +84,18 @@ az login
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Gezinme
 
 | Yön | Bölüm |
 |-----------|---------|
-| **Önceki** | [Bölüm 2: AI Geliştirme](../chapter-02-ai-development/README.md) |
+| **Önceki** | [Bölüm 2: Yapay Zekâ ile Geliştirme](../chapter-02-ai-development/README.md) |
 | **Sonraki** | [Bölüm 4: Altyapı](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 İlgili Kaynaklar
 
-- [Dağıtım Öncesi Kontroller](../chapter-06-pre-deployment/README.md)
+- [Dağıtım Öncesi Denetimler](../chapter-06-pre-deployment/README.md)
 - [Sorun Giderme](../chapter-07-troubleshooting/common-issues.md)
 
 ---

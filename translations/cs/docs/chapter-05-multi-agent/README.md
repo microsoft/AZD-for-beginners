@@ -1,22 +1,24 @@
-# Kapitola 5: Víceagentní AI řešení
+# Kapitola 5: Víceagentní řešení AI
 
-**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 2-3 hodiny | **⭐ Složitost**: Pokročilá
+**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱Doba trvání**: 2–3 hodiny | **⭐ Složitost**: Pokročilá
 
 ---
 
 ## Přehled
 
-Tato kapitola pokrývá pokročilé vzory víceagentní architektury, orchestraci agentů a nasazení AI připravených pro produkci v komplexních scénářích.
+Tato kapitola se věnuje pokročilým vzorům víceagentní architektury, orchestraci agentů a návrhu potřebnému pro nasazení v produkčním prostředí.
 
-> Pokyny k příkazům byly ověřeny podle zveřejněné referenční příručky `azd 1.37.2`. Nasazení v cloudu nebylo provedeno.
+> **Rozsah kontroly:** Pokyny k příkazům v této kapitole byly ověřeny podle `azd 1.37.2`
+> v listopadu. Prosincové [ověření ukázky](../../examples/VALIDATION.md)
+> používá `azd 1.40.2`; volání modelů pro maloobchodní scénář nepotvrzují, že víceagentní aplikace funguje.
 
-## Cíle učení
+## Cíle vzdělávání
 
-Po dokončení této kapitoly budete:
-- Rozumět víceagentním architektonickým vzorům
-- Nasazovat koordinované systémy AI agentů
-- Implementovat komunikaci agent-agent
-- Vytvářet řešení více agentů připravená pro produkci
+Po dokončení této kapitoly budete umět:
+- Porozumět vzorům víceagentní architektury
+- Nasazovat koordinované systémy agentů AI
+- Implementovat komunikaci mezi agenty
+- Určit požadavky na implementaci a provoz před nasazením do produkčního prostředí
 
 ---
 
@@ -24,11 +26,11 @@ Po dokončení této kapitoly budete:
 
 | # | Lekce | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Základy více agentů](multi-agent-basics.md) | Prakticky: nasadit funkční víceagentní aplikaci s `azd up` | 45 min |
-| 2 | [Vzory koordinace](../chapter-06-pre-deployment/coordination-patterns.md) | Strategie orchestraci agentů (pokračuje v kapitole 6) | 30 min |
-| 3 | [Nasazení ARM šablony](../../examples/retail-multiagent-arm-template/README.md) | Příklad nasazení na jeden klik | 30 min |
+| 1 | [Základy víceagentních systémů](multi-agent-basics.md) | Prakticky: nasaďte funkční víceagentní aplikaci pomocí `azd up` | 45 min |
+| 2 | [Vzory koordinace](../chapter-06-pre-deployment/coordination-patterns.md) | Strategie orchestrací agentů (pokračují v kapitole 6) | 30 min |
+| 3 | [Nasazení šablony ARM](../../examples/retail-multiagent-arm-template/README.md) | Základ infrastruktury a syntetické kontroly modelů; žádná aplikace agentů | Závisí na plánu |
 
-> **Začněte lekcí 1.** Je to jediná plně praktická a nasaditelná lekce v této kapitole. Lekce 2 je v kapitole 6 (sdílena s plánováním před nasazením) a [Retail Multi-Agent Solution](../../examples/retail-scenario.md) je architektonický plán – designová reference, ne šablona na jeden příkaz.
+> **Začněte lekcí 1.** Je to jediná plně praktická lekce v této kapitole, kterou lze nasadit. Lekce 2 je v kapitole 6 (je sdílena s plánováním před nasazením), a [Víceagentní řešení pro maloobchod](../../examples/retail-scenario.md) je návrhem architektury – referenčním návrhem, nikoli šablonou pro nasazení jediným příkazem.
 
 ---
 
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **Jaký přístup?** Použijte `azd init --template` pro start z funkčního vzoru. Použijte `azd ai agent init` interaktivně, nebo `azd ai agent init --template <path-to-azure.yaml>` k převzetí existujícího agentního projektu. Viz [referenci AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) pro požadavky na verzi a migraci hodnocení.
+> **Který přístup?** Použijte `azd init --template` a začněte s funkční ukázkou. Použijte `azd ai agent init` interaktivně, nebo `azd ai agent init --template <path-to-azure.yaml>` k převzetí aktuálního projektu agentů. Viz [referenční příručka AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) s informacemi o požadavcích na verze a migraci vyhodnocování.
 
-Spusťte tyto alternativy v samostatných prázdných složkách. Workflow GA Foundry vyžaduje `azd >= 1.37.0`; jeho interaktivní režim nevytváří vlastní pipeline Service Bus v lekci koordinace. Pro lokální testování, nasazení kódu a úklid nových oproti znovu použitým projektům následujte [průvodce host-agentem](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Tyto alternativy spouštějte v samostatných prázdných složkách. Pracovní postup GA Foundry vyžaduje `azd >= 1.37.0`; jeho interaktivní průvodce nevytváří vlastní kanál Service Bus popsaný v lekci o koordinaci. Informace o místním testování, nasazení kódu a úklidu nových a znovu použitých projektů najdete v [průvodci hostovanými agenty](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -61,21 +63,23 @@ graph TD
 
 ---
 
-## 🎯 Doporučené řešení: Retail Multi-Agent
+## 🎯 Doporučené řešení: Víceagentní řešení pro maloobchod
 
-Řešení [Retail Multi-Agent](../../examples/retail-scenario.md) demonstruje:
+Řešení [Víceagentní řešení pro maloobchod](../../examples/retail-scenario.md) navrhuje
+následující architekturu; tito agenti nejsou implementováni pomocí jeho zástupných
+kontejnerů:
 
-- **Zákaznický agent**: Zpracovává uživatelské interakce a preference
-- **Inventární agent**: Spravuje zásoby a zpracování objednávek
-- **Orchestrátor**: Koordinuje mezi agenty
+- **Zákaznický agent**: Zajišťuje interakce s uživateli a jejich preference
+- **Agent inventáře**: Spravuje skladové zásoby a zpracování objednávek
+- **Orchestrátor**: Koordinuje činnost agentů
 - **Sdílená paměť**: Správa kontextu napříč agenty
 
-### Použité služby
+### Používané služby
 
 | Služba | Účel |
 |---------|---------|
-| Microsoft Foundry Models | Porozumění jazyku |
-| Azure AI Search | Produktový katalog |
+| Modely Microsoft Foundry | Porozumění jazyku |
+| Azure AI Search | Katalog produktů |
 | Cosmos DB | Stav a paměť agenta |
 | Container Apps | Hostování agentů |
 | Application Insights | Monitorování |
@@ -87,14 +91,14 @@ graph TD
 | Směr | Kapitola |
 |-----------|---------|
 | **Předchozí** | [Kapitola 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
-| **Další** | [Kapitola 6: Přednasazení](../chapter-06-pre-deployment/README.md) |
+| **Následující** | [Kapitola 6: Před nasazením](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Související zdroje
 
-- [Průvodce AI agenty](../chapter-02-ai-development/agents.md)
-- [Průmyslové AI praktiky](../chapter-08-production/production-ai-practices.md)
+- [Průvodce agenty AI](../chapter-02-ai-development/agents.md)
+- [Osvědčené postupy pro AI v produkčním prostředí](../chapter-08-production/production-ai-practices.md)
 - [Řešení problémů s AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---

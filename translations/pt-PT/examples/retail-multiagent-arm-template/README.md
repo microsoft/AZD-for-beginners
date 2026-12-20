@@ -11,19 +11,19 @@
 Este diretório contém um template ARM, parâmetros e um script de deploy em Bash.
 Não existe **`azure.yaml` nem código fonte de aplicação comercial**.
 
-| Recurso | Estado atual após provisionamento |
+| Recurso | Estado real após o aprovisionamento |
 |---|---|
-| Conta primária Azure OpenAI | Desdobramento `gpt-4.1-chat` usando versão `gpt-4.1` do `2025-04-14`, `GlobalStandard` |
-| Conta OpenAI secundária (opcional) | `gpt-4.1-mini-inventory`, modelo `gpt-4.1-mini` versão `2025-04-14`, `GlobalStandard` |
-| Conta de embeddings (opcional) | `text-embedding-ada-002` versão `2`, `Standard`; sem pipeline de indexação |
-| Conta OpenAI de grader | `gpt-4.1-grader`, modelo `gpt-4.1` versão `2025-04-14`, `GlobalStandard`; sem avaliador |
-| AI Search | Serviço vazio; sem índice ou documentos |
-| Armazenamento | Contentores de blob `documents` e `uploads` vazios |
-| Cosmos DB | Conta serverless, base de dados `chathistory`, contentor `conversations` particionado por `/userId`, TTL do item de 30 dias |
-| Container Apps | Router e frontend ambos correm em `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na porta 80 |
-| Key Vault (opcional) | Cofre vazio com RBAC ativado; **sem segredos ou atribuições de função** |
-| Application Insights / Log Analytics (opcional) | Recursos e recolha de logs do ambiente; sem instrumentação personalizada da app, alertas ou dashboards |
-| Document Intelligence | Conta S0; sem fluxo de processamento de documentos |
+| Conta principal do Azure OpenAI | `chat` implementação com `gpt-6.1-sol` versão `2026-09-29`, `GlobalStandard` |
+| Conta secundária do OpenAI (opcional) | `inventory` implementação, modelo `gpt-5.4-mini` versão `2026-03-17`, `GlobalStandard` |
+| Conta de embeddings (opcional) | `embedding` implementação, `text-embedding-3-small` versão `1`, `GlobalStandard`; sem pipeline de indexação |
+| Conta OpenAI do avaliador | `grader` implementação, modelo `gpt-6.1-sol` versão `2026-09-29`, `GlobalStandard`; sem avaliador |
+| AI Search | Serviço vazio; sem índice nem documentos |
+| Armazenamento | Vazio `documents` e `uploads` contentores de blobs |
+| Cosmos DB | Conta sem servidor, `chathistory` base de dados, `conversations` contentor particionado por `/userId`, TTL de item de 30 dias |
+| Container Apps | O router e o frontend são executados `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na porta 80 |
+| Key Vault (opcional) | Cofre vazio com RBAC ativado; **sem segredos nem atribuições de funções** |
+| Application Insights / Log Analytics (opcional) | Recursos e recolha de registos do ambiente; sem instrumentação personalizada da aplicação, alertas ou dashboards |
+| Document Intelligence | Conta S0; sem fluxo de trabalho de processamento de documentos |
 
 O Legacy Bing Search v7 foi descontinuado a 11 de agosto de 2025 e **não está provisionado**.
 Não foi implementada uma integração substituta de web-grounding.
@@ -40,11 +40,13 @@ funcionalidade da aplicação, segurança, disponibilidade ou prontidão para pr
 
 - Bash (Git Bash/WSL no Windows) e
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, disponível como `python3`, para a verificação prévia do ciclo de vida do modelo apenas de leitura/SKU/quota
+  verificação prévia. Utiliza apenas a biblioteca padrão do Python.
 - Uma subscrição com permissões para criar todos os recursos listados.
 - Verifique a disponibilidade de **cada modelo/versão/SKU em cada região selecionada** e
-  quota para a sua subscrição. Os valores por defeito são exemplos, não garantias.
-  Consulte [disponibilidade de modelos](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Escolha um grupo de recursos dedicado que possa eliminar após testar.
+  quota da sua subscrição. Os valores predefinidos são exemplos, não garantias.
+  Consulte [disponibilidade dos modelos](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Escolha um grupo de recursos dedicado que possa eliminar após os testes.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Localizações por defeito: primária `eastus2`, secundária `westus2`, embeddings `francecentral`;
-o grader usa por defeito a região primária a menos que `graderLocation` seja fornecido.
-`--no-multi-region` ignora contas secundárias e de embeddings; não ignora a
-conta de grader.
+Localizações predefinidas: principal `eastus2`, secundária `westus3`, embeddings `francecentral`;
+o avaliador usa a região principal por predefinição, a menos que `graderLocation` seja fornecido.
+`--no-multi-region` ignora as contas secundárias e de embeddings; não ignora a conta do
+avaliador.
 
 A Search é cobrada enquanto provisionada mesmo vazia. Réplicas mínimas de contentores,
 redundância de armazenamento, pedidos/armazenamento Cosmos DB, tokens de modelo, chamadas Document Intelligence
@@ -80,6 +82,10 @@ O modo premium não ativa Container Apps com redundância por zona: isso requer
 desenho adicional de rede. O Search básico suporta pesquisa vetorial, sujeito a
 limites do serviço; não é incompatível intrinsecamente com vetores.
 
+`GlobalStandard` o processamento não está limitado à região da conta. Se tiver
+requisitos de residência dos dados, selecione um SKU regional suportado/de zona de dados e atualize
+tanto a implementação como as verificações prévias correspondentes antes de as utilizar.
+
 ## 🚀 Desdobramento Rápido
 
 Reveja `azuredeploy.json` e `azuredeploy.parameters.json` primeiro. Os comandos
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-O script usa caminhos relativos à sua própria diretoria, verifica login/ferramentas/argumentos,
-cria o grupo de recursos se ausente, valida o desdobramento, provisiona e
-mostra saídas não secretas. Não é necessário nem realizado `jq`, povoamento de dados, obtenção de segredos ou
-configuração da aplicação pós-desdobramento.
+O script utiliza caminhos relativos ao seu próprio diretório e verifica o início de sessão/ferramentas/argumentos,
+rejeita modelos não listados como geralmente disponíveis para a respetiva região/SKU, verifica
+a capacidade agregada dos modelos face à quota disponível e cria o grupo de recursos se
+este não existir, valida a implementação, aprovisiona-a e
+apresenta resultados não secretos. Não `jq`, preenchimento de dados, recuperação de segredos ou
+é necessária ou efetuada qualquer configuração da aplicação após a implementação.
+
+Utilize `--subscription "$SUBSCRIPTION_ID"` para selecionar uma subscrição sem alterar
+as predefinições partilhadas da CLI do Azure. Para uma verificação do modelo só de leitura, execute
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Execute as regressões offline com
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Os valores padrão da linha de comandos do script sobrepõem correspondentes valores no
 ficheiro de parâmetros. Edite o ficheiro de parâmetros para definições tais como regiões secundárias/terciárias;
@@ -118,17 +132,17 @@ restrições do ciclo de vida do modelo. Não repita cegamente: leia primeiro a 
 
 ## Opções de configuração
 
-| Parâmetro | Padrão no modelo | Significado |
+| Parâmetro | Predefinição no modelo | Significado |
 |---|---|---|
 | `projectName` | Obrigatório (`retail` no ficheiro de parâmetros) | 3–10 letras minúsculas/dígitos |
-| `location` | Localização do grupo de recursos | Região primária (`eastus2` no ficheiro de parâmetros) |
-| `secondaryLocation` | `westus2` | Região da conta do modelo mini |
+| `location` | Localização do grupo de recursos | Região principal (`eastus2` no ficheiro de parâmetros) |
+| `secondaryLocation` | `westus3` | Região da conta do modelo Mini |
 | `tertiaryLocation` | `francecentral` | Região da conta de embeddings |
-| `graderLocation` | Região primária | Região da conta de grader independente |
-| `environmentName` | `dev` | `dev`, `staging`, ou `prod`; só nome, não um alternador de hardening |
-| `deploymentMode` | `standard` | Seleção de SKU/capacidade |
-| `enableMultiRegion` | `true` | Adicionar contas secundária e de embeddings |
-| `enableMonitoring` | `true` | Adicionar Insights/workspace e recolha de logs do ambiente |
+| `graderLocation` | Região principal | Região da conta do avaliador independente |
+| `environmentName` | `dev` | `dev`, `staging`, ou `prod`; apenas o nome, não é uma opção de reforço da segurança |
+| `deploymentMode` | `standard` | SKU/seleção da capacidade |
+| `enableMultiRegion` | `true` | Adicionar contas secundárias e de embeddings |
+| `enableMonitoring` | `true` | Adicionar a área de trabalho do Insights e a recolha de registos do ambiente/e recolha de registos do ambiente |
 | `enableSecurity` | `true` | Criar apenas um cofre vazio com RBAC ativado |
 
 O parâmetro enganador `openAiApiVersion` foi removido: uma versão de API de plano de dados
@@ -162,25 +176,36 @@ curl --fail-with-body "$ROUTER_URL"
 
 Esperado: página hello-world HTTP 200, **não uma resposta de chat**. Erro HTTP não conta como verificação bem-sucedida.
 
-
-Para testar a inferência do modelo primário real (faturável):
+Para testar as quatro implementações de modelos com **apenas entradas sintéticas** (sujeito a custos),
+utilize o verificador de smoke sem palavra-passe. A identidade com sessão iniciada necessita de uma função de inferência
+como **Cognitive Services OpenAI User**, atribuída ao âmbito das novas contas ou
+do respetivo grupo dedicado. A permissão apenas do plano de gestão não concede inferência de modelos
+. O modelo não atribui essa função por si.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Esperado: JSON com `choices` e `usage`. O nome do desdobramento é
-`gpt-4.1-chat`, não o nome subjacente do modelo `gpt-4.1`.
+Execute isto a partir deste diretório de exemplo após uma **implementação multirregional** . A
+início rápido de região única ignora intencionalmente o inventário e as incorporações, pelo que
+não consegue passar esta verificação de quatro implementações. Defina `SUBSCRIPTION_ID` e `RG` em privado;
+não faça commit dos respetivos valores nem da saída da implementação.
+
+Esperado: conversa concluída/inventário/verificações do avaliador com utilização positiva de tokens e
+dois vetores de embeddings finitos, diferentes de zero, com 1 536 dimensões. A verificação do inventário utiliza
+um produto fictício e verifica o respetivo SKU. O verificador utiliza tokens Entra de curta duração
+em memória, nunca obtém chaves de API, recusa redirecionamentos e não
+imprime pontos de acesso, identificadores de recursos, texto do modelo ou valores de embeddings.
+
+Os pedidos Responses definem `store: false`; tal não desativa as políticas aplicáveis da Azure
+de registo do serviço ou de monitorização de abusos. A Azure recebe os pedidos de teste sintéticos
+pedidos, e `GlobalStandard` o tratamento pode ocorrer fora da região da conta.
+Os tokens de raciocínio contam para o limite de saída; uma resposta incompleta é uma verificação falhada, não um teste HTTP bem-sucedido.
+Estes são testes de verificação rápida da implementação,
+não constituem prova de que exista um agente implementado, uma integração de inventário, um pipeline de recuperação
+ou comutação por falha entre regiões.
 
 ## 🔧 Pós-desdobramento: Próximos passos
 
@@ -202,16 +227,21 @@ Veja o [blueprint de arquitetura](../retail-scenario.md) para fronteiras de dese
 
 ## Resolução de problemas e fronteiras de segurança
 
-- **Modelo indisponível:** verifique modelo/versão/SKU, região e quota da subscrição;
-  o script não pré-verifica catálogos de modelos.
-- **Monitorização desativada:** o destino de log do ambiente é `none`, não uma
-  configuração inválida vazia do Log Analytics.
-- **Apenas placeholders:** `/chat`, avaliação de agente e ingestão de ficheiros não existem.
-- **Rede/identidade:** endpoints públicos e autenticação local estão ativados.
-  Apenas ativar RBAC no Key Vault não cria atribuições de função ou identidades.
-- **Produção:** adicione autenticação, identidades limitadas, gestão de segredos,
-  redes privadas quando apropriado, desenho de disponibilidade e testes operacionais.
-  Contas de modelo multi-região isoladamente não fornecem failover.
+- **Modelo indisponível:** atualize o modelo/a versão/o SKU e a região em conjunto. O script
+  para antes de criar recursos se não for possível confirmar o ciclo de vida, o SKU ou a quota.
+  A execução direta de `az deployment` contorna a verificação prévia do modelo do script.
+- **Pesquisar a capacidade regional:** `InsufficientResourcesAvailable` pode ocorrer mesmo
+  após a validação do ARM ser bem-sucedida. Inspecione a operação de implementação com falha; as verificações do modelo
+  e da quota não reservam capacidade do Search. Utilize uma região aprovada e suportada
+  ou tente novamente apenas após alterações na capacidade e remova os recursos de teste parciais.
+- **Monitorização desativada:** o destino do registo do ambiente é `none`, não uma
+  configuração inválida e vazia do Log Analytics.
+- **Apenas marcadores de posição:** `/chat`, a avaliação do agente e a ingestão de ficheiros não existem.
+- **Rede/identidade:** os pontos finais públicos e a autenticação local estão ativados.
+  Ativar apenas o RBAC do Key Vault não cria atribuições de funções nem identidades.
+- **Produção:** adicione autenticação, identidades com âmbito definido, gestão de segredos,
+  rede privada, quando apropriado, conceção de disponibilidade e testes operacionais.
+  As contas de modelo multirregião, por si só, não proporcionam failover.
 
 ## Limpeza
 

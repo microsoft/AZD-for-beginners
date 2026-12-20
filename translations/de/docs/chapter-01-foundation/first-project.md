@@ -1,54 +1,61 @@
-# Ihr Erstes Projekt - Praktische Anleitung
+# Dein erstes Projekt – praxisorientiertes Tutorial
 
-**Kapitel Navigation:**
-- **📚 Kurs Startseite**: [AZD Für Anfänger](../../README.md)
-- **📖 Aktuelles Kapitel**: Kapitel 1 - Grundlagen & Schneller Start
-- **⬅️ Vorheriges**: [Installation & Einrichtung](installation.md)
-- **➡️ Nächstes**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Nächstes Kapitel**: [Kapitel 2: AI-First Entwicklung](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Kapitelnavigation:**
+- **📚 Kursstartseite**: [AZD For Beginners](../../README.md)
+- **📖 Aktuelles Kapitel**: Kapitel 1 – Grundlagen & Schnellstart
+- **⬅️ Zurück**: [Installation & Einrichtung](installation.md)
+- **➡️ Weiter**: [Eigene App einbringen](bring-your-own-app.md)
+- **🚀 Nächstes Kapitel**: [Kapitel 2: KI-orientierte Entwicklung](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Einführung
 
-Willkommen zu Ihrem ersten Azure Developer CLI Projekt! Sie werden eine Todo-Anwendung mit einem React-Frontend, Node.js API und Azure Cosmos DB bereitstellen. Die Vorlage behält den historischen Namen `todo-nodejs-mongo`; die aktuelle Infrastruktur verwendet Cosmos DB für NoSQL, also sehen Sie sich das heruntergeladene README und `infra/` an, anstatt die Datenbank-API aus dem Namen abzuleiten.
+Willkommen bei deinem ersten Azure Developer CLI-Projekt! Du stellst eine Todo-Anwendung mit React-Frontend, Node.js-API und Azure Cosmos DB bereit. Die Vorlage behält den historischen Namen `todo-nodejs-mongo`; die aktuelle Infrastruktur verwendet Cosmos DB for NoSQL. Sieh dir daher die heruntergeladene README an und `infra/` leite die Datenbank-API nicht aus dem Namen ab.
 
-> Überprüft gegenüber `azd 1.37.2` und der öffentlichen Vorlage im November 2026. Die folgenden Beispiele verwenden Bash; JSON-Extraktion erfordert außerdem `jq`. Azure-Bereitstellungen verursachen Kosten und wurden während dieser Überprüfung nicht ausgeführt.
+> Überprüft anhand von `azd 1.37.2` und der öffentlichen Vorlage im November 2026. Die Beispiele verwenden Bash; für die JSON-Extraktion ist außerdem `jq`erforderlich. Azure-Bereitstellungen verursachen Kosten und wurden während dieser Prüfung nicht ausgeführt.
+
+> **Hinweis zu archivierten Vorlagen (2026-12-10):** Die externen `todo-*` Repositories
+> für diese historische Anleitung sind inzwischen archiviert. Ihre Abhängigkeits-/Laufzeitkompatibilität
+> wird nicht durch die aktuellen Beispieltests dieses Kurses verifiziert. Für eine
+> gepflegte erste Bereitstellung folge der
+> [lokalen Flask-API-Anleitung](../../examples/container-app/simple-flask-api/README.md).
+> Betrachte die älteren Vorlagenbefehle unten nicht als aktuell empfohlenen Weg.
 
 ## Lernziele
 
-Durch das Abschließen dieses Tutorials werden Sie:
-- Den azd Projektinitialisierungs-Workflow mit Vorlagen meistern
-- Die Azure Developer CLI Projektstruktur und Konfigurationsdateien verstehen
-- Eine komplette Anwendungsbereitstellung in Azure mit Infrastrukturbereitstellung ausführen
-- Anwendungsaktualisierungen und Wiederbereitstellungsstrategien implementieren
-- Mehrere Umgebungen für Entwicklung und Staging verwalten
-- Ressourcenbereinigung und Kostenmanagement anwenden
+Nach Abschluss dieses Tutorials kannst du:
+- den Workflow zur Initialisierung von azd-Projekten mithilfe von Vorlagen sicher beherrschen
+- die Struktur von Azure Developer CLI-Projekten und Konfigurationsdateien verstehen
+- eine vollständige Anwendungsbereitstellung in Azure einschließlich Infrastruktur-Bereitstellung durchführen
+- Strategien für Anwendungsaktualisierungen und erneute Bereitstellungen umsetzen
+- mehrere Umgebungen für Entwicklung und Staging verwalten
+- Praktiken zur Ressourcenbereinigung und Kostenverwaltung anwenden
 
 ## Lernergebnisse
 
-Nach Abschluss werden Sie in der Lage sein:
-- Azd-Projekte von Vorlagen selbständig zu initialisieren und zu konfigurieren
-- Azd-Projektstrukturen effektiv zu navigieren und zu modifizieren
-- Full-Stack-Anwendungen mit einem einzigen Befehl auf Azure bereitzustellen
-- Häufige Bereitstellungsprobleme und Authentifizierungsfehler zu beheben
-- Mehrere Azure-Umgebungen für unterschiedliche Bereitstellungsphasen zu verwalten
-- Continuous Deployment-Workflows für Anwendungsupdates zu implementieren
+Nach Abschluss kannst du:
+- azd-Projekte eigenständig aus Vorlagen initialisieren und konfigurieren
+- azd-Projektstrukturen effektiv navigieren und ändern
+- Full-Stack-Anwendungen mit einzelnen Befehlen in Azure bereitstellen
+- häufige Bereitstellungsprobleme und Authentifizierungsprobleme beheben
+- mehrere Azure-Umgebungen für verschiedene Bereitstellungsphasen verwalten
+- Continuous-Deployment-Workflows für Anwendungsaktualisierungen umsetzen
 
 ## Erste Schritte
 
-### Voraussetzungen Checkliste
+### Checkliste der Voraussetzungen
 - ✅ Azure Developer CLI installiert ([Installationsanleitung](installation.md))
-- ✅ AZD-Authentifizierung mit `azd auth login` abgeschlossen
-- ✅ Git auf Ihrem System installiert
-- ✅ Node.js 22 LTS (oder eine von der Vorlage unterstützte Version)
+- ✅ AZD-Authentifizierung abgeschlossen mit `azd auth login`
+- ✅ Git ist auf deinem System installiert
+- ✅ Node.js 22 LTS (oder eine vom heruntergeladenen Template unterstützte Version)
 - ✅ Visual Studio Code (empfohlen)
 
-Bevor Sie fortfahren, führen Sie den Setup-Validator aus dem Repository-Stammverzeichnis aus:
+Führe vor dem Fortfahren im Stammverzeichnis des Repositorys den Setup-Validator aus:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Überprüfen Sie Ihre Einrichtung
+### Setup überprüfen
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Optionale Azure CLI Authentifizierung überprüfen
+### Optionale Azure CLI-Authentifizierung überprüfen
 
 ```bash
 az account show
 ```
 
-### Node.js Version überprüfen
+### Node.js-Version überprüfen
 ```bash
 node --version
 ```
 
 ## Schritt 1: Vorlage auswählen und initialisieren
 
-Beginnen wir mit einer beliebten Todo-Anwendungs-Vorlage, die ein React-Frontend und einen Node.js API-Backend enthält.
+Beginnen wir mit einer beliebten Todo-Anwendungsvorlage, die ein React-Frontend und ein Node.js-API-Backend enthält.
 
 ```bash
 # Browse available templates
@@ -87,11 +94,11 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Was gerade passiert ist?
-- Die Vorlage wurde in Ihr lokales Verzeichnis heruntergeladen
-- Eine `azure.yaml` Datei mit Dienstdefinitionen wurde erstellt
-- Infrastrukturcode wurde im `infra/` Verzeichnis eingerichtet
-- Eine Umgebungskonfiguration wurde erstellt
+### Was ist gerade passiert?
+- Der Vorlagencode wurde in dein lokales Verzeichnis heruntergeladen
+- Eine `azure.yaml` Datei mit Dienstdefinitionen erstellt
+- Infrastrukturcode im Verzeichnis `infra/` eingerichtet
+- Eine Umgebungskonfiguration erstellt
 
 ## Schritt 2: Projektstruktur erkunden
 
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Sie sollten Folgendes sehen:
+Folgendes sollte angezeigt werden:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,15 +135,15 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Wichtige Dateien zum Verstehen
+### Wichtige Dateien im Überblick
 
-**azure.yaml** - Das Herzstück Ihres azd Projekts:
+**azure.yaml** – Das Herzstück deines azd-Projekts:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Infrastrukturdefinition:
+**infra/main.bicep** – Infrastrukturdefinition:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
@@ -144,15 +151,15 @@ head -30 infra/main.bicep
 
 ## Schritt 3: Projekt anpassen (Optional)
 
-Vor der Bereitstellung können Sie die Anwendung anpassen:
+Vor der Bereitstellung kannst du die Anwendung anpassen:
 
-### Frontend modifizieren
+### Frontend ändern
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Nehmen Sie eine einfache Änderung vor:
+Nimm eine einfache Änderung vor:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Diese zwei benutzerdefinierten Werte demonstrieren nur lokale Speicherung. Die Standardvorlage verwendet weder `WEBSITE_TITLE` noch `API_VERSION`, daher ändern sie die App nicht. Die explizite Quelländerung oben ändert den angezeigten Titel.
+Diese beiden benutzerdefinierten Werte veranschaulichen lediglich die lokale Speicherung. Die Standardvorlage verwendet weder `WEBSITE_TITLE` noch `API_VERSION`, daher ändern sie die App nicht. Die obige explizite Änderung am Quellcode ändert den angezeigten Titel.
 
-## Schritt 4: Auf Azure bereitstellen
+## Schritt 4: In Azure bereitstellen
 
-Jetzt zum spannenden Teil – stellen Sie alles auf Azure bereit!
+Jetzt kommt der spannende Teil – alles in Azure bereitstellen!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,7 +193,7 @@ azd up
 
 ### Was passiert während der Bereitstellung?
 
-Der Workflow stellt Infrastruktur bereit und paketiert/bereitstellt Code. Die genaue Reihenfolge kann durch `workflows.up` in `azure.yaml` angepasst werden; diese Vorlage spezifiziert erst Provisionierung, dann Bereitstellung. Verlassen Sie sich nicht auf eine universelle Phasenreihenfolge für jede Vorlage.
+Der Workflow stellt die Infrastruktur bereit und paketiert/den Code und stellt ihn bereit. Die genaue Reihenfolge lässt sich über `workflows.up` in `azure.yaml`anpassen; diese Vorlage legt zuerst die Bereitstellung der Infrastruktur und danach die Codebereitstellung fest. Gehe nicht davon aus, dass die Phasenreihenfolge bei allen Vorlagen gleich ist.
 
 ### Erwartete Ausgabe
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Schritt 5: Ihre Anwendung testen
+## Schritt 5: Anwendung testen
 
-### Zugang zu Ihrer Anwendung
-Klicken Sie auf die in der Bereitstellungsausgabe angegebene URL oder rufen Sie sie jederzeit ab:
+### Auf Anwendung zugreifen
+Klicke auf die in der Bereitstellungsausgabe angegebene URL oder rufe sie jederzeit ab:
 ```bash
 # Get application endpoints
 azd show
@@ -214,11 +221,11 @@ azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
 ### Todo-App testen
-1. **Todo-Element hinzufügen** - Klicken Sie auf "Add Todo" und geben Sie eine Aufgabe ein
-2. **Als erledigt markieren** - Markieren Sie abgeschlossene Einträge
-3. **Elemente löschen** - Entfernen Sie nicht mehr benötigte Todos
+1. **Todo hinzufügen** – Klicke auf „Todo hinzufügen“ und gib eine Aufgabe ein
+2. **Als erledigt markieren** – Markiere erledigte Aufgaben
+3. **Elemente löschen** – Entferne nicht mehr benötigte Todos
 
-### Ihre Anwendung überwachen
+### Anwendung überwachen
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Überprüfen Sie Ihre Bereitstellung
+### ✅ Bereitstellung überprüfen
 
-Gehen Sie diese kurze Checkliste durch, um sicherzustellen, dass alles tatsächlich funktioniert – gehen Sie nicht davon aus, dass "Bereitstellung erfolgreich" bedeutet "App funktioniert":
+Gehe diese kurze Checkliste durch, bevor du fortfährst, um sicherzustellen, dass alles wirklich funktioniert – gehe nicht davon aus, dass „Bereitstellung erfolgreich“ auch bedeutet, dass die „App funktioniert“:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Die Bereitstellung ist bestätigt, wenn:**
+**Die Bereitstellung gilt als überprüft, wenn:**
 - ✅ `azd show` eine erreichbare Endpunkt-URL auflistet
-- ✅ Die URL im Browser ohne Fehler geöffnet wird
-- ✅ Kernfunktionen funktionieren (todo hinzufügen/abscheiden/löschen)
-- ✅ `azd monitor --logs` zeigt eingehende Anfragen ohne unerwartete Fehler
+- ✅ Die URL lässt sich im Browser ohne Fehler öffnen
+- ✅ Die Kernfunktionen funktionieren (hinzufügen/abschließen/ein Todo löschen)
+- ✅ `azd monitor --logs` eingehende Anfragen ohne unerwartete Fehler anzeigt
 
-Wenn eine Überprüfung fehlschlägt, springen Sie zu [Kapitel 7: Fehlerbehebung](../chapter-07-troubleshooting/README.md).
+Falls eine Prüfung fehlschlägt, gehe zu [Kapitel 7: Fehlerbehebung](../chapter-07-troubleshooting/README.md).
 
 ## Schritt 6: Änderungen vornehmen und erneut bereitstellen
 
-Nehmen wir eine Änderung vor und sehen, wie einfach es ist zu aktualisieren:
+Nehmen wir eine Änderung vor und sehen uns an, wie einfach die Aktualisierung ist:
 
-### API modifizieren
+### API ändern
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Fügen Sie einen benutzerdefinierten Antwort-Header hinzu:
+Füge einen benutzerdefinierten Antwortheader hinzu:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Nur Code-Änderungen bereitstellen
+### Nur die Codeänderungen bereitstellen
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -281,7 +288,7 @@ azd deploy
 
 ## Schritt 7: Mehrere Umgebungen verwalten
 
-Erstellen Sie eine Staging-Umgebung, um Änderungen vor der Produktion zu testen:
+Erstelle eine Staging-Umgebung, um Änderungen vor der Produktion zu testen:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Umgebungsvergleich
+### Umgebungen vergleichen
 ```bash
 # View dev environment
 azd env select dev
@@ -310,7 +317,7 @@ azd show
 
 ## Schritt 8: Ressourcen bereinigen
 
-Wenn Sie fertig sind, bereinigen Sie, um laufende Kosten zu vermeiden:
+Wenn du mit dem Experimentieren fertig bist, bereinige die Ressourcen, um laufende Kosten zu vermeiden:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,13 +329,13 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassische App vs. KI-gestützte App: Gleicher Workflow
+## Klassische App oder KI-App: derselbe Workflow
 
-Sie haben gerade eine traditionelle Webanwendung bereitgestellt. Aber was, wenn Sie stattdessen eine KI-gestützte App bereitstellen wollten – etwa eine Chat-Anwendung, die von Microsoft Foundry Models unterstützt wird?
+Du hast gerade eine herkömmliche Webanwendung bereitgestellt. Was aber, wenn du stattdessen eine KI-App bereitstellen möchtest – zum Beispiel eine Chat-Anwendung auf Basis von Microsoft Foundry Models?
 
 Die gute Nachricht: **der Workflow ist identisch.**
 
-| Schritt | Klassische Todo App | KI Chat App |
+| Schritt | Klassische Todo-App | KI-Chat-App |
 |------|-----------------|-------------|
 | Initialisieren (leeres Verzeichnis) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Authentifizieren | `azd auth login` | `azd auth login` |
@@ -336,26 +343,26 @@ Die gute Nachricht: **der Workflow ist identisch.**
 | Überwachen | `azd monitor` | `azd monitor` |
 | Bereinigen | `azd down --force --purge` | `azd down --force --purge` |
 
-Die Lebenszyklusbefehle sind gleich, aber die Voraussetzungen unterscheiden sich. Eine KI-Vorlage kann Modellzugang, regionale Kontingente, Datenaufnahme und zusätzliche Konfiguration erfordern. Lesen Sie die README vor der Bereitstellung; `azd up` kann fehlende Berechtigungen oder Kontingente nicht bereitstellen.
+Die Lifecycle-Befehle sind dieselben, aber die Voraussetzungen unterscheiden sich. Eine KI-Vorlage kann Zugriff auf Modelle, regionale Kontingente, Datenaufnahme und zusätzliche Konfiguration erfordern. Lies vor der Bereitstellung die README; `azd up` kann fehlende Berechtigungen oder Kontingente nicht bereitstellen.
 
-Das ist das Kernprinzip von azd: **ein Workflow, jede Arbeitslast.** Die in diesem Tutorial geübten Fähigkeiten — Initialisierung, Bereitstellung, Überwachung, Wiederbereitstellung und Bereinigung — gelten gleichermaßen für KI-Anwendungen und Agenten.
+Das ist das Kernprinzip von azd: **ein Workflow für jede Workload.** Die Fähigkeiten, die du in diesem Tutorial geübt hast – Initialisieren, Bereitstellen, Überwachen, erneutes Bereitstellen und Bereinigen – gelten gleichermaßen für KI-Anwendungen und Agenten.
 
 ---
 
-## Was Sie gelernt haben
+## Was du gelernt hast
 
-Herzlichen Glückwunsch! Sie haben erfolgreich:
-- ✅ Ein azd Projekt von einer Vorlage initialisiert
-- ✅ Die Projektstruktur und wichtige Dateien erkundet
-- ✅ Eine Full-Stack-Anwendung in Azure bereitgestellt
+Herzlichen Glückwunsch! Du hast erfolgreich:
+- ✅ ein azd-Projekt aus einer Vorlage initialisiert
+- ✅ die Projektstruktur und wichtige Dateien erkundet
+- ✅ eine Full-Stack-Anwendung in Azure bereitgestellt
 - ✅ Codeänderungen vorgenommen und erneut bereitgestellt
-- ✅ Mehrere Umgebungen verwaltet
+- ✅ mehrere Umgebungen verwaltet
 - ✅ Ressourcen bereinigt
 
-## 🎯 Fähigkeits-Validierungs-Übungen
+## 🎯 Übungen zur Überprüfung deiner Fähigkeiten
 
 ### Übung 1: Eine andere Vorlage bereitstellen (15 Minuten)
-**Ziel**: Beherrschung von azd init und Bereitstellungs-Workflow demonstrieren
+**Ziel**: Nachweis der sicheren Beherrschung von azd init und des Bereitstellungsworkflows
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Erfolgskriterien:**
-- [ ] Anwendung fehlerfrei bereitstellen
-- [ ] Auf die Anwendungs-URL im Browser zugreifen können
-- [ ] Anwendung funktioniert korrekt (Todos hinzufügen/entfernen)
+- [ ] Die Anwendung wird ohne Fehler bereitgestellt
+- [ ] Die Anwendungs-URL ist im Browser erreichbar
+- [ ] Die Anwendung funktioniert ordnungsgemäß (Todos hinzufügen/Todos entfernen)
 - [ ] Alle Ressourcen erfolgreich bereinigt
 
 ### Übung 2: Konfiguration anpassen (20 Minuten)
-**Ziel**: Üben von lokaler Umgebungswertspeicherung ohne Verwechslung mit Laufzeitkonfiguration
+**Ziel**: Das Speichern lokaler Umgebungswerte üben, ohne es mit der Laufzeitkonfiguration zu verwechseln
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -399,13 +406,13 @@ azd env get-value APP_TITLE
 ```
 
 **Erfolgskriterien:**
-- [ ] Eigene Umgebung erfolgreich erstellt
-- [ ] Umgebungsvariablen gesetzt und abrufbar
-- [ ] `azd env get-value APP_TITLE` gibt `My Custom Todo App` aus
-- [ ] Erklären können, warum diese Werte die Standard-App nicht ändern, es sei denn, Code/Infrastruktur konsumieren sie
+- [ ] Benutzerdefinierte Umgebung erfolgreich erstellt
+- [ ] Umgebungsvariablen festgelegt und abrufbar
+- [ ] `azd env get-value APP_TITLE` gibt aus `My Custom Todo App`
+- [ ] Erklären können, warum diese Werte die Standard-App nicht ändern, sofern der Code/oder die Infrastruktur sie nicht verwendet
 
-### Übung 3: Multi-Umgebungs-Workflow (25 Minuten)
-**Ziel**: Verwaltung von Umgebungen und Bereitstellungsstrategien meistern
+### Übung 3: Workflow mit mehreren Umgebungen (25 Minuten)
+**Ziel**: Verwaltung von Umgebungen und Bereitstellungsstrategien sicher beherrschen
 
 ```bash
 # Create dev environment
@@ -443,24 +450,24 @@ azd env select staging-$(whoami) && azd down --force --purge
 **Erfolgskriterien:**
 - [ ] Zwei Umgebungen mit unterschiedlichen Konfigurationen erstellt
 - [ ] Beide Umgebungen erfolgreich bereitgestellt
-- [ ] Zwischen Umgebungen mit `azd env select` wechseln können
+- [ ] Zwischen Umgebungen wechseln können mit `azd env select`
 - [ ] Umgebungsvariablen unterscheiden sich zwischen den Umgebungen
 - [ ] Beide Umgebungen erfolgreich bereinigt
 
-## 📊 Ihr Fortschritt
+## 📊 Dein Fortschritt
 
-**Investierte Zeit**: ~60-90 Minuten  
+**Investierte Zeit**: ~60–90 Minuten  
 **Erworbene Fähigkeiten**:
-- ✅ Projektinitialisierung basierend auf Vorlagen
-- ✅ Azure Ressourcenbereitstellung
-- ✅ Anwendungsbereitstellungs-Workflows
-- ✅ Umweltverwaltung
-- ✅ Konfigurationsmanagement
-- ✅ Ressourcenbereinigung und Kostenmanagement
+- ✅ Initialisierung von Projekten mithilfe von Vorlagen
+- ✅ Bereitstellung von Azure-Ressourcen
+- ✅ Workflows zur Anwendungsbereitstellung
+- ✅ Umgebungsverwaltung
+- ✅ Konfigurationsverwaltung
+- ✅ Ressourcenbereinigung und Kostenverwaltung
 
-**Nächste Stufe**: Sie sind bereit für den [Konfigurationsleitfaden](../chapter-03-configuration/configuration.md), um fortgeschrittene Konfigurationsmuster zu lernen!
+**Nächste Stufe**: Du bist bereit für den [Konfigurationsleitfaden](../chapter-03-configuration/configuration.md) um fortgeschrittene Konfigurationsmuster kennenzulernen!
 
-## Fehlerbehebung bei häufigen Problemen
+## Behebung häufiger Probleme
 
 ### Authentifizierungsfehler
 ```bash
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Bereitstellungsfehler
+### Fehler bei der Bereitstellung
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Namenskonflikte bei Ressourcen
+### Konflikte bei Ressourcennamen
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Port-/Netzwerkprobleme
+### Port/Netzwerkprobleme
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,18 +505,18 @@ netstat -an | grep :3100
 
 ## Nächste Schritte
 
-Jetzt, da Sie Ihr erstes Projekt abgeschlossen haben, erkunden Sie diese fortgeschrittenen Themen:
+Nachdem du dein erstes Projekt abgeschlossen hast, kannst du diese fortgeschrittenen Themen erkunden:
 
 ### 1. Infrastruktur anpassen
-- [Infrastruktur als Code](../chapter-04-infrastructure/provisioning.md)
+- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
 - [Datenbankinfrastruktur hinzufügen](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. CI/CD einrichten
-- [Bereitstellungsleitfaden](../chapter-04-infrastructure/deployment-guide.md) - Vollständige CI/CD Workflows
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipeline-Konfiguration
+### 2. CI einrichten/CD
+- [Bereitstellungsleitfaden](../chapter-04-infrastructure/deployment-guide.md) – Vollständige CI-/CD-Workflows
+- [Dokumentation zu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Pipelinekonfiguration
 
-### 3. Best Practices für Produktion
-- [Bereitstellungsleitfaden](../chapter-04-infrastructure/deployment-guide.md) - Sicherheit, Performance und Überwachung
+### 3. Bewährte Methoden für die Produktion
+- [Bereitstellungsleitfaden](../chapter-04-infrastructure/deployment-guide.md) – Sicherheit, Leistung und Überwachung
 
 ### 4. Weitere Vorlagen erkunden
 ```bash
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Zusätzliche Ressourcen
+## Weitere Ressourcen
 
 ### Lernmaterialien
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Dokumentation zu Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Community & Support
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Entwickler-Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Azure Developer CLI auf GitHub](https://github.com/Azure/azure-dev)
+- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Vorlagen & Beispiele
 - [Offizielle Vorlagengalerie](https://azure.github.io/awesome-azd/)
-- [Community-Vorlagenbeiträge](https://github.com/Azure/awesome-azd)
-- [Todo Vorlagenquelle](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Von der Community beigesteuerte Vorlagen](https://github.com/Azure/awesome-azd)
+- [Todo-Vorlagenquelle](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Gratulation zum Abschluss Ihres ersten azd Projekts!** Sie sind nun bereit, mit Zuversicht großartige Anwendungen auf Azure zu erstellen und bereitzustellen.
+**Herzlichen Glückwunsch zum Abschluss deines ersten azd-Projekts!** Du bist jetzt bereit, mit Zuversicht großartige Anwendungen auf Azure zu erstellen und bereitzustellen.
 
 ---
 
-**Kapitel Navigation:**
-- **📚 Kurs Startseite**: [AZD Für Anfänger](../../README.md)
-- **📖 Aktuelles Kapitel**: Kapitel 1 - Grundlagen & Schneller Start
-- **⬅️ Vorheriges**: [Installation & Einrichtung](installation.md)
-- **➡️ Nächstes**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Nächstes Kapitel**: [Kapitel 2: AI-First Entwicklung](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Kapitelnavigation:**
+- **📚 Kursstartseite**: [AZD For Beginners](../../README.md)
+- **📖 Aktuelles Kapitel**: Kapitel 1 – Grundlagen & Schnellstart
+- **⬅️ Zurück**: [Installation & Einrichtung](installation.md)
+- **➡️ Weiter**: [Eigene App einbringen](bring-your-own-app.md)
+- **🚀 Nächstes Kapitel**: [Kapitel 2: KI-orientierte Entwicklung](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

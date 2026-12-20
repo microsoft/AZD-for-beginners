@@ -1,48 +1,55 @@
 # Mradi Wako wa Kwanza - Mafunzo ya Vitendo
 
-**UshNavigation wa Sura:**
-- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waanzilishi](../../README.md)
-- **📖 Sura ya Sasa**: Sura 1 - Msingi & Mwanzo wa Haraka
-- **⬅️ Iliyopita**: [Usanidi & Ufungaji](installation.md)
-- **➡️ Ifuatayo**: [Leta Programu Yako](bring-your-own-app.md)
-- **🚀 Sura Ifuatayo**: [Sura 2: Uendelezaji wa AI-Kwanza](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Urambazaji wa Sura:**
+- **📚 Mwanzo wa Kozi**: [AZD kwa Wanaoanza](../../README.md)
+- **📖 Sura ya Sasa**: Sura ya 1 - Misingi na Mwanzo wa Haraka
+- **⬅️ Iliyotangulia**: [Usakinishaji na Usanidi](installation.md)
+- **➡️ Inayofuata**: [Leta Programu Yako Mwenyewe](bring-your-own-app.md)
+- **🚀 Sura Inayofuata**: [Sura ya 2: Uendelezaji Unaoanza na AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Utangulizi
 
-Karibu kwenye mradi wako wa kwanza wa Azure Developer CLI! Utaweka programu ya todo yenye sehemu ya mbele ya React, API ya Node.js, na Azure Cosmos DB. Kiolezo kinaendelea kutumia jina la kihistoria `todo-nodejs-mongo`; miundombinu yake ya sasa inatumia Cosmos DB kwa NoSQL, hivyo angalia README iliyopakuliwa na `infra/` badala ya kufasiri API ya database kutoka kwa jina.
+Karibu kwenye mradi wako wa kwanza wa Azure Developer CLI! Utaweka programu ya orodha ya mambo ya kufanya yenye kiolesura cha React, API ya Node.js, na Azure Cosmos DB. Kiolezo hiki bado kina jina lake la kihistoria `todo-nodejs-mongo`; miundombinu yake ya sasa hutumia Cosmos DB for NoSQL, kwa hiyo kagua README uliyopakua na `infra/` badala ya kukisia API ya hifadhidata kutokana na jina.
 
-> Imepitiwa dhidi ya `azd 1.37.2` na kiolezo cha umma mnamo Novemba 2026. Mifano hapa chini inatumia Bash; uondoaji wa JSON pia unahitaji `jq`. Usambazaji wa Azure hulipisha na haukufanyika wakati wa mapitio haya.
+> Imepitiwa kwa kuzingatia `azd 1.37.2` na kiolezo cha umma mnamo Novemba 2026. Mifano iliyo hapa chini hutumia Bash; uchimbaji wa JSON pia unahitaji `jq`. Uwekaji wa programu kwenye Azure hugharimu fedha, na haukutekelezwa wakati wa ukaguzi huu.
+
+> **Ilani kuhusu kiolezo kilichohifadhiwa kwenye kumbukumbu (2026-12-10):** Hazina za nje za `todo-*` hifadhi msimbo
+> zilizotumika katika mwongozo huu wa kihistoria sasa zimehifadhiwa kwenye kumbukumbu. Uoanifu wa utegemezi wake na/mazingira ya uendeshaji
+> haujathibitishwa na majaribio ya sasa ya sampuli za kozi hii. Kwa uwekaji wa kwanza unaodumishwa,
+> fuata mwongozo wa
+> [API ya ndani ya Flask](../../examples/container-app/simple-flask-api/README.md).
+> Usichukulie amri za kiolezo cha zamani zilizo hapa chini kuwa njia inayopendekezwa kwa sasa.
 
 ## Malengo ya Kujifunza
 
-Kwa kukamilisha mafunzo haya, utakuwa na uwezo wa:
-- Kustarehesha mtiririko wa kuanzisha mradi wa azd kwa kutumia violezo
+Ukikamilisha mafunzo haya, utaweza:
+- Kumudu mtiririko wa kuanzisha mradi wa azd kwa kutumia violezo
 - Kuelewa muundo wa mradi wa Azure Developer CLI na faili za usanidi
-- Kutekeleza usambazaji kamili wa programu kwenye Azure pamoja na utoaji wa miundombinu
-- Kutekeleza mabadiliko ya programu na mikakati ya kusambazika tena
-- Kusimamia mazingira mengi kwa maendeleo na majaribio
-- Kutumia mbinu za kusafisha rasilimali na usimamizi wa gharama
+- Kutekeleza uwekaji kamili wa programu kwenye Azure pamoja na utoaji wa miundombinu
+- Kutumia mikakati ya kusasisha programu na kuiweka tena
+- Kudhibiti mazingira mengi ya uendelezaji na majaribio
+- Kutumia mbinu za kusafisha rasilimali na kudhibiti gharama
 
 ## Matokeo ya Kujifunza
 
 Baada ya kumaliza, utaweza:
-- Kuanza na kusanidi miradi ya azd kutoka violezo kwa uhuru
-- Kutambua na kurekebisha miundo ya miradi ya azd kwa ufanisi
-- Kusambaza programu zote za full-stack kwenye Azure kwa amri moja
-- Kutatua matatizo ya kawaida ya usambazaji na matatizo ya uthibitishaji
-- Kusimamia mazingira mengi ya Azure kwa hatua tofauti za usambazaji
-- Kutekeleza mtiririko endelevu wa usambazaji kwa masasisho ya programu
+- Kuanzisha na kusanidi miradi ya azd kutoka kwenye violezo bila usaidizi
+- Kuelewa na kurekebisha muundo wa miradi ya azd kwa ufanisi
+- Kuweka programu kamili kwenye Azure kwa kutumia amri moja
+- Kutatua matatizo ya kawaida ya uwekaji na uthibitishaji
+- Kudhibiti mazingira mengi ya Azure kwa hatua tofauti za uwekaji
+- Kutumia mitiririko ya uwekaji endelevu kwa masasisho ya programu
 
-## Kuanzisha
+## Kuanza
 
-### Orodha ya Vitu vya Kuandaa
-- ✅ Azure Developer CLI imewekwa ([Mwongozo wa Ufungaji](installation.md))
-- ✅ AZD imethibitishwa kwa kutumia `azd auth login`
-- ✅ Git imewekwa kwenye mfumo wako
-- ✅ Node.js 22 LTS (au toleo linaloungwa mkono linalohitajika na kiolezo kilichopakuliwa)
+### Orodha ya Mahitaji ya Awali
+- ✅ Azure Developer CLI imesakinishwa ([Mwongozo wa Usakinishaji](installation.md))
+- ✅ Uthibitishaji wa AZD umekamilika kupitia `azd auth login`
+- ✅ Git imesakinishwa kwenye mfumo wako
+- ✅ Node.js 22 LTS (au toleo linalotumika linalohitajika na kiolezo kilichopakuliwa)
 - ✅ Visual Studio Code (inapendekezwa)
 
-Kabla ya kuendelea, endesha mtathmini wa usanidi kutoka kwenye mzizi wa hifadhidata:
+Kabla ya kuendelea, endesha kithibitishaji cha usanidi kutoka kwenye mzizi wa hazina:
 
 **Windows:** `./validate-setup.ps1`
 
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Thibitisha uthibitishaji wa Azure CLI hiari
+### Thibitisha uthibitishaji wa hiari wa Azure CLI
 
 ```bash
 az account show
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Hatua ya 1: Chagua na Anzisha Kiolezo
+## Hatua ya 1: Chagua na Uanzishe Kiolezo
 
-Tuanze na kiolezo cha programu ya todo maarufu kinachojumuisha sehemu ya mbele ya React na sehemu ya nyuma ya API ya Node.js.
+Tuanze na kiolezo maarufu cha programu ya orodha ya mambo ya kufanya chenye kiolesura cha React na upande wa nyuma wa API ya Node.js.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Nini Kilitokea?
-- Kiolezo cha msimbo kimepakuliwa kwenye saraka yako ya eneo
-- Imetengenezwa faili la `azure.yaml` lenye maelezo ya huduma
-- Kuweka msimbo wa miundombinu kwenye saraka ya `infra/`
-- Kuingiza usanidi wa mazingira
+### Nini Kimefanyika Hivi Punde?
+- Msimbo wa kiolezo umepakuliwa kwenye saraka yako ya ndani
+- Faili ya `azure.yaml` iliyo na ufafanuzi wa huduma imeundwa
+- Msimbo wa miundombinu umewekwa kwenye saraka ya `infra/` ya
+- Usanidi wa mazingira umeundwa
 
 ## Hatua ya 2: Chunguza Muundo wa Mradi
 
-Tuchunguze kile ambacho azd imetengeneza kwetu:
+Hebu tuchunguze kile ambacho azd imetuundia:
 
 ```bash
 # View the project structure
@@ -130,7 +137,7 @@ my-first-azd-app/
 
 ### Faili Muhimu za Kuelewa
 
-**azure.yaml** - Moyo wa mradi wako wa azd:
+**azure.yaml** - Kiini cha mradi wako wa azd:
 ```bash
 # View the project configuration
 cat azure.yaml
@@ -142,11 +149,11 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## Hatua ya 3: Badilisha Mradi Wako (Hiari)
+## Hatua ya 3: Binafsisha Mradi Wako (Si lazima)
 
-Kabla ya kusambaza, unaweza kubadilisha programu:
+Kabla ya kuweka programu, unaweza kuibinafsisha:
 
-### Badilisha Sehemu ya Mbele
+### Rekebisha Kiolesura cha Mbele
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Thamani hizi mbili maalum zinaonyesha kuhifadhiwa kwa eneo tu. Kiolezo cha hisa hakitumii `WEBSITE_TITLE` au `API_VERSION`, hivyo hazibadilishi programu. Marekebisho ya chanzo yaliyotakazwa hapo juu hubadilisha kichwa kinachoonyeshwa.
+Thamani hizi mbili maalum zinaonyesha uhifadhi wa ndani pekee. Kiolezo cha kawaida hakitumii `WEBSITE_TITLE` au `API_VERSION`, kwa hiyo hazibadilishi programu. Mabadiliko dhahiri ya msimbo yaliyo hapo juu hubadilisha kichwa kinachoonyeshwa.
 
-## Hatua ya 4: Sambaza kwa Azure
+## Hatua ya 4: Weka kwenye Azure
 
-Sasa sehemu ya kusisimua - sambaza kila kitu kwenye Azure!
+Sasa sehemu ya kusisimua - weka kila kitu kwenye Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Nini Kinatokea Wakati wa Usambazaji?
+### Nini Kinaendelea Wakati wa Uwekaji?
 
-Mtiririko hutoa miundombinu na kufunga/kusambaza msimbo. Mfuatano halisi unaweza kubadilishwa kupitia `workflows.up` katika `azure.yaml`; kiolezo hiki kinaonyesha kutoa miundombinu ikifuatiwa na usambazaji. Usitegemee awamu moja kwa kila kiolezo.
+Mtiririko huu hutoa miundombinu na kufungasha/kisha huweka msimbo. Mpangilio halisi unaweza kubinafsishwa kupitia `workflows.up` katika `azure.yaml`; kiolezo hiki hubainisha utoaji ukifuatiwa na uwekaji. Usidhani kwamba mpangilio wa hatua ni sawa kwa kila kiolezo.
 
-### Vile Vinavyotarajiwa Kutokea
+### Matokeo Yanayotarajiwa
 ```
 Packaging services (azd package)
 
@@ -203,8 +210,8 @@ https://app-web-abc123def.azurewebsites.net
 
 ## Hatua ya 5: Jaribu Programu Yako
 
-### Pata Programu Yako
-Bonyeza URL iliyotolewa katika matokeo ya usambazaji, au upate wakati wowote:
+### Fikia Programu Yako
+Bofya URL iliyo kwenye matokeo ya uwekaji, au ipate wakati wowote kwa kutumia:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Jaribu Programu ya Todo
-1. **Ongeza kipengele cha todo** - Bonyeza "Add Todo" na ingiza kazi
-2. **Tia alama kama imekamilika** - Angalia vitu vilivyokamilika
-3. **Futa vitu** - Ondoa todos usizohitaji tena
+### Jaribu Programu ya Orodha ya Mambo ya Kufanya
+1. **Ongeza kipengee kwenye orodha** - Bofya "Add Todo" na uweke kazi
+2. **Weka alama kuwa imekamilika** - Weka alama kwenye kazi zilizokamilika
+3. **Futa vipengee** - Ondoa vipengee vya orodha ambavyo huvihitaji tena
 
-### Simamia Programu Yako
+### Fuatilia Programu Yako
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Thibitisha Usambazaji Wako
+### ✅ Thibitisha Uwekaji Wako
 
-Kabla ya kuendelea, pitia orodha hii haraka kuthibitisha kila kitu kinafanya kazi kweli—usidhani "usambazaji umefanikiwa" inamaanisha "programu inafanya kazi":
+Kabla ya kuendelea, pitia orodha hii fupi ili kuthibitisha kuwa kila kitu kinafanya kazi—usidhani kuwa "uwekaji umefaulu" maana yake ni "programu inafanya kazi":
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Usambazaji unathibitishwa pale:**
-- ✅ `azd show` inaorodhesha URL inayoweza kufikiwa
-- ✅ URL inafunguka kwenye kivinjari chako bila makosa
-- ✅ Vipengele vikuu vinafanya kazi (ongeza/kamilisha/futa todo)
-- ✅ `azd monitor --logs` inaonyesha maombi yanayofika bila makosa yasiyotegemewa
+**Uwekaji umethibitishwa wakati:**
+- ✅ `azd show` inaorodhesha URL ya mwisho inayofikika
+- ✅ URL inafunguka kwenye kivinjari chako bila hitilafu
+- ✅ Vipengele vya msingi vinafanya kazi (ongeza/kamilisha/futa kipengee cha orodha)
+- ✅ `azd monitor --logs` inaonyesha maombi yanayowasili bila hitilafu zisizotarajiwa
 
-Ikiwa ukaguzi wowote unashindwa, ruka kwenda [Sura 7: Kutatua Matatizo](../chapter-07-troubleshooting/README.md).
+Ikiwa ukaguzi wowote hautafaulu, nenda kwenye [Sura ya 7: Utatuzi wa Matatizo](../chapter-07-troubleshooting/README.md).
 
-## Hatua ya 6: Fanya Mabadiliko na Sambaza Tena
+## Hatua ya 6: Fanya Mabadiliko na Uweke Tena
 
-Tufanye mabadiliko na tuone jinsi ilivyo rahisi kusasisha:
+Tufanye mabadiliko tuone jinsi ilivyo rahisi kusasisha:
 
-### Badilisha API
+### Rekebisha API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Ongeza kichwa cha jibu kilichobinafsishwa:
+Ongeza kichwa maalum cha jibu:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Sambaza Mabadiliko ya Msimbo Pekee
+### Weka Mabadiliko ya Msimbo Pekee
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Hatua ya 7: Simamia Mazingira Mengi
+## Hatua ya 7: Dhibiti Mazingira Mengi
 
-Unda mazingira ya kujaribu mabadiliko kabla ya kuzalisha:
+Unda mazingira ya majaribio ili kupima mabadiliko kabla ya uzalishaji:
 
 ```bash
 # Create a new staging environment
@@ -310,7 +317,7 @@ azd show
 
 ## Hatua ya 8: Safisha Rasilimali
 
-Ukimaliza majaribio, safisha ili kuepuka malipo endelevu:
+Ukimaliza kujaribu, safisha rasilimali ili kuepuka gharama zinazoendelea:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Programu Kawaida vs. Programu Iliyotiwa Nguvu na AI: Mtiririko Mmoja
+## Programu ya Kawaida dhidi ya Programu Inayotumia AI: Mtiririko Uleule
 
-Umenawasambaza programu ya wavuti ya kawaida. Lakini je, ungependa kusambaza programu inayotumia AI kama programu ya mazungumzo yenye msingi wa Microsoft Foundry Models?
+Umeweka programu ya kawaida ya wavuti. Lakini vipi ikiwa ungetaka kuweka programu inayotumia AI—kwa mfano, programu ya mazungumzo inayotumia Microsoft Foundry Models?
 
-Habari njema: **mtiririko ni sawa kabisa.**
+Habari njema: **mtiririko wa kazi ni uleule.**
 
-| Hatua | Programu ya Todo ya Kawaida | Programu ya Mazungumzo ya AI |
+| Hatua | Programu ya Kawaida ya Orodha ya Mambo ya Kufanya | Programu ya Mazungumzo ya AI |
 |------|-----------------|-------------|
 | Anzisha (saraka tupu) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Thibitisha | `azd auth login` | `azd auth login` |
-| Sambaza | `azd up` | `azd up` |
-| Simamia | `azd monitor` | `azd monitor` |
+| Weka | `azd up` | `azd up` |
+| Fuatilia | `azd monitor` | `azd monitor` |
 | Safisha | `azd down --force --purge` | `azd down --force --purge` |
 
-Amri za mzunguko ni sawa, lakini mahitaji ya awali yanatofautiana. Kiolezo cha AI kinaweza kuhitaji upatikanaji wa modeli, kiwango cha kikanda, uingizaji data, na usanidi wa ziada. Soma README yake kabla ya usambazaji; `azd up` haiwezi kutoa ruhusa au kiwango kinachokosekana.
+Amri za mzunguko wa maisha ni zilezile, lakini mahitaji ya awali hutofautiana. Kiolezo cha AI kinaweza kuhitaji ufikiaji wa modeli, kiwango cha juu cha matumizi cha eneo, uingizaji wa data na usanidi wa ziada. Soma README yake kabla ya uwekaji; `azd up` haiwezi kutoa ruhusa au kiwango cha juu cha matumizi kinachokosekana.
 
-Huu ndiyo msingi mkuu wa azd: **mtiririko mmoja, mzigo wowote.** Ujuzi uliyojifunza katika mafunzo haya—kuanzisha, kusambaza, kusimamia, kusambaza tena, na kusafisha—unatumika sawa kwa programu za AI na mawakala.
+Hii ndiyo kanuni kuu ya azd: **mtiririko mmoja wa kazi, mzigo wowote wa kazi.** Ujuzi uliofanyia mazoezi kwenye mafunzo haya—kuanzisha, kuweka, kufuatilia, kuweka tena na kusafisha—unatumika pia kwa programu na mawakala wa AI.
 
 ---
 
-## Uliyojifunza
+## Ulichojifunza
 
 Hongera! Umefanikiwa:
 - ✅ Kuanzisha mradi wa azd kutoka kwenye kiolezo
 - ✅ Kuchunguza muundo wa mradi na faili muhimu
-- ✅ Kusambaza programu ya full-stack kwenye Azure
-- ✅ Kufanya mabadiliko ya msimbo na kusambaza tena
-- ✅ Kusimamia mazingira mengi
+- ✅ Kuweka programu kamili kwenye Azure
+- ✅ Kufanya mabadiliko ya msimbo na kuweka tena
+- ✅ Kudhibiti mazingira mengi
 - ✅ Kusafisha rasilimali
 
-## 🎯 Mazoezi ya Kuhakikisha Ujuzi
+## 🎯 Mazoezi ya Kuthibitisha Ujuzi
 
-### Zozi la 1: Sambaza Kiolezo Tofauti (dakika 15)
-**Lengo**: Onyesha ustadi wa azd init na mtiririko wa usambazaji
+### Zoezi la 1: Weka Kiolezo Tofauti (dakika 15)
+**Lengo**: Kuonyesha umahiri wa mtiririko wa azd init na uwekaji
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Vigezo vya Mafanikio:**
-- [ ] Programu inasambazwa bila makosa
-- [ ] Inaweza kufikiwa URL ya programu kwenye kivinjari
-- [ ] Programu inafanya kazi ipasavyo (ongeza/ondoa todos)
+- [ ] Programu inawekwa bila hitilafu
+- [ ] Unaweza kufikia URL ya programu kwenye kivinjari
+- [ ] Programu inafanya kazi ipasavyo (ongeza/ondoa vipengee vya orodha)
 - [ ] Rasilimali zote zimesafishwa kwa mafanikio
 
-### Zozi la 2: Badilisha Usanidi (dakika 20)
-**Lengo**: Fanya mazoezi ya kuhifadhi thamani za mazingira kwa ndani bila kuzichanganya na usanidi wa wakati wa utekelezaji
+### Zoezi la 2: Binafsisha Usanidi (dakika 20)
+**Lengo**: Kufanyia mazoezi uhifadhi wa thamani za mazingira ya ndani bila kuzichanganya na usanidi wa wakati wa uendeshaji
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -400,12 +407,12 @@ azd env get-value APP_TITLE
 
 **Vigezo vya Mafanikio:**
 - [ ] Mazingira maalum yameundwa kwa mafanikio
-- [ ] Vigezo vya mazingira vimewekwa na vinaweza kupatikana
-- [ ] `azd env get-value APP_TITLE` inaandika `My Custom Todo App`
-- [ ] Inaweza kueleza kwanini thamani hizi hazibadilishi programu ya hisa isipokuwa msimbo/miundombinu vitavitumia
+- [ ] Vigezo vya mazingira vimewekwa na vinaweza kurejeshwa
+- [ ] `azd env get-value APP_TITLE` inaonyesha `My Custom Todo App`
+- [ ] Unaweza kueleza kwa nini thamani hizi hazibadilishi programu ya kawaida isipokuwa msimbo au/miundombinu izitumie
 
-### Zozi la 3: Mtiririko wa Mazingira Mengi (dakika 25)
-**Lengo**: Jifunze kusimamia mazingira na mikakati ya usambazaji
+### Zoezi la 3: Mtiririko wa Mazingira Mengi (dakika 25)
+**Lengo**: Kumudu usimamizi wa mazingira na mikakati ya uwekaji
 
 ```bash
 # Create dev environment
@@ -441,28 +448,28 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Vigezo vya Mafanikio:**
-- [ ] Mazingira mawili yameundwa na usanidi tofauti
-- [ ] Mazingira yote yameteseka kusambaza kwa mafanikio
-- [ ] Inaweza kubadilisha kati ya mazingira kwa kutumia `azd env select`
+- [ ] Mazingira mawili yameundwa kwa usanidi tofauti
+- [ ] Mazingira yote mawili yamewekwa kwa mafanikio
+- [ ] Unaweza kubadilisha kati ya mazingira kwa kutumia `azd env select`
 - [ ] Vigezo vya mazingira vinatofautiana kati ya mazingira
-- [ ] Mazingira yote yamesafishwa kwa mafanikio
+- [ ] Mazingira yote mawili yamesafishwa kwa mafanikio
 
 ## 📊 Maendeleo Yako
 
-**Muda Uliotumika**: ~dakika 60-90  
+**Muda Uliotumia**: ~dakika 60-90  
 **Ujuzi Uliopata**:
-- ✅ Kuanzisha miradi kwa kutumia violezo
-- ✅ Utoaji wa rasilimali Azure
-- ✅ Mtiririko wa usambazaji wa programu
+- ✅ Kuanzisha mradi kwa kutumia violezo
+- ✅ Kutoa rasilimali za Azure
+- ✅ Mitiririko ya uwekaji wa programu
 - ✅ Usimamizi wa mazingira
-- ✅ Usanidi wa vipengele
+- ✅ Usimamizi wa usanidi
 - ✅ Usafishaji wa rasilimali na usimamizi wa gharama
 
-**Kipindi Kifuatacho**: Uko tayari kwa [Mwongozo wa Usanidi](../chapter-03-configuration/configuration.md) kujifunza mifumo ya usanidi ya hali ya juu!
+**Hatua Inayofuata**: Uko tayari kwa [Mwongozo wa Usanidi](../chapter-03-configuration/configuration.md) ili kujifunza mifumo ya usanidi ya kiwango cha juu!
 
-## Kutatua Matatizo ya Kawaida
+## Utatuzi wa Matatizo ya Kawaida
 
-### Makosa ya Uthibitishaji
+### Hitilafu za Uthibitishaji
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Kushindwa Kusambaza
+### Kushindwa kwa Uwekaji
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Migogoro ya Majina ya Rasilimali
+### Migongano ya Majina ya Rasilimali
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Matatizo ya Bandari/Mtandao
+### Lango/Matatizo ya Mtandao
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,18 +505,18 @@ netstat -an | grep :3100
 
 ## Hatua Zinazofuata
 
-Sasa baada ya kumaliza mradi wako wa kwanza, chunguza mada hizi za juu:
+Sasa kwa kuwa umekamilisha mradi wako wa kwanza, chunguza mada hizi za kiwango cha juu:
 
-### 1. Badilisha Miundombinu
+### 1. Binafsisha Miundombinu
 - [Miundombinu kama Msimbo](../chapter-04-infrastructure/provisioning.md)
-- [Ongeza miundombinu ya database](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+- [Ongeza miundombinu ya hifadhidata](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Sanidi CI/CD
-- [Mwongozo wa Usambazaji](../chapter-04-infrastructure/deployment-guide.md) - Mtiririko kamili wa CI/CD
-- [Nyaraka za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Usanidi wa pipeline
+- [Mwongozo wa Uwekaji](../chapter-04-infrastructure/deployment-guide.md) - Mitiririko kamili ya CI/CD
+- [Hati za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Usanidi wa bomba la uchakataji
 
 ### 3. Mbinu Bora za Uzalishaji
-- [Mwongozo wa Usambazaji](../chapter-04-infrastructure/deployment-guide.md) - Usalama, utendaji, na usimamizi
+- [Mwongozo wa Uwekaji](../chapter-04-infrastructure/deployment-guide.md) - Usalama, utendaji na ufuatiliaji
 
 ### 4. Chunguza Violezo Zaidi
 ```bash
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Rasilimali Zaidi
+## Rasilimali za Ziada
 
-### Vifaa vya Kujifunza
-- [Nyaraka za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Kituo cha Mimarishaji wa Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Mfumo Bora wa Azure](https://learn.microsoft.com/en-us/azure/well-architected/)
+### Nyenzo za Kujifunzia
+- [Hati za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Kituo cha Usanifu wa Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Mfumo wa Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Jamii & Msaada
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Jumuiya ya Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+### Jumuiya na Usaidizi
+- [GitHub ya Azure Developer CLI](https://github.com/Azure/azure-dev)
+- [Jumuiya ya Wasanidi wa Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Violezo & Mifano
+### Violezo na Mifano
 - [Matunzio Rasmi ya Violezo](https://azure.github.io/awesome-azd/)
-- [Machango ya Violezo vya Jamii](https://github.com/Azure/awesome-azd)
-- [Chanzo cha Kiolezo cha Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Michango ya Violezo kutoka kwa Jumuiya](https://github.com/Azure/awesome-azd)
+- [Chanzo cha Kiolezo cha Orodha ya Mambo ya Kufanya](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Hongera kwa kumaliza mradi wako wa kwanza wa azd!** Sasa uko tayari kujenga na kusambaza programu za kushangaza kwenye Azure kwa kujiamini.
+**Hongera kwa kukamilisha mradi wako wa kwanza wa azd!** Sasa uko tayari kujenga na kuweka programu bora kwenye Azure kwa kujiamini.
 
 ---
 
-**UshNavigation wa Sura:**
-- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waanzilishi](../../README.md)
-- **📖 Sura ya Sasa**: Sura 1 - Msingi & Mwanzo wa Haraka
-- **⬅️ Iliyopita**: [Usanidi & Ufungaji](installation.md)
-- **➡️ Ifuatayo**: [Leta Programu Yako](bring-your-own-app.md)
-- **🚀 Sura Ifuatayo**: [Sura 2: Uendelezaji wa AI-Kwanza](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Urambazaji wa Sura:**
+- **📚 Mwanzo wa Kozi**: [AZD kwa Wanaoanza](../../README.md)
+- **📖 Sura ya Sasa**: Sura ya 1 - Misingi na Mwanzo wa Haraka
+- **⬅️ Iliyotangulia**: [Usakinishaji na Usanidi](installation.md)
+- **➡️ Inayofuata**: [Leta Programu Yako Mwenyewe](bring-your-own-app.md)
+- **🚀 Sura Inayofuata**: [Sura ya 2: Uendelezaji Unaoanza na AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

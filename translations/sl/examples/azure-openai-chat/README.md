@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — Lokalni CLI in infrastruktura AZD
+# Brezgeselski klepet Azure OpenAI
 
-**Raven:** Vmesni · **Čas:** 35–60 minut vključno z nastavitvijo
+Ta vmesni primer ustvari **namenski račun Microsoft Foundry, projekt
+in uvedbo modela**, nato pa v vašem računalniku zažene vmesnik ukazne vrstice za klepet v Pythonu. Uporablja
+prijavo z Microsoft Entra in OpenAI **v1 Responses API**. Ne potrebujete ključa API-ja, gesla,
+skrivnosti v Key Vaultu ali gostovane aplikacije za klepet.
 
-Ta primer zagotovi **Azure OpenAI vir in Key Vault**, nato pa zažene interaktivni
-Python chat ukazni vmesnik **na vašem računalniku**. Ne gosti spletne aplikacije
-ali Container App. Privzeti model je `gpt-4.1`, različica `2025-04-14`, z
-zmogljivostjo nameščanja `GlobalStandard` 20. Pred zagonom preverite trenutno razpoložljivost in kvoto
-za izbrano regijo; datumi življenjskega cikla modela se lahko spremenijo.
+Privzeto je `gpt-6.1-sol`, različica `2026-09-29`, `GlobalStandard`, zmogljivost 10.
+Katalog modelov Azure je to različico navajal kot `GenerallyAvailable` v regiji East US 2
+10. decembra 2026. Razpoložljivost in kvote so odvisne od vaše naročnine. Preverite
+trenutni katalog in [smernice glede življenjskega cikla modela](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+pred uvedbo; ne izberite zastarelih ali umaknjenih različic.
 
-## Cilji učenja
+## Kaj se boste naučili
 
-- Namestitev infrastrukturnega modela s Bicep in azd.
-- Pridobitev API ključa iz Key Vault brez dajatev v izhodih nameščanja.
-- Pošiljanje zahtevkov za Chat Completions in vzdrževanje zgodovine pogovora.
-- Razumevanje štetja tokenov in omejitev stroškovnih ocen.
+- Vzpostavite izoliran projekt Foundry in model z azd/Bicep.
+- Prijavljeni identiteti dodelite `Cognitive Services OpenAI User` dostop.
+- Uporabite samodejno osveževanje žetonov, ne da bi poverilnice shranjevali v aplikaciji.
+- Zgodovino pogovorov hranite lokalno, porabo pa interpretirajte, ne da bi si izmišljali stroške.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-V tem primeru ni integracije z upravljano identiteto med izvajanjem, failover več regij,
-lastnega omejevalnika hitrosti, pretočnega načina ali gostovane obdelave. OpenAI SDK
-izvede do dva ponovna poskusa za ponovljive napake; CLI poroča o preostalih napakah.
 
 ## Predpogoji
 
-- Trenutna stabilna različica [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (objavljena izdaja ob času pregleda: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (priporočen 3.11) in virtualno okolje.
-- Azure naročnina z dovoljenjem za ustvarjanje storitev Cognitive Services in Key Vault
-  virov, nameščanje modelov in branje skrivnosti zaklada.
-- Regijska razpoložljivost in `GlobalStandard` kvota za `gpt-4.1`. Zahteve za dostop
-  so odvisne od naročnine in funkcije; ni zagotovljenega časovnega okvira za odobritev.
+Uporabite trenutno stabilno različico [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(preverjeno pri izdaji: **1.40.2**), Azure CLI in Python **3.11+**. Račun, ki izvaja
+uvajanje, mora imeti dovoljenje za ustvarjanje virov Foundry, uvedb modelov in
+dodelitev vlog. Sklepanje uporablja prijavljeno identiteto, ne pa zgolj dovoljenj za upravljanje virov
+samih.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-To so ločene prijavne seje. Pred zagonom spodnjih ukazov izberite isto naročnino v obeh
-orodjih.
+Izberite predvideno naročnino za vsako orodje. Ne kopirajte žetonov ali podatkov o računu
+v izvorno kodo, posnetke zaslona, poročila o težavah ali opise PR-jev.
 
-## Hiter začetek (Bash)
+## Zagotovite in zaženite
 
-Zaženite iz korena repozitorija:
+V korenu repozitorija inicializirajte okolje vzorca:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Izberite podprt regijo. Zagotavljanje ustvari skupino virov, OpenAI račun,
-namestitev modela, Key Vault ter `openai-endpoint`/`openai-api-key` skrivnosti.
-Ni **storitev za nameščanje** v `azure.yaml`.
+Pred sprejetjem preglejte spremembe virov in dodelitev vlog. Ni
+aplikacijskih storitev v `azure.yaml`; `azd provision` ustvari infrastrukturo.
+Projekt se imenuje `chat-learning` v novo ustvarjenem računu.
 
-Naložite izhode, ki niso skrivni, in pridobite skrivnost v vašo trenutno lupino:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-V PowerShellu aktivirajte z `.\.venv\Scripts\Activate.ps1` in dodelite spremenljivke okolja
-z `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(in podobno za model). API ključ pridobite z uporabo
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Najprej nastavite `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME`.
+**PowerShell:**
 
-Ne tiskajte, ne posredujte in ne prilepite API ključa v poročila o napakah. CLI prebere
-spremenljivke okolja procesa; **ne** pridobi skrivnosti iz Key Vault ali naloži `.env` datotek.
-`config.py` preveri končno točko, omejitev žetona in temperaturo ob zagonu.
-
-Pričakovani izhod (vsebina in uporaba se razlikujeta):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Ukazi: `stats` prikazuje vsote, `clear` izbriše zgodovino pogovora, in
-`quit`/`exit` konča sejo. Ni `--stream`, `--show-tokens`, `tokens`,
-ali `cost` ukazov.
+Pričakovano: prikažeta se ime modela in omejitev žetonov, nato pa `You:`. Zahtevajte
+kratko pozdravno sporočilo. Uspešen odgovor vključuje besedilo in neničelno število žetonov.
+SDK uporablja `DefaultAzureCredential` in samodejno osvežuje žetone.
+Preverjanje pristnosti z lokalnim ključem je v računu onemogočeno.
 
-## Preverite namestitev
+Ukazi: `stats`, `clear`, in `quit`/`exit`. `clear` odstrani zgodovino pogovora
+vendar ohrani skupne podatke o uporabi seje. Zahteve določajo `store=False`; aplikacija
+svojo zgodovino hrani samo v pomnilniku. To ne zagotavlja, da na strani storitve ni
+beleženja ali hranjenja podatkov: preglejte pravilnike storitve o ravnanju s podatki.
 
-Po nalaganju zgornjih spremenljivk lupine:
+## Konfiguracija in stroški
+
+| Spremenljivka med izvajanjem | Pomen |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | Obvezna končna točka vira HTTPS, brez poti API |
+| `AZURE_OPENAI_MODEL` | Ime uvedbe; privzeto `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Proračun izhodnih žetonov, vključno z razmišljanjem; privzeto 4096, razpon 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | Izbirna cena v USD na 1.000 vhodnih žetonov |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | Izbirna cena v USD na 1.000 izhodnih žetonov |
+
+Nastavite **obe** ceni ali pa nobene. Brez njiju CLI prikaže `not configured`,
+ne pa zavajajoče ocene v višini nič dolarjev. Cen se nikoli ne sklepa na podlagi imena uvedbe.
+Konfigurirane ocene ne upoštevajo popustov za predpomnjene vhode, SKU/regije
+razlik, ponovnih poskusov ali davkov; preverite [trenutne cene](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+Če želite izbrati drug trenutno razpoložljiv model, spremenite `openAIModelName`, `openAIModelVersion`,
+in `openAICapacity` v `infra/main.bicep`, preverite življenjski cikel kataloga/SKU/kvoto in
+znova omogočite. Spremenljivka modela med izvajanjem izbere samo obstoječo uvedbo.
+Vzorec namenoma izpušča temperaturo, ki je ne podpira vsak
+model za sklepanje. Uporablja `max_output_tokens` namesto zastarelega `max_tokens`.
+
+## Preverite in odpravite težave
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Uspeh: API vrne HTTP 200 z `choices[0].message.content` in `usage`;
-trezor navaja `openai-api-key` in `openai-endpoint`. Samo uspešna ARM namestitev
-ne preveri sklepanja.
+To so simulirani regresijski testi, ne dokaz delovanja sklepanja v oblaku. Preverite delovanje sklepanja v živo
+tako, da po vzpostavitvi okolja zaženete CLI. Kontekst preizkusite tako, da ga prosite, naj si zapomni
+`cedar`, nato pa vprašate, katero besedo ste navedli. Natančno besedilo odgovora modela se lahko razlikuje.
 
-## Datoteke in konfiguracija
+- **403:** preverite prijavljenega najemnika in `Cognitive Services OpenAI User` vlogo;
+  uveljavitev novih dodelitev vlog lahko traja več minut.
+- **404:** preverite končno točko, ime uvedbe, stanje modela in izbrano okolje.
+- **429:** počakajte in preverite regionalno kvoto. Neuspešne poteze niso shranjene v lokalno zgodovino.
+- **Nepopoln odgovor:** povečajte proračun izhodnih žetonov ali preverite filtre vsebine.
+- **Dolg pogovor:** uporabite `clear`; vzorec ne skrajša konteksta.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Javni končni priključki so omogočeni za učenje. Preden zgradite gostovano storitev, dodajte avtentikacijo aplikacije in omrežne
+kontrole, vrednotenje, spremljanje in trajno shranjevanje.
+Ta projekt ne uvaja agentov, samodejnega preklopa ob odpovedi ali utrjevanja za produkcijsko okolje.
 
-Za spremembo zagotovljenega modela/različice/zmogljivosti uredite privzete nastavitve v
-Zaženite `infra/main.bicep` in `azd provision`. Nastavitev `AZURE_OPENAI_MODEL` v vaši
-lupini le izbere **obstoječe ime namestitve**; ne namesti drugega modela.
+## Čiščenje
 
-| Spremenljivka okolja | Privzeta / vir |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Obvezno; izhod azd brez skrivnosti |
-| `AZURE_OPENAI_API_KEY` | Obvezno; pridobljeno iz Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; ime namestitve v Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (veljavnost preverjanja 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0,7 (območje 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0,002 USD; ilustrativna cena vnosa brez predpomnjenja |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0,008 USD; ilustrativna cena izhoda |
-
-## Stroški in varnostne omejitve
-
-Prikaz stroškov je **ocena**, ne zaračunavanje Azure. Pomnoži uporabo API tokena
-z nastavitvami cen in ne upošteva popustov za predpomnjene vnose,
-regionalnih/SKU razlik, davkov, sprememb cen ali neuspelih/ponovljenih klicev.
-Prepišite **obe stopnji**, ko uporabljate drug model ali SKU, in preverite trenutne
-[cene Azure OpenAI](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-Za ilustracijo, 100 zahtevkov z uporabo 500 nepredpomnjenih vhodnih in 200 izhodnih tokenov vsak
-stane pri privzetih stopnjah `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Operacije/shranjevanje Key Vault povzročajo ločene stroške. Ni fiksne mesečne pristojbine 50 $ 
-za ta lokalni CLI in v predlogi ni gostovanega računalništva.
-
-Vault uporablja dostopno politiko za namestitvenega principal-a; ni RBAC ali
-primer aplikacije z upravljano identiteto. Javni končni točki in avtentikacija s ključem API
-se uporabljajo za učenje. Omejite dovoljenja in dodajte ustrezne identitetne/mrežne
-kontrole, preden jih prilagodite za produkcijo.
-
-## Praktične vaje
-
-### 1. Preverite kontekst in ga ponastavite
-
-**Začetek:** zagon CLI. **Cilj:** opazovati zgodovino.
-Recite „Zapomni si besedo cedar,“ nato vprašajte „Katero besedo sem vas prosil, da si zapomnite?“
-Zaženite `stats`; dva uspešna odziva naj štejeta kot dva izmenjana sporočila.
-Zaženite `clear` in `stats`; izmenjana sporočila naj bodo nič (skupni žetoni ostanejo).
-Natančna besedna izbira modela ni deterministična.
-
-### 2. Spremenite omejitev odgovora
-
-**Začetek:** zapustite CLI, obdržite isti shell.
-Zaženite `export AZURE_OPENAI_MAX_TOKENS=100`, znova zaženite `python src/chat.py` in zahtevajte
-kratek opis azd. Preverite, da pasica prikazuje 100.
-Obnovite z `unset AZURE_OPENAI_MAX_TOKENS`. Manjša omejitev odgovora ne
-zmanjša že poslanih zgodovinskih žetonov.
-
-### Pogoste težave
-
-- **Manjkajoče okoljske spremenljivke:** provisioning ne izvaža vrednosti shell-a;
-  ponovite korake izvoza. Nov terminal jih ponovno potrebuje.
-- **403 pri branju Key Vault:** preverite naročnino/prijavo Azure CLI in glavno
-  osebo v dostopni politiki ključavnice. Spremembe politike se lahko izvajajo nekaj časa.
-- **404 inferenca:** preverite ime namestitve, končno točko in stanje namestitve.
-- **429 inferenca:** počakajte na ponastavitev omejitev hitrosti; preverite regionalno kvoto modela.
-  CLI odstrani neuspešne odzive iz zgodovine, zato ponovni poskus ne doda podvojenih.
-- **Dolžina konteksta:** vzorec ne skrajša dolgih pogovorov; uporabite `clear`.
-- **Model ni na voljo/upokojen:** preverite trenutno razpoložljivost modela in posodobite
-  model/različico/SKU skupaj; različica API-ja in različica modela sta drugačni nastavitvi.
-
-## Čiščenje in naslednji koraki
+V tem vzorčnem imeniku pred potrditvijo preglejte natančne vire:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Retencija Key Vault soft-delete je sedem dni; čiščenje zahteva ločena dovoljenja.
-Ni obveznega testnega kompleta; ne izvajajte neobstoječega ukaza `pytest tests/`.
-Pred razširitvijo kode dodajte simulirane API teste.
+**Selitev:** starejše revizije so ustvarile račun OpenAI, ki temelji na ključu API, in Key
+Vault. Ta revizija ustvari drugačen račun brez gesla/topologijo projekta.
+Uporabite **novo okolje**, nato ločeno preglejte in odstranite morebitno staro okolje;
+postopna ponovna uvedba ne izbriše samodejno skrivnosti starega trezorja/skrivnosti.
 
-[Primeri vsebnikov](../../../../examples/container-app) · [Načrt arhitekture trgovine na drobno](../retail-scenario.md) ·
-[Domača stran tečaja](../../README.md) · [Prijava težave](https://github.com/microsoft/AZD-for-beginners/issues)
+[API v1 in avtentikacija](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Kazalo primerov](../README.md) · [Domača stran tečaja](../../README.md)
 
 ---
 

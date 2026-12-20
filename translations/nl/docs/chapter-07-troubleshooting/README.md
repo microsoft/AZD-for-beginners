@@ -1,38 +1,41 @@
-# Hoofdstuk 7: Problemen oplossen & Debuggen
+# Hoofdstuk 7: Problemen oplossen en debuggen
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 1-1.5 uur | **⭐ Complexiteit**: Gemiddeld
+**📚 Cursus**: [AZD For Beginners](../../README.md) | **⏱Duur**: 1-1,5 uur | **⭐ Complexiteit**: Gemiddeld
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk helpt je bij het diagnosticeren en oplossen van veelvoorkomende problemen bij het werken met Azure Developer CLI. Van implementatiefouten tot AI-specifieke problemen.
+In dit hoofdstuk leer je veelvoorkomende problemen met Azure Developer CLI vaststellen en oplossen. Van mislukte implementaties tot problemen die specifiek zijn voor AI.
 
-> Commandoregelinstructies gecontroleerd aan de hand van de vrijgegeven `azd 1.37.2` referentie. Cloud-implementaties zijn niet uitgevoerd. Vervang voorbeeldresource-namen en ID's voordat je commando's gebruikt.
+> **Reikwijdte van de controle:** De opdrachtinstructies in dit hoofdstuk zijn gecontroleerd aan de hand van `azd 1.37.2`
+> in november. De afzonderlijke [validatie van het voorbeeld in december](../../examples/VALIDATION.md)
+> gebruikt `azd 1.40.2` en legt daadwerkelijke servicefouten en beperkingen vast.
+> Vervang voorbeeldnamen en -ID's van resources; publiceer nooit onbewerkte privédiagnostische gegevens.
 
 ## Leerdoelen
 
-Door dit hoofdstuk te voltooien, zul je:
-- Veelvoorkomende AZD-implementatiefouten diagnosticeren
-- Authenticatie- en machtigingsproblemen debuggen
-- Connectiviteitsproblemen van AI-services oplossen
-- Azure Portal en CLI gebruiken voor probleemoplossing
+Na het voltooien van dit hoofdstuk kun je:
+- Veelvoorkomende AZD-implementatiefouten vaststellen
+- Problemen met verificatie en machtigingen opsporen
+- Problemen met de connectiviteit van AI-services oplossen
+- Azure Portal en CLI gebruiken om problemen op te lossen
 
 ---
 
 ## 📚 Lessen
 
-| # | Les | Beschrijving | Tijd |
+| # | Les | Beschrijving | Duur |
 |---|--------|-------------|------|
-| 1 | [Veelvoorkomende Problemen](common-issues.md) | Vaak voorkomende problemen | 30 min |
-| 2 | [Debugging Gids](debugging.md) | Stapsgewijze debugstrategieën | 45 min |
-| 3 | [AI Probleemoplossing](ai-troubleshooting.md) | AI-specifieke problemen | 30 min |
+| 1 | [Veelvoorkomende problemen](common-issues.md) | Veelvoorkomende problemen | 30 min |
+| 2 | [Handleiding voor debuggen](debugging.md) | Stapsgewijze strategieën voor debuggen | 45 min |
+| 3 | [Problemen met AI oplossen](ai-troubleshooting.md) | Problemen die specifiek zijn voor AI | 30 min |
 
 ---
 
-## 🚨 Snelle Oplossingen
+## 🚨 Snelle oplossingen
 
-### Authenticatieproblemen
+### Problemen met verificatie
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Implementatiefouten
+### Mislukte inrichting
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Resource-conflicten
-Controleer eerst de bestaande resource en implementatiefouten. Verwijder geen gedeelde of productieomgeving om een naamconflict op te lossen. Voor een **nieuwe wegwerpomgeving**, gebruik een unieke naam:
+### Conflicten met resources
+Controleer eerst de bestaande resource en implementatiefouten. Verwijder geen gedeelde of productieomgeving om een naamconflict op te lossen. Voor een **nieuwe wegwerpomgeving**, gebruik je een unieke naam:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Quota Overschreden
+### Quotalimiet overschreden
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Wijziging van `AZURE_LOCATION` verplaatst geen bestaande resources en kan locatieconflicten veroorzaken bij herimplementatie.
+Het wijzigen van `AZURE_LOCATION` verplaatst bestaande resources niet en kan bij een nieuwe implementatie locatieconflicten veroorzaken.
 
 ---
 
-## 📋 Foutcode Referentie
+## 📋 Naslag voor foutcodes
 
 | Fout | Oorzaak | Oplossing |
-|-------|---------|----------|
-| `AuthenticationError` | Niet ingelogd | `azd auth login` |
-| `ResourceNotFound` | Ontbrekende resource | Controleer resourcenamen |
-| `QuotaExceeded` | Abonnementsbeperkingen | Vraag quota-verhoging aan |
+|-------|-------|----------|
+| `AuthenticationError` | Niet aangemeld | `azd auth login` |
+| `ResourceNotFound` | Resource ontbreekt | Controleer de resourcenamen |
+| `QuotaExceeded` | Abonnementsbeperkingen | Vraag een quotaverhoging aan |
 | `InvalidTemplate` | Bicep-syntaxisfout | `az bicep build` |
-| `Conflict` | Resource bestaat al | Gebruik nieuwe naam of verwijder |
-| `Forbidden` | Onvoldoende rechten | Controleer RBAC-rollen |
+| `Conflict` | Resource bestaat al | Gebruik een nieuwe naam of verwijder de resource |
+| `Forbidden` | Onvoldoende machtigingen | Controleer de RBAC-rollen |
 
 ---
 
-## 🔄 Resetten en Herstel
+## 🔄 Opnieuw instellen en herstellen
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-De harde reset verwijdert gegevens en kan endpoints veranderen. Maak eerst een back-up en bekijk de interactieve verwijderingsprompt. `--force --purge` is alleen geschikt voor wegwerpomgevingen wanneer onomkeerbare verwijdering is bedoeld.
+Bij een volledige reset worden gegevens verwijderd en kunnen eindpunten veranderen. Maak eerst een back-up en controleer de interactieve verwijderingsprompts. `--force --purge` is alleen geschikt voor wegwer omgevingen waarin onomkeerbare verwijdering de bedoeling is.
 
 ---
 
@@ -101,16 +104,16 @@ De harde reset verwijdert gegevens en kan endpoints veranderen. Maak eerst een b
 
 | Richting | Hoofdstuk |
 |-----------|---------|
-| **Vorige** | [Hoofdstuk 6: Pre-Implementatie](../chapter-06-pre-deployment/README.md) |
+| **Vorige** | [Hoofdstuk 6: Voor de implementatie](../chapter-06-pre-deployment/README.md) |
 | **Volgende** | [Hoofdstuk 8: Productie](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Gerelateerde Middelen
+## 📖 Gerelateerde informatiebronnen
 
-- [Pre-Implementatie Controles](../chapter-06-pre-deployment/preflight-checks.md)
-- [Configuratie Gids](../chapter-03-configuration/configuration.md)
-- [AZD GitHub Issues](https://github.com/Azure/azure-dev/issues)
+- [Controles vóór de implementatie](../chapter-06-pre-deployment/preflight-checks.md)
+- [Configuratiehandleiding](../chapter-03-configuration/configuration.md)
+- [AZD GitHub-problemen](https://github.com/Azure/azure-dev/issues)
 
 ---
 

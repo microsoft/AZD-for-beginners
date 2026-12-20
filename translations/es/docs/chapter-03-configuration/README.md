@@ -1,22 +1,24 @@
-# Capítulo 3: Configuración y Autenticación
+# Capítulo 3: Configuración y autenticación
 
-**📚 Curso**: [AZD para Principiantes](../../README.md) | **⏱️ Duración**: 90-150 minutos incluyendo práctica de integración | **⭐ Complejidad**: Intermedio
+**📚 Curso**: [AZD For Beginners](../../README.md) | **⏱️ Duración**: 90-150 minutos, incluida la práctica de integración | **⭐ Complejidad**: Intermedio
 
 ---
 
 ## Descripción general
 
-Este capítulo cubre la configuración del entorno, patrones de autenticación y mejores prácticas de seguridad para despliegues con Azure Developer CLI.
+Este capítulo abarca la configuración del entorno, los patrones de autenticación y las prácticas recomendadas de seguridad para las implementaciones con Azure Developer CLI.
 
-> Objetivo de revisión de comandos y configuración: `azd 1.37.2` (noviembre de 2026). No se realizó aprovisionamiento en vivo de Azure durante la revisión.
+> **Alcance de la revisión:** Los comandos del capítulo se revisaron con respecto a `azd 1.37.2` en noviembre.
+> La validación independiente de [la validación de ejemplo de diciembre](../../examples/VALIDATION.md) usa
+> `azd 1.40.2` e incluye algunas comprobaciones seleccionadas en Azure en vivo, no todos los fragmentos de las lecciones.
 
 ## Objetivos de aprendizaje
 
-Al completar este capítulo, usted:
-- Dominará la jerarquía de configuración de AZD
-- Gestionará múltiples entornos (dev, staging, prod)
-- Implementará autenticación segura con identidades administradas
-- Configurará ajustes específicos por entorno
+Al completar este capítulo, podrás:
+- Dominar la jerarquía de configuración de AZD
+- Administrar varios entornos (desarrollo, preparación, producción)
+- Implementar autenticación segura con identidades administradas
+- Configurar ajustes específicos del entorno
 
 ---
 
@@ -24,14 +26,14 @@ Al completar este capítulo, usted:
 
 | # | Lección | Descripción | Tiempo |
 |---|--------|-------------|------|
-| 1 | [Guía de Configuración](configuration.md) | Configuración y gestión del entorno | 30 min |
-| 2 | [Autenticación y Seguridad](authsecurity.md) | Patrones de identidad administrada y RBAC | 30 min |
+| 1 | [Guía de configuración](configuration.md) | Configuración y administración del entorno | 30 min |
+| 2 | [Autenticación y seguridad](authsecurity.md) | Patrones de identidad administrada y RBAC | 30 min |
 
 ---
 
-## 🚀 Inicio Rápido
+## 🚀 Inicio rápido
 
-Ejecute desde la raíz de una **aplicación azd ya inicializada**, no desde el repositorio del curso. Use nombres de entorno no usados si ya existen.
+Ejecuta desde la raíz de una aplicación de **azd ya inicializada**, no desde el repositorio del curso. Usa nombres de entorno que no estén en uso si estos ya existen.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` es ilustrativo: afecta la infraestructura solo si su plantilla lo consume explícitamente. Los valores ordinarios `azd env set` se guardan localmente en texto plano; no son almacenamiento seguro de secretos.
+`SKU_NAME` es ilustrativo: solo afecta a la infraestructura si tu plantilla lo utiliza explícitamente. Los valores normales de `azd env set` se guardan localmente en texto sin cifrar; no son un almacenamiento seguro de secretos.
 
 ---
 
-## 🔧 Jerarquía de Configuración
+## 🔧 Jerarquía de configuración
 
-Mantenga tres superficies de configuración separadas: preferencias globales (`azd config`), estructura del proyecto (`azure.yaml`) y valores por entorno (`azd env`). Las banderas solo sobrescriben los ajustes que realmente soportan; no hay una superposición universal de variables de entorno arbitrarias sobre `azure.yaml` o Bicep.
+Mantén separadas estas tres superficies de configuración: las preferencias globales (`azd config`), la estructura del proyecto (`azure.yaml`), y los valores específicos de cada entorno (`azd env`). Las marcas solo anulan los ajustes que admiten; no existe una superposición universal de variables de entorno arbitrarias sobre `azure.yaml` o Bicep.
 
 ---
 
-## 🔐 Mejores Prácticas de Seguridad
+## 🔐 Prácticas recomendadas de seguridad
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,15 +88,15 @@ az login
 
 | Dirección | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 2: Desarrollo de IA](../chapter-02-ai-development/README.md) |
+| **Anterior** | [Capítulo 2: Desarrollo con IA](../chapter-02-ai-development/README.md) |
 | **Siguiente** | [Capítulo 4: Infraestructura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Verificaciones Previas al Despliegue](../chapter-06-pre-deployment/README.md)
-- [Resolución de Problemas](../chapter-07-troubleshooting/common-issues.md)
+- [Comprobaciones previas a la implementación](../chapter-06-pre-deployment/README.md)
+- [Solución de problemas](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

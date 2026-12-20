@@ -1,21 +1,27 @@
-# Azure Developer CLI ਨਾਲ AI ਮਾਡਲ ਤੈਨਾਤ ਕਰਨਾ
+# Azure Developer CLI ਨਾਲ AI ਮਾਡਲ ਡਿਪਲੌਇ ਕਰਨਾ
 
-**ਅਧਿਆਇ ਨੈਵੀਗੇਸ਼ਨ:**
-- **📚 ਕੋਰਸ ਮੁੱਖ-ਪੰਨਾ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../../README.md)
+**ਅਧਿਆਇ ਨੇਵੀਗੇਸ਼ਨ:**
+- **📚 ਕੋਰਸ ਮੁੱਖ ਪੰਨਾ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../../README.md)
 - **📖 ਮੌਜੂਦਾ ਅਧਿਆਇ**: ਅਧਿਆਇ 2 - AI-ਪਹਿਲਾਂ ਵਿਕਾਸ
 - **⬅️ ਪਿਛਲਾ**: [AI ਏਜੰਟ](agents.md)
-- **➡️ ਅੱਗੇ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](ai-workshop-lab.md)
+- **➡️ ਅਗਲਾ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](ai-workshop-lab.md)
 - **🚀 ਅਗਲਾ ਅਧਿਆਇ**: [ਅਧਿਆਇ 3: ਸੰਰਚਨਾ](../chapter-03-configuration/configuration.md)
 
-ਇਹ ਗਾਈਡ AZD ਟੈਂਪਲੇਟਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ AI ਮਾਡਲ ਤੈਨਾਤ ਕਰਨ ਲਈ ਵਿਸਤ੍ਰਿਤ ਹਦਾਇਤਾਂ ਦਿੰਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਮਾਡਲ ਚੁਣਨ ਤੋਂ ਲੈ ਕੇ ਉਤਪਾਦਨ ਤੈਨਾਤੀ ਦੇ ਤਰੀਕਿਆਂ ਤੱਕ ਸਭ ਕੁਝ ਸ਼ਾਮਲ ਹੈ।
+ਇਹ ਗਾਈਡ AZD ਟੈਂਪਲੇਟਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ AI ਮਾਡਲ ਡਿਪਲੌਇ ਕਰਨ ਲਈ ਵਿਸਤ੍ਰਿਤ ਹਦਾਇਤਾਂ ਦਿੰਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਮਾਡਲ ਚੁਣਨ ਤੋਂ ਲੈ ਕੇ ਉਤਪਾਦਨ ਡਿਪਲੌਇਮੈਂਟ ਦੇ ਤਰੀਕਿਆਂ ਤੱਕ ਸਭ ਕੁਝ ਸ਼ਾਮਲ ਹੈ।
 
-> **ਰੀਲੀਜ਼ ਸਮੀਖਿਆ (2026-11-04):** ਸੰਬੰਧਿਤ CLI ਤਬਦੀਲੀਆਂ ਦੀ ਸਮੀਖਿਆ ਇਸ ਦੇ ਮੁਕਾਬਲੇ ਕੀਤੀ ਗਈ `azd` `1.37.2`; ਮਾਡਲਾਂ ਦੀ ਉਪਲਬਧਤਾ, ਵਰਜਨ ਅਤੇ ਕੋਟਾ ਖੇਤਰ ਅਤੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਮੁਤਾਬਕ ਵੱਖਰੇ ਹੁੰਦੇ ਹਨ। `azd deploy --timeout <seconds>` ਸੇਵਾ ਤੈਨਾਤੀ ਦੀ ਮਿਆਦ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ, ਏਜੰਟ ਦੇ ਸਰਗਰਮ ਹੋਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। ਵੇਖੋ [ਮੌਜੂਦਾ ਰੀਲੀਜ਼ ਨੋਟਸ ਅਤੇ AI ਮਾਈਗ੍ਰੇਸ਼ਨ ਮਾਰਗਦਰਸ਼ਨ](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **ਰੀਲੀਜ਼ ਸਮੀਖਿਆ (2026-11-04):** ਸੰਬੰਧਿਤ CLI ਤਬਦੀਲੀਆਂ ਦੀ ਸਮੀਖਿਆ `azd` `1.37.2`ਦੇ ਮੁਤਾਬਕ ਕੀਤੀ ਗਈ; ਮਾਡਲ ਦੀ ਉਪਲਬਧਤਾ, ਵਰਜਨ ਅਤੇ ਕੋਟਾ ਖੇਤਰ ਅਤੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੇ ਹਨ। `azd deploy --timeout <seconds>` ਸੇਵਾ ਡਿਪਲੌਇਮੈਂਟ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ, ਏਜੰਟ ਦੇ ਸਰਗਰਮ ਹੋਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ। ਵੇਖੋ [ਮੌਜੂਦਾ ਰੀਲੀਜ਼ ਨੋਟਸ ਅਤੇ AI ਮਾਈਗ੍ਰੇਸ਼ਨ ਮਾਰਗਦਰਸ਼ਨ](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **ਮਾਡਲ ਰਿਫ੍ਰੈਸ਼ (2026-12-10):** ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਉਦਾਹਰਨਾਂ ਕੈਟਾਲੌਗ ਦੁਆਰਾ ਤਸਦੀਕ ਕੀਤੇ GA ਮਾਡਲ ਵਰਤਦੀਆਂ ਹਨ,
+> ਨਾ ਕਿ ਹੁਣ `Legacy`ਲੇਬਲ ਕੀਤੇ GPT-4.1 ਵਰਜਨਾਂ। ਜੀਵਨ-ਚੱਕਰ ਦੀ ਜਾਂਚ ਕਰੋ **ਅਤੇ** SKU/ਤੋਂ ਪਹਿਲਾਂ ਕੋਟਾ
+> ਹਰੇਕ ਡਿਪਲੌਇਮੈਂਟ; ਪੁਰਾਣੇ, ਬੰਦ ਕੀਤੇ ਅਤੇ ਰਿਟਾਇਰ ਕੀਤੇ ਵਰਜਨ ਸ਼ਾਮਲ ਨਾ ਕਰੋ। ਪਾਸਵਰਡ-ਰਹਿਤ ਪੂਰੇ ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਮੌਜੂਦਾ v1 ਕਲਾਇੰਟ ਲਈ, ਵਰਤੋ
+> ਨਮੂਨਾ ਸਥਾਨਕ ਚੈਟ
+> [ਸਥਾਨਕ ਚੈਟ ਨਮੂਨਾ](../../examples/azure-openai-chat/README.md).
 
 ## ਵਿਸ਼ਾ-ਸੂਚੀ
 
 - [ਮਾਡਲ ਚੋਣ ਰਣਨੀਤੀ](#model-selection-strategy)
 - [AI ਮਾਡਲਾਂ ਲਈ AZD ਸੰਰਚਨਾ](#azd-configuration-for-ai-models)
-- [ਤੈਨਾਤੀ ਦੇ ਤਰੀਕੇ](#deployment-patterns)
+- [ਡਿਪਲੌਇਮੈਂਟ ਦੇ ਤਰੀਕੇ](#deployment-patterns)
 - [ਮਾਡਲ ਪ੍ਰਬੰਧਨ](#model-management)
 - [ਉਤਪਾਦਨ ਸੰਬੰਧੀ ਵਿਚਾਰ](#production-considerations)
 - [ਨਿਗਰਾਨੀ ਅਤੇ ਅਵਲੋਕਨਯੋਗਤਾ](#monitoring-and-observability)
@@ -24,28 +30,35 @@
 
 ### Microsoft Foundry ਵਿੱਚ Azure OpenAI ਮਾਡਲ
 
-ਆਪਣੇ ਵਰਤੋਂ-ਮਾਮਲੇ ਲਈ ਸਹੀ ਮਾਡਲ ਚੁਣੋ:
+ਆਪਣੇ ਵਰਤੋਂ ਦੇ ਮਾਮਲੇ ਲਈ ਢੁਕਵਾਂ ਮਾਡਲ ਚੁਣੋ:
 
-Bicep ਵਿੱਚ ਮਾਡਲ ਤੈਨਾਤੀਆਂ ਘੋਸ਼ਿਤ ਕਰੋ (ਹੇਠਾਂ), ਮਨਮਾਨੀ `services.*.config.AZURE_OPENAI_MODELS` ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਨਹੀਂ। AZD ਅਜਿਹੀ ਸੈਟਿੰਗ ਨੂੰ ਮਾਡਲ ਸਰੋਤਾਂ ਦੀ ਸੂਚੀ ਵਜੋਂ ਨਹੀਂ ਸਮਝਦਾ। ਕਿਸੇ ਸੇਵਾ ਦਾ `project` ਐਪਲੀਕੇਸ਼ਨ ਸਰੋਤ ਕੋਡ ਵੱਲ ਸੰਕੇਤ ਕਰਦਾ ਹੈ, ਇਸ ਦੀ `infra/` ਡਾਇਰੈਕਟਰੀ ਵੱਲ ਨਹੀਂ।
+Bicep ਵਿੱਚ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟਾਂ ਘੋਸ਼ਿਤ ਕਰੋ (ਹੇਠਾਂ)ਦੀ ਥਾਂ ਮਨਮਾਨੀਆਂ `services.*.config.AZURE_OPENAI_MODELS` ਸੈਟਿੰਗਾਂ ਵਿੱਚ। AZD ਅਜਿਹੀ ਸੈਟਿੰਗ ਨੂੰ ਮਾਡਲ ਸਰੋਤਾਂ ਦੀ ਸੂਚੀ ਵਜੋਂ ਨਹੀਂ ਸਮਝਦਾ। ਕਿਸੇ ਸੇਵਾ ਦੀ `project` ਐਪਲੀਕੇਸ਼ਨ ਸਰੋਤ ਵੱਲ ਸੰਕੇਤ ਕਰਦੀ ਹੈ, ਇਸ ਦੀ `infra/` ਡਾਇਰੈਕਟਰੀ ਵੱਲ ਨਹੀਂ।
 
-ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ `gpt-4.1-mini` ਵਰਜਨ **`2025-04-14`** ਅਤੇ ਐਂਬੈਡਿੰਗ ਵਰਜਨ ਵਰਤੇ ਗਏ ਹਨ **`1`**. ਪ੍ਰੋਵਿਜ਼ਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਮਾਡਲ ਵਰਜਨ ਅਤੇ ਤੈਨਾਤੀ SKU ਤੁਹਾਡੇ ਟਾਰਗੇਟ ਖੇਤਰ/ਦੇ ਖਾਤੇ ਵਿੱਚ ਸਮਰਥਿਤ ਹਨ।
+ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਵਰਜਨ `gpt-5.4-mini` ਵਰਜਨ **`2026-03-17`**, `gpt-6.1-sol` ਵਰਜਨ
+**`2026-09-29`**, ਅਤੇ ਐਂਬੈਡਿੰਗ ਵਰਜਨ **`1`**. ਇਹ ਸਮੀਖਿਆ ਦੇ ਸਮੇਂ East US 2 ਵਿੱਚ
+`GenerallyAvailable` ਵਜੋਂ ਸੂਚੀਬੱਧ ਸਨ। ਹਰ ਸਹੀ ਮਾਡਲ ਵਰਜਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
+ਅਤੇ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਖੇਤਰ ਅਤੇ/ਖਾਤੇ ਵਿੱਚ ਡਿਪਲੌਇਮੈਂਟ SKU ਦੀ ਜਾਂਚ ਕਰੋ।
 
-### ਮਾਡਲ ਸਮਰੱਥਾ ਦੀ ਯੋਜਨਾ
+### ਮਾਡਲ ਸਮਰੱਥਾ ਯੋਜਨਾ
 
-| ਮਾਡਲ ਦੀ ਕਿਸਮ | ਵਰਤੋਂ-ਮਾਮਲਾ | ਟੋਕਨਾਂ ਦੀ ਅੰਦਾਜ਼ਨ ਮੰਗ | ਲਾਗਤ ਸੰਬੰਧੀ ਵਿਚਾਰ |
+| ਮਾਡਲ ਦੀ ਕਿਸਮ | ਵਰਤੋਂ ਦਾ ਮਾਮਲਾ | ਉਦਾਹਰਨ ਵਜੋਂ ਟੋਕਨ ਮੰਗ | ਲਾਗਤ ਸੰਬੰਧੀ ਵਿਚਾਰ |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | ਚੈਟ, ਸਵਾਲ-ਜਵਾਬ | 10,000-50,000 TPM | ਆਪਣੇ ਵਰਕਲੋਡ ਲਈ ਲਾਗਤ ਅਤੇ ਗੁਣਵੱਤਾ ਦਾ ਬੈਂਚਮਾਰਕ ਕਰੋ |
-| gpt-4.1 | ਗੁੰਝਲਦਾਰ ਕੰਮ | 20,000-100,000 TPM | ਟੋਕਨ ਲਾਗਤ ਦੇ ਮੁਕਾਬਲੇ ਗੁਣਵੱਤਾ ਵਿੱਚ ਵਾਧੇ ਦਾ ਮੁਲਾਂਕਣ ਕਰੋ |
-| text-embedding-3-large | ਖੋਜ, RAG | 30,000-120,000 TPM | ਡਾਟਾ ਭਰਨ ਦੇ ਨਾਲ-ਨਾਲ ਪੁੱਛਗਿੱਛ ਟ੍ਰੈਫਿਕ ਨੂੰ ਵੀ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ |
-| Whisper | ਬੋਲੀ ਤੋਂ ਲਿਖਤ | ਆਡੀਓ ਦੀ ਮਿਆਦ ਅਤੇ ਬੇਨਤੀ ਸੀਮਾਵਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਯੋਜਨਾ ਬਣਾਓ | ਲਿਖਤੀ-ਮਾਡਲ ਵਾਲਾ TPM ਸਮਰੱਥਾ ਫਾਰਮੂਲਾ ਨਾ ਵਰਤੋ |
+| gpt-5.4-mini | ਚੈਟ, ਸਵਾਲ-ਜਵਾਬ | 10,000-50,000 TPM | ਆਪਣੇ ਵਰਕਲੋਡ ਲਈ ਲਾਗਤ ਅਤੇ ਗੁਣਵੱਤਾ ਦੀ ਤੁਲਨਾ ਕਰੋ |
+| gpt-6.1-sol | ਗੁੰਝਲਦਾਰ ਕੰਮ | 20,000-100,000 TPM | ਟੋਕਨ ਲਾਗਤ ਦੇ ਮੁਕਾਬਲੇ ਗੁਣਵੱਤਾ ਵਿੱਚ ਸੁਧਾਰ ਦਾ ਮੁਲਾਂਕਣ ਕਰੋ |
+| text-embedding-3-large | ਖੋਜ, RAG | 30,000-120,000 TPM | ਡਾਟਾ ਇੰਜੈਸ਼ਨ ਅਤੇ ਪੁੱਛਗਿੱਛ ਟ੍ਰੈਫ਼ਿਕ ਦੋਵਾਂ ਨੂੰ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ |
+| Whisper | ਬੋਲੀ ਤੋਂ ਲਿਖਤ | ਆਡੀਓ ਦੀ ਮਿਆਦ ਅਤੇ ਬੇਨਤੀ ਸੀਮਾਵਾਂ ਦੇ ਆਧਾਰ ਉੱਤੇ ਯੋਜਨਾ ਬਣਾਓ | ਟੈਕਸਟ ਮਾਡਲ ਵਾਲਾ TPM ਸਮਰੱਥਾ ਫਾਰਮੂਲਾ ਨਾ ਵਰਤੋ |
 
-TPM ਦਾ ਅਰਥ ਹੈ ਟੋਕਨ ਪ੍ਰਤੀ ਮਿੰਟ। ਇਨ੍ਹਾਂ Standard ਲਿਖਤੀ ਤੈਨਾਤੀਆਂ ਲਈ, ARM `sku.capacity` ਨੂੰ **1,000-TPM ਇਕਾਈਆਂ**, ਨਾ ਕਿ ਵਿਅਕਤੀਗਤ TPM (ਸਮਰੱਥਾ `10` ਦਾ ਅਰਥ 10,000 TPM ਹੈ). RPM-ਤੋਂ-TPM ਅਨੁਪਾਤ ਮਾਡਲ/ਤੈਨਾਤੀ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਵੱਖਰੇ ਹੁੰਦੇ ਹਨ; ਦੋਵੇਂ ਸੀਮਾਵਾਂ ਦੀ ਪੁਸ਼ਟੀ [ਕੋਟਾ ਦਸਤਾਵੇਜ਼ਾਂ](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic)ਵਿੱਚ ਕਰੋ। ਇਹ ਰੇਂਜਾਂ ਸਿਰਫ਼ ਉਦਾਹਰਨਾਂ ਹਨ, ਸਮਰੱਥਾ ਨਿਰਧਾਰਤ ਕਰਨ ਦੀਆਂ ਸਿਫ਼ਾਰਸ਼ਾਂ ਨਹੀਂ।
+TPM ਦਾ ਅਰਥ ਹੈ ਟੋਕਨ ਪ੍ਰਤੀ ਮਿੰਟ। ARM `sku.capacity` ਵਰਤਦਾ ਹੈ **ਮਾਡਲ/SKU-ਵਿਸ਼ੇਸ਼ ਇਕਾਈਆਂ,**,
+ਕੱਚਾ TPM ਨਹੀਂ। ਇਹ ਨਾ ਮੰਨੋ ਕਿ ਆਧੁਨਿਕ ਤਰਕਸ਼ੀਲ
+ਮਾਡਲ ਲਈ ਇੱਕ ਇਕਾਈ ਹਮੇਸ਼ਾ 1,000 TPM ਦੇ ਬਰਾਬਰ ਹੁੰਦੀ ਹੈ। ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ
+[ਕੋਟਾ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+ਇਹ ਹੱਦਾਂ ਮੰਗ ਦੇ ਸਿਰਫ਼ ਉਦਾਹਰਨ ਹਨ, ਸਮਰੱਥਾ ਨਿਰਧਾਰਤ ਕਰਨ ਦੀਆਂ ਸਿਫ਼ਾਰਸ਼ਾਂ ਨਹੀਂ।
 
 ## AI ਮਾਡਲਾਂ ਲਈ AZD ਸੰਰਚਨਾ
 
 ### Bicep ਟੈਂਪਲੇਟ ਸੰਰਚਨਾ
 
-Bicep ਟੈਂਪਲੇਟਾਂ ਰਾਹੀਂ ਮਾਡਲ ਤੈਨਾਤੀਆਂ ਬਣਾਓ:
+Bicep ਟੈਂਪਲੇਟਾਂ ਰਾਹੀਂ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਬਣਾਓ:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-ਇਹ ਸਰੋਤ-ਸਮੂਹ ਦੇ ਦਾਇਰੇ ਵਾਲੀ **ਵਿਕਾਸ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦੀ ਉਦਾਹਰਨ**, ਹੈ, ਪੂਰਾ AZD ਐਪਲੀਕੇਸ਼ਨ ਟੈਂਪਲੇਟ ਨਹੀਂ। ਖਾਤਾ ਜਨਤਕ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ ਅਤੇ ਕਾਲਰਾਂ ਲਈ Entra ID/RBAC ਪ੍ਰਮਾਣਿਕਤਾ (`Cognitive Services OpenAI User` ਲਾਜ਼ਮੀ ਕਰਦਾ ਹੈ). ਉਤਪਾਦਨ ਲਈ ਅਧਿਆਇ 8 ਵਿੱਚ ਦੱਸੇ ਨਿੱਜੀ ਐਂਡਪੋਇੰਟ, DNS ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਕਨੈਕਟੀਵਿਟੀ ਦੀ ਲੋੜ ਹੈ। ਪੂਰੀ ਤੈਨਾਤੀ ਲਈ AZD ਨੂੰ ਮੁੱਖ ਟੈਂਪਲੇਟ/ਪੈਰਾਮੀਟਰ ਮੈਪਿੰਗ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ-ਹੋਸਟ ਸਰੋਤਾਂ ਦੀ ਵੀ ਲੋੜ ਹੈ; ਪੂਰੀ ਤੈਨਾਤੀ ਲਈ ਚੱਲਦਾ ਨਮੂਨਾ ਵਰਤੋ।
+ਇਹ ਸਰੋਤ-ਸਮੂਹ ਦੇ ਦਾਇਰੇ ਵਾਲੀ **ਵਿਕਾਸ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦੀ ਉਦਾਹਰਨ ਹੈ**, ਪੂਰਾ AZD ਐਪਲੀਕੇਸ਼ਨ ਟੈਂਪਲੇਟ ਨਹੀਂ। ਖਾਤਾ ਜਨਤਕ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ ਅਤੇ Entra ID/RBAC ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਮੰਗ ਕਰਦਾ ਹੈ (`Cognitive Services OpenAI User` ਕਾਲਰਾਂ ਲਈ). ਉਤਪਾਦਨ ਲਈ ਅਧਿਆਇ 8 ਵਿੱਚ ਦੱਸਿਆ ਨਿੱਜੀ ਐਂਡਪੌਇੰਟ, DNS ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਕਨੈਕਟੀਵਿਟੀ ਲੋੜੀਂਦੀ ਹੈ। AZD ਨੂੰ ਮੁੱਖ ਟੈਂਪਲੇਟ ਵਿੱਚ ਪੈਰਾਮੀਟਰ ਮੈਪਿੰਗ/ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ-ਹੋਸਟ ਸਰੋਤਾਂ ਦੀ ਵੀ ਲੋੜ ਹੈ; ਪੂਰੇ ਡਿਪਲੌਇਮੈਂਟ ਲਈ ਕੰਮ ਕਰਨ ਵਾਲਾ ਨਮੂਨਾ ਵਰਤੋ।
 
 ### ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 
-ਆਪਣੇ ਐਪਲੀਕੇਸ਼ਨ ਵਾਤਾਵਰਣ ਦੀ ਸੰਰਚਨਾ ਕਰੋ:
+ਆਪਣੇ ਐਪਲੀਕੇਸ਼ਨ ਵਾਤਾਵਰਣ ਨੂੰ ਸੰਰਚਿਤ ਕਰੋ:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-ਇਹ ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਪਰਿਭਾਸ਼ਿਤ ਨਾਮ ਹਨ; ਇਨ੍ਹਾਂ ਨੂੰ ਆਪਣੇ ਹੋਸਟ ਦੀ ਸੰਰਚਨਾ ਨਾਲ ਜੋੜੋ। ਹੇਠਾਂ ਦਿੱਤੀ ਹੈਲਥ ਜਾਂਚ ਵੱਲੋਂ ਵਰਤੇ Azure OpenAI v1 ਐਂਡਪੋਇੰਟ ਲਈ ਮਿਤੀ ਵਾਲੇ `api-version` ਕੁਐਰੀ ਪੈਰਾਮੀਟਰ ਦੀ ਲੋੜ ਨਹੀਂ; ਪੁਰਾਣੇ `AzureOpenAI` ਕਲਾਇੰਟਾਂ ਨੂੰ ਇਸ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ ਆਪਣੀ ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਵਰਤੀ API ਪੀੜ੍ਹੀ ਅਨੁਸਾਰ ਚੱਲੋ।
+ਇਹ ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤੇ ਨਾਮ ਹਨ; ਇਨ੍ਹਾਂ ਨੂੰ ਆਪਣੀ ਹੋਸਟ ਸੰਰਚਨਾ ਨਾਲ ਜੋੜੋ। ਹੇਠਾਂ ਦਿੱਤੀ ਹੈਲਥ ਜਾਂਚ ਵਿੱਚ ਵਰਤੇ Azure OpenAI v1 ਐਂਡਪੌਇੰਟ ਲਈ ਮਿਤੀ ਵਾਲੇ `api-version` ਕੁਐਰੀ ਪੈਰਾਮੀਟਰ ਦੀ ਲੋੜ ਨਹੀਂ; ਪੁਰਾਣੇ `AzureOpenAI` ਕਲਾਇੰਟਾਂ ਲਈ ਇਹ ਲੋੜੀਂਦਾ ਹੈ, ਇਸ ਲਈ ਆਪਣੀ ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਵਰਤੀ API ਪੀੜ੍ਹੀ ਅਨੁਸਾਰ ਚੱਲੋ।
 
-## ਤੈਨਾਤੀ ਦੇ ਤਰੀਕੇ
+## ਡਿਪਲੌਇਮੈਂਟ ਦੇ ਤਰੀਕੇ
 
-### ਤਰੀਕਾ 1: ਇੱਕ-ਖੇਤਰੀ ਤੈਨਾਤੀ
+### ਤਰੀਕਾ 1: ਇੱਕ-ਖੇਤਰੀ ਡਿਪਲੌਇਮੈਂਟ
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
 ਇਸ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ:
 - ਵਿਕਾਸ ਅਤੇ ਜਾਂਚ
 - ਇੱਕੋ ਬਾਜ਼ਾਰ ਲਈ ਐਪਲੀਕੇਸ਼ਨਾਂ
-- ਲਾਗਤ ਅਨੁਕੂਲਨ
+- ਲਾਗਤ ਨੂੰ ਅਨੁਕੂਲ ਬਣਾਉਣਾ
 
-### ਤਰੀਕਾ 2: ਬਹੁ-ਖੇਤਰੀ ਤੈਨਾਤੀ
+### ਤਰੀਕਾ 2: ਬਹੁ-ਖੇਤਰੀ ਡਿਪਲੌਇਮੈਂਟ
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-ਛੱਡੀਆਂ ਗਈਆਂ ਖਾਤਾ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ/ਲਈ SKU ਦੇਣਾ ਲਾਜ਼ਮੀ ਹੈ; ਇਸ ਰੂਪ ਵਿੱਚ ਇਹ ਟੁਕੜਾ ਤੈਨਾਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹਰ ਖਾਤੇ ਵਿੱਚ ਮਾਡਲ ਤੈਨਾਤ ਕਰੋ ਅਤੇ ਰੂਟਿੰਗ/ਫੇਲਓਵਰ ਅਤੇ ਡਾਟਾ-ਰਿਹਾਇਸ਼ ਨਿਯੰਤਰਣ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਲਾਗੂ ਕਰੋ।
+ਛੱਡੀਆਂ ਗਈਆਂ ਖਾਤਾ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ/ਵਿੱਚ SKU ਦੇਣਾ ਲਾਜ਼ਮੀ ਹੈ; ਇਸ ਤਰ੍ਹਾਂ ਲਿਖਿਆ ਇਹ ਟੁਕੜਾ ਡਿਪਲੌਇ ਕਰਨ ਯੋਗ ਨਹੀਂ। ਹਰ ਖਾਤੇ ਵਿੱਚ ਮਾਡਲ ਡਿਪਲੌਇ ਕਰੋ ਅਤੇ ਰੂਟਿੰਗ/ਫੇਲਓਵਰ ਅਤੇ ਡਾਟਾ-ਰਿਹਾਇਸ਼ ਨਿਯੰਤਰਣ ਵੱਖਰੇ ਤੌਰ ਉੱਤੇ ਲਾਗੂ ਕਰੋ।
 
 ਇਸ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ:
 - ਵਿਸ਼ਵ-ਪੱਧਰੀ ਐਪਲੀਕੇਸ਼ਨਾਂ
 - ਉੱਚ ਉਪਲਬਧਤਾ ਦੀਆਂ ਲੋੜਾਂ
 - ਲੋਡ ਵੰਡ
 
-### ਤਰੀਕਾ 3: ਹਾਈਬ੍ਰਿਡ ਤੈਨਾਤੀ
+### ਤਰੀਕਾ 3: ਹਾਈਬ੍ਰਿਡ ਡਿਪਲੌਇਮੈਂਟ
 
 Microsoft Foundry ਮਾਡਲਾਂ ਨੂੰ ਹੋਰ AI ਸੇਵਾਵਾਂ ਨਾਲ ਜੋੜੋ:
 
-ਹੇਠਾਂ ਦਿੱਤੇ ਟੁਕੜਿਆਂ ਲਈ ਇਹ ਮੰਨਿਆ ਗਿਆ ਹੈ ਕਿ ਨਾਮ ਅਤੇ `location` ਮੌਜੂਦਾ ਟੈਂਪਲੇਟ ਵੱਲੋਂ ਦਿੱਤੇ ਗਏ ਹਨ।
+ਹੇਠਾਂ ਦਿੱਤੇ ਟੁਕੜਿਆਂ ਵਿੱਚ ਮੰਨਿਆ ਗਿਆ ਹੈ ਕਿ ਨਾਮ ਅਤੇ `location` ਸ਼ਾਮਲ ਕਰਨ ਵਾਲੇ ਟੈਂਪਲੇਟ ਵੱਲੋਂ ਦਿੱਤੇ ਗਏ ਹਨ।
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### ਵਰਜਨ ਨਿਯੰਤਰਣ
 
-ਆਪਣੀ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਸੰਰਚਨਾ ਜਾਂ IaC ਵਿੱਚ ਮਾਡਲ ਵਰਜਨਾਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ। ਇਹ JSON ਇੱਕ **ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਪਰਿਭਾਸ਼ਿਤ ਉਦਾਹਰਨ**, ਹੈ, AZD ਦੀ ਅੰਦਰੂਨੀ ਮਾਡਲ ਸਕੀਮਾ ਨਹੀਂ; ਫਾਲਬੈਕ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਲਾਗੂ ਅਤੇ ਤੈਨਾਤ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ:
+ਆਪਣੀ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਸੰਰਚਨਾ ਜਾਂ IaC ਵਿੱਚ ਮਾਡਲ ਵਰਜਨਾਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ। ਇਹ JSON ਇੱਕ **ਐਪਲੀਕੇਸ਼ਨ-ਵੱਲੋਂ ਪਰਿਭਾਸ਼ਿਤ ਉਦਾਹਰਨ ਹੈ,**, ਇਹ AZD ਦਾ ਅੰਦਰੂਨੀ ਮਾਡਲ ਸਕੀਮਾ ਨਹੀਂ; ਫਾਲਬੈਕ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ ਉੱਤੇ ਲਾਗੂ ਅਤੇ ਡਿਪਲੌਏ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-ਚਲਾਓ `azd up` **ਹੁੱਕ ਤੋਂ ਬਾਹਰ** ਬਦਲੇ ਹੋਏ ਮਾਡਲ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਨੂੰ ਲਾਗੂ ਕਰਨ ਅਤੇ ਕੋਡ ਤੈਨਾਤ ਕਰਨ ਲਈ। ਕਦੇ ਵੀ `azd deploy` ਨੂੰ ਕਿਸੇ `predeploy` ਹੁੱਕ ਤੋਂ ਨਾ ਚਲਾਓ: ਇਸ ਨਾਲ ਉਹੀ ਹੁੱਕ ਮੁੜ ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ। `azd deploy --timeout 1800` ਐਪਲੀਕੇਸ਼ਨ ਤੈਨਾਤੀ ਦਾ ਸਮਾਂ ਵਧਾਉਂਦਾ ਹੈ; ਇਹ Bicep ਸਰੋਤਾਂ ਨੂੰ ਅੱਪਡੇਟ ਨਹੀਂ ਕਰਦਾ।
+ਚਲਾਓ `azd up` **ਹੁੱਕ ਤੋਂ ਬਾਹਰ** ਬਦਲੇ ਹੋਏ ਮਾਡਲ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਨੂੰ ਲਾਗੂ ਕਰਨ ਅਤੇ ਕੋਡ ਡਿਪਲੌਏ ਕਰਨ ਲਈ। ਕਦੇ ਵੀ `azd deploy` ਨੂੰ `predeploy` ਹੁੱਕ ਤੋਂ ਨਾ ਚਲਾਓ: ਇਸ ਨਾਲ ਉਹੀ ਹੁੱਕ ਮੁੜ-ਮੁੜ ਚੱਲਦਾ ਹੈ। `azd deploy --timeout 1800` ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ ਦਾ ਸਮਾਂ ਵਧਾਉਂਦਾ ਹੈ; ਇਹ Bicep ਸਰੋਤਾਂ ਨੂੰ ਅੱਪਡੇਟ ਨਹੀਂ ਕਰਦਾ।
 
 ### A/B ਜਾਂਚ
 
-ਹੇਠਾਂ ਦਿੱਤਾ ਉਦਾਹਰਨੀ ਸਰੋਤ ਤੈਨਾਤੀ ਦਾ ਨਾਮ ਅਤੇ ਸਮਰੱਥਾ ਚੁਣਦਾ ਹੈ; ਇਹ **ਇੱਕ** ਤੈਨਾਤੀ ਬਣਾਉਂਦਾ ਹੈ, A/B ਜਾਂਚ ਨਹੀਂ। ਅਸਲ ਪ੍ਰਯੋਗ ਲਈ ਦੋ ਵੱਖਰੇ ਤੈਨਾਤੀ ਸਰੋਤ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰੋ, ਬੇਨਤੀਆਂ ਦੇ ਨਿਯੰਤਰਿਤ ਹਿੱਸੇ ਨੂੰ ਹਰ ਇੱਕ ਵੱਲ ਭੇਜੋ ਅਤੇ ਗੁਣਵੱਤਾ, ਲੇਟੈਂਸੀ ਤੇ ਲਾਗਤ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਇਸ ਵਿੱਚ ਖਾਤੇ ਦੀ ਉਦਾਹਰਨ ਵਾਲਾ `openAi` ਮੰਨਿਆ ਗਿਆ ਹੈ:
+ਹੇਠਾਂ ਦਿੱਤਾ ਉਦਾਹਰਨ ਸਰੋਤ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ ਅਤੇ ਸਮਰੱਥਾ ਚੁਣਦਾ ਹੈ; ਇਹ ਬਣਾਉਂਦਾ ਹੈ **ਇੱਕ** ਡਿਪਲੌਇਮੈਂਟ, A/B ਜਾਂਚ ਨਹੀਂ। ਅਸਲ ਪ੍ਰਯੋਗ ਲਈ ਦੋ ਵੱਖਰੇ ਡਿਪਲੌਇਮੈਂਟ ਸਰੋਤ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰੋ, ਬੇਨਤੀਆਂ ਦਾ ਨਿਯੰਤਰਿਤ ਹਿੱਸਾ ਹਰ ਇੱਕ ਵੱਲ ਭੇਜੋ ਅਤੇ ਗੁਣਵੱਤਾ, ਲੇਟੈਂਸੀ ਤੇ ਲਾਗਤ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਇਹ ਮੰਨਦਾ ਹੈ ਕਿ `openAi` ਖਾਤਾ ਉਦਾਹਰਨ ਤੋਂ ਮਿਲਦਾ ਹੈ:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -263,9 +276,9 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ## ਉਤਪਾਦਨ ਸੰਬੰਧੀ ਵਿਚਾਰ
 
-### ਸਮਰੱਥਾ ਦੀ ਯੋਜਨਾ
+### ਸਮਰੱਥਾ ਯੋਜਨਾ
 
-ਵਰਤੋਂ ਦੇ ਪੈਟਰਨਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਲੋੜੀਂਦੀ ਸਮਰੱਥਾ ਦਾ ਹਿਸਾਬ ਲਗਾਓ:
+ਵਰਤੋਂ ਦੇ ਢੰਗਾਂ ਦੇ ਆਧਾਰ ਉੱਤੇ ਲੋੜੀਂਦੀ ਸਮਰੱਥਾ ਦੀ ਗਿਣਤੀ ਕਰੋ:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-ਅਨੁਮਾਨਿਤ ਆਉਟਪੁੱਟ: `Required capacity: 9100 TPM`. 1,000-TPM ਸਮਰੱਥਾ ਇਕਾਈਆਂ ਨਾਲ ਘੱਟੋ-ਘੱਟ `10`ਤੱਕ ਰਾਊਂਡ ਅੱਪ ਕਰੋ, ਫਿਰ ਮਾਡਲ-ਵਿਸ਼ੇਸ਼ RPM ਅਤੇ ਸੇਵਾ ਦੀ ਦਰ-ਸੀਮਾ ਦਾ ਅੰਦਾਜ਼ਾ ਜਾਂਚੋ (ਮੰਗੇ ਗਏ ਆਉਟਪੁੱਟ ਬਜਟ ਸਮੇਤ). ਟੋਕਨ ਮੰਗ ਦਾ ਇਹ ਅੰਦਾਜ਼ਾ ਥਰੌਟਲਿੰਗ ਤੋਂ ਬਚਾਅ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਦਿੰਦਾ।
+ਅਨੁਮਾਨਿਤ ਨਤੀਜਾ: `Required capacity: 9100 TPM`. ਚੁਣੇ ਹੋਏ ਮਾਡਲ ਦੀ/SKU ਦੀ
+ਦਰਜ ਕੀਤੀ TPM-ਪ੍ਰਤੀ-ਇਕਾਈ ਦਰ ਨਾਲ ਭਾਗ ਕਰੋ, ਉੱਪਰ ਵੱਲ ਪੂਰਨ ਅੰਕ ਕਰੋ ਅਤੇ RPM ਤੇ ਸੇਵਾ ਦਰ-ਸੀਮਾ ਅਨੁਮਾਨ ਦੀ ਜਾਂਚ ਕਰੋ,
+ਜਿਸ ਵਿੱਚ ਬੇਨਤੀ ਕੀਤੇ ਆਉਟਪੁੱਟ ਬਜਟ ਨੂੰ ਵੀ ਸ਼ਾਮਲ ਕਰੋ। ਇਹ ਅਨੁਮਾਨ ਥਰੌਟਲਿੰਗ ਨਾ ਹੋਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਦਿੰਦਾ।
 
 ### ਆਟੋ-ਸਕੇਲਿੰਗ ਸੰਰਚਨਾ
 
-Container Apps ਲਈ ਆਟੋ-ਸਕੇਲਿੰਗ ਦੀ ਸੰਰਚਨਾ ਕਰੋ:
+Container Apps ਲਈ ਆਟੋ-ਸਕੇਲਿੰਗ ਸੰਰਚਿਤ ਕਰੋ:
 
-**ਅੰਸ਼ਕ ਸਰੋਤ:** ਨੂੰ ਮਿਲਾਓ `template.scale` ਪੂਰੀ Container App ਸੈਟਿੰਗਾਂ ਵਿੱਚ, ਜਿਸ ਵਿੱਚ ਟਿਕਾਣਾ, ਪ੍ਰਬੰਧਿਤ ਵਾਤਾਵਰਣ, ਕੰਟੇਨਰ ਇਮੇਜ, ਸਰੋਤ ਅਤੇ ਇਨਗ੍ਰੈੱਸ ਸ਼ਾਮਲ ਹੋਣ। ਰੈਪਲਿਕਾਵਾਂ ਨੂੰ ਸਕੇਲ ਕਰਨ ਨਾਲ ਮਾਡਲ ਕੋਟਾ ਨਹੀਂ ਵਧਦਾ।
+**ਅਧੂਰਾ ਸਰੋਤ:** ਨੂੰ ਇੱਕ ਪੂਰੀ Container App ਵਿੱਚ `template.scale` ਸੈਟਿੰਗਾਂ ਨਾਲ ਮਿਲਾਓ, ਜਿਸ ਵਿੱਚ ਸਥਾਨ, ਪ੍ਰਬੰਧਿਤ ਵਾਤਾਵਰਣ, ਕੰਟੇਨਰ ਇਮੇਜ, ਸਰੋਤ ਅਤੇ ਇਨਗ੍ਰੈੱਸ ਸ਼ਾਮਲ ਹੋਣ। ਰੈਪਲਿਕਾਵਾਂ ਸਕੇਲ ਕਰਨ ਨਾਲ ਮਾਡਲ ਕੋਟਾ ਨਹੀਂ ਵਧਦਾ।
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -337,7 +352,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ਲਾਗਤ ਨਿਯੰਤਰਣ ਲਾਗੂ ਕਰੋ:
 
-**ਉਦਾਹਰਨੀ ਬਜਟ ਸਰੋਤ:** ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਕਰੋ `budgetStartDate` ਮੌਜੂਦਾ ਮਹੀਨੇ ਦੇ ਪਹਿਲੇ ਦਿਨ ਵਜੋਂ, UTC ਵਿੱਚ (ਉਦਾਹਰਨ ਲਈ `2026-11-01T00:00:00Z` ਇਸ ਸਮੀਖਿਆ ਲਈ), ਅਤੇ ਸੰਪਰਕ ਪਤਾ ਬਦਲੋ। ਸ਼ੁਰੂਆਤੀ ਮਿਤੀ ਸੇਵਾ ਦੀਆਂ ਮੌਜੂਦਾ ਮਿਤੀ-ਸੰਬੰਧੀ ਸ਼ਰਤਾਂ ਪੂਰੀ ਕਰੇ। ਬਜਟ ਦੇਰ ਨਾਲ ਆਉਣ ਵਾਲੇ ਬਿਲਿੰਗ ਡਾਟੇ ਬਾਰੇ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ; ਇਹ ਖਰਚਾ ਨਹੀਂ ਰੋਕਦੇ।
+**ਉਦਾਹਰਨੀ ਬਜਟ ਸਰੋਤ:** ਨਿਰਧਾਰਤ ਕਰੋ `budgetStartDate` ਜਿਵੇਂ ਕਿ UTC ਵਿੱਚ ਮੌਜੂਦਾ ਮਹੀਨੇ ਦਾ ਪਹਿਲਾ ਦਿਨ (ਉਦਾਹਰਨ ਵਜੋਂ `2026-11-01T00:00:00Z` ਇਸ ਸਮੀਖਿਆ ਲਈ)ਅਤੇ ਸੰਪਰਕ ਪਤਾ ਬਦਲੋ। ਸ਼ੁਰੂਆਤੀ ਮਿਤੀ ਨੂੰ ਸੇਵਾ ਦੀਆਂ ਮੌਜੂਦਾ ਮਿਤੀ-ਸੰਬੰਧੀ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ। ਬਜਟ ਦੇਰੀ ਨਾਲ ਮਿਲਣ ਵਾਲੇ ਬਿਲਿੰਗ ਡਾਟੇ ਦੇ ਆਧਾਰ ਉੱਤੇ ਚੇਤਾਵਨੀਆਂ ਦਿੰਦੇ ਹਨ; ਇਹ ਖਰਚੇ ਰੋਕਦੇ ਨਹੀਂ।
 
 ```bicep
 param budgetStartDate string
@@ -372,7 +387,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 
 ### Application Insights ਏਕੀਕਰਨ
 
-AI ਵਰਕਲੋਡਾਂ ਲਈ ਨਿਗਰਾਨੀ ਦੀ ਸੰਰਚਨਾ ਕਰੋ:
+AI ਵਰਕਲੋਡਾਂ ਲਈ ਨਿਗਰਾਨੀ ਸੰਰਚਿਤ ਕਰੋ:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-ਸਰੋਤ ਟੁਕੜੇ ਵਿੱਚ `applicationInsightsName`, `location`ਅਤੇ ਮੌਜੂਦਾ `logAnalyticsWorkspace`ਮੰਨੇ ਗਏ ਹਨ। ਇਹ ਨਿਗਰਾਨੀ ਤੈਨਾਤ ਕਰਦਾ ਹੈ, ਪਰ ਐਪ ਨੂੰ ਇੰਸਟਰੂਮੈਂਟ ਨਹੀਂ ਕਰਦਾ ਅਤੇ ਨਾ ਹੀ ਕਸਟਮ ਮੈਟ੍ਰਿਕ ਬਣਾਉਂਦਾ ਹੈ।
+ਸਰੋਤ ਦੇ ਇਸ ਟੁਕੜੇ ਵਿੱਚ ਮੰਨਿਆ ਗਿਆ ਹੈ ਕਿ `applicationInsightsName`, `location`ਮੌਜੂਦ ਹੈ, ਅਤੇ ਇੱਕ `logAnalyticsWorkspace`ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ। ਇਹ ਨਿਗਰਾਨੀ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰਦਾ ਹੈ, ਪਰ ਐਪ ਨੂੰ ਇੰਸਟਰੂਮੈਂਟ ਨਹੀਂ ਕਰਦਾ ਅਤੇ ਕਸਟਮ ਮੈਟ੍ਰਿਕਸ ਨਹੀਂ ਬਣਾਉਂਦਾ।
 
-### ਕਸਟਮ ਮੈਟ੍ਰਿਕ
+### ਕਸਟਮ ਮੈਟ੍ਰਿਕਸ
 
-AI-ਵਿਸ਼ੇਸ਼ ਮੈਟ੍ਰਿਕਾਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ:
+AI-ਵਿਸ਼ੇਸ਼ ਮੈਟ੍ਰਿਕਸ ਟ੍ਰੈਕ ਕਰੋ:
 
-ਸਮਰਥਿਤ [Azure Monitor OpenTelemetry ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)ਵਰਤੋ, ਪੁਰਾਣਾ `applicationinsights` Python SDK ਨਹੀਂ। ਇੰਸਟਾਲ ਕਰੋ `azure-monitor-opentelemetry`, ਸੰਰਚਿਤ ਕਰੋ `APPLICATIONINSIGHTS_CONNECTION_STRING`, ਅਤੇ ਸ਼ੁਰੂਆਤ ਵੇਲੇ ਇੱਕ ਵਾਰ ਸ਼ੁਰੂ ਕਰੋ:
+ਸਮਰਥਿਤ [Azure Monitor OpenTelemetry ਵੰਡ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)ਦੀ ਵਰਤੋਂ ਕਰੋ, ਪੁਰਾਣੇ `applicationinsights` Python SDK ਦੀ ਨਹੀਂ। ਇੰਸਟਾਲ ਕਰੋ `azure-monitor-opentelemetry`ਸੰਰਚਿਤ ਕਰੋ `APPLICATIONINSIGHTS_CONNECTION_STRING`ਅਤੇ ਸ਼ੁਰੂਆਤ ਵੇਲੇ ਇੱਕ ਵਾਰ ਸ਼ੁਰੂ ਕਰੋ:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-ਇਹ ਐਟ੍ਰਿਬਿਊਟ ਭੇਜਣ ਦੀ ਉਦਾਹਰਨ ਹੈ, ਅਸਲ ਮਾਡਲ-ਕਾਲ ਇੰਸਟਰੂਮੈਂਟੇਸ਼ਨ ਨਹੀਂ। ਮਿਆਦ ਮਾਪਣ ਲਈ ਅਸਲ ਬੇਨਤੀ ਨੂੰ ਇੱਕ ਸਪੈਨ ਵਿੱਚ ਲਪੇਟੋ; Application Insights ਵਿੱਚ `dependencies`/`traces` ਦੀ ਜਾਂਚ ਕਰੋ। ਸੰਵੇਦਨਸ਼ੀਲ ਡਾਟਾ ਵਾਲੇ ਪ੍ਰੌੰਪਟ, ਜਵਾਬ, ਕੁੰਜੀਆਂ ਜਾਂ ਕੱਚੇ ਅਪਵਾਦ ਸੁਨੇਹੇ ਨਾ ਭੇਜੋ।
+ਇਹ ਐਟ੍ਰਿਬਿਊਟ ਭੇਜਣ ਦੀ ਉਦਾਹਰਨ ਹੈ, ਅਸਲ ਮਾਡਲ-ਕਾਲ ਇੰਸਟਰੂਮੈਂਟੇਸ਼ਨ ਦੀ ਨਹੀਂ। ਮਿਆਦ ਮਾਪਣ ਲਈ ਅਸਲ ਬੇਨਤੀ ਨੂੰ ਇੱਕ ਸਪੈਨ ਵਿੱਚ ਲਪੇਟੋ; ਜਾਂਚੋ `dependencies`/`traces` Application Insights ਵਿੱਚ। ਸੰਵੇਦਨਸ਼ੀਲ ਡਾਟਾ ਵਾਲੇ ਪ੍ਰੌਮਪਟ, ਜਵਾਬ, ਕੁੰਜੀਆਂ ਜਾਂ ਕੱਚੇ ਅਪਵਾਦ ਸੁਨੇਹੇ ਨਾ ਭੇਜੋ।
 
 ### ਹੈਲਥ ਜਾਂਚਾਂ
 
-AI ਸੇਵਾ ਦੀ ਸਿਹਤ ਦੀ ਨਿਗਰਾਨੀ ਲਾਗੂ ਕਰੋ:
+AI ਸੇਵਾ ਦੀ ਸਿਹਤ ਨਿਗਰਾਨੀ ਲਾਗੂ ਕਰੋ:
 
-ਇੰਸਟਾਲ ਕਰੋ `fastapi`, `uvicorn`, `httpx`, ਅਤੇ `azure-identity`. ਐਂਡਪੋਇੰਟ ਨੂੰ/ਉੱਪਰਲੇ ਤੈਨਾਤੀ ਵੇਰੀਏਬਲਾਂ ਨਾਲ ਸੈੱਟ ਕਰੋ ਅਤੇ ਕਾਲਰ ਨੂੰ `Cognitive Services OpenAI User`ਦਿਓ। ਇਹ **ਤਿਆਰੀ ਜਾਂਚ** Entra ID ਨਾਲ Azure OpenAI v1 ਡਾਟਾ ਪਲੇਨ ਵਰਤਦੀ ਹੈ; ਇਹ ਬਿਲਯੋਗ ਮਾਡਲ ਕਾਲ ਕਰਦੀ ਹੈ। ਇਸ ਨੂੰ `uvicorn health:app` ਨਾਲ ਚਲਾਓ, ਜਦੋਂ ਇਸਨੂੰ `health.py`ਵਜੋਂ ਸੇਵ ਕਰ ਲਵੋ। ਵੱਖਰੀ ਹਲਕੀ ਲਾਈਵਨੈੱਸ ਜਾਂਚ ਵਰਤੋ, ਦਰ-ਸੀਮਾ ਲਗਾਓ/ਤਿਆਰੀ ਦੇ ਨਤੀਜਿਆਂ ਨੂੰ ਕੈਸ਼ ਕਰੋ, ਅਤੇ ਪਹੁੰਚ ਨਿਯੰਤਰਣ ਤੋਂ ਬਿਨਾਂ ਇਹ ਰੂਟ ਜਨਤਕ ਨਾ ਕਰੋ।
+ਇੰਸਟਾਲ ਕਰੋ `fastapi`, `uvicorn`, `httpx`ਅਤੇ `azure-identity`ਐਂਡਪੌਇੰਟ ਨੂੰ ਉੱਪਰ ਦਿੱਤੇ ਡਿਪਲੌਇਮੈਂਟ ਵੇਰੀਏਬਲਾਂ ਨਾਲ ਸੈੱਟ ਕਰੋ ਅਤੇ ਕਾਲਰ ਨੂੰ/ਇਜਾਜ਼ਤ ਦਿਓ `Cognitive Services OpenAI User`. ਇਹ **ਤਿਆਰੀ ਜਾਂਚ** Entra ID ਨਾਲ Azure OpenAI v1 ਡਾਟਾ ਪਲੇਨ ਵਰਤਦੀ ਹੈ; ਇਸ ਨਾਲ ਬਿਲਯੋਗ ਮਾਡਲ ਕਾਲ ਹੁੰਦੀ ਹੈ। ਚਲਾਓ `uvicorn health:app` ਇਸਨੂੰ `health.py`ਵਜੋਂ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ। ਵੱਖਰੀ ਹਲਕੀ ਲਾਈਵਨੈੱਸ ਜਾਂਚ ਵਰਤੋ, ਦਰ-ਸੀਮਾ ਲਾਗੂ ਕਰੋ/ਤਿਆਰੀ ਨਤੀਜੇ ਕੈਸ਼ ਕਰੋ ਅਤੇ ਪਹੁੰਚ ਨਿਯੰਤਰਣ ਬਿਨਾਂ ਇਸ ਰੂਟ ਨੂੰ ਜਨਤਕ ਤੌਰ ਉੱਤੇ ਉਪਲਬਧ ਨਾ ਕਰੋ।
 
 ```python
 # health.py
@@ -441,24 +456,28 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-ਉਮੀਦਿਤ ਨਤੀਜਾ: `GET /health/ai-models` ਉਦੋਂ ਨਤੀਜਾ ਦਿੰਦਾ ਹੈ `200 {"status":"healthy"}` ਜਦੋਂ ਸੰਰਚਿਤ ਚੈਟ ਤੈਨਾਤੀ ਵਰਤਣਯੋਗ ਹੋਵੇ, ਨਹੀਂ ਤਾਂ `503` ਉੱਪਰੀ ਪੱਧਰ ਦੇ ਵੇਰਵੇ ਖੋਲ੍ਹੇ ਬਿਨਾਂ। ਤੈਨਾਤੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਉਣਾ ਪ੍ਰਬੰਧਨ-ਪਲੇਨ ਕਾਰਵਾਈ ਹੈ, ਅਤੇ ਡਾਟਾ-ਪਲੇਨ ਦੀ ਸਹੀ ਹੈਲਥ ਜਾਂਚ ਨਹੀਂ।
+ਉਮੀਦਿਤ ਨਤੀਜਾ: `GET /health/ai-models` ਵਾਪਸ ਕਰਦਾ ਹੈ `200 {"status":"healthy"}` ਜਦੋਂ ਸੰਰਚਿਤ ਚੈਟ ਡਿਪਲੌਇਮੈਂਟ ਵਰਤਣਯੋਗ ਹੋਵੇ, ਜਾਂ `503` ਉੱਪਰੀ ਪੱਧਰ ਦੇ ਵੇਰਵੇ ਉਜਾਗਰ ਕੀਤੇ ਬਿਨਾਂ। ਡਿਪਲੌਇਮੈਂਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਉਣਾ ਪ੍ਰਬੰਧਨ ਪਲੇਨ ਦਾ ਕੰਮ ਹੈ ਅਤੇ ਡਾਟਾ ਪਲੇਨ ਲਈ ਸਹੀ ਹੈਲਥ ਜਾਂਚ ਨਹੀਂ।
 
 ## ਅਗਲੇ ਕਦਮ
 
 1. **ਵੇਖੋ [Microsoft Foundry ਏਕੀਕਰਨ ਗਾਈਡ](microsoft-foundry-integration.md)** ਸੇਵਾ ਏਕੀਕਰਨ ਦੇ ਤਰੀਕਿਆਂ ਲਈ
 2. **ਪੂਰੀ ਕਰੋ [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](ai-workshop-lab.md)** ਅਮਲੀ ਤਜਰਬੇ ਲਈ
-3. **ਲਾਗੂ ਕਰੋ [ਉਤਪਾਦਨ AI ਅਭਿਆਸ](../chapter-08-production/production-ai-practices.md)** ਐਂਟਰਪ੍ਰਾਈਜ਼ ਤੈਨਾਤੀਆਂ ਲਈ
-4. **ਵੇਖੋ [AI ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡ](../chapter-07-troubleshooting/ai-troubleshooting.md)** ਆਮ ਸਮੱਸਿਆਵਾਂ ਲਈ
+3. **ਲਾਗੂ ਕਰੋ [ਉਤਪਾਦਨ AI ਅਮਲ](../chapter-08-production/production-ai-practices.md)** ਐਂਟਰਪ੍ਰਾਈਜ਼ ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ
+4. **ਪੜਚੋਲ ਕਰੋ [AI ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡ](../chapter-07-troubleshooting/ai-troubleshooting.md)** ਆਮ ਸਮੱਸਿਆਵਾਂ ਲਈ
 
 ## ਸਰੋਤ
 
@@ -469,11 +488,11 @@ async def check_ai_models():
 
 ---
 
-**ਅਧਿਆਇ ਨੈਵੀਗੇਸ਼ਨ:**
-- **📚 ਕੋਰਸ ਮੁੱਖ-ਪੰਨਾ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../../README.md)
+**ਅਧਿਆਇ ਨੇਵੀਗੇਸ਼ਨ:**
+- **📚 ਕੋਰਸ ਮੁੱਖ ਪੰਨਾ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../../README.md)
 - **📖 ਮੌਜੂਦਾ ਅਧਿਆਇ**: ਅਧਿਆਇ 2 - AI-ਪਹਿਲਾਂ ਵਿਕਾਸ
 - **⬅️ ਪਿਛਲਾ**: [AI ਏਜੰਟ](agents.md)
-- **➡️ ਅੱਗੇ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](ai-workshop-lab.md)
+- **➡️ ਅਗਲਾ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](ai-workshop-lab.md)
 - **🚀 ਅਗਲਾ ਅਧਿਆਇ**: [ਅਧਿਆਇ 3: ਸੰਰਚਨਾ](../chapter-03-configuration/configuration.md)
 
 ---

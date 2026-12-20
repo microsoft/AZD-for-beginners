@@ -27,13 +27,13 @@ you go need shared persistent storage. The API no get authentication or authoriz
 
 ## Things wey you need before
 
-- [Current stable azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (published release for review time: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verification.
-- Docker with im daemon dey run; e dey required for default local image build.
-- Azure subscription, resource-creation permissions, and Container Apps regional quota.
-- Bash for the commands wey come below (or equivalent PowerShell).
-- Python 3.11 for optional local development.
+- [azd wey dey stable now](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (release wey dem verify as at review time, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) to verify am.
+- Docker wey im daemon dey run; na im dem need to build image locally by default.
+- Azure subscription, permission to create resources and assign roles, and Container Apps regional quota.
+- Bash for di commands wey dey below (or PowerShell wey dey do di same thing).
+- Python 3.15 for optional local development.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Initial provisioning dey use one public hello-world image wey listen for port 80
 service deployment, wey go change the image, ingress, and probes go port 8000.
 No delete those deployment parameters.
 
+For integration, di main Bicep inputs still be `environmentName`, `location`,
+and optional `apiImage`. `main.parameters.json` dey bind dem to `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, an `SERVICE_API_IMAGE_NAME` (wey get di bootstrap fallback).
+Service deployment dey use di main outputs `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, an `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Use `API_NAME`, `API_ENDPOINT`, an `AZURE_RESOURCE_GROUP` for verification.
+No get any new credentials or provisioning parameters wey user go supply.
+
 ## Verify CRUD
 
 Run the commands one by one as the same replica dey active:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Success: POST 201, reads/PUT 200, DELETE 204 wit no body, then missing item 404.
-Bad or no-object JSON or empty name go return 400.
-If item vanish between requests, check if e be restart or scale-to-zero;
-dis one na intentional in-memory limitation, no persistence.
+E don work: POST 201, read/PUT 200, DELETE 204 wey no get body, then item wey no dey 404.
+No correct/JSON wey no be object, one empty/name wey no be string, or description wey no be string
+e return 400. Request wey no valid no dey create or change items.
+If item disappear between requests, check whether dem restart am or scale-to-zero;
+na intentional in-memory limitation be dis, no be persistence.
 
 | Endpoint | Methods |
 |---|---|
@@ -115,6 +124,12 @@ use Container Apps/Log Analytics for stdout logs.
 Edit `infra/app/api.bicep` for CPU/memory, replica limits, or scale rules, then
 run `azd up`. Defaults na 0.5 vCPU, 1 GiB, minimum 0 / maximum 1 replica, and
 HTTP threshold of 50 concurrent requests. Scale-to-zero fit cause cold-start delay.
+
+Dem don disable registry admin passwords. The app dey pull private images with im
+own managed identity and a registry-scoped `AcrPull` assignment. Leave the identity
+and role assignment inside the app module when you dey adapt this example.
+Environment names no fit pass 25 characters so the generated app name go fit
+Container Apps limit of 32 characters.
 
 Random `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, or
 `SCALE_TO_ZERO_TIMEOUT` values **no connect for dis template or app**.
@@ -144,6 +159,7 @@ From this example directory:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Or build and run the actual image:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Wetin source-test suppose show: five tests pass. Dem cover CRUD, JSON wey no correct,
+input wey no valid without changing anything, health, and routes wey no dey. The image dey run as a
+user wey no be root with one Gunicorn worker; no increase workers unless you replace
+the dictionary wey dey only for the process. See the [guide for version and HTTP tests](../README.md#versions-and-local-regression-checks)
+for pinned releases, official references, mirror configuration, and tests for real containers.
 
 For code-only changes after first deployment, run `azd deploy api`.
 For Bicep changes, run `azd up` to re-provision and deploy.

@@ -1,22 +1,25 @@
-# 7. peatükk: tõrkeotsing ja silumine
+# Peatükk 7: Tõrkeotsing ja silumine
 
-**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 1-1,5 tundi | **⭐ Keerukus**: Vahepealne
+**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱️ Kestus**: 1–1,5 tundi | **⭐ Keerukus**: Kesktase
 
 ---
 
 ## Ülevaade
 
-See peatükk aitab teil diagnoosida ja lahendada levinumaid probleeme Azure Developer CLI kasutamisel. Alates juurutamise ebaõnnestumistest kuni AI-spetsiifiliste probleemideni.
+See peatükk aitab diagnoosida ja lahendada levinud probleeme, mis tekivad Azure Developer CLI-ga töötamisel. Käsitleme nii juurutamise nurjumisi kui ka tehisintellektiga seotud probleeme.
 
-> Käsujuhised on üle vaadatud välja antud `azd 1.37.2` viite alusel. Pilverakendusi ei ole käivitatud. Asendage käske kasutades näidisressursside nimed ja ID-d.
+> **Ülevaatuse ulatus:** Peatüki käsujuhiseid vaadati üle versiooni `azd 1.37.2`
+> suhtes novembris. Eraldi [detsembrikuise näidise valideerimine](../../examples/VALIDATION.md)
+> kasutab `azd 1.40.2` ning dokumenteerib tegelikud teenusetõrked ja piirangud.
+> Asenda näidisressursside nimed ja ID-d; ära kunagi avalda tooreid privaatseid diagnostikaandmeid.
 
-## Õppe eesmärgid
+## Õpieesmärgid
 
-Selle peatüki lõpetamisel suudate:
-- Diagnostiseerida levinumaid AZD juurutamise tõrkeid
-- Siluda autentimis- ja õiguste probleeme
-- Lahendada AI-teenuste ühenduvusprobleeme
-- Kasutada tõrkeotsinguks Azure Portaali ja CLI-d
+Selle peatüki läbimisel oskad:
+- AZD juurutamise levinud tõrkeid diagnoosida
+- Autentimis- ja õiguste probleeme siluda
+- Tehisintellektiteenustega ühenduvuse probleeme lahendada
+- Tõrkeotsinguks Azure'i portaali ja CLI-d kasutada
 
 ---
 
@@ -24,15 +27,15 @@ Selle peatüki lõpetamisel suudate:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Levinumad probleemid](common-issues.md) | Sageli esinevad probleemid | 30 min |
-| 2 | [Silumise juhend](debugging.md) | Samm-sammuline silumisstrateegia | 45 min |
-| 3 | [AI tõrkeotsing](ai-troubleshooting.md) | AI-spetsiifilised probleemid | 30 min |
+| 1 | [Levinud probleemid](common-issues.md) | Sageli ette tulevad probleemid | 30 min |
+| 2 | [Silumisjuhend](debugging.md) | Samm-sammulised silumisstrateegiad | 45 min |
+| 3 | [Tehisintellektiga seotud tõrkeotsing](ai-troubleshooting.md) | Tehisintellektiga seotud probleemid | 30 min |
 
 ---
 
-## 🚨 Kiired parandused
+## 🚨 Kiirparandused
 
-### Autentimise probleemid
+### Autentimisprobleemid
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Juurutamise tõrked
+### Ettevalmistamise nurjumised
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Ressursside konfliktid
-Kontrollige esmalt olemasolevaid ressursse ja juurutamise vigu. Ärge kustutage nimikonflikti lahendamiseks jagatud või tootmis keskkonda. Uue lühiajalise keskkonna puhul kasutage unikaalset nime:
+### Ressursikonfliktid
+Kontrolli esmalt olemasolevat ressurssi ja juurutustõrkeid. Ära kustuta nimekonflikti lahendamiseks jagatud või tootmiskeskkonda. Kui tegu on **uue ajutise keskkonnaga,**, kasuta kordumatut nime:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Piirangu ületamine
+### Kvoot ületatud
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-`AZURE_LOCATION` muutmine ei vii olemasolevaid ressursse ja võib põhjustada paiknemiskonflikte uuesti juurutamisel.
+Asukoha muutmine `AZURE_LOCATION` ei teisalda olemasolevaid ressursse ja võib kordusjuurutamisel põhjustada asukohakonflikte.
 
 ---
 
-## 📋 Veakoodide viide
+## 📋 Tõrkekoodide viited
 
-| Viga | Põhjus | Lahendus |
+| Tõrge | Põhjus | Lahendus |
 |-------|-------|----------|
 | `AuthenticationError` | Pole sisse logitud | `azd auth login` |
-| `ResourceNotFound` | Ressurss puudub | Kontrollige ressursi nimesid |
-| `QuotaExceeded` | Tellimuse piirangud | Taotlege limiidi suurendamist |
-| `InvalidTemplate` | Bicepi süntaksi viga | `az bicep build` |
-| `Conflict` | Ressurss juba olemas | Kasutage uut nime või kustutage vana |
-| `Forbidden` | Ebapiisavad õigused | Kontrollige RBAC rolle |
+| `ResourceNotFound` | Ressurss puudub | Kontrolli ressursinimesid |
+| `QuotaExceeded` | Tellimuse limiidid | Taotle kvoodi suurendamist |
+| `InvalidTemplate` | Bicepi süntaksiviga | `az bicep build` |
+| `Conflict` | Ressurss on olemas | Kasuta uut nime või kustuta |
+| `Forbidden` | Ebapiisavad õigused | Kontrolli RBAC-i rolle |
 
 ---
 
-## 🔄 Lähtesta ja taasta
+## 🔄 Lähtestamine ja taastamine
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Tugev lähtestus kustutab andmed ja võib muuta lõpp-punkte. Tehke enne varukoopia ja jälgige interaktiivseid kustutuskinnitusi. `--force --purge` sobib ainult lühiajaliseks keskkonnaks, kui soovitakse pöördumatut kustutamist.
+Täielik lähtestamine kustutab andmed ja võib lõpp-punkte muuta. Tee esmalt varukoopia ning vaata interaktiivsed kustutamiskinnitused üle. `--force --purge` sobib ainult ajutiste keskkondade jaoks, kui soovitakse pöördumatut kustutamist.
 
 ---
 
@@ -101,15 +104,15 @@ Tugev lähtestus kustutab andmed ja võib muuta lõpp-punkte. Tehke enne varukoo
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [6. peatükk: eeljuurutus](../chapter-06-pre-deployment/README.md) |
-| **Järgmine** | [8. peatükk: tootmine](../chapter-08-production/README.md) |
+| **Eelmine** | [Peatükk 6: Juurutamiseelsed toimingud](../chapter-06-pre-deployment/README.md) |
+| **Järgmine** | [Peatükk 8: Tootmiskeskkond](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Seotud materjalid
+## 📖 Seotud ressursid
 
-- [Eeljuurutamise kontrollid](../chapter-06-pre-deployment/preflight-checks.md)
-- [Konfiguratsiooni juhend](../chapter-03-configuration/configuration.md)
+- [Juurutamiseelsed kontrollid](../chapter-06-pre-deployment/preflight-checks.md)
+- [Konfigureerimisjuhend](../chapter-03-configuration/configuration.md)
 - [AZD GitHubi probleemid](https://github.com/Azure/azure-dev/issues)
 
 ---

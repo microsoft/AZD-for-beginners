@@ -1,22 +1,24 @@
 # Poglavlje 4: Infrastruktura kao kod i implementacija
 
-**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2-3 sata čitanja; dopustite dodatno vrijeme za vježbe implementacije | **⭐ Složenost**: Srednja razina
+**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2–3 sata čitanja; odvojite dodatno vrijeme za vježbe implementacije | **⭐ Složenost**: Srednja
 
 ---
 
 ## Pregled
 
-Ovo poglavlje pokriva obrasce Infrastrukture kao koda (IaC) s Bicep predlošcima, upravljanje resursima i strategije implementacije koristeći Azure Developer CLI.
+Ovo poglavlje obuhvaća obrasce infrastrukture kao koda (IaC) s predlošcima Bicep, dodjelom resursa i strategijama implementacije pomoću alata Azure Developer CLI.
 
-> Cilj pregleda naredbi i konfiguracija: `azd 1.37.2` (studeni 2026). Tijekom pregleda nije pokretano stvarno Azure provisioniranje.
+> **Opseg pregleda:** Naredbe u poglavlju provjerene su prema `azd 1.37.2` u studenome.
+> Zasebna [provjera primjera iz prosinca](../../examples/VALIDATION.md) koristi
+> `azd 1.40.2` i uključuje odabrane provjere Azurea uživo, a ne svaki fragment lekcije.
 
 ## Ciljevi učenja
 
-Završetkom ovog poglavlja naučit ćete:
-- Razumjeti strukturu i sintaksu Bicep predložaka
-- Provisionirati Azure resurse s `azd provision`
-- Implementirati aplikacije s `azd deploy`
-- Primijeniti blue-green i rolling strategije implementacije
+Po završetku ovog poglavlja moći ćete:
+- Razumjeti strukturu i sintaksu predložaka Bicep
+- Dodjeljivati Azure resurse pomoću alata `azd provision`
+- Implementirati aplikacije pomoću alata `azd deploy`
+- Implementirati strategije plavo-zelene i postupne implementacije
 
 ---
 
@@ -24,20 +26,21 @@ Završetkom ovog poglavlja naučit ćete:
 
 | # | Lekcija | Opis | Vrijeme |
 |---|--------|-------------|------|
-| 1 | [Provisioniranje resursa](provisioning.md) | Upravljanje Azure resursima s AZD | 45 min |
+| 1 | [Dodjela resursa](provisioning.md) | Upravljanje Azure resursima pomoću AZD-a | 45 min |
 | 2 | [Vodič za implementaciju](deployment-guide.md) | Strategije implementacije aplikacija | 45 min |
-| 3 | [Izrada vlastitog predloška](custom-templates.md) | Izrada i objavljivanje ponovo upotrebljivih azd predložaka | 30 min |
+| 3 | [Izrada vlastitog predloška](custom-templates.md) | Izradite i objavite predloške azd za ponovnu upotrebu | 30 min |
 
 ---
 
 ## 🚀 Brzi početak
 
+U korijenskoj mapi repozitorija upotrijebite održavani primjer aplikacije Flask dok je Docker pokrenut.
+Najprije pregledajte, a zatim dodijelite resurse i implementirajte samo u odabranom okruženju za učenje.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Umjesto toga, `azd up` objedinjuje dodjelu resursa i implementaciju; nemojte ga pokretati kao
+dodatni obavezni korak. Nakon provjere pregledajte `azd down` i potvrdite
+uklanjanje resursa odabranog okruženja.
 
 ---
 
-## 📁 Struktura AZD projekta
+## 📁 Struktura projekta AZD
 
 ```
 my-project/
@@ -75,11 +83,11 @@ my-project/
 
 | Naredba | Opis |
 |---------|-------------|
-| `azd init` | Inicijalizacija projekta |
-| `azd provision` | Kreiranje Azure resursa |
-| `azd deploy` | Implementacija koda aplikacije |
-| `azd up` | provisioniranje + implementacija |
-| `azd down` | Brisanje svih resursa |
+| `azd init` | Inicijaliziraj projekt |
+| `azd provision` | Stvori Azure resurse |
+| `azd deploy` | Implementiraj kod aplikacije |
+| `azd up` | dodjela resursa + implementacija |
+| `azd down` | Pregledajte i izbrišite upravljane resurse odabranog okruženja |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Smjer | Poglavlje |
 |-----------|---------|
 | **Prethodno** | [Poglavlje 3: Konfiguracija](../chapter-03-configuration/README.md) |
-| **Sljedeće** | [Poglavlje 5: Više-agentna rješenja](../chapter-05-multi-agent/README.md) |
+| **Sljedeće** | [Poglavlje 5: Rješenja s više agenata](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Povezani resursi
 
 - [Provjere prije implementacije](../chapter-06-pre-deployment/README.md)
-- [Primjeri Container App](../../examples/container-app/README.md)
-- [Primjer baze podataka aplikacije](../../examples/database-app/README.md)
+- [Primjeri aplikacija Container Apps](../../examples/container-app/README.md)
+- [Primjer aplikacije s bazom podataka](../../examples/database-app/README.md)
 
 ---
 

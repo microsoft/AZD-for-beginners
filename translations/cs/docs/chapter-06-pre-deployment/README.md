@@ -1,23 +1,26 @@
 # Kapitola 6: Plánování a ověřování před nasazením
 
-**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 2-4 hodiny čtení; další čas pro upravené laboratoře | **⭐ Složitost**: Středně pokročilý–pokročilý
+**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 2–4 hodiny čtení; další čas na upravená cvičení | **⭐ Složitost**: Středně pokročilá až pokročilá
 
 ---
 
 ## Přehled
 
-Tato kapitola pokrývá nezbytné kroky plánování a ověřování před nasazením vaší aplikace. Naučte se vyhnout nákladným chybám správným plánováním kapacity, výběrem SKU a kontrolami před nasazením.
+Tato kapitola se věnuje nezbytným krokům plánování a ověřování před nasazením aplikace. Naučte se předcházet nákladným chybám správným plánováním kapacity, výběrem SKU a předběžnými kontrolami.
 
-> Příkazová doporučení byla ověřena s vydanou referencí `azd 1.37.2`. Nasazení v cloudu nebyla provedena. Delší lekce obsahují ilustrační úryvky, ne kompletní lokální projekty nasazení.
+> **Rozsah kontroly:** Pokyny k příkazům v kapitole byly ověřeny podle `azd 1.37.2`
+> v listopadu. Samostatná [prosincová ukázková validace](../../examples/VALIDATION.md)
+> používá `azd 1.40.2` a ukazuje, že náhledy a kvóty nejsou rezervacemi kapacity
+> Delší fragmenty lekcí nejsou úplnými projekty nasazení.
 
-## Výukové cíle
+## Cíle výuky
 
-Po dokončení této kapitoly budete:
-- Provádět kontroly před nasazením
-- Plánovat kapacitu a odhadovat požadavky na zdroje
-- Vybrat vhodné SKU pro optimalizaci nákladů
+Po dokončení této kapitoly budete umět:
+- Provádět předběžné kontroly před nasazením
+- Plánovat kapacitu a odhadovat požadavky na prostředky
+- Vybírat vhodné SKU pro optimalizaci nákladů
 - Konfigurovat Application Insights pro monitorování
-- Pochopit vzory koordinace více agentů a jejich požadavky na nasazení
+- Rozumět vzorům koordinace více agentů a požadavkům na jejich nasazení
 
 ---
 
@@ -25,15 +28,15 @@ Po dokončení této kapitoly budete:
 
 | # | Lekce | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Kontroly před nasazením](preflight-checks.md) | Ověření konfigurace před nasazením | 15 min |
-| 2 | [Plánování kapacity](capacity-planning.md) | Odhad požadavků na zdroje | 20 min |
+| 1 | [Předběžné kontroly](preflight-checks.md) | Ověření konfigurace před nasazením | 15 min |
+| 2 | [Plánování kapacity](capacity-planning.md) | Odhad požadavků na prostředky | 20 min |
 | 3 | [Výběr SKU](sku-selection.md) | Výběr vhodných cenových úrovní | 15 min |
 | 4 | [Application Insights](application-insights.md) | Konfigurace monitorování | 20 min |
-| 5 | [Vzory koordinace](coordination-patterns.md) | Pokročilý návrh orchestrace více agentů | 60-75 min |
+| 5 | [Vzory koordinace](coordination-patterns.md) | Pokročilý návrh orchestrace více agentů | 60–75 min |
 
 ---
 
-## 🚀 Rychlý start
+## 🚀 Rychlý začátek
 
 ```bash
 # Check subscription quotas
@@ -55,29 +58,29 @@ azd env get-values
 
 ### Před `azd provision`
 
-- [ ] Ověřená kvóta pro region
-- [ ] Vhodně vybrané SKU
-- [ ] Přezkoumaný odhad nákladů
-- [ ] Konzistentní pojmenovací konvence
-- [ ] Konfigurované zabezpečení/RBAC
+- [ ] Ověřena kvóta pro oblast
+- [ ] Vybrána vhodná SKU
+- [ ] Zkontrolován odhad nákladů
+- [ ] Dodržena jednotná konvence pojmenování
+- [ ] Zabezpečení/Nakonfigurováno RBAC
 
 ### Před `azd deploy`
 
-- [ ] Nastavené proměnné prostředí
-- [ ] Tajemství ve Key Vault
-- [ ] Ověřené připojovací řetězce
-- [ ] Konfigurované kontroly stavu
+- [ ] Nastaveny proměnné prostředí
+- [ ] Tajné kódy jsou v Key Vault
+- [ ] Ověřeny připojovací řetězce
+- [ ] Nakonfigurovány kontroly stavu
 
 ---
 
 ## 💰 Průvodce výběrem SKU
 
-| Zátěž | Vývoj | Produkce |
+| Typ úlohy | Vývoj | Produkce |
 |----------|-------------|------------|
-| Container Apps | Spotřeba | Spotřeba nebo dedikovaný profil zátěže, na základě změřené zátěže |
+| Container Apps | Spotřební | Spotřební nebo vyhrazený profil úloh podle naměřené zátěže |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modely | Podporovaný typ nasazení pay-as-you-go | Pay-as-you-go nebo rezervovaný průchod; závislé na modelu/regionu |
-| AI Search | Zdarma/Základní v rámci limitů | Základní nebo Standardní úroveň velikosti podle indexu, replik a dotazové zátěže |
+| Modely Azure OpenAI | Podporovaný typ nasazení s platbou podle využití | Platba podle využití nebo zajištěná propustnost; model/závisí na oblasti |
+| AI Search | Bezplatná/Basic v rámci limitů | Úroveň Basic nebo Standard dimenzovaná podle indexu, replik a zátěže dotazů |
 
 ---
 
@@ -85,8 +88,8 @@ azd env get-values
 
 | Směr | Kapitola |
 |-----------|---------|
-| **Předchozí** | [Kapitola 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
-| **Další** | [Kapitola 7: Odstraňování problémů](../chapter-07-troubleshooting/README.md) |
+| **Předchozí** | [Kapitola 5: Více agentů](../chapter-05-multi-agent/README.md) |
+| **Další** | [Kapitola 7: Řešení potíží](../chapter-07-troubleshooting/README.md) |
 
 ---
 

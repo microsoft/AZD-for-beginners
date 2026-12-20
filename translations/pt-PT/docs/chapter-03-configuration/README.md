@@ -1,22 +1,24 @@
-# Capítulo 3: Configuração & Autenticação
+# Capítulo 3: Configuração e autenticação
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 90-150 minutos incluindo prática de integração | **⭐ Complexidade**: Intermédio
+**📚 Curso**: [AZD For Beginners](../../README.md) | **⏱️ Duração**: 90–150 minutos, incluindo prática de integração | **⭐ Complexidade**: Intermédia
 
 ---
 
-## Visão Geral
+## Descrição geral
 
-Este capítulo abrange a configuração do ambiente, padrões de autenticação e melhores práticas de segurança para as implementações do Azure Developer CLI.
+Este capítulo aborda a configuração de ambientes, os padrões de autenticação e as melhores práticas de segurança para implementações com o Azure Developer CLI.
 
-> Alvo de revisão do comando e configuração: `azd 1.37.2` (novembro 2026). O provisionamento ativo no Azure não foi executado durante a revisão.
+> **Âmbito da revisão:** Os comandos do capítulo foram revistos com base em `azd 1.37.2` em novembro.
+> A validação separada do [exemplo de dezembro](../../examples/VALIDATION.md) utiliza
+> `azd 1.40.2` e inclui verificações selecionadas em direto no Azure, não todos os fragmentos das lições.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao completar este capítulo, você irá:
+Ao concluir este capítulo, irá:
 - Dominar a hierarquia de configuração do AZD
-- Gerir múltiplos ambientes (dev, staging, prod)
+- Gerir vários ambientes (desenvolvimento, preparação, produção)
 - Implementar autenticação segura com identidades geridas
-- Configurar definições específicas para cada ambiente
+- Configurar definições específicas do ambiente
 
 ---
 
@@ -24,14 +26,14 @@ Ao completar este capítulo, você irá:
 
 | # | Lição | Descrição | Tempo |
 |---|--------|-------------|------|
-| 1 | [Guia de Configuração](configuration.md) | Configuração e gestão do ambiente | 30 min |
-| 2 | [Autenticação & Segurança](authsecurity.md) | Padrões de identidade gerida e RBAC | 30 min |
+| 1 | [Guia de configuração](configuration.md) | Configuração e gestão de ambientes | 30 min |
+| 2 | [Autenticação e segurança](authsecurity.md) | Padrões de identidade gerida e RBAC | 30 min |
 
 ---
 
-## 🚀 Início Rápido
+## 🚀 Início rápido
 
-Execute a partir da raiz de uma **aplicação azd já inicializada**, não do repositório do curso. Use nomes de ambiente não usados se estes já existirem.
+Execute a partir da raiz de uma aplicação **azd já inicializada**, e não do repositório do curso. Utilize nomes de ambientes não utilizados, caso estes já existam.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` é ilustrativo: afeta a infraestrutura apenas se o seu template o consumir explicitamente. Valores ordinários de `azd env set` são guardados localmente em texto claro; não constituem armazenamento seguro de segredos.
+`SKU_NAME` é meramente ilustrativo: só afeta a infraestrutura se o seu modelo o utilizar explicitamente. Os valores normais de `azd env set` são guardados localmente em texto simples; não constituem um armazenamento seguro de segredos.
 
 ---
 
-## 🔧 Hierarquia de Configuração
+## 🔧 Hierarquia de configuração
 
-Mantenha três superfícies diferentes de configuração separadas: preferências globais (`azd config`), estrutura do projeto (`azure.yaml`), e valores por ambiente (`azd env`). Flags sobrepõem apenas as definições que suportam; não existe uma sobreposição universal de variáveis de ambiente arbitrárias sobre `azure.yaml` ou Bicep.
+Mantenha separadas três superfícies de configuração diferentes: preferências globais (`azd config`), estrutura do projeto (`azure.yaml`)e valores por ambiente (`azd env`). Os sinalizadores substituem apenas as definições que suportam; não existe uma sobreposição universal de variáveis de ambiente arbitrárias sobre `azure.yaml` ou Bicep.
 
 ---
 
-## 🔐 Melhores Práticas de Segurança
+## 🔐 Melhores práticas de segurança
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,15 +88,15 @@ az login
 
 | Direção | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 2: Desenvolvimento de IA](../chapter-02-ai-development/README.md) |
+| **Anterior** | [Capítulo 2: Desenvolvimento com IA](../chapter-02-ai-development/README.md) |
 | **Seguinte** | [Capítulo 4: Infraestrutura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Verificações Pré-Implementação](../chapter-06-pre-deployment/README.md)
-- [Resolução de Problemas](../chapter-07-troubleshooting/common-issues.md)
+- [Verificações pré-implementação](../chapter-06-pre-deployment/README.md)
+- [Resolução de problemas](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

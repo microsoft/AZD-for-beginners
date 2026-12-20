@@ -1,22 +1,24 @@
-# Kabanata 3: Konfigurasyon at Pagpapatotoo
+# Kabanata 3: Configuration at Authentication
 
-**📚 Kurso**: [AZD Para sa mga Nagsisimula](../../README.md) | **⏱️ Tagal**: 90-150 minuto kasama na ang pagsasanay sa integrasyon | **⭐ Antas ng Kahirapan**: Intermediate
+**📚 Kurso**: [AZD For Beginners](../../README.md) | **⏱️ Tagal**: 90–150 minuto kasama ang pagsasanay sa integration | **⭐ Antas ng Hirap**: Katamtaman
 
 ---
 
 ## Pangkalahatang-ideya
 
-Sinasaklaw ng kabanatang ito ang konfigurasyon ng kapaligiran, mga pattern ng pagpapatotoo, at mga pinakamahusay na gawi sa seguridad para sa mga deployment ng Azure Developer CLI.
+Saklaw ng kabanatang ito ang configuration ng environment, mga pattern ng authentication, at pinakamahuhusay na kagawian sa seguridad para sa mga deployment ng Azure Developer CLI.
 
-> Target ng pagsusuri sa utos at konfigurasyon: `azd 1.37.2` (Nobyembre 2026). Hindi isinagawa ang live na pag-provision ng Azure sa panahon ng pagsusuri.
+> **Saklaw ng pagsusuri:** Sinuri ang mga command ng kabanata batay sa `azd 1.37.2` noong Nobyembre.
+> Ang hiwalay na [pagpapatunay sa mga sample noong Disyembre](../../examples/VALIDATION.md) ay gumagamit ng
+> `azd 1.40.2` at may kasamang piling live na pagsusuri sa Azure, hindi lahat ng fragment ng aralin.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng kabanatang ito, iyong:
-- Masusugan ang antas ng konfigurasyon ng AZD
-- Pamahalaan ang maraming kapaligiran (dev, staging, prod)
-- Ipatupad ang ligtas na pagpapatotoo gamit ang managed identities
-- I-configure ang mga settings na partikular sa kapaligiran
+Pagkatapos makumpleto ang kabanatang ito, magagawa mong:
+- Mahusay na gamitin ang hierarchy ng configuration ng AZD
+- Pamahalaan ang maraming environment (dev, staging, prod)
+- Magpatupad ng ligtas na authentication gamit ang mga managed identity
+- Mag-configure ng mga setting na partikular sa bawat environment
 
 ---
 
@@ -24,14 +26,14 @@ Sa pagtatapos ng kabanatang ito, iyong:
 
 | # | Aralin | Paglalarawan | Oras |
 |---|--------|-------------|------|
-| 1 | [Gabay sa Konfigurasyon](configuration.md) | Pagsasaayos at pamamahala ng kapaligiran | 30 min |
-| 2 | [Pagpapatotoo at Seguridad](authsecurity.md) | Managed identity at mga pattern ng RBAC | 30 min |
+| 1 | [Gabay sa Configuration](configuration.md) | Pagse-set up at pamamahala ng environment | 30 minuto |
+| 2 | [Authentication at Seguridad](authsecurity.md) | Mga pattern ng managed identity at RBAC | 30 minuto |
 
 ---
 
-## 🚀 Mabilisang Pagsisimula
+## 🚀 Mabilis na Pagsisimula
 
-Patakbuhin mula sa root ng **isang naunang na-initialized na azd application**, hindi mula sa repository ng kurso. Gumamit ng hindi pa nagagamit na mga pangalan ng kapaligiran kung meron nang umiiral.
+Patakbuhin mula sa root directory ng isang **nasimulan nang azd application**, hindi sa repository ng kurso. Gumamit ng mga hindi pa ginagamit na pangalan ng environment kung ginagamit na ang mga ito.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-Ang `SKU_NAME` ay halimbawa lamang: ito ay nakakaapekto sa imprastraktura lamang kung ito ay tahasang kinokonsumo ng iyong template. Ang mga karaniwang halaga ng `azd env set` ay iniimbak nang lokal sa plaintext; hindi ito ligtas na imbakan ng mga sikreto.
+`SKU_NAME` ay para lamang sa paglalarawan: maaapektuhan lang nito ang imprastraktura kung tahasang ginagamit ito ng iyong template. Ang mga karaniwang `azd env set` value ay lokal na sine-save bilang plaintext; hindi ligtas na imbakan ng mga lihim ang mga ito.
 
 ---
 
-## 🔧 Antas ng Konfigurasyon
+## 🔧 Hierarchy ng Configuration
 
-Panatilihing hiwalay ang tatlong magkaibang bahagi ng konfigurasyon: mga global na kagustuhan (`azd config`), istruktura ng proyekto (`azure.yaml`), at mga halaga bawat kapaligiran (`azd env`). Ang mga flag ay nagtataas lamang ng mga settings na tunay nilang sinusuportahan; walang pangkalahatang pag-overlay ng nagbibadyang arbitraryong mga environment variable sa `azure.yaml` o Bicep.
+Panatilihing magkakahiwalay ang tatlong magkaibang bahagi ng configuration: mga pandaigdigang kagustuhan (`azd config`), istruktura ng proyekto (`azure.yaml`), at mga value para sa bawat environment (`azd env`). Ino-override lang ng mga flag ang mga setting na talagang sinusuportahan ng mga ito; walang pangkalahatang overlay ng mga arbitraryong variable ng environment papunta sa `azure.yaml` o Bicep.
 
 ---
 
-## 🔐 Mga Pinakamahusay na Gawi sa Seguridad
+## 🔐 Pinakamahuhusay na Kagawian sa Seguridad
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -82,19 +84,19 @@ az login
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Nabigasyon
 
 | Direksyon | Kabanata |
 |-----------|---------|
-| **Nauna** | [Kabanata 2: AI Development](../chapter-02-ai-development/README.md) |
-| **Susunod** | [Kabanata 4: Infrastructure](../chapter-04-infrastructure/README.md) |
+| **Nakaraan** | [Kabanata 2: Pagbuo ng AI](../chapter-02-ai-development/README.md) |
+| **Susunod** | [Kabanata 4: Imprastraktura](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 Mga Kaugnay na Mapagkukunan
 
-- [Mga Paunang Pagsusuri bago ang Deployment](../chapter-06-pre-deployment/README.md)
-- [Pag-aayos ng Problema](../chapter-07-troubleshooting/common-issues.md)
+- [Mga Pagsusuri Bago ang Deployment](../chapter-06-pre-deployment/README.md)
+- [Pag-troubleshoot](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 
