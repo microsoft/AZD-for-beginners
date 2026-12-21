@@ -1,7 +1,7 @@
 # 独自の azd テンプレートを作成する
 
 **章のナビゲーション:**
-- **📚 コースのホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第4章 - Infrastructure as Code とデプロイ
 - **⬅️ 前へ**: [デプロイガイド](deployment-guide.md)
 - **🚀 次へ**: [第5章：マルチエージェントソリューション](../chapter-05-multi-agent/README.md)
