@@ -1,7 +1,7 @@
 # デプロイガイド - AZDデプロイをマスターする
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [初心者のためのAZD](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第4章 - Infrastructure as Codeとデプロイ
 - **⬅️ 前の章**: [第3章：構成](../chapter-03-configuration/configuration.md)
 - **➡️ 次へ**: [リソースのプロビジョニング](provisioning.md)
