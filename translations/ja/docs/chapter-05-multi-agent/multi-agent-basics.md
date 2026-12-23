@@ -1,7 +1,7 @@
 # マルチエージェントの基礎 - 初めての協調型AIシステムをデプロイする
 
 **章のナビゲーション:**
-- **📚 コースのホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第5章 - マルチエージェントAIソリューション
 - **⬅️ 前へ**: [第4章：インフラストラクチャ](../chapter-04-infrastructure/README.md)
 - **➡️ 次へ**: [協調パターン](../chapter-06-pre-deployment/coordination-patterns.md)
