@@ -1,7 +1,7 @@
 # 容量計画 - Azure リソースの可用性と制限
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第6章 - 展開前の検証と計画
 - **⬅️ 前の章**: [第5章: マルチエージェントAIソリューション](../../examples/retail-scenario.md)
 - **➡️ 次の章**: [SKU選択](sku-selection.md)
