@@ -1,7 +1,7 @@
 # SKU 選択ガイド - 適切な Azure サービス階層の選び方
 
 **章ナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第6章 - 事前展開の検証と計画
 - **⬅️ 前へ**: [キャパシティプランニング](capacity-planning.md)
 - **➡️ 次へ**: [事前チェック](preflight-checks.md)
