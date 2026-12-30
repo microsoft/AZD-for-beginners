@@ -1,7 +1,7 @@
 # AI固有のトラブルシューティングガイド
 
 **章のナビゲーション:**
-- **📚 コースのホーム**: [AZD初心者向け](../../README.md)
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第7章 - トラブルシューティングとデバッグ
 - **⬅️ 前へ**: [デバッグガイド](debugging.md)
 - **➡️ 次の章**: [第8章：本番環境とエンタープライズのパターン](../chapter-08-production/production-ai-practices.md)
@@ -762,17 +762,17 @@ azd mcp start
 azd infra generate
 ```
 
-> **ヒント:** を使用してIaCをディスクに書き出すと、プロビジョニングされたリソースを正確に確認できます。リソース構成の問題をデバッグする際に非常に役立ちます。詳しくは、 `azd infra generate` をご覧ください。 [AZD AI CLIのリファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 。
+> **ヒント:** `azd infra generate` を使用して IaC をディスクに出力すれば、実際にプロビジョニングされたリソースの内容を詳細に確認できます。これは、リソース構成に関する問題をデバッグする際に非常に役立ちます。詳細については、[AZD AI CLI リファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) を参照してください。
 
-**GAワークフローの診断 (2026-11-09):** が1.37.0以上であることを確認し、 `azd version` を調べてください。まずコアCLIを `azd ext list --installed`またはそのインストーラーで更新し、次にバンドルを `azd update` で更新します。ローカルで問題が発生する場合は、現在のuv、基本サンプル用のPython 3.13以降、サービス構成内の `azd ext upgrade microsoft.foundry`、および `PYTHONNOUSERSITE: "1"` が使用するAzure認証情報を確認してください。 `DefaultAzureCredential`を実行したままにし、プロジェクトディレクトリの別のターミナルから `azd ai agent run` を呼び出してください。 `--local` 。
+**GAワークフローの診断 (2026-11-09):** `azd version` が 1.37.0 以上であることを確認し、`azd ext list --installed` を実行してインストール状況を点検してください。まず `azd update` コマンドまたはインストーラーを使用してコアCLIを更新し、続いて `azd ext upgrade microsoft.foundry` を実行してバンドルを更新します。ローカル環境で失敗が発生した場合は、`uv` のバージョン、基本サンプルに必要な Python 3.13 以降の環境、サービス設定における `PYTHONNOUSERSITE: "1"` の指定、および `DefaultAzureCredential` で使用される Azure 資格情報を確認してください。`azd ai agent run` を実行したまま、プロジェクトディレクトリ内の別のターミナルから `--local` オプションを付けてコマンドを呼び出してください。
 
-プロビジョニングの成功は、開発者がデータプレーンにアクセスできることの証明にはなりません。RBACの警告と [ホステッドエージェントのアクセス許可マトリックス](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)を確認してください。タイムアウトが発生しても、デプロイの失敗が確定したわけではありません。再試行する前に、試行したバージョンとログを調べてください。以前のagents beta.23では、これらの警告とA2A出力が改善されました。こうした過去の修正は [リリースノート](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)に記載されていますが、そのベータ版のインストールは必須ではありません。
+プロビジョニングが成功したからといって、開発者がデータプレーンへのアクセス権を持っているとは限りません。RBAC（ロールベースのアクセス制御）に関する警告を確認し、[ホスト型エージェントの権限マトリックス](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)を参照してください。タイムアウトが発生しても、必ずしもデプロイが失敗したとは限りません。再試行する前に、対象のバージョンとログを確認してください。以前のベータ版（beta.23）で、これらの警告や A2A（エージェント間通信）の出力が改善されています。これらの修正は[リリースノート](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)に記載されていますが、特定のベータ版をインストールすることが必須条件というわけではありません。
 
-が利用できない場合は、 `azd ai eval` を別途インストールしてください。GAバンドルには含まれていません。古いチュートリアルのエージェント評価コマンドが移行案内だけを表示する場合は、別個の `azure.ai.evaluations` ワークフローを使用してください。最適化の `azd ai eval` は、従来の評価ファイルを受け付けなくなりました。 `--config` を参照してください。 [評価の移行](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) と [最適化の移行](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+`azd ai eval` が利用できない場合は、`azure.ai.evaluations` を別途インストールしてください（GAバンドルには含まれていません）。古いチュートリアルに記載されているエージェント評価用コマンドを実行した際に移行ガイダンスのみが表示される場合は、個別の `azd ai eval` ワークフローを使用してください。最適化（optimization）の `--config` オプションでは、旧形式の評価ファイルは使用できなくなりました。詳細については、「[評価の移行](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks)」および「[最適化設定の移行](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration)」を参照してください。
 
-### 。
+### アプリケーションのデバッグ
 
-1. **アプリケーションのデバッグ:**
+1. **構造化ログ:**
 ```python
 import logging
 import json
@@ -796,7 +796,7 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **構造化ログ:**
+2. **ヘルスチェックエンドポイント:**
 ```python
 # Integration fragment: add to an existing FastAPI app, protect this diagnostic
 # endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
@@ -829,7 +829,7 @@ async def detailed_health_check(response: Response):
     return checks
 ```
 
-3. **ヘルスチェックエンドポイント:**
+3. **パフォーマンスの監視:**
 ```python
 import time
 from functools import wraps
@@ -860,7 +860,7 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## パフォーマンスの監視
+## よくあるエラーコードと解決策
 
 | 一般的なエラーコードと解決策 | エラーコード | 説明 |
 |------------|-------------|----------|
@@ -872,10 +872,10 @@ def monitor_performance(func):
 
 ## サービスの正常性とリージョンの利用可能状況を確認する
 
-1. **次のステップ [を確認して、](../chapter-02-ai-development/ai-model-deployment.md)** デプロイのベストプラクティスを学ぶ
-2. **を完了して、 [エンタープライズ対応ソリューション向けの](../chapter-08-production/production-ai-practices.md)** 本番環境向けAIの実践方法
-3. **コミュニティのサポートを受けるには、 [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** に参加してください
-4. **AZD固有の問題については、** の [AZD GitHubリポジトリ](https://github.com/Azure/azure-dev) に問題を報告してください
+1. **[AIモデルデプロイガイド](../chapter-02-ai-development/ai-model-deployment.md)** を確認し、デプロイに関するベストプラクティスを把握する
+2. **[本番環境向けAIプラクティス](../chapter-08-production/production-ai-practices.md)** に取り組み、エンタープライズ対応のソリューションを構築する
+3. **[Microsoft Foundry Discord](https://aka.ms/foundry/discord)** に参加し、コミュニティのサポートを受ける
+4. **AZD固有の問題については、** [AZD GitHubリポジトリ](https://github.com/Azure/azure-dev) に問題を報告してください
 
 ## リソース
 
@@ -887,7 +887,7 @@ def monitor_performance(func):
 ---
 
 **章のナビゲーション:**
-- **📚 コースのホーム**: [AZD初心者向け](../../README.md)
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第7章 - トラブルシューティングとデバッグ
 - **⬅️ 前へ**: [デバッグガイド](debugging.md)
 - **➡️ 次の章**: [第8章：本番環境とエンタープライズのパターン](../chapter-08-production/production-ai-practices.md)
