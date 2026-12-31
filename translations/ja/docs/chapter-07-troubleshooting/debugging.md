@@ -1,10 +1,10 @@
 # AZD デプロイメントのデバッグガイド
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第7章 - トラブルシューティングとデバッグ
-- **⬅️ 前へ**: [Common Issues](common-issues.md)
-- **➡️ 次へ**: [AI-Specific Troubleshooting](ai-troubleshooting.md)
+- **⬅️ 前へ**: [よくある問題](common-issues.md)
+- **➡️ 次へ**: [AI特有のトラブルシューティング](ai-troubleshooting.md)
 - **🚀 次の章**: [第8章: 本番環境 & エンタープライズパターン](../chapter-08-production/production-ai-practices.md)
 
 ## はじめに
@@ -675,10 +675,10 @@ hooks:
 
 ## 次のステップ
 
-- [Capacity Planning](../chapter-06-pre-deployment/capacity-planning.md) - リソース要件の計画
-- [SKU Selection](../chapter-06-pre-deployment/sku-selection.md) - 適切なサービス層の選択
-- [Preflight Checks](../chapter-06-pre-deployment/preflight-checks.md) - デプロイ前の検証
-- [Cheat Sheet](../../resources/cheat-sheet.md) - クイックリファレンスコマンド
+- [キャパシティプランニング](../chapter-06-pre-deployment/capacity-planning.md) - リソース要件の計画
+- [SKUの選定](../chapter-06-pre-deployment/sku-selection.md) - 適切なサービス層の選択
+- [事前チェック](../chapter-06-pre-deployment/preflight-checks.md) - デプロイ前の検証
+- [チートシート](../../resources/cheat-sheet.md) - クイックリファレンスコマンド
 
 ---
 
@@ -687,9 +687,9 @@ hooks:
 ---
 
 <strong>ナビゲーション</strong>
-- <strong>前のレッスン</strong>: [Common Issues](common-issues.md)
+- <strong>前のレッスン</strong>: [よくある問題](common-issues.md)
 
-- <strong>次のレッスン</strong>: [Capacity Planning](../chapter-06-pre-deployment/capacity-planning.md)
+- <strong>次のレッスン</strong>: [キャパシティプランニング](../chapter-06-pre-deployment/capacity-planning.md)
 
 ---
 
