@@ -1357,7 +1357,7 @@ steps:
     displayName: Install azd
 ```
 
-タスクが組織で利用できない場合は、AZD Azure DevOps 拡張機能をインストールしてください。Foundry ジョブでは、AZD 1.37.0 以降を確認し、ランナーに `microsoft.foundry` をインストールします。評価が必要な場合は、 `azure.ai.evaluations` もインストールしてください。認証なしで単独の `azd provision`/`azd deploy` シェルステップをコピーしないでください。サービス接続を構成しただけでは、すべてのプロセスが自動的に AZD にログインするわけではありません。生成されたテンプレートの OIDC ログインと認可済みタスクコンテキストに従い、選択した環境、/サブスクリプション、/場所を指定してください。
+タスクが組織で利用できない場合は、AZD Azure DevOps 拡張機能をインストールしてください。Foundry ジョブでは、AZD 1.37.0 以降を確認し、ランナーに `microsoft.foundry` をインストールします。評価が必要な場合は、 `azure.ai.evaluations` もインストールしてください。認証なしで単独の `azd provision`/`azd deploy` シェルステップをコピーしないでください。サービス接続を構成しただけでは、すべてのプロセスが自動的に AZD にログインするわけではありません。生成されたテンプレートに含まれるOIDCログインおよび認可されたタスクコンテキストに従い、対象の環境（environment）、サブスクリプション（subscription）、およびリージョン（location）を指定してください。
 
 **4. 変数の保存場所**
 
@@ -1399,7 +1399,7 @@ azd add
 ---
 
 **章のナビゲーション:**
-- **📚 コースのホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第 8 章 - 本番環境とエンタープライズ向けパターン
 - **⬅️ 前の章**: [第7章: トラブルシューティング](../chapter-07-troubleshooting/debugging.md)
 - **⬅️ 関連項目**: [AI ワークショップ ラボ](../chapter-02-ai-development/ai-workshop-lab.md)
